@@ -234,7 +234,6 @@ export function faceColours(look) {
     k: '#1b2b34',
     skin,
     skinShade: tone(skin, 0.84),
-    skinDeep: tone(skin, 0.7),
     mouth: light ? tone(skin, 0.5) : tone(skin, 1.45),
     hair,
     hairShade: tone(hair, lightness(hair) > 0.25 ? 0.72 : 1.5),
@@ -284,16 +283,18 @@ export const FACE_GUIDES = {
 };
 
 /**
- * Shading on the head, to make it rounder: the light from the upper right as the viewer sees it, so the lower
- * left is in shade (the owner, 2026-11-25). The shade is the head less the head moved `dx` right and `dy` up;
- * `deep` a darker rim the same way. Off in the game until the owner picks a strength on the art sheet.
- * @typedef {{ dx: number, dy: number, deep?: { dx: number, dy: number } }} Shading
+ * Shading on the head, to make it rounder (D191): the light from the upper right as the viewer sees it, so the
+ * lower left is in the skin's shade, and the ear on the viewer's left with it. The shade is the head less the head
+ * moved `dx` right and `dy` up, in the shapes' numbers before `FACE_SCALE`.
+ * @typedef {{ dx: number, dy: number }} Shading
  */
+/** The narrow shade the owner picked from three on the art sheet (D191). @type {Shading} */
+export const FACE_SHADING = { dx: 2, dy: 2 };
 
 /**
- * How a face is drawn, beyond its look: `shading` (above, a trial), and `scale`, which is `FACE_SCALE` unless a
- * test bed wants another.
- * @typedef {{ shading?: Shading, scale?: number }} Draw
+ * How a face is drawn, beyond its look: `shading` and `scale`, `FACE_SHADING` and `FACE_SCALE` unless a test
+ * bed wants another (`shading: null` for none).
+ * @typedef {{ shading?: Shading | null, scale?: number }} Draw
  */
 
 /** The part of a shape the light misses when it is lit from `dx` right and `dy` up. @param {Shape} s @param {number} dx @param {number} dy @returns {Shape} */
@@ -303,7 +304,7 @@ const shadeOf = (s, dx, dy) => (x, y) => s(x, y) && !s(x - dx, y + dy);
  * The look as layers, back to front: hair and hood behind, shoulders, ears, head, beard, the features, tusks,
  * hair over the head, the hat. Each outlined layer gets the icons' dark outline round all its shapes (docs/art.md).
  * @param {Look} look
- * @param {Shading} [shading]
+ * @param {Shading | null} [shading]
  * @returns {Layer[]}
  */
 export function faceLayers(look, shading) {
@@ -333,7 +334,6 @@ export function faceLayers(look, shading) {
   add(true, [
     [head.shape, 'skin'],
     [shading ? shadeOf(head.shape, shading.dx, shading.dy) : null, 'skinShade'],
-    [shading?.deep ? shadeOf(head.shape, shading.deep.dx, shading.deep.dy) : null, 'skinDeep'],
   ]);
   const beard = BEARDS[look.beard]?.(fit);
   if (beard) add(true, [[beard, 'hair'], [MOUSTACHE(fit.mouth), 'hairShade']]);
@@ -362,7 +362,7 @@ export function faceLayers(look, shading) {
  * @param {Draw} [draw]
  * @returns {(string | null)[][]}
  */
-export function faceGrid(look, size = 64, { shading, scale = FACE_SCALE } = {}) {
+export function faceGrid(look, size = 64, { shading = FACE_SHADING, scale = FACE_SCALE } = {}) {
   const unit = 64 / size;
   const colours = faceColours(look);
   /** @type {(string | null)[][]} */
