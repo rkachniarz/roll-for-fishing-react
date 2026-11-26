@@ -284,7 +284,8 @@ placeholder, it's added here.
   filling more of the circle than the placeholders do; 64×64 has the room for it (measured in `docs/sources.md`,
   "Faces"). The owner draws in pencil on the printed template or in Pixel Studio on the guide layer
   (`npm run face-template`, `docs/art.md`), and Claude adds the shading afterwards: the lower left as the viewer
-  sees it in shade, narrow (D191). The face's size is settled first, at ×1.25 (D190), and the
+  sees it in shade, narrow (D191). The owner means to base the dwarves' heads on real potatoes
+  (2026-11-26): lumpy and lopsided is welcome, since a head is drawn whole, not mirrored. The face's size is settled first, at ×1.25 (D190), and the
   templates follow it. The placeholders' eyes come out a little different at each
   size, and a pupil can vanish at 32, because their shapes are sampled pixel by pixel (the owner noticed,
   2026-11-25); the drawn eyes must keep a one-pixel pupil at 64 and at 32, which means each size drawn by hand.
