@@ -15,7 +15,7 @@ a plain generic sentence, a stand-in rule. A town of placeholder squares is bett
 listed under the creative task that will replace it, so nothing is forgotten; a placeholder that fits no task gets a
 new one.
 
-**Where things stand (2026-11-29):** Phases 1 to 7, 10 and 12 are done, and so are the testers' fixes (T.1–T.4);
+**Where things stand (2026-11-30):** Phases 1 to 7, 10 and 12 are done, and so are the testers' fixes (T.1–T.4);
 Phases 8, 9 and 11 have a few tasks each still open, listed below. Since Phase 12: the open water as the
 default scene (D171), three skies on the art sheet only (the special sky, the blood moon, the green sun, D173–D175),
 the wind's direction (D176) and waves that follow it (D177); on 2026-11-23 the docs were put in order (D182–D185:
@@ -34,7 +34,9 @@ after the first epic fish, its order counting up and handed in with one choice (
 the shade outside the inn at night, a sack over the head, the City's sewers with a ladder back up, 20 Sewer Ratfish
 for a Guild token, and his returns at most twice a year (a new timer form, `next half-year`); then 8.23, chatter (D199): short lines
 floating over the bird, the Guild's man, the innkeeper and the class fish, once a minute each, from
-`content/chatter/`. Beyond it, the open tasks below and the
+`content/chatter/`; on 2026-11-30, 8.12, the junk collector (D200): a ragpicker at the swamp, the reedy shore and
+the pond, grey junk for white stuff, a tale about the lake each trade, then away 4d10 + 10 days (a new word,
+`needs: no-timer`, and a new die, `4d10`). Beyond it, the open tasks below and the
 ideas under [From our talks](#from-our-talks-not-yet-planned) are the owner's to pick from. Claude's guesses are on
 [docs/REVIEW.md](docs/REVIEW.md).
 
@@ -90,7 +92,7 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
     they are found and what each recipe makes are questions for the owner before it starts.
   - [ ] The inn's upgrades (R10.4): how they come and what each level changes (town question 13).
   - [ ] Bought knowledge, R4.5's tip at the inn: what it costs and what it reveals (town question 14).
-- [ ] **8.12** The junk collector (D180, `docs/ideas.md`): the crazy visitor who comes now and then and takes all
+- [x] **8.12** The junk collector (D180, `docs/ideas.md`): the crazy visitor who comes now and then and takes all
   the grey items for white stuff, through `trade: junk` (7.9) and `again:` (7.10); the one person who knows the
   story. A placeholder event until CR-13.
   *The owner's answers (2026-11-29):*
@@ -99,6 +101,9 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
     have passed.
   - **Each time the player agrees** (trades), she tells a new tidbit about the lake: a placeholder list of lake
     lore, one new line each time, under CR-13.
+  *Built 2026-11-30 (D200, history.md): a meter event in the three spots' own lists, her face in the portrait; every
+  way out sets `timer: junk-away 4d10+10 days` and the event needs the new `needs: no-timer`; ten tales in order,
+  counted by `junk-tales`; her trade table gives the white stuff the vendors want.*
 - [ ] **8.8** Raid supply orders in town: 10, 25 or 40 of one fish over several hand-ins, the progress shown,
   consumables and gear as the reward (7.7 and 7.8 are built; town questions 26–29).
 - [ ] **8.9** Companions at the fishing spot: the cat, once it trusts the player (`docs/ideas.md`, town questions
@@ -330,9 +335,12 @@ the owner or a place in a phase.
   and sewers) and the class fish's over their aura are tested in node only. Where a class fish's line sits while
   the fish glides to a new place (the line goes where it is headed) has never been looked at.
 - **Faces:** a face has only been seen in screenshots and on the art sheet, never on the owner's phone; the creator's
-  sticky face over a scrolled parts list has only been seen in headless Chromium. The scrap dealer and the junk
-  collector have faces but no events to show them in yet (8.3, 8.12). The player's people changes nothing in play
+  sticky face over a scrolled parts list has only been seen in headless Chromium. The scrap dealer has a face but
+  no event to show it in yet (8.3); the junk collector's shows in her pop-up (8.12). The player's people changes nothing in play
   until 8.15.
+- **The junk collector (8.12)** offers her trade whether or not the bags hold any junk (no event word asks for "any
+  junk"): with none, nothing goes, nothing comes, and she tells her next tale all the same. Her coming from the
+  meter at the three spots has been tested in node only; the browser check starts her from the bench.
 - **Uncredited icons:** the fish and item icons drawn from Commons photos (D97, D98) aren't in `assets/CREDITS.md`;
   their sources are only in the local, untracked `docs/design/refs/credits.csv`. Many are CC BY or CC BY-SA, so
   they want listing before the game is shared more widely.
@@ -488,7 +496,10 @@ placeholder, it's added here.
   `swamp-ghost`, all `placeholder: true`) and the new log lines (`PLACEHOLDER_UI` in `src/strings.js`); the
   innkeeper's first words are the owner's, edited.* *From 8.23: the chatter's placeholder lines
   (`content/chatter/`; `docs/placeholders.md` lists them): the bird's, the Guild's man's in the sewers, the
-  innkeeper's, and every line of the five class fish (`champion-*.json`).*
+  innkeeper's, and every line of the five class fish (`champion-*.json`).* *From 8.12: the junk collector's event
+  (`content/events/junk-collector.md`): her greetings past the owner's first words, and her ten tales about the lake
+  and the line after the last, which tell `docs/ideas.md`'s story a piece at a time; her trade table
+  (`content/tables/junk-collector.json`).*
 - [ ] **CR-16** Stew buffs and potions (R19.4): every fish's stew buff was set by rule (D127), the potions' by the
   plants' rarity; the owner's own, fish by fish, where they matter. *Listed in `docs/placeholders.md`.*
 - [ ] **CR-17** Swimming fish drawn for swimming (R20.1): each fish its own side view, in its icon's colours, with a

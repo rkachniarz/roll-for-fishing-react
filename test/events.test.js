@@ -385,8 +385,8 @@ test('location and spot requirements, and an empty gain line', () => {
 
 test('the event meter: a d20 per cast, +5 for an empty hook, fires above 100 at the Lake', () => {
   const dice = diceFor(createRng(5));
-  // The reedy shore's own draw (the escaped prisoner, 8.18) seen, to leave the Lake's frog.
-  const s = structuredClone({ ...game(), eventsSeen: { welcome: 1, 'escaped-prisoner': 1 } });
+  // The reedy shore's own draws (the escaped prisoner, 8.18; the junk collector away, 8.12) out, to leave the Lake's frog.
+  const s = structuredClone({ ...game(), eventsSeen: { welcome: 1, 'escaped-prisoner': 1 }, timers: { 'junk-away': { time: 1e9 } } });
   afterCast(s, dice, {});
   assert.ok(s.eventMeter >= 1 && s.eventMeter <= 20);
   const before = s.eventMeter;
@@ -587,9 +587,9 @@ test('trading junk: every useless piece goes, the reward by their total value (7
     assert.ok(uselessJunk('bent-fork') && !uselessJunk('willow-rod') && !uselessJunk('worms'));
     assert.ok(!uselessJunk('mage-tower-map-1'), 'stuff, used for something, stays (D112)');
     const out = choose(s, 0);
-    // 2 × 1 + 3 × 5 = 17: the 15 tier, a straw hat or a horsehair line.
+    // 2 × 1 + 3 × 5 = 17: the 15 tier, white stuff the vendors want (8.12).
     const gained = out.events.find((e) => e.type === 'event-gained');
-    assert.ok(['straw-hat', 'horsehair-line'].includes(gained?.item), gained?.item);
+    assert.ok(['shiny-pebble', 'alchemists-vial', 'mysterious-resin'].includes(gained?.item), gained?.item);
     assert.ok(!out.state.bags.some((b) => b.id === 'bent-fork' || b.id === 'dwarven-stein'));
     assert.ok(['willow-rod', 'worms', 'mage-tower-map-1'].every((id) => out.state.bags.some((b) => b.id === id)), 'the rest stays');
     assert.notEqual(out.state.streams.events, s.streams.events, 'the reward from the events stream');
@@ -1496,4 +1496,92 @@ test('the sewers: hidden, a ratfish found only there, and the white items townsf
   assert.ok(sewers.stuffThreshold > content.locations.lake.stuffThreshold, 'far more white items than the lake');
   assert.ok(sewers.stuff.every((/** @type {{ id: string }} */ e) => content.items[e.id].category === 'stuff'));
   assert.ok(content.items['guild-token'].unique && content.items['guild-token'].placeholder);
+});
+
+// ---------- The junk collector (8.12) ----------
+
+test('the 8.12 words: a timer of 4d10 + n, and a need met while a timer is not running', () => {
+  const event = eventFrom(`---\nid: test-away\ntitle: x\nonce: false\nneeds: no-timer away\n---\n\n## a\nx\n\n- Off -> end\n  timer: away 4d10+10 days\n`);
+  assert.deepEqual(event.needs, [{ kind: 'no-timer', name: 'away' }]);
+  assert.deepEqual(event.slides.a.choices[0].effects, [{ kind: 'timer', name: 'away', die: '4d10', add: 10, unit: 'days', here: false }]);
+  const dice = diceFor(createRng(3));
+  const rolls = Array.from({ length: 400 }, () => dice.roll4d10());
+  assert.ok(rolls.every((r) => Number.isInteger(r) && r >= 4 && r <= 40), 'four d10s');
+  withEvent(event, () => {
+    const s = game();
+    assert.ok(meets(s, { kind: 'no-timer', name: 'away' }), 'never set: not running');
+    const away = choose(startEvent(s, 'test-away'), 0).state;
+    assert.ok(!meets(away, { kind: 'no-timer', name: 'away' }) && !canStart(away, 'test-away'), 'running');
+    const days = (/** @type {number} */ (away.timers.away.time) - away.time) / DAY;
+    assert.ok(Number.isInteger(days) && days >= 14 && days <= 50, `4d10 + 10 days: ${days}`);
+    const back = { ...away, time: /** @type {number} */ (away.timers.away.time) };
+    assert.ok(meets(back, { kind: 'no-timer', name: 'away' }) && canStart(back, 'test-away'), 'run out');
+    assert.ok(meets(choose(startEvent(away, 'test-away'), 0).state, { kind: 'timer', name: 'away' }));
+  });
+});
+
+test('the junk collector is drawn only at the swamp, the reedy shore and the pond, never in town (8.12)', () => {
+  const where = [];
+  for (const loc of Object.values(content.locations)) {
+    assert.ok(!(loc.events ?? []).some((/** @type {{ id: string }} */ e) => e.id === 'junk-collector'), `not all over ${loc.id}`);
+    for (const spot of loc.spots ?? []) if ((spot.events ?? []).some((/** @type {{ id: string }} */ e) => e.id === 'junk-collector')) where.push(`${loc.id} ${spot.id}`);
+  }
+  assert.deepEqual(where.sort(), ['lake reedy-shore', 'lake still-water', 'lake swamp']);
+  assert.equal(content.events['junk-collector'].trigger, 'meter');
+  assert.equal(content.events['junk-collector'].face, 'junk-collector');
+
+  // The meter full, the spots' other draws behind the player: she is the one drawn, at those spots only.
+  const seen = { welcome: 1, frog: 1, 'escaped-prisoner': 1, 'body-in-the-bog': 1 };
+  for (const [spot, drawn] of [['reedy-shore', true], ['swamp', true], ['still-water', true], ['rocky-shore', false], ['deep-water', false]]) {
+    const s = structuredClone({ ...game(), location: 'lake', spot, eventsSeen: seen, eventMeter: METER_FIRES });
+    const events = afterCast(s, diceFor(createRng(7)), {});
+    assert.equal(events.some((e) => e.type === 'event-started' && e.event === 'junk-collector'), drawn, spot);
+  }
+});
+
+test('the junk collector: junk for white stuff, a new tale each trade, away 4d10 + 10 days either way (8.12)', () => {
+  /** She comes to the reedy shore, with junk and a pebble in the bags. */
+  const meet = (/** @type {GameState} */ s) => ({ ...startEvent({ ...s, location: 'lake', spot: 'reedy-shore' }, 'junk-collector'), bags: [{ id: 'bent-fork', count: 2 }, { id: 'dwarven-stein', count: 1 }, { id: 'worms', count: 3 }] });
+  let s = meet(game());
+  assert.match(slideText(s), /Only a fool would fish in these waters! But if you're already doing it\.\.\./);
+  assert.deepEqual(choices(s), ['Hand over your junk', 'Not today']);
+  const traded = choose(s, 0);
+  s = traded.state;
+  assert.ok(!s.bags.some((b) => uselessJunk(b.id)), 'every grey item goes');
+  assert.ok(s.bags.some((b) => b.id === 'worms' && b.count === 3), 'the rest stays');
+  const gained = traded.events.find((e) => e.type === 'event-gained');
+  assert.equal(content.items[gained?.item]?.category, 'stuff', 'white stuff');
+  assert.equal(counter(s, 'junk-tales'), 1);
+  assert.match(slideText(s), /this lake has no bottom/);
+  assert.doesNotMatch(slideText(s), /Ever wonder/, 'one tale at a time');
+  s = choose(s, 0).state;
+  assert.equal(s.event, null);
+
+  // Away for 4d10 + 10 days from when she came, out of the draw until then.
+  const until = /** @type {number} */ (s.timers['junk-away'].time);
+  assert.ok((until - s.time) / DAY >= 14 && (until - s.time) / DAY <= 50);
+  assert.ok(!canStart({ ...s, time: until - 1 }, 'junk-collector'), 'still away');
+  assert.ok(canStart({ ...s, time: until }, 'junk-collector'), 'back in the draw');
+
+  // Each trade the next tale, in order; after the tenth, no more.
+  for (let n = 2; n <= 11; n++) {
+    s = meet({ ...s, time: /** @type {number} */ (s.timers['junk-away'].time) });
+    assert.match(slideText(s), /Still fishing\? Still a fool/, 'she knows the player now');
+    s = choose(s, 0).state;
+    assert.equal(counter(s, 'junk-tales'), n);
+    const text = slideText(s);
+    if (n === 2) assert.match(text, /Ever wonder why nothing burns/);
+    if (n === 10) assert.match(text, /The capital's still down there/);
+    if (n === 11) assert.match(text, /No more stories/);
+    assert.equal((text.match(/"/g) ?? []).length, 2, `one tale only (${n})`);
+    s = choose(s, 0).state;
+  }
+
+  // Declining: she leaves, no tale, but she is away all the same.
+  const no = choose(meet(game()), 1).state;
+  assert.equal(no.event, null);
+  assert.equal(counter(no, 'junk-tales'), 0);
+  assert.ok(no.bags.some((b) => b.id === 'bent-fork'), 'the junk stays');
+  assert.ok(no.flags['met-junk-collector']);
+  assert.ok(!canStart(no, 'junk-collector'), 'away, traded with or not');
 });

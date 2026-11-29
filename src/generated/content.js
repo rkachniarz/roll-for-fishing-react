@@ -9275,6 +9275,10 @@ export const content = {
             {
               "id": "escaped-prisoner",
               "weight": 1
+            },
+            {
+              "id": "junk-collector",
+              "weight": 1
             }
           ]
         },
@@ -9413,6 +9417,10 @@ export const content = {
           "events": [
             {
               "id": "body-in-the-bog",
+              "weight": 1
+            },
+            {
+              "id": "junk-collector",
               "weight": 1
             }
           ]
@@ -9572,6 +9580,12 @@ export const content = {
             {
               "id": "old-torn-doll",
               "weight": 12
+            }
+          ],
+          "events": [
+            {
+              "id": "junk-collector",
+              "weight": 1
             }
           ]
         },
@@ -11286,45 +11300,71 @@ export const content = {
     "junk-collector": {
       "id": "junk-collector",
       "kind": "rewards",
+      "placeholder": true,
       "rewards": [
         {
-          "id": "worms",
-          "weight": 1,
-          "min": 0,
-          "count": 2
+          "id": "shiny-pebble",
+          "weight": 2,
+          "min": 0
         },
         {
-          "id": "maggots",
+          "id": "shiny-fish-scales",
           "weight": 1,
-          "min": 0,
-          "count": 2
+          "min": 0
         },
         {
-          "id": "worms",
-          "weight": 1,
-          "min": 5,
-          "count": 6
-        },
-        {
-          "id": "spinner-lure",
+          "id": "shiny-pebble",
           "weight": 1,
           "min": 5,
           "count": 3
         },
         {
-          "id": "straw-hat",
+          "id": "shiny-fish-scales",
           "weight": 1,
-          "min": 15
+          "min": 5,
+          "count": 3
         },
         {
-          "id": "horsehair-line",
+          "id": "alchemists-vial",
           "weight": 1,
-          "min": 15
+          "min": 5,
+          "count": 2
         },
         {
-          "id": "willow-rod",
+          "id": "shiny-pebble",
           "weight": 1,
-          "min": 30
+          "min": 15,
+          "count": 8
+        },
+        {
+          "id": "alchemists-vial",
+          "weight": 1,
+          "min": 15,
+          "count": 5
+        },
+        {
+          "id": "mysterious-resin",
+          "weight": 1,
+          "min": 15,
+          "count": 2
+        },
+        {
+          "id": "shiny-pebble",
+          "weight": 1,
+          "min": 30,
+          "count": 12
+        },
+        {
+          "id": "alchemists-vial",
+          "weight": 1,
+          "min": 30,
+          "count": 8
+        },
+        {
+          "id": "mysterious-resin",
+          "weight": 1,
+          "min": 30,
+          "count": 4
         }
       ]
     }
@@ -18801,6 +18841,252 @@ export const content = {
       "face": "innkeeper",
       "placeholder": true
     },
+    "junk-collector": {
+      "id": "junk-collector",
+      "title": [
+        "event.junk-collector.title"
+      ],
+      "once": false,
+      "trigger": "meter",
+      "needs": [
+        {
+          "kind": "no-timer",
+          "name": "junk-away"
+        }
+      ],
+      "first": "start",
+      "slides": {
+        "start": {
+          "text": [
+            {
+              "needs": [
+                {
+                  "kind": "no-flag",
+                  "name": "met-junk-collector"
+                }
+              ],
+              "text": "event.junk-collector.start.text.0",
+              "otherwise": "event.junk-collector.start.text.0.else"
+            },
+            "event.junk-collector.start.text.1",
+            {
+              "needs": [
+                {
+                  "kind": "no-flag",
+                  "name": "met-junk-collector"
+                }
+              ],
+              "text": "event.junk-collector.start.text.2",
+              "otherwise": "event.junk-collector.start.text.2.else"
+            }
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.junk-collector.start.0"
+              ],
+              "to": "tale",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "trade",
+                  "what": "junk",
+                  "table": "junk-collector"
+                },
+                {
+                  "kind": "count",
+                  "name": "junk-tales",
+                  "add": 1
+                },
+                {
+                  "kind": "flag",
+                  "name": "met-junk-collector",
+                  "set": true
+                },
+                {
+                  "kind": "timer",
+                  "name": "junk-away",
+                  "die": "4d10",
+                  "add": 10,
+                  "unit": "days",
+                  "here": false
+                }
+              ]
+            },
+            {
+              "text": [
+                "event.junk-collector.start.1"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "flag",
+                  "name": "met-junk-collector",
+                  "set": true
+                },
+                {
+                  "kind": "timer",
+                  "name": "junk-away",
+                  "die": "4d10",
+                  "add": 10,
+                  "unit": "days",
+                  "here": false
+                }
+              ]
+            }
+          ]
+        },
+        "tale": {
+          "text": [
+            "event.junk-collector.tale.text.0",
+            {
+              "needs": [
+                {
+                  "kind": "count",
+                  "name": "junk-tales",
+                  "min": 1,
+                  "max": 1
+                }
+              ],
+              "text": "event.junk-collector.tale.text.1"
+            },
+            "event.junk-collector.tale.text.2",
+            {
+              "needs": [
+                {
+                  "kind": "count",
+                  "name": "junk-tales",
+                  "min": 2,
+                  "max": 2
+                }
+              ],
+              "text": "event.junk-collector.tale.text.3"
+            },
+            "event.junk-collector.tale.text.4",
+            {
+              "needs": [
+                {
+                  "kind": "count",
+                  "name": "junk-tales",
+                  "min": 3,
+                  "max": 3
+                }
+              ],
+              "text": "event.junk-collector.tale.text.5"
+            },
+            "event.junk-collector.tale.text.6",
+            {
+              "needs": [
+                {
+                  "kind": "count",
+                  "name": "junk-tales",
+                  "min": 4,
+                  "max": 4
+                }
+              ],
+              "text": "event.junk-collector.tale.text.7"
+            },
+            "event.junk-collector.tale.text.8",
+            {
+              "needs": [
+                {
+                  "kind": "count",
+                  "name": "junk-tales",
+                  "min": 5,
+                  "max": 5
+                }
+              ],
+              "text": "event.junk-collector.tale.text.9"
+            },
+            "event.junk-collector.tale.text.10",
+            {
+              "needs": [
+                {
+                  "kind": "count",
+                  "name": "junk-tales",
+                  "min": 6,
+                  "max": 6
+                }
+              ],
+              "text": "event.junk-collector.tale.text.11"
+            },
+            "event.junk-collector.tale.text.12",
+            {
+              "needs": [
+                {
+                  "kind": "count",
+                  "name": "junk-tales",
+                  "min": 7,
+                  "max": 7
+                }
+              ],
+              "text": "event.junk-collector.tale.text.13"
+            },
+            "event.junk-collector.tale.text.14",
+            {
+              "needs": [
+                {
+                  "kind": "count",
+                  "name": "junk-tales",
+                  "min": 8,
+                  "max": 8
+                }
+              ],
+              "text": "event.junk-collector.tale.text.15"
+            },
+            "event.junk-collector.tale.text.16",
+            {
+              "needs": [
+                {
+                  "kind": "count",
+                  "name": "junk-tales",
+                  "min": 9,
+                  "max": 9
+                }
+              ],
+              "text": "event.junk-collector.tale.text.17"
+            },
+            "event.junk-collector.tale.text.18",
+            {
+              "needs": [
+                {
+                  "kind": "count",
+                  "name": "junk-tales",
+                  "min": 10,
+                  "max": 10
+                }
+              ],
+              "text": "event.junk-collector.tale.text.19"
+            },
+            "event.junk-collector.tale.text.20",
+            {
+              "needs": [
+                {
+                  "kind": "count",
+                  "name": "junk-tales",
+                  "min": 11,
+                  "max": null
+                }
+              ],
+              "text": "event.junk-collector.tale.text.21"
+            }
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.junk-collector.tale.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        }
+      },
+      "face": "junk-collector",
+      "placeholder": true
+    },
     "mechanical-bird-again": {
       "id": "mechanical-bird-again",
       "title": [
@@ -21932,6 +22218,37 @@ export const strings = {
     "event.innkeeper-first.stew.text": "The innkeeper nods at the great pot over the fire. \"The stew. It's been going since my grandmother's time. Put your fish in, take a bowl out. It'll keep the cold off your bones longer than any coat.\"",
     "event.innkeeper-first.stew.0": "Let me see the pot",
     "event.innkeeper-first.stew.1": "Maybe later",
+    "event.junk-collector.title": "A ragpicker at the water",
+    "event.junk-collector.start.text.0": "A woman in a coat of a hundred patches comes picking along the shore, a sack over her shoulder that clinks with every step. She stops, looks at your rod, and laughs.",
+    "event.junk-collector.start.text.0.else": "The ragpicker comes along the shore again, her sack clinking, and stops beside you as if she never left.",
+    "event.junk-collector.start.text.1": "\n\n",
+    "event.junk-collector.start.text.2": "\"Only a fool would fish in these waters! But if you're already doing it... you'll be pulling up rubbish. I'll take it off your hands. All of it. I've better things for you.\"",
+    "event.junk-collector.start.text.2.else": "\"Still fishing? Still a fool, then. Got any rubbish for me?\"",
+    "event.junk-collector.start.0": "Hand over your junk",
+    "event.junk-collector.start.1": "Not today",
+    "event.junk-collector.tale.text.0": "She stuffs it all into her sack without looking, presses something better into your hands, and settles on a stone to talk, eyes on the water.\n\n",
+    "event.junk-collector.tale.text.1": "\"They'll tell you this lake has no bottom. Wrong. It has a floor, and the floor has streets.\"",
+    "event.junk-collector.tale.text.2": " ",
+    "event.junk-collector.tale.text.3": "\"Ever wonder why nothing burns down by the water? Throw a coal in. Watch what the water does to it.\"",
+    "event.junk-collector.tale.text.4": " ",
+    "event.junk-collector.tale.text.5": "\"Before the water there was a valley. Before your sort there were other folk in it. Taller. Ruder. Fond of their own reflections.\"",
+    "event.junk-collector.tale.text.6": " ",
+    "event.junk-collector.tale.text.7": "\"Those cogwheels you keep hooking? Elves made those. Elves made everything, and told everyone so.\"",
+    "event.junk-collector.tale.text.8": " ",
+    "event.junk-collector.tale.text.9": "\"The elves had a fire problem. Big fire, from the sky, with wings on. Lasted longer than any king you could name.\"",
+    "event.junk-collector.tale.text.10": " ",
+    "event.junk-collector.tale.text.11": "\"They fixed it, too. Clever folk. Water that eats fire. Every drop in the valley, and every elf who drank it, and no dragon could singe a hair.\"",
+    "event.junk-collector.tale.text.12": " ",
+    "event.junk-collector.tale.text.13": "\"A hundred years they crowed about it. Pride's heavy. Carry enough of it and it sinks you.\"",
+    "event.junk-collector.tale.text.14": " ",
+    "event.junk-collector.tale.text.15": "\"Then the sky went dark with wings again, and the elves cheered. A hunt, they thought. Fools fishing in the wrong water.\"",
+    "event.junk-collector.tale.text.16": " ",
+    "event.junk-collector.tale.text.17": "\"Not the same dragons, those. These breathed water, ice and steam. The mountains fell on the sea side, and the rain didn't stop.\"",
+    "event.junk-collector.tale.text.18": " ",
+    "event.junk-collector.tale.text.19": "\"So the valley filled, and here's your lake. The capital's still down there, under all that. Your hook's touched its roofs, I'd wager, and never known it.\"",
+    "event.junk-collector.tale.text.20": " ",
+    "event.junk-collector.tale.text.21": "\"No more stories. I've told you all of it. The lake can tell you the rest, if you fish long enough.\"",
+    "event.junk-collector.tale.0": "Thank her",
     "event.mechanical-bird-again.title": "The bird is back",
     "event.mechanical-bird-again.start.text": "The mechanical bird sits on the fence again, ticking, a fresh order tucked under one brass wing.",
     "event.mechanical-bird-again.start.0": "Back for more business",
@@ -22186,6 +22503,37 @@ export const placeholderKeys = [
   "event.innkeeper-first.stew.1",
   "event.innkeeper-first.stew.text",
   "event.innkeeper-first.title",
+  "event.junk-collector.start.0",
+  "event.junk-collector.start.1",
+  "event.junk-collector.start.text.0",
+  "event.junk-collector.start.text.0.else",
+  "event.junk-collector.start.text.1",
+  "event.junk-collector.start.text.2",
+  "event.junk-collector.start.text.2.else",
+  "event.junk-collector.tale.0",
+  "event.junk-collector.tale.text.0",
+  "event.junk-collector.tale.text.1",
+  "event.junk-collector.tale.text.10",
+  "event.junk-collector.tale.text.11",
+  "event.junk-collector.tale.text.12",
+  "event.junk-collector.tale.text.13",
+  "event.junk-collector.tale.text.14",
+  "event.junk-collector.tale.text.15",
+  "event.junk-collector.tale.text.16",
+  "event.junk-collector.tale.text.17",
+  "event.junk-collector.tale.text.18",
+  "event.junk-collector.tale.text.19",
+  "event.junk-collector.tale.text.2",
+  "event.junk-collector.tale.text.20",
+  "event.junk-collector.tale.text.21",
+  "event.junk-collector.tale.text.3",
+  "event.junk-collector.tale.text.4",
+  "event.junk-collector.tale.text.5",
+  "event.junk-collector.tale.text.6",
+  "event.junk-collector.tale.text.7",
+  "event.junk-collector.tale.text.8",
+  "event.junk-collector.tale.text.9",
+  "event.junk-collector.title",
   "event.mechanical-bird-again.start.0",
   "event.mechanical-bird-again.start.text",
   "event.mechanical-bird-again.title",

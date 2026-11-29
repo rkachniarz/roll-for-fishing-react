@@ -44,7 +44,7 @@ You lunge forward and get wet, and it's like it was never there.
 | `id` | required | lowercase-with-dashes, the same as the file name. Permanent once released (D44). |
 | `title` | required | Shown at the top of the dialog. |
 | `once` | `true` / `false` | Default `true`: it happens only once per game. `false` lets it happen again. |
-| `again` | `50 casts` / `3 days` | A visitor who comes back: it can happen again, but not until that many casts or game days have passed since it last started. Leave `once` out. |
+| `again` | `50 casts` / `3 days` | A visitor who comes back: it can happen again, but not until that many casts or game days have passed since it last started. Leave `once` out. A wait rolled anew each time is a timer instead (below, "A visitor away for a rolled time"). |
 | `trigger` | `meter` / `item` / `needs` / `arrive` / `tap` | What starts it; one per event, see below. Default `meter`. |
 | `needs` | any number of lines | Requirements for it to start at all, in the words below. |
 | `art` | a name | The picture in the round portrait beside the title: the 64×64 icon `event/<name>` in `src/scene/icons.js` (D142). Optional: without one, an old scroll. |
@@ -91,6 +91,7 @@ or a player could be stuck (`npm run content` warns about that).
 | `needs: weekday fri` | it is that day of the week: `mon`, `tue`, `wed`, `thu`, `fri`, `sat`, `sun` |
 | `needs: timer bird-away` | the timer (see `timer:`) is running |
 | `needs: timer-done bird-away` | the timer was set and has run out (a timer never set, or cleared, is neither) |
+| `needs: no-timer junk-away` | the timer is not running: never set, cleared, or run out (8.12): a visitor away for a rolled time, below |
 
 **Weather amounts:** `3` exactly, `3+` at least, `3-` at most, `2..4` between (both included). Wind, clouds and
 precipitation go from 0 to 5, as the bench shows them; precipitation is rain or snow, by the temperature. Temperature
@@ -212,7 +213,7 @@ A choice can roll a die and go one way or the other by the result (D192):
 The die is rolled when the player takes the choice. With `+ luck` the player's Luck is added (the marimo's too); a
 number can be added or taken away as well: `roll: 2d6 + 1 14+ else miss`. If the total reaches the target (`14+`:
 14 or more), the choice goes to its arrow, `they-run`; if not, to the slide after `else` (or `end`). The dice:
-`d4`, `d6`, `d12`, `d14`, `d20`, `d100`, `2d6` (another is code work, D5). One `roll:` per choice. The
+`d4`, `d6`, `d12`, `d14`, `d20`, `d100`, `2d6`, `4d10` (another is code work, D5). One `roll:` per choice. The
 choice's other effects happen whichever way it goes, so what only a hit or a miss brings goes on the next slide's
 choices. The log says what the die showed and whether it was enough, but never the total, since Luck is hidden.
 
@@ -229,6 +230,7 @@ A timer starts now and runs out after a number of casts or game days, fixed or r
 |---|---|
 | `timer: nap 5 casts` | after 5 more casts |
 | `timer: bird-away d6 days` | after a d6 of game days |
+| `timer: junk-away 4d10+10 days` | after four d10s and 10 more game days (8.12) |
 | `timer: guard d6+3 casts while here` | after a d6 + 3 casts; `while here` ends it once the player is anywhere but the spot they were at when it started |
 | `timer: guild-call next half-year` | at the start of a random day of the next half of the year (8.20): the calendar's halves, spring and summer or autumn and winter, 56 days each, drawn from the `events` stream. Set again on every visit, a visitor comes at most once a half: the Guild's man, twice a year |
 
@@ -250,6 +252,28 @@ needs: timer-done guard
 ```
 
 Leaving the spot ends the timer, so the guard never comes. Its choices can say `clear: guard`.
+
+**A visitor away for a rolled time** (the junk collector, 8.12): `again:` is a fixed wait, so a wait that is rolled
+anew each visit is a timer instead. The event is `once: false` with `needs: no-timer junk-away`, and every way out of
+it sets the timer, so she is out of the draw until it runs out, whatever the player chose:
+
+```
+---
+id: junk-collector
+title: The ragpicker
+once: false
+needs: no-timer junk-away
+---
+
+## start
+...
+
+- Trade -> tale
+  trade: junk junk-collector
+  timer: junk-away 4d10+10 days
+- Not today -> end
+  timer: junk-away 4d10+10 days
+```
 
 ## Places that come and go
 

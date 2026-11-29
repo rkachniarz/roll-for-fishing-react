@@ -84,6 +84,11 @@ export function diceFor(rng) {
     return getRandomNumber(1, 6) + getRandomNumber(1, 6);
   }
 
+  /** Four d10s added up, for how long the junk collector stays away (8.12, D200: 4d10 + 10 days). */
+  function roll4d10() {
+    return getRandomNumber(1, 10) + getRandomNumber(1, 10) + getRandomNumber(1, 10) + getRandomNumber(1, 10);
+  }
+
   /**
    * A signed d6 for goblin gear (8.17): faces -3, -2, -1, +1, +2, +3, no 0,
    * so it averages to nothing and is pure swing.
@@ -104,5 +109,5 @@ export function diceFor(rng) {
     return getRandomNumber(1, 2) === 1 ? 5 : -5;
   }
 
-  return { getRandomNumber, roll20, roll20Kept, roll100, roll14, roll12, roll6, roll4, roll2d6, rollSigned6, rollSigned10, flipCoin5 };
+  return { getRandomNumber, roll20, roll20Kept, roll100, roll14, roll12, roll6, roll4, roll2d6, roll4d10, rollSigned6, rollSigned10, flipCoin5 };
 }

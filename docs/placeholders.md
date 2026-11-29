@@ -53,7 +53,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 |---|---|
 | rogue-fisher | effects |
 
-## events (29)
+## events (30)
 
 | id | what is a placeholder |
 |---|---|
@@ -71,6 +71,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | inn-morning | all of it |
 | inn-stairs | all of it |
 | innkeeper-first | all of it |
+| junk-collector | all of it |
 | mechanical-bird-again | all of it |
 | mechanical-bird | all of it |
 | nightfall | all of it |
@@ -337,13 +338,14 @@ their `CR-n` task in `DEV_PLAN.md`.
 | stew | all of it |
 | tank | all of it |
 
-## tables (3)
+## tables (4)
 
 | id | what is a placeholder |
 |---|---|
 | goblin-gear-2 | all of it |
 | goblin-gear-3 | all of it |
 | goblin-gear | all of it |
+| junk-collector | all of it |
 
 ## vendors (4)
 

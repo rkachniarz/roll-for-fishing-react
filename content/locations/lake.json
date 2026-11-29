@@ -211,6 +211,10 @@
         {
           "id": "escaped-prisoner",
           "weight": 1
+        },
+        {
+          "id": "junk-collector",
+          "weight": 1
         }
       ]
     },
@@ -346,6 +350,10 @@
       "events": [
         {
           "id": "body-in-the-bog",
+          "weight": 1
+        },
+        {
+          "id": "junk-collector",
           "weight": 1
         }
       ]
@@ -502,6 +510,12 @@
         {
           "id": "old-torn-doll",
           "weight": 12
+        }
+      ],
+      "events": [
+        {
+          "id": "junk-collector",
+          "weight": 1
         }
       ]
     },

@@ -27,6 +27,26 @@ Items with no note are left alone.
 
 Newest first.
 
+## The junk collector (2026-11-30, 8.12, D200)
+
+- **Her tales come in order,** one per trade, from vague ("this lake has no bottom... the floor has streets") to the
+  drowned capital, telling `docs/ideas.md`'s story a piece at a time; after the tenth she says she has told it all,
+  and says so on every trade after. Random without repeats instead, or should she start over?
+- **Declining sends her away too:** the 4d10 + 10 days start when she comes, whichever choice is taken ("once she
+  has come"), and the meter empties as it does for any event. Or should a refusal let her come back sooner?
+- **She offers the trade even with no junk in the bags,** and still tells a tale. A word that hides the choice
+  without junk is a small piece of engine work, if wanted.
+- **Her trade table** (`content/tables/junk-collector.json`), as you asked under the old item: under 5 in value a
+  shiny pebble or fish scale; from 5, three pebbles, three scales or two vials; from 15, eight pebbles, five vials or
+  two resin; from 30, twelve pebbles, eight vials or four resin. Roughly the junk's worth back in white stuff.
+- **She is weight 1 in each of the three spots' lists,** beside the prisoner and the bog; once those have happened
+  she is the only draw there, so she comes at the first full meter after her wait.
+- **Her words:** "A ragpicker at the water" as the title, a coat of a hundred patches and a clinking sack, "Still
+  fishing? Still a fool, then." on later visits, "Hand over your junk" / "Not today", and the ten tales. All
+  placeholder (CR-13).
+- **A wait rolled anew each visit is a timer** (`needs: no-timer junk-away`, set by every choice), not a rolled
+  `again:`, which stays a fixed wait.
+
 ## Chatter (2026-11-29, 8.23, D199)
 
 - **The first line comes 2.5 seconds after arriving,** and the others in the view are spread evenly over the minute
@@ -1010,9 +1030,6 @@ the game.
 
 - **Junk worth 0 still goes in a trade,** adding nothing. (What counts as junk is settled: D112.)
   > _Owner_: Which trades specifically?
-- **The junk collector's rewards are a placeholder** (`content/tables/junk-collector.json`): worms or maggots for
-  junk worth under 5, more bait from 5, the straw hat or horsehair line from 15, the willow rod from 30.
-  > _Owner_: Now that we have white items, she can trade junk for white items, specifically the ones other vendors want: pebbles, fish scales etc.
 - **Being moved by an event doesn't count as arriving,** so a `trigger: arrive` event there waits for the next
   arrival.
 - **Locked, the map greys out the other locations** and says "Something keeps you here. You can't leave yet." The

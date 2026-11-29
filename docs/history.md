@@ -437,6 +437,21 @@ How it works is D96.
   the clocks, a speaker with nothing to say); a browser check (`npm run verify chatter`) goes down to the inn and
   waits for the innkeeper's line: over their head, `#f3ead2` with no box, on whole pixels, gone after six seconds,
   never in the log.
+- **8.12** The junk collector (2026-11-30, D200). **Two new event words,** in `tools/event-text.mjs` and
+  `docs/events.md`: `needs: no-timer <name>`, met while a timer is not running (never set, cleared, or run out;
+  `meets` in `src/engine/events.js`), and the die `4d10` (`roll4d10` in `src/dice.js`, in `EVENT_DICE`), so a
+  visitor can be away for a wait rolled anew each visit: `again:` stays a fixed wait. No new stream and no save
+  version. **Content,** placeholders: the event `content/events/junk-collector.md` (her face in the portrait, the
+  owner's first words on the first meeting, `met-junk-collector`; "Hand over your junk" trades through
+  `trade: junk junk-collector`, counts `junk-tales` and opens the tale slide, ten tales by `[count junk-tales n: ...]`
+  and a last line after them; "Not today" ends it; both set `timer: junk-away 4d10+10 days`), in the own `events`
+  lists of the reedy shore, the swamp and still water (`content/locations/lake.json`); her trade table now gives the
+  white stuff the vendors want (shiny pebbles, fish scales, the Alchemist's vials, resin), as the owner asked on the
+  old review item. Tests in `test/events.test.js` (the two words; she is drawn at those three spots only, never in a
+  location's or the town's list; the trade, the tales in order to the last line, the wait either way); the meter test
+  and the frog's browser check moved off her spots (the frog's to the rocky shore). A browser check
+  (`npm run verify junk`) starts her from the bench: her face and name ("the Ragpicker"), the owner's words, the
+  trade and the first tale.
 - **8.22** The owner's answers on 8.18 and 8.21 (2026-11-29, D197). Three new event words (`docs/events.md`,
   `tools/event-text.mjs`): **`needs: caught epic 1`**, fish caught of exactly a rarity, read from a new
   `book.rarities` (rarity -> how many caught), counted in `catchFish` and moved along when the Bender bends a fish;

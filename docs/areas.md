@@ -94,6 +94,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - D189 The creator, after the owner's first go on a phone
 - D193 Goblin gear rolls as the line goes out _(refined by D195)_
 - D196 The owner's answers on 8.19
+- D200 The junk collector
 
 ## The cast, the bite and the catch
 
@@ -581,12 +582,14 @@ Locations and spots, the map, events and their words, the town and its people, t
 - D166 Each spot that shows sky has a compass facing, and every spot sees the same 60° of it
 - D171 The open water is the default scene, for testing the sky in each spot's facing
 - D172 The stew's cooking and the inn's good morning are taken back; the stew's buff stands still in town and asleep instead
+- D180 The junk collector and the scrap dealer are two people
 - D187 Faces from parts, and town figures from a 3D stand-in fitted to the painting _(refined by D190, D191)_
 - D192 An event's choice may roll a die _(refined by D195)_
 - D194 Hotspots: point and click inside a view _(refined by D196)_
 - D195 The owner's answers on 8.17's events and goblin gear _(refined by D196)_
 - D196 The owner's answers on 8.19
 - D199 Chatter
+- D200 The junk collector
 
 ## People: faces and names
 
@@ -622,6 +625,7 @@ How people look and what they are called: the parts and colours of a face, portr
 - D189 The creator, after the owner's first go on a phone
 - D190 Faces are drawn 1.25 times bigger
 - D191 Faces are shaded on the lower left
+- D200 The junk collector
 
 ## The page: layout, UI and text
 

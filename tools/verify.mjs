@@ -1704,9 +1704,10 @@ await check('slot list with a mouse: a click opens it, a click equips (D164)', D
 await check('events: the frog, from the event meter', PHONE, '?dev&seed=1&wait=600', async (page, tap) => {
   await openBench(page);
   await page.selectOption('#dev-class', 'rogue-fisher');
-  // The still water draws only from the Lake's list, the frog: the reedy shore has its own escaped prisoner (8.18).
+  // The rocky shore draws only from the Lake's list, the frog: the reedy shore has its own escaped prisoner (8.18),
+  // and the reedy shore, the swamp and still water the junk collector (8.12).
   await page.selectOption('#dev-location', 'lake');
-  await page.selectOption('#dev-spot', 'still-water');
+  await page.selectOption('#dev-spot', 'rocky-shore');
   await page.waitForTimeout(300);
   await page.click('text=Fill the meter');
   await closePane(page);
@@ -1746,6 +1747,24 @@ await check('events: a fighter only sees two choices, and a quick tap picks noth
   await page.waitForTimeout(450);
   await page.click('text=Thank you, frog');
   report('events: Thank you, frog closes it', !(await page.isVisible('#event')));
+});
+
+await check('events: the junk collector, her face, her junk and her first tale (8.12)', PHONE, '?dev&seed=1', async (page) => {
+  await openBench(page);
+  await page.selectOption('#dev-event', 'junk-collector');
+  await page.click('#devBench >> text=Start');
+  await page.waitForSelector('#event[open]', { timeout: 2000 });
+  const who = await page.evaluate(() => ({ text: document.querySelector('#eventWho')?.textContent ?? '', width: document.querySelector('#eventArt canvas')?.getAttribute('width') }));
+  report("events: the junk collector's face and name", / the Ragpicker°?$/.test(who.text) && who.width === '64', JSON.stringify(who));
+  report("events: her first words are the owner's", ((await page.textContent('#eventText')) ?? '').includes('Only a fool would fish in these waters!'));
+  await page.screenshot({ path: 'dist/verify/event-junk-collector.png' });
+  await page.waitForTimeout(450);
+  await page.click('text=Hand over your junk');
+  await page.waitForFunction(() => (document.querySelector('#eventText')?.textContent ?? '').includes('no bottom'), null, { timeout: 2000 }).catch(() => {});
+  report('events: a trade, then her first tale about the lake', ((await page.textContent('#eventText')) ?? '').includes('this lake has no bottom'));
+  await page.waitForTimeout(450);
+  await page.click('text=Thank her');
+  report('events: Thank her closes it', !(await page.isVisible('#event')));
 });
 
 // The scene's modules, taken one by one in the page (the code review's batch B):

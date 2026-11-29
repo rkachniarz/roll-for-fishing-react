@@ -85,6 +85,7 @@ export const EVENT_DICE = {
   d20: (d) => d.roll20(),
   d100: (d) => d.roll100(),
   '2d6': (d) => d.roll2d6(),
+  '4d10': (d) => d.roll4d10(),
 };
 
 /** The meter fires above this (the prototype's number, R10.2). */
@@ -143,6 +144,11 @@ export function meets(state, need) {
     case 'timer-done': {
       const timer = timerHere(state, need.name);
       return Boolean(timer) && timerDone(state, /** @type {Timer} */ (timer)) === (need.kind === 'timer-done');
+    }
+    case 'no-timer': {
+      // Not running (8.12, D200): never set, cleared, or run out. A visitor away for a rolled time.
+      const timer = timerHere(state, need.name);
+      return !timer || timerDone(state, timer);
     }
     case 'vendor':
       return vendorStatus(state, need.id) === need.status;

@@ -62,6 +62,7 @@ export const NEEDS = {
   weekday: 'weekday mon | tue | wed | thu | fri | sat | sun: the day of the week (R17.6)',
   timer: 'timer <name>: the timer (timer:) is running (8.17)',
   'timer-done': 'timer-done <name>: the timer was set and has run out (8.17)',
+  'no-timer': 'no-timer <name>: the timer is not running: never set, cleared, or run out (8.12)',
 };
 
 /** Fish rarities, lowest first, as src/engine/fish.js has them (a test checks the two agree). */
@@ -72,7 +73,7 @@ export const RARITY_WORDS = ['poor', 'common', 'uncommon', 'rare', 'epic', 'lege
  * dice in src/dice.js (D5); src/engine/events.js maps the word to its function, and a test checks
  * the two lists agree. A new die here is a new function there first.
  */
-export const DIE_WORDS = ['d4', 'd6', 'd12', 'd14', 'd20', 'd100', '2d6'];
+export const DIE_WORDS = ['d4', 'd6', 'd12', 'd14', 'd20', 'd100', '2d6', '4d10'];
 
 /** What `needs: vendor` can say of a vendor (src/engine/schedule.js). */
 export const VENDOR_STATES = ['open', 'asleep', 'away', 'closed'];
@@ -141,7 +142,7 @@ const INT = /^-?\d+$/;
  *   | { kind: 'location' | 'spot', id: string }
  *   | { kind: 'count', name: string, min: number | null, max: number | null, than?: string }
  *   | { kind: 'fish', species: string | null, rarity?: string, count: number }
- *   | { kind: 'set', set: string, count: number | 'all' } | { kind: 'timer' | 'timer-done', name: string }
+ *   | { kind: 'set', set: string, count: number | 'all' } | { kind: 'timer' | 'timer-done' | 'no-timer', name: string }
  *   | { kind: 'vendor', id: string, status: string } | { kind: 'perk', id: string } | { kind: 'weekday', day: number }} Need
  * @typedef {{ name: string, to: number | string }} Tally  A hand-in counted up to a number or another counter (8.22).
  * @typedef {{ kind: 'luck' | 'xp', add: number } | { kind: 'item', id: string, add: number, tally?: Tally }
@@ -206,6 +207,7 @@ function parseNeed(words) {
       return { kind: word, name: args[0] };
     case 'timer':
     case 'timer-done':
+    case 'no-timer':
       if (args.length !== 1 || !ID.test(args[0])) return `"${word}" takes one timer name`;
       return { kind: word, name: args[0] };
     case 'time':
