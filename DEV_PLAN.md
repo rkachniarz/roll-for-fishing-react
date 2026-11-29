@@ -15,6 +15,13 @@ a plain generic sentence, a stand-in rule. A town of placeholder squares is bett
 listed under the creative task that will replace it, so nothing is forgotten; a placeholder that fits no task gets a
 new one.
 
+**Resume here (2026-11-29, written as the session hit its usage limit):** 8.17–8.21 are built and committed. 8.22 was
+being built by a subagent when the session stopped, so its work may sit half-done and uncommitted in the working tree:
+run `git status` and `npm run check`; finish 8.22 from its task text (or `git checkout .` and start it over), commit,
+then build 8.20 (the Guild and the sewers, with the owner's reference picture). One fresh Opus subagent per task; the
+main session reruns `npm run check` and commits after each. Nothing is pushed yet: push only when the owner asks.
+The owner likes every question as multiple choice; open REVIEW.md items get asked that way between tasks.
+
 **Where things stand (2026-11-29):** Phases 1 to 7, 10 and 12 are done, and so are the testers' fixes (T.1–T.4);
 Phases 8, 9 and 11 have a few tasks each still open, listed below. Since Phase 12: the open water as the
 default scene (D171), three skies on the art sheet only (the special sky, the blood moon, the green sun, D173–D175),
