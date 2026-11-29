@@ -25,6 +25,10 @@
 // at, and goes when the player is anywhere else (`tendTimers`, on arriving and
 // after every cast).
 //
+// A choice that hands things in by tally (`lose: fish epic tally bird-epic to
+// bird-order`, 8.22) takes only what the counter still lacks and counts it in;
+// it is shown only while one of its tallies would take something (`choiceOpen`).
+//
 // Trap: Unit tests, the sim and `tools/verify.mjs` take an event's *last* choice, since a first
 // choice may be a trip to town; a new game opens with the welcome, which the checks pass with
 // `passWelcome`.
@@ -115,13 +119,16 @@ export function meets(state, need) {
     case 'time':
       return clock(state.time).partOfDay === need.part;
     case 'caught':
-      return (state.book.fish[need.fish]?.caught ?? 0) >= need.count;
+      // Of a rarity (8.22): the book's count of fish of exactly that rarity.
+      if (need.rarity) return (state.book.rarities?.[need.rarity] ?? 0) >= need.count;
+      return (state.book.fish[/** @type {string} */ (need.fish)]?.caught ?? 0) >= need.count;
     case 'weather': {
       const now = state.weather[/** @type {'temperature' | 'wind' | 'clouds' | 'precipitation'} */ (need.level)];
       return (need.min === null || now >= need.min) && (need.max === null || now <= need.max);
     }
     case 'count': {
-      const now = counter(state, need.name);
+      // Against another counter (8.22): how far the one is above the other.
+      const now = counter(state, need.name) - (need.than ? counter(state, need.than) : 0);
       return (need.min === null || now >= need.min) && (need.max === null || now <= need.max);
     }
     case 'set': {
@@ -268,10 +275,40 @@ export function openSlide(state) {
     ...(event.face ? { face: event.face } : {}),
     text: textNow(state, slide.text),
     choices: slide.choices
-      .map((/** @type {Choice} */ c, /** @type {number} */ index) => ({ index, text: textNow(state, c.text), ok: meetsAll(state, c.needs) }))
+      .map((/** @type {Choice} */ c, /** @type {number} */ index) => ({ index, text: textNow(state, c.text), ok: choiceOpen(state, c) }))
       .filter((/** @type {{ ok: boolean }} */ c) => c.ok)
       .map(({ index, text }) => ({ index, text })),
   };
+}
+
+/**
+ * Can the player take this choice now? Its needs met, and, if it hands
+ * things in by tally (8.22), at least one of its tallies would take
+ * something: a hand-in with nothing to hand in isn't offered.
+ * @param {GameState} state
+ * @param {Choice} choice
+ */
+export function choiceOpen(state, choice) {
+  if (!meetsAll(state, choice.needs)) return false;
+  const tallies = choice.effects.filter((e) => (e.kind === 'item' || e.kind === 'fish') && e.tally);
+  return !tallies.length || tallies.some((e) => tallyTakes(state, /** @type {any} */ (e)) > 0);
+}
+
+/**
+ * How many a tally would hand in now (8.22): as many as the counter still
+ * lacks of its target, and as many as there are.
+ * @param {GameState} state
+ * @param {{ kind: 'item', id: string, tally: import('../../tools/event-text.mjs').Tally }
+ *   | { kind: 'fish', which: string, species: string | null, rarity?: string, tally: import('../../tools/event-text.mjs').Tally }} effect
+ */
+function tallyTakes(state, effect) {
+  const target = typeof effect.tally.to === 'number' ? effect.tally.to : counter(state, effect.tally.to);
+  const room = Math.max(0, target - counter(state, effect.tally.name));
+  const have =
+    effect.kind === 'item'
+      ? countInBags(state, effect.id)
+      : state.bucket.filter((b) => (effect.which !== 'species' || b.fish.species === effect.species) && (effect.which !== 'rarity' || ofRarity(b.fish, effect.rarity))).reduce((n, b) => n + b.count, 0);
+  return Math.min(room, have);
 }
 
 /**
@@ -437,7 +474,7 @@ export function choose(state, index) {
   const event = content.events[state.event.id];
   /** @type {Choice | undefined} */
   const choice = event?.slides[state.event.slide]?.choices[index];
-  if (!choice || !meetsAll(state, choice.needs)) return { state, events: [] };
+  if (!choice || !choiceOpen(state, choice)) return { state, events: [] };
 
   const next = structuredClone(state);
   const levelBefore = levelFor(next.character.xp);
@@ -509,7 +546,9 @@ function applyEffect(state, effect, dice) {
         state.found[effect.id] = (state.found[effect.id] ?? 0) + effect.add;
         return [{ type: 'event-gained', item: effect.id, count: effect.add }];
       }
-      const lost = takeFromBags(state, effect.id, -effect.add);
+      // A tally (8.22): only what the counter still lacks, counted into it.
+      const lost = takeFromBags(state, effect.id, effect.tally ? tallyTakes(state, /** @type {any} */ (effect)) : -effect.add);
+      if (effect.tally) state.flags[effect.tally.name] = counter(state, effect.tally.name) + lost;
       return lost > 0 ? [{ type: 'event-lost', item: effect.id, count: lost }] : [];
     }
     case 'flag':
@@ -534,8 +573,15 @@ function applyEffect(state, effect, dice) {
     case 'count':
       state.flags[effect.name] = counter(state, effect.name) + effect.add;
       return [];
-    case 'fish':
+    case 'fish': {
+      if (effect.tally) {
+        // A tally (8.22): only what the counter still lacks, counted into it.
+        const taken = takeFish(state, { ...effect, count: tallyTakes(state, /** @type {any} */ (effect)) }, dice.events);
+        state.flags[effect.tally.name] = counter(state, effect.tally.name) + taken.reduce((n, t) => n + t.count, 0);
+        return taken.map(({ fish, count }) => ({ type: 'event-lost-fish', fish, count }));
+      }
       return takeFish(state, effect, dice.events).map(({ fish, count }) => ({ type: 'event-lost-fish', fish, count }));
+    }
     case 'go': {
       // Moved by an event (7.6): the surface features stay behind, as with travel.
       const loc = content.locations[effect.location];

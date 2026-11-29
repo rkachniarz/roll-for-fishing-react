@@ -12,8 +12,8 @@ import { PLACEHOLDERS, parseEvent, parseText } from '../tools/event-text.mjs';
 import { eventWords, sayEventText } from '../src/ui/event-words.js';
 import { buildContent, eventText } from '../tools/content.mjs';
 import { content } from '../src/generated/content.js';
-import { METER_FIRES, afterCast, arrive, canStart, choose, meets, openSlide, startEvent, textNow, uselessJunk } from '../src/engine/events.js';
-import { castLine, tick, travel } from '../src/engine/game.js';
+import { METER_FIRES, afterCast, arrive, canStart, choose, counter, meets, openSlide, startEvent, textNow, uselessJunk } from '../src/engine/events.js';
+import { castLine, catchFish, tick, travel } from '../src/engine/game.js';
 import { SAVE_VERSION, deserialize, newGame } from '../src/engine/state.js';
 import { createRng } from '../src/rng.js';
 import { diceFor } from '../src/dice.js';
@@ -1032,45 +1032,116 @@ const castOnce = (/** @type {GameState} */ s) => {
   return { state: next, events: afterCast(next, diceFor(createRng(next.book.casts)), { fill: 0 }) };
 };
 
-test('the mechanical bird: it comes at level 4, takes its order bit by bit, flies off, and brings goblin gear (8.18)', () => {
-  const square = (/** @type {number} */ xp) => {
-    const g = game();
-    return /** @type {GameState} */ ({ ...g, location: 'town', spot: 'square', character: { ...g.character, xp }, flags: { 'town-open': true, 'met-innkeeper': true } });
+test('the 8.22 words: fish caught of a rarity, a counter against another, and a hand-in by tally', () => {
+  const event = eventFrom(`---
+id: test-tally
+title: x
+once: false
+needs: caught epic 1
+---
+
+## a
+{#got} of {#order}
+
+- Hand it over -> a
+  lose: fish epic tally got to order
+  lose: bent-fork tally forks to 2
+- Done -> end
+  needs: count got order+
+- x -> end
+`);
+  assert.deepEqual(event.needs, [{ kind: 'caught', fish: null, rarity: 'epic', count: 1 }]);
+  assert.deepEqual(event.slides.a.choices[0].effects, [
+    { kind: 'fish', which: 'rarity', species: null, rarity: 'epic', count: 1, tally: { name: 'got', to: 'order' } },
+    { kind: 'item', id: 'bent-fork', add: -1, tally: { name: 'forks', to: 2 } },
+  ]);
+  assert.deepEqual(event.slides.a.choices[1].needs, [{ kind: 'count', name: 'got', min: 0, max: null, than: 'order' }]);
+  const bad = (/** @type {string} */ line) => parseEvent(`---\nid: x\ntitle: x\n---\n\n## a\nx\n\n- x -> end\n  ${line}\n`).errors.join(' ');
+  assert.match(bad('lose: 2 fish epic tally got to order'), /"tally" takes/, 'the tally sets the amount');
+  assert.match(bad('lose: rarest fish tally got to order'), /"tally" takes/);
+  assert.match(bad('lose: fish epic tally got order'), /"tally" takes/);
+  assert.match(bad('needs: caught epic'), /"caught" takes/);
+
+  // A counter against another: exactly, at least, at most.
+  const s0 = /** @type {GameState} */ ({ ...game(), flags: { a: 3, b: 3 } });
+  const vs = (/** @type {string} */ words, /** @type {Record<string, number>} */ flags) => {
+    const { event: e } = parseEvent(`---\nid: x\ntitle: x\nneeds: count ${words}\n---\n\n## a\nx\n\n- x -> end\n`);
+    return meets({ ...s0, flags }, /** @type {any} */ (e).needs[0]);
   };
-  const early = structuredClone(square(50));
-  assert.deepEqual(arrive(early), [], 'level 3: not yet');
-  let s = structuredClone(square(100));
+  assert.ok(vs('a b', { a: 3, b: 3 }) && !vs('a b', { a: 4, b: 3 }));
+  assert.ok(vs('a b+', { a: 4, b: 3 }) && !vs('a b+', { a: 2, b: 3 }));
+  assert.ok(vs('a b-', { a: 2, b: 3 }) && !vs('a b-', { a: 4, b: 3 }));
+  assert.ok(vs('a b+', {}), 'never set is 0 against 0');
+
+  // Fish caught of a rarity: the book counts each catch by its rarity, and a bent fish as it is now.
+  const g = game();
+  const caught = structuredClone(g);
+  catchFish(caught, /** @type {any} */ (fishOf('epic')), 10);
+  catchFish(caught, /** @type {any} */ (fishOf('rare')), 10);
+  assert.deepEqual(caught.book.rarities, { epic: 1, rare: 1 });
+
+  withEvent(event, () => {
+    assert.ok(!canStart({ ...g, book: { ...g.book, rarities: { rare: 3, legendary: 1 } } }, 'test-tally'), 'exactly epic');
+    let s = /** @type {GameState} */ ({ ...startEvent(g, 'test-tally'), bucket: [{ fish: fishOf('epic', 40), count: 1 }, { fish: fishOf('epic', 60), count: 2 }], bags: [{ id: 'bent-fork', count: 5 }], flags: { order: 2 } });
+    assert.deepEqual(choices(s), ['Hand it over', 'x'], 'not done yet');
+    s = choose(s, 0).state;
+    assert.equal(s.flags.got, 2, 'only up to the order');
+    assert.deepEqual(s.bucket, [{ fish: fishOf('epic', 60), count: 1 }], 'the least valuable first');
+    assert.equal(s.flags.forks, 2);
+    assert.deepEqual(s.bags, [{ id: 'bent-fork', count: 3 }]);
+    assert.deepEqual(choices(s), ['Done', 'x'], 'both tallies full: no hand-in');
+    // One tally with something to take is enough to offer it; the other takes nothing.
+    s = /** @type {GameState} */ ({ ...s, flags: { ...s.flags, order: 3 }, bucket: [] });
+    assert.deepEqual(choices(s), ['x'], 'nothing it still wants is there');
+    s = /** @type {GameState} */ ({ ...s, flags: { ...s.flags, forks: 1 } });
+    assert.deepEqual(choices(s), ['Hand it over', 'x']);
+    s = choose(s, 0).state;
+    assert.equal(s.flags.forks, 2);
+    assert.equal(s.flags.got, 2);
+  });
+});
+
+test('the mechanical bird: it comes after the first epic fish, takes its order in one hand-in, flies off, and brings goblin gear (8.18, 8.22)', () => {
+  const square = (/** @type {Record<string, number>} */ rarities) => {
+    const g = game();
+    return /** @type {GameState} */ ({ ...g, location: 'town', spot: 'square', book: { ...g.book, rarities }, flags: { 'town-open': true, 'met-innkeeper': true } });
+  };
+  assert.deepEqual(arrive(structuredClone(square({ rare: 9, legendary: 1 }))), [], 'no epic fish caught yet: not yet');
+  let s = structuredClone(square({ epic: 1 }));
   assert.deepEqual(arrive(s), [{ type: 'event-started', event: 'mechanical-bird' }]);
   assert.deepEqual(hotspotsHere(s).map((h) => h.id), ['fence'], 'not on the fence until the pop-up closes');
   s = choose(s, 0).state;
   assert.deepEqual(hotspotsHere(s).map((h) => h.id), ['fence', 'bird'], 'on the fence, after it, so it takes the tap');
-  assert.equal(s.flags['bird-epic-left'], 3);
-  assert.equal(s.flags['bird-cogs-left'], 3);
+  assert.equal(s.flags['bird-order'], 3);
 
-  // Tapped with nothing to give: only walking on.
+  // Tapped with nothing to give: only walking on. The tally counts up.
   let tap = tapHotspot(s, 'bird').state;
   assert.equal(tap.event?.id, 'the-bird');
   assert.deepEqual(choices(tap), ['Walk on']);
   assert.match(slideText(tap), /prospective customer/);
-  assert.match(slideText(tap), /Still wanted: 3 epic fish and 3 elven cogwheels/);
+  assert.match(slideText(tap), /The order so far: 0 of 3 epic fish, and 0 of 3 elven cogwheels/);
 
-  // Bit by bit: two epic fish and a cogwheel now (a legendary fish is no epic one)...
-  s = { ...choose(tap, 6).state, bucket: [{ fish: fishOf('epic'), count: 2 }, { fish: fishOf('legendary'), count: 1 }], bags: [...tap.bags, { id: 'elven-cogwheel', count: 1 }] };
+  // Some of it: two epic fish and a cogwheel, in one hand-in (a legendary fish is no epic one)...
+  s = { ...choose(tap, 5).state, bucket: [{ fish: fishOf('epic'), count: 2 }, { fish: fishOf('legendary'), count: 1 }], bags: [...tap.bags, { id: 'elven-cogwheel', count: 1 }] };
   tap = tapHotspot(s, 'bird').state;
-  tap = choose(tap, 0).state;
-  tap = choose(tap, 0).state;
-  assert.deepEqual(choices(tap), ['Hand over an elven cogwheel', 'Walk on'], 'no epic fish left to give');
-  tap = choose(tap, 1).state;
-  assert.match(slideText(tap), /Still wanted: 1 epic fish and 2 elven cogwheels/);
+  assert.deepEqual(choices(tap), ['Hand over what the bird still wants', 'Walk on']);
+  const handed = choose(tap, 0);
+  tap = handed.state;
+  assert.deepEqual(handed.events.map((e) => e.type), ['event-lost-fish', 'event-lost']);
+  assert.match(slideText(tap), /The order so far: 2 of 3 epic fish, and 1 of 3 elven cogwheels/);
   assert.deepEqual(tap.bucket, [{ fish: fishOf('legendary'), count: 1 }]);
-  // ...and the rest later.
-  s = { ...choose(tap, 6).state, bucket: [{ fish: fishOf('epic'), count: 1 }], bags: [...tap.bags, { id: 'elven-cogwheel', count: 2 }] };
-  tap = tapHotspot(s, 'bird').state;
-  tap = choose(choose(choose(tap, 0).state, 1).state, 1).state;
-  assert.deepEqual(choices(tap), ['That should be everything', 'Walk on']);
-  const away = choose(tap, 2).state;
+  assert.deepEqual(choices(tap), ['Walk on'], 'nothing left that it wants');
+  // ...and the rest later, never more than it still wants.
+  s = { ...choose(tap, 5).state, bucket: [{ fish: fishOf('epic'), count: 4 }], bags: [...tap.bags, { id: 'elven-cogwheel', count: 5 }] };
+  tap = choose(tapHotspot(s, 'bird').state, 0).state;
+  assert.match(slideText(tap), /3 of 3 epic fish, and 3 of 3 elven cogwheels/);
+  assert.deepEqual(tap.bucket, [{ fish: fishOf('epic'), count: 3 }], 'only the one epic fish it still wanted');
+  assert.equal(tap.bags.find((b) => b.id === 'elven-cogwheel')?.count, 3, 'only the two cogwheels it still wanted');
+  assert.deepEqual(choices(tap), ['That should be everything', 'Walk on'], 'no hand-in once the order is full');
+  const away = choose(tap, 1).state;
   assert.equal(away.event?.slide, 'away');
   assert.equal(away.flags['bird-orders'], 1);
+  assert.equal(counter(away, 'bird-epic'), 0, 'the tallies start again');
   assert.deepEqual(hotspotsHere(away).map((h) => h.id), ['fence'], 'flown off');
   const back = /** @type {number} */ (away.timers['bird-away'].time);
   const days = (back - away.time) / (24 * 60);
@@ -1085,33 +1156,55 @@ test('the mechanical bird: it comes at level 4, takes its order bit by bit, flie
   s = choose(s, 0).state;
   tap = tapHotspot(s, 'bird').state;
   assert.deepEqual(choices(tap), ['Take the bag', 'Walk on']);
-  const bag = choose(tap, 3);
+  const bag = choose(tap, 2);
   const gained = /** @type {any} */ (bag.events.find((e) => e.type === 'event-gained'));
   assert.ok(gained && content.tables['goblin-gear'].rewards.some((/** @type {{ id: string }} */ r) => r.id === gained.item), JSON.stringify(gained));
   assert.ok(content.items[gained.item].rolled, 'goblin gear rolls');
   s = choose(bag.state, 0).state;
   assert.deepEqual(hotspotsHere(s).map((h) => h.id), ['fence']);
 
-  // A year on, a bigger order, and better gear for it; the one after is bigger still.
+  // A year on, a bigger order, and better gear for it: 3, then 5, then 8 of each, and 8 from then on.
+  /** Fills the order on the fence, fetches the bag, takes it: the next order a year on, and the bag's events. */
+  const nextOrder = (/** @type {GameState} */ s) => {
+    let t = tapHotspot(s, 'bird').state;
+    t = { ...t, flags: { ...t.flags, 'bird-epic': t.flags['bird-order'], 'bird-cogs': t.flags['bird-order'] } };
+    t = choose(choose(t, 1).state, 0).state;
+    t = structuredClone({ ...t, time: /** @type {number} */ (t.timers['bird-away'].time) });
+    arrive(t);
+    t = choose(t, 0).state;
+    // The bag for the orders done: the second, third or fourth choice.
+    const got = choose(tapHotspot(t, 'bird').state, Math.min(counter(t, 'bird-orders'), 3) + 1);
+    t = structuredClone({ ...choose(got.state, 0).state, time: /** @type {number} */ (got.state.timers['bird-year'].time) });
+    assert.deepEqual(arrive(t), [{ type: 'event-started', event: 'mechanical-bird-again' }]);
+    return { state: choose(t, 0).state, got };
+  };
   const year = /** @type {number} */ (s.timers['bird-year'].time);
   assert.equal(year - s.time, 365 * 24 * 60);
   s = structuredClone({ ...s, time: year });
   assert.deepEqual(arrive(s), [{ type: 'event-started', event: 'mechanical-bird-again' }]);
   s = choose(s, 0).state;
-  assert.equal(s.flags['bird-epic-left'], 4);
+  assert.equal(s.flags['bird-order'], 5, 'the second order: five of each');
   tap = tapHotspot(s, 'bird').state;
   assert.match(slideText(tap), /Valued customer/);
-  s = { ...tap, flags: { ...tap.flags, 'bird-epic-left': 0, 'bird-cogs-left': 0 } };
-  s = choose(choose(s, 2).state, 0).state;
-  s = structuredClone({ ...s, time: /** @type {number} */ (s.timers['bird-away'].time) });
-  arrive(s);
-  s = choose(s, 0).state;
-  const second = choose(tapHotspot(s, 'bird').state, 4);
-  const better = /** @type {any} */ (second.events.find((e) => e.type === 'event-gained'));
+  assert.match(slideText(tap), /0 of 5 epic fish/);
+  const second = nextOrder(s);
+  const better = /** @type {any} */ (second.got.events.find((e) => e.type === 'event-gained'));
   assert.ok(better && content.tables['goblin-gear-2'].rewards.some((/** @type {{ id: string }} */ r) => r.id === better.item));
-  s = structuredClone({ ...choose(second.state, 0).state, time: /** @type {number} */ (second.state.timers['bird-year'].time) });
-  arrive(s);
-  assert.equal(choose(s, 0).state.flags['bird-epic-left'], 5, 'the third order: five of each');
+  assert.equal(second.state.flags['bird-order'], 8, 'the third order: eight of each');
+  const third = nextOrder(second.state);
+  const best = /** @type {any} */ (third.got.events.find((e) => e.type === 'event-gained'));
+  assert.ok(best && content.tables['goblin-gear-3'].rewards.some((/** @type {{ id: string }} */ r) => r.id === best.item));
+  assert.equal(third.state.flags['bird-order'], 8, 'and eight from then on');
+});
+
+test('the mechanical bird: an order under way in an older save keeps what was handed in (save version 31, 8.22)', () => {
+  const g = game();
+  const old = (/** @type {Record<string, any>} */ flags, timers = {}) => deserialize(JSON.stringify({ ...g, version: 30, flags, timers })).flags;
+  assert.deepEqual(old({ 'bird-on-fence': true, 'bird-epic-left': 1, 'bird-cogs-left': 3 }), { 'bird-on-fence': true, 'bird-order': 3, 'bird-epic': 2, 'bird-cogs': 0 });
+  assert.deepEqual(old({ 'bird-on-fence': true, 'bird-orders': 1, 'bird-epic-left': 0, 'bird-cogs-left': 4 }), { 'bird-on-fence': true, 'bird-orders': 1, 'bird-order': 5, 'bird-epic': 4, 'bird-cogs': 0 });
+  assert.equal(old({ 'bird-orders': 1, 'bird-epic-left': 0, 'bird-cogs-left': 0 }, { 'bird-away': { time: 9 } })['bird-order'], 3, 'the bag still to come grows it');
+  assert.equal(old({ 'bird-orders': 2, 'bird-epic-left': 1, 'bird-cogs-left': 1 }, { 'bird-year': { time: 9 } })['bird-order'], 8, 'the bag taken has');
+  assert.deepEqual(old({}), {}, 'no bird yet: nothing');
 });
 
 test('goblin gear: every piece rolls on a rod or a trinket, and no two roll alike (8.18)', () => {
@@ -1199,6 +1292,15 @@ test('the body in the bog: the Rogue hides, the Wizard teleports, the Fighter st
 
   const win = choose(startEvent(bog('fish-fighter', 20), 'body-in-the-bog'), 2).state;
   assert.equal(win.event?.slide, 'they-run');
+  // Standing your ground is no fight (8.22): anyone may, and a win reads by class.
+  assert.match(slideText(win), /a look that has sent pike/);
+  const rogue = choose(startEvent(bog('rogue-fisher', 20), 'body-in-the-bog'), 2).state;
+  assert.equal(rogue.event?.slide, 'they-run');
+  assert.match(slideText(rogue), /Your bog entirely/);
+  assert.doesNotMatch(slideText(rogue), /pike|footnote/);
+  const wizard = choose(startEvent(bog('fishing-wizard', 20), 'body-in-the-bog'), 2).state;
+  assert.match(slideText(wizard), /babbling/);
+  assert.doesNotMatch(slideText(wizard), /pike|knife/);
   const stayed = choose(win, 0).state;
   assert.equal(stayed.location, 'lake');
   assert.equal(stayed.spot, 'swamp');

@@ -686,7 +686,7 @@ function checkEvents(all, errors, warnings, root) {
       errors.push(`${where}: no location has a spot "${need.id}"`);
     }
     if (need.kind === 'item' && !all.items[need.id]) errors.push(`${where}: no item "${need.id}"`);
-    if (need.kind === 'caught' && !all.fish[need.fish]) errors.push(`${where}: no fish "${need.fish}"`);
+    if (need.kind === 'caught' && need.fish && !all.fish[need.fish]) errors.push(`${where}: no fish "${need.fish}"`);
     if (need.kind === 'set' && !all.sets?.[need.set]) errors.push(`${where}: no set "${need.set}"`);
     if (need.kind === 'fish' && need.species && !all.fish[need.species]) errors.push(`${where}: no fish "${need.species}"`);
     if (need.kind === 'weather' && need.level !== 'temperature') {
@@ -756,6 +756,13 @@ function checkEvents(all, errors, warnings, root) {
           if (!event) errors.push(`${where}: no event "${h.event}"`);
           else if (event.trigger !== 'tap') errors.push(`${where}: event "${h.event}" needs "trigger: tap" to be started by a hotspot`);
           else started(h.event, `${loc.id}/${h.id}`);
+        }
+        if (h.otherwise && !h.go) errors.push(`${where}: "otherwise" goes with "go": what a tap does while that spot isn't known`);
+        if (h.otherwise) {
+          const event = all.events[h.otherwise];
+          if (!event) errors.push(`${where}: no event "${h.otherwise}"`);
+          else if (event.trigger !== 'tap') errors.push(`${where}: event "${h.otherwise}" needs "trigger: tap" to be started by a hotspot`);
+          else started(h.otherwise, `${loc.id}/${h.id}`);
         }
         if (h.go && !(loc.spots ?? []).some((/** @type {{ id: string }} */ s) => s.id === h.go)) errors.push(`${where}: ${loc.id} has no spot "${h.go}"`);
         if (h.person && !all.people[h.person]) errors.push(`${where}: no content/people/${h.person}.json`);

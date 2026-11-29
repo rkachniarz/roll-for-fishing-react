@@ -49,8 +49,8 @@ export const NEEDS = {
   'no-flag': 'no-flag <name>: the flag is not set',
   season: 'season <season id>',
   time: 'time <part of day>: night, dawn, morning, noon, afternoon, sunset or evening',
-  caught: 'caught <fish id> <n>: at least n of that fish caught, ever (R4.2)',
-  count: 'count <name> <amount>: a counter (add:) is at that amount; 5 exactly, 5+ at least, 5- at most, 3..8 between (7.7)',
+  caught: 'caught <fish id | rarity> <n>: at least n of that fish, or of fish of exactly that rarity, caught, ever (R4.2, 8.22)',
+  count: 'count <name> <amount>: a counter (add:) is at that amount; 5 exactly, 5+ at least, 5- at most, 3..8 between, or another counter: bird-order, bird-order+, bird-order- (7.7, 8.22)',
   fish: 'fish [fish id | rarity] [n]: n fish (default 1) in the bucket, of that species, or of exactly that rarity, if given (7.8, 8.17, 8.19)',
   set: 'set <set id> <n> | all: n different pieces of the set (or all of them) in the bags (8.7)',
   temperature: 'temperature <amount>: the temperature now; 5 exactly, 5+ at least, 5- at most, 3..8 between',
@@ -103,7 +103,7 @@ export const PLACEHOLDERS = {
 /** Effect words (D84). `gain` and `lose` take an amount and what of. */
 export const EFFECTS = {
   gain: 'gain: [n] luck | xp | <item id> | table <table id>   (n defaults to 1; a table: one reward from a loot table, by weight, 8.17)',
-  lose: 'lose: [n] luck | <item id> | fish [fish id | rarity] | rarest fish | half fish | set <set id>   (fish from the bucket: the least valuable first, 7.8; half the bucket at random, 8.17; every piece of a set, 8.7)',
+  lose: 'lose: [n] luck | <item id> | fish [fish id | rarity] | rarest fish | half fish | set <set id>   (fish from the bucket: the least valuable first, 7.8; half the bucket at random, 8.17; every piece of a set, 8.7); an item or fish with "tally <counter> to <n | counter>" after it: only as many as the counter still lacks, counted into it (8.22)',
   set: 'set: <flag name>',
   clear: 'clear: <flag name>   (a counter or a timer too)',
   roll: 'roll: <die> [+ luck] [+ n] <target>+ else <slide id>: the choice goes to its arrow if the total reaches the target, else to that slide (8.17, D192)',
@@ -135,17 +135,18 @@ const INT = /^-?\d+$/;
  * @typedef {{ kind: 'class', id: string } | { kind: 'level' | 'luck', at: number }
  *   | { kind: 'item', id: string, count: number } | { kind: 'flag' | 'no-flag', name: string }
  *   | { kind: 'season', id: string } | { kind: 'time', part: string }
- *   | { kind: 'caught', fish: string, count: number }
+ *   | { kind: 'caught', fish: string | null, rarity?: string, count: number }
  *   | { kind: 'weather', level: string, min: number | null, max: number | null }
  *   | { kind: 'gender', gender: 'm' | 'f' }
  *   | { kind: 'location' | 'spot', id: string }
- *   | { kind: 'count', name: string, min: number | null, max: number | null }
+ *   | { kind: 'count', name: string, min: number | null, max: number | null, than?: string }
  *   | { kind: 'fish', species: string | null, rarity?: string, count: number }
  *   | { kind: 'set', set: string, count: number | 'all' } | { kind: 'timer' | 'timer-done', name: string }
  *   | { kind: 'vendor', id: string, status: string } | { kind: 'perk', id: string } | { kind: 'weekday', day: number }} Need
- * @typedef {{ kind: 'luck' | 'xp', add: number } | { kind: 'item', id: string, add: number }
+ * @typedef {{ name: string, to: number | string }} Tally  A hand-in counted up to a number or another counter (8.22).
+ * @typedef {{ kind: 'luck' | 'xp', add: number } | { kind: 'item', id: string, add: number, tally?: Tally }
  *   | { kind: 'flag', name: string, set: boolean } | { kind: 'count', name: string, add: number }
- *   | { kind: 'fish', which: 'any' | 'species' | 'rarest' | 'rarity' | 'half', species: string | null, rarity?: string, count: number }
+ *   | { kind: 'fish', which: 'any' | 'species' | 'rarest' | 'rarity' | 'half', species: string | null, rarity?: string, count: number, tally?: Tally }
  *   | { kind: 'go', location: string, spot: string | null } | { kind: 'lock', set: boolean }
  *   | { kind: 'trade', what: 'junk', table: string }
  *   | { kind: 'learn', what: 'spot' | 'fish' | 'item', location: string, id: string }
@@ -212,12 +213,18 @@ function parseNeed(words) {
       return { kind: 'time', part: args[0] };
     case 'caught': {
       const count = n(args[1]);
-      if (args.length !== 2 || Number.isNaN(count) || count < 1) return '"caught" takes a fish id and a count';
+      if (args.length !== 2 || Number.isNaN(count) || count < 1) return '"caught" takes a fish id or a rarity, and a count: caught northern-pike 10, caught epic 1';
+      // Of exactly that rarity (8.22, as `fish epic`, D195), counted in the book's rarities.
+      if (RARITY_WORDS.includes(args[0])) return { kind: 'caught', fish: null, rarity: args[0], count };
       return { kind: 'caught', fish: args[0], count };
     }
     case 'count': {
       const range = args.length === 2 ? parseAmount(args[1]) : null;
-      if (!range || !ID.test(args[0])) return '"count" takes a counter name and an amount: count cat-trust 5+';
+      // Against another counter (8.22): its name, with + for at least or - for at most; min and max
+      // are then what the one counter may be above the other.
+      const than = args.length === 2 && !range ? /^([a-z][a-z0-9]*(?:-[a-z0-9]+)*)([+-]?)$/.exec(args[1]) : null;
+      if ((!range && !than) || !ID.test(args[0])) return '"count" takes a counter name and an amount, or another counter: count cat-trust 5+, count bird-epic bird-order+';
+      if (than) return { kind: 'count', name: args[0], min: than[2] === '-' ? null : 0, max: than[2] === '+' ? null : 0, than: than[1] };
       return { kind: 'count', name: args[0], ...range };
     }
     case 'set': {
@@ -398,6 +405,18 @@ function parseEffect(verb, words) {
     return { kind: 'trade', what: 'junk', table: args[1] };
   }
   if (!words.trim()) return verb === 'set' || verb === 'clear' ? `"${verb}" needs a flag name` : `"${verb}" needs something to ${verb}: an item id, luck or xp`;
+  // A hand-in counted up to an order (8.22): lose: fish epic tally bird-epic to bird-order.
+  const at = args.indexOf('tally');
+  if (verb === 'lose' && at >= 0) {
+    const [name, to, target, ...rest] = args.slice(at + 1);
+    const wrong = '"tally" takes a counter, "to" and a number or another counter, after an item or fish and no amount: lose: fish epic tally bird-epic to bird-order';
+    if (!name || !ID.test(name) || to !== 'to' || !target || rest.length || INT.test(args[0])) return wrong;
+    if (!INT.test(target) && !/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(target)) return wrong;
+    const what = parseEffect(verb, args.slice(0, at).join(' '));
+    if (typeof what === 'string') return what;
+    if (!(what.kind === 'item' || (what.kind === 'fish' && what.which !== 'rarest' && what.which !== 'half'))) return wrong;
+    return { ...what, tally: { name, to: INT.test(target) ? Number(target) : target } };
+  }
   if (verb === 'set' || verb === 'clear') {
     if (args.length !== 1 || !args[0]) return `"${verb}" takes one flag name`;
     return { kind: 'flag', name: args[0], set: verb === 'set' };

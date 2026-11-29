@@ -10608,6 +10608,7 @@ export const content = {
               "shape": "stairs",
               "colour": "#5e4028",
               "go": "room",
+              "otherwise": "inn-stairs",
               "placeholder": true,
               "needs": []
             },
@@ -17173,7 +17174,35 @@ export const content = {
         },
         "they-run": {
           "text": [
-            "event.body-in-the-bog.they-run.text"
+            {
+              "needs": [
+                {
+                  "kind": "class",
+                  "id": "fish-fighter"
+                }
+              ],
+              "text": "event.body-in-the-bog.they-run.text.0"
+            },
+            "event.body-in-the-bog.they-run.text.1",
+            {
+              "needs": [
+                {
+                  "kind": "class",
+                  "id": "rogue-fisher"
+                }
+              ],
+              "text": "event.body-in-the-bog.they-run.text.2"
+            },
+            "event.body-in-the-bog.they-run.text.3",
+            {
+              "needs": [
+                {
+                  "kind": "class",
+                  "id": "fishing-wizard"
+                }
+              ],
+              "text": "event.body-in-the-bog.they-run.text.4"
+            }
           ],
           "choices": [
             {
@@ -17456,6 +17485,43 @@ export const content = {
       "placeholder": true,
       "retired": true
     },
+    "inn-stairs": {
+      "id": "inn-stairs",
+      "title": [
+        "event.inn-stairs.title"
+      ],
+      "once": false,
+      "trigger": "tap",
+      "needs": [
+        {
+          "kind": "location",
+          "id": "town"
+        },
+        {
+          "kind": "spot",
+          "id": "inn"
+        }
+      ],
+      "first": "start",
+      "slides": {
+        "start": {
+          "text": [
+            "event.inn-stairs.start.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.inn-stairs.start.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        }
+      },
+      "placeholder": true
+    },
     "innkeeper-first": {
       "id": "innkeeper-first",
       "title": [
@@ -17666,16 +17732,6 @@ export const content = {
                   "kind": "flag",
                   "name": "bird-on-fence",
                   "set": true
-                },
-                {
-                  "kind": "count",
-                  "name": "bird-epic-left",
-                  "add": 4
-                },
-                {
-                  "kind": "count",
-                  "name": "bird-cogs-left",
-                  "add": 4
                 }
               ]
             }
@@ -17701,8 +17757,10 @@ export const content = {
           "id": "square"
         },
         {
-          "kind": "level",
-          "at": 4
+          "kind": "caught",
+          "fish": null,
+          "rarity": "epic",
+          "count": 1
         },
         {
           "kind": "no-flag",
@@ -17730,12 +17788,7 @@ export const content = {
                 },
                 {
                   "kind": "count",
-                  "name": "bird-epic-left",
-                  "add": 3
-                },
-                {
-                  "kind": "count",
-                  "name": "bird-cogs-left",
+                  "name": "bird-order",
                   "add": 3
                 }
               ]
@@ -18326,18 +18379,6 @@ export const content = {
                 {
                   "kind": "no-flag",
                   "name": "bird-back"
-                },
-                {
-                  "kind": "count",
-                  "name": "bird-epic-left",
-                  "min": 1,
-                  "max": null
-                },
-                {
-                  "kind": "fish",
-                  "species": null,
-                  "rarity": "epic",
-                  "count": 1
                 }
               ],
               "effects": [
@@ -18346,53 +18387,26 @@ export const content = {
                   "which": "rarity",
                   "species": null,
                   "rarity": "epic",
-                  "count": 1
+                  "count": 1,
+                  "tally": {
+                    "name": "bird-epic",
+                    "to": "bird-order"
+                  }
                 },
                 {
-                  "kind": "count",
-                  "name": "bird-epic-left",
-                  "add": -1
+                  "kind": "item",
+                  "id": "elven-cogwheel",
+                  "add": -1,
+                  "tally": {
+                    "name": "bird-cogs",
+                    "to": "bird-order"
+                  }
                 }
               ]
             },
             {
               "text": [
                 "event.the-bird.start.1"
-              ],
-              "to": "start",
-              "needs": [
-                {
-                  "kind": "no-flag",
-                  "name": "bird-back"
-                },
-                {
-                  "kind": "count",
-                  "name": "bird-cogs-left",
-                  "min": 1,
-                  "max": null
-                },
-                {
-                  "kind": "item",
-                  "id": "elven-cogwheel",
-                  "count": 1
-                }
-              ],
-              "effects": [
-                {
-                  "kind": "item",
-                  "id": "elven-cogwheel",
-                  "add": -1
-                },
-                {
-                  "kind": "count",
-                  "name": "bird-cogs-left",
-                  "add": -1
-                }
-              ]
-            },
-            {
-              "text": [
-                "event.the-bird.start.2"
               ],
               "to": "away",
               "needs": [
@@ -18402,18 +18416,30 @@ export const content = {
                 },
                 {
                   "kind": "count",
-                  "name": "bird-epic-left",
-                  "min": null,
-                  "max": 0
+                  "name": "bird-epic",
+                  "min": 0,
+                  "max": null,
+                  "than": "bird-order"
                 },
                 {
                   "kind": "count",
-                  "name": "bird-cogs-left",
-                  "min": null,
-                  "max": 0
+                  "name": "bird-cogs",
+                  "min": 0,
+                  "max": null,
+                  "than": "bird-order"
                 }
               ],
               "effects": [
+                {
+                  "kind": "flag",
+                  "name": "bird-epic",
+                  "set": false
+                },
+                {
+                  "kind": "flag",
+                  "name": "bird-cogs",
+                  "set": false
+                },
                 {
                   "kind": "flag",
                   "name": "bird-on-fence",
@@ -18436,7 +18462,7 @@ export const content = {
             },
             {
               "text": [
-                "event.the-bird.start.3"
+                "event.the-bird.start.2"
               ],
               "to": "bag",
               "needs": [
@@ -18473,12 +18499,17 @@ export const content = {
                   "add": 365,
                   "unit": "days",
                   "here": false
+                },
+                {
+                  "kind": "count",
+                  "name": "bird-order",
+                  "add": 2
                 }
               ]
             },
             {
               "text": [
-                "event.the-bird.start.4"
+                "event.the-bird.start.3"
               ],
               "to": "bag",
               "needs": [
@@ -18518,19 +18549,14 @@ export const content = {
                 },
                 {
                   "kind": "count",
-                  "name": "bird-epic-left",
-                  "add": 1
-                },
-                {
-                  "kind": "count",
-                  "name": "bird-cogs-left",
-                  "add": 1
+                  "name": "bird-order",
+                  "add": 3
                 }
               ]
             },
             {
               "text": [
-                "event.the-bird.start.5"
+                "event.the-bird.start.4"
               ],
               "to": "bag",
               "needs": [
@@ -18567,22 +18593,12 @@ export const content = {
                   "add": 365,
                   "unit": "days",
                   "here": false
-                },
-                {
-                  "kind": "count",
-                  "name": "bird-epic-left",
-                  "add": 1
-                },
-                {
-                  "kind": "count",
-                  "name": "bird-cogs-left",
-                  "add": 1
                 }
               ]
             },
             {
               "text": [
-                "event.the-bird.start.6"
+                "event.the-bird.start.5"
               ],
               "to": "end",
               "needs": [],
@@ -20623,7 +20639,11 @@ export const strings = {
     "event.body-in-the-bog.hidden.0": "Make for town",
     "event.body-in-the-bog.teleported.text": "A word, a twist of the air, and the bog is gone. You stand in the town square, smelling faintly of marsh.",
     "event.body-in-the-bog.teleported.0": "Breathe",
-    "event.body-in-the-bog.they-run.text": "You square up to them. They look at you, then at each other, then drop the carpet in the mud and run, still humming.",
+    "event.body-in-the-bog.they-run.text.0": "You square your shoulders, plant your boots in the mud and give them a look that has sent pike diving for the bottom. They look at you, then at each other, then drop the carpet and run, still humming.",
+    "event.body-in-the-bog.they-run.text.1": " ",
+    "event.body-in-the-bog.they-run.text.2": "You don't move. You only smile, and turn a knife over in your fingers, slowly, the way someone who has done this before turns a knife. They glance at the carpet, then at you, and back away from both of them. \"Your bog, friend,\" says one. \"Your bog entirely.\"",
+    "event.body-in-the-bog.they-run.text.3": " ",
+    "event.body-in-the-bog.they-run.text.4": "You clear your throat and explain, at length and with footnotes, the preserving qualities of peat, the hydrology of bog water, and the precise number of witnesses that a song like theirs invites. Somewhere around the third footnote they drop the carpet and flee into the reeds, babbling about the hydrology.",
     "event.body-in-the-bog.they-run.0": "Let them go",
     "event.body-in-the-bog.you-run.text": "There are two of them, and one has a shovel. You run for town, and your bucket swings and spills the whole way.",
     "event.body-in-the-bog.you-run.0": "Keep running",
@@ -20648,6 +20668,9 @@ export const strings = {
     "event.inn-morning.start.text": "Morning light falls through the shutters. The innkeeper is stirring the great pot over the fire.\n\n\"Mornin'! Don't you go setting off on an empty stomach, now.\"",
     "event.inn-morning.start.0": "The perpetual stew",
     "event.inn-morning.start.1": "Leave",
+    "event.inn-stairs.title": "The stairs",
+    "event.inn-stairs.start.text": "You set a foot on the bottom stair. The rooms up there belong to the inn's guests, and as far as you know, none of them is yours. Not yet.",
+    "event.inn-stairs.start.0": "Step back down",
     "event.innkeeper-first.title": "The innkeeper",
     "event.innkeeper-first.start.text": "The inn is warm and smells of smoke and stew. You ask the innkeeper for a room for the night.\n\nThe innkeeper gives you an odd look. \"In case it slipped your mind, friend, you already gave me every coin you had, for a room here that's yours for good. Go on up whenever you like. And if you'd eat first, mind the rule of this house: give something to take something.\"",
     "event.innkeeper-first.start.0": "Give something to take something?",
@@ -20706,14 +20729,13 @@ export const strings = {
     "event.the-bird.start.text.5": " ",
     "event.the-bird.start.text.6": "\"Valued customer. Our records show continued business between us. A new order follows. Kindly donate materials.\"",
     "event.the-bird.start.text.7": "\n\n",
-    "event.the-bird.start.text.8": "Still wanted: {#bird-epic-left} epic fish and {#bird-cogs-left} elven cogwheels.",
-    "event.the-bird.start.0": "Hand over an epic fish",
-    "event.the-bird.start.1": "Hand over an elven cogwheel",
-    "event.the-bird.start.2": "That should be everything",
+    "event.the-bird.start.text.8": "The order so far: {#bird-epic} of {#bird-order} epic fish, and {#bird-cogs} of {#bird-order} elven cogwheels.",
+    "event.the-bird.start.0": "Hand over what the bird still wants",
+    "event.the-bird.start.1": "That should be everything",
+    "event.the-bird.start.2": "Take the bag",
     "event.the-bird.start.3": "Take the bag",
     "event.the-bird.start.4": "Take the bag",
-    "event.the-bird.start.5": "Take the bag",
-    "event.the-bird.start.6": "Walk on",
+    "event.the-bird.start.5": "Walk on",
     "event.the-bird.away.text": "The bird stuffs it all into a hatch in its chest, which should not have held half of it.\n\n\"Order complete. Expect delivery.\"\n\nIts wings whirr, it lifts off the fence, and it is gone over the rooftops, ticking.",
     "event.the-bird.away.0": "Watch it go",
     "event.the-bird.bag.text.0": "The bird lets go of the bag, gives one last tick, and flies off over the rooftops.\n\n",
@@ -20817,7 +20839,11 @@ export const placeholderKeys = [
   "event.body-in-the-bog.teleported.0",
   "event.body-in-the-bog.teleported.text",
   "event.body-in-the-bog.they-run.0",
-  "event.body-in-the-bog.they-run.text",
+  "event.body-in-the-bog.they-run.text.0",
+  "event.body-in-the-bog.they-run.text.1",
+  "event.body-in-the-bog.they-run.text.2",
+  "event.body-in-the-bog.they-run.text.3",
+  "event.body-in-the-bog.they-run.text.4",
   "event.body-in-the-bog.title",
   "event.body-in-the-bog.you-run.0",
   "event.body-in-the-bog.you-run.text",
@@ -20833,6 +20859,9 @@ export const placeholderKeys = [
   "event.inn-morning.start.1",
   "event.inn-morning.start.text",
   "event.inn-morning.title",
+  "event.inn-stairs.start.0",
+  "event.inn-stairs.start.text",
+  "event.inn-stairs.title",
   "event.innkeeper-first.money.0",
   "event.innkeeper-first.money.1",
   "event.innkeeper-first.money.text",
@@ -20893,7 +20922,6 @@ export const placeholderKeys = [
   "event.the-bird.start.3",
   "event.the-bird.start.4",
   "event.the-bird.start.5",
-  "event.the-bird.start.6",
   "event.the-bird.start.text.0",
   "event.the-bird.start.text.0.else",
   "event.the-bird.start.text.1",

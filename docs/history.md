@@ -394,6 +394,26 @@ How it works is D96.
   The log gets a line per piece as the line goes out and tooltips list the rolled parts, all text marked
   `PLACEHOLDER_UI`. `npm run sim` unchanged (no item has `rolled` yet). Tests in `test/gear.test.js`, one per effect
   with a fixture item, and in `test/dice.test.js` and `test/content.test.js`.
+- **8.22** The owner's answers on 8.18 and 8.21 (2026-11-29, D197). Three new event words (`docs/events.md`,
+  `tools/event-text.mjs`): **`needs: caught epic 1`**, fish caught of exactly a rarity, read from a new
+  `book.rarities` (rarity -> how many caught), counted in `catchFish` and moved along when the Bender bends a fish;
+  **`needs: count a b+`**, a counter against another (exactly, `+` at least, `-` at most; held as `than` with
+  `min`/`max` as the difference); and **`lose: … tally <counter> to <n | counter>`** on an item or fish, a hand-in
+  that takes only what the counter still lacks and counts it in. A choice with tallies shows only while one of them
+  would take something (`choiceOpen` in `src/engine/events.js`, used by `openSlide` and `choose`), which is what
+  lets one choice hand in two things without an "or" in `needs:`. **The mechanical bird** first comes on the next
+  arrival at the square after the first epic fish, in place of level 4. Its order counts up: `bird-epic` and
+  `bird-cogs` toward `bird-order`, "The order so far: 2 of 3 epic fish, and 1 of 3 elven cogwheels."; the two
+  hand-in choices became one, "Hand over what the bird still wants"; the bags grow the next order, 3 then 5 then 8,
+  and 8 from then on. Save version 31: `book.rarities` starts empty for an older save (the book never kept it, so an
+  epic fish caught before doesn't count), and an order under way keeps what was handed in (`birdTally` in
+  `src/engine/state.js`). **The bog:** standing your ground was already open to anyone; a win now reads by class in
+  `[class …: …]` text (the Fighter's look, the Rogue's knife, the Wizard's footnotes). **The inn's stairs are always
+  there:** a hotspot's new `otherwise` (an event a `go` hotspot starts while its spot isn't known; schema, content
+  check, `src/engine/hotspots.js`) starts `inn-stairs`, a placeholder line that the rooms aren't the player's yet.
+  Tests in `test/events.test.js` (the words, the tally's limits, the book by rarity, the bird's three orders, the
+  migration, the bog by class) and `test/town.test.js` (the stairs both ways); the browser's town walk already goes
+  up the stairs once the room is known, unchanged.
 - **8.21** The owner's answers on 8.19 (2026-11-29, D196). **Stairs in the inn:** a hotspot `stairs` beside the
   door (`go: room`), drawn as steps rising to the right (a new placeholder shape, `stairs`, in `src/scene/views.js`
   and the schema); the hearth and fire moved right to make room. A `go` hotspot to a spot the player doesn't know of

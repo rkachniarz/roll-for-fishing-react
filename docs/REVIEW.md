@@ -27,6 +27,21 @@ Items with no note are left alone.
 
 Newest first.
 
+## The owner's answers on 8.18 and 8.21 (2026-11-29, 8.22, D197)
+
+- **After 8, the bird's orders stay at 8 of each,** every year from the fourth order on. Fine, or should they keep
+  growing?
+- **The tally's line:** "The order so far: 2 of 3 epic fish, and 1 of 3 elven cogwheels." and the hand-in "Hand over
+  what the bird still wants". Once both are full, "That should be everything" is a second tap. All right, or should the
+  hand-in that fills the order send the bird off at once?
+- **An epic fish caught before this update doesn't count** for the bird's first coming: the book never counted fish
+  by rarity, so an older save starts from nothing and waits for the next one.
+- **The bog's three wins by class** (`content/events/body-in-the-bog.md`, placeholder): the Fighter's look that sends
+  pike diving, the Rogue's knife ("Your bog, friend. Your bog entirely."), the Wizard's footnotes on peat. Do they read
+  right?
+- **The stairs' line** before the room is the player's (`content/events/inn-stairs.md`, placeholder): a foot on the
+  bottom stair, "none of them is yours. Not yet."
+
 ## The owner's answers on 8.19 (2026-11-29, 8.21, D196)
 
 - **The d6 is a sharp cube with round pips,** in the desk die's ivory, a face 22 pixels across (a little smaller

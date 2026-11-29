@@ -145,7 +145,7 @@ test('night sends the player to town; arriving at the inn the first time, the in
   assert.equal(s.event?.id, 'your-room');
 });
 
-test("hotspots: the street's silent fence, the inn drawn inside, the innkeeper tapped to talk, the stairs (8.19, 8.21, D194)", () => {
+test("hotspots: the street's silent fence, the inn drawn inside, the innkeeper tapped to talk, the stairs (8.19, 8.21, 8.22, D194)", () => {
   const street = /** @type {GameState} */ ({ ...game(), location: 'town', spot: 'square', flags: { 'met-innkeeper': true } });
   assert.equal(insideHere(street), null);
   assert.deepEqual(hotspotsHere(street).map((h) => h.id), ['fence'], 'the fence, always there');
@@ -171,8 +171,12 @@ test("hotspots: the street's silent fence, the inn drawn inside, the innkeeper t
   assert.deepEqual(tapHotspot(inn, 'door'), { state: inn, events: [], go: 'square' }, 'the door walks out');
   assert.equal(tapHotspot(inn, 'bar').state, inn);
   assert.equal(tapHotspot(inn, 'fence').state, inn, "the street's hotspots aren't inside");
-  // The stairs up to the room (8.21), beside the door, once the player knows of the room.
-  assert.ok(!here.includes('stairs'), 'not before the room is known');
+  // The stairs up to the room (8.21), beside the door: always there (8.22); before the room is the player's, a
+  // line that it isn't theirs yet, and once they know of it, up they go.
+  assert.ok(here.includes('stairs'), 'there before the room is known');
+  const notYet = tapHotspot(inn, 'stairs');
+  assert.equal(notYet.state.event?.id, 'inn-stairs');
+  assert.equal(notYet.go, undefined);
   const knows = /** @type {GameState} */ ({ ...inn, known: { ...inn.known, 'town:spot:room': 'found' } });
   const stairs = /** @type {import('../src/engine/hotspots.js').Hotspot} */ (hotspotsHere(knows).find((h) => h.id === 'stairs'));
   assert.equal(hotspotAt(knows, { x: stairs.x + stairs.w - 2, y: stairs.y + stairs.h - 2 })?.id, 'stairs');

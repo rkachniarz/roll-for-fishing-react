@@ -4,12 +4,12 @@ title: A bird on the fence
 trigger: arrive
 needs: location town
 needs: spot square
-needs: level 4
+needs: caught epic 1
 needs: no-flag bird-on-fence
 placeholder: true
-# The bird's first coming (8.18, docs/ideas.md "Three events"): the first arrival at the square once the player is
-# level 4, a few days of fishing in ("a prospective customer has begun fishing in this lake"). Its order counts
-# down in bird-epic-left and bird-cogs-left; the-bird.md takes the hand-ins.
+# The bird's first coming (8.18, 8.22, docs/ideas.md "Three events"): the first arrival at the square after the
+# player's first epic fish, wherever it was caught; it "detects a potential customer". Its order counts up in
+# bird-epic and bird-cogs toward bird-order, the size of each (3 the first time); the-bird.md takes the hand-ins.
 ---
 
 ## start
@@ -17,5 +17,4 @@ A mechanical bird sits on the fence, ticking.
 
 - How odd -> end
   set: bird-on-fence
-  add: bird-epic-left 3
-  add: bird-cogs-left 3
+  add: bird-order 3

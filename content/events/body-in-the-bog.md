@@ -3,9 +3,11 @@ id: body-in-the-bog
 title: A song in the bog
 needs: flag town-open
 placeholder: true
-# The swamp's draw, once per game (8.18, docs/ideas.md "Three events"). Every way out but the Fighter's win ends in
-# town, so it waits until the town is open (nightfall.md sets town-open). Anyone may stand their ground, so the slide
-# has a choice with no requirement; the Rogue and the Wizard have their own ways out besides.
+# The swamp's draw, once per game (8.18, docs/ideas.md "Three events"). Every way out but standing firm and winning
+# ends in town, so it waits until the town is open (nightfall.md sets town-open). Standing your ground is no fight
+# (8.22): anyone may pick it, so the slide has a choice with no requirement, and a win reads by class: the Fighter
+# scares them off, the Rogue shows them who's boss, the Wizard talks them into the ground. The Rogue and the Wizard
+# have their own ways out besides.
 ---
 
 ## start
@@ -37,7 +39,14 @@ A word, a twist of the air, and the bog is gone. You stand in the town square, s
   go: town
 
 ## they-run
-You square up to them. They look at you, then at each other, then drop the carpet in the mud and run, still humming.
+[class fish-fighter: You square your shoulders, plant your boots in the mud and give them a look that has sent pike
+diving for the bottom. They look at you, then at each other, then drop the carpet and run, still humming.]
+[class rogue-fisher: You don't move. You only smile, and turn a knife over in your fingers, slowly, the way someone
+who has done this before turns a knife. They glance at the carpet, then at you, and back away from both of them.
+"Your bog, friend," says one. "Your bog entirely."]
+[class fishing-wizard: You clear your throat and explain, at length and with footnotes, the preserving qualities of
+peat, the hydrology of bog water, and the precise number of witnesses that a song like theirs invites. Somewhere
+around the third footnote they drop the carpet and flee into the reeds, babbling about the hydrology.]
 
 - Let them go -> end
 

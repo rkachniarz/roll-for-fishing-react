@@ -79,10 +79,12 @@ or a player could be stuck (`npm run content` warns about that).
 | `needs: season winter` | it is that season (`content/weather/`) |
 | `needs: time dawn` | night, dawn, morning, noon, afternoon, sunset or evening (the words on the HUD) |
 | `needs: caught northern-pike 10` | at least 10 northern pike caught, ever (the accomplishments book) |
+| `needs: caught epic 1` | at least 1 fish of exactly that rarity caught, ever, as `fish epic` counts them (8.22); a fish the Bender bends counts as the rarity it is now |
 | `needs: fish` / `needs: fish 3` / `needs: fish roach 3` | that many fish in the bucket (default 1), of that species if named |
 | `needs: fish epic 3` | that many fish of exactly that rarity: `poor`, `common`, `uncommon`, `rare`, `epic`, `legendary` (D195; a legendary fish is not an epic one) |
 | `needs: set old-lorebook 2` / `needs: set old-lorebook all` | that many different pieces of the set are in the bags, or every one |
 | `needs: count cat-trust 5+` | a counter (see `add:`) is at that amount: `5` exactly, `5+`, `5-`, `3..8`, as the weather |
+| `needs: count bird-epic bird-order+` | a counter against another (8.22): `bird-order` the same, `bird-order+` at least, `bird-order-` at most |
 | `needs: wind 3+` | the weather now: `temperature`, `wind`, `clouds` or `precipitation`, with an amount |
 | `needs: vendor alchemist open` | the vendor is in now; or `asleep`, `away` (off getting ingredients) or `closed` (not a day they work), R17.6 |
 | `needs: perk aquarium` | the player has taken the perk |
@@ -148,6 +150,7 @@ They are checked when the slide opens. If a condition shows nothing, the spaces 
 | `lose: rarest fish` / `lose: 2 rarest fish` | the rarest fish in the bucket, the biggest if there's a tie (the cat's theft) |
 | `lose: 3 fish epic` | that many fish of exactly that rarity, the least valuable first; the log says so |
 | `lose: half fish` | half the fish in the bucket, rounded up, each picked at random; the log says so |
+| `lose: fish epic tally bird-epic to bird-order` / `lose: elven-cogwheel tally bird-cogs to 3` | a hand-in toward an order (8.22): only as many as the counter still lacks of the number or other counter after `to`, as many as there are, and the counter goes up by as many as went; see below |
 | `gain: table goblin-gear` | one reward from a loot table, picked by weight (below); the log says so |
 | `roll: d20 + luck 14+ else run` | rolls a die: the choice goes to its arrow if the total reaches the target, else to the slide named (below) |
 | `timer: bird-away d6 days` / `timer: guard d6+3 casts while here` | starts a timer, see below; `clear: bird-away` stops it |
@@ -166,6 +169,26 @@ many as there are, up to the amount, so give the choice a `needs:` if it should 
 
 **Showing a counter:** write `{#cat-trust}` in the text, and it becomes the number: `The raid has {#raid-perch} of 25
 perch.`
+
+**Handing in toward an order: `tally`.** An order of so many of each (the mechanical bird's 3 epic fish and 3 elven
+cogwheels) is a counter per thing that counts up, and the order's size, a number or another counter. One choice can
+hand over everything still wanted, never more than the order needs:
+
+```
+The order so far: {#bird-epic} of {#bird-order} epic fish, and {#bird-cogs} of {#bird-order} elven cogwheels.
+
+- Hand over what the bird still wants -> start
+  lose: fish epic tally bird-epic to bird-order
+  lose: elven-cogwheel tally bird-cogs to bird-order
+- That should be everything -> away
+  needs: count bird-epic bird-order+
+  needs: count bird-cogs bird-order+
+```
+
+Each `tally` takes what the player has of it, up to what is still missing, and counts it in. A choice with tallies is
+**shown only while at least one of them would take something**, as if it had a need: with nothing the order still
+wants, it isn't offered, and once every tally is full it is gone. A tally goes after an item, or fish of a species, a
+rarity or any, with no amount before it (the tally sets the amount).
 
 **Trading junk:** only complete junk goes, the gray items (`"category": "junk"`). Anything used for something, a
 quest piece, an Alchemist's ingredient, a set's piece, is `"category": "stuff"`, in white, and stays (D112). The reward table is a
@@ -259,7 +282,8 @@ They are written in `content/locations/`: a location's `"hotspots"` are on its s
 | `person` | a person's id | A figure's townsperson in `content/people/`: their skin, hair and clothes (D187). |
 | `needs` | a list | Shown only while these are met, in the words above: `["flag bird-waiting"]`. Left out, always there. |
 | `event` | an event id | What a tap starts: an event with `trigger: tap`. |
-| `go` | a spot id | Where a tap walks to, a spot of the same location (the inn's door goes to the square, its stairs up to the room). Not shown while the player doesn't know of that spot. |
+| `go` | a spot id | Where a tap walks to, a spot of the same location (the inn's door goes to the square, its stairs up to the room). Not shown while the player doesn't know of that spot, unless it has `otherwise`. |
+| `otherwise` | an event id | With `go`: what a tap starts while the player doesn't know of that spot, an event with `trigger: tap`; the hotspot is then always there (the inn's stairs say the room isn't the player's yet, `inn-stairs`, 8.22). |
 | `placeholder` | `true` | Listed in `docs/placeholders.md` (D124). |
 
 With neither `event` nor `go`, a hotspot is scenery: drawn, never tapped (the inn's bar, the street's fence: only the

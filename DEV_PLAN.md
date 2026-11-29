@@ -15,12 +15,12 @@ a plain generic sentence, a stand-in rule. A town of placeholder squares is bett
 listed under the creative task that will replace it, so nothing is forgotten; a placeholder that fits no task gets a
 new one.
 
-**Resume here (2026-11-29, written as the session hit its usage limit):** 8.17–8.21 are built and committed. 8.22 was
-being built by a subagent when the session stopped, so its work may sit half-done and uncommitted in the working tree:
-run `git status` and `npm run check`; finish 8.22 from its task text (or `git checkout .` and start it over), commit,
-then build 8.20 (the Guild and the sewers, with the owner's reference picture). One fresh Opus subagent per task; the
-main session reruns `npm run check` and commits after each. Nothing is pushed yet: push only when the owner asks.
-The owner likes every question as multiple choice; open REVIEW.md items get asked that way between tasks.
+**Resume here (2026-11-29, written as the session neared its usage limit):** 8.17–8.22 are built and committed.
+Next: 8.20 (the Guild and the sewers, with the owner's reference picture). If a session stopped mid-task, its work may
+sit half-done and uncommitted: run `git status` and `npm run check`, finish it from its task text or `git checkout .`
+and start over. One fresh Opus subagent per task; the main session reruns `npm run check` and commits after each.
+Nothing is pushed yet: push only when the owner asks. The owner likes every question as multiple choice; open
+REVIEW.md items get asked that way between tasks. Delete this note once acted on.
 
 **Where things stand (2026-11-29):** Phases 1 to 7, 10 and 12 are done, and so are the testers' fixes (T.1–T.4);
 Phases 8, 9 and 11 have a few tasks each still open, listed below. Since Phase 12: the open water as the
@@ -35,7 +35,9 @@ views (D194), the inn drawn inside with the innkeeper tapped to talk, the event 
 answers on 8.17 (D195); then 8.18, the mechanical bird, the escaped prisoner and the body in the bog as placeholder
 events, with the elven cogwheel and ten pieces of goblin gear; then 8.21, the owner's answers on 8.19 (D196): stairs
 in the inn, a silent fence, a drawn d6 for events, rebuilding that rests only the piece's d20, and a place that hides
-sending the player back where they came from. 8.20 (the Guild and the sewers) can follow; beyond it, the open tasks below and the
+sending the player back where they came from; then 8.22, the owner's answers on 8.18 and 8.21 (D197): the bird
+after the first epic fish, its order counting up and handed in with one choice (a new word, `tally`), orders of 3,
+5 and 8, the bog's win by class, and the inn's stairs always there. 8.20 (the Guild and the sewers) can follow; beyond it, the open tasks below and the
 ideas under [From our talks](#from-our-talks-not-yet-planned) are the owner's to pick from. Claude's guesses are on
 [docs/REVIEW.md](docs/REVIEW.md).
 
@@ -137,7 +139,7 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
   bounty board (`docs/ideas.md`) comes after as a task of its own; the sewers are 8.20. The bird sits on the fence
   as a hotspot (8.19); its arrival is a short pop-up on the player's next arrival in town ("A mechanical bird sits on
   the fence, ticking."), with no animation: it is simply there. The prisoner's tie to the penal colony waits for the
-  world sim. Placeholders listed under CR-10. *Built 2026-11-29 (history.md); the bird first comes at level 4, the
+  world sim. Placeholders listed under CR-10. *Built 2026-11-29 (history.md); the bird first came at level 4 (after the first epic fish since 8.22), the
   bog waits for the town to be open (the flag `town-open`, set by nightfall).*
 - [x] **8.19** Point and click, the event die, and the owner's answers on 8.17 (D194, D195; history.md). *The owner's answers (2026-11-29):*
   - **Hotspots:** old point-and-click style. Buildings still take the player places; each view (the town street, the
@@ -180,7 +182,7 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
   - **A place that hides boots the player to the previous location** (where they came from), or the town's default
     spot if there is none, not to the location's first spot; the fence is no longer a place, so the log line names
     no fence.
-- [ ] **8.22** The owner's answers on 8.18 and 8.21 (2026-11-29):
+- [x] **8.22** The owner's answers on 8.18 and 8.21 (2026-11-29; D197; history.md):
   - **The bird first comes after the player's first epic fish** (it "detects a potential customer"), not at level 4,
     on the next arrival at the square.
   - **The tally counts up:** "2 of 3 epic fish".
@@ -423,7 +425,8 @@ placeholder, it's added here.
   numbers, and their three loot tables; the Singed hat debuff.
   Also the rebuilding debuff's words (`content/buffs/rebuilding.json`) and the log lines for a piece rebuilding and a
   place that hides (`PLACEHOLDER_UI`), 8.19, both reworded in 8.21; the fence's look (`content/events/fence.md`) is
-  retired (8.21).*
+  retired (8.21). From 8.22: the bird's tally line and hand-in, the bog's three wins by class, and the stairs' line
+  before the room is the player's (`inn-stairs`).*
 - [ ] **CR-12** Names: the spots (placeholder names since D101), the "Greedy" and "Bent" marks on fish (D106), and the
   perks' names and texts (all Claude's). *From Phase 11: the Conservationist's and Look
   Underwater's descriptions, the Queasy debuff, the fight styles' journal and manoeuvre lines

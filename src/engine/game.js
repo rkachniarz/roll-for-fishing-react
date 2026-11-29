@@ -1108,6 +1108,11 @@ export function useAbility(state, id, extra = []) {
       // The book holds the fish as it is now: a new record is this one, here
       // and now, where it was just caught. The only one of its kind is both.
       const entry = next.book.fish[bent.species];
+      // Its rarity as it is now too (8.22): one of the old rarity fewer, one of the new more.
+      const rarities = next.book.rarities ?? {};
+      if (bent.rarity !== before.rarity && (rarities[before.rarity] ?? 0) > 0) {
+        next.book.rarities = { ...rarities, [before.rarity]: rarities[before.rarity] - 1, [bent.rarity]: (rarities[bent.rarity] ?? 0) + 1 };
+      }
       if (entry) {
         entry.totalSize += bent.size - before.size;
         if (bent.size > entry.largest.size) entry.largest = bookRecord(next, bent.size);
@@ -1175,6 +1180,8 @@ export function catchFish(state, fish, bucketSize) {
   else addToBucket(state, instance);
 
   state.book.catches++;
+  // By rarity too (8.22): the bird's first coming waits for the first epic fish.
+  state.book.rarities = { ...state.book.rarities, [fish.rarity]: (state.book.rarities?.[fish.rarity] ?? 0) + 1 };
   learn(state, state.location, 'fish', fish.species, 'found');
   const weight = fishWeight(fish);
   const record = { ...bookRecord(state, fish.size), ...(weight !== null ? { weight } : {}) };

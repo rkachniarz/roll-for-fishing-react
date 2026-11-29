@@ -23,7 +23,7 @@ import { windStart } from './wind.js';
 import { PLAYER_FIXED, playerLook } from './people.js';
 
 /** Bump with a migration below whenever the shape changes. */
-export const SAVE_VERSION = 30;
+export const SAVE_VERSION = 31;
 
 /**
  * One stream per consumer (D4): drawing more from one never shifts another.
@@ -101,8 +101,9 @@ export const STREAMS = ['cast-timing', 'fishing', 'line', 'effects', 'weather', 
  *   cast goes out until then.
  * @property {[string, string] | null} pendingTreasure  Two treasures that came up at once (Fence,
  *   D106), waiting for the player to keep one. No cast goes out until then.
- * @property {{ casts: number, catches: number, fish: Record<string, BookEntry>, champions?: Record<string, number> }} book  The
- *   accomplishments book (R4.2); `champions`: class -> how many caught (D114).
+ * @property {{ casts: number, catches: number, fish: Record<string, BookEntry>, champions?: Record<string, number>, rarities?: Record<string, number> }} book  The
+ *   accomplishments book (R4.2); `champions`: class -> how many caught (D114); `rarities`: rarity -> how many
+ *   caught (8.22, `needs: caught epic 1`).
  * @property {Record<string, boolean | number | string>} flags  For events (R10).
  * @property {number} eventMeter  Fills with each cast; an event may start above 100 (events.js).
  * @property {{ id: string, slide: string } | null} event  The open event and its slide (D84).
@@ -207,7 +208,7 @@ export function newGame({ seed, character, month }) {
     champions: {},
     pendingCatch: null,
     pendingTreasure: null,
-    book: { casts: 0, catches: 0, fish: {}, champions: {} },
+    book: { casts: 0, catches: 0, fish: {}, champions: {}, rarities: {} },
     flags: {},
     eventMeter: 0,
     event: null,
@@ -273,6 +274,10 @@ export function levelFor(xp) {
  * @type {Record<number, (save: any) => any>}
  */
 const MIGRATIONS = {
+  // 30 -> 31 (8.22): fish caught by rarity, counted from now (the book never kept it before); and the mechanical
+  // bird's order counts up, with its size in bird-order (3, then 5, then 8), where it counted down in
+  // bird-epic-left and bird-cogs-left (3, then 4, then 5).
+  30: (save) => ({ ...save, book: { ...save.book, rarities: {} }, flags: birdTally(save.flags ?? {}, save.timers ?? {}) }),
   // 29 -> 30: where the player came from (D196), not known for a save made before.
   29: (save) => ({ ...save, cameFrom: null }),
   // 28 -> 29: goblin gear's own stream (8.17, D193).
@@ -458,6 +463,28 @@ const MIGRATIONS = {
     },
   }),
 };
+
+/**
+ * The mechanical bird's order, from counting down to counting up (save version 31, 8.22).
+ * @param {Record<string, any>} flags
+ * @param {Record<string, any>} timers
+ */
+function birdTally(flags, timers) {
+  const { 'bird-epic-left': epicLeft, 'bird-cogs-left': cogsLeft, ...rest } = flags;
+  const orders = Number(rest['bird-orders']) || 0;
+  const size = (/** @type {number} */ n) => [3, 5, 8][Math.min(n, 2)];
+  const oldSize = [3, 4, 5][Math.min(orders, 2)];
+  if (rest['bird-on-fence'] && !rest['bird-back']) {
+    // An order under way: what was handed in stays handed in.
+    rest['bird-order'] = size(orders);
+    rest['bird-epic'] = Math.max(0, oldSize - (Number(epicLeft) || 0));
+    rest['bird-cogs'] = Math.max(0, oldSize - (Number(cogsLeft) || 0));
+  } else if (orders > 0) {
+    // Between orders: the bag still to come grows the order (the-bird.md), or has.
+    rest['bird-order'] = rest['bird-back'] || timers['bird-away'] ? size(orders - 1) : size(orders);
+  }
+  return rest;
+}
 
 /** @param {GameState} state */
 export function serialize(state) {

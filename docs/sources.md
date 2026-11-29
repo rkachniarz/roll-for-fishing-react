@@ -514,6 +514,6 @@ load, so the Crusader Kings and Sims facts rest on guides and forums.
   rarely share effects; the better tables' pieces go off on more good faces (the thunder rod stuns on 18-20, the
   masterwork rod on 17-20) and have a fixed bonus besides. Anything bad sits on a 1 only (the owner's "backfires
   rarely", D193). The meter jumps (25, 30) are a quarter of the meter or so.
-- **The bird's orders** (8.18): 3 epic fish and 3 cogwheels are the owner's; 4 and 5 after them, and a cap at 5, are
-  Claude's, to make each order bigger without running away. The level 4 that brings the bird (100 XP) is Claude's
-  reading of "has begun fishing in this lake": a few days in, once epic fish are within reach.
+- **The bird's orders** (8.18, 8.22): 3, then 5, then 8 of each are the owner's (8.22); staying at 8 after that is
+  Claude's, a guess at as much as a year's fishing can be asked to find. It first comes after the first epic fish
+  (the owner's, 8.22), in place of 8.18's level 4.

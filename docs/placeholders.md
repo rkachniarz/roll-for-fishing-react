@@ -34,7 +34,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 |---|---|
 | rogue-fisher | effects |
 
-## events (21)
+## events (22)
 
 | id | what is a placeholder |
 |---|---|
@@ -44,6 +44,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | escaped-prisoner | all of it |
 | fence | all of it |
 | inn-morning | all of it |
+| inn-stairs | all of it |
 | innkeeper-first | all of it |
 | mechanical-bird-again | all of it |
 | mechanical-bird | all of it |

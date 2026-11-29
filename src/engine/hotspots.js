@@ -10,7 +10,10 @@
 //   event   a `trigger: tap` event it starts when tapped (the innkeeper's talk)
 //   go      a spot of the same location it walks to (the inn's door, out; its
 //           stairs, up to the room, 8.21); not shown while the player doesn't
-//           know of that spot, as the map wouldn't show it (R11.8)
+//           know of that spot, as the map wouldn't show it (R11.8), unless
+//   otherwise  with `go`: a `trigger: tap` event a tap starts while that spot
+//           isn't known, so the hotspot is always there (the stairs before the
+//           room is the player's, 8.22)
 //
 // With neither `event` nor `go` it is scenery: drawn, never tapped (the bar,
 // and the street's fence, silent since 8.21: only the bird on it does anything).
@@ -41,6 +44,7 @@ import { spotKnown } from './knowledge.js';
  * @property {import('../../tools/event-text.mjs').Need[]} [needs]
  * @property {string} [event]
  * @property {string} [go]
+ * @property {string} [otherwise]  With `go`: the event a tap starts while that spot isn't known (8.22).
  * @property {boolean | string[]} [placeholder]
  */
 
@@ -65,7 +69,7 @@ export function hotspotsHere(state) {
   const inside = insideHere(state);
   /** @type {Hotspot[]} */
   const all = (inside ? inside.hotspots : loc.hotspots) ?? [];
-  return all.filter((h) => (!h.needs?.length || meetsAll(state, h.needs)) && (!h.go || spotKnown(state, state.location, h.go)));
+  return all.filter((h) => (!h.needs?.length || meetsAll(state, h.needs)) && (!h.go || h.otherwise || spotKnown(state, state.location, h.go)));
 }
 
 /**
@@ -103,6 +107,7 @@ export function tapHotspot(state, id) {
   const h = hotspotsHere(state).find((x) => x.id === id);
   if (!h || state.event) return { state, events: [] };
   if (h.event) return tapEvent(state, h.event);
+  if (h.go && h.otherwise && !spotKnown(state, state.location, h.go)) return tapEvent(state, h.otherwise);
   if (h.go && h.go !== state.spot) return { state, events: [], go: h.go };
   return { state, events: [] };
 }
