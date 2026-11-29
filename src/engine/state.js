@@ -63,6 +63,8 @@ export const STREAMS = ['cast-timing', 'fishing', 'line', 'effects', 'weather', 
  * @property {boolean} [holds]  With `until`: its time stands still while the player is in town or asleep (D172), the
  *   stew's.
  * @property {string[]} [label]  String keys naming it on the bar, when its id isn't a perk's.
+ * @property {string} [item]  The item it is about: a piece of goblin gear rebuilding after a snap (8.19).
+ * @property {string} [text]  A string key for a line about it on the bar, `{item}` filled with the item's name (8.19).
  *
  * @typedef {Object} GameState
  * @property {number} version

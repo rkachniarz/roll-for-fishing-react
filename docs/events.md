@@ -45,7 +45,7 @@ You lunge forward and get wet, and it's like it was never there.
 | `title` | required | Shown at the top of the dialog. |
 | `once` | `true` / `false` | Default `true`: it happens only once per game. `false` lets it happen again. |
 | `again` | `50 casts` / `3 days` | A visitor who comes back: it can happen again, but not until that many casts or game days have passed since it last started. Leave `once` out. |
-| `trigger` | `meter` / `item` / `needs` / `arrive` | What starts it; one per event, see below. Default `meter`. |
+| `trigger` | `meter` / `item` / `needs` / `arrive` / `tap` | What starts it; one per event, see below. Default `meter`. |
 | `needs` | any number of lines | Requirements for it to start at all, in the words below. |
 | `art` | a name | The picture in the round portrait beside the title: the 64×64 icon `event/<name>` in `src/scene/icons.js` (D142). Optional: without one, an old scroll. |
 | `face` | a person's id | Someone's face in the portrait instead of a picture, with their name under the title (`Name the Role`, D188): a townsperson in `content/people/` (8.13, D187), as `face: innkeeper`. An event has `art` or `face`, not both. |
@@ -80,7 +80,7 @@ or a player could be stuck (`npm run content` warns about that).
 | `needs: time dawn` | night, dawn, morning, noon, afternoon, sunset or evening (the words on the HUD) |
 | `needs: caught northern-pike 10` | at least 10 northern pike caught, ever (the accomplishments book) |
 | `needs: fish` / `needs: fish 3` / `needs: fish roach 3` | that many fish in the bucket (default 1), of that species if named |
-| `needs: fish epic 3` | that many fish of that rarity or rarer: `poor`, `common`, `uncommon`, `rare`, `epic`, `legendary` (as an offer's `costs` count them) |
+| `needs: fish epic 3` | that many fish of exactly that rarity: `poor`, `common`, `uncommon`, `rare`, `epic`, `legendary` (D195; a legendary fish is not an epic one) |
 | `needs: set old-lorebook 2` / `needs: set old-lorebook all` | that many different pieces of the set are in the bags, or every one |
 | `needs: count cat-trust 5+` | a counter (see `add:`) is at that amount: `5` exactly, `5+`, `5-`, `3..8`, as the weather |
 | `needs: wind 3+` | the weather now: `temperature`, `wind`, `clouds` or `precipitation`, with an amount |
@@ -146,7 +146,7 @@ They are checked when the slide opens. If a condition shows nothing, the spaces 
 | `lose: 10 fish roach` | that many of a species, the smallest first |
 | `lose: set old-lorebook` | every piece of the set in the bags, handed in; the log says so |
 | `lose: rarest fish` / `lose: 2 rarest fish` | the rarest fish in the bucket, the biggest if there's a tie (the cat's theft) |
-| `lose: 3 fish epic` | that many fish of that rarity or rarer, the least valuable first; the log says so |
+| `lose: 3 fish epic` | that many fish of exactly that rarity, the least valuable first; the log says so |
 | `lose: half fish` | half the fish in the bucket, rounded up, each picked at random; the log says so |
 | `gain: table goblin-gear` | one reward from a loot table, picked by weight (below); the log says so |
 | `roll: d20 + luck 14+ else run` | rolls a die: the choice goes to its arrow if the total reaches the target, else to the slide named (below) |
@@ -193,6 +193,10 @@ number can be added or taken away as well: `roll: 2d6 + 1 14+ else miss`. If the
 choice's other effects happen whichever way it goes, so what only a hit or a miss brings goes on the next slide's
 choices. The log says what the die showed and whether it was enough, but never the total, since Luck is hidden.
 
+The player doesn't know a roll is coming (D195): once they take the choice, the die appears in the pop-up where
+the choices were, rolls, and lands with its number gold if it was enough or red if not, a natural 20 lit up; then
+the next slide opens, and the log tells the roll.
+
 ## Timers: `timer:`
 
 A timer starts now and runs out after a number of casts or game days, fixed or rolled when it starts:
@@ -226,8 +230,39 @@ Leaving the spot ends the timer, so the guard never comes. Its choices can say `
 
 A spot in `content/locations/` can have `needs`, in the words above: `"needs": ["flag bird-waiting"]`. While they
 are not met the spot isn't there: not in the town view, not on the map, and nobody can go to it. A timer works too:
-`"needs": ["timer bird-away"]`. The event that hides a place should move a player who is there somewhere else with
-`go:`.
+`"needs": ["timer bird-away"]`. A player standing in a place when it hides is moved out to the location's first
+spot still there, with a line in the log (D195), after the choice or the cast that hid it; an event that wants them
+somewhere else says `go:`.
+
+## Hotspots: things to tap in a view
+
+Old point-and-click style (D194): a view can hold things to tap, besides the buildings that take the player places.
+They are written in `content/locations/`: a location's `"hotspots"` are on its street (a town's), and a spot with
+`"inside": true` is drawn as its own inside, in place of the street, with its own `"hotspots"` (the inn). In
+`content/locations/town.json`:
+
+```json
+"hotspots": [
+  { "id": "fence", "x": 116, "y": 160, "w": 30, "h": 20, "shape": "fence", "colour": "#8a6a44", "event": "fence", "placeholder": true },
+  { "id": "bird", "x": 122, "y": 150, "w": 12, "h": 12, "colour": "#9a9a9a", "needs": ["flag bird-waiting"], "event": "the-bird" }
+]
+```
+
+| Key | | |
+|---|---|---|
+| `id` | required | lowercase-with-dashes, once per view. |
+| `x`, `y`, `w`, `h` | required | Its box in the play area's 256×256 pixels: what is drawn, and where a tap counts. |
+| `colour` | required | `#rrggbb`. |
+| `shape` | `rect` / `ellipse` / `triangle` / `figure` / `fence` | Its placeholder look until CR-5; a box by default. A `figure` is a person, in `person`'s colours. |
+| `person` | a person's id | A figure's townsperson in `content/people/`: their skin, hair and clothes (D187). |
+| `needs` | a list | Shown only while these are met, in the words above: `["flag bird-waiting"]`. Left out, always there. |
+| `event` | an event id | What a tap starts: an event with `trigger: tap`. |
+| `go` | a spot id | Where a tap walks to, a spot of the same location (the inn's door goes to the square). |
+| `placeholder` | `true` | Listed in `docs/placeholders.md` (D124). |
+
+With neither `event` nor `go`, a hotspot is scenery: drawn, never tapped (the inn's bar). They are drawn in order, so
+a later one is drawn over an earlier one, and a tap takes the topmost: put what sits on something after it (the bird
+after the fence). On a desktop the pointer is a hand over one that can be tapped.
 
 ## What starts an event
 
@@ -257,6 +292,10 @@ are not met the spot isn't there: not in the town view, not on the map, and nobo
 
 One event is open at a time, and no cast goes out until it ends. A reload comes back to the same slide.
 
+- **`trigger: tap`**: a hotspot that names the event being tapped (above), checked with its `needs`. Give it
+  `once: false` to talk to someone again and again (the innkeeper's `the-inn`), and a place's `needs: spot` if it
+  is about that place. `npm run content` warns if no hotspot names it.
+
 - **`trigger: arrive`**: the player arriving somewhere, checked with its `needs`. A new game counts as arriving at
   the start, so a welcome is:
 
@@ -272,8 +311,9 @@ One event is open at a time, and no cast goes out until it ends. A reload comes 
   With `once` at its default it happens on the first arrival only; `once: false` makes it every time (a greeting
   on each visit to town). A new game and going somewhere on the map count as arriving, and so do the bench's
   location and spot pickers. Being moved by an event's `go:` counts once the event has closed (R17.3), so the night's
-  "Go straight to the inn" leads to the innkeeper. In town, tapping the place the player is at arrives again: the
-  place's dialogue opens once more.
+  "Go straight to the inn" leads to the innkeeper the first time. In town, tapping the place the player is at arrives
+  again: the place's dialogue opens once more. A place drawn inside (the inn) has no building to tap; its dialogue
+  is a hotspot's `trigger: tap` event instead (D194), and only a first greeting there is `trigger: arrive`.
 
 ## Trying one out
 

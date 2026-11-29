@@ -20,6 +20,7 @@ import { addToStew, bowlOf, costStatus, eatFish, eatStew, eats, feedTank, letGo,
 import { coldLevel, coldPoints, conditionBuffs } from '../src/engine/conditions.js';
 import { passTime } from '../src/engine/passage.js';
 import { placeOpen } from '../src/engine/knowledge.js';
+import { hotspotAt, hotspotsHere, insideHere, tapHotspot } from '../src/engine/hotspots.js';
 import { createRng } from '../src/rng.js';
 import { diceFor } from '../src/dice.js';
 
@@ -144,9 +145,55 @@ test('night sends the player to town; arriving at the inn the first time, the in
   assert.equal(s.event?.id, 'your-room');
 });
 
+test("hotspots: the street's fence, the inn drawn inside, the innkeeper tapped to talk (8.19, D194)", () => {
+  const street = /** @type {GameState} */ ({ ...game(), location: 'town', spot: 'square', flags: { 'met-innkeeper': true } });
+  assert.equal(insideHere(street), null);
+  assert.deepEqual(hotspotsHere(street).map((h) => h.id), ['fence'], 'the fence, always there');
+  const fence = /** @type {import('../src/engine/hotspots.js').Hotspot} */ (hotspotsHere(street)[0]);
+  assert.equal(hotspotAt(street, { x: fence.x + 1, y: fence.y + 1 })?.id, 'fence');
+  assert.equal(hotspotAt(street, { x: fence.x + fence.w, y: fence.y }), null, 'the box ends where it says');
+  assert.equal(tapHotspot(street, 'fence').state.event?.id, 'fence', 'a look at it');
+
+  // Arriving at the inn, once the innkeeper is met: the inside, and no dialogue until they're tapped.
+  const inn = /** @type {GameState} */ ({ ...street, spot: 'inn' });
+  const arrived = structuredClone(inn);
+  assert.deepEqual(arrive(arrived), [], 'nothing opens on arriving');
+  assert.equal(insideHere(inn)?.id, 'inn');
+  const here = hotspotsHere(inn).map((h) => h.id);
+  assert.ok(here.includes('innkeeper') && here.includes('door') && here.includes('bar') && !here.includes('fence'), here.join());
+  const keeper = /** @type {import('../src/engine/hotspots.js').Hotspot} */ (hotspotsHere(inn).find((h) => h.id === 'innkeeper'));
+  assert.equal(hotspotAt(inn, { x: keeper.x + keeper.w / 2, y: keeper.y + 4 })?.id, 'innkeeper');
+  const bar = /** @type {import('../src/engine/hotspots.js').Hotspot} */ (hotspotsHere(inn).find((h) => h.id === 'bar'));
+  assert.equal(hotspotAt(inn, { x: bar.x + 2, y: bar.y + bar.h - 2 }), null, 'the bar is scenery');
+  const talk = tapHotspot(inn, 'innkeeper');
+  assert.equal(talk.state.event?.id, 'the-inn');
+  assert.deepEqual(talk.events, [{ type: 'event-started', event: 'the-inn' }]);
+  assert.equal(tapHotspot(talk.state, 'innkeeper').state, talk.state, 'not while an event is open');
+  assert.deepEqual(tapHotspot(inn, 'door'), { state: inn, events: [], go: 'square' }, 'the door walks out');
+  assert.equal(tapHotspot(inn, 'bar').state, inn);
+  assert.equal(tapHotspot(inn, 'fence').state, inn, "the street's hotspots aren't inside");
+});
+
+test('a hotspot with needs shows only while they are met, over what it sits on (8.19, D194)', () => {
+  const town = content.locations.town;
+  const fence = town.hotspots[0];
+  town.hotspots.push({ id: 'test-bird', x: fence.x + 4, y: fence.y - 6, w: 10, h: 10, colour: '#888888', needs: [{ kind: 'flag', name: 'bird-waiting' }], event: 'fence' });
+  try {
+    const s = /** @type {GameState} */ ({ ...game(), location: 'town', spot: 'square' });
+    assert.ok(!hotspotsHere(s).some((h) => h.id === 'test-bird'));
+    assert.equal(hotspotAt(s, { x: fence.x + 6, y: fence.y + 1 })?.id, 'fence');
+    assert.equal(tapHotspot(s, 'test-bird').state, s, 'not there: no tap');
+    const waiting = /** @type {GameState} */ ({ ...s, flags: { 'bird-waiting': true } });
+    assert.deepEqual(hotspotsHere(waiting).map((h) => h.id), ['fence', 'test-bird']);
+    assert.equal(hotspotAt(waiting, { x: fence.x + 6, y: fence.y + 1 })?.id, 'test-bird', 'the later one is on top');
+  } finally {
+    town.hotspots.pop();
+  }
+});
+
 test('sleeping at the inn wakes the player in the morning, rested; no casting in town (R17.2)', () => {
   let s = /** @type {GameState} */ ({ ...game({ hour: 23 }), location: 'town', spot: 'inn', flags: { 'met-innkeeper': true } });
-  arrive(s);
+  s = tapHotspot(s, 'innkeeper').state;
   assert.equal(s.event?.id, 'the-inn');
   const sleep = /** @type {any} */ (openSlide(s)).choices.find((/** @type {any} */ c) => content.events['the-inn'].slides.start.choices[c.index].effects.some((/** @type {any} */ e) => e.kind === 'sleep'));
   s = choose(s, sleep.index).state;
@@ -209,7 +256,7 @@ test("the stew's buff stands still in town and asleep, and runs down by the wate
   // A night at the inn: the stew is still there in the morning, the rest is new.
   let night = /** @type {GameState} */ ({ ...s, time: s.time - 10 * 60 + 23 * 60, flags: { 'met-innkeeper': true } });
   night = { ...night, buffs: night.buffs.map((b) => (b.id === 'perpetual-stew' ? { ...b, until: night.time + 60 } : b)) };
-  arrive(night);
+  night = tapHotspot(night, 'innkeeper').state;
   const slide = content.events['the-inn'].slides[/** @type {any} */ (night.event).slide];
   const sleep = /** @type {any} */ (openSlide(night)).choices.find((/** @type {any} */ c) => slide.choices[c.index].effects.some((/** @type {any} */ e) => e.kind === 'sleep'));
   const morning = choose(night, sleep.index).state;

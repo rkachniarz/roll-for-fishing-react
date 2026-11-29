@@ -23,7 +23,9 @@ the wind's direction (D176) and waves that follow it (D177); on 2026-11-23 the d
 parts: the owner's name lists in `content/names/`, a look per person, the named townsfolk, portraits of placeholder
 shapes, the player's creator and face (D187, D188). On 2026-11-29, 8.17, all the engine the three new events
 need: event words (rolls, timers, losing half or by rarity, loot tables, places that come and go) and goblin gear that
-rolls as the line goes out (D193), ready for 8.18's placeholders. Nothing is scheduled next; the open tasks below and the
+rolls as the line goes out (D193), ready for 8.18's placeholders; then 8.19, point and click: hotspots in the town's
+views (D194), the inn drawn inside with the innkeeper tapped to talk, the event die in the pop-up, and the owner's
+answers on 8.17 (D195). 8.18 is next; beyond it, the open tasks below and the
 ideas under [From our talks](#from-our-talks-not-yet-planned) are the owner's to pick from. Claude's guesses are on
 [docs/REVIEW.md](docs/REVIEW.md).
 
@@ -125,7 +127,7 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
   bounty board and the Guild's sewers (`docs/ideas.md`) come after, as tasks of their own. The bird sits on the fence
   as a hotspot (8.19); its arrival is a short pop-up on the player's next arrival in town ("A mechanical bird sits on
   the fence, ticking."), with no animation: it is simply there.
-- [ ] **8.19** Point and click, the event die, and the owner's answers on 8.17. *The owner's answers (2026-11-29):*
+- [x] **8.19** Point and click, the event die, and the owner's answers on 8.17 (D194, D195; history.md). *The owner's answers (2026-11-29):*
   - **Hotspots:** old point-and-click style. Buildings still take the player places; each view (the town street, the
     inn) can also hold clickable things, which are common: some always drawn (the fence on the street), some shown
     only while their `needs:` are met (the bird on the fence), each starting its event when tapped. Content-driven,
@@ -252,7 +254,12 @@ the owner or a place in a phase.
 - **The rivers' unlock order** is still the interim one (D161): the upper river opens with the town, the lower river
   and the mouth are noticed after 20 and 50 casts there.
 - **Goblin gear has never been seen in play** (D193): no item has `rolled` until 8.18, so its log lines and tooltip
-  lines are only tested, never seen in a browser. An extra item it hauls up doesn't fly to the bags as a catch does.
+  lines are only tested, never seen in a browser, nor the rebuilding debuff on the bar (D195). An extra item it
+  hauls up doesn't fly to the bags as a catch does.
+- **Point and click on a phone** (D194): the hotspots and the inn's inside have only been tapped in headless
+  Chromium; nothing marks a hotspot on touch, where there is no hand cursor, and there is no way to reach one from
+  the keyboard. The event die has only been seen with a made-up event at desktop size, never a natural 20, a miss
+  or reduced motion in a browser; it is drawn at about two CSS pixels a pixel, whatever the scene's scale.
 - **Fog doesn't dim the moonlight** (`src/engine/moon.js` reads only the clouds).
 - **From Review 3, small rules meeting oddly:** a second twin is lost without a word when the bucket is full; a
   predator can eat an endangered fish or a class fish in the tank; a Conservationist can let the same fish go,
@@ -314,7 +321,8 @@ placeholder, it's added here.
   Heavyweight heavy weights, the Paralysing rod and the Adjustable line.*
 - [ ] **CR-5** The town and its people (8.3, 8.6, 8.9): the inn, the scrap dealer, the Alchemist, the cat, and the
   portraits. *Replaces the squares and triangles: the town's buildings, the room and the aquarium, the dive's water
-  (`src/scene/views.js`), and the dive's dice as labels.* The interiors are painted from photos like the spots;
+  (`src/scene/views.js`), and the dive's dice as labels; the hotspots' shapes (8.19, D194: the street's fence; the
+  inn's inside, its walls, door, hearth, fire, bar, table and the innkeeper as a figure, in `content/locations/town.json`).* The interiors are painted from photos like the spots;
   the owner looks for interior photos with simple, consistent perspective, so the 3D figures of 8.14 fit them
   (D187). The people in them are drawn over 8.14's renders, their scale found by trial.
 - [ ] **CR-6** Event pictures (D142): 64×64 icons, `event/<name>`, in the round portrait beside the event's title,
@@ -325,7 +333,8 @@ placeholder, it's added here.
   the green and red circles (`src/ui/map.js`), until the owner's picture for each spot once it is discovered.*
 - [ ] **CR-8** Perk and ability icons (the action bar shows initials), and the look of a Greedy fish and a bent fish
   (6.3). *Also replaces the green eye around Look Underwater (D139), four flat rings in `src/scene/views.js`.*
-- [ ] **CR-9** The fixed palette and the art sheet's open trials (`art.html`).
+- [ ] **CR-9** The fixed palette and the art sheet's open trials (`art.html`). *Also replaces the event die's look
+  (8.19): the gold and red glow in the pop-up and the natural 20's two CSS sparkles (`styles.css`, `.event-die`).*
 - [ ] **CR-15** Class fish (D114): how each looks on the water, its aura and the witch's spells, and their log lines.
   *The fish itself shows below the surface in its ring, seen from the bank (D131). Still Claude's: the ring of dots
   (`src/scene/scene.js`) and the lines in `src/strings.js` (`log.champion-*`).*
@@ -353,7 +362,9 @@ placeholder, it's added here.
 
 - [ ] **CR-10** Events: about ten more after the frog, the real quest chain (in place of 7.4's placeholder), the set
   pages (8.7), and the story (`docs/ideas.md`), with the town's visitors when they come. *Coming with 8.18: the
-  bird's, the prisoner's and the bog's slides, the elven cogwheel and the goblin gear (the owner's notes, edited).*
+  bird's, the prisoner's and the bog's slides, the elven cogwheel and the goblin gear (the owner's notes, edited).
+  Also the fence's look (`content/events/fence.md`), the rebuilding debuff's words (`content/buffs/rebuilding.json`)
+  and the log lines for a piece rebuilding and a place that hides (`PLACEHOLDER_UI`), 8.19.*
 - [ ] **CR-12** Names: the spots (placeholder names since D101), the "Greedy" and "Bent" marks on fish (D106), and the
   perks' names and texts (all Claude's). *From Phase 11: the Conservationist's and Look
   Underwater's descriptions, the Queasy debuff, the fight styles' journal and manoeuvre lines

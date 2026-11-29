@@ -52,7 +52,7 @@ import { featureAt, partFish, swimOff, updateFeatures, waterAt } from './feature
 import { TIMING, fightStrike, startCast, strike, tickCast } from './cast.js';
 import { diceFrom, levelFor } from './state.js';
 import { equippedIds } from './equipment.js';
-import { rollGear } from './gear.js';
+import { rollGear, startRebuilding } from './gear.js';
 import { giveBuff } from './buffs.js';
 import { afterCast, arrive } from './events.js';
 import { hasPerk, levelUp, perkSources } from './perks.js';
@@ -118,7 +118,7 @@ export const MISS_LIMIT = 2;
  *   feature?: { id: string, born: number } | null,
  *   champion?: { class: string, born: number } | null,
  *   extra: import('./values.js').Source[],
- *   gear?: { items: { from: string, id: string, count: number }[], buffs: string[], meter: number },
+ *   gear?: { items: { from: string, id: string, count: number }[], buffs: string[], meter: number, mend?: string[] },
  * }} GameCast  `gear`: what goblin gear does when the line comes back (D193).
  *
  * @typedef {{ type: string, [key: string]: any }} GameEvent
@@ -372,7 +372,10 @@ export function castLine(state, now, { aim = null, bounds = null, landing = null
     feature: hit ? { id: hit.id, born: hit.born } : null,
     champion: champion ? { class: champion.class, born: champion.born } : null,
     ...(recast ? { recast: true } : {}),
-    ...(gear.items.length || gear.buffs.length || gear.meter ? { gear: { items: gear.items, buffs: gear.buffs, meter: gear.meter } } : {}),
+    // A scare beats a snap: the line never snapped, so nothing has to rebuild (8.19).
+    ...(gear.items.length || gear.buffs.length || gear.meter || (gear.snap && !gear.scare)
+      ? { gear: { items: gear.items, buffs: gear.buffs, meter: gear.meter, ...(gear.snap && !gear.scare ? { mend: gear.snapped } : {}) } }
+      : {}),
   };
   next.streams = commit();
   return { state: next, cast, checkpoint, events };
@@ -986,6 +989,8 @@ function resolveCast(state, cast) {
     events.push({ type: 'gear-item', item: got.from, found: got.id, count: got.count });
   }
   for (const id of cast.gear?.buffs ?? []) events.push(...giveBuff(next, id));
+  // A piece that snapped the line rebuilds for a while, rolling nothing (8.19).
+  for (const id of cast.gear?.mend ?? []) events.push(...startRebuilding(next, id));
   if (cast.gear?.meter) next.eventMeter = Math.max(0, next.eventMeter + cast.gear.meter);
 
   levelUp(next, levelBefore, events);
@@ -1009,7 +1014,8 @@ function resolveCast(state, cast) {
   events.push(...afterCast(next, dice.events, {
     // Two treasures to choose from start no item's event (no treasure has one yet).
     found: result === 'landed' && line.kind === 'item' && !line.alt && !line.stolen ? line.id : undefined,
-    empty: result === 'landed' && line.kind === 'empty',
+    // A scare gives no empty hook's bonus to the meter (8.19): goblin gear mustn't hurry the events along.
+    empty: result === 'landed' && line.kind === 'empty' && line.reason !== 'scared',
     fill: cast.meterFill ?? 100,
   }));
 

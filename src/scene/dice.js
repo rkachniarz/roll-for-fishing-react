@@ -82,6 +82,7 @@ const LIGHT = (() => {
  * @property {boolean} crit   Its number in red: a natural 20.
  * @property {boolean} fish   The fish's die (6.8): teal, thrown from the top right.
  * @property {boolean} gold   The title's die (D134): its number in gold, outlined.
+ * @property {string | null} landInk  Its number's colour once every die is still, outlined (the event die, 8.19).
  * @property {{ x: number, y: number }} from  Where it comes in, in the scene's pixels.
  * @property {{ x: number, y: number }} to    Where it stops.
  * @property {number} start   When it's thrown.
@@ -139,7 +140,7 @@ export function createDice(addTo, rand) {
   /**
    * Throws dice that come to rest side by side: the player's around `at`, the
    * fish's (6.8) around `fishAt`, from the other side of the desk.
-   * @param {{ value: number, kept: boolean, crit?: boolean, fish?: boolean, gold?: boolean }[]} values
+   * @param {{ value: number, kept: boolean, crit?: boolean, fish?: boolean, gold?: boolean, landInk?: string }[]} values
    * @param {{ x: number, y: number }} at  Where the player's gather, in the layer's pixels.
    * @param {number} now
    * @param {{ x: number, y: number }} [fishAt]  Where the fish's gather.
@@ -168,6 +169,7 @@ export function createDice(addTo, rand) {
         crit: v.crit ?? false,
         fish: v.fish ?? false,
         gold: v.gold ?? false,
+        landInk: v.landInk ?? null,
         from: f,
         to,
         start,
@@ -271,7 +273,8 @@ export function createDice(addTo, rand) {
       dim ? [C.dimLight, C.dimMid, C.dimShade, C.dimDark] : fish ? [C.fishLight, C.fishMid, C.fishShade, C.fishDark] : [C.light, C.mid, C.shade, C.dark]
     ).map(rgb);
     const outline = rgb(C.outline);
-    const ink = rgb(dim ? C.dimInk : p.die.crit && landed ? C.crit : p.die.gold ? C.gold : fish ? C.fishInk : C.ink);
+    const ink = rgb(dim ? C.dimInk : p.die.landInk && landed ? p.die.landInk : p.die.crit && landed ? C.crit : p.die.gold ? C.gold : fish ? C.fishInk : C.ink);
+    const outlined = p.die.gold || Boolean(p.die.landInk && landed);
     const cx = p.x, cy = p.y - p.h;
 
     // The faces that face the viewer, as triangles on the page.
@@ -331,7 +334,7 @@ export function createDice(addTo, rand) {
         const i = Math.floor(x / 4);
         return x >= 0 && y >= 0 && y < 5 && i < text.length && x % 4 < 3 && DIGITS[Number(text[i])][y][x % 4] === '#';
       };
-      if (p.die.gold) {
+      if (outlined) {
         for (let y = -1; y <= 5; y++) for (let x = -1; x <= w; x++) {
           if (!lit(x, y) && (lit(x - 1, y) || lit(x + 1, y) || lit(x, y - 1) || lit(x, y + 1))) put(left + x, top + y, outline);
         }
@@ -344,5 +347,8 @@ export function createDice(addTo, rand) {
     }
   }
 
-  return { roll, update, clear, setSize };
+  /** The canvas the dice are drawn into, for a page element to show (the event die, 8.19); a new one after setSize. */
+  const canvasOf = () => canvas;
+
+  return { roll, update, clear, setSize, canvas: canvasOf };
 }

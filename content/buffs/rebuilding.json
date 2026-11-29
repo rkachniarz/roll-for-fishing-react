@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schemas/buff.schema.json",
+  "id": "rebuilding",
+  "placeholder": true,
+  "name": "Rebuilding…",
+  "text": "The {item} is rebuilding",
+  "debuff": true,
+  "effects": [],
+  "duration": {
+    "casts": 6
+  }
+}

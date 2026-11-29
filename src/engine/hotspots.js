@@ -1,0 +1,104 @@
+// @ts-check
+// Hotspots (8.19, D194): clickable things inside a view, old point-and-click
+// style, written in content/locations/. A town's street has the location's
+// `hotspots`; a spot drawn as its own inside (`"inside": true`, the inn) has
+// its own, and the street's buildings don't show there. Each hotspot is a box
+// in the play area's 256×256 pixels with a placeholder shape (until CR-5), and:
+//
+//   needs   shown only while these are met, in the event words (docs/events.md);
+//           left out, always there (the fence on the street)
+//   event   a `trigger: tap` event it starts when tapped (the innkeeper's talk)
+//   go      a spot of the same location it walks to (the inn's door, out)
+//
+// With neither `event` nor `go` it is scenery: drawn, never tapped (the bar).
+// Which show for a state and what a tap does is here, so the tests can play it
+// without a page; src/scene/views.js draws them and src/main.js taps them,
+// converting the pointer with scene.toScene (CLAUDE.md, whole pixels).
+//
+// Trap: A later hotspot is drawn over an earlier one and is tapped first (`hotspotAt` looks from the
+// end of the list): put what sits on something after it (8.18's bird after the fence).
+
+import { content } from '../generated/content.js';
+import { meetsAll, tapEvent } from './events.js';
+
+/** @typedef {import('./state.js').GameState} GameState */
+/** @typedef {import('./game.js').GameEvent} GameEvent */
+
+/**
+ * @typedef {Object} Hotspot  As content/locations/ writes it, its `needs` read into event words by `npm run content`.
+ * @property {string} id
+ * @property {number} x  Its box, in the play area's pixels.
+ * @property {number} y
+ * @property {number} w
+ * @property {number} h
+ * @property {'rect' | 'ellipse' | 'triangle' | 'figure' | 'fence'} [shape]  Its placeholder look; a box by default.
+ * @property {string} colour
+ * @property {string} [person]  A figure's townsperson (content/people/), for their colours (D187).
+ * @property {import('../../tools/event-text.mjs').Need[]} [needs]
+ * @property {string} [event]
+ * @property {string} [go]
+ * @property {boolean | string[]} [placeholder]
+ */
+
+/**
+ * The spot the player is at, if it is drawn as its own inside (D194).
+ * @param {GameState} state
+ */
+export function insideHere(state) {
+  const spot = content.locations[state.location]?.spots?.find((/** @type {{ id: string }} */ s) => s.id === state.spot);
+  return spot?.inside ? spot : null;
+}
+
+/**
+ * The hotspots in the view the player sees now, in drawing order: an inside's
+ * own, or else the location's (a town's street), each while its needs are met.
+ * @param {GameState} state
+ * @returns {Hotspot[]}
+ */
+export function hotspotsHere(state) {
+  const loc = content.locations[state.location];
+  if (!loc) return [];
+  const inside = insideHere(state);
+  /** @type {Hotspot[]} */
+  const all = (inside ? inside.hotspots : loc.hotspots) ?? [];
+  return all.filter((h) => !h.needs?.length || meetsAll(state, h.needs));
+}
+
+/**
+ * Can a hotspot be tapped at all? Scenery can't.
+ * @param {Hotspot} h
+ */
+export function tappable(h) {
+  return Boolean(h.event || h.go);
+}
+
+/**
+ * The tappable hotspot at a point in the play area, the topmost (the last
+ * drawn) if several overlap; null for none.
+ * @param {GameState} state
+ * @param {{ x: number, y: number }} p
+ * @returns {Hotspot | null}
+ */
+export function hotspotAt(state, p) {
+  const here = hotspotsHere(state);
+  for (let i = here.length - 1; i >= 0; i--) {
+    const h = here[i];
+    if (tappable(h) && p.x >= h.x && p.x < h.x + h.w && p.y >= h.y && p.y < h.y + h.h) return h;
+  }
+  return null;
+}
+
+/**
+ * A hotspot tapped: its event starts, if it can; or the page is told where to
+ * walk (`go`), as a building would take it (travel's to do, with its checks).
+ * @param {GameState} state
+ * @param {string} id
+ * @returns {{ state: GameState, events: GameEvent[], go?: string }}  The same state if nothing happens.
+ */
+export function tapHotspot(state, id) {
+  const h = hotspotsHere(state).find((x) => x.id === id);
+  if (!h || state.event) return { state, events: [] };
+  if (h.event) return tapEvent(state, h.event);
+  if (h.go && h.go !== state.spot) return { state, events: [], go: h.go };
+  return { state, events: [] };
+}

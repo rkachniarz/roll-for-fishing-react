@@ -92,7 +92,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - D187 Faces from parts, and town figures from a 3D stand-in fitted to the painting _(refined by D190, D191)_
 - D188 The three peoples: how they look, what they are called, and the player's pick _(refined by D189)_
 - D189 The creator, after the owner's first go on a phone
-- D193 Goblin gear rolls as the line goes out
+- D193 Goblin gear rolls as the line goes out _(refined by D195)_
 
 ## The cast, the bite and the catch
 
@@ -193,7 +193,7 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 - D157 The simulation under the surface
 - D168 The moon counts for the fish, in all four ways the owner asked for
 - D171 The open water is the default scene, for testing the sky in each spot's facing
-- D193 Goblin gear rolls as the line goes out
+- D193 Goblin gear rolls as the line goes out _(refined by D195)_
 
 ## Life under the surface
 
@@ -260,6 +260,7 @@ A spot's pool of fish, its turns with the time, spawning, predators, shoals, cla
 - D157 The simulation under the surface
 - D159 A picture under the water per painted spot
 - D168 The moon counts for the fish, in all four ways the owner asked for
+- D194 Hotspots: point and click inside a view
 
 ## Time, weather and the water
 
@@ -500,13 +501,14 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 - D152 Who eats whom _(refined by D157)_
 - D165 The stew cooks, and the inn says good morning _(taken back by D172)_
 - D172 The stew's cooking and the inn's good morning are taken back; the stew's buff stands still in town and asleep instead
-- D193 Goblin gear rolls as the line goes out
+- D193 Goblin gear rolls as the line goes out _(refined by D195)_
+- D195 The owner's answers on 8.17's events and goblin gear
 
 ## Places, events and the town
 
 Locations and spots, the map, events and their words, the town and its people.
 
-**Files:** `content/events/`, `content/locations/`, `schemas/location.schema.json`, `src/engine/events.js`, `src/ui/event-words.js`, `src/ui/map.js`, `tools/event-text.mjs`, `tools/map.py`.
+**Files:** `content/events/`, `content/locations/`, `schemas/location.schema.json`, `src/engine/events.js`, `src/engine/hotspots.js`, `src/ui/event-words.js`, `src/ui/map.js`, `tools/event-text.mjs`, `tools/map.py`.
 
 **Tests:** `test/events.test.js`, `test/game.test.js`, `test/town.test.js`.
 
@@ -528,6 +530,7 @@ Locations and spots, the map, events and their words, the town and its people.
 **Traps** (each file's `Trap:` lines; the file has the detail):
 
 - `src/engine/events.js`: Unit tests, the sim and `tools/verify.mjs` take an event's *last* choice, since a first choice may be a trip to town; a new game opens with the welcome, which the checks pass with `passWelcome`.
+- `src/engine/hotspots.js`: A later hotspot is drawn over an earlier one and is tapped first (`hotspotAt` looks from the end of the list): put what sits on something after it (8.18's bird after the fence).
 - `src/ui/map.js`: A spot without `map` (a town's, for the whole town) can't be gone to from the map; a test wants every spot placed.
 - `tools/event-text.mjs`: This file owns the event vocabulary and `docs/events.md` is the author's guide: a new word goes in both. A new placeholder goes in `PLACEHOLDERS` here and in `src/ui/event-words.js` (a test checks the two agree).
 
@@ -568,7 +571,9 @@ Locations and spots, the map, events and their words, the town and its people.
 - D171 The open water is the default scene, for testing the sky in each spot's facing
 - D172 The stew's cooking and the inn's good morning are taken back; the stew's buff stands still in town and asleep instead
 - D187 Faces from parts, and town figures from a 3D stand-in fitted to the painting _(refined by D190, D191)_
-- D192 An event's choice may roll a die
+- D192 An event's choice may roll a die _(refined by D195)_
+- D194 Hotspots: point and click inside a view
+- D195 The owner's answers on 8.17's events and goblin gear
 
 ## People: faces and names
 
@@ -735,8 +740,10 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D187 Faces from parts, and town figures from a 3D stand-in fitted to the painting _(refined by D190, D191)_
 - D188 The three peoples: how they look, what they are called, and the player's pick _(refined by D189)_
 - D189 The creator, after the owner's first go on a phone
-- D192 An event's choice may roll a die
-- D193 Goblin gear rolls as the line goes out
+- D192 An event's choice may roll a die _(refined by D195)_
+- D193 Goblin gear rolls as the line goes out _(refined by D195)_
+- D194 Hotspots: point and click inside a view
+- D195 The owner's answers on 8.17's events and goblin gear
 
 ## Tools, checks and publishing
 
@@ -818,4 +825,6 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D187 Faces from parts, and town figures from a 3D stand-in fitted to the painting _(refined by D190, D191)_
 - D188 The three peoples: how they look, what they are called, and the player's pick _(refined by D189)_
 - D189 The creator, after the owner's first go on a phone
-- D193 Goblin gear rolls as the line goes out
+- D192 An event's choice may roll a die _(refined by D195)_
+- D193 Goblin gear rolls as the line goes out _(refined by D195)_
+- D194 Hotspots: point and click inside a view

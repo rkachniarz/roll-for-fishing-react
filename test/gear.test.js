@@ -9,6 +9,7 @@ import { SAVE_VERSION, deserialize, newGame } from '../src/engine/state.js';
 import { castLine, strikeLine, tick } from '../src/engine/game.js';
 import { effectSign } from '../src/engine/values.js';
 import { effectLine } from '../src/ui/effects.js';
+import { describeBuff } from '../src/ui/buffbar.js';
 import { rolledSigns } from '../tools/content.mjs';
 import { tended } from '../src/engine/pool.js';
 import { content } from '../src/generated/content.js';
@@ -225,6 +226,48 @@ test('pieces add up, in slot order; a scare beats a snap, and a snap beats a stu
   }
   content.items[ROD].rolled = { d20: [{ on: EVERY_FACE, do: 'scare' }] };
   assert.deepEqual(castLine(state, 0).cast.line, { kind: 'empty', reason: 'scared' });
+});
+
+test('a snap leaves the piece rebuilding for 6 casts, rolling nothing; a scare snaps nothing (8.19)', () => {
+  const state = geared({ effects: [{ value: 'fishingSkill', add: '±3' }], d20: [{ on: EVERY_FACE, do: 'snap' }] });
+  const { state: s, cast } = castLine(state, 0);
+  assert.deepEqual(cast.gear?.mend, [ROD]);
+  assert.ok(!s.buffs.some((b) => b.source === 'rebuilding'), 'not until the line comes back');
+  const out = strikeAfter(s, cast, 300);
+  const buff = out.state.buffs.find((b) => b.source === 'rebuilding');
+  assert.deepEqual(buff && { id: buff.id, debuff: buff.debuff, casts: buff.casts, item: buff.item }, { id: `rebuilding-${ROD}`, debuff: true, casts: 6, item: ROD });
+  assert.ok(out.events.some((e) => e.type === 'gear-rebuilding' && e.item === ROD));
+  assert.equal(describeBuff(/** @type {any} */ (buff)), 'Rebuilding…: The Test goblin gear is rebuilding', 'the piece named on the bar');
+  // Six casts with nothing rolled for it, the gear stream untouched; the seventh rolls again.
+  let g = { ...out.state, missStreak: 0 };
+  for (let i = 0; i < 6; i++) {
+    const next = castLine(g, 0);
+    assert.equal(gearEvent(next.events), undefined, `cast ${i + 1}: nothing rolls`);
+    assert.equal(next.state.streams.gear, g.streams.gear);
+    assert.equal(next.cast.gear, undefined);
+    g = { ...next.state, missStreak: 0 };
+  }
+  assert.ok(!g.buffs.some((b) => b.source === 'rebuilding'), 'mended');
+  assert.ok(gearEvent(castLine(g, 0).events), 'rolling again');
+  // A scare beats a snap: the line never snapped, so nothing rebuilds.
+  content.items[TRINKET] = { id: TRINKET, category: 'treasure', name: 'T', rarity: 'rare', value: 0, slot: 'trinket', rolled: { d20: [{ on: EVERY_FACE, do: 'scare' }] } };
+  const both = { ...state, equipped: { ...state.equipped, trinket1: { id: TRINKET, count: 1 } } };
+  assert.equal(castLine(both, 0).cast.gear, undefined);
+});
+
+test('a scare gives the event meter no empty hook bonus (8.19)', () => {
+  let s = geared({ d20: [{ on: EVERY_FACE, do: 'scare' }] });
+  const jumps = [];
+  for (let i = 0; i < 80; i++) {
+    const before = s.eventMeter;
+    const { state: cast, cast: line } = castLine(s, 0);
+    const out = strikeAfter(cast, line, 300);
+    if (out.state.eventMeter > before) jumps.push(out.state.eventMeter - before);
+    s = { ...out.state, missStreak: 0, event: null };
+  }
+  assert.ok(jumps.length > 20);
+  assert.ok(jumps.every((j) => j >= 1 && j <= 20), `a d20 alone: ${jumps.join()}`);
+  assert.ok(jumps.some((j) => j <= 5), 'never the +5');
 });
 
 test('a reload mid-cast rolls the gear the same (D53, D63)', () => {

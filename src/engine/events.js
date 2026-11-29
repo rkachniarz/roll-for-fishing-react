@@ -10,6 +10,8 @@
 //   needs   its requirements being met, checked after every cast: hidden
 //           objectives on flags and counters (R10.7, D51)
 //   arrive  the player arriving somewhere, a new game included (D89)
+//   tap     a hotspot in a view that names it being tapped (8.19, D194;
+//           src/engine/hotspots.js)
 //
 // The open event and its slide are in the state, so a reload comes back to
 // the same slide. A choice draws from the `events` stream when it rolls a die
@@ -29,7 +31,8 @@
 //  The town is a location with `town: true` (R17.1, D123), `hidden` until the nightfall event opens
 //   it (D130): no casting (`castLine` refuses), no cold, no Release, and the scene shows
 //   `src/scene/views.js` in the water's place. Its places are spots; arriving at one opens its
-//   event, WoW's gossip window, and a tap on the place the player is at opens it again. An event's
+//   event, WoW's gossip window, and a tap on the place the player is at opens it again; a place drawn
+//   inside (the inn, D194) opens its dialogue from a hotspot instead (`trigger: tap`). An event's
 //   `go:` arrives once the event closes, and a `go:` into the room runs the aquarium's meals, as
 //   `travel` does (D152).
 //  A choice's `roll:` changes where it goes (D192): the slide after `else` is reached only through
@@ -41,7 +44,7 @@ import { pick } from './tables.js';
 import { diceFrom, levelFor } from './state.js';
 import { clock } from './time.js';
 import { RARITIES } from './fish.js';
-import { learn } from './knowledge.js';
+import { learn, spotKnown } from './knowledge.js';
 import { hasPerk, levelUp } from './perks.js';
 import { vendorStatus } from './schedule.js';
 import { giveBuff } from './buffs.js';
@@ -126,7 +129,7 @@ export function meets(state, need) {
       return need.count === 'all' ? have === setPieces(need.set).length : have >= need.count;
     }
     case 'fish':
-      return state.bucket.filter((b) => (!need.species || b.fish.species === need.species) && rareEnough(b.fish, need.rarity)).reduce((n, b) => n + b.count, 0) >= need.count;
+      return state.bucket.filter((b) => (!need.species || b.fish.species === need.species) && ofRarity(b.fish, need.rarity)).reduce((n, b) => n + b.count, 0) >= need.count;
     case 'timer':
     case 'timer-done': {
       const timer = timerHere(state, need.name);
@@ -164,13 +167,14 @@ export function counter(state, name) {
 const DAY = 24 * 60;
 
 /**
- * Is a fish of this rarity or rarer, as offers' costs count it (8.17)? Any fish
- * if no rarity is asked for.
+ * Is a fish of exactly this rarity (D195: `fish epic` means epic, not "or
+ * rarer"; legendary fish are another thing, docs/ideas.md)? Any fish if no
+ * rarity is asked for. Offers' costs still count "or rarer" (barter.js).
  * @param {import('./fish.js').FishInstance} fish
  * @param {string | undefined} rarity
  */
-function rareEnough(fish, rarity) {
-  return !rarity || RARITIES.indexOf(fish.rarity) >= RARITIES.indexOf(rarity);
+function ofRarity(fish, rarity) {
+  return !rarity || fish.rarity === rarity;
 }
 
 /**
@@ -299,6 +303,41 @@ export function startEvent(state, id) {
 }
 
 /**
+ * A hotspot naming this event was tapped (8.19, D194): it starts if it is a
+ * `trigger: tap` event that can start now. Which hotspots show and what a tap
+ * on one does is src/engine/hotspots.js's.
+ * @param {GameState} state
+ * @param {string} id
+ * @returns {{ state: GameState, events: GameEvent[] }}  The same state if it can't start.
+ */
+export function tapEvent(state, id) {
+  if (state.event || content.events[id]?.trigger !== 'tap' || !canStart(state, id)) return { state, events: [] };
+  const next = structuredClone(state);
+  return { state: next, events: [open(next, id)] };
+}
+
+/**
+ * A place that comes and goes (8.17) hid with the player standing in it
+ * (D195): they are moved out to the location's first spot still there, as an
+ * event's `go:` moves them. Changes `state` in place.
+ * @param {GameState} state
+ * @returns {GameEvent[]}
+ */
+export function leaveHidden(state) {
+  const loc = content.locations[state.location];
+  const here = loc?.spots?.find((/** @type {{ id: string }} */ s) => s.id === state.spot);
+  if (!here?.needs?.length || meetsAll(state, here.needs)) return [];
+  const to = loc.spots.find((/** @type {{ id: string }} */ s) => s.id !== here.id && spotKnown(state, loc.id, s.id));
+  if (!to) return [];
+  // As with `go`: the surface features stay behind, and a lit ability goes dark.
+  partFish(state);
+  state.spot = to.id;
+  state.features = [];
+  state.lit = {};
+  return [{ type: 'place-hid', location: loc.id, spot: here.id, to: to.id }];
+}
+
+/**
  * The player has arrived where `state` says: at the start of a new game, or
  * on moving to another location or spot. The first `trigger: arrive` event
  * that can start, starts (D89). Changes `state` in place (a copy the caller
@@ -331,13 +370,15 @@ export function afterCast(state, dice, { found, empty = false, fill = 100 }) {
   const meterFull = state.eventMeter > METER_FIRES;
   if (meterFull) state.eventMeter = 0;
   tendTimers(state);
-  if (state.event) return [];
+  // A place that hid with the player in it (8.19).
+  const hid = leaveHidden(state);
+  if (state.event) return hid;
 
   const itemEvent = found ? content.items[found]?.event : null;
-  if (itemEvent && canStart(state, itemEvent)) return [open(state, itemEvent)];
+  if (itemEvent && canStart(state, itemEvent)) return [...hid, open(state, itemEvent)];
 
   for (const event of Object.values(content.events)) {
-    if (event.trigger === 'needs' && canStart(state, event.id)) return [open(state, event.id)];
+    if (event.trigger === 'needs' && canStart(state, event.id)) return [...hid, open(state, event.id)];
   }
 
   if (meterFull) {
@@ -345,9 +386,9 @@ export function afterCast(state, dice, { found, empty = false, fill = 100 }) {
     const spot = state.spot ? loc.spots?.find((/** @type {{ id: string }} */ s) => s.id === state.spot) : null;
     const table = [...(loc.events ?? []), ...(spot?.events ?? [])].filter((e) => canStart(state, e.id));
     const chosen = pick(table, dice);
-    if (chosen) return [open(state, chosen.id)];
+    if (chosen) return [...hid, open(state, chosen.id)];
   }
-  return [];
+  return hid;
 }
 
 /**
@@ -382,13 +423,16 @@ export function choose(state, index) {
   }
   next.streams = commit();
   levelUp(next, levelBefore, events);
+  // A place the choice hid, with the player in it (8.19).
+  const hid = leaveHidden(next);
+  events.push(...hid);
 
   next.event = to === 'end' ? null : { id: event.id, slide: to };
   if (!next.event) {
     events.push({ type: 'event-ended', event: event.id });
     // Moved by the event: arriving there happens now it's closed (R17.3), so
     // a place's greeting can start.
-    if (choice.effects.some((e) => e.kind === 'go' || (e.kind === 'place' && !e.open))) events.push(...arrive(next));
+    if (hid.length || choice.effects.some((e) => e.kind === 'go' || (e.kind === 'place' && !e.open))) events.push(...arrive(next));
   }
   return { state: next, events };
 }
@@ -544,7 +588,7 @@ function takeFish(state, what, dice) {
   /** @type {{ fish: import('./fish.js').FishInstance, count: number }[]} */
   const taken = [];
   for (let i = 0; i < count; i++) {
-    const stacks = state.bucket.filter((b) => (what.which !== 'species' || b.fish.species === what.species) && (what.which !== 'rarity' || rareEnough(b.fish, what.rarity)));
+    const stacks = state.bucket.filter((b) => (what.which !== 'species' || b.fish.species === what.species) && (what.which !== 'rarity' || ofRarity(b.fish, what.rarity)));
     if (!stacks.length) break;
     let stack;
     if (what.which === 'half') {

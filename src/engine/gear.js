@@ -19,6 +19,10 @@
 // this cast only, labelled with the piece's id, so the catch roll's breakdown
 // names it.
 //
+// A snap (8.19, D195) leaves the piece rebuilding: the debuff `rebuilding`
+// (content/buffs/), one per piece, given when the line comes back, and while
+// it lasts that piece rolls nothing at all, no dice drawn for it.
+//
 // Trap: Only `castLine` rolls gear, and from the `gear` stream alone (D4): drawing for it anywhere else,
 // or from another stream, shifts every later cast's goblin rolls (or another system's).
 //  A recast after a missed splash is a new cast and rolls again; the rolled sources are never put in
@@ -28,6 +32,7 @@ import { content } from '../generated/content.js';
 import { EFFECT_DICE } from './values.js';
 import { listTable, pick } from './tables.js';
 import { equippedIds } from './equipment.js';
+import { addBuff, buffFrom } from './buffs.js';
 
 /** @typedef {import('./state.js').GameState} GameState */
 /** @typedef {ReturnType<import('../dice.js').diceFor>} Dice */
@@ -39,6 +44,7 @@ import { equippedIds } from './equipment.js';
  * @property {boolean} stun   An explosion stunned a fish: one bites, and any strike in time lands it.
  * @property {boolean} scare  An explosion scared everything off: the hook comes up empty.
  * @property {boolean} snap   The line snaps: whatever is on it is lost, the bait too.
+ * @property {string[]} snapped  The pieces that snapped it, to rebuild once the line comes back (8.19).
  * @property {{ from: string, id: string, count: number }[]} items  Hauled up with the line.
  * @property {string[]} buffs  Given when the line comes back.
  * @property {number} meter  How far the event meter jumps when the line comes back.
@@ -54,10 +60,11 @@ import { equippedIds } from './equipment.js';
  */
 export function rollGear(state, dice) {
   /** @type {GearRoll} */
-  const out = { sources: [], stun: false, scare: false, snap: false, items: [], buffs: [], meter: 0, events: [] };
+  const out = { sources: [], stun: false, scare: false, snap: false, snapped: [], items: [], buffs: [], meter: 0, events: [] };
   for (const id of equippedIds(state)) {
     const rolled = content.items[id]?.rolled;
-    if (!rolled) continue;
+    // Rebuilding after a snap (8.19): nothing rolls for it until the debuff is gone.
+    if (!rolled || rebuilding(state, id)) continue;
     const effects = (rolled.effects ?? []).map((/** @type {{ value: string, add: string }} */ e) => ({
       value: e.value,
       add: /** @type {() => number} */ (dice[EFFECT_DICE[e.add]])(),
@@ -72,8 +79,10 @@ export function rollGear(state, dice) {
       for (const e of rolled.d20) {
         if (![e.on].flat().includes(face)) continue;
         did.push(e.do);
-        if (e.do === 'stun' || e.do === 'scare' || e.do === 'snap') out[/** @type {'stun' | 'scare' | 'snap'} */ (e.do)] = true;
-        else if (e.do === 'item') {
+        if (e.do === 'stun' || e.do === 'scare' || e.do === 'snap') {
+          out[/** @type {'stun' | 'scare' | 'snap'} */ (e.do)] = true;
+          if (e.do === 'snap') out.snapped.push(id);
+        } else if (e.do === 'item') {
           const got = fromTable(state, e.table, dice);
           if (got) out.items.push({ from: id, ...got });
         } else if (e.do === 'buff') out.buffs.push(e.buff);
@@ -83,6 +92,34 @@ export function rollGear(state, dice) {
     out.events.push({ type: 'gear', item: id, effects, ...(face !== undefined ? { d20: face } : {}), did });
   }
   return out;
+}
+
+/** The debuff a snapped piece mends under (8.19), in content/buffs/. */
+export const REBUILDING = 'rebuilding';
+
+/**
+ * Is this piece rebuilding after a snap (8.19)?
+ * @param {GameState} state
+ * @param {string} id  The item's.
+ */
+export function rebuilding(state, id) {
+  return state.buffs.some((b) => b.source === REBUILDING && b.item === id);
+}
+
+/**
+ * The rebuilding debuff for a piece that snapped the line (8.19): one per
+ * piece, so two pieces mend apart, each named in its description. Changes
+ * `state` in place.
+ * @param {GameState} state
+ * @param {string} id  The item's.
+ * @returns {import('./game.js').GameEvent[]}
+ */
+export function startRebuilding(state, id) {
+  const def = content.buffs?.[REBUILDING];
+  if (!def) return [];
+  const buff = buffFrom(state, def, { source: REBUILDING, label: [def.name] });
+  addBuff(state, { ...buff, id: `${REBUILDING}-${id}`, item: id, ...(def.text ? { text: def.text } : {}) });
+  return [{ type: 'gear-rebuilding', item: id }];
 }
 
 /**

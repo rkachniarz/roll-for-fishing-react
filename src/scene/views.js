@@ -1,6 +1,7 @@
 // @ts-check
 // Views that take the scene's place (R17.1, R17.5, R20.3): the town, its
-// places drawn as squares and triangles (a placeholder until CR-5); the
+// places drawn as squares and triangles (a placeholder until CR-5), with its
+// hotspots (D194); a place's inside, the inn's, with its own; the
 // player's room with the aquarium; and under the water, for the Fighter's
 // dive; and the title screen's water, after the art sheet's tank. Each covers
 // the whole width, under the dice. Placeholder art (D105), all but the title's
@@ -18,7 +19,11 @@ import { SILT_DRIFT, paintSwampUnder, underFloor } from './swamp-under.js';
 
 /**
  * @typedef {{ id: string, x: number, w: number, h: number, colour: string, roof: string }} Building
- * @typedef {{ kind: 'town', buildings: Building[], here: string | null, night?: boolean }
+ * @typedef {{ id: string, x: number, y: number, w: number, h: number, shape: 'rect' | 'ellipse' | 'triangle' | 'figure' | 'fence',
+ *   colour: string, skin?: string, hair?: string, clothes?: string }} ViewHotspot  A hotspot's placeholder look (D194,
+ *   src/engine/hotspots.js), in the play area's pixels; a figure in its townsperson's colours.
+ * @typedef {{ kind: 'town', buildings: Building[], here: string | null, night?: boolean, hotspots?: ViewHotspot[] }
+ *   | { kind: 'inside', hotspots: ViewHotspot[], night?: boolean }
  *   | { kind: 'room', tank: { key: string, species: string }[] | null }
  *   | { kind: 'dive', fish: { key: string, species: string }[], under?: string }
  *   | { kind: 'look', fish: { key: string, species: string, look: 'own' | 'shadow' }[], plants: string[], under?: string }
@@ -232,6 +237,18 @@ export function createViews(parent, rand) {
         // Where the player is: a lantern lit by the door.
         if (view.here === b.id) back.rect(x + Math.round(b.w / 2) + 7, GROUND - 22, 3, 5).fill('#ffcf4a');
       }
+      paintHotspots(view.hotspots ?? [], night);
+    } else if (view.kind === 'inside') {
+      // A place's inside (D194): a wall of planks, a floor, a beam; dimmer at night, lit by the fire. A
+      // placeholder until CR-5, with its hotspots drawn over it.
+      const night = Boolean(view.night);
+      const wall = night ? '#4e3626' : '#7a563a';
+      back.rect(0, 0, width, 150).fill(wall);
+      for (let x = 0; x < width; x += 20) back.rect(x, 0, 1, 150).fill(night ? '#3e2a1d' : '#694a31');
+      back.rect(0, 30, width, 8).fill(night ? '#2e2016' : '#4e3424');
+      back.rect(0, 150, width, SIZE - 150).fill(night ? '#3a2a1e' : '#5e4330');
+      for (let y = 162; y < SIZE; y += 14) back.rect(0, y, width, 1).fill(night ? '#2e2016' : '#4e3424');
+      paintHotspots(view.hotspots, night);
     } else if (view.kind === 'room') {
       // The tank's own bubbles, made in update: none carried in from the title or a dive.
       bubbles = [];
@@ -265,6 +282,35 @@ export function createViews(parent, rand) {
       back.rect(0, 228, width, SIZE - 228).fill('#3a3a2a');
       for (let x = 8; x < 250; x += 17) front.rect(x, 200 + ((x * 7) % 20), 2, 40).fill('#2f6f3a');
       bubbles = Array.from({ length: 10 }, () => ({ x: 10 + rand() * 236, y: 40 + rand() * 200, speed: 10 + rand() * 20 }));
+    }
+  }
+
+  /**
+   * Hotspots in their placeholder shapes (D194), in order, a later one over an
+   * earlier one; darker at night, as the town is. Squares, triangles and
+   * figures until CR-5.
+   * @param {ViewHotspot[]} list @param {boolean} night
+   */
+  function paintHotspots(list, night) {
+    const c = (/** @type {string} */ hex) => (night ? shade(hex) : hex);
+    for (const h of list) {
+      const x = offset + h.x;
+      if (h.shape === 'ellipse') back.ellipse(x + h.w / 2, h.y + h.h / 2, h.w / 2, h.h / 2).fill(c(h.colour));
+      else if (h.shape === 'triangle') back.poly([x, h.y + h.h, x + h.w, h.y + h.h, x + Math.round(h.w / 2), h.y]).fill(c(h.colour));
+      else if (h.shape === 'fence') {
+        // Posts every eight pixels, and two rails.
+        for (let px = 0; px <= h.w - 2; px += 8) back.rect(x + px, h.y, 2, h.h).fill(c(h.colour));
+        back.rect(x, h.y + Math.round(h.h * 0.25), h.w, 2).fill(c(h.colour));
+        back.rect(x, h.y + Math.round(h.h * 0.65), h.w, 2).fill(c(h.colour));
+      } else if (h.shape === 'figure') {
+        // A person: shoulders and body in their clothes, a round head in their skin, a cap of hair.
+        const head = Math.max(3, Math.round(h.w * 0.3));
+        const cx = x + Math.round(h.w / 2);
+        const neck = h.y + head * 2;
+        back.poly([cx - Math.round(h.w * 0.3), neck, cx + Math.round(h.w * 0.3), neck, x + h.w, h.y + h.h, x, h.y + h.h]).fill(c(h.clothes ?? h.colour));
+        back.circle(cx, h.y + head, head).fill(c(h.skin ?? '#d9a87a'));
+        back.rect(cx - head, h.y, head * 2, Math.max(2, Math.round(head * 0.6))).fill(c(h.hair ?? '#4a3020'));
+      } else back.rect(x, h.y, h.w, h.h).fill(c(h.colour));
     }
   }
 

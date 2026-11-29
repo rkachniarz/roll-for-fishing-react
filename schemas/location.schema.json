@@ -61,6 +61,29 @@
         "additionalProperties": false
       }
     },
+    "hotspots": {
+      "description": "Clickable things in a view, old point-and-click style (8.19, D194, docs/events.md): on the location, its street (a town's); on a spot with inside: true, that inside. Drawn in order, a later one over an earlier one. Placeholder shapes until CR-5.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "$ref": "common.schema.json#/definitions/id" },
+          "x": { "description": "Its box, in the play area's 256×256 pixels.", "type": "integer", "minimum": 0, "maximum": 255 },
+          "y": { "type": "integer", "minimum": 0, "maximum": 255 },
+          "w": { "type": "integer", "minimum": 1, "maximum": 256 },
+          "h": { "type": "integer", "minimum": 1, "maximum": 256 },
+          "shape": { "description": "Its placeholder look: a box (rect, the default), an ellipse, a triangle, a figure (a person: body, head, hair) or a fence (posts and two rails).", "enum": ["rect", "ellipse", "triangle", "figure", "fence"] },
+          "colour": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+          "person": { "description": "A figure's townsperson (content/people/): drawn in their skin, hair and clothing colours (D187).", "$ref": "common.schema.json#/definitions/id" },
+          "needs": { "description": "Shown only while these are met, in the event words (docs/events.md): \"flag bird-waiting\". Left out, always there.", "type": "array", "items": { "type": "string" } },
+          "event": { "description": "The event a tap starts: one with trigger: tap.", "$ref": "common.schema.json#/definitions/id" },
+          "go": { "description": "A spot of this location a tap walks to, as a building does (the inn's door).", "$ref": "common.schema.json#/definitions/id" },
+          "placeholder": { "$ref": "common.schema.json#/definitions/placeholder" }
+        },
+        "required": ["id", "x", "y", "w", "h", "colour"],
+        "additionalProperties": false
+      }
+    },
     "town": {
       "description": "A town (R17.1): no water and no casting; its spots are places, and arriving at one opens its dialogue. Indoors: no cold, no night on the water.",
       "type": "boolean"
@@ -132,6 +155,11 @@
             "type": "integer",
             "minimum": 1
           },
+          "inside": {
+            "description": "A town's place drawn as its own inside (8.19, D194), with its own hotspots, in place of the street: the inn. Placeholder walls and floor until CR-5.",
+            "type": "boolean"
+          },
+          "hotspots": { "$ref": "#/properties/hotspots" },
           "needs": {
             "description": "A place that comes and goes (8.17): the spot is there only while these are met, in the event words (docs/events.md): \"flag bird-waiting\". Hidden, it isn't on the map or in town, and can't be gone to.",
             "type": "array", "items": { "type": "string" }

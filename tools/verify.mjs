@@ -1171,12 +1171,67 @@ await check('the town: the inn, the innkeeper, the room (R17)', DESKTOP, '?dev&s
   report('the town: up in the room', (await page.textContent('#eventTitle')) === 'Your room');
   await page.waitForTimeout(450);
   await page.click('#eventChoices button:has-text("Go back down")');
+  // Back down, the inn is drawn inside, and nothing opens until the innkeeper is tapped (8.19, D194).
+  await page.waitForFunction(() => !document.querySelector('#event[open]'), null, { timeout: 2000 });
+  // The bench's pane, still open over the scene, out of the way.
+  await page.keyboard.press('Escape');
+  /** Where the tappable hotspots are on the page, as the game notes them (src/main.js). */
+  const hotspots = async () => /** @type {Record<string, { x: number, y: number }>} */ (JSON.parse((await page.getAttribute('body', 'data-hotspots')) ?? '{}'));
+  const inside = await hotspots();
+  report('the town: back down, the inn drawn inside with the innkeeper and the door', Boolean(inside.innkeeper && inside.door), Object.keys(inside).join());
+  await page.screenshot({ path: 'dist/verify/town-inn-inside.png' });
+  await page.mouse.move(inside.innkeeper.x, inside.innkeeper.y);
+  report('the town: a hand over the innkeeper', (await page.evaluate(() => document.getElementById('scene')?.style.cursor)) === 'pointer');
+  await page.mouse.click(inside.innkeeper.x, inside.innkeeper.y);
   await page.waitForSelector('#event[open]', { timeout: 2000 });
-  report('the town: back down, the inn has its choices now', (await page.textContent('#eventTitle')) === 'The inn');
+  report('the town: tapping the innkeeper, the inn has its choices', (await page.textContent('#eventTitle')) === 'The inn');
   await page.waitForTimeout(450);
   await page.click('#eventChoices button:has-text("The perpetual stew")');
   report('the town: the stew opens in a pane', ((await page.textContent('#paneTitle')) ?? '') === 'The perpetual stew');
   await page.screenshot({ path: 'dist/verify/town-stew.png' });
+  await page.keyboard.press('Escape');
+  // Out of the door, onto the street: its fence is there, and has a look of its own.
+  await page.mouse.click(inside.door.x, inside.door.y);
+  await page.waitForFunction(() => 'fence' in JSON.parse(document.body.dataset.hotspots ?? '{}'), null, { timeout: 2000 }).catch(() => {});
+  const street = await hotspots();
+  report('the town: out of the door, the street and its fence', Boolean(street.fence) && !street.innkeeper, Object.keys(street).join());
+  await page.screenshot({ path: 'dist/verify/town-street.png' });
+  await page.mouse.click(street.fence.x, street.fence.y);
+  await page.waitForSelector('#event[open]', { timeout: 2000 });
+  report('the town: the fence, tapped', (await page.textContent('#eventTitle')) === 'The fence');
+});
+
+/** A made-up event with a roll that can't miss (D192), put into the content as the page loads it. */
+const DIE_EVENT = `
+content.events['verify-die'] = { id: 'verify-die', title: ['A die'], once: false, trigger: 'meter', needs: [], first: 'a', slides: {
+  a: { text: ['Try your luck.'], choices: [{ text: ['Roll it'], to: 'b', needs: [], effects: [{ kind: 'roll', die: 'd20', luck: false, add: 0, target: 1, else: 'b' }] }] },
+  b: { text: ['After the roll.'], choices: [{ text: ['Bye'], to: 'end', needs: [], effects: [] }] },
+} };
+`;
+
+await check('the event die: it rolls in the pop-up, lands gold, then the next slide (8.19)', DESKTOP, '?dev&seed=1', async (page) => {
+  await page.route('**/src/generated/content.js', async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({ response, body: (await response.text()) + DIE_EVENT });
+  });
+  await page.reload();
+  await loadFrom(page, 1);
+  await page.waitForSelector('body[data-phase="idle"]', { timeout: 15000 });
+  await openBench(page);
+  await page.selectOption('#dev-event', 'verify-die');
+  await page.click('#devBench >> text=Start');
+  await page.waitForSelector('#event[open]', { timeout: 2000 });
+  await page.waitForTimeout(450);
+  await page.click('#eventChoices button:has-text("Roll it")');
+  await page.waitForSelector('.event-die canvas', { timeout: 1000 });
+  report('the event die: a die in the pop-up, where the choices were', (await page.locator('#eventChoices button').count()) === 0);
+  report('the event die: the log waits for it to land', !/You roll a d20/.test(await logText(page)));
+  await page.waitForSelector('.event-die.made', { timeout: 2000 });
+  await page.screenshot({ path: 'dist/verify/event-die.png' });
+  await page.waitForFunction(() => document.querySelector('#eventText')?.textContent?.includes('After the roll'), null, { timeout: 3000 });
+  report('the event die: then the next slide', true);
+  const log = await logText(page);
+  report('the event die: the log has the die and that it was enough, no total', /You roll a d20: \d+\. It is enough\./.test(log), log.slice(-120));
 });
 
 await check('taste: a fish eaten raw (D138)', DESKTOP, '?seed=1', async (page) => {

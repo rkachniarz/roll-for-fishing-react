@@ -51,7 +51,7 @@ export const NEEDS = {
   time: 'time <part of day>: night, dawn, morning, noon, afternoon, sunset or evening',
   caught: 'caught <fish id> <n>: at least n of that fish caught, ever (R4.2)',
   count: 'count <name> <amount>: a counter (add:) is at that amount; 5 exactly, 5+ at least, 5- at most, 3..8 between (7.7)',
-  fish: 'fish [fish id | rarity] [n]: n fish (default 1) in the bucket, of that species, or of that rarity or rarer, if given (7.8, 8.17)',
+  fish: 'fish [fish id | rarity] [n]: n fish (default 1) in the bucket, of that species, or of exactly that rarity, if given (7.8, 8.17, 8.19)',
   set: 'set <set id> <n> | all: n different pieces of the set (or all of them) in the bags (8.7)',
   temperature: 'temperature <amount>: the temperature now; 5 exactly, 5+ at least, 5- at most, 3..8 between',
   wind: 'wind <amount>: the wind now, 0 (none) to 5 (extreme), as temperature',
@@ -126,7 +126,7 @@ export const EFFECTS = {
 const AGAIN = /^(\d+)\s+(casts?|days?)$/;
 
 export const TIMES = ['night', 'dawn', 'morning', 'noon', 'afternoon', 'sunset', 'evening'];
-export const TRIGGERS = ['meter', 'needs', 'item', 'arrive'];
+export const TRIGGERS = ['meter', 'needs', 'item', 'arrive', 'tap'];
 
 const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const INT = /^-?\d+$/;
@@ -226,7 +226,7 @@ function parseNeed(words) {
       return { kind: 'set', set: args[0], count };
     }
     case 'fish': {
-      // fish | fish 3 | fish roach | fish roach 3 | fish epic 3 (that rarity or rarer, 8.17)
+      // fish | fish 3 | fish roach | fish roach 3 | fish epic 3 (exactly that rarity, 8.19)
       let species = null;
       let count = 1;
       if (args.length === 1 && INT.test(args[0])) count = Number(args[0]);

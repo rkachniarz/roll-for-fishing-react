@@ -394,6 +394,30 @@ How it works is D96.
   The log gets a line per piece as the line goes out and tooltips list the rolled parts, all text marked
   `PLACEHOLDER_UI`. `npm run sim` unchanged (no item has `rolled` yet). Tests in `test/gear.test.js`, one per effect
   with a fixture item, and in `test/dice.test.js` and `test/content.test.js`.
+- **8.19** Point and click, the event die, and the owner's answers on 8.17 (2026-11-29). **Hotspots** (D194):
+  clickable things in a view, written as `hotspots` in `content/locations/` (`schemas/location.schema.json`): on the
+  location, its street; on a spot with `"inside": true`, that inside, in place of the street. Each is a box in the
+  play area's 256×256 pixels, a placeholder shape (`rect`, `ellipse`, `triangle`, `figure` in a townsperson's
+  colours, `fence`), optional `needs` in the event words, and `event` (a new `trigger: tap`) or `go` (a spot it walks
+  to); with neither it is scenery. `src/engine/hotspots.js` says which show for a state, which is under a point (the
+  last drawn first) and what a tap does; `src/scene/views.js` draws them and the inside (`kind: 'inside'`), and
+  `src/main.js` taps them from `scene.toScene` and shows a hand over them. The content check reads their needs and
+  wants each tap to lead somewhere real. **The town:** a fence on the street, always there, with a placeholder look
+  (`content/events/fence.md`); the inn drawn inside: a door out, a hearth with a fire, the innkeeper at the bar as a
+  figure, the bar and a table, all placeholder shapes. `the-inn` is `trigger: tap` now, opened by tapping the
+  innkeeper; the first arrival still opens `innkeeper-first` at once. **The event die:** a choice's `roll:` shows its
+  die in the pop-up in place of the choices (`showEventDie` in `src/main.js`): a d20 is the desk's die drawn by
+  `src/scene/dice.js` into its own canvas, at a whole number of device pixels, landing with its number gold if it was
+  enough and red if not (`landInk`), the pop-up glowing to match, with sparkles on a natural 20 (CSS, a placeholder
+  look); other dice a plain square. The log line waits for it to land; reduced motion shows it landed at once.
+  **`fish epic` is exactly epic** now, in `needs:` and `lose:` (offers' costs still count "or rarer"). **A place
+  that hides** with the player in it moves them to the location's first spot still there (`leaveHidden`, after a
+  choice and after a cast; a placeholder log line). **Goblin gear:** a log line only when a piece's d20 sets
+  something off; a scare gives the meter no empty-hook bonus; a snap leaves the piece rebuilding, the debuff
+  `rebuilding` (6 casts, one per piece, "The <piece> is rebuilding" through a buff's new `text` with `{item}`),
+  during which nothing rolls for it (D195). No save version change. Tests in `test/town.test.js`,
+  `test/events.test.js` and `test/gear.test.js`; browser checks: the town walked through the inn's inside, its
+  door and the fence, and the event die with a made-up event put into the page's content.
 
 ## Phase 9: Balance and finish (in progress)
 

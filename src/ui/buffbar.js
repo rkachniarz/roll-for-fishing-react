@@ -8,6 +8,7 @@
 // It sits in the layer over the scene (D71): taps on it never reach the water.
 
 import { t } from '../strings.js';
+import { content } from '../generated/content.js';
 
 /** @typedef {import('../engine/state.js').Buff} Buff */
 
@@ -34,15 +35,18 @@ export function remaining(buff) {
 
 /**
  * What a buff does, from its effects (R8.6): "+20 Fish Find". A class fish's
- * debuff (D114) starts with its `label`: string keys, "Witch: Darkness".
+ * debuff (D114) starts with its `label`: string keys, "Witch: Darkness". A
+ * buff about an item says so in its `text` (8.19): "Rebuilding…: The Goblin
+ * Fishing Line is rebuilding".
  * @param {Buff & { label?: string[] }} buff
  */
 export function describeBuff(buff) {
   /** @param {number | string} add */
   const amount = (add) => (typeof add === 'string' ? `+${add}` : `${add < 0 ? '−' : '+'}${Math.abs(add)}`);
   const effects = buff.effects.map((e) => `${amount(e.add)} ${t(`value.${e.value}`)}`).join(', ');
-  if (!buff.label?.length) return effects;
-  const label = buff.label.map((k) => t(k)).join(': ');
+  const item = buff.item && content.items[buff.item] ? t(content.items[buff.item].name) : '';
+  const label = [...(buff.label ?? []).map((k) => t(k)), ...(buff.text ? [t(buff.text, { item })] : [])].join(': ');
+  if (!label) return effects;
   return effects ? `${label}. ${effects}` : label;
 }
 

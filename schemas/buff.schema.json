@@ -7,6 +7,7 @@
     "placeholder": { "$ref": "common.schema.json#/definitions/placeholder" },
     "id": { "$ref": "common.schema.json#/definitions/id" },
     "name": { "$ref": "common.schema.json#/definitions/text" },
+    "text": { "description": "A line under the name on the bar (8.19); {item} becomes the name of the item it is about, as the piece of goblin gear that is rebuilding.", "$ref": "common.schema.json#/definitions/text" },
     "debuff": { "description": "Red, and can't be cancelled (R12.7).", "type": "boolean" },
     "effects": { "type": "array", "items": { "$ref": "common.schema.json#/definitions/effect" } },
     "duration": {

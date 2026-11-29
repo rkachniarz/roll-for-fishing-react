@@ -8,7 +8,7 @@ placeholder, then take its mark away (or the field's name from the list). The ga
 **Not here:** anything written by hand; this file is rebuilt from `content/`. The art's placeholders are listed under
 their `CR-n` task in `DEV_PLAN.md`.
 
-## buffs (13)
+## buffs (14)
 
 | id | what is a placeholder |
 |---|---|
@@ -22,6 +22,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | plantain-float | all of it |
 | potion-of-breath | all of it |
 | queasy | all of it |
+| rebuilding | all of it |
 | rested | all of it |
 | snap-elixir | all of it |
 | veil-elixir | all of it |
@@ -32,11 +33,12 @@ their `CR-n` task in `DEV_PLAN.md`.
 |---|---|
 | rogue-fisher | effects |
 
-## events (12)
+## events (13)
 
 | id | what is a placeholder |
 |---|---|
 | alchemist | all of it |
+| fence | all of it |
 | inn-morning | all of it |
 | innkeeper-first | all of it |
 | nightfall | all of it |
@@ -220,7 +222,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | water-lobelia | flavor |
 | waterwheel-plant | flavor |
 
-## locations (11)
+## locations (18)
 
 | id | what is a placeholder |
 |---|---|
@@ -235,6 +237,13 @@ their `CR-n` task in `DEV_PLAN.md`.
 | river / lower-river | name |
 | river / river-mouth | name |
 | town | all of it |
+| town / inn / hotspot door | all of it |
+| town / inn / hotspot hearth | all of it |
+| town / inn / hotspot fire | all of it |
+| town / inn / hotspot innkeeper | all of it |
+| town / inn / hotspot bar | all of it |
+| town / inn / hotspot table | all of it |
+| town / hotspot fence | all of it |
 
 ## people (5)
 

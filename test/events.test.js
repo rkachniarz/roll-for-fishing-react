@@ -830,13 +830,13 @@ test('a guard who only comes while the player stays: a timer while here and trig
   );
 });
 
-test('losing half the bucket at random, and fish by rarity, least valuable first (8.17)', () => {
+test('losing half the bucket at random, and fish of exactly a rarity, least valuable first (8.17, 8.19)', () => {
   const fish = (/** @type {string} */ species, /** @type {number} */ size, /** @type {string} */ rarity) => ({ species, subname: -1, band: 2, size, difficulty: 1, xp: 1, rarity });
   const roach = fish('roach', 20, 'common');
   const pike = fish('northern-pike', 80, 'epic');
   const bigPike = fish('northern-pike', 95, 'epic');
   const carp = fish('golden-carp', 60, 'legendary');
-  withEvent(eventFrom(`---\nid: test-share\ntitle: x\nonce: false\n---\n\n## a\nx\n\n- half -> end\n  lose: half fish\n- epic -> end\n  needs: fish epic 3\n  lose: 3 fish epic\n`), () => {
+  withEvent(eventFrom(`---\nid: test-share\ntitle: x\nonce: false\n---\n\n## a\nx\n\n- half -> end\n  lose: half fish\n- epic -> end\n  needs: fish epic 2\n  lose: 3 fish epic\n`), () => {
     const base = { ...startEvent(game(), 'test-share'), bucket: [{ fish: roach, count: 2 }, { fish: pike, count: 1 }, { fish: bigPike, count: 1 }, { fish: carp, count: 1 }] };
     const half = choose(base, 0);
     const lost = half.events.filter((e) => e.type === 'event-lost-fish').reduce((n, e) => n + e.count, 0);
@@ -850,16 +850,17 @@ test('losing half the bucket at random, and fish by rarity, least valuable first
     assert.ok(picks.size > 1);
     assert.deepEqual(choose({ ...base, bucket: [{ fish: roach, count: 1 }] }, 0).state.bucket, [], 'one fish: rounded up, it goes');
 
-    assert.ok(meets(base, { kind: 'fish', species: null, rarity: 'epic', count: 3 }), 'two epic and a legendary: three, epic or rarer');
-    assert.ok(!meets(base, { kind: 'fish', species: null, rarity: 'epic', count: 4 }));
+    // `fish epic` means exactly epic (8.19): the legendary carp doesn't count, nor go.
+    assert.ok(meets(base, { kind: 'fish', species: null, rarity: 'epic', count: 2 }), 'two epic');
+    assert.ok(!meets(base, { kind: 'fish', species: null, rarity: 'epic', count: 3 }), 'a legendary fish is not an epic one');
+    assert.ok(!meets(base, { kind: 'fish', species: null, rarity: 'rare', count: 1 }), 'nor is an epic one rare');
     const epic = choose(base, 1);
     assert.deepEqual(epic.events.filter((e) => e.type === 'event-lost-fish'), [
       { type: 'event-lost-fish', fish: pike, count: 1 },
       { type: 'event-lost-fish', fish: bigPike, count: 1 },
-      { type: 'event-lost-fish', fish: carp, count: 1 },
     ]);
-    assert.deepEqual(epic.state.bucket, [{ fish: roach, count: 2 }], 'the common ones stay');
-    assert.equal(openSlide({ ...base, bucket: [{ fish: pike, count: 2 }, { fish: roach, count: 5 }] })?.choices.length, 1, 'two epic: the hand-in is hidden');
+    assert.deepEqual(epic.state.bucket, [{ fish: roach, count: 2 }, { fish: carp, count: 1 }], 'the common ones and the legendary stay');
+    assert.equal(openSlide({ ...base, bucket: [{ fish: pike, count: 1 }, { fish: carp, count: 3 }] })?.choices.length, 1, 'one epic: the hand-in is hidden');
   });
 });
 
@@ -882,6 +883,49 @@ test('a reward from a loot table, picked by weight (8.17)', () => {
   }
 });
 
+test('npm run content checks hotspots: what a tap does, where they are drawn, their needs (8.19, D194)', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'rff-hotspots-'));
+  try {
+    await cp(join(root, 'schemas'), join(dir, 'schemas'), { recursive: true });
+    await cp(join(root, 'content'), join(dir, 'content'), { recursive: true });
+    await writeFile(join(dir, 'content/events/test-untapped.md'), `---
+id: test-untapped
+title: x
+trigger: tap
+once: false
+---
+## a
+x
+- Bye -> end
+`);
+    const town = JSON.parse(await readFile(join(dir, 'content/locations/town.json'), 'utf8'));
+    const box = { x: 10, y: 10, w: 10, h: 10, colour: '#000000' };
+    town.hotspots.push(
+      { id: 'meter-event', ...box, event: 'frog' },
+      { id: 'nowhere', ...box, go: 'no-such-spot' },
+      { id: 'both', ...box, event: 'fence', go: 'square' },
+      { id: 'too-wide', ...box, x: 250 },
+      { id: 'odd-need', ...box, needs: ['colour blue'] },
+      { id: 'meter-event', ...box },
+    );
+    town.spots.find((/** @type {{ id: string }} */ s) => s.id === 'square').hotspots = [{ id: 'outside', ...box }];
+    await writeFile(join(dir, 'content/locations/town.json'), JSON.stringify(town));
+    const built = await buildContent(dir);
+    const has = (/** @type {string[]} */ list, /** @type {string} */ text) => list.some((e) => e.includes(text));
+    assert.ok(has(built.errors, '(meter-event): event "frog" needs "trigger: tap"'), built.errors.join(' | '));
+    assert.ok(has(built.errors, '(nowhere): town has no spot "no-such-spot"'));
+    assert.ok(has(built.errors, '(both): "event" or "go"'));
+    assert.ok(has(built.errors, '(too-wide): the box goes past'));
+    assert.ok(has(built.errors, '(odd-need): no requirement "colour"'));
+    assert.ok(has(built.errors, 'two hotspots called "meter-event"'));
+    assert.ok(has(built.errors, '(square): hotspots on a spot need "inside": true'));
+    assert.ok(has(built.warnings, 'test-untapped.md: nothing starts it'));
+    assert.ok(!has(built.warnings, 'the-inn.md: nothing starts it'), 'the innkeeper starts it');
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
 test('a place that comes and goes: a spot with needs is there only while they are met (8.17)', async () => {
   const { spotKnown, mapMarks } = await import('../src/engine/knowledge.js');
   const lake = content.locations.lake;
@@ -895,6 +939,45 @@ test('a place that comes and goes: a spot with needs is there only while they ar
     assert.ok(spotKnown(waiting, 'lake', 'test-fence'));
     assert.ok(mapMarks(waiting).some((m) => m.spot === 'test-fence'));
     assert.equal(travel(waiting, 'lake', 'test-fence').state.spot, 'test-fence');
+  } finally {
+    lake.spots.pop();
+  }
+});
+
+test('a place that hides moves a player standing there out to the first spot (8.19)', () => {
+  const lake = content.locations.lake;
+  lake.spots.push({ id: 'test-fence', name: 'spot.lake.reedy-shore', map: { x: 10, y: 10 }, needs: [{ kind: 'flag', name: 'bird-waiting' }] });
+  try {
+    withEvent(eventFrom(`---
+id: test-hide
+title: x
+once: false
+---
+
+## a
+x
+
+- The bird flies -> end
+  clear: bird-waiting
+- It stays -> end
+`), () => {
+      const there = { ...startEvent(game(), 'test-hide'), location: 'lake', spot: 'test-fence', flags: { 'bird-waiting': true } };
+      const stays = choose(there, 1);
+      assert.equal(stays.state.spot, 'test-fence', 'still there while its needs are met');
+      const gone = choose(there, 0);
+      assert.equal(gone.state.spot, lake.spots[0].id, "out to the location's first spot");
+      assert.deepEqual(gone.events.find((e) => e.type === 'place-hid'), { type: 'place-hid', location: 'lake', spot: 'test-fence', to: lake.spots[0].id });
+      // Elsewhere, nothing moves.
+      const elsewhere = choose({ ...there, spot: lake.spots[0].id }, 0);
+      assert.ok(!elsewhere.events.some((e) => e.type === 'place-hid'));
+    });
+    // A timer running out while fishing there: after the cast.
+    const s = { ...game(), location: 'lake', spot: 'test-fence', timers: { 'bird-away': { casts: 0 } } };
+    lake.spots[lake.spots.length - 1].needs = [{ kind: 'timer', name: 'bird-away' }];
+    const after = structuredClone(s);
+    const events = afterCast(after, diceFor(createRng(1)), {});
+    assert.equal(after.spot, lake.spots[0].id);
+    assert.ok(events.some((e) => e.type === 'place-hid'));
   } finally {
     lake.spots.pop();
   }

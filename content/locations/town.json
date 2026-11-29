@@ -12,6 +12,19 @@
   "treasure": [],
   "junk": [],
   "emptyHook": 0,
+  "hotspots": [
+    {
+      "id": "fence",
+      "x": 116,
+      "y": 160,
+      "w": 30,
+      "h": 20,
+      "shape": "fence",
+      "colour": "#8a6a44",
+      "event": "fence",
+      "placeholder": true
+    }
+  ],
   "spots": [
     {
       "id": "square",
@@ -19,7 +32,70 @@
     },
     {
       "id": "inn",
-      "name": "the inn"
+      "name": "the inn",
+      "inside": true,
+      "hotspots": [
+        {
+          "id": "door",
+          "x": 20,
+          "y": 92,
+          "w": 28,
+          "h": 58,
+          "colour": "#4a3020",
+          "go": "square",
+          "placeholder": true
+        },
+        {
+          "id": "hearth",
+          "x": 62,
+          "y": 104,
+          "w": 40,
+          "h": 46,
+          "colour": "#5a4a40",
+          "placeholder": true
+        },
+        {
+          "id": "fire",
+          "x": 70,
+          "y": 132,
+          "w": 24,
+          "h": 14,
+          "shape": "triangle",
+          "colour": "#e07a2a",
+          "placeholder": true
+        },
+        {
+          "id": "innkeeper",
+          "x": 164,
+          "y": 88,
+          "w": 24,
+          "h": 48,
+          "shape": "figure",
+          "colour": "#7a5a3a",
+          "person": "innkeeper",
+          "event": "the-inn",
+          "placeholder": true
+        },
+        {
+          "id": "bar",
+          "x": 120,
+          "y": 128,
+          "w": 116,
+          "h": 30,
+          "colour": "#6b4226",
+          "placeholder": true
+        },
+        {
+          "id": "table",
+          "x": 30,
+          "y": 184,
+          "w": 64,
+          "h": 22,
+          "shape": "ellipse",
+          "colour": "#7a5030",
+          "placeholder": true
+        }
+      ]
     },
     {
       "id": "room",

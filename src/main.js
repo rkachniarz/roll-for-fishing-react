@@ -37,7 +37,8 @@
 //  The slot is kept in `flyoutKey` and the list redrawn with the pane, so it never shows stale
 //   bags.
 
-import { createRng, deriveSeed, randomSeed } from './rng.js';
+import { createRng, deriveSeed, mulberry32, randomSeed } from './rng.js';
+import { DICE_COLOURS, ROLL_MS, createDice } from './scene/dice.js';
 import { diceFor } from './dice.js';
 import { content } from './generated/content.js';
 import { t, tParts } from './strings.js';
@@ -63,20 +64,21 @@ import { createBench } from './dev.js';
 import { createBuffBar } from './ui/buffbar.js';
 import { flyIcon } from './ui/flight.js';
 import { createLog } from './ui/log.js';
-import { bagTab, effectsText, fishName, hoursText, link, rarityColour, showStatusWhen, showTasteWhen, weightText } from './ui/links.js';
+import { bagTab, fishName, hoursText, link, rarityColour, showStatusWhen, showTasteWhen, weightText } from './ui/links.js';
 import { fishWeight } from './engine/fish.js';
 import { createMap } from './ui/map.js';
 import { bagPane, bucketPane, journalPane, menuPane, playerPane, settingsPane, shopPane, slotFlyout } from './ui/panels.js';
 import { floatText } from './ui/floater.js';
 import { bindTip, hideTip } from './ui/tooltip.js';
 import { eventIcon, iconName, paintIcon, weatherIcon } from './scene/icons.js';
-import { paintFace } from './scene/faces.js';
+import { faceColours, paintFace } from './scene/faces.js';
 import { PART_NAMES, PEOPLES, optionsFor, refit, rollPart, stepPart } from './engine/looks.js';
 import { personName, playerLook, playerPicks, townsperson } from './engine/people.js';
 import { equip, fits, hookFish, isTiny, moveEquipped, moveInBags, quickEquip, unequip, EQUIPMENT_SLOTS } from './engine/equipment.js';
 import { setupDrag } from './ui/drag.js';
 import { showError } from './ui/errors.js';
 import { arrive, choose, openSlide } from './engine/events.js';
+import { hotspotAt, hotspotsHere, insideHere, tapHotspot, tappable } from './engine/hotspots.js';
 import { hasPerk, owedLevels, settlePerks, takePerk } from './engine/perks.js';
 import { eventWords, sayEventText } from './ui/event-words.js';
 import { useItem } from './engine/buffs.js';
@@ -530,16 +532,23 @@ function openEvent() {
         if (!state || performance.now() - openedAt < 400) return;
         const out = choose(state, c.index);
         state = out.state;
-        logEvents(out.events);
         save(state);
-        if (state.event) openEvent();
-        else {
-          dialog.close();
-          if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
-          // A choice that opened a barter window (R18.2).
-          if (state.shop) pane = 'shop';
-        }
-        render();
+        const next = () => {
+          if (!state) return;
+          logEvents(out.events);
+          if (state.event) openEvent();
+          else {
+            dialog.close();
+            if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+            // A choice that opened a barter window (R18.2).
+            if (state.shop) pane = 'shop';
+          }
+          render();
+        };
+        // A choice that rolled (D192): the die rolls in the pop-up first, and the log tells it once it lands.
+        const roll = out.events.find((e) => e.type === 'event-roll');
+        if (roll) showEventDie(roll, next);
+        else next();
       });
       return b;
     }),
@@ -547,6 +556,73 @@ function openEvent() {
   if (!dialog.open) {
       dialog.showModal();
   }
+}
+
+/** The event die's pixels, as drawn by src/scene/dice.js: room for the die to roll in from the right and bounce. */
+const EVENT_DIE = { w: 112, h: 64 };
+/** How long the event die stays still, its colour showing, before the next slide. */
+const EVENT_DIE_HOLD_MS = 900;
+
+/**
+ * The event die (8.19, D195): a choice's roll (D192) shown in the pop-up, where its
+ * choices were. It rolls and lands gold if it was enough, red if not, with a
+ * natural 20 lit up (a placeholder look, CR-9); then `done` goes on to the
+ * next slide. The engine rolled it already; the total, with the hidden Luck,
+ * is never shown (R6.7). A d20 is the desk's die (src/scene/dice.js), drawn at
+ * a whole number of device pixels (D10); other dice are a plain square with
+ * the number until they have their own. Reduced motion: it is there at once.
+ * @param {GameEvent} roll  The `event-roll` event: its die, the face it shows, whether it was enough.
+ * @param {() => void} done
+ */
+function showEventDie(roll, done) {
+  const natural = roll.die === 'd20' && roll.result === 20;
+  const box = document.createElement('div');
+  box.className = 'event-die';
+  box.dataset.die = roll.die;
+  box.setAttribute('role', 'img');
+  box.setAttribute('aria-label', t(roll.made ? 'log.event-roll-made' : 'log.event-roll-missed', { die: roll.die, result: roll.result }));
+  $('eventChoices').replaceChildren(box);
+  const still = reducedMotion.matches;
+  const land = () => {
+    box.classList.add(roll.made ? 'made' : 'missed');
+    if (natural) box.classList.add('natural');
+    window.setTimeout(done, EVENT_DIE_HOLD_MS);
+  };
+  if (roll.die !== 'd20') {
+    const face = Object.assign(document.createElement('span'), { className: 'event-die-face', textContent: still ? String(roll.result) : '?' });
+    box.append(face);
+    if (still) land();
+    else
+      window.setTimeout(() => {
+        face.textContent = String(roll.result);
+        land();
+      }, ROLL_MS);
+    return;
+  }
+  // Cosmetic only (D4): the throw's path, the same for the same face.
+  const dice = createDice(() => {}, mulberry32(roll.result * 7919));
+  dice.setSize(EVENT_DIE.w, EVENT_DIE.h);
+  const canvas = dice.canvas();
+  // A whole number of device pixels per die pixel (D10), about two CSS pixels.
+  const ratio = window.devicePixelRatio || 1;
+  const k = Math.max(1, Math.round(2 * ratio)) / ratio;
+  canvas.style.width = `${EVENT_DIE.w * k}px`;
+  canvas.style.height = `${EVENT_DIE.h * k}px`;
+  box.append(canvas);
+  const ink = roll.made ? DICE_COLOURS.gold : DICE_COLOURS.crit;
+  const start = performance.now();
+  const { settled } = dice.roll([{ value: roll.result, kept: true, landInk: ink }], { x: EVENT_DIE.w / 2, y: EVENT_DIE.h / 2 + 4 }, still ? start - 1e5 : start, undefined, { stay: true });
+  let landed = false;
+  const frame = () => {
+    const now = performance.now();
+    dice.update(now);
+    if (now >= settled && !landed) {
+      landed = true;
+      land();
+    }
+    if (box.isConnected && !landed) requestAnimationFrame(frame);
+  };
+  frame();
 }
 
 /**
@@ -855,13 +931,22 @@ function describeEvent(e) {
     case 'escaped':
       return tParts(e.snapped ? 'log.snapped' : e.thrown ? 'log.thrown' : 'log.escaped', { fish: fishLink(e.fish) });
     case 'gear': {
-      // Goblin gear as the line goes out (D193): what its dice shifted, and what its own d20 set off.
-      if (!e.effects.length && !e.did.length) return null;
+      // Goblin gear as the line goes out (D193): a line only when its own d20 sets something off (8.19); the
+      // plain swing of its dice shows in the roll's breakdown.
+      if (!e.did.length) return null;
       return [
         ...tParts('log.gear', { item: itemLink(e.item) }),
-        ...(e.effects.length ? [' ', t('log.gear-effects', { effects: effectsText(e.effects) })] : []),
         ...e.did.flatMap((/** @type {string} */ what) => [' ', t(`log.gear-${what}`, { roll: e.d20 })]),
       ];
+    }
+    case 'gear-rebuilding':
+      // A snapped piece mends, rolling nothing for a while (8.19).
+      return tParts('log.gear-rebuilding', { item: itemLink(e.item) });
+    case 'place-hid': {
+      // A place that hid with the player in it (8.19).
+      const spots = content.locations[e.location]?.spots ?? [];
+      const name = (/** @type {string} */ id) => t(spots.find((/** @type {{ id: string }} */ x) => x.id === id)?.name ?? id);
+      return [t('log.place-hid', { spot: name(e.spot), to: name(e.to) })];
     }
     case 'gear-item': {
       const parts = tParts('log.gear-found', { item: itemLink(e.found) });
@@ -1660,6 +1745,7 @@ function poolShadows(s) {
 function viewFor(s) {
   // Which painted spot's picture under the water shows (D159), for tools/verify.mjs.
   document.body.dataset.under = '';
+  document.body.dataset.hotspots = '{}';
   if (looking && !s.dive) {
     // Only the weed that grows at this spot (the owner, D139): the plants in its own lists.
     const loc = content.locations[s.location];
@@ -1696,17 +1782,46 @@ function viewFor(s) {
     };
     return { kind: 'room', tank: hasPerk(s, 'aquarium') ? (s.aquarium ?? []).map((f) => ({ key: tankKey(f), species: f.species })) : null };
   }
+  const part = clock(s.time).partOfDay;
+  const night = part === 'night' || part === 'evening';
+  // Hotspots (8.19, D194): an inside's own, or the street's; where the tappable ones are, for tools/verify.mjs.
+  const here = hotspotsHere(s);
+  document.body.dataset.hotspots = JSON.stringify(
+    Object.fromEntries(here.filter(tappable).map((h) => [h.id, scene.toClient({ x: h.x + h.w / 2, y: h.y + h.h / 2 })])),
+  );
+  const hotspots = here.map(viewHotspot);
+  if (insideHere(s)) return { kind: 'inside', hotspots, night };
   const buildings = Object.entries(BUILDINGS)
     .filter(([id]) => spotKnown(s, s.location, id))
     .map(([id, b]) => ({ id, ...b }));
-  const part = clock(s.time).partOfDay;
-  return { kind: 'town', buildings, here: s.spot, night: part === 'night' || part === 'evening' };
+  return { kind: 'town', buildings, here: s.spot, night, hotspots };
 }
 
 /**
- * A tap or click in a view: a building is gone to (or its dialogue opened
- * again, if the player is there); a fish in the dive is struck at.
- * @param {{ x: number, y: number }} point
+ * A hotspot as the view draws it (D194): its box and placeholder shape, and a
+ * figure's townsperson's colours (D187).
+ * @param {import('./engine/hotspots.js').Hotspot} h
+ * @returns {import('./scene/views.js').ViewHotspot}
+ */
+function viewHotspot(h) {
+  const look = h.person && content.people[h.person] ? faceColours(townsperson(h.person)) : null;
+  return {
+    id: h.id,
+    x: h.x,
+    y: h.y,
+    w: h.w,
+    h: h.h,
+    shape: h.shape ?? 'rect',
+    colour: h.colour,
+    ...(look ? { skin: look.skin, hair: look.hair, clothes: look.clothes } : {}),
+  };
+}
+
+/**
+ * A tap or click in a view: a hotspot is tapped (D194); a building is gone to
+ * (or its dialogue opened again, if the player is there); a fish in the dive
+ * is struck at.
+ * @param {{ x: number, y: number }} point  In the play area's pixels (scene.toScene).
  */
 function actInView(point) {
   if (!state) return;
@@ -1715,8 +1830,30 @@ function actInView(point) {
     if (hit?.kind === 'fish') strikeInDive(diveMap[hit.index]);
     return;
   }
-  if (hit?.kind === 'building') visit(hit.id);
+  const spot = hotspotAt(state, point);
+  if (spot) tapSpot(spot.id);
+  else if (hit?.kind === 'building') visit(hit.id);
   else if (state.spot === 'room') visit('room');
+}
+
+/**
+ * A hotspot tapped (8.19, D194): its event opens, or the player walks where it
+ * goes (the inn's door), as a building takes them.
+ * @param {string} id
+ */
+function tapSpot(id) {
+  if (!state || state.event) return;
+  const out = tapHotspot(state, id);
+  if (out.go) {
+    travelTo(state.location, out.go);
+    return;
+  }
+  if (out.state === state) return;
+  state = out.state;
+  logEvents(out.events);
+  save(state);
+  render();
+  promptPlayer();
 }
 
 /**
@@ -1978,7 +2115,7 @@ canvas.addEventListener('pointermove', (e) => {
   const p = scene.toScene(e.clientX, e.clientY);
   let cursor = 'default';
   if (state.dive) cursor = scene.viewHit(p)?.kind === 'fish' ? hookCursor : 'default';
-  else if (content.locations[state.location]?.town) cursor = scene.viewHit(p) ? 'pointer' : 'default';
+  else if (content.locations[state.location]?.town) cursor = hotspotAt(state, p) || scene.viewHit(p) ? 'pointer' : 'default';
   else {
     const w = waterAt(state.location, state.spot);
     if (p.x >= w.x0 && p.x <= w.x1 && p.y >= w.y0 && p.y <= w.y1) cursor = hookCursor;

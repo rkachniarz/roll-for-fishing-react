@@ -27,6 +27,32 @@ Items with no note are left alone.
 
 Newest first.
 
+## Point and click, the event die, the owner's answers on 8.17 (2026-11-29, 8.19, D194, D195)
+
+- **The innkeeper's greeting still opens on the first arrival** (`innkeeper-first`, `trigger: arrive`), so a
+  player sent "straight to the inn" by the night meets them at once and learns of the room; after that, arriving
+  shows the inside and the innkeeper is tapped to talk, the night's choice included. Keep it, or make the first
+  greeting a tap too?
+- **The inn's inside:** a door on the left back to the square, a hearth with a fire, the innkeeper behind a bar on
+  the right, a round table at the front. Does that layout suit until CR-5's painting?
+- **The inn's door takes the player to the square** (as a hotspot with `go`). Should leaving the inn go somewhere
+  else, or should there be stairs up to the room as a hotspot too?
+- **The fence has a look of its own** when tapped ("A low wooden fence along the street, grey with weather. Nothing
+  sits on it."), so tapping it isn't silent before the bird. Keep the look, or make the fence scenery until the bird
+  comes?
+- **The fence stands between the inn and the Alchemist's,** behind the street.
+- **The event die stays still for 0.9 s** after landing before the next slide, about 1.6 s in all; with reduced
+  motion it is there at once and the slide follows after 0.9 s.
+- **The natural 20's flair:** the pop-up's glow pulses twice and two gold sparkles (✦) appear, all CSS. Enough, or
+  something on the die itself?
+- **Dice other than a d20 in an event** show as a plain square with the number, since the desk's die is a d20 only.
+- **Rebuilding stops the whole piece,** its dice on game values as well as its own d20 (the owner's words: "that
+  piece's rolled effects don't happen"), and no dice are drawn for it meanwhile.
+- **The rebuilding debuff comes when the line comes back,** like the other side effects, so a line pulled out before
+  a bite neither snaps nor needs mending.
+- **A place that hides sends the player to the first spot still there,** which in town is the square. The log line:
+  "You can stay at the fence no longer, and go back to the square."
+
 ## Goblin gear that rolls (2026-11-29, 8.17, D193)
 
 - **The content check only warns when something bad sits on a face other than 1** (a d20 that snaps on 1 and 2), so

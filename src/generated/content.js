@@ -10147,6 +10147,20 @@ export const content = {
       "treasure": [],
       "junk": [],
       "emptyHook": 0,
+      "hotspots": [
+        {
+          "id": "fence",
+          "x": 116,
+          "y": 160,
+          "w": 30,
+          "h": 20,
+          "shape": "fence",
+          "colour": "#8a6a44",
+          "event": "fence",
+          "placeholder": true,
+          "needs": []
+        }
+      ],
       "spots": [
         {
           "id": "square",
@@ -10154,7 +10168,76 @@ export const content = {
         },
         {
           "id": "inn",
-          "name": "location.town.spots.inn.name"
+          "name": "location.town.spots.inn.name",
+          "inside": true,
+          "hotspots": [
+            {
+              "id": "door",
+              "x": 20,
+              "y": 92,
+              "w": 28,
+              "h": 58,
+              "colour": "#4a3020",
+              "go": "square",
+              "placeholder": true,
+              "needs": []
+            },
+            {
+              "id": "hearth",
+              "x": 62,
+              "y": 104,
+              "w": 40,
+              "h": 46,
+              "colour": "#5a4a40",
+              "placeholder": true,
+              "needs": []
+            },
+            {
+              "id": "fire",
+              "x": 70,
+              "y": 132,
+              "w": 24,
+              "h": 14,
+              "shape": "triangle",
+              "colour": "#e07a2a",
+              "placeholder": true,
+              "needs": []
+            },
+            {
+              "id": "innkeeper",
+              "x": 164,
+              "y": 88,
+              "w": 24,
+              "h": 48,
+              "shape": "figure",
+              "colour": "#7a5a3a",
+              "person": "innkeeper",
+              "event": "the-inn",
+              "placeholder": true,
+              "needs": []
+            },
+            {
+              "id": "bar",
+              "x": 120,
+              "y": 128,
+              "w": 116,
+              "h": 30,
+              "colour": "#6b4226",
+              "placeholder": true,
+              "needs": []
+            },
+            {
+              "id": "table",
+              "x": 30,
+              "y": 184,
+              "w": 64,
+              "h": 22,
+              "shape": "ellipse",
+              "colour": "#7a5030",
+              "placeholder": true,
+              "needs": []
+            }
+          ]
         },
         {
           "id": "room",
@@ -13701,6 +13784,17 @@ export const content = {
         "casts": 8
       }
     },
+    "rebuilding": {
+      "id": "rebuilding",
+      "placeholder": true,
+      "name": "buff.rebuilding.name",
+      "text": "buff.rebuilding.text",
+      "debuff": true,
+      "effects": [],
+      "duration": {
+        "casts": 6
+      }
+    },
     "rested": {
       "id": "rested",
       "placeholder": true,
@@ -16352,6 +16446,39 @@ export const content = {
       "face": "alchemist",
       "placeholder": true
     },
+    "fence": {
+      "id": "fence",
+      "title": [
+        "event.fence.title"
+      ],
+      "once": false,
+      "trigger": "tap",
+      "needs": [
+        {
+          "kind": "location",
+          "id": "town"
+        }
+      ],
+      "first": "start",
+      "slides": {
+        "start": {
+          "text": [
+            "event.fence.start.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.fence.start.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        }
+      },
+      "placeholder": true
+    },
     "frog": {
       "id": "frog",
       "title": [
@@ -17040,7 +17167,7 @@ export const content = {
         "event.the-inn.title"
       ],
       "once": false,
-      "trigger": "arrive",
+      "trigger": "tap",
       "needs": [
         {
           "kind": "location",
@@ -18304,6 +18431,8 @@ export const strings = {
     "buff.plantain-float.name": "Floating draught",
     "buff.potion-of-breath.name": "Potion of breath",
     "buff.queasy.name": "Queasy",
+    "buff.rebuilding.name": "Rebuilding…",
+    "buff.rebuilding.text": "The {item} is rebuilding",
     "buff.rested.name": "Well rested",
     "buff.snap-elixir.name": "Snap elixir",
     "buff.veil-elixir.name": "Veil elixir",
@@ -18930,6 +19059,9 @@ export const strings = {
     "event.alchemist.start.3": "Leave",
     "event.alchemist.pebbles.text": "The Alchemist turns a pebble over in their fingers. \"Wouldn't you like to know.\" They put it in a drawer with a lot of others, and lock it.",
     "event.alchemist.pebbles.0": "Fair enough",
+    "event.fence.title": "The fence",
+    "event.fence.start.text": "A low wooden fence along the street, grey with weather. Nothing sits on it.",
+    "event.fence.start.0": "Walk on",
     "event.frog.title": "A froggy encounter",
     "event.frog.start.text": "You see a frog in the shallow water, just outside your reach.",
     "event.frog.start.0": "Observe it closely",
@@ -19039,6 +19171,8 @@ export const placeholderKeys = [
   "buff.plantain-float.name",
   "buff.potion-of-breath.name",
   "buff.queasy.name",
+  "buff.rebuilding.name",
+  "buff.rebuilding.text",
   "buff.rested.name",
   "buff.snap-elixir.name",
   "buff.veil-elixir.name",
@@ -19056,6 +19190,9 @@ export const placeholderKeys = [
   "event.alchemist.start.text.5",
   "event.alchemist.start.text.6",
   "event.alchemist.title",
+  "event.fence.start.0",
+  "event.fence.start.text",
+  "event.fence.title",
   "event.inn-morning.start.0",
   "event.inn-morning.start.1",
   "event.inn-morning.start.text",

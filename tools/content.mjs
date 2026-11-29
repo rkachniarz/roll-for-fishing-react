@@ -63,7 +63,7 @@ const TEXT = {
   features: [['name']],
   perks: [['name'], ['description']],
   sets: [['name']],
-  buffs: [['name']],
+  buffs: [['name'], ['text']],
   vendors: [['name']],
   names: [['male', '#'], ['female', '#'], ['surnames', '#']],
   people: [['name'], ['surname'], ['role']],
@@ -491,10 +491,14 @@ export function placeholderList(all, strings) {
       }
       for (const spot of entity.spots ?? []) {
         const m = spot.placeholder;
-        if (!m) continue;
-        rows.push({ kind, id: `${id} / ${spot.id}`, what: m === true ? 'all of it' : m.join(', ') });
-        if (m === true || m.includes('name')) keysUnder(`${prefix}.${id}.spots.${spot.id}`);
+        if (m) {
+          rows.push({ kind, id: `${id} / ${spot.id}`, what: m === true ? 'all of it' : m.join(', ') });
+          if (m === true || m.includes('name')) keysUnder(`${prefix}.${id}.spots.${spot.id}`);
+        }
+        // An inside's hotspots, and below the street's (8.19, D194): placeholder shapes until CR-5.
+        for (const h of spot.hotspots ?? []) if (h.placeholder) rows.push({ kind, id: `${id} / ${spot.id} / hotspot ${h.id}`, what: h.placeholder === true ? 'all of it' : h.placeholder.join(', ') });
       }
+      for (const h of entity.hotspots ?? []) if (h.placeholder) rows.push({ kind, id: `${id} / hotspot ${h.id}`, what: h.placeholder === true ? 'all of it' : h.placeholder.join(', ') });
     }
   }
   return { rows, keys: [...keys].sort() };
@@ -718,6 +722,42 @@ function checkEvents(all, errors, warnings, root) {
       });
     }
   }
+  // Hotspots (8.19, D194): their needs are event words too, read here once; what a tap does must exist.
+  for (const loc of Object.values(all.locations)) {
+    const views = [{ at: `content/locations/${loc.id}.json (hotspots)`, list: loc.hotspots }];
+    for (const spot of loc.spots ?? []) {
+      const at = `content/locations/${loc.id}.json (${spot.id})`;
+      if (spot.hotspots && !spot.inside) errors.push(`${at}: hotspots on a spot need "inside": true, a view of its own`);
+      if (spot.inside && !loc.town) errors.push(`${at}: only a town's place is drawn inside`);
+      views.push({ at: `${at} hotspots`, list: spot.hotspots });
+    }
+    if (loc.hotspots && !loc.town) errors.push(`content/locations/${loc.id}.json: hotspots are drawn only in a town's views`);
+    for (const { at, list } of views) {
+      const ids = new Set();
+      for (const h of list ?? []) {
+        const where = `${at} (${h.id})`;
+        if (ids.has(h.id)) errors.push(`${where}: two hotspots called "${h.id}" in one view`);
+        ids.add(h.id);
+        if (h.x + h.w > 256 || h.y + h.h > 256) errors.push(`${where}: the box goes past the play area's 256×256`);
+        if (h.event && h.go) errors.push(`${where}: "event" or "go": a tap does one thing`);
+        if (h.event) {
+          const event = all.events[h.event];
+          if (!event) errors.push(`${where}: no event "${h.event}"`);
+          else if (event.trigger !== 'tap') errors.push(`${where}: event "${h.event}" needs "trigger: tap" to be started by a hotspot`);
+          else started(h.event, `${loc.id}/${h.id}`);
+        }
+        if (h.go && !(loc.spots ?? []).some((/** @type {{ id: string }} */ s) => s.id === h.go)) errors.push(`${where}: ${loc.id} has no spot "${h.go}"`);
+        if (h.person && !all.people[h.person]) errors.push(`${where}: no content/people/${h.person}.json`);
+        if (h.person && h.shape !== 'figure') warnings.push(`${where}: "person" colours only a figure`);
+        h.needs = (h.needs ?? []).map((/** @type {string} */ words) => {
+          const need = parseNeed(words);
+          if (typeof need === 'string') errors.push(`${where}: ${need}`);
+          else checkNeed(where, need);
+          return need;
+        });
+      }
+    }
+  }
   for (const item of Object.values(all.items)) {
     if (item.use && !all.buffs?.[item.use.buff]) errors.push(`content/items/${item.id}.json: no buff "${item.use.buff}"`);
   }
@@ -728,7 +768,7 @@ function checkEvents(all, errors, warnings, root) {
     if (event.face && !all.people[event.face]) errors.push(`${where}: "face: ${event.face}", but there is no content/people/${event.face}.json`);
     if (event.trigger === 'needs' && event.needs.length === 0) errors.push(`${where}: "trigger: needs" with no needs would start at once`);
     if (event.trigger === 'needs' && !event.once && !event.again) warnings.push(`${where}: "trigger: needs" with "once: false" starts again after every cast while its needs are met`);
-    if ((event.trigger === 'meter' || event.trigger === 'item') && !startedBy.has(event.id)) warnings.push(`${where}: nothing starts it`);
+    if ((event.trigger === 'meter' || event.trigger === 'item' || event.trigger === 'tap') && !startedBy.has(event.id)) warnings.push(`${where}: nothing starts it`);
     if (event.trigger === 'arrive' && !event.needs.some((/** @type {any} */ n) => n.kind === 'location' || n.kind === 'spot')) {
       warnings.push(`${where}: "trigger: arrive" with no "needs: location" or "needs: spot" starts on arriving anywhere`);
     }

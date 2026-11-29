@@ -1,7 +1,7 @@
 ---
 id: the-inn
 title: The inn
-trigger: arrive
+trigger: tap
 once: false
 needs: location town
 needs: spot inn
