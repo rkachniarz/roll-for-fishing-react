@@ -192,7 +192,9 @@ The game has no end goal; collecting is the long-term pull. *(D23)*
 - **R8.8** Rarity tiers, as in WoW: Poor (grey), Common (white), Uncommon (green), Rare (blue), Epic (purple), Legendary
   (orange). *(D49)*
 - **R8.9** Items are hand-made: each is defined once and is always the same. An effect may roll when it applies (+1d4
-  to a roll), with a named die (D5). *(D48)*
+  to a roll), with a named die (D5). Goblin gear rolls afresh every cast: dice on its game values, signed ones among
+  them, and its own d20 that may stun a fish, scare everything off, snap the line, haul up an extra item, give a
+  buff or jolt the event meter, backfiring only on a 1 (`rolled` in `schemas/item.schema.json`). *(D48, D193)*
 - **R8.10** An item marked unique can be found once per save. Most treasure is unique, as are some pieces of stuff (quest
   items, D112). A location whose unique items are all found stops offering them: a treasure roll there brings up junk. *(D65,
   D75)*

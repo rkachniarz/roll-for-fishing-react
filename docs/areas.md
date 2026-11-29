@@ -13,7 +13,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 
 **Files:** `content/rules/new-game.json`, `schemas/common.schema.json`, `schemas/game-values.schema.json`, `schemas/new-game.schema.json`, `src/dice.js`, `src/engine/schedule.js`, `src/engine/state.js`, `src/engine/values.js`, `src/rng.js`, `src/save.js`, `src/settings.js`.
 
-**Tests:** `test/abilities.test.js`, `test/audio.test.js`, `test/buffbar.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/clouds.test.js`, `test/content.test.js`, `test/dice.test.js`, `test/effects.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/moon.test.js`, `test/people.test.js`, `test/perks.test.js`, `test/rng.test.js`, `test/sky.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
+**Tests:** `test/abilities.test.js`, `test/audio.test.js`, `test/buffbar.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/clouds.test.js`, `test/content.test.js`, `test/dice.test.js`, `test/effects.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/moon.test.js`, `test/people.test.js`, `test/perks.test.js`, `test/rng.test.js`, `test/sky.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
 
 **Requirements** (`docs/spec.md`): R1, R2.2, R2.3, R2.4, R3.1, R3.3, R3.4, R3.5, R3.6, R4.2, R5.1, R5.2, R5.3, R6.1, R6.6, R8.5, R8.6, R9.1, R10, R10.8, R11.1, R11.8, R12, R13.1, R14, R15.5, R17.3, R17.5, R17.6, R18.2, R19.1, R19.2, R19.4, R19.5, R20.3.
 
@@ -92,6 +92,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - D187 Faces from parts, and town figures from a 3D stand-in fitted to the painting _(refined by D190, D191)_
 - D188 The three peoples: how they look, what they are called, and the player's pick _(refined by D189)_
 - D189 The creator, after the owner's first go on a phone
+- D193 Goblin gear rolls as the line goes out
 
 ## The cast, the bite and the catch
 
@@ -99,7 +100,7 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 
 **Files:** `content/fish/`, `content/features/`, `content/tables/`, `content/rules/depth.json`, `content/rules/fight-styles.json`, `content/rules/fish-preferences.json`, `content/rules/size-bands.json`, `content/rules/weight.json`, `schemas/depth.schema.json`, `schemas/feature.schema.json`, `schemas/fight-styles.schema.json`, `schemas/fish-preferences.schema.json`, `schemas/fish.schema.json`, `schemas/size-bands.schema.json`, `schemas/table.schema.json`, `schemas/weight.schema.json`, `src/engine/cast.js`, `src/engine/features.js`, `src/engine/fish.js`, `src/engine/game.js`, `src/engine/tables.js`.
 
-**Tests:** `test/abilities.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/moon.test.js`, `test/perks.test.js`, `test/town.test.js`.
+**Tests:** `test/abilities.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/moon.test.js`, `test/perks.test.js`, `test/town.test.js`.
 
 **Requirements** (`docs/spec.md`): R1.5, R2, R2.3, R2.4, R3, R3.1, R3.2, R3.3, R3.4, R3.5, R3.6, R4.1, R4.2, R4.5, R5.1, R5.2, R8.10, R10.8, R11.4, R11.8, R12, R12.7, R14, R14.3, R15.2, R17.1, R19.1, R19.2, R19.3, R19.4, R19.5, R20.3, R21.1.
 
@@ -192,6 +193,7 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 - D157 The simulation under the surface
 - D168 The moon counts for the fish, in all four ways the owner asked for
 - D171 The open water is the default scene, for testing the sky in each spot's facing
+- D193 Goblin gear rolls as the line goes out
 
 ## Life under the surface
 
@@ -199,7 +201,7 @@ A spot's pool of fish, its turns with the time, spawning, predators, shoals, cla
 
 **Files:** `content/rules/champions.json`, `content/rules/conservation.json`, `content/rules/plants.json`, `content/rules/pool.json`, `content/rules/spawning.json`, `content/rules/tank.json`, `schemas/champions.schema.json`, `schemas/conservation.schema.json`, `schemas/plants.schema.json`, `schemas/pool.schema.json`, `schemas/spawning.schema.json`, `schemas/tank.schema.json`, `src/engine/champions.js`, `src/engine/dive.js`, `src/engine/pool.js`, `src/engine/spawning.js`, `src/scene/deep.js`, `src/scene/fish-art.js`, `src/scene/fish-shapes.js`, `src/scene/swim.js`, `src/scene/views.js`.
 
-**Tests:** `test/abilities.test.js`, `test/champions.test.js`, `test/fish-art.test.js`, `test/moon.test.js`, `test/town.test.js`.
+**Tests:** `test/abilities.test.js`, `test/champions.test.js`, `test/fish-art.test.js`, `test/gear.test.js`, `test/moon.test.js`, `test/town.test.js`.
 
 **Requirements** (`docs/spec.md`): R3.6, R4.5, R7.3, R17.1, R17.5, R20.1, R20.3.
 
@@ -438,7 +440,7 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 
 Classes, levels, perks and abilities, buffs, equipment and bags, vendors and barter, the stew, what the player knows.
 
-**Files:** `content/classes/`, `content/perks/`, `content/buffs/`, `content/items/`, `content/sets/`, `content/vendors/`, `content/rules/levels.json`, `content/rules/names.json`, `content/rules/stew.json`, `schemas/buff.schema.json`, `schemas/class.schema.json`, `schemas/item.schema.json`, `schemas/levels.schema.json`, `schemas/names.schema.json`, `schemas/perk.schema.json`, `schemas/set.schema.json`, `schemas/stew.schema.json`, `schemas/vendor.schema.json`, `src/engine/abilities.js`, `src/engine/barter.js`, `src/engine/buffs.js`, `src/engine/character.js`, `src/engine/equipment.js`, `src/engine/knowledge.js`, `src/engine/perks.js`.
+**Files:** `content/classes/`, `content/perks/`, `content/buffs/`, `content/items/`, `content/sets/`, `content/vendors/`, `content/rules/levels.json`, `content/rules/names.json`, `content/rules/stew.json`, `schemas/buff.schema.json`, `schemas/class.schema.json`, `schemas/item.schema.json`, `schemas/levels.schema.json`, `schemas/names.schema.json`, `schemas/perk.schema.json`, `schemas/set.schema.json`, `schemas/stew.schema.json`, `schemas/vendor.schema.json`, `src/engine/abilities.js`, `src/engine/barter.js`, `src/engine/buffs.js`, `src/engine/character.js`, `src/engine/equipment.js`, `src/engine/gear.js`, `src/engine/knowledge.js`, `src/engine/perks.js`.
 
 **Tests:** `test/abilities.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/game.test.js`, `test/perks.test.js`, `test/town.test.js`.
 
@@ -458,10 +460,12 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 - `src/engine/abilities.js`: Cooldowns and an ability's "next cast" count attempts, not casts (D96): a strike in time on a splash, the empty hook included.
 - `src/engine/barter.js`: Conservation (D140) counts in the flag `endangered-released` through `conserve`, called from both release paths, `letGo` and `releaseFish`.
 - `src/engine/equipment.js`: Equipped items are not in the bags (D83): move items with this file, never by editing `equipped` and `bags` by hand.
+- `src/engine/gear.js`: Only `castLine` rolls gear, and from the `gear` stream alone (D4): drawing for it anywhere else, or from another stream, shifts every later cast's goblin rolls (or another system's).
 - `src/engine/perks.js`: The save keeps only the perks taken, level -> id (D96), and only the lowest owed level can be chosen, so a later level's random offer never depends on a choice not yet made.
 
 **Decisions:**
 
+- D4 Seeded randomness, one stream per consumer
 - D19 Class names are the prototype's
 - D23 No end goal: the game is a collect-a-thon
 - D29 UI: when in doubt, copy World of Warcraft
@@ -496,6 +500,7 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 - D152 Who eats whom _(refined by D157)_
 - D165 The stew cooks, and the inn says good morning _(taken back by D172)_
 - D172 The stew's cooking and the inn's good morning are taken back; the stew's buff stands still in town and asleep instead
+- D193 Goblin gear rolls as the line goes out
 
 ## Places, events and the town
 
@@ -606,7 +611,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 
 **Files:** `src/ui/`, `index.html`, `src/audio.js`, `src/dev.js`, `src/main.js`, `src/strings.js`, `styles.css`, `tools/obsidian.py`, `tools/planks.py`.
 
-**Tests:** `test/audio.test.js`, `test/buffbar.test.js`, `test/content.test.js`, `test/effects.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/hud.test.js`, `test/people.test.js`, `test/weather.test.js`.
+**Tests:** `test/audio.test.js`, `test/buffbar.test.js`, `test/content.test.js`, `test/effects.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/gear.test.js`, `test/hud.test.js`, `test/people.test.js`, `test/weather.test.js`.
 
 **Requirements** (`docs/spec.md`): R2.1, R2.6, R4.2, R4.3, R4.4, R4.5, R5, R5.2, R5.3, R6.6, R6.7, R7.3, R7.6, R8.1, R8.6, R8.7, R9.5, R10, R10.8, R12.3, R12.4, R13.4, R15.5, R16.2, R16.3, R16.4, R16.5, R17, R17.1, R17.5, R18.2, R18.7, R18.8, R19.2, R19.3, R19.4, R19.5, R20.2, R20.3, R20.4, R21.1.
 
@@ -731,6 +736,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D188 The three peoples: how they look, what they are called, and the player's pick _(refined by D189)_
 - D189 The creator, after the owner's first go on a phone
 - D192 An event's choice may roll a die
+- D193 Goblin gear rolls as the line goes out
 
 ## Tools, checks and publishing
 
@@ -738,7 +744,7 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 
 **Files:** `tools/editor/`, `editor.html`, `tools/areas.mjs`, `tools/build-artifact.mjs`, `tools/content.mjs`, `tools/prompts.mjs`, `tools/sim.mjs`, `tools/verify.mjs`.
 
-**Tests:** `test/content.test.js`, `test/docs.test.js`, `test/events.test.js`, `test/sim.test.js`.
+**Tests:** `test/content.test.js`, `test/docs.test.js`, `test/events.test.js`, `test/gear.test.js`, `test/sim.test.js`.
 
 **Requirements** (`docs/spec.md`): R8.5, R16.4, R17, R17.3, R18, R19.1, R20.3, R21.1.
 
@@ -812,3 +818,4 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D187 Faces from parts, and town figures from a 3D stand-in fitted to the painting _(refined by D190, D191)_
 - D188 The three peoples: how they look, what they are called, and the player's pick _(refined by D189)_
 - D189 The creator, after the owner's first go on a phone
+- D193 Goblin gear rolls as the line goes out

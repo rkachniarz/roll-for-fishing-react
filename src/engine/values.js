@@ -6,6 +6,7 @@
 //
 //   { "value": "fishingSkill", "add": 2 }      a flat change
 //   { "value": "fishingSkill", "add": "d6" }   rolled each time it applies (D48)
+//   { "value": "fishingSkill", "add": "±3" }   a signed die, -3 to +3 with no 0 (D193)
 //
 // A value's total is its base plus every effect on it, always worked out from
 // the state (D13): never added and subtracted as items come and go.
@@ -143,15 +144,24 @@ export const GAME_VALUES = {
 
 /**
  * The dice an effect may name, each mapped onto its named function in
- * src/dice.js (D5). A new die here needs that function first.
- * @type {Record<string, 'roll6' | 'roll2d6' | 'roll20' | 'roll100'>}
+ * src/dice.js (D5). A new die here needs that function first. The signed
+ * ones are goblin gear's (8.17, D193): half their faces plus and half minus,
+ * no 0, so they average to nothing: ±3 a signed d6, ±5 a signed d10, +5/-5 a
+ * coin.
+ * @type {Record<string, 'roll6' | 'roll2d6' | 'roll20' | 'roll100' | 'rollSigned6' | 'rollSigned10' | 'flipCoin5'>}
  */
 export const EFFECT_DICE = {
   d6: 'roll6',
   '2d6': 'roll2d6',
   d20: 'roll20',
   d100: 'roll100',
+  '±3': 'rollSigned6',
+  '±5': 'rollSigned10',
+  '+5/-5': 'flipCoin5',
 };
+
+/** The dice that swing both ways (D193): neither an upside nor a downside on their own. */
+export const SIGNED_DICE = new Set(['±3', '±5', '+5/-5']);
 
 /**
  * Does this change help the player, hurt them, or neither?
@@ -161,7 +171,8 @@ export const EFFECT_DICE = {
 export function effectSign(effect) {
   const meta = GAME_VALUES[effect.value];
   if (!meta || meta.better === 'neither') return 0;
-  // A die always adds something positive.
+  // A die always adds something positive, but a signed one swings both ways (D193).
+  if (typeof effect.add === 'string' && SIGNED_DICE.has(effect.add)) return 0;
   const amount = typeof effect.add === 'string' ? 1 : Math.sign(effect.add);
   if (amount === 0) return 0;
   return /** @type {1 | -1} */ (meta.better === 'higher' ? amount : -amount);

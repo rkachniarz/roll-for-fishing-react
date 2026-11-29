@@ -73,6 +73,7 @@ and the art sheet at `/art.html` there.
 | `src/engine/state.js` | The game state: new game, saves and their migrations, the random streams |
 | `src/engine/game.js` | One cast from the game's side: the line, the strike, what it changes; buffs, abilities, travel, the line's depth (`setLineDepth`, D148) |
 | `src/engine/equipment.js` | The equipment slots; moving items between them and the bags |
+| `src/engine/gear.js` | Goblin gear: an item's `rolled` effects, rolled from the gear stream as the line goes out (D193) |
 | `src/engine/events.js` | Events: requirements, choices and their effects, the event meter and other triggers |
 | `src/engine/character.js` | Character creation: names, classes, stat rolls |
 | `src/engine/perks.js` | Perks: what each level offers, what is owed and taken, passive perks' effects |

@@ -27,6 +27,24 @@ Items with no note are left alone.
 
 Newest first.
 
+## Goblin gear that rolls (2026-11-29, 8.17, D193)
+
+- **The signed dice are written `±3`, `±5` and `+5/-5`** in an item's `rolled` effects (a tooltip shows "±3 Fishing
+  Skill", "+5/−5 Fishing Skill"). Easy enough to type, or would you rather have names like `signed-d6`?
+- **A stunned fish bites for certain, doesn't fight its own way, and any strike in time lands it** (it still has to be
+  struck before it's gone). Too generous, or should it only make the roll easier (say +5)?
+- **A snapped line loses the fish and the bait, but the line itself is fine** (there's no durability). Should a
+  snap cost more, like unequipping the line?
+- **A scare empties the hook, and counts as an empty cast** for the event meter (+5, as any empty hook). Fine?
+- **When two pieces go off together, a scare beats a snap and a snap beats a stun.** Fine?
+- **The extra item, the buff and the meter jump come when the line comes back,** never for a line pulled out before
+  a bite, so casting and pulling out at once can't farm them. A missed splash's recast rolls the gear again, as a new
+  cast. Right?
+- **The log has a line per goblin piece on every cast that rolls dice** ("[Rod]: +3 Fishing Skill."), and one more
+  sentence when its d20 sets something off. Too chatty? It could show only the d20's outcomes.
+- **The content check only warns when something bad sits on a face other than 1** (a d20 that snaps on 1 and 2), so
+  a piece that backfires more often is possible on purpose. Should it be an error?
+
 ## Rolls, timers and the other words for the three events (2026-11-29, 8.17, D192)
 
 - **A roll is written `roll: d20 + luck 14+ else you-run`** on the choice: a hit goes to the choice's arrow, a miss

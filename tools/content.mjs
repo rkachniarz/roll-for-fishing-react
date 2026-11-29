@@ -106,6 +106,59 @@ export function gameValuesSchema() {
 }
 
 /**
+ * Which way each of goblin gear's rolled parts goes (D193), for R8.5: a die
+ * that only adds is an upside or a downside as a fixed effect is, a signed one
+ * neither; a stunned fish or an extra item helps, a scare or a snapped line
+ * hurts, a buff goes by whether it is a debuff, and the event meter neither.
+ * @param {any} item
+ * @param {any} all
+ * @returns {(1 | -1 | 0)[]}
+ */
+export function rolledSigns(item, all) {
+  const rolled = item.rolled;
+  if (!rolled) return [];
+  /** @type {Record<string, 1 | -1 | 0>} */
+  const ways = { stun: 1, item: 1, scare: -1, snap: -1, meter: 0 };
+  return [
+    ...(rolled.effects ?? []).map(effectSign),
+    ...(rolled.d20 ?? []).map((/** @type {any} */ e) => (e.do === 'buff' ? (all.buffs?.[e.buff]?.debuff ? -1 : 1) : ways[e.do] ?? 0)),
+  ];
+}
+
+/**
+ * Goblin gear's rolled effects (8.17, D193): only on something worn, with
+ * what each kind needs, and backfiring only on a 1.
+ * @param {any} item
+ * @param {any} all
+ * @param {string[]} errors
+ * @param {string[]} warnings
+ */
+function checkRolled(item, all, errors, warnings) {
+  const rolled = item.rolled;
+  if (!rolled) return;
+  const where = `content/items/${item.id}.json`;
+  if (!item.slot || item.slot === 'bait') errors.push(`${where}: rolled effects need an equipment slot that isn't bait`);
+  for (const e of rolled.d20 ?? []) {
+    const at = `${where} (d20 on ${[e.on].flat().join(', ')})`;
+    if (e.do === 'item') {
+      const table = all.tables?.[e.table];
+      if (!e.table) errors.push(`${at}: item needs a table`);
+      else if (!table) errors.push(`${at}: no table "${e.table}"`);
+      else if (table.kind !== 'items' && table.kind !== 'loot') errors.push(`${at}: table "${e.table}" is ${table.kind}, not items or loot`);
+    } else if (e.table) errors.push(`${at}: only item takes a table`);
+    if (e.do === 'buff') {
+      if (!e.buff) errors.push(`${at}: buff needs a buff`);
+      else if (!all.buffs?.[e.buff]) errors.push(`${at}: no buff "${e.buff}"`);
+    } else if (e.buff) errors.push(`${at}: only buff takes a buff`);
+    if (e.do === 'meter' && !e.add) errors.push(`${at}: meter needs a non-zero add`);
+    if (e.do !== 'meter' && e.add !== undefined) errors.push(`${at}: only meter takes an add`);
+    // It backfires rarely: a 1 on its own d20 (docs/ideas.md, the goblin gear).
+    const bad = e.do === 'scare' || e.do === 'snap' || (e.do === 'buff' && all.buffs?.[e.buff]?.debuff);
+    if (bad && [e.on].flat().some((/** @type {number} */ f) => f !== 1)) warnings.push(`${at}: goblin gear backfires only on a 1`);
+  }
+}
+
+/**
  * Reads and checks all content.
  * @param {string} [root]
  */
@@ -330,8 +383,8 @@ export async function buildContent(root = ROOT) {
 
   for (const item of Object.values(all.items)) {
     const where = `content/items/${item.id}.json`;
-    const signs = (item.effects ?? []).map(effectSign);
-    // R8.5: every upside has a downside. Bait's is being used up (D39, 5.3).
+    const signs = [...(item.effects ?? []).map(effectSign), ...rolledSigns(item, all)];
+    // R8.5: every upside has a downside, goblin gear's rolled ones too (D193). Bait's is being used up (D39, 5.3).
     if (signs.includes(1) && !signs.includes(-1) && item.slot !== 'bait') errors.push(`${where}: an upside with no downside (R8.5)`);
     if (!foundAt.has(item.id) && !item.retired && !item.devOnly) warnings.push(`${where}: no location lists it`);
     if (item.bobber && item.slot !== 'bobber') errors.push(`${where}: only a bobber has a bobber's looks`);
@@ -347,6 +400,7 @@ export async function buildContent(root = ROOT) {
     if (item.category === 'stuff' && item.rarity !== 'common') warnings.push(`${where}: stuff is white (common), as WoW's quest items are`);
     if (item.set && !item.unique) warnings.push(`${where}: a set's piece should be unique, found once (8.7)`);
     if (item.bait && !baits.has(item.bait)) errors.push(`${where}: no bait "${item.bait}"`);
+    checkRolled(item, all, errors, warnings);
   }
 
   // The peoples' names (D188) and the named townsfolk's recipes (D187).

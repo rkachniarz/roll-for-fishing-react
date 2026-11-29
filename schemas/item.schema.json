@@ -54,11 +54,56 @@
       "required": ["buff"],
       "additionalProperties": false
     },
+    "rolled": {
+      "description": "Goblin gear (8.17, D193): rolled afresh from the gear stream every time the line goes out, while equipped. `effects`: each a die (\"±3\", \"±5\", \"+5/-5\" swing both ways with no 0; \"d6\" and the rest only add) on any game value, for this cast only: on fishingSkill it is an extra die on the catch roll, on anything else a shifting bonus. `d20`: the piece's own d20, rolled every cast, and what happens on which faces; it should backfire only on a 1.",
+      "type": "object",
+      "properties": {
+        "effects": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": { "$ref": "game-values.schema.json#/definitions/value" },
+              "add": { "$ref": "game-values.schema.json#/definitions/die" }
+            },
+            "required": ["value", "add"],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "d20": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/goes-off" },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false,
+      "minProperties": 1
+    },
     "devOnly": { "description": "A test item, had only through the ?dev bench, so no location needs to list it (D83).", "type": "boolean" }
   },
   "required": ["id", "category", "name", "rarity", "value"],
   "additionalProperties": false,
   "definitions": {
-    "colour": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+    "colour": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+    "goes-off": {
+      "description": "What goblin gear does when its d20 shows one of these faces (D193). stun: an explosion stuns a fish, so one bites and any strike in time lands it. scare: an explosion scares everything off, and the hook comes up empty. snap: the line snaps, losing whatever is on it (and the bait). item: something else comes up with the line, from a table (items or loot). buff: a buff or debuff from content/buffs/ (a singed hat). meter: the event meter jumps by `add`. The last three come when the line comes back, not if it is pulled out before a bite.",
+      "type": "object",
+      "properties": {
+        "on": {
+          "description": "The face, or faces, of the piece's d20.",
+          "oneOf": [
+            { "type": "integer", "minimum": 1, "maximum": 20 },
+            { "type": "array", "items": { "type": "integer", "minimum": 1, "maximum": 20 }, "minItems": 1, "uniqueItems": true }
+          ]
+        },
+        "do": { "enum": ["stun", "scare", "snap", "item", "buff", "meter"] },
+        "table": { "description": "For item: a table in content/tables/ of kind items or loot.", "$ref": "common.schema.json#/definitions/id" },
+        "buff": { "description": "For buff: a buff in content/buffs/.", "$ref": "common.schema.json#/definitions/id" },
+        "add": { "description": "For meter: how far the event meter jumps (it fires above 100).", "type": "integer" }
+      },
+      "required": ["on", "do"],
+      "additionalProperties": false
+    }
   }
 }

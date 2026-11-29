@@ -63,7 +63,7 @@ import { createBench } from './dev.js';
 import { createBuffBar } from './ui/buffbar.js';
 import { flyIcon } from './ui/flight.js';
 import { createLog } from './ui/log.js';
-import { bagTab, fishName, hoursText, link, rarityColour, showStatusWhen, showTasteWhen, weightText } from './ui/links.js';
+import { bagTab, effectsText, fishName, hoursText, link, rarityColour, showStatusWhen, showTasteWhen, weightText } from './ui/links.js';
 import { fishWeight } from './engine/fish.js';
 import { createMap } from './ui/map.js';
 import { bagPane, bucketPane, journalPane, menuPane, playerPane, settingsPane, shopPane, slotFlyout } from './ui/panels.js';
@@ -853,7 +853,20 @@ function describeEvent(e) {
       return e.seenBefore ? [...parts, ' ' + t('log.seenBefore')] : parts;
     }
     case 'escaped':
-      return tParts(e.thrown ? 'log.thrown' : 'log.escaped', { fish: fishLink(e.fish) });
+      return tParts(e.snapped ? 'log.snapped' : e.thrown ? 'log.thrown' : 'log.escaped', { fish: fishLink(e.fish) });
+    case 'gear': {
+      // Goblin gear as the line goes out (D193): what its dice shifted, and what its own d20 set off.
+      if (!e.effects.length && !e.did.length) return null;
+      return [
+        ...tParts('log.gear', { item: itemLink(e.item) }),
+        ...(e.effects.length ? [' ', t('log.gear-effects', { effects: effectsText(e.effects) })] : []),
+        ...e.did.flatMap((/** @type {string} */ what) => [' ', t(`log.gear-${what}`, { roll: e.d20 })]),
+      ];
+    }
+    case 'gear-item': {
+      const parts = tParts('log.gear-found', { item: itemLink(e.found) });
+      return e.count > 1 ? [...parts, ` ×${e.count}`] : parts;
+    }
     case 'missed':
       return e.fish ? tParts('log.missed', { fish: fishLink(e.fish) }) : [t('log.missedSomething')];
     case 'found':
@@ -989,11 +1002,13 @@ function describeEvent(e) {
       const where = content.locations[e.location].spots.find((/** @type {{ id: string }} */ s) => s.id === e.spot);
       return [t('log.travel', { spot: t(where?.name ?? content.locations[e.location].name) })];
     }
+    case 'empty':
+      // Goblin gear scared everything off, or snapped the line (D193).
+      return [t(e.reason === 'scared' || e.reason === 'snapped' ? `log.empty-${e.reason}` : 'log.empty')];
     case 'rift':
     case 'polished':
     case 'bucket-full':
     case 'too-early':
-    case 'empty':
     case 'reeled-in':
     case 'recast':
       return [t(`log.${e.type}`)];

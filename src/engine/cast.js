@@ -64,6 +64,7 @@ export const TIMING = {
  * @property {Grade} [grade]
  * @property {Roll[]} rolls
  * @property {boolean} [thrown]  It shook the hook out: its style, or its manoeuvre (D141).
+ * @property {boolean} [snapped]  Goblin gear snapped the line: it got away whatever the roll (D193).
  *
  * @typedef {{ phase: 'idle' }
  *   | { phase: 'waiting', castAt: number, biteAt: number }
@@ -81,6 +82,8 @@ export const TIMING = {
  * @property {number} [fishNatural]  The fish's own d20: a 20 there cancels a natural catch (D96).
  * @property {{ fast?: number, ok?: number, bad?: number }} [tilt]  Its fight style, by how the player struck (D141).
  * @property {number} [throwsOn]  A natural roll this low throws the hook (D141).
+ * @property {boolean} [sure]   Stunned by goblin gear: any strike in time lands it (D193).
+ * @property {boolean} [snaps]  Goblin gear snapped the line: nothing lands it (D193).
  */
 
 /** @returns {Cast} */
@@ -186,7 +189,7 @@ export function strike(cast, now, dice, opponent, timing = TIMING) {
   if (!opponent) {
     return { ...cast, phase: 'done', endedAt: now, outcome: { result: 'landed', reactionMs, grade, rolls: [] } };
   }
-  const { difficulty, skill, mods: extra = [], vantage = 0, stacks = false, natural = 20, fishNatural, tilt, throwsOn = 0 } = opponent;
+  const { difficulty, skill, mods: extra = [], vantage = 0, stacks = false, natural = 20, fishNatural, tilt, throwsOn = 0, sure = false, snaps = false } = opponent;
   const { result, dropped } = dice.roll20Kept(vantage, stacks);
   const mods = [...(skill !== undefined ? [{ label: 'skill', value: skill }] : []), ...extra];
   if (modifier !== 0) mods.push({ label: `${grade} reaction`, value: modifier });
@@ -196,10 +199,11 @@ export function strike(cast, now, dice, opponent, timing = TIMING) {
   const total = result + mods.reduce((sum, m) => sum + m.value, 0);
   // A natural 20 lands the fish, as in the prototype, unless the fish rolled
   // a 20 too: then the totals decide (D96).
-  const crit = result >= natural && fishNatural !== 20;
+  // A snapped line loses it whatever the dice; a stunned fish is landed by any strike in time (D193).
+  const crit = !snaps && result >= natural && fishNatural !== 20;
   // A head-shaker throws a weak hookset, whatever the total (D141).
-  const thrown = !crit && result <= throwsOn;
-  const caught = crit || (!thrown && total >= difficulty);
+  const thrown = !snaps && !sure && !crit && result <= throwsOn;
+  const caught = !snaps && (sure || crit || (!thrown && total >= difficulty));
   /** @type {Roll} */
   const roll = {
     kind: 'fishing',
@@ -215,6 +219,6 @@ export function strike(cast, now, dice, opponent, timing = TIMING) {
     ...cast,
     phase: 'done',
     endedAt: now,
-    outcome: { result: caught ? 'caught' : 'escaped', reactionMs, grade, rolls: [roll], ...(thrown ? { thrown } : {}) },
+    outcome: { result: caught ? 'caught' : 'escaped', reactionMs, grade, rolls: [roll], ...(thrown ? { thrown } : {}), ...(snaps ? { snapped: true } : {}) },
   };
 }

@@ -23,7 +23,7 @@ import { windStart } from './wind.js';
 import { PLAYER_FIXED, playerLook } from './people.js';
 
 /** Bump with a migration below whenever the shape changes. */
-export const SAVE_VERSION = 28;
+export const SAVE_VERSION = 29;
 
 /**
  * One stream per consumer (D4): drawing more from one never shifts another.
@@ -35,9 +35,9 @@ export const SAVE_VERSION = 28;
  * taste: a raw fish sitting badly, and which fish a bowl of stew tastes of (D138) ·
  * pool: the fish a spot's pool is stocked with (D139) · fight: a fish's manoeuvre on the line (D141) ·
  * condition: how fat or thin each fish is, for its weight (D146) · tank: who eats whom in the aquarium (D152) ·
- * wind: which way the wind blows (D176).
+ * wind: which way the wind blows (D176) · gear: goblin gear's dice, rolled as the line goes out (D193).
  */
-export const STREAMS = ['cast-timing', 'fishing', 'line', 'effects', 'weather', 'scatter', 'bait', 'features', 'events', 'abilities', 'champions', 'taste', 'pool', 'fight', 'condition', 'tank', 'wind'];
+export const STREAMS = ['cast-timing', 'fishing', 'line', 'effects', 'weather', 'scatter', 'bait', 'features', 'events', 'abilities', 'champions', 'taste', 'pool', 'fight', 'condition', 'tank', 'wind', 'gear'];
 
 /**
  * @typedef {import('./fish.js').FishInstance & { tries?: number, wild?: boolean, looks?: number, since?: number,
@@ -268,6 +268,8 @@ export function levelFor(xp) {
  * @type {Record<number, (save: any) => any>}
  */
 const MIGRATIONS = {
+  // 28 -> 29: goblin gear's own stream (8.17, D193).
+  28: (save) => ({ ...save, streams: { ...save.streams, gear: deriveSeed(save.seed, 'gear') } }),
   // 27 -> 28: timers events set (8.17), none yet.
   27: (save) => ({ ...save, timers: {} }),
   // 26 -> 27: the player is bareheaded (D189); a hat will be one they wear, not one they were made with.

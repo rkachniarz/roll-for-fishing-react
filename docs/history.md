@@ -366,7 +366,7 @@ How it works is D96.
   icon at 32 and the pane's portrait at 64. The art sheet's "Faces: thirty at once" rolls thirty with their names,
   by town shares or one people, and shows the named townsfolk. Tests: `test/people.test.js`; browser checks: the
   creator, and the innkeeper's face and name.
-- **8.17** What the bird, the prisoner and the bog need from the engine (2026-11-29; all but "Gear that rolls"), as
+- **8.17** What the bird, the prisoner and the bog need from the engine (2026-11-29), as
   event words in `tools/event-text.mjs` and `docs/events.md`. **`roll:`** (D192): `roll: d20 + luck 14+ else
   you-run` rolls one of the named dice (`EVENT_DICE` in `src/engine/events.js`, d4 to d100 and 2d6) from the `events`
   stream when the choice is taken, adds Luck through `luckOf` and any number, and sends a miss to the slide after
@@ -380,7 +380,20 @@ How it works is D96.
   <id>`**: one reward by weight from a new table kind, `loot` (a trade's list without tiers). **Places that come and
   go:** a spot's `needs` (event words, read by `npm run content`) hide it while unmet, through `spotKnown`, so it is
   off the map and the town view and can't be travelled to. The bench's Events section clears timers with the flags
-  and lists them. Tests in `test/events.test.js`.
+  and lists them. Tests in `test/events.test.js`. **Gear that rolls** (D193), last: an item's `rolled` (in
+  `schemas/item.schema.json`, rolled by `src/engine/gear.js` in `castLine`) draws from a new `gear` stream (save
+  version 29), each equipped piece in slot order. `effects` put a die on any game value for this cast only, as a flat
+  effect labelled with the piece, so on `fishingSkill` it is named in the catch roll's breakdown; three new signed
+  dice, `±3`, `±5` and the `+5/-5` coin (`rollSigned6`, `rollSigned10`, `flipCoin5` in `src/dice.js`), average to
+  nothing and count as neither upside nor downside. `d20` rolls the piece's own d20 every cast: `stun` adds
+  `biteCertain` and marks the fish `stunned` (no fight; `sure` in `strike` lands it on any strike in time); `scare`
+  skips `rollLine` for an empty hook (`reason: 'scared'`); `snap` marks a fish `snapped` (`snaps` in `strike`: it gets
+  away whatever the roll, and the bait goes too) or empties anything else (`reason: 'snapped'`); `item`, `buff` and
+  `meter` wait in `cast.gear` for `resolveCast`, which skips them for a line pulled out too early. The content check
+  wants a slot, the right field for each kind, a warning for anything bad off the 1, and counts the outcomes for R8.5.
+  The log gets a line per piece as the line goes out and tooltips list the rolled parts, all text marked
+  `PLACEHOLDER_UI`. `npm run sim` unchanged (no item has `rolled` yet). Tests in `test/gear.test.js`, one per effect
+  with a fixture item, and in `test/dice.test.js` and `test/content.test.js`.
 
 ## Phase 9: Balance and finish (in progress)
 

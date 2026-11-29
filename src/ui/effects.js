@@ -6,11 +6,12 @@
 //
 //   { value: 'fishingSkill', add: 2 }       "+2 Fishing Skill"        good
 //   { value: 'fishingSkill', add: 'd6' }    "+d6 Fishing Skill"       good
+//   { value: 'fishingSkill', add: '±3' }    "±3 Fishing Skill"        neither (D193)
 //   { value: 'biteDelayMin', add: 500 }     "+0.5 s shortest wait…"   bad
 //   { value: 'playerVantage', add: -1 }     "Disadvantage on your roll"  bad
 
 import { t } from '../strings.js';
-import { GAME_VALUES, effectSign } from '../engine/values.js';
+import { GAME_VALUES, SIGNED_DICE, effectSign } from '../engine/values.js';
 
 /** @typedef {import('../engine/values.js').Effect} Effect */
 
@@ -54,6 +55,8 @@ export function effectLine(effect) {
   if (effect.value === 'naturalCatch' && typeof effect.add === 'number') {
     return { text: t('effect.naturalCatch', { from: (meta.base ?? 20) + effect.add }), tone };
   }
-  const shown = typeof effect.add === 'string' ? `+${effect.add}` : amount(effect.add, meta?.unit);
+  // A signed die reads as itself (±3), the coin as its two sides (D193).
+  const die = typeof effect.add === 'string' ? (effect.add === '+5/-5' ? `+5/${MINUS}5` : SIGNED_DICE.has(effect.add) ? effect.add : `+${effect.add}`) : null;
+  const shown = die ?? amount(/** @type {number} */ (effect.add), meta?.unit);
   return { text: t('effect.amount', { amount: shown, value: t(`value.${effect.value}`) }), tone };
 }

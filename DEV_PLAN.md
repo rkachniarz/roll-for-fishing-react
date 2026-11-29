@@ -15,14 +15,15 @@ a plain generic sentence, a stand-in rule. A town of placeholder squares is bett
 listed under the creative task that will replace it, so nothing is forgotten; a placeholder that fits no task gets a
 new one.
 
-**Where things stand (2026-11-23):** Phases 1 to 7, 10 and 12 are done, and so are the testers' fixes (T.1–T.4);
+**Where things stand (2026-11-29):** Phases 1 to 7, 10 and 12 are done, and so are the testers' fixes (T.1–T.4);
 Phases 8, 9 and 11 have a few tasks each still open, listed below. Since Phase 12: the open water as the
 default scene (D171), three skies on the art sheet only (the special sky, the blood moon, the green sun, D173–D175),
 the wind's direction (D176) and waves that follow it (D177); on 2026-11-23 the docs were put in order (D182–D185:
 `docs/sources.md`, the self-checking pointers, `docs/areas.md`, traps beside their code), and a code review of the whole codebase was fixed in four batches (history.md); then 8.13, faces and names from
 parts: the owner's name lists in `content/names/`, a look per person, the named townsfolk, portraits of placeholder
-shapes, the player's creator and face (D187, D188). On 2026-11-29, 8.17's event words for the three new events
-(rolls, timers, losing half or by rarity, loot tables, places that come and go), all but goblin gear. Nothing is scheduled next; the open tasks below and the
+shapes, the player's creator and face (D187, D188). On 2026-11-29, 8.17, all the engine the three new events
+need: event words (rolls, timers, losing half or by rarity, loot tables, places that come and go) and goblin gear that
+rolls as the line goes out (D193), ready for 8.18's placeholders. Nothing is scheduled next; the open tasks below and the
 ideas under [From our talks](#from-our-talks-not-yet-planned) are the owner's to pick from. Claude's guesses are on
 [docs/REVIEW.md](docs/REVIEW.md).
 
@@ -101,7 +102,7 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
   badly complicated. Find out what the event system can carry as it is and what it can't, and propose where dialogue
   should live instead, at least in part. Also in scope: **chatter**, short lines shown above people (and perhaps
   fish) that show a mood, an intent or a need. A written finding for the owner, no code, before anything is built.
-- [ ] **8.17** What the three new events need from the engine (`docs/ideas.md`, "Three events", 2026-11-29). Each
+- [x] **8.17** What the three new events need from the engine (`docs/ideas.md`, "Three events", 2026-11-29). Each
   addition is new words in `docs/events.md` and `tools/event-text.mjs`:
   - [x] **Rolls in choices:** a choice rolls a die from the `events` stream, with Luck added through `luckOf`, and
     goes to one slide or another by the result (the bog's d20 + Luck against 14), D192.
@@ -113,11 +114,10 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
     (the goblin bag).
   - [x] **Places that come and go in town:** a place shown only while a flag is set (the bird's fence); the caravans
     and soldiers will want it too.
-  - [ ] **Gear that rolls:** goblin gear is unpredictable (extra dice, explosions, a bonus that changes per cast).
-    Equipment today gives fixed stats; a piece whose effect is rolled on each cast needs its own stream
-    (`deriveSeed`, so a new `SAVE_VERSION`) and a way to write such effects in an item's file: an extra signed die or a ±5 coin on every cast (new
-    named dice in `src/dice.js`, D5), explosions,
-    a shifting bonus, wild side effects, backfiring on a 1 on its own d20 (`docs/ideas.md`).
+  - [x] **Gear that rolls** (D193): an item's `rolled` effects, from a new `gear` stream (save version 29) as the
+    line goes out: dice on any game value for the cast (an extra die on the catch roll, a shifting bonus; the signed
+    `±3`, `±5` and `+5/-5`, D5), and the piece's own d20 every cast, whose faces set off `stun`, `scare`, `snap`,
+    `item`, `buff` (the singed hat) or `meter`. Written in `schemas/item.schema.json`; 8.18 writes the pieces.
   - [x] **A guard who only comes while the player stays:** the timer's `needs:` together with `needs: spot`, and the
     timer cleared on leaving the spot.
 - [ ] **8.18** The bird, the prisoner and the bog as placeholder events, once 8.17 is in, with the elven cogwheel (a
@@ -230,6 +230,8 @@ the owner or a place in a phase.
   A line of text could say so.
 - **The rivers' unlock order** is still the interim one (D161): the upper river opens with the town, the lower river
   and the mouth are noticed after 20 and 50 casts there.
+- **Goblin gear has never been seen in play** (D193): no item has `rolled` until 8.18, so its log lines and tooltip
+  lines are only tested, never seen in a browser. An extra item it hauls up doesn't fly to the bags as a catch does.
 - **Fog doesn't dim the moonlight** (`src/engine/moon.js` reads only the clouds).
 - **From Review 3, small rules meeting oddly:** a second twin is lost without a word when the bucket is full; a
   predator can eat an endangered fish or a class fish in the tank; a Conservationist can let the same fish go,

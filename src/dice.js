@@ -84,5 +84,25 @@ export function diceFor(rng) {
     return getRandomNumber(1, 6) + getRandomNumber(1, 6);
   }
 
-  return { getRandomNumber, roll20, roll20Kept, roll100, roll14, roll12, roll6, roll4, roll2d6 };
+  /**
+   * A signed d6 for goblin gear (8.17): faces -3, -2, -1, +1, +2, +3, no 0,
+   * so it averages to nothing and is pure swing.
+   */
+  function rollSigned6() {
+    const face = getRandomNumber(1, 6);
+    return face <= 3 ? face - 4 : face - 3;
+  }
+
+  /** A signed d10 for goblin gear (8.17): -5 to +5, no 0. */
+  function rollSigned10() {
+    const face = getRandomNumber(1, 10);
+    return face <= 5 ? face - 6 : face - 5;
+  }
+
+  /** A coin for goblin gear (8.17): heads +5, tails -5. */
+  function flipCoin5() {
+    return getRandomNumber(1, 2) === 1 ? 5 : -5;
+  }
+
+  return { getRandomNumber, roll20, roll20Kept, roll100, roll14, roll12, roll6, roll4, roll2d6, rollSigned6, rollSigned10, flipCoin5 };
 }

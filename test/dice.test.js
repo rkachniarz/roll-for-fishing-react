@@ -18,6 +18,19 @@ test('each die covers exactly its faces', () => {
   assert.deepEqual(faces(roll2d6), range(2, 12));
 });
 
+test("goblin gear's dice have no 0 and average to nothing (8.17)", () => {
+  const { rollSigned6, rollSigned10, flipCoin5 } = diceFor(createRng(5));
+  const faces = (fn) => [...new Set(rollMany(fn))].sort((a, b) => a - b);
+  assert.deepEqual(faces(rollSigned6), [-3, -2, -1, 1, 2, 3]);
+  assert.deepEqual(faces(rollSigned10), [-5, -4, -3, -2, -1, 1, 2, 3, 4, 5]);
+  assert.deepEqual(faces(flipCoin5), [-5, 5]);
+  for (const fn of [rollSigned6, rollSigned10, flipCoin5]) {
+    const rolls = rollMany(fn);
+    const mean = rolls.reduce((a, b) => a + b, 0) / rolls.length;
+    assert.ok(Math.abs(mean) < 0.1, `mean ${mean}`);
+  }
+});
+
 test('getRandomNumber includes both ends', () => {
   const { getRandomNumber } = diceFor(createRng(2));
   const seen = new Set(rollMany(() => getRandomNumber(3, 5), 500));

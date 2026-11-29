@@ -52,6 +52,8 @@ import { featureAt, partFish, swimOff, updateFeatures, waterAt } from './feature
 import { TIMING, fightStrike, startCast, strike, tickCast } from './cast.js';
 import { diceFrom, levelFor } from './state.js';
 import { equippedIds } from './equipment.js';
+import { rollGear } from './gear.js';
+import { giveBuff } from './buffs.js';
 import { afterCast, arrive } from './events.js';
 import { hasPerk, levelUp, perkSources } from './perks.js';
 import { LIGHTS, abilityStatus, spendCooldownCasts, startCooldown, tickCooldowns } from './abilities.js';
@@ -93,11 +95,12 @@ export const MISS_LIMIT = 2;
  *   `stolen`: a Rogue takes it as it comes up (D114).
  *
  * @typedef {{ kind: 'fish', fish: PoolFish, required: number, fishNatural?: number, seenBefore: boolean, fromPool: boolean,
- *     rift?: boolean, carried?: ItemLine, knighted?: boolean, twin?: boolean,
+ *     rift?: boolean, carried?: ItemLine, knighted?: boolean, twin?: boolean, stunned?: boolean, snapped?: boolean,
  *     player: { mods: { label: string, value: number }[], vantage: number, stacks?: boolean, natural?: number } }
  *   | ItemLine
- *   | { kind: 'empty', reason: 'nothing' }} Line  `rift`: from the spot's rift table (D104); `carried`: a
- *   Greedy fish's catch (D106); `knighted`: a Knight gave the fish advantage (D114).
+ *   | { kind: 'empty', reason: 'nothing' | 'scared' | 'snapped' }} Line  `rift`: from the spot's rift table (D104); `carried`: a
+ *   Greedy fish's catch (D106); `knighted`: a Knight gave the fish advantage (D114); `stunned`, `snapped`: goblin
+ *   gear went off (D193), and an empty line's reason says if it scared everything off or snapped the line.
  *
  * @typedef {import('./cast.js').Cast & {
  *   timing: typeof import('./cast.js').TIMING,
@@ -115,7 +118,8 @@ export const MISS_LIMIT = 2;
  *   feature?: { id: string, born: number } | null,
  *   champion?: { class: string, born: number } | null,
  *   extra: import('./values.js').Source[],
- * }} GameCast
+ *   gear?: { items: { from: string, id: string, count: number }[], buffs: string[], meter: number },
+ * }} GameCast  `gear`: what goblin gear does when the line comes back (D193).
  *
  * @typedef {{ type: string, [key: string]: any }} GameEvent
  */
@@ -266,10 +270,6 @@ export function castLine(state, now, { aim = null, bounds = null, landing = null
   state = tended(state);
   // Ever-Summoning: Summon Fish by itself, every other cast (D106).
   const summoned = hasPerk(state, 'ever-summoning') && (state.book.casts + 1) % 2 === 0;
-  const lineExtra = summoned ? [...extra, { label: 'ever-summoning', effects: [{ value: 'biteCertain', add: 1 }] }] : extra;
-  // The values for this cast are taken before its charges are spent, so a
-  // "next 3 casts" buff covers this one (R1.5).
-  const values = valuesFor(state, lineExtra);
   const checkpoint = structuredClone(state);
   checkpoint.buffs = checkpoint.buffs
     .map((b) => (b.casts !== undefined ? { ...b, casts: b.casts - 1 } : b))
@@ -284,6 +284,19 @@ export function castLine(state, now, { aim = null, bounds = null, landing = null
   const next = structuredClone(checkpoint);
   next.book.casts++;
   const { dice, commit } = diceFrom(next);
+  // Goblin gear, rolled first, so its dice count for everything this cast does (D193). A stunned fish bites
+  // for certain, unless another piece scared everything off or snapped the line.
+  const gear = rollGear(state, dice.gear);
+  const stunned = gear.stun && !gear.scare && !gear.snap;
+  const lineExtra = [
+    ...extra,
+    ...(summoned ? [{ label: 'ever-summoning', effects: [{ value: 'biteCertain', add: 1 }] }] : []),
+    ...gear.sources,
+    ...(stunned ? [{ label: 'gear', effects: [{ value: 'biteCertain', add: 1 }] }] : []),
+  ];
+  // The values for this cast are taken before its charges are spent, so a
+  // "next 3 casts" buff covers this one (R1.5).
+  const values = valuesFor(state, lineExtra);
   const timing = timingFrom(values);
   /** @type {GameEvent[]} */
   const events = [];
@@ -323,7 +336,18 @@ export function castLine(state, now, { aim = null, bounds = null, landing = null
   // A cast that lands on a shadow is after that very fish (D156).
   const aimed = champion || hit ? null : aimedAt(next, landing);
   if (aimed) events.push({ type: 'shadow-hit' });
-  const { line, rolls } = rollLine(next, lineValues, dice, feature, hit, champion, aimed);
+  // Everything scared off: nothing comes up, and nothing on the water is touched (D193).
+  let { line, rolls } = gear.scare ? { line: /** @type {Line} */ ({ kind: 'empty', reason: 'scared' }), rolls: /** @type {Roll[]} */ ([]) } : rollLine(next, lineValues, dice, feature, hit, champion, aimed);
+  if (gear.snap && !gear.scare) {
+    // A snapped line: a fish gets away on the strike whatever the roll; anything else is gone now.
+    if (line.kind === 'fish') line.snapped = true;
+    else line = { kind: 'empty', reason: 'snapped' };
+  } else if (stunned && line.kind === 'fish') {
+    // Too stunned to fight its own way (D141).
+    line.stunned = true;
+    delete line.fight;
+  }
+  events.push(...gear.events);
   // A Rogue on the spot may steal what comes up, anything but junk (D114).
   if (line.kind === 'item' && content.items[line.id]?.category !== 'junk' && lineValues.flat.stealChance > 0) {
     if (dice.champions.roll100() <= lineValues.flat.stealChance) line.stolen = true;
@@ -348,6 +372,7 @@ export function castLine(state, now, { aim = null, bounds = null, landing = null
     feature: hit ? { id: hit.id, born: hit.born } : null,
     champion: champion ? { class: champion.class, born: champion.born } : null,
     ...(recast ? { recast: true } : {}),
+    ...(gear.items.length || gear.buffs.length || gear.meter ? { gear: { items: gear.items, buffs: gear.buffs, meter: gear.meter } } : {}),
   };
   next.streams = commit();
   return { state: next, cast, checkpoint, events };
@@ -780,6 +805,8 @@ export function strikeLine(state, cast, now) {
           natural: line.player.natural,
           fishNatural: line.fishNatural,
           ...(line.fight ? { tilt: line.fight.tilt, throwsOn: line.fight.throwsOn } : {}),
+          ...(line.stunned ? { sure: true } : {}),
+          ...(line.snapped ? { snaps: true } : {}),
         }
       : null;
   const { dice, commit } = diceFrom(state);
@@ -874,7 +901,14 @@ function resolveCast(state, cast) {
       const { wild, plain, ...asCaught } = fish;
       const met = { ...asCaught, ...plain };
       const escaped = { ...met, tries: (fish.tries ?? 0) + 1 };
-      events.push({ type: result, fish, roll: cast.outcome.rolls[0], required: line.required, ...(cast.outcome.thrown ? { thrown: true } : {}) });
+      events.push({
+        type: result,
+        fish,
+        roll: cast.outcome.rolls[0],
+        required: line.required,
+        ...(cast.outcome.thrown ? { thrown: true } : {}),
+        ...(cast.outcome.snapped ? { snapped: true } : {}),
+      });
       const def = hit ? content.features[hit.id] : null;
       if (champion) {
         // A class fish stays where it is, and is met again there (D114).
@@ -894,7 +928,8 @@ function resolveCast(state, cast) {
       }
       // Seen, if not landed: known of here (R4.5).
       if (result === 'escaped') learn(next, next.location, 'fish', fish.species, 'heard');
-      if (next.equipped.bait && dice.bait.roll100() <= cast.bait.escapeLoss) {
+      // A snapped line takes the bait with it (D193).
+      if (next.equipped.bait && (cast.outcome.snapped || dice.bait.roll100() <= cast.bait.escapeLoss)) {
         events.push({ type: 'bait-lost', bait: useBait(next), fish });
       }
     } else if (result === 'too-early') {
@@ -943,6 +978,15 @@ function resolveCast(state, cast) {
     events.push({ type: 'reeled-in' });
     cast = { ...cast, reeledIn: true };
   }
+
+  // What goblin gear did comes with the line (D193): not for a line pulled out before a bite, above, so
+  // casting and pulling out can't farm it.
+  for (const got of cast.gear?.items ?? []) {
+    for (let i = 0; i < got.count; i++) takeItem(next, got.id);
+    events.push({ type: 'gear-item', item: got.from, found: got.id, count: got.count });
+  }
+  for (const id of cast.gear?.buffs ?? []) events.push(...giveBuff(next, id));
+  if (cast.gear?.meter) next.eventMeter = Math.max(0, next.eventMeter + cast.gear.meter);
 
   levelUp(next, levelBefore, events);
 

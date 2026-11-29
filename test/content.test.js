@@ -117,6 +117,47 @@ test('mistakes in content are caught', async () => {
   }
 });
 
+test("mistakes in goblin gear's rolled effects are caught (8.17, D193)", async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'rff-content-'));
+  try {
+    await cp(join(root, 'schemas'), join(dir, 'schemas'), { recursive: true });
+    await cp(join(root, 'content'), join(dir, 'content'), { recursive: true });
+    const gear = (/** @type {string} */ id, /** @type {any} */ more) =>
+      writeFile(join(dir, `content/items/${id}.json`), JSON.stringify({ id, category: 'treasure', name: 'Gear', rarity: 'rare', value: 1, devOnly: true, ...more }));
+    await gear('test-pocket-gear', { rolled: { effects: [{ value: 'fishingSkill', add: '±3' }] } });
+    await gear('test-lucky-rod', { slot: 'rod', rolled: { effects: [{ value: 'fishFind', add: 'd6' }], d20: [{ on: 20, do: 'stun' }] } });
+    await gear('test-wrong-rod', {
+      slot: 'rod',
+      rolled: {
+        d20: [
+          { on: 1, do: 'item' },
+          { on: 2, do: 'item', table: 'no-such-table' },
+          { on: 3, do: 'buff', buff: 'no-such-buff' },
+          { on: 4, do: 'meter' },
+          { on: [5, 6], do: 'snap' },
+          { on: 7, do: 'stun', add: 3 },
+        ],
+      },
+    });
+    await gear('test-bad-die', { slot: 'rod', rolled: { effects: [{ value: 'fishingSkill', add: '±4' }] } });
+
+    const broken = await buildContent(dir);
+    const has = (/** @type {string} */ text) => broken.errors.some((e) => e.includes(text));
+    const warns = (/** @type {string} */ text) => broken.warnings.some((e) => e.includes(text));
+    assert.ok(has('test-pocket-gear.json: rolled effects need an equipment slot'), 'gear nobody can wear');
+    assert.ok(has('test-lucky-rod.json: an upside with no downside (R8.5)'), 'all upside');
+    assert.ok(has('test-wrong-rod.json (d20 on 1): item needs a table'), 'an item from nowhere');
+    assert.ok(has('test-wrong-rod.json (d20 on 2): no table "no-such-table"'), 'a table that is not there');
+    assert.ok(has('test-wrong-rod.json (d20 on 3): no buff "no-such-buff"'), 'a buff that is not there');
+    assert.ok(has('test-wrong-rod.json (d20 on 4): meter needs a non-zero add'), 'a meter that does not move');
+    assert.ok(has('test-wrong-rod.json (d20 on 7): only meter takes an add'), 'an add on something else');
+    assert.ok(warns('test-wrong-rod.json (d20 on 5, 6): goblin gear backfires only on a 1'), 'backfiring too often');
+    assert.ok(has('test-bad-die.json: /rolled/effects/0/add'), 'a die that does not exist');
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
 test('mistakes in perks, items and spots are caught (D96, D106, D110-D112, 4.2)', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'rff-content-'));
   /** @param {string} path @param {(json: any) => void} change */

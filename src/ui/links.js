@@ -108,6 +108,7 @@ export function tipFor(thing) {
   if (item.adjustable) lines.push({ text: t('tip.adjustable'), tone: 'good' });
   else if (item.category === 'consumable') lines.push({ text: t('tip.consumable') });
   for (const effect of item.effects ?? []) lines.push(effectLine(effect));
+  lines.push(...rolledLines(item));
   if (item.bobber) lines.push({ text: t('effect.cosmetic') });
   if (item.set) lines.push({ text: t('tip.set', { set: t(content.sets[item.set].name) }) });
   if (item.flavor) lines.push({ text: `"${t(item.flavor)}"`, tone: 'flavor' });
@@ -118,6 +119,28 @@ export function tipFor(thing) {
   if (buff) lines.push({ text: t('tip.use', { buff: t(buff.name), effects: effectsText(buff.effects), duration: durationText(buff.duration) }), tone: 'good' });
   // No sell price: there's no money, only barter (D85).
   return { title: itemName(thing.id), colour: rarityColour(item.rarity), lines };
+}
+
+/**
+ * Goblin gear's rolled effects as tooltip lines (D193, R8.6): each die, then
+ * what its own d20 sets off on which faces, green or red as it helps or hurts.
+ * @param {any} item
+ * @returns {import('./tooltip.js').Tip['lines']}
+ */
+function rolledLines(item) {
+  const rolled = item.rolled;
+  if (!rolled) return [];
+  /** @type {Record<string, 'good' | 'bad' | undefined>} */
+  const tones = { stun: 'good', item: 'good', scare: 'bad', snap: 'bad' };
+  return [
+    ...(rolled.effects ?? []).map(effectLine),
+    ...(rolled.d20 ?? []).map((/** @type {{ on: number | number[], do: string, buff?: string }} */ e) => {
+      const buff = e.do === 'buff' ? content.buffs?.[/** @type {string} */ (e.buff)] : null;
+      const what = buff ? t('tip.gear-buff', { buff: t(buff.name) }) : t(`tip.gear-${e.do}`);
+      const tone = buff ? (buff.debuff ? 'bad' : 'good') : tones[e.do];
+      return { text: t('tip.gear-d20', { faces: [e.on].flat().join(', '), what }), ...(tone ? { tone: /** @type {'good' | 'bad'} */ (tone) } : {}) };
+    }),
+  ];
 }
 
 /**
