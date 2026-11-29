@@ -1,0 +1,95 @@
+{
+  "$schema": "../../schemas/location.schema.json",
+  "id": "sewers",
+  "placeholder": true,
+  "name": "The City's sewers",
+  "hidden": true,
+  "biteThreshold": 50,
+  "treasureThreshold": 3,
+  "stuffThreshold": 60,
+  "fish": [],
+  "treasure": [
+    {
+      "table": "common-treasure"
+    }
+  ],
+  "stuff": [
+    {
+      "id": "shiny-pebble",
+      "weight": 25
+    },
+    {
+      "id": "alchemists-vial",
+      "weight": 20
+    },
+    {
+      "id": "shiny-fish-scales",
+      "weight": 15
+    },
+    {
+      "id": "mysterious-resin",
+      "weight": 10
+    }
+  ],
+  "junk": [
+    {
+      "table": "common-junk"
+    }
+  ],
+  "emptyHook": 45,
+  "spots": [
+    {
+      "id": "outflow",
+      "name": "the outflow",
+      "placeholder": true,
+      "map": { "x": 21, "y": 124 },
+      "look": {
+        "painting": "sewers"
+      },
+      "water": {
+        "x0": 16,
+        "y0": 150,
+        "x1": 240,
+        "y1": 228
+      },
+      "fish": [
+        {
+          "id": "sewer-ratfish",
+          "weight": 100
+        },
+        {
+          "id": "brown-bullhead",
+          "weight": 20
+        },
+        {
+          "id": "mainland-eel",
+          "weight": 6
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "ladder",
+          "x": 150,
+          "y": 18,
+          "w": 14,
+          "h": 110,
+          "shape": "ladder",
+          "colour": "#8a6a44",
+          "event": "sewer-ladder",
+          "placeholder": true
+        },
+        {
+          "id": "guild-man",
+          "x": 184,
+          "y": 98,
+          "w": 14,
+          "h": 32,
+          "shape": "figure",
+          "colour": "#3a3440",
+          "event": "guild-rats",
+          "placeholder": true
+        }
+      ]
+    }
+  ]
+}

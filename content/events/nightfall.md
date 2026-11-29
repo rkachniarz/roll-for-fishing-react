@@ -4,6 +4,8 @@ title: Nightfall
 trigger: needs
 again: 1 days
 needs: time night
+needs: no-flag guild-down
+# Not while the player is down in the sewers (8.20): no lights of the town down there.
 placeholder: true
 ---
 

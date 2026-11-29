@@ -114,6 +114,7 @@ and the art sheet at `/art.html` there.
 | `src/scene/deep.js` | Under the water, side on: the bands, the sand and the shafts of light, for the art sheet's tank and the title (D134) |
 | `src/scene/reedy.js` | The reedy shore's scene, painted as code from a sketch and a photo of dense reeds (D117); no sky of its own (D169); without its reeds, the open water, the default scene (`paintOpen`, D171) |
 | `src/scene/swamp.js` | The swamp's moving scene (D158): shimmer, rings, drifting mist, swaying sedge |
+| `src/scene/sewers.js` | The City's sewers (8.20): a placeholder painting in flat shapes after the owner's reference, under a roof; a dripping pipe and a pouring outflow |
 | `src/scene/swamp-under.js` | Under the swamp's water (D159): murky water, the sunk branch, a far beech foot |
 | `src/scene/swamp-roots.js` | Photo 3's beech foot, baked into a grid of tones for the picture under the water |
 | `src/scene/swamp-pixels.js` | The swamp painted as code from the owner's photos, into plain pixel buffers: its layout, four seasons and palettes |

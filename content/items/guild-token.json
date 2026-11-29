@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/item.schema.json",
+  "id": "guild-token",
+  "placeholder": true,
+  "category": "stuff",
+  "name": "Guild token",
+  "flavor": "A brass token stamped with an open hand over a closed eye. The Guild gave it to you, and has not said what it opens.",
+  "rarity": "common",
+  "value": 5,
+  "unique": true
+}

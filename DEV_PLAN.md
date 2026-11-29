@@ -30,7 +30,9 @@ events, with the elven cogwheel and ten pieces of goblin gear; then 8.21, the ow
 in the inn, a silent fence, a drawn d6 for events, rebuilding that rests only the piece's d20, and a place that hides
 sending the player back where they came from; then 8.22, the owner's answers on 8.18 and 8.21 (D197): the bird
 after the first epic fish, its order counting up and handed in with one choice (a new word, `tally`), orders of 3,
-5 and 8, the bog's win by class, and the inn's stairs always there. 8.20 (the Guild and the sewers) can follow; beyond it, the open tasks below and the
+5 and 8, the bog's win by class, and the inn's stairs always there; then 8.20, the Guild comes calling (D198): a man in
+the shade outside the inn at night, a sack over the head, the City's sewers with a ladder back up, 20 Sewer Ratfish
+for a Guild token, and his returns at most twice a year (a new timer form, `next half-year`). Beyond it, the open tasks below and the
 ideas under [From our talks](#from-our-talks-not-yet-planned) are the owner's to pick from. Claude's guesses are on
 [docs/REVIEW.md](docs/REVIEW.md).
 
@@ -153,7 +155,7 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
   - **A snap** loses the fish and the bait, and the piece's rolling stops while it mends: a debuff **"Rebuilding…"**,
     "The Goblin Fishing Line is rebuilding" (the piece's name), for **6 casts**, during which that piece's `rolled`
     effects don't happen.
-- [ ] **8.20** The Guild comes calling, and the sewers (`docs/ideas.md`, "The Guild comes calling"), after 8.18. With
+- [x] **8.20** The Guild comes calling, and the sewers (`docs/ideas.md`, "The Guild comes calling"), after 8.18. With
   the Guild's trust (the reeds' pouch: the flag `guild-trust`, set by `the-marked-stone`), a thief stands in the shade outside the inn at night, a hotspot shown only
   then; "Yes" puts a sack over the player's head and `go:`es to the sewers, a new hidden location reached only this
   way, with a ladder back up to town. The Guild's quest: 20 Sewer Ratfish (a placeholder fish, common, sewers only),
@@ -171,6 +173,10 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
     each half (56 days), drawn from the `events` stream, and waits d4 nights each time: "The rat problem has
     returned." Each return is a fresh order for 20 Sewer Ratfish with no reward; the Guild item comes only the first
     time. Going down again is the payoff: the sewers are where the white items are.
+  *Built 2026-11-29 (D198, history.md): a new timer form, `timer: <name> next half-year`, for the twice-a-year
+  returns; hotspots at a fishing spot (the ladder, the Guild's man), drawn over the sewers' own placeholder painting,
+  which is under a roof. Each "he comes" and "he's gone" is a short pop-up on arriving at the square; an unfinished
+  order carries over to the next trip.*
 - [x] **8.21** The owner's answers on 8.19 (2026-11-29; D196; history.md):
   - The innkeeper's first greeting still opens on arrival, as built.
   - **The inn's inside gets stairs** up to the room as a hotspot, beside the door to the square.
@@ -314,6 +320,10 @@ the owner or a place in a phase.
   Chromium; nothing marks a hotspot on touch, where there is no hand cursor, and there is no way to reach one from
   the keyboard. The event die has only been seen with a made-up event at desktop size, never a natural 20, a miss
   or reduced motion in a browser; it is drawn at about two CSS pixels a pixel, whatever the scene's scale.
+- **The Guild and the sewers** (8.20) have been played only in tests and one headless check from the bench: the man
+  in the shade at night on the street has never been seen in a browser, nor a return in a later half of the year. The
+  sewers' pool and its endangered eel have never been fished there; `npm run sim` never goes down.
+  The sewers have no sky, so the HUD's time and weather go on as above ground while the scene stays lamp-lit.
 - **Fog doesn't dim the moonlight** (`src/engine/moon.js` reads only the clouds).
 - **From Review 3, small rules meeting oddly:** a second twin is lost without a word when the bucket is full; a
   predator can eat an endangered fish or a class fish in the tank; a Conservationist can let the same fish go,
@@ -377,8 +387,12 @@ placeholder, it's added here.
   portraits. *Replaces the squares and triangles: the town's buildings, the room and the aquarium, the dive's water
   (`src/scene/views.js`), and the dive's dice as labels; the hotspots' shapes (8.19, D194: the street's fence; the
   inn's inside, its walls, door, stairs (8.21), hearth, fire, bar, table and the innkeeper as a figure, in `content/locations/town.json`;
-  the mechanical bird on the fence, a brass ellipse, 8.18). The Elven cogwheel, the Guild pouch and the goblin gear
-  are on default icons.* The interiors are painted from photos like the spots;
+  the mechanical bird on the fence, a brass ellipse, 8.18; the Guild's man in the shade outside the inn, a dark
+  figure on a dark patch, 8.20). The sewers' painting (8.20, `src/scene/sewers.js`): the brick wall, pillars,
+  arched outflow, dripping pipe, lamp, cobbled ledge and brown water in flat shapes after the owner's reference
+  (`docs/design/sewers/reference-sewers.jpg`), with the ladder and the Guild's man as hotspots
+  (`content/locations/sewers.json`). The Elven cogwheel, the Guild pouch, the goblin gear and the Guild token are on
+  default icons, and the Sewer ratfish swims in a bullhead's shape in sewer browns, with no icon (8.20).* The interiors are painted from photos like the spots;
   the owner looks for interior photos with simple, consistent perspective, so the 3D figures of 8.14 fit them
   (D187). The people in them are drawn over 8.14's renders, their scale found by trial.
 - [ ] **CR-6** Event pictures (D142): 64×64 icons, `event/<name>`, in the round portrait beside the event's title,
@@ -427,7 +441,10 @@ placeholder, it's added here.
   Also the rebuilding debuff's words (`content/buffs/rebuilding.json`) and the log lines for a piece rebuilding and a
   place that hides (`PLACEHOLDER_UI`), 8.19, both reworded in 8.21; the fence's look (`content/events/fence.md`) is
   retired (8.21). From 8.22: the bird's tally line and hand-in, the bog's three wins by class, and the stairs' line
-  before the room is the player's (`inn-stairs`).*
+  before the room is the player's (`inn-stairs`). From 8.20: the Guild's events (`guild-man`, `guild-man-gone`,
+  `guild-man-leaves`, `guild-man-back`, `guild-offer`, `guild-rats`, `sewer-ladder`), the night's line kept out of the
+  sewers (`nightfall`), the Sewer ratfish (name, taste line, numbers), the Guild token (name, flavour), and the
+  sewers' names (`the City's sewers`, `the outflow`).*
 - [ ] **CR-12** Names: the spots (placeholder names since D101), the "Greedy" and "Bent" marks on fish (D106), and the
   perks' names and texts (all Claude's). *From Phase 11: the Conservationist's and Look
   Underwater's descriptions, the Queasy debuff, the fight styles' journal and manoeuvre lines

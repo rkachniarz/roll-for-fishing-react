@@ -270,7 +270,7 @@ The clock and the seasons, the weather hexflower, the wind, the water temperatur
 
 **Files:** `content/weather/`, `content/rules/cold.json`, `content/rules/moon.json`, `content/rules/weather-scales.json`, `content/rules/wind.json`, `schemas/cold.schema.json`, `schemas/moon.schema.json`, `schemas/season.schema.json`, `schemas/weather-scales.schema.json`, `schemas/wind.schema.json`, `src/engine/conditions.js`, `src/engine/hexmap.js`, `src/engine/moon.js`, `src/engine/passage.js`, `src/engine/sky.js`, `src/engine/time.js`, `src/engine/weather.js`, `src/engine/wind.js`.
 
-**Tests:** `test/fish.test.js`, `test/game.test.js`, `test/moon.test.js`, `test/sky.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
+**Tests:** `test/events.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/moon.test.js`, `test/sky.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
 
 **Requirements** (`docs/spec.md`): R11.3, R11.4, R12.3, R16.4, R17.1, R17.2, R17.6, R19.2, R19.3, R19.5.
 
@@ -358,7 +358,7 @@ The sky layer, the sun and moon drawn, the clouds, the light of the hour, the wi
 
 The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, and the tools that turn photos and drawings into art.
 
-**Files:** `art.html`, `src/art-trials.js`, `src/art.js`, `src/scene/d20.js`, `src/scene/d6.js`, `src/scene/dice.js`, `src/scene/icons.js`, `src/scene/logo.js`, `src/scene/pond.js`, `src/scene/reedy.js`, `src/scene/rings.js`, `src/scene/scene.js`, `src/scene/sprites.js`, `src/scene/swamp-pixels.js`, `src/scene/swamp-roots.js`, `src/scene/swamp-under.js`, `src/scene/swamp.js`, `tools/commons.py`, `tools/cutout.py`, `tools/photo-icon.mjs`, `tools/py.mjs`, `tools/python-requirements.txt`, `tools/sprite-png.mjs`.
+**Files:** `art.html`, `src/art-trials.js`, `src/art.js`, `src/scene/d20.js`, `src/scene/d6.js`, `src/scene/dice.js`, `src/scene/icons.js`, `src/scene/logo.js`, `src/scene/pond.js`, `src/scene/reedy.js`, `src/scene/rings.js`, `src/scene/scene.js`, `src/scene/sewers.js`, `src/scene/sprites.js`, `src/scene/swamp-pixels.js`, `src/scene/swamp-roots.js`, `src/scene/swamp-under.js`, `src/scene/swamp.js`, `tools/commons.py`, `tools/cutout.py`, `tools/photo-icon.mjs`, `tools/py.mjs`, `tools/python-requirements.txt`, `tools/sprite-png.mjs`.
 
 **Tests:** `test/d20.test.js`, `test/fish-art.test.js`, `test/hud.test.js`, `test/sprite-png.test.js`.
 
@@ -440,6 +440,7 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 - D187 Faces from parts, and town figures from a 3D stand-in fitted to the painting _(refined by D190, D191)_
 - D188 The three peoples: how they look, what they are called, and the player's pick _(refined by D189)_
 - D196 The owner's answers on 8.19
+- D198 The Guild comes calling, and the sewers
 
 ## The character, perks and items
 

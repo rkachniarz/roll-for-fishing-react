@@ -738,7 +738,9 @@ function checkEvents(all, errors, warnings, root) {
     const views = [{ at: `content/locations/${loc.id}.json (hotspots)`, list: loc.hotspots }];
     for (const spot of loc.spots ?? []) {
       const at = `content/locations/${loc.id}.json (${spot.id})`;
-      if (spot.hotspots && !spot.inside) errors.push(`${at}: hotspots on a spot need "inside": true, a view of its own`);
+      if (spot.hotspots && !spot.inside && loc.town) errors.push(`${at}: hotspots on a town's place need "inside": true, a view of its own`);
+      // A fishing spot's own are drawn over its scene (8.20): what a tap there does goes elsewhere, never a walk.
+      if (!loc.town) for (const h of spot.hotspots ?? []) if (h.go) errors.push(`${at} (${h.id}): "go" walks within a town; at the water, a tap's event says go:`);
       if (spot.inside && !loc.town) errors.push(`${at}: only a town's place is drawn inside`);
       views.push({ at: `${at} hotspots`, list: spot.hotspots });
     }

@@ -5540,6 +5540,60 @@ export const content = {
         "stew"
       ]
     },
+    "sewer-ratfish": {
+      "id": "sewer-ratfish",
+      "name": "fish.sewer-ratfish.name",
+      "size": {
+        "min": 15,
+        "max": 35
+      },
+      "lengthWeight": {
+        "a": 0.00832,
+        "b": 3.12,
+        "from": "Ameiurus nebulosus"
+      },
+      "difficulty": -1,
+      "rarity": "common",
+      "swims": "bottom",
+      "shoals": true,
+      "spawn": {
+        "min": 7,
+        "max": 12,
+        "trend": "warming",
+        "from": "14-25 °C"
+      },
+      "swim": {
+        "cruise": 6,
+        "rest": 0.4,
+        "burst": 0.2,
+        "lunge": 2.5
+      },
+      "fights": "bottom-hugger",
+      "stew": [
+        {
+          "value": "fishFind",
+          "add": 2
+        }
+      ],
+      "taste": "plain",
+      "tasteLine": "fish.sewer-ratfish.tasteLine",
+      "parasites": "high",
+      "prefers": {
+        "time": [
+          "night"
+        ],
+        "weather": [
+          "overcast"
+        ],
+        "season": [
+          "summer"
+        ],
+        "bait": [
+          "worm"
+        ]
+      },
+      "placeholder": true
+    },
     "silver-arowana": {
       "id": "silver-arowana",
       "name": "fish.silver-arowana.name",
@@ -8010,6 +8064,16 @@ export const content = {
       "flavor": "item.guild-pouch.flavor",
       "rarity": "common",
       "value": 3,
+      "unique": true
+    },
+    "guild-token": {
+      "id": "guild-token",
+      "placeholder": true,
+      "category": "stuff",
+      "name": "item.guild-token.name",
+      "flavor": "item.guild-token.flavor",
+      "rarity": "common",
+      "value": 5,
       "unique": true
     },
     "heavy-bait": {
@@ -10532,6 +10596,105 @@ export const content = {
         }
       ]
     },
+    "sewers": {
+      "id": "sewers",
+      "placeholder": true,
+      "name": "location.sewers.name",
+      "hidden": true,
+      "biteThreshold": 50,
+      "treasureThreshold": 3,
+      "stuffThreshold": 60,
+      "fish": [],
+      "treasure": [
+        {
+          "table": "common-treasure"
+        }
+      ],
+      "stuff": [
+        {
+          "id": "shiny-pebble",
+          "weight": 25
+        },
+        {
+          "id": "alchemists-vial",
+          "weight": 20
+        },
+        {
+          "id": "shiny-fish-scales",
+          "weight": 15
+        },
+        {
+          "id": "mysterious-resin",
+          "weight": 10
+        }
+      ],
+      "junk": [
+        {
+          "table": "common-junk"
+        }
+      ],
+      "emptyHook": 45,
+      "spots": [
+        {
+          "id": "outflow",
+          "name": "location.sewers.spots.outflow.name",
+          "placeholder": true,
+          "map": {
+            "x": 21,
+            "y": 124
+          },
+          "look": {
+            "painting": "sewers"
+          },
+          "water": {
+            "x0": 16,
+            "y0": 150,
+            "x1": 240,
+            "y1": 228
+          },
+          "fish": [
+            {
+              "id": "sewer-ratfish",
+              "weight": 100
+            },
+            {
+              "id": "brown-bullhead",
+              "weight": 20
+            },
+            {
+              "id": "mainland-eel",
+              "weight": 6
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "ladder",
+              "x": 150,
+              "y": 18,
+              "w": 14,
+              "h": 110,
+              "shape": "ladder",
+              "colour": "#8a6a44",
+              "event": "sewer-ladder",
+              "placeholder": true,
+              "needs": []
+            },
+            {
+              "id": "guild-man",
+              "x": 184,
+              "y": 98,
+              "w": 14,
+              "h": 32,
+              "shape": "figure",
+              "colour": "#3a3440",
+              "event": "guild-rats",
+              "placeholder": true,
+              "needs": []
+            }
+          ]
+        }
+      ]
+    },
     "town": {
       "id": "town",
       "placeholder": true,
@@ -10575,6 +10738,54 @@ export const content = {
             }
           ],
           "event": "the-bird",
+          "placeholder": true
+        },
+        {
+          "id": "shade",
+          "x": 86,
+          "y": 146,
+          "w": 22,
+          "h": 34,
+          "colour": "#141a2c",
+          "needs": [
+            {
+              "kind": "flag",
+              "name": "guild-trust"
+            },
+            {
+              "kind": "time",
+              "part": "night"
+            },
+            {
+              "kind": "timer",
+              "name": "guild-wait"
+            }
+          ],
+          "placeholder": true
+        },
+        {
+          "id": "thief",
+          "x": 90,
+          "y": 150,
+          "w": 12,
+          "h": 30,
+          "shape": "figure",
+          "colour": "#2e2a36",
+          "needs": [
+            {
+              "kind": "flag",
+              "name": "guild-trust"
+            },
+            {
+              "kind": "time",
+              "part": "night"
+            },
+            {
+              "kind": "timer",
+              "name": "guild-wait"
+            }
+          ],
+          "event": "guild-offer",
           "placeholder": true
         }
       ],
@@ -17419,6 +17630,561 @@ export const content = {
         }
       }
     },
+    "guild-man-back": {
+      "id": "guild-man-back",
+      "title": [
+        "event.guild-man-back.title"
+      ],
+      "once": false,
+      "trigger": "arrive",
+      "needs": [
+        {
+          "kind": "location",
+          "id": "town"
+        },
+        {
+          "kind": "spot",
+          "id": "square"
+        },
+        {
+          "kind": "time",
+          "part": "night"
+        },
+        {
+          "kind": "timer-done",
+          "name": "guild-call"
+        }
+      ],
+      "first": "start",
+      "slides": {
+        "start": {
+          "text": [
+            {
+              "needs": [
+                {
+                  "kind": "count",
+                  "name": "guild-trips",
+                  "min": 0,
+                  "max": 0
+                }
+              ],
+              "text": "event.guild-man-back.start.text.0",
+              "otherwise": "event.guild-man-back.start.text.0.else"
+            }
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.guild-man-back.start.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "flag",
+                  "name": "guild-call",
+                  "set": false
+                },
+                {
+                  "kind": "timer",
+                  "name": "guild-wait",
+                  "die": "d4",
+                  "add": 0,
+                  "unit": "days",
+                  "here": false
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "placeholder": true
+    },
+    "guild-man-gone": {
+      "id": "guild-man-gone",
+      "title": [
+        "event.guild-man-gone.title"
+      ],
+      "once": false,
+      "trigger": "arrive",
+      "needs": [
+        {
+          "kind": "location",
+          "id": "town"
+        },
+        {
+          "kind": "spot",
+          "id": "square"
+        },
+        {
+          "kind": "timer-done",
+          "name": "guild-wait"
+        },
+        {
+          "kind": "count",
+          "name": "guild-trips",
+          "min": 0,
+          "max": 0
+        }
+      ],
+      "first": "start",
+      "slides": {
+        "start": {
+          "text": [
+            "event.guild-man-gone.start.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.guild-man-gone.start.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "flag",
+                  "name": "guild-wait",
+                  "set": false
+                },
+                {
+                  "kind": "timer",
+                  "name": "guild-call",
+                  "die": "d6",
+                  "add": 0,
+                  "unit": "days",
+                  "here": false
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "placeholder": true
+    },
+    "guild-man-leaves": {
+      "id": "guild-man-leaves",
+      "title": [
+        "event.guild-man-leaves.title"
+      ],
+      "once": false,
+      "trigger": "arrive",
+      "needs": [
+        {
+          "kind": "location",
+          "id": "town"
+        },
+        {
+          "kind": "spot",
+          "id": "square"
+        },
+        {
+          "kind": "timer-done",
+          "name": "guild-wait"
+        },
+        {
+          "kind": "count",
+          "name": "guild-trips",
+          "min": 1,
+          "max": null
+        }
+      ],
+      "first": "start",
+      "slides": {
+        "start": {
+          "text": [
+            "event.guild-man-leaves.start.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.guild-man-leaves.start.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "flag",
+                  "name": "guild-wait",
+                  "set": false
+                },
+                {
+                  "kind": "timer",
+                  "name": "guild-call",
+                  "die": null,
+                  "add": 0,
+                  "unit": "half-year",
+                  "here": false
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "placeholder": true
+    },
+    "guild-man": {
+      "id": "guild-man",
+      "title": [
+        "event.guild-man.title"
+      ],
+      "once": true,
+      "trigger": "arrive",
+      "needs": [
+        {
+          "kind": "location",
+          "id": "town"
+        },
+        {
+          "kind": "spot",
+          "id": "square"
+        },
+        {
+          "kind": "time",
+          "part": "night"
+        },
+        {
+          "kind": "flag",
+          "name": "guild-trust"
+        }
+      ],
+      "first": "start",
+      "slides": {
+        "start": {
+          "text": [
+            "event.guild-man.start.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.guild-man.start.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "timer",
+                  "name": "guild-wait",
+                  "die": "d4",
+                  "add": 0,
+                  "unit": "days",
+                  "here": false
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "placeholder": true
+    },
+    "guild-offer": {
+      "id": "guild-offer",
+      "title": [
+        "event.guild-offer.title"
+      ],
+      "once": false,
+      "trigger": "tap",
+      "needs": [
+        {
+          "kind": "location",
+          "id": "town"
+        },
+        {
+          "kind": "spot",
+          "id": "square"
+        }
+      ],
+      "first": "start",
+      "slides": {
+        "start": {
+          "text": [
+            {
+              "needs": [
+                {
+                  "kind": "count",
+                  "name": "guild-trips",
+                  "min": 0,
+                  "max": 0
+                }
+              ],
+              "text": "event.guild-offer.start.text.0",
+              "otherwise": "event.guild-offer.start.text.0.else"
+            }
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.guild-offer.start.0"
+              ],
+              "to": "sack",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "flag",
+                  "name": "guild-wait",
+                  "set": false
+                },
+                {
+                  "kind": "count",
+                  "name": "guild-trips",
+                  "add": 1
+                },
+                {
+                  "kind": "flag",
+                  "name": "guild-order",
+                  "set": true
+                },
+                {
+                  "kind": "flag",
+                  "name": "guild-down",
+                  "set": true
+                },
+                {
+                  "kind": "timer",
+                  "name": "guild-call",
+                  "die": null,
+                  "add": 0,
+                  "unit": "half-year",
+                  "here": false
+                },
+                {
+                  "kind": "wait",
+                  "hours": 1
+                },
+                {
+                  "kind": "go",
+                  "location": "sewers",
+                  "spot": null
+                },
+                {
+                  "kind": "lock",
+                  "set": true
+                }
+              ]
+            },
+            {
+              "text": [
+                "event.guild-offer.start.1"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        },
+        "sack": {
+          "text": [
+            "event.guild-offer.sack.text.0",
+            {
+              "needs": [
+                {
+                  "kind": "count",
+                  "name": "guild-trips",
+                  "min": 1,
+                  "max": 1
+                }
+              ],
+              "text": "event.guild-offer.sack.text.1",
+              "otherwise": "event.guild-offer.sack.text.1.else"
+            }
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.guild-offer.sack.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        }
+      },
+      "placeholder": true
+    },
+    "guild-rats": {
+      "id": "guild-rats",
+      "title": [
+        "event.guild-rats.title"
+      ],
+      "once": false,
+      "trigger": "tap",
+      "needs": [
+        {
+          "kind": "location",
+          "id": "sewers"
+        }
+      ],
+      "first": "start",
+      "slides": {
+        "start": {
+          "text": [
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "guild-order"
+                }
+              ],
+              "text": "event.guild-rats.start.text.0",
+              "otherwise": "event.guild-rats.start.text.0.else"
+            }
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.guild-rats.start.0"
+              ],
+              "to": "start",
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "guild-order"
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "fish",
+                  "which": "species",
+                  "species": "sewer-ratfish",
+                  "count": 1,
+                  "tally": {
+                    "name": "guild-rats",
+                    "to": 20
+                  }
+                }
+              ]
+            },
+            {
+              "text": [
+                "event.guild-rats.start.1"
+              ],
+              "to": "paid",
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "guild-order"
+                },
+                {
+                  "kind": "count",
+                  "name": "guild-rats",
+                  "min": 20,
+                  "max": null
+                },
+                {
+                  "kind": "no-flag",
+                  "name": "guild-paid"
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "flag",
+                  "name": "guild-rats",
+                  "set": false
+                },
+                {
+                  "kind": "flag",
+                  "name": "guild-order",
+                  "set": false
+                },
+                {
+                  "kind": "flag",
+                  "name": "guild-paid",
+                  "set": true
+                },
+                {
+                  "kind": "count",
+                  "name": "guild-orders",
+                  "add": 1
+                },
+                {
+                  "kind": "item",
+                  "id": "guild-token",
+                  "add": 1
+                }
+              ]
+            },
+            {
+              "text": [
+                "event.guild-rats.start.2"
+              ],
+              "to": "done",
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "guild-order"
+                },
+                {
+                  "kind": "count",
+                  "name": "guild-rats",
+                  "min": 20,
+                  "max": null
+                },
+                {
+                  "kind": "flag",
+                  "name": "guild-paid"
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "flag",
+                  "name": "guild-rats",
+                  "set": false
+                },
+                {
+                  "kind": "flag",
+                  "name": "guild-order",
+                  "set": false
+                },
+                {
+                  "kind": "count",
+                  "name": "guild-orders",
+                  "add": 1
+                }
+              ]
+            },
+            {
+              "text": [
+                "event.guild-rats.start.3"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        },
+        "paid": {
+          "text": [
+            "event.guild-rats.paid.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.guild-rats.paid.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        },
+        "done": {
+          "text": [
+            "event.guild-rats.done.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.guild-rats.done.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        }
+      },
+      "placeholder": true
+    },
     "inn-morning": {
       "id": "inn-morning",
       "title": [
@@ -17809,6 +18575,10 @@ export const content = {
         {
           "kind": "time",
           "part": "night"
+        },
+        {
+          "kind": "no-flag",
+          "name": "guild-down"
         }
       ],
       "first": "start",
@@ -18188,6 +18958,72 @@ export const content = {
                   "id": "lower-river"
                 }
               ]
+            }
+          ]
+        }
+      },
+      "placeholder": true
+    },
+    "sewer-ladder": {
+      "id": "sewer-ladder",
+      "title": [
+        "event.sewer-ladder.title"
+      ],
+      "once": false,
+      "trigger": "tap",
+      "needs": [
+        {
+          "kind": "location",
+          "id": "sewers"
+        }
+      ],
+      "first": "start",
+      "slides": {
+        "start": {
+          "text": [
+            "event.sewer-ladder.start.text.0",
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "guild-order"
+                }
+              ],
+              "text": "event.sewer-ladder.start.text.1",
+              "otherwise": "event.sewer-ladder.start.text.1.else"
+            }
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.sewer-ladder.start.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "lock",
+                  "set": false
+                },
+                {
+                  "kind": "flag",
+                  "name": "guild-down",
+                  "set": false
+                },
+                {
+                  "kind": "go",
+                  "location": "town",
+                  "spot": "square"
+                }
+              ]
+            },
+            {
+              "text": [
+                "event.sewer-ladder.start.1"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": []
             }
           ]
         }
@@ -19405,6 +20241,8 @@ export const strings = {
     "fish.sauger.tasteLine": "Like walleye: white, flaky and sweet.",
     "fish.sea-lamprey.name": "Sea lamprey",
     "fish.sea-lamprey.tasteLine": "Rich, meaty and boneless; a king is said to have died of eating too many.",
+    "fish.sewer-ratfish.name": "Sewer ratfish",
+    "fish.sewer-ratfish.tasteLine": "Nobody who knows where it came from will eat it.",
     "fish.silver-arowana.name": "Silver arowana",
     "fish.silver-arowana.tasteLine": "Lean and bony; eaten where it lives, though most prize it alive.",
     "fish.silver-bream.name": "Silver bream",
@@ -19547,6 +20385,8 @@ export const strings = {
     "item.goblin-whirligig-rod.flavor": "A propeller spins on the tip for no reason anyone will explain. Some casts it helps.",
     "item.guild-pouch.name": "Guild pouch",
     "item.guild-pouch.flavor": "Oiled leather, stitched with a sign you were never meant to know: an open hand over a closed eye. A few coins clink inside.",
+    "item.guild-token.name": "Guild token",
+    "item.guild-token.flavor": "A brass token stamped with an open hand over a closed eye. The Guild gave it to you, and has not said what it opens.",
     "item.heavy-bait.name": "Heavy bait",
     "item.heavy-bait.flavor": "If you manage to hit 'em, they ain't got no chance",
     "item.heavyweight-heavy-weights.name": "Heavyweight heavy weights",
@@ -19708,6 +20548,8 @@ export const strings = {
     "location.river.spots.upper-river.name": "the upper river",
     "location.river.spots.lower-river.name": "the lower river",
     "location.river.spots.river-mouth.name": "the river mouth",
+    "location.sewers.name": "The City's sewers",
+    "location.sewers.spots.outflow.name": "the outflow",
     "location.town.name": "The town",
     "location.town.spots.square.name": "the square",
     "location.town.spots.inn.name": "the inn",
@@ -20664,6 +21506,39 @@ export const strings = {
     "event.frog.observe.0": "Thank you, frog",
     "event.frog.lunge.text": "You lunge forward and get wet, and it's like it was never there.",
     "event.frog.lunge.0": "Well, shit.",
+    "event.guild-man-back.title": "A man in the shade",
+    "event.guild-man-back.start.text.0": "The man in the dark hood is back in the shade beside the inn's door.",
+    "event.guild-man-back.start.text.0.else": "The man in the dark hood is back in the shade beside the inn's door, and this time he nods to you.",
+    "event.guild-man-back.start.0": "Best not to stare",
+    "event.guild-man-gone.title": "An empty shade",
+    "event.guild-man-gone.start.text": "The shade beside the inn's door is empty. The man in the hood is gone.",
+    "event.guild-man-gone.start.0": "Never mind",
+    "event.guild-man-leaves.title": "An empty shade",
+    "event.guild-man-leaves.start.text": "The shade beside the inn's door is empty. The man in the hood is gone; the rats will have to wait.",
+    "event.guild-man-leaves.start.0": "Never mind",
+    "event.guild-man.title": "A man in the shade",
+    "event.guild-man.start.text": "In the shade beside the inn's door, a man in a dark hood leans on the wall. On his sleeve, stitched small, is an open hand over a closed eye.",
+    "event.guild-man.start.0": "Best not to stare",
+    "event.guild-offer.title": "A man in the shade",
+    "event.guild-offer.start.text.0": "The man in the hood doesn't look at you. He speaks low, to the street: \"The Thieves' Guild has need of your services. Will you come with me?\"",
+    "event.guild-offer.start.text.0.else": "The man in the hood doesn't look at you. \"The rat problem has returned.\" He tilts his head towards the dark end of the street.",
+    "event.guild-offer.start.0": "Yes",
+    "event.guild-offer.start.1": "Not tonight",
+    "event.guild-offer.sack.text.0": "A burlap sack comes down over your head. Rough hands, a long walk, steps going down, and a smell that gets worse with every one.\n\nAn hour later the sack comes off. You are on a wet ledge by brown water, under the City, and the man in the hood is leaning on a ladder.\n\n",
+    "event.guild-offer.sack.text.1": "\"Deal with the rats for us: twenty Sewer Ratfish. Anything else you pull out is yours to keep. The ladder takes you up to the square when you're done.\"",
+    "event.guild-offer.sack.text.1.else": "\"Twenty of them, same as before. The ladder's where you left it.\"",
+    "event.guild-offer.sack.0": "Get to work",
+    "event.guild-rats.title": "The Guild's man",
+    "event.guild-rats.start.text.0": "The man in the hood keeps count in chalk on the bricks. \"Ratfish so far: {#guild-rats} of 20.\"",
+    "event.guild-rats.start.text.0.else": "The man in the hood is cleaning his nails with a knife. \"The rats are dealt with. Fish all you like; the ladder's there when you're done.\"",
+    "event.guild-rats.start.0": "Hand over your Sewer Ratfish",
+    "event.guild-rats.start.1": "That's twenty",
+    "event.guild-rats.start.2": "That's twenty",
+    "event.guild-rats.start.3": "Back to it",
+    "event.guild-rats.paid.text": "He wipes the chalk off the bricks with his sleeve and presses something cold into your hand.\n\n\"The Guild remembers its friends.\"",
+    "event.guild-rats.paid.0": "Thank him",
+    "event.guild-rats.done.text": "He wipes the chalk off the bricks with his sleeve. \"That's the lot. We'll send for you when they're back.\"",
+    "event.guild-rats.done.0": "Fair enough",
     "event.inn-morning.title": "The inn",
     "event.inn-morning.start.text": "Morning light falls through the shutters. The innkeeper is stirring the great pot over the fire.\n\n\"Mornin'! Don't you go setting off on an empty stomach, now.\"",
     "event.inn-morning.start.0": "The perpetual stew",
@@ -20713,6 +21588,12 @@ export const strings = {
     "event.quest-bottle.title": "A message in a bottle",
     "event.quest-bottle.start.text": "Inside the bottle is a note: \"Bring three roach to the lower river. Someone will be waiting.\"",
     "event.quest-bottle.start.0": "Keep the note",
+    "event.sewer-ladder.title": "The ladder",
+    "event.sewer-ladder.start.text.0": "Iron rungs, slick with damp, climb to a grate under the lamp. ",
+    "event.sewer-ladder.start.text.1": "The man in the hood watches you. \"Up already? Mind, you'll not get down here again till we send for you.\"",
+    "event.sewer-ladder.start.text.1.else": "Somewhere above is the town square.",
+    "event.sewer-ladder.start.0": "Climb up",
+    "event.sewer-ladder.start.1": "Stay down here",
     "event.swamp-ghost.title": "The swamp is haunted",
     "event.swamp-ghost.start.text": "The mist thickens and the frogs fall silent. Something pale drifts between the dead trees: a child, or the shape of one, searching the water. It turns towards you, and the cold goes right through your coat.\n\n\"Where is she? Where did you put her?\"",
     "event.swamp-ghost.start.0": "Hold out the old torn doll",
@@ -20855,6 +21736,39 @@ export const placeholderKeys = [
   "event.fence.start.text.1",
   "event.fence.start.text.1.else",
   "event.fence.title",
+  "event.guild-man-back.start.0",
+  "event.guild-man-back.start.text.0",
+  "event.guild-man-back.start.text.0.else",
+  "event.guild-man-back.title",
+  "event.guild-man-gone.start.0",
+  "event.guild-man-gone.start.text",
+  "event.guild-man-gone.title",
+  "event.guild-man-leaves.start.0",
+  "event.guild-man-leaves.start.text",
+  "event.guild-man-leaves.title",
+  "event.guild-man.start.0",
+  "event.guild-man.start.text",
+  "event.guild-man.title",
+  "event.guild-offer.sack.0",
+  "event.guild-offer.sack.text.0",
+  "event.guild-offer.sack.text.1",
+  "event.guild-offer.sack.text.1.else",
+  "event.guild-offer.start.0",
+  "event.guild-offer.start.1",
+  "event.guild-offer.start.text.0",
+  "event.guild-offer.start.text.0.else",
+  "event.guild-offer.title",
+  "event.guild-rats.done.0",
+  "event.guild-rats.done.text",
+  "event.guild-rats.paid.0",
+  "event.guild-rats.paid.text",
+  "event.guild-rats.start.0",
+  "event.guild-rats.start.1",
+  "event.guild-rats.start.2",
+  "event.guild-rats.start.3",
+  "event.guild-rats.start.text.0",
+  "event.guild-rats.start.text.0.else",
+  "event.guild-rats.title",
   "event.inn-morning.start.0",
   "event.inn-morning.start.1",
   "event.inn-morning.start.text",
@@ -20904,6 +21818,12 @@ export const placeholderKeys = [
   "event.quest-bottle.start.0",
   "event.quest-bottle.start.text",
   "event.quest-bottle.title",
+  "event.sewer-ladder.start.0",
+  "event.sewer-ladder.start.1",
+  "event.sewer-ladder.start.text.0",
+  "event.sewer-ladder.start.text.1",
+  "event.sewer-ladder.start.text.1.else",
+  "event.sewer-ladder.title",
   "event.swamp-ghost.doll.0",
   "event.swamp-ghost.doll.text",
   "event.swamp-ghost.start.0",
@@ -20991,6 +21911,8 @@ export const placeholderKeys = [
   "feature.frostfin-grayling-school.name",
   "feature.grayling-school.name",
   "fish.blackfish.tasteLine",
+  "fish.sewer-ratfish.name",
+  "fish.sewer-ratfish.tasteLine",
   "fish.strange-cod.tasteLine",
   "fish.strange-giant-catfish.tasteLine",
   "fish.strange-perch.tasteLine",
@@ -21029,6 +21951,8 @@ export const placeholderKeys = [
   "item.goblin-whirligig-rod.name",
   "item.guild-pouch.flavor",
   "item.guild-pouch.name",
+  "item.guild-token.flavor",
+  "item.guild-token.name",
   "item.heavyweight-heavy-weights.flavor",
   "item.hornwort-tonic.flavor",
   "item.hornwort-tonic.name",
@@ -21071,6 +21995,8 @@ export const placeholderKeys = [
   "location.river.spots.lower-river.name",
   "location.river.spots.river-mouth.name",
   "location.river.spots.upper-river.name",
+  "location.sewers.name",
+  "location.sewers.spots.outflow.name",
   "location.town.name",
   "location.town.spots.alchemist.name",
   "location.town.spots.inn.name",

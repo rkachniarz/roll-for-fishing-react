@@ -23,7 +23,8 @@
 // Timers (8.17) are in `state.timers`: the cast count or game minute each runs
 // out at. One set "while here" is bound to the location and spot it was set
 // at, and goes when the player is anywhere else (`tendTimers`, on arriving and
-// after every cast).
+// after every cast). One set for the `next half-year` (8.20) runs out on a
+// random day of the half of the year after the one it was set in.
 //
 // A choice that hands things in by tally (`lose: fish epic tally bird-epic to
 // bird-order`, 8.22) takes only what the counter still lacks and counts it in;
@@ -53,7 +54,8 @@ import { hasPerk, levelUp } from './perks.js';
 import { vendorStatus } from './schedule.js';
 import { giveBuff } from './buffs.js';
 import { passTime } from './passage.js';
-import { minutesToMorning } from './time.js';
+import { TIME, minutesToMorning } from './time.js';
+import { seasons } from './weather.js';
 import { tankMeals } from './barter.js';
 import { partFish } from './features.js';
 
@@ -560,6 +562,11 @@ function applyEffect(state, effect, dice) {
       }
       return [];
     case 'timer': {
+      // A day of the next half of the year (8.20), from the `events` stream: so at most one a half.
+      if (effect.unit === 'half-year') {
+        state.timers = { ...state.timers, [effect.name]: { time: nextHalfYear(state.time, dice.events) } };
+        return [];
+      }
       // From now (8.17): a fixed length, or a die from the `events` stream and what it adds; at least 1.
       const length = Math.max(1, (effect.die ? EVENT_DICE[effect.die](dice.events) : 0) + effect.add);
       /** @type {Timer} */
@@ -651,6 +658,20 @@ function applyEffect(state, effect, dice) {
     default:
       return [];
   }
+}
+
+/**
+ * When a `next half-year` timer runs out (8.20): the start of a day in the
+ * half of the year after the one `time` is in, each day as likely as the next.
+ * The halves are the calendar's (spring and summer, autumn and winter: 56 days
+ * each), so a visitor set again on each visit comes at most once a half.
+ * @param {number} time  The game minute now.
+ * @param {Dice} dice  The `events` stream.
+ */
+export function nextHalfYear(time, dice) {
+  const half = (seasons().length * TIME.seasonDays) / 2;
+  const start = (Math.floor(Math.floor(time / DAY) / half) + 1) * half;
+  return (start + dice.getRandomNumber(0, half - 1)) * DAY;
 }
 
 /**

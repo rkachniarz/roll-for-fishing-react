@@ -708,7 +708,7 @@ test('Conservationist: endangered fish let go give Luck twice, then a quarter of
     for (const spot of loc.spots ?? []) {
       if (!spot.fish?.length) continue;
       const n = spot.fish.filter((/** @type {{ id: string }} */ e) => content.fish[e.id]?.endangered).length;
-      assert.equal(n, loc.id === 'mage-tower' ? 1 : 2, `${loc.id}/${spot.id}`);
+      assert.equal(n, loc.id === 'mage-tower' || loc.id === 'sewers' ? 1 : 2, `${loc.id}/${spot.id}`);
     }
   }
 });

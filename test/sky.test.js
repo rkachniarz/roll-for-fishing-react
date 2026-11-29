@@ -9,12 +9,13 @@ import { HORIZON, MOON, VIEW, acrossView, facingOf, moonOf, moonPhase, moonPhase
 import { clock } from '../src/engine/time.js';
 import { SAVE_VERSION, deserialize, newGame, serialize } from '../src/engine/state.js';
 
-test('every spot that shows sky has a facing; the swamp and the town have none', () => {
+test('every spot that shows sky has a facing; the swamp, the sewers and the town have none', () => {
   for (const loc of Object.values(content.locations)) {
     for (const spot of loc.spots ?? []) {
       const where = `${loc.id}/${spot.id}`;
       const facing = facingOf(loc.id, spot.id);
-      const noSky = loc.town || spot.look?.painting === 'swamp';
+      // The sewers are under a roof (8.20).
+      const noSky = loc.town || spot.look?.painting === 'swamp' || spot.look?.painting === 'sewers';
       if (noSky) {
         assert.equal(facing, null, `${where} shows no sky, so has no facing`);
         continue;

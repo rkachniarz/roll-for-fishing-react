@@ -646,6 +646,14 @@ function act(now, point) {
     if (point) actInView(point);
     return;
   }
+  // A fishing spot's own hotspot (8.20, the sewers' ladder), tapped with the line in: its event, not a cast.
+  if (point && (cast.phase === 'idle' || (cast.phase === 'done' && !pausing())) && !menuOpen()) {
+    const spot = hotspotAt(state, point);
+    if (spot) {
+      tapSpot(spot.id);
+      return;
+    }
+  }
   // A double tap on the splash shouldn't strike and then instantly recast,
   // nor yank the hook from a fish about to make its move (D141).
   if ((cast.phase === 'done' || cast.phase === 'fight') && now - lastActAt < 500) return;
@@ -1649,6 +1657,8 @@ function render() {
   buffBar.update(shownBuffs());
   renderActions();
   scene.setView(viewFor(state));
+  // A fishing spot's own hotspots, over its painting (8.20); the town's views draw their own.
+  scene.setHotspots(!content.locations[state.location]?.town && !state.dive && !looking ? hotspotsHere(state).map(viewHotspot) : []);
   scene.setFeatures([
     ...state.features.map((f) => ({ ...f, kind: content.features[f.id].kind, species: content.features[f.id].fish?.[0]?.id })),
     // Class fish (D114): a big fish with its class's aura.
@@ -1773,7 +1783,11 @@ function viewFor(s) {
     document.body.dataset.under = spot?.look?.painting ?? '';
     return { kind: 'dive', fish, under: spot?.look?.painting };
   }
-  if (!content.locations[s.location]?.town) return null;
+  if (!content.locations[s.location]?.town) {
+    // A fishing spot's own hotspots (8.20, the sewers' ladder): drawn by the scene over its painting.
+    noteHotspots(hotspotsHere(s));
+    return null;
+  }
   if (s.spot === 'room') {
     // Keyed by the fish, not by its place in the list, so taking one out leaves the others swimming on;
     // twins are told apart by a count.
@@ -1790,15 +1804,23 @@ function viewFor(s) {
   const night = part === 'night' || part === 'evening';
   // Hotspots (8.19, D194): an inside's own, or the street's; where the tappable ones are, for tools/verify.mjs.
   const here = hotspotsHere(s);
-  document.body.dataset.hotspots = JSON.stringify(
-    Object.fromEntries(here.filter(tappable).map((h) => [h.id, scene.toClient({ x: h.x + h.w / 2, y: h.y + h.h / 2 })])),
-  );
+  noteHotspots(here);
   const hotspots = here.map(viewHotspot);
   if (insideHere(s)) return { kind: 'inside', hotspots, night };
   const buildings = Object.entries(BUILDINGS)
     .filter(([id]) => spotKnown(s, s.location, id))
     .map(([id, b]) => ({ id, ...b }));
   return { kind: 'town', buildings, here: s.spot, night, hotspots };
+}
+
+/**
+ * Where the tappable hotspots are on the page, for tools/verify.mjs.
+ * @param {import('./engine/hotspots.js').Hotspot[]} here
+ */
+function noteHotspots(here) {
+  document.body.dataset.hotspots = JSON.stringify(
+    Object.fromEntries(here.filter(tappable).map((h) => [h.id, scene.toClient({ x: h.x + h.w / 2, y: h.y + h.h / 2 })])),
+  );
 }
 
 /**
@@ -2120,6 +2142,7 @@ canvas.addEventListener('pointermove', (e) => {
   let cursor = 'default';
   if (state.dive) cursor = scene.viewHit(p)?.kind === 'fish' ? hookCursor : 'default';
   else if (content.locations[state.location]?.town) cursor = hotspotAt(state, p) || scene.viewHit(p) ? 'pointer' : 'default';
+  else if (hotspotAt(state, p)) cursor = 'pointer';
   else {
     const w = waterAt(state.location, state.spot);
     if (p.x >= w.x0 && p.x <= w.x1 && p.y >= w.y0 && p.y <= w.y1) cursor = hookCursor;

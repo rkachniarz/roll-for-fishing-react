@@ -517,3 +517,12 @@ load, so the Crusader Kings and Sims facts rest on guides and forums.
 - **The bird's orders** (8.18, 8.22): 3, then 5, then 8 of each are the owner's (8.22); staying at 8 after that is
   Claude's, a guess at as much as a year's fishing can be asked to find. It first comes after the first epic fish
   (the owner's, 8.22), in place of 8.18's level 4.
+- **The Guild and the sewers** (8.20, D198): the d4 of days he waits, the d6 of nights before he is back, the hour
+  under the sack, twice a year on a random day of each half and the 20 ratfish are the owner's. The rest is
+  Claude's, untested in play: half-years are the calendar's (spring and summer, autumn and winter) so "each half"
+  has one meaning; the sewers' stuff threshold of 60 (the lake's 20) is "far more white items" read as about three
+  times as many, from the four white things the Alchemist's offers ask for most (`content/vendors/alchemist.json`);
+  the treasure threshold of 3 (the lake's 5) keeps the trip about the white items. **The Sewer ratfish** is made up,
+  a bullhead in sewer browns: its weight, spawning and swimming numbers are the brown bullhead's (_Ameiurus
+  nebulosus_), a catfish that puts up with warm, muddy, stale water (from memory, not looked up); it is common and easy (difficulty -1) so twenty
+  of them are a night's work, and the sewers' pool is mostly ratfish (100) with a few bullheads (20) and eels (6).

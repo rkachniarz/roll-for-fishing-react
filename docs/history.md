@@ -394,6 +394,31 @@ How it works is D96.
   The log gets a line per piece as the line goes out and tooltips list the rolled parts, all text marked
   `PLACEHOLDER_UI`. `npm run sim` unchanged (no item has `rolled` yet). Tests in `test/gear.test.js`, one per effect
   with a fixture item, and in `test/dice.test.js` and `test/content.test.js`.
+- **8.20** The Guild comes calling, and the sewers (2026-11-29, D198). **A new timer form,** `timer: <name> next
+  half-year` (`tools/event-text.mjs`, `docs/events.md`; `nextHalfYear` in `src/engine/events.js`): it runs out at the
+  start of a random day of the calendar half (56 days) after the one it is set in, drawn from the `events` stream, so
+  a visitor set again on each visit comes at most once a half. No new stream and no save version: a timer is a game
+  minute as before. **Hotspots at a fishing spot:** a spot of a location that isn't a town may have its own
+  `hotspots` (`hotspotsHere`), drawn by the scene over its painting (`setHotspots` in `src/scene/scene.js`, with the
+  shapes moved out of the views into `drawHotspots` in `src/scene/views.js`, and a new shape, `ladder`); `act` in
+  `src/main.js` gives a tap on one, with the line in, to the hotspot instead of a cast, and the pointer is a hand over
+  it. The content check refuses a `go` there. **The sewers' painting,** `src/scene/sewers.js`: flat Graphics after the
+  owner's reference (brick courses, four pillars, an arched outflow pouring through a gap in the ledge, a pipe that
+  drips every second or two, the lamp's glow, cobbles, six bands of brown water and three frames of glints); `roofed`
+  in the scene's `PAINTINGS` keeps rain, cloud shadows, wind and the hour's light off it (`underRoof`), and it has no
+  facing (`test/sky.test.js`). **Content,** all placeholders: `content/locations/sewers.json` (hidden, never opened;
+  one spot, the outflow, mostly Sewer ratfish; a stuff threshold of 60 over four white items), the fish
+  `sewer-ratfish` (a bullhead's numbers and a swimming shape in sewer browns, no icon), the item `guild-token`, a thief
+  and his shade on the town's street (`time night` and `timer guild-wait`), and seven events: `guild-man` (first
+  seen, a d4 of days' wait), `guild-offer` (the tap; "Yes": `wait: 1 hours`, `go: sewers`, `lock:`, an order, the
+  next half-year), `guild-rats` (the Guild's man on the ledge: the tally of 20, the token on the first order),
+  `sewer-ladder` (`unlock:`, `go: town square`), `guild-man-gone` (ignored before the first trip: back a d6 of days
+  later), `guild-man-leaves` (after it: the next half-year) and `guild-man-back`. `nightfall` waits while
+  `guild-down` is set. Tests in `test/events.test.js` (the word, the whole trip with its order and return, being
+  ignored before and after the first trip, the sewers' content) and the content check's hotspot test; a browser check
+  (`npm run verify sewers`) takes the offer from the bench, sees the painting, taps the Guild's man and climbs the
+  ladder to town; the sewers' painting joins the frees-every-frame check. Two old tests moved with the content: 81
+  fish outside the rift, and the sewers' one endangered kind.
 - **8.22** The owner's answers on 8.18 and 8.21 (2026-11-29, D197). Three new event words (`docs/events.md`,
   `tools/event-text.mjs`): **`needs: caught epic 1`**, fish caught of exactly a rarity, read from a new
   `book.rarities` (rarity -> how many caught), counted in `catchFish` and moved along when the Bender bends a fish;

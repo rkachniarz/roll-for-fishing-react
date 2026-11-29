@@ -34,6 +34,28 @@
       "needs": ["flag bird-on-fence"],
       "event": "the-bird",
       "placeholder": true
+    },
+    {
+      "id": "shade",
+      "x": 86,
+      "y": 146,
+      "w": 22,
+      "h": 34,
+      "colour": "#141a2c",
+      "needs": ["flag guild-trust", "time night", "timer guild-wait"],
+      "placeholder": true
+    },
+    {
+      "id": "thief",
+      "x": 90,
+      "y": 150,
+      "w": 12,
+      "h": 30,
+      "shape": "figure",
+      "colour": "#2e2a36",
+      "needs": ["flag guild-trust", "time night", "timer guild-wait"],
+      "event": "guild-offer",
+      "placeholder": true
     }
   ],
   "spots": [

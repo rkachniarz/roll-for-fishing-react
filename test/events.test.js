@@ -12,7 +12,8 @@ import { PLACEHOLDERS, parseEvent, parseText } from '../tools/event-text.mjs';
 import { eventWords, sayEventText } from '../src/ui/event-words.js';
 import { buildContent, eventText } from '../tools/content.mjs';
 import { content } from '../src/generated/content.js';
-import { METER_FIRES, afterCast, arrive, canStart, choose, counter, meets, openSlide, startEvent, textNow, uselessJunk } from '../src/engine/events.js';
+import { METER_FIRES, afterCast, arrive, canStart, choose, counter, meets, nextHalfYear, openSlide, startEvent, textNow, uselessJunk } from '../src/engine/events.js';
+import { clock } from '../src/engine/time.js';
 import { castLine, catchFish, tick, travel } from '../src/engine/game.js';
 import { SAVE_VERSION, deserialize, newGame } from '../src/engine/state.js';
 import { createRng } from '../src/rng.js';
@@ -914,6 +915,10 @@ x
     );
     town.spots.find((/** @type {{ id: string }} */ s) => s.id === 'square').hotspots = [{ id: 'outside', ...box }];
     await writeFile(join(dir, 'content/locations/town.json'), JSON.stringify(town));
+    // A fishing spot's own hotspots are drawn over its scene (8.20), but don't walk anywhere.
+    const sewers = JSON.parse(await readFile(join(dir, 'content/locations/sewers.json'), 'utf8'));
+    sewers.spots[0].hotspots.push({ id: 'walker', ...box, go: 'outflow' });
+    await writeFile(join(dir, 'content/locations/sewers.json'), JSON.stringify(sewers));
     const built = await buildContent(dir);
     const has = (/** @type {string[]} */ list, /** @type {string} */ text) => list.some((e) => e.includes(text));
     assert.ok(has(built.errors, '(meter-event): event "frog" needs "trigger: tap"'), built.errors.join(' | '));
@@ -922,7 +927,9 @@ x
     assert.ok(has(built.errors, '(too-wide): the box goes past'));
     assert.ok(has(built.errors, '(odd-need): no requirement "colour"'));
     assert.ok(has(built.errors, 'two hotspots called "meter-event"'));
-    assert.ok(has(built.errors, '(square): hotspots on a spot need "inside": true'));
+    assert.ok(has(built.errors, `(square): hotspots on a town's place need "inside": true`));
+    assert.ok(has(built.errors, '(walker): "go" walks within a town'));
+    assert.ok(!has(built.errors, '(ladder)'), "the sewers' ladder is fine");
     assert.ok(has(built.warnings, 'test-untapped.md: nothing starts it'));
     assert.ok(!has(built.warnings, 'the-inn.md: nothing starts it'), 'the innkeeper starts it');
   } finally {
@@ -1319,4 +1326,174 @@ test('the elven cogwheel: white stuff, fished up at the reedy shore (8.18)', () 
   assert.equal(cog.rarity, 'common');
   const shore = content.locations.lake.spots.find((/** @type {{ id: string }} */ sp) => sp.id === 'reedy-shore');
   assert.ok(shore.stuff.some((/** @type {{ id: string }} */ e) => e.id === 'elven-cogwheel'));
+});
+
+// ---------- The Guild and the sewers (8.20) ----------
+
+const DAY = 24 * 60;
+/** One o'clock in the morning of a day: night in every season. */
+const night = (/** @type {number} */ day) => day * DAY + 60;
+
+test('the 8.20 word: a timer that runs out on a day of the next half of the year, from the events stream', () => {
+  const event = eventFrom(`---\nid: test-half\ntitle: x\nonce: false\n---\n\n## a\nx\n\n- Later -> end\n  timer: guild-call next half-year\n`);
+  assert.deepEqual(event.slides.a.choices[0].effects, [{ kind: 'timer', name: 'guild-call', die: null, add: 0, unit: 'half-year', here: false }]);
+  const { errors } = parseEvent(`---\nid: test-bad\ntitle: x\n---\n\n## a\nx\n\n- Later -> end\n  timer: guild-call next year\n`);
+  assert.ok(errors.some((e) => e.includes('"timer" takes')), errors.join(' | '));
+
+  // A year is 112 days (four seasons of 28), so a half is 56: the next one, whatever day of this one it is.
+  const dice = diceFor(createRng(5));
+  for (const [today, from] of [[0, 56], [55, 56], [56, 112], [111, 112], [112 * 3 + 70, 112 * 4]]) {
+    for (let i = 0; i < 40; i++) {
+      const at = nextHalfYear(today * DAY + 600, dice);
+      assert.equal(at % DAY, 0, 'at the start of a day');
+      assert.ok(at / DAY >= from && at / DAY < from + 56, `${today}: ${at / DAY}`);
+    }
+  }
+  withEvent(event, () => {
+    const s = startEvent(game(), 'test-half');
+    const set = choose(s, 0).state;
+    assert.notEqual(set.streams.events, s.streams.events, 'drawn from the events stream');
+    assert.ok(meets(set, { kind: 'timer', name: 'guild-call' }));
+  });
+});
+
+/**
+ * The town square at a time, with these flags.
+ * @param {Record<string, any>} flags
+ * @param {number} [time]
+ * @returns {GameState}
+ */
+const guildSquare = (flags, time = night(3)) => {
+  const g = game();
+  return structuredClone({ ...g, location: 'town', spot: 'square', time, places: { town: 'open' }, flags: { 'town-open': true, 'met-innkeeper': true, ...flags } });
+};
+
+/** The hotspots in view, by id. */
+const spotIds = (/** @type {GameState} */ st) => hotspotsHere(st).map((h) => h.id);
+
+test('the Guild comes calling: the man in the shade at night, the sack, the sewers, twenty ratfish and the ladder (8.20)', () => {
+  assert.equal(clock(night(3)).partOfDay, 'night');
+  assert.deepEqual(arrive(guildSquare({})), [], "not without the Guild's trust");
+  assert.deepEqual(arrive(guildSquare({ 'guild-trust': true }, night(3) + 12 * 60)), [], 'not by day');
+  let s = guildSquare({ 'guild-trust': true });
+  assert.deepEqual(arrive(s), [{ type: 'event-started', event: 'guild-man' }]);
+  s = choose(s, 0).state;
+  const waits = /** @type {number} */ (s.timers['guild-wait'].time) - s.time;
+  assert.ok(waits % DAY === 0 && waits / DAY >= 1 && waits / DAY <= 4, 'a d4 of days');
+  assert.deepEqual(spotIds(s), ['fence', 'shade', 'thief'], 'in the shade outside the inn');
+  assert.deepEqual(spotIds({ ...s, time: s.time + 12 * 60 }), ['fence'], 'only at night');
+
+  // Tapped: the offer. Yes: a sack, an hour, the sewers, held there.
+  let tap = tapHotspot(s, 'thief').state;
+  assert.equal(tap.event?.id, 'guild-offer');
+  assert.match(slideText(tap), /The Thieves' Guild has need of your services\. Will you come with me\?/);
+  assert.deepEqual(choices(tap), ['Yes', 'Not tonight']);
+  const down = choose(tap, 0);
+  let sewers = down.state;
+  assert.equal(sewers.location, 'sewers');
+  assert.equal(sewers.spot, 'outflow');
+  assert.equal(sewers.locked, 'sewers', 'the ladder is the way out');
+  assert.equal(sewers.time, s.time + 60, 'the sack takes an hour');
+  assert.equal(sewers.timers['guild-wait'], undefined);
+  assert.ok(down.events.some((e) => e.type === 'waited'));
+  assert.match(slideText(sewers), /twenty Sewer Ratfish/);
+  const call = /** @type {number} */ (sewers.timers['guild-call'].time) / DAY;
+  const half = Math.floor(Math.floor(sewers.time / DAY) / 56);
+  assert.ok(call >= (half + 1) * 56 && call < (half + 2) * 56, 'back on a day of the next half of the year');
+  sewers = choose(sewers, 0).state;
+  assert.equal(sewers.event, null);
+  assert.ok(!canStart(sewers, 'nightfall'), 'no lights of the town down here');
+  assert.deepEqual(spotIds(sewers), ['ladder', 'guild-man']);
+  assert.equal(travel(sewers, 'lake', 'reedy-shore').error, 'locked');
+
+  // The order: handed in by tally, the Guild token the first time.
+  const rat = { species: 'sewer-ratfish', subname: -1, band: 1, size: 20, difficulty: -1, xp: 1, rarity: 'common' };
+  sewers = { ...sewers, bucket: [{ fish: rat, count: 12 }, { fish: fishOf('common'), count: 2 }] };
+  tap = tapHotspot(sewers, 'guild-man').state;
+  assert.match(slideText(tap), /Ratfish so far: 0 of 20/);
+  tap = choose(tap, 0).state;
+  assert.match(slideText(tap), /Ratfish so far: 12 of 20/);
+  assert.deepEqual(tap.bucket, [{ fish: fishOf('common'), count: 2 }], 'only the ratfish');
+  assert.deepEqual(choices(tap), ['Back to it']);
+  tap = choose({ ...tap, bucket: [{ fish: rat, count: 10 }] }, 0).state;
+  assert.equal(tap.bucket[0].count, 2, 'never more than the order needs');
+  assert.deepEqual(choices(tap), ["That's twenty", 'Back to it']);
+  const paid = choose(tap, 1);
+  assert.ok(paid.events.some((e) => e.type === 'event-gained' && /** @type {any} */ (e).item === 'guild-token'));
+  sewers = choose(paid.state, 0).state;
+  assert.equal(counter(sewers, 'guild-orders'), 1);
+  assert.match(slideText(tapHotspot(sewers, 'guild-man').state), /The rats are dealt with/);
+  assert.deepEqual(choices(tapHotspot(sewers, 'guild-man').state), ['Back to it'], 'no order, nothing to hand in');
+
+  // Up the ladder to the square, free to go.
+  tap = tapHotspot(sewers, 'ladder').state;
+  assert.equal(tap.event?.id, 'sewer-ladder');
+  const up = choose(tap, 0).state;
+  assert.equal(up.location, 'town');
+  assert.equal(up.spot, 'square');
+  assert.equal(up.locked, null);
+  assert.ok(!up.flags['guild-down']);
+  assert.deepEqual(spotIds(up), ['fence'], 'he is not in the shade');
+
+  // Back at the time drawn: "The rat problem has returned." A fresh order, and no second token.
+  let back = structuredClone({ ...up, event: null, time: /** @type {number} */ (up.timers['guild-call'].time) + 60 });
+  assert.deepEqual(arrive(back), [{ type: 'event-started', event: 'guild-man-back' }]);
+  back = choose(back, 0).state;
+  tap = tapHotspot(back, 'thief').state;
+  assert.match(slideText(tap), /The rat problem has returned\./);
+  sewers = choose(choose(tap, 0).state, 0).state;
+  assert.ok(sewers.flags['guild-order']);
+  sewers = { ...sewers, bucket: [{ fish: rat, count: 20 }] };
+  tap = choose(tapHotspot(sewers, 'guild-man').state, 0).state;
+  assert.deepEqual(choices(tap), ["That's twenty", 'Back to it']);
+  const again = choose(tap, 2);
+  assert.equal(again.state.event?.slide, 'done');
+  assert.ok(!again.events.some((e) => e.type === 'event-gained'), 'the token only the first time');
+  assert.equal(counter(again.state, 'guild-orders'), 2);
+});
+
+test('the Guild ignored: gone after a d4 of days, back a d6 of nights later; after the first trip, in the next half of the year (8.20)', () => {
+  let s = guildSquare({ 'guild-trust': true });
+  arrive(s);
+  s = choose(s, 0).state;
+  // Not tonight: he stays until his wait is up.
+  s = choose(tapHotspot(s, 'thief').state, 1).state;
+  assert.ok(spotIds(s).includes('thief'));
+  const gone = /** @type {number} */ (s.timers['guild-wait'].time);
+  assert.ok(!spotIds({ ...s, time: night(Math.floor(gone / DAY) + 1) }).includes('thief'), 'gone once his wait is up');
+  s = structuredClone({ ...s, time: gone });
+  assert.deepEqual(arrive(s), [{ type: 'event-started', event: 'guild-man-gone' }]);
+  s = choose(s, 0).state;
+  const comes = /** @type {number} */ (s.timers['guild-call'].time);
+  const nights = (comes - s.time) / DAY;
+  assert.ok(Number.isInteger(nights) && nights >= 1 && nights <= 6, String(nights));
+  s = structuredClone({ ...s, time: night(Math.floor(comes / DAY) + 1) });
+  assert.deepEqual(arrive(s), [{ type: 'event-started', event: 'guild-man-back' }]);
+  s = choose(s, 0).state;
+  assert.match(slideText(tapHotspot(s, 'thief').state), /Will you come with me\?/, 'the same offer');
+
+  // After a trip, ignored again: back on a day of the next half of the year.
+  s = structuredClone({ ...s, time: /** @type {number} */ (s.timers['guild-wait'].time), flags: { ...s.flags, 'guild-trips': 1 } });
+  assert.deepEqual(arrive(s), [{ type: 'event-started', event: 'guild-man-leaves' }]);
+  s = choose(s, 0).state;
+  const call = /** @type {number} */ (s.timers['guild-call'].time) / DAY;
+  const half = Math.floor(Math.floor(s.time / DAY) / 56);
+  assert.ok(call >= (half + 1) * 56 && call < (half + 2) * 56, String(call));
+});
+
+test('the sewers: hidden, a ratfish found only there, and the white items townsfolk need (8.20)', () => {
+  const sewers = content.locations.sewers;
+  assert.ok(sewers.hidden && !sewers.fragments, 'reached only with the Guild');
+  const opens = Object.values(content.events).some((e) =>
+    Object.values(e.slides ?? {}).some((/** @type {any} */ sl) => sl.choices.some((/** @type {any} */ c) => c.effects.some((/** @type {any} */ f) => f.kind === 'place' && f.location === 'sewers'))),
+  );
+  assert.ok(!opens, 'never opened on the map');
+  assert.equal(content.fish['sewer-ratfish'].rarity, 'common');
+  const where = Object.values(content.locations).filter((l) =>
+    [...(l.fish ?? []), ...(l.spots ?? []).flatMap((/** @type {any} */ sp) => sp.fish ?? [])].some((/** @type {{ id: string }} */ f) => f.id === 'sewer-ratfish'),
+  );
+  assert.deepEqual(where.map((l) => l.id), ['sewers']);
+  assert.ok(sewers.stuffThreshold > content.locations.lake.stuffThreshold, 'far more white items than the lake');
+  assert.ok(sewers.stuff.every((/** @type {{ id: string }} */ e) => content.items[e.id].category === 'stuff'));
+  assert.ok(content.items['guild-token'].unique && content.items['guild-token'].placeholder);
 });

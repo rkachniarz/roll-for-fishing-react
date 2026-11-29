@@ -1215,6 +1215,44 @@ content.events['verify-die'] = { id: 'verify-die', title: ['A die'], once: false
 } };
 `;
 
+await check('the sewers: a sack, the painting, the Guild man and the ladder up to the square (8.20)', DESKTOP, '?dev&seed=1', async (page) => {
+  await openBench(page);
+  await page.selectOption('#dev-event', 'guild-offer');
+  await page.click('#devBench >> text=Start');
+  await page.waitForSelector('#event[open]', { timeout: 2000 });
+  report('the sewers: the offer', ((await page.textContent('#eventText')) ?? '').includes('Will you come with me?'));
+  await page.waitForTimeout(450);
+  await page.click('#eventChoices button:has-text("Yes")');
+  await page.waitForFunction(() => document.querySelector('#eventText')?.textContent?.includes('sack'), null, { timeout: 2000 });
+  await page.waitForTimeout(450);
+  await page.click('#eventChoices button:has-text("Get to work")');
+  await page.waitForFunction(() => !document.querySelector('#event[open]'), null, { timeout: 2000 });
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(300);
+  report('the sewers: at the water, painted', (await page.getAttribute('body', 'data-place')) === 'water' && (await page.getAttribute('canvas', 'data-painting')) === 'sewers');
+  /** Where the tappable hotspots are on the page, as the game notes them (src/main.js). */
+  const hotspots = async () => /** @type {Record<string, { x: number, y: number }>} */ (JSON.parse((await page.getAttribute('body', 'data-hotspots')) ?? '{}'));
+  const here = await hotspots();
+  report('the sewers: the ladder and the Guild man to tap', Boolean(here.ladder && here['guild-man']), Object.keys(here).join());
+  await page.locator('canvas').first().screenshot({ path: 'dist/verify/sewers.png' });
+  await page.mouse.move(here.ladder.x, here.ladder.y);
+  report('the sewers: a hand over the ladder', (await page.evaluate(() => document.getElementById('scene')?.style.cursor)) === 'pointer');
+  await page.mouse.click(here['guild-man'].x, here['guild-man'].y);
+  await page.waitForSelector('#event[open]', { timeout: 2000 });
+  report('the sewers: tapping the Guild man, his count', ((await page.textContent('#eventText')) ?? '').includes('0 of 20'));
+  report('the sewers: no cast for the tap', (await page.getAttribute('body', 'data-phase')) === 'idle');
+  await page.waitForTimeout(450);
+  await page.click('#eventChoices button:has-text("Back to it")');
+  await page.waitForFunction(() => !document.querySelector('#event[open]'), null, { timeout: 2000 });
+  await page.mouse.click(here.ladder.x, here.ladder.y);
+  await page.waitForSelector('#event[open]', { timeout: 2000 });
+  report('the sewers: the ladder', (await page.textContent('#eventTitle')) === 'The ladder');
+  await page.waitForTimeout(450);
+  await page.click('#eventChoices button:has-text("Climb up")');
+  await page.waitForFunction(() => document.body.dataset.place === 'town', null, { timeout: 2000 }).catch(() => {});
+  report('the sewers: up the ladder, in town', (await page.getAttribute('body', 'data-place')) === 'town');
+});
+
 await check('the event die: it rolls in the pop-up, lands gold, then the next slide (8.19)', DESKTOP, '?dev&seed=1', async (page) => {
   await page.route('**/src/generated/content.js', async (route) => {
     const response = await route.fetch();
@@ -1687,6 +1725,7 @@ await check('scene: paintings and views free every frame; fish on whole pixels (
     const { paintPond } = await import('/src/scene/pond.js');
     const { paintReedy, paintOpen } = await import('/src/scene/reedy.js');
     const { paintSwamp } = await import('/src/scene/swamp.js');
+    const { paintSewers } = await import('/src/scene/sewers.js');
     const { createViews } = await import('/src/scene/views.js');
     const { createShoal, swimSprite } = await import('/src/scene/swim.js');
     const { content } = await import('/src/generated/content.js');
@@ -1703,7 +1742,7 @@ await check('scene: paintings and views free every frame; fish on whole pixels (
     const left = (start, end = made.length) => made.slice(start, end).filter((t) => !t.destroyed).length;
     const result = { paintings: {}, views: {}, offGrid: [], look: '' };
     try {
-      for (const [name, paint, season] of [['pond', paintPond, 'autumn'], ['reedy', paintReedy, 'winter'], ['open', paintOpen, 'summer'], ['swamp', paintSwamp, 'autumn']]) {
+      for (const [name, paint, season] of [['pond', paintPond, 'autumn'], ['reedy', paintReedy, 'winter'], ['open', paintOpen, 'summer'], ['swamp', paintSwamp, 'autumn'], ['sewers', paintSewers, 'all']]) {
         const start = made.length;
         const p = paint(rand, season);
         // In the rain, so rings of several sizes are made.

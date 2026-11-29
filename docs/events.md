@@ -153,7 +153,7 @@ They are checked when the slide opens. If a condition shows nothing, the spaces 
 | `lose: fish epic tally bird-epic to bird-order` / `lose: elven-cogwheel tally bird-cogs to 3` | a hand-in toward an order (8.22): only as many as the counter still lacks of the number or other counter after `to`, as many as there are, and the counter goes up by as many as went; see below |
 | `gain: table goblin-gear` | one reward from a loot table, picked by weight (below); the log says so |
 | `roll: d20 + luck 14+ else run` | rolls a die: the choice goes to its arrow if the total reaches the target, else to the slide named (below) |
-| `timer: bird-away d6 days` / `timer: guard d6+3 casts while here` | starts a timer, see below; `clear: bird-away` stops it |
+| `timer: bird-away d6 days` / `timer: guard d6+3 casts while here` / `timer: guild-call next half-year` | starts a timer, see below; `clear: bird-away` stops it |
 | `go: river` / `go: river upper-river` | moves the player there, to the first spot if none is named; the log says so |
 | `lock:` / `unlock:` | the player can't leave the location they're at (other spots there are fine) until an event says `unlock:`. The event should say why (R10.8) |
 | `learn: spot river lower-river` / `learn: fish lake wels-catfish` / `learn: item lake iron-key` | the player learns it's there: a spot shows on the map (the log says so), a fish or item in the journal as not yet found |
@@ -230,6 +230,7 @@ A timer starts now and runs out after a number of casts or game days, fixed or r
 | `timer: nap 5 casts` | after 5 more casts |
 | `timer: bird-away d6 days` | after a d6 of game days |
 | `timer: guard d6+3 casts while here` | after a d6 + 3 casts; `while here` ends it once the player is anywhere but the spot they were at when it started |
+| `timer: guild-call next half-year` | at the start of a random day of the next half of the year (8.20): the calendar's halves, spring and summer or autumn and winter, 56 days each, drawn from the `events` stream. Set again on every visit, a visitor comes at most once a half: the Guild's man, twice a year |
 
 `needs: timer bird-away` is met while it runs, `needs: timer-done bird-away` once it has run out, until something
 says `clear: bird-away`. Setting a timer again starts it over. Casts are only counted at the water: a timer in casts
@@ -263,8 +264,10 @@ that hid it; an event that wants them somewhere else says `go:`.
 
 Old point-and-click style (D194): a view can hold things to tap, besides the buildings that take the player places.
 They are written in `content/locations/`: a location's `"hotspots"` are on its street (a town's), and a spot with
-`"inside": true` is drawn as its own inside, in place of the street, with its own `"hotspots"` (the inn). In
-`content/locations/town.json`:
+`"inside": true` is drawn as its own inside, in place of the street, with its own `"hotspots"` (the inn). A spot
+at the water can have its own `"hotspots"` too, drawn over its scene (the sewers' ladder and the Guild's man, 8.20,
+`content/locations/sewers.json`): a tap on one, with the line in, starts its event instead of casting; they never
+`go`, which is a town's, so an event's `go:` takes the player up the ladder. In `content/locations/town.json`:
 
 ```json
 "hotspots": [
@@ -278,7 +281,7 @@ They are written in `content/locations/`: a location's `"hotspots"` are on its s
 | `id` | required | lowercase-with-dashes, once per view. |
 | `x`, `y`, `w`, `h` | required | Its box in the play area's 256×256 pixels: what is drawn, and where a tap counts. |
 | `colour` | required | `#rrggbb`. |
-| `shape` | `rect` / `ellipse` / `triangle` / `figure` / `fence` / `stairs` | Its placeholder look until CR-5; a box by default. A `figure` is a person, in `person`'s colours; `stairs` rise to the right. |
+| `shape` | `rect` / `ellipse` / `triangle` / `figure` / `fence` / `stairs` / `ladder` | Its placeholder look until CR-5; a box by default. A `figure` is a person, in `person`'s colours; `stairs` rise to the right; a `ladder` is two rails and rungs (8.20). |
 | `person` | a person's id | A figure's townsperson in `content/people/`: their skin, hair and clothes (D187). |
 | `needs` | a list | Shown only while these are met, in the words above: `["flag bird-waiting"]`. Left out, always there. |
 | `event` | an event id | What a tap starts: an event with `trigger: tap`. |

@@ -27,6 +27,33 @@ Items with no note are left alone.
 
 Newest first.
 
+## The Guild and the sewers (2026-11-29, 8.20, D198)
+
+- **His leaving shows as a pop-up,** "The shade beside the inn's door is empty", on the next arrival at the square
+  after his d4 of days, and the d6 of nights before he is back count from then, not from the night he left. Fine, or
+  should he go without a word?
+- **His first coming is a pop-up too,** on the first night at the square with the Guild's trust ("a man in a dark
+  hood leans on the wall"), as the bird's is; his d4 of days count from then.
+- **"At night" is the HUD's night only,** not the evening: from about two hours after sunset until before dawn.
+- **The half-years are the calendar's** (spring and summer, autumn and winter), and each return comes at the start
+  of a random day of the next one. A late player who misses him in one half gets him again in the next, not twice.
+- **An order not finished carries over** to the next trip (the count stays), rather than a fresh 20 every time. And
+  he takes the rats on the ledge, the Guild's man standing by the ladder, by the tally's hand-in.
+- **Held in the sewers until the ladder** (`lock:`): the map says "Something keeps you here". The night's pop-up
+  stays away while the player is down there.
+- **The sewers' fish:** the ratfish (weight 100), brown bullhead (20) and Mainland eel (6), so only one endangered
+  kind, not the lake spots' two. The ratfish borrows the brown bullhead's weight, spawning and swimming numbers,
+  bites at night in summer on worms, and is "common", difficulty -1, 15 to 35 cm.
+- **How white it is down there:** a stuff threshold of 60 (the lake's 20), from shiny pebbles, alchemist's vials,
+  shiny fish scales and mysterious resin, the things the Alchemist's offers ask for; a treasure threshold of 3 (the
+  lake's 5).
+- **The words** (all placeholders, CR-10): the man's lines, the sack ("a smell that gets worse with every one"), the
+  Guild's man's chalk count "Ratfish so far: 12 of 20", "The Guild remembers its friends", the ladder's "you'll not
+  get down here again till we send for you", the ratfish's taste line, and the token: "Guild token", a brass token
+  "stamped with an open hand over a closed eye", common (white), unique.
+- **The placeholder painting** (`src/scene/sewers.js`, CR-5): lamp-lit at any hour and dry in any weather. Does the
+  layout read as the reference?
+
 ## The owner's answers on 8.18 and 8.21 (2026-11-29, 8.22, D197)
 
 - **After 8, the bird's orders stay at 8 of each,** every year from the fourth order on. Fine, or should they keep

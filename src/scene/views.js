@@ -19,7 +19,7 @@ import { SILT_DRIFT, paintSwampUnder, underFloor } from './swamp-under.js';
 
 /**
  * @typedef {{ id: string, x: number, w: number, h: number, colour: string, roof: string }} Building
- * @typedef {{ id: string, x: number, y: number, w: number, h: number, shape: 'rect' | 'ellipse' | 'triangle' | 'figure' | 'fence' | 'stairs',
+ * @typedef {{ id: string, x: number, y: number, w: number, h: number, shape: 'rect' | 'ellipse' | 'triangle' | 'figure' | 'fence' | 'stairs' | 'ladder',
  *   colour: string, skin?: string, hair?: string, clothes?: string }} ViewHotspot  A hotspot's placeholder look (D194,
  *   src/engine/hotspots.js), in the play area's pixels; a figure in its townsperson's colours.
  * @typedef {{ kind: 'town', buildings: Building[], here: string | null, night?: boolean, hotspots?: ViewHotspot[] }
@@ -125,6 +125,56 @@ function lighter(hex) {
   const n = parseInt(hex.slice(1), 16);
   const up = (/** @type {number} */ v) => Math.round(v + (255 - v) / 3);
   return `#${[(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => up(v).toString(16).padStart(2, '0')).join('')}`;
+}
+
+/**
+ * Hotspots in their placeholder shapes (D194), in order, a later one over an
+ * earlier one; darker at night, as the town is. Squares, triangles, figures
+ * and a ladder until CR-5. The town's views draw them here, and the scene
+ * draws a fishing spot's own over its painting (the sewers' ladder, 8.20).
+ * @param {Graphics} g
+ * @param {ViewHotspot[]} list
+ * @param {number} offset  Where the play area starts in `g`.
+ * @param {boolean} night
+ */
+export function drawHotspots(g, list, offset, night) {
+  const c = (/** @type {string} */ hex) => (night ? shade(hex) : hex);
+  for (const h of list) {
+    const x = offset + h.x;
+    if (h.shape === 'ellipse') g.ellipse(x + h.w / 2, h.y + h.h / 2, h.w / 2, h.h / 2).fill(c(h.colour));
+    else if (h.shape === 'triangle') g.poly([x, h.y + h.h, x + h.w, h.y + h.h, x + Math.round(h.w / 2), h.y]).fill(c(h.colour));
+    else if (h.shape === 'fence') {
+      // Posts every eight pixels, and two rails.
+      for (let px = 0; px <= h.w - 2; px += 8) g.rect(x + px, h.y, 2, h.h).fill(c(h.colour));
+      g.rect(x, h.y + Math.round(h.h * 0.25), h.w, 2).fill(c(h.colour));
+      g.rect(x, h.y + Math.round(h.h * 0.65), h.w, 2).fill(c(h.colour));
+    } else if (h.shape === 'stairs') {
+      // Steps rising to the right, each a column a step taller (8.21).
+      const steps = Math.max(2, Math.round(h.h / 9));
+      for (let i = 0; i < steps; i++) {
+        const left = Math.round((i * h.w) / steps), right = Math.round(((i + 1) * h.w) / steps);
+        const top = h.y + h.h - Math.round(((i + 1) * h.h) / steps);
+        g.rect(x + left, top, right - left, h.y + h.h - top).fill(c(h.colour));
+        g.rect(x + left, top, right - left, 1).fill(c(lighter(h.colour)));
+      }
+    } else if (h.shape === 'ladder') {
+      // Two rails and a rung every seven pixels, each lit along its top (8.20).
+      g.rect(x, h.y, 2, h.h).fill(c(h.colour));
+      g.rect(x + h.w - 2, h.y, 2, h.h).fill(c(h.colour));
+      for (let y = h.y + 4; y < h.y + h.h - 1; y += 7) {
+        g.rect(x + 2, y, h.w - 4, 2).fill(c(h.colour));
+        g.rect(x + 2, y, h.w - 4, 1).fill(c(lighter(h.colour)));
+      }
+    } else if (h.shape === 'figure') {
+      // A person: shoulders and body in their clothes, a round head in their skin, a cap of hair.
+      const head = Math.max(3, Math.round(h.w * 0.3));
+      const cx = x + Math.round(h.w / 2);
+      const neck = h.y + head * 2;
+      g.poly([cx - Math.round(h.w * 0.3), neck, cx + Math.round(h.w * 0.3), neck, x + h.w, h.y + h.h, x, h.y + h.h]).fill(c(h.clothes ?? h.colour));
+      g.circle(cx, h.y + head, head).fill(c(h.skin ?? '#d9a87a'));
+      g.rect(cx - head, h.y, head * 2, Math.max(2, Math.round(head * 0.6))).fill(c(h.hair ?? '#4a3020'));
+    } else g.rect(x, h.y, h.w, h.h).fill(c(h.colour));
+  }
 }
 
 /**
@@ -296,41 +346,11 @@ export function createViews(parent, rand) {
   }
 
   /**
-   * Hotspots in their placeholder shapes (D194), in order, a later one over an
-   * earlier one; darker at night, as the town is. Squares, triangles and
-   * figures until CR-5.
+   * Hotspots in their placeholder shapes (D194), over the view's back.
    * @param {ViewHotspot[]} list @param {boolean} night
    */
   function paintHotspots(list, night) {
-    const c = (/** @type {string} */ hex) => (night ? shade(hex) : hex);
-    for (const h of list) {
-      const x = offset + h.x;
-      if (h.shape === 'ellipse') back.ellipse(x + h.w / 2, h.y + h.h / 2, h.w / 2, h.h / 2).fill(c(h.colour));
-      else if (h.shape === 'triangle') back.poly([x, h.y + h.h, x + h.w, h.y + h.h, x + Math.round(h.w / 2), h.y]).fill(c(h.colour));
-      else if (h.shape === 'fence') {
-        // Posts every eight pixels, and two rails.
-        for (let px = 0; px <= h.w - 2; px += 8) back.rect(x + px, h.y, 2, h.h).fill(c(h.colour));
-        back.rect(x, h.y + Math.round(h.h * 0.25), h.w, 2).fill(c(h.colour));
-        back.rect(x, h.y + Math.round(h.h * 0.65), h.w, 2).fill(c(h.colour));
-      } else if (h.shape === 'stairs') {
-        // Steps rising to the right, each a column a step taller (8.21).
-        const steps = Math.max(2, Math.round(h.h / 9));
-        for (let i = 0; i < steps; i++) {
-          const left = Math.round((i * h.w) / steps), right = Math.round(((i + 1) * h.w) / steps);
-          const top = h.y + h.h - Math.round(((i + 1) * h.h) / steps);
-          back.rect(x + left, top, right - left, h.y + h.h - top).fill(c(h.colour));
-          back.rect(x + left, top, right - left, 1).fill(c(lighter(h.colour)));
-        }
-      } else if (h.shape === 'figure') {
-        // A person: shoulders and body in their clothes, a round head in their skin, a cap of hair.
-        const head = Math.max(3, Math.round(h.w * 0.3));
-        const cx = x + Math.round(h.w / 2);
-        const neck = h.y + head * 2;
-        back.poly([cx - Math.round(h.w * 0.3), neck, cx + Math.round(h.w * 0.3), neck, x + h.w, h.y + h.h, x, h.y + h.h]).fill(c(h.clothes ?? h.colour));
-        back.circle(cx, h.y + head, head).fill(c(h.skin ?? '#d9a87a'));
-        back.rect(cx - head, h.y, head * 2, Math.max(2, Math.round(head * 0.6))).fill(c(h.hair ?? '#4a3020'));
-      } else back.rect(x, h.y, h.w, h.h).fill(c(h.colour));
-    }
+    drawHotspots(back, list, offset, night);
   }
 
   /**

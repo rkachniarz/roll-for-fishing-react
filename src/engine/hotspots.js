@@ -2,7 +2,9 @@
 // Hotspots (8.19, D194): clickable things inside a view, old point-and-click
 // style, written in content/locations/. A town's street has the location's
 // `hotspots`; a spot drawn as its own inside (`"inside": true`, the inn) has
-// its own, and the street's buildings don't show there. Each hotspot is a box
+// its own, and the street's buildings don't show there. A fishing spot may
+// have its own too, drawn over its scene (the sewers' ladder, 8.20): a tap on
+// one, with the line in, is the hotspot's, not a cast. Each hotspot is a box
 // in the play area's 256×256 pixels with a placeholder shape (until CR-5), and:
 //
 //   needs   shown only while these are met, in the event words (docs/events.md);
@@ -38,7 +40,7 @@ import { spotKnown } from './knowledge.js';
  * @property {number} y
  * @property {number} w
  * @property {number} h
- * @property {'rect' | 'ellipse' | 'triangle' | 'figure' | 'fence' | 'stairs'} [shape]  Its placeholder look; a box by default.
+ * @property {'rect' | 'ellipse' | 'triangle' | 'figure' | 'fence' | 'stairs' | 'ladder'} [shape]  Its placeholder look; a box by default.
  * @property {string} colour
  * @property {string} [person]  A figure's townsperson (content/people/), for their colours (D187).
  * @property {import('../../tools/event-text.mjs').Need[]} [needs]
@@ -59,7 +61,8 @@ export function insideHere(state) {
 
 /**
  * The hotspots in the view the player sees now, in drawing order: an inside's
- * own, or else the location's (a town's street), each while its needs are met.
+ * own, a fishing spot's own (8.20), or else the location's (a town's street),
+ * each while its needs are met.
  * @param {GameState} state
  * @returns {Hotspot[]}
  */
@@ -67,8 +70,9 @@ export function hotspotsHere(state) {
   const loc = content.locations[state.location];
   if (!loc) return [];
   const inside = insideHere(state);
+  const spot = loc.spots?.find((/** @type {{ id: string }} */ s) => s.id === state.spot);
   /** @type {Hotspot[]} */
-  const all = (inside ? inside.hotspots : loc.hotspots) ?? [];
+  const all = (inside ? inside.hotspots : (!loc.town && spot?.hotspots) || loc.hotspots) ?? [];
   return all.filter((h) => (!h.needs?.length || meetsAll(state, h.needs)) && (!h.go || h.otherwise || spotKnown(state, state.location, h.go)));
 }
 

@@ -107,7 +107,7 @@ export const EFFECTS = {
   set: 'set: <flag name>',
   clear: 'clear: <flag name>   (a counter or a timer too)',
   roll: 'roll: <die> [+ luck] [+ n] <target>+ else <slide id>: the choice goes to its arrow if the total reaches the target, else to that slide (8.17, D192)',
-  timer: 'timer: <name> <n | die [+ n]> casts | days [while here]: runs out after that many casts or game days; "while here" ends it when the player leaves the spot (8.17)',
+  timer: 'timer: <name> <n | die [+ n]> casts | days [while here]: runs out after that many casts or game days; "while here" ends it when the player leaves the spot (8.17); or timer: <name> next half-year: runs out on a day of the next half of the year, drawn at random (8.20)',
   add: 'add: <counter name> <n>: the counter goes up by n, or down with -n (7.7)',
   go: 'go: <location id> [spot id]: the player is moved there (7.6)',
   lock: "lock: the player can't leave the location they are at (R10.8, 7.6)",
@@ -154,7 +154,7 @@ const INT = /^-?\d+$/;
  *   | { kind: 'buff', id: string } | { kind: 'wait', hours: number | 'morning' } | { kind: 'sleep' }
  *   | { kind: 'shop', id: string } | { kind: 'table', table: string }
  *   | { kind: 'roll', die: string, luck: boolean, add: number, target: number, else: string }
- *   | { kind: 'timer', name: string, die: string | null, add: number, unit: 'casts' | 'days', here: boolean }} Effect
+ *   | { kind: 'timer', name: string, die: string | null, add: number, unit: 'casts' | 'days' | 'half-year', here: boolean }} Effect
  * @typedef {string | { needs: Need[], text: string, otherwise?: string }} Part  Plain text, or text
  *   shown only when its needs are met, with what to show otherwise (D88).
  * @typedef {Part[]} Text
@@ -383,13 +383,16 @@ function parseEffect(verb, words) {
   }
   if (verb === 'timer') {
     // timer: guard d6+3 casts while here | timer: bird-away d6 days | timer: nap 5 casts (8.17)
+    // timer: guild-call next half-year: a day of the next half of the year, at random (8.20)
+    const half = /^(\S+)\s+next\s+half-year$/.exec(words.trim());
+    if (half && ID.test(half[1])) return { kind: 'timer', name: half[1], die: null, add: 0, unit: 'half-year', here: false };
     const m = /^(\S+)\s+(\d+|\S+?(?:\s*[+-]\s*\d+)*)\s+(casts?|days?)(\s+while\s+here)?$/.exec(words.trim());
     const fixed = Boolean(m && INT.test(m[2]));
     const dm = m && !fixed ? /^(\S+?)((?:\s*[+-]\s*\d+)*)$/.exec(m[2]) : null;
     const mods = dm ? parseMods(dm[2]) : null;
     const length = fixed ? Number(m?.[2]) : null;
     if (!m || !ID.test(m[1]) || (fixed ? Number(length) < 1 : !dm || !DIE_WORDS.includes(dm[1]) || !mods)) {
-      return `"timer" takes a name, a length (a number, or a die: ${DIE_WORDS.join(', ')}, with + n if you like), casts or days, and "while here" if you like: timer: guard d6+3 casts while here`;
+      return `"timer" takes a name, a length (a number, or a die: ${DIE_WORDS.join(', ')}, with + n if you like), casts or days, and "while here" if you like: timer: guard d6+3 casts while here; or "next half-year": timer: guild-call next half-year`;
     }
     return {
       kind: 'timer',

@@ -42,7 +42,8 @@ test("the spots hold the owner's spawn table (D101)", () => {
   assert.deepEqual(reeds[0], { id: 'roach', weight: 100 }, 'rank 1');
   assert.ok(reeds.every((/** @type {{ weight: number }} */ f, /** @type {number} */ i) => i === 0 || f.weight <= reeds[i - 1].weight), 'rarer down the list');
   const fish = Object.values(result.all.fish);
-  assert.equal(fish.filter((f) => !f.rift).length, 80);
+  // 80, and the Sewer ratfish (8.20).
+  assert.equal(fish.filter((f) => !f.rift).length, 81);
   // And a rift table for every spot (D104).
   assert.equal(fish.filter((f) => f.rift).length, 42);
   assert.ok([...lake.spots, ...river.spots].every((/** @type {{ rift?: unknown[] }} */ s) => (s.rift ?? []).length >= 3));

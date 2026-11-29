@@ -15,7 +15,8 @@
 //  Painted spots (D115-D118, D158, D171): a spot's `look.painting` names one (`pond`:
 //   `src/scene/pond.js`; `reedy`: `src/scene/reedy.js`; `swamp`: `src/scene/swamp.js`, painted in
 //   `swamp-pixels.js`; `open`: the reedy shore without reeds, which every spot naming none shows,
-//   its `tint` over the water). `PAINTINGS` hides the scene's own water, waves, cloud shadows and
+//   its `tint` over the water; `sewers`: `src/scene/sewers.js`, flat placeholder shapes under a
+//   roof, 8.20). `PAINTINGS` hides the scene's own water, waves, cloud shadows and
 //   reeds for the painting's back and front layers, repainted when the spot or the painting's own
 //   season changes (the pond has two seasons, the reedy shore and the swamp four). A painting can
 //   also have a picture under the water (`UNDER` in `src/scene/views.js`, D159), shown for Look
@@ -25,12 +26,13 @@ import { Application, Container, Graphics, Sprite, Texture, TextureStyle } from 
 import { createSky } from './sky.js';
 import { createSkyLayer, minutesOf } from './sky-layer.js';
 import { createDice } from './dice.js';
-import { createViews } from './views.js';
+import { createViews, drawHotspots } from './views.js';
 import { createShoal } from './swim.js';
 import { createRings } from './rings.js';
 import { paintPond, pondSeason } from './pond.js';
 import { paintOpen, paintReedy, reedySeason } from './reedy.js';
 import { paintSwamp, swampSeason } from './swamp.js';
+import { paintSewers } from './sewers.js';
 import {
   BOBBER,
   BOBBER_DIPPED,
@@ -68,15 +70,26 @@ export function paintingOf(look) {
  * The painted spots (D115, D117): how each is painted, which of its own
  * seasons shows in the game's (the pond has two, the reedy shore all four,
  * D118), and where its casts turn to the far-band sprites (seen from eye
- * level, the water starts at row 110).
- * @type {Record<string, { paint: (rand: () => number, season: any) => import('./pond.js').Pond, season: (s: string) => string, farLine: number }>}
+ * level, the water starts at row 110). `roofed`: under a roof (the sewers,
+ * 8.20), so no rain, no cloud shadows, no wind and no light of the hour.
+ * @type {Record<string, { paint: (rand: () => number, season: any) => import('./pond.js').Pond, season: (s: string) => string, farLine: number, roofed?: boolean }>}
  */
 const PAINTINGS = {
   pond: { paint: paintPond, season: pondSeason, farLine: 145 },
   reedy: { paint: paintReedy, season: reedySeason, farLine: 136 },
   open: { paint: paintOpen, season: reedySeason, farLine: 136 },
   swamp: { paint: paintSwamp, season: swampSeason, farLine: 150 },
+  sewers: { paint: paintSewers, season: () => 'all', farLine: 175, roofed: true },
 };
+
+/**
+ * The world as a roofed painting sees it (8.20): lamp-lit at any hour, dry and still.
+ * @param {import('./sky.js').World} world
+ * @returns {import('./sky.js').World}
+ */
+function underRoof(world) {
+  return { ...world, hour: 12, minute: 0, weather: { ...world.weather, precipitation: 0, clouds: 0, wind: 0 } };
+}
 /** How far a painting (320 wide) reaches left of the play area. */
 const PAINTING_LEFT = 32;
 /** Where the line comes from: the rod, just below the bottom edge (in the play area, as is everything below). */
@@ -102,8 +115,9 @@ const ROD_TIP = { x: SIZE / 2, y: SIZE + 6 };
  * defaults; a knob whose option the owner picks becomes the default and
  * leaves this list.
  * @typedef {{ tint?: string, tintAlpha?: number, shapes?: { shape: 'rect' | 'ellipse' | 'triangle' | 'band', x?: number, y: number,
- *   w?: number, h: number, colour: string }[], painting?: 'pond' | 'reedy' | 'swamp' | 'open', facing?: number }} SpotLook  A spot's placeholder look (4.2),
- *   or a painting in its place (`painting`: src/scene/pond.js, D115; src/scene/reedy.js, D117; src/scene/swamp.js, D158).
+ *   w?: number, h: number, colour: string }[], painting?: 'pond' | 'reedy' | 'swamp' | 'open' | 'sewers', facing?: number }} SpotLook  A spot's placeholder look (4.2),
+ *   or a painting in its place (`painting`: src/scene/pond.js, D115; src/scene/reedy.js, D117; src/scene/swamp.js, D158;
+ *   src/scene/sewers.js, 8.20).
  *   A spot without one shows the open water (`paintOpen`, D171), its `tint` washed over the water; the `shapes` don't show.
  *
  * @typedef {Object} SceneLook
@@ -234,6 +248,11 @@ export async function createScene(canvas, rand, look = {}) {
 
   const ripples = createRings(PALETTE.ripple);
   play.addChild(ripples.layer);
+
+  // A fishing spot's own hotspots (8.20: the sewers' ladder), over its painting, under all that floats.
+  const hotspotLayer = new Graphics();
+  play.addChildAt(hotspotLayer, 0);
+  let hotspotKey = '[]';
 
   // Surface features (R14), under the line and the bobber.
   const featureLayer = new Graphics();
@@ -677,11 +696,25 @@ export async function createScene(canvas, rand, look = {}) {
     },
     /** @param {import('./sky.js').World} world */
     setWorld(world) {
-      sky.setWorld(world);
-      raining = world.weather.precipitation >= 2 && world.weather.temperature > 2;
+      // Under a roof (8.20), the sky's weather and light stay outside.
+      const roofed = PAINTINGS[paintingOf(spotLook) ?? '']?.roofed;
+      sky.setWorld(roofed ? underRoof(world) : world);
+      raining = !roofed && world.weather.precipitation >= 2 && world.weather.temperature > 2;
       paintingSeason = world.season;
       lastWorld = world;
       showPainting();
+    },
+    /**
+     * A fishing spot's own hotspots (8.20), in their placeholder shapes, over
+     * its painting; none elsewhere (the town's views draw their own).
+     * @param {import('./views.js').ViewHotspot[]} list
+     */
+    setHotspots(list) {
+      const key = JSON.stringify(list);
+      if (key === hotspotKey) return;
+      hotspotKey = key;
+      hotspotLayer.clear();
+      drawHotspots(hotspotLayer, list, 0, false);
     },
     /**
      * The spot's placeholder look (4.2), repainted only when it changes.

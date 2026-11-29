@@ -34,7 +34,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 |---|---|
 | rogue-fisher | effects |
 
-## events (22)
+## events (29)
 
 | id | what is a placeholder |
 |---|---|
@@ -43,6 +43,12 @@ their `CR-n` task in `DEV_PLAN.md`.
 | body-in-the-bog | all of it |
 | escaped-prisoner | all of it |
 | fence | all of it |
+| guild-man-back | all of it |
+| guild-man-gone | all of it |
+| guild-man-leaves | all of it |
+| guild-man | all of it |
+| guild-offer | all of it |
+| guild-rats | all of it |
 | inn-morning | all of it |
 | inn-stairs | all of it |
 | innkeeper-first | all of it |
@@ -53,6 +59,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | quest-bottle-reward | all of it |
 | quest-bottle-river | all of it |
 | quest-bottle | all of it |
+| sewer-ladder | all of it |
 | swamp-ghost | all of it |
 | the-bird | all of it |
 | the-inn | all of it |
@@ -73,7 +80,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | frostfin-grayling-school | name |
 | grayling-school | name |
 
-## fish (122)
+## fish (123)
 
 | id | what is a placeholder |
 |---|---|
@@ -171,6 +178,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | ruffe | stew |
 | sauger | stew |
 | sea-lamprey | stew |
+| sewer-ratfish | all of it |
 | silver-arowana | stew |
 | silver-bream | stew |
 | silver-carp | stew |
@@ -200,7 +208,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | yellow-perch | stew |
 | zander | stew |
 
-## items (39)
+## items (40)
 
 | id | what is a placeholder |
 |---|---|
@@ -222,6 +230,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | goblin-ticking-charm | all of it |
 | goblin-whirligig-rod | all of it |
 | guild-pouch | all of it |
+| guild-token | all of it |
 | heavyweight-heavy-weights | flavor, rarity, value |
 | hornwort-tonic | all of it |
 | hornwort | flavor |
@@ -244,7 +253,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | water-lobelia | flavor |
 | waterwheel-plant | flavor |
 
-## locations (20)
+## locations (26)
 
 | id | what is a placeholder |
 |---|---|
@@ -258,6 +267,10 @@ their `CR-n` task in `DEV_PLAN.md`.
 | river / upper-river | name |
 | river / lower-river | name |
 | river / river-mouth | name |
+| sewers | all of it |
+| sewers / outflow | all of it |
+| sewers / outflow / hotspot ladder | all of it |
+| sewers / outflow / hotspot guild-man | all of it |
 | town | all of it |
 | town / inn / hotspot door | all of it |
 | town / inn / hotspot stairs | all of it |
@@ -268,6 +281,8 @@ their `CR-n` task in `DEV_PLAN.md`.
 | town / inn / hotspot table | all of it |
 | town / hotspot fence | all of it |
 | town / hotspot bird | all of it |
+| town / hotspot shade | all of it |
+| town / hotspot thief | all of it |
 
 ## people (5)
 

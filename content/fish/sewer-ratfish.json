@@ -1,0 +1,55 @@
+{
+  "$schema": "../../schemas/fish.schema.json",
+  "id": "sewer-ratfish",
+  "name": "Sewer ratfish",
+  "size": {
+    "min": 15,
+    "max": 35
+  },
+  "lengthWeight": {
+    "a": 0.00832,
+    "b": 3.12,
+    "from": "Ameiurus nebulosus"
+  },
+  "difficulty": -1,
+  "rarity": "common",
+  "swims": "bottom",
+  "shoals": true,
+  "spawn": {
+    "min": 7,
+    "max": 12,
+    "trend": "warming",
+    "from": "14-25 °C"
+  },
+  "swim": {
+    "cruise": 6,
+    "rest": 0.4,
+    "burst": 0.2,
+    "lunge": 2.5
+  },
+  "fights": "bottom-hugger",
+  "stew": [
+    {
+      "value": "fishFind",
+      "add": 2
+    }
+  ],
+  "taste": "plain",
+  "tasteLine": "Nobody who knows where it came from will eat it.",
+  "parasites": "high",
+  "prefers": {
+    "time": [
+      "night"
+    ],
+    "weather": [
+      "overcast"
+    ],
+    "season": [
+      "summer"
+    ],
+    "bait": [
+      "worm"
+    ]
+  },
+  "placeholder": true
+}
