@@ -28,6 +28,25 @@ their `CR-n` task in `DEV_PLAN.md`.
 | snap-elixir | all of it |
 | veil-elixir | all of it |
 
+## chatter (14)
+
+| id | what is a placeholder |
+|---|---|
+| bird / delivery | the line |
+| bird / valued | the line |
+| bird / in-progress | the line |
+| champion-cleric | all of it |
+| champion-knight | all of it |
+| champion-rogue | all of it |
+| champion-shaman | all of it |
+| champion-witch | all of it |
+| guild-man / not-nineteen | the line |
+| guild-man / ladder | the line |
+| guild-man / remembers | the line |
+| innkeeper / late | the line |
+| innkeeper / alchemist-owes | the line |
+| innkeeper / shade | the line |
+
 ## classes (1)
 
 | id | what is a placeholder |

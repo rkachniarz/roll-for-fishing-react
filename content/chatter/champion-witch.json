@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/chatter.schema.json",
+  "id": "champion-witch",
+  "placeholder": true,
+  "lines": [
+    { "id": "bubble", "text": "Bubble, bubble, little angler." },
+    { "id": "moon", "text": "The night water is mine.", "needs": ["time night"] },
+    { "id": "frogs", "text": "One more cast and you're a frog.", "needs": ["fish 1"] }
+  ]
+}

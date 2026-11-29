@@ -53,7 +53,7 @@ and the art sheet at `/art.html` there.
 | `art.html` | The art sheet: trials, fish that swim, the painted spots by season, every sprite and icon enlarged (`src/art.js`, `src/art-trials.js`; how we work: `docs/art.md`) |
 | `art/` | The owner's real-size drawings, and sprites exported to draw on |
 | `styles.css` | Layout: scene above the panel on phones, beside it on wide screens; both themes' background patterns as data URLs (D143, D145) |
-| `content/` | Game content as data, one JSON file per thing: fish, items, locations, classes, perks, sets, weather, surface features, tables, buffs, vendors, the peoples' names, the named townsfolk (`people/`), rules; events are text (`.md`) |
+| `content/` | Game content as data, one JSON file per thing: fish, items, locations, classes, perks, sets, weather, surface features, tables, buffs, vendors, the peoples' names, the named townsfolk (`people/`), what people and class fish say over their heads (`chatter/`), rules; events are text (`.md`) |
 | `schemas/` | A JSON Schema per kind of content; VS Code uses them to check and complete content files |
 | `src/generated/content.js` | Built from `content/` by `npm run content`; don't edit |
 | `src/generated/map-paper.js` | The map's picture as a data URL, baked by `npm run map`; don't edit |
@@ -76,6 +76,7 @@ and the art sheet at `/art.html` there.
 | `src/engine/gear.js` | Goblin gear: an item's `rolled` effects, rolled from the gear stream as the line goes out (D193) |
 | `src/engine/events.js` | Events: requirements, choices and their effects, the event meter and other triggers |
 | `src/engine/hotspots.js` | Hotspots: the things to tap in a town's views, which show for a state and what a tap does (D194) |
+| `src/engine/chatter.js` | Chatter (D199): who speaks in a view, which lines their needs allow, each speaker's once-a-minute clock |
 | `src/engine/character.js` | Character creation: names, classes, stat rolls |
 | `src/engine/perks.js` | Perks: what each level offers, what is owed and taken, passive perks' effects |
 | `src/engine/knowledge.js` | What the player knows of each place: spots noticed, its list, completion, hidden places opened (D109, D110) |
@@ -123,6 +124,7 @@ and the art sheet at `/art.html` there.
 | `src/scene/icons.js` | 32×32 icons (D98): items and fish (a default for each kind), the button row, the weather; the 64×64 event pictures (D142); rarity colours |
 | `src/ui/flight.js` | A catch's icon flying from the bobber to the bucket or bag |
 | `src/ui/floater.js` | How a strike went, floating up from the bobber |
+| `src/ui/chatter.js` | Chatter's lines floating over the speakers in the scene (D199) |
 | `src/ui/log.js` | The log under the scene |
 | `src/ui/links.js` | Names of fish and items, links to them in rarity colours, bag tabs |
 | `src/ui/tooltip.js` | The one tooltip, for links and slots |

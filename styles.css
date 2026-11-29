@@ -1995,3 +1995,16 @@ button.perk[aria-pressed='true'] {
 .depth-close {
   margin-top: 10px;
 }
+
+/* Chatter (8.23, D199): a line floating over a speaker in the scene. No box; one pale colour for every speaker, with
+   a dark outline so it reads over water, sky and walls alike. Placed on whole pixels by src/ui/chatter.js. */
+.chatter {
+  position: absolute;
+  z-index: 3;
+  white-space: nowrap;
+  pointer-events: none;
+  font-weight: 600;
+  line-height: 1;
+  color: #f3ead2;
+  text-shadow: 1px 1px 0 #000, -1px 1px 0 #000, 1px -1px 0 #000, -1px -1px 0 #000, 0 1px 0 #000, 0 -1px 0 #000, 1px 0 0 #000, -1px 0 0 #000;
+}

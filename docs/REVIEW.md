@@ -27,6 +27,26 @@ Items with no note are left alone.
 
 Newest first.
 
+## Chatter (2026-11-29, 8.23, D199)
+
+- **The first line comes 2.5 seconds after arriving,** and the others in the view are spread evenly over the minute
+  from there (two speakers: half a minute apart). Soon enough, or should the first wait longer?
+- **Text size:** six scene pixels tall, never under 10 CSS pixels; on a desktop at 2× that is 12 pixels, small but
+  readable in the screenshot (`dist/verify/chatter.png`). Bigger?
+- **The colour** is the dice's ivory (`#f3ead2`) with a one-pixel black outline all round.
+- **The same line never twice running** while the speaker has another it can say.
+- **One file per speaker in `content/chatter/`,** named by the hotspot or the class fish's class, rather than the
+  lines written inside the hotspot or the class: the Guild's man shares one file between the street and the sewers.
+- **"The rat problem has returned."** is the Guild's man's line on his returns, the words of his offer on a return
+  (8.20), not new ones.
+- **The bird's call is only while its order is open:** not while it holds the bag (`bird-back`), when it says
+  "DELIVERY! COLLECT YOUR MERCHANDISE!" instead.
+- **The placeholder lines** (all CR-13): the bird ("VALUED CUSTOMER! MATERIALS REQUIRED!" on a later order, "ORDER IN
+  PROGRESS. TICK. TICK." once an epic fish is handed in), the Guild's man in the sewers (by `guild-order` and
+  `guild-paid`), the innkeeper (at night, knowing the Alchemist, with the Guild's trust), and three lines per class
+  fish. The class fish are gated by the hour, the season, the weather or a fish in the bucket rather than by flags,
+  as no flag is about them; two of their lines have no needs at all.
+
 ## The Guild and the sewers (2026-11-29, 8.20, D198)
 
 - **His leaving shows as a pop-up,** "The shade beside the inn's door is empty", on the next arrival at the square

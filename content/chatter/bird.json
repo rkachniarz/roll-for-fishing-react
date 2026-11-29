@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/chatter.schema.json",
+  "id": "bird",
+  "lines": [
+    { "id": "customer", "text": "CUSTOMER! APPROACH ME!", "needs": ["no-flag bird-back"] },
+    { "id": "delivery", "text": "DELIVERY! COLLECT YOUR MERCHANDISE!", "needs": ["flag bird-back"], "placeholder": true },
+    { "id": "valued", "text": "VALUED CUSTOMER! MATERIALS REQUIRED!", "needs": ["no-flag bird-back", "count bird-orders 1+"], "placeholder": true },
+    { "id": "in-progress", "text": "ORDER IN PROGRESS. TICK. TICK.", "needs": ["no-flag bird-back", "count bird-epic 1+"], "placeholder": true }
+  ]
+}

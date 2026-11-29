@@ -77,6 +77,7 @@
           "person": { "description": "A figure's townsperson (content/people/): drawn in their skin, hair and clothing colours (D187).", "$ref": "common.schema.json#/definitions/id" },
           "needs": { "description": "Shown only while these are met, in the event words (docs/events.md): \"flag bird-waiting\". Left out, always there.", "type": "array", "items": { "type": "string" } },
           "event": { "description": "The event a tap starts: one with trigger: tap.", "$ref": "common.schema.json#/definitions/id" },
+          "chatter": { "description": "What it says now and then, floating over its head (8.23, D199): a file in content/chatter/.", "$ref": "common.schema.json#/definitions/id" },
           "go": { "description": "A spot of this location a tap walks to, as a building does (the inn's door). Not shown while the player doesn't know of that spot, unless it has otherwise.", "$ref": "common.schema.json#/definitions/id" },
           "otherwise": { "description": "With go: the event (trigger: tap) a tap starts while the player doesn't know of that spot; the hotspot is then always there (the inn's stairs before the room is theirs, 8.22).", "$ref": "common.schema.json#/definitions/id" },
           "placeholder": { "$ref": "common.schema.json#/definitions/placeholder" }

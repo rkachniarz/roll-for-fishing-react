@@ -69,6 +69,8 @@ import { fishWeight } from './engine/fish.js';
 import { createMap } from './ui/map.js';
 import { bagPane, bucketPane, journalPane, menuPane, playerPane, settingsPane, shopPane, slotFlyout } from './ui/panels.js';
 import { floatText } from './ui/floater.js';
+import { createChatterLayer } from './ui/chatter.js';
+import { seeSpeakers, speakersHere, tickChatter } from './engine/chatter.js';
 import { bindTip, hideTip } from './ui/tooltip.js';
 import { eventIcon, iconName, paintIcon, weatherIcon } from './scene/icons.js';
 import { faceColours, paintFace } from './scene/faces.js';
@@ -126,6 +128,16 @@ const canvas = /** @type {HTMLCanvasElement} */ ($('scene'));
 // Cosmetic only (D4): its own stream, so screenshots with ?seed are repeatable.
 const scenery = createRng(deriveSeed(seedParam ?? randomSeed(), 'scenery'));
 const scene = await createScene(canvas, () => scenery.next());
+/** One draw from the scenery stream, made once so a frame makes no function for it. */
+const sceneryDraw = () => scenery.next();
+
+/** Chatter (8.23, D199): each speaker's clock, by its key, the page's alone (never saved). */
+/** @type {Map<string, import('./engine/chatter.js').Clock>} */
+const chatterClocks = new Map();
+const chatterLayer = createChatterLayer($('sceneWrap'), scene);
+/** The hotspots the view on screen draws, set by viewFor: chatter's speakers among them. */
+/** @type {import('./engine/hotspots.js').Hotspot[]} */
+let viewHotspots = [];
 
 /** The button row and log beside the scene on a wide screen, before UI_WIDE. */
 const HUD_WIDTH = 360;
@@ -200,7 +212,10 @@ function fit() {
   }
 }
 fit();
-window.addEventListener('resize', fit);
+window.addEventListener('resize', () => {
+  fit();
+  chatterLayer.draw(chatterClocks);
+});
 
 // ---------- The game ----------
 
@@ -891,6 +906,8 @@ scene.app.ticker.add((ticker) => {
     }
   }
   if (state) {
+    // Chatter's clocks (8.23): a line comes or goes; the scenery stream picks which (D4).
+    if (chatterClocks.size && tickChatter(chatterClocks, state, now, sceneryDraw)) chatterLayer.draw(chatterClocks);
     buffBar.update(shownBuffs());
     renderActions();
     // The dive's breath runs out (R20.3).
@@ -1647,6 +1664,8 @@ function render() {
   // The title screen hides the button row and the log: only the water (D134).
   document.body.toggleAttribute('data-title', !state);
   if (!state) {
+    chatterClocks.clear();
+    chatterLayer.clear();
     titleView ??= titleScene();
     scene.setView(titleView);
     renderPane();
@@ -1656,6 +1675,7 @@ function render() {
   conditions = conditionBuffs(state, valuesFor(state, extraSources()).flat.warmth);
   buffBar.update(shownBuffs());
   renderActions();
+  viewHotspots = [];
   scene.setView(viewFor(state));
   // A fishing spot's own hotspots, over its painting (8.20); the town's views draw their own.
   scene.setHotspots(!content.locations[state.location]?.town && !state.dive && !looking ? hotspotsHere(state).map(viewHotspot) : []);
@@ -1665,6 +1685,9 @@ function render() {
     ...championsHere(state).map((c) => ({ id: `champion-${c.class}`, kind: 'champion', aura: championClass(c.class).aura, species: c.fish.species, x: c.x, y: c.y, uses: 1, born: c.born })),
   ]);
   scene.setPoolFish(poolShadows(state));
+  // Chatter (8.23, D199): who can speak in this view; one new starts its clock, one gone takes its line along.
+  seeSpeakers(chatterClocks, looking || state.dive ? [] : speakersHere(state, viewHotspots), performance.now());
+  chatterLayer.draw(chatterClocks);
   // The bobber slot is cosmetic: it only changes how the bobber looks (D83).
   const bobber = state.equipped.bobber;
   scene.setBobber(bobber ? (content.items[bobber.id]?.bobber ?? null) : null);
@@ -1785,7 +1808,8 @@ function viewFor(s) {
   }
   if (!content.locations[s.location]?.town) {
     // A fishing spot's own hotspots (8.20, the sewers' ladder): drawn by the scene over its painting.
-    noteHotspots(hotspotsHere(s));
+    viewHotspots = hotspotsHere(s);
+    noteHotspots(viewHotspots);
     return null;
   }
   if (s.spot === 'room') {
@@ -1804,6 +1828,7 @@ function viewFor(s) {
   const night = part === 'night' || part === 'evening';
   // Hotspots (8.19, D194): an inside's own, or the street's; where the tappable ones are, for tools/verify.mjs.
   const here = hotspotsHere(s);
+  viewHotspots = here;
   noteHotspots(here);
   const hotspots = here.map(viewHotspot);
   if (insideHere(s)) return { kind: 'inside', hotspots, night };

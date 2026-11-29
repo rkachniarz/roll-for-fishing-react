@@ -87,6 +87,7 @@
           "shape": "figure",
           "colour": "#3a3440",
           "event": "guild-rats",
+          "chatter": "guild-man",
           "placeholder": true
         }
       ]

@@ -44,6 +44,8 @@ const KINDS = {
   names: { schema: 'name-list', prefix: 'names' },
   // Named townsfolk (D187): a recipe for how they look, rolled where it says nothing.
   people: { schema: 'person', prefix: 'person' },
+  // Chatter (8.23, D199): one speaker's short lines, named by a hotspot or a class fish.
+  chatter: { schema: 'chatter', prefix: 'chatter' },
   // One file per rule set; each has its own schema, named after its id.
   rules: { schema: null, prefix: 'rules' },
 };
@@ -67,6 +69,7 @@ const TEXT = {
   vendors: [['name']],
   names: [['male', '#'], ['female', '#'], ['surnames', '#']],
   people: [['name'], ['surname'], ['role']],
+  chatter: [['lines', '@', 'text']],
   rules: [
     ['bands', '@', 'name'],
     ['temperature', '#', 'word'],
@@ -509,6 +512,14 @@ export function placeholderList(all, strings) {
         // An inside's hotspots, and below the street's (8.19, D194): placeholder shapes until CR-5.
         for (const h of spot.hotspots ?? []) if (h.placeholder) rows.push({ kind, id: `${id} / ${spot.id} / hotspot ${h.id}`, what: h.placeholder === true ? 'all of it' : h.placeholder.join(', ') });
       }
+      // A speaker's placeholder lines (8.23): listed under CR-13.
+      if (kind === 'chatter' && mark !== true) {
+        for (const line of entity.lines) {
+          if (!line.placeholder) continue;
+          rows.push({ kind, id: `${id} / ${line.id}`, what: 'the line' });
+          keysUnder(`${prefix}.${id}.lines.${line.id}`);
+        }
+      }
       for (const h of entity.hotspots ?? []) if (h.placeholder) rows.push({ kind, id: `${id} / hotspot ${h.id}`, what: h.placeholder === true ? 'all of it' : h.placeholder.join(', ') });
     }
   }
@@ -776,6 +787,35 @@ function checkEvents(all, errors, warnings, root) {
           return need;
         });
       }
+    }
+  }
+  // Chatter (8.23, D199): each line's needs are event words, read here once; who says them must exist.
+  /** @type {Set<string>} */
+  const spoken = new Set();
+  const speaks = (/** @type {string} */ where, /** @type {string | undefined} */ id) => {
+    if (!id) return;
+    if (!all.chatter[id]) errors.push(`${where}: no content/chatter/${id}.json`);
+    spoken.add(id);
+  };
+  for (const loc of Object.values(all.locations)) {
+    for (const h of loc.hotspots ?? []) speaks(`content/locations/${loc.id}.json (${h.id})`, h.chatter);
+    for (const spot of loc.spots ?? []) for (const h of spot.hotspots ?? []) speaks(`content/locations/${loc.id}.json (${spot.id}, ${h.id})`, h.chatter);
+  }
+  for (const c of all.rules.champions?.classes ?? []) speaks(`content/rules/champions.json (${c.id})`, c.chatter);
+  for (const chatter of Object.values(all.chatter)) {
+    const where = `content/chatter/${chatter.id}.json`;
+    if (!spoken.has(chatter.id) && !chatter.retired) warnings.push(`${where}: no hotspot or class fish says it`);
+    const ids = new Set();
+    for (const line of chatter.lines) {
+      const at = `${where} (${line.id})`;
+      if (ids.has(line.id)) errors.push(`${at}: two lines called "${line.id}"`);
+      ids.add(line.id);
+      line.needs = (line.needs ?? []).map((/** @type {string} */ words) => {
+        const need = parseNeed(words);
+        if (typeof need === 'string') errors.push(`${at}: ${need}`);
+        else checkNeed(at, need);
+        return need;
+      });
     }
   }
   for (const item of Object.values(all.items)) {

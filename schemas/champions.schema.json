@@ -51,6 +51,7 @@
           "id": { "$ref": "common.schema.json#/definitions/id" },
           "name": { "description": "Before the fish's name: 'Witch'.", "$ref": "common.schema.json#/definitions/text" },
           "aura": { "description": "The aura's colour on the water (a placeholder, CR-15).", "type": "string", "pattern": "^#[0-9a-f]{6}$" },
+          "chatter": { "description": "What it says now and then, floating over its aura (8.23, D199): a file in content/chatter/.", "$ref": "common.schema.json#/definitions/id" },
           "note": { "description": "What it does, for its debuff's tooltip, where its effects don't say it.", "$ref": "common.schema.json#/definitions/text" },
           "effects": { "description": "On every cast at its spot while it lives.", "$ref": "#/definitions/effects" },
           "resistance": { "description": "Added to its own roll when it's on the line.", "type": "integer" },

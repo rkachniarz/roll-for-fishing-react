@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/chatter.schema.json",
+  "id": "innkeeper",
+  "lines": [
+    { "id": "dwarven-mead", "text": "I wish I had some dwarven mead." },
+    { "id": "late", "text": "Another log on the fire, then.", "needs": ["time night"], "placeholder": true },
+    { "id": "alchemist-owes", "text": "That Alchemist owes me for three bowls of stew.", "needs": ["flag knows-alchemist"], "placeholder": true },
+    { "id": "shade", "text": "Some odd sorts about at night, lately.", "needs": ["flag guild-trust"], "placeholder": true }
+  ]
+}

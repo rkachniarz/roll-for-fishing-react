@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/chatter.schema.json",
+  "id": "champion-knight",
+  "placeholder": true,
+  "lines": [
+    { "id": "have-at-thee", "text": "Have at thee, angler!" },
+    { "id": "for-the-shoal", "text": "For the shoal!" },
+    { "id": "cold-steel", "text": "Cold water, cold steel.", "needs": ["season winter"] }
+  ]
+}

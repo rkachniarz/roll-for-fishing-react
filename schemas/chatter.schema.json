@@ -1,0 +1,30 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Chatter (8.23, D199): the short lines one speaker says now and then, floating over them in the scene. A hotspot or a class fish names the file by its \"chatter\"; never written to the log",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string" },
+    "placeholder": { "$ref": "common.schema.json#/definitions/placeholder" },
+    "retired": { "$ref": "common.schema.json#/definitions/retired" },
+    "id": { "$ref": "common.schema.json#/definitions/id" },
+    "lines": {
+      "description": "One is picked each time the speaker speaks, from those whose needs are met; with none met, they say nothing that time.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "description": "Permanent, as all ids (D44): the line's string key.", "$ref": "common.schema.json#/definitions/id" },
+          "text": { "$ref": "common.schema.json#/definitions/text" },
+          "needs": { "description": "Said only while these are met, in the event words (docs/events.md): \"flag bird-on-fence\". Left out, always.", "type": "array", "items": { "type": "string" } },
+          "placeholder": { "description": "The line is a placeholder (D124), listed under CR-13.", "type": "boolean" },
+          "retired": { "$ref": "common.schema.json#/definitions/retired" }
+        },
+        "required": ["id", "text"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["id", "lines"],
+  "additionalProperties": false
+}

@@ -1207,6 +1207,41 @@ await check('the town: the inn, the innkeeper, the room (R17)', DESKTOP, '?dev&s
   await page.screenshot({ path: 'dist/verify/town-street.png' });
 });
 
+await check('chatter: the innkeeper says a line over their head, pale and outlined, not in the log (8.23)', DESKTOP, '?dev&seed=1', async (page) => {
+  await openBench(page);
+  await page.selectOption('#dev-event', 'nightfall');
+  await page.click('#devBench >> text=Start');
+  await page.waitForSelector('#event[open]', { timeout: 2000 });
+  await page.waitForTimeout(450);
+  await page.click('#eventChoices button:has-text("Go straight to the inn")');
+  await page.waitForFunction(() => document.querySelector('#eventTitle')?.textContent === 'The innkeeper', null, { timeout: 2000 }).catch(() => {});
+  await page.waitForTimeout(450);
+  await page.click("text=Thank you. I'll go up.");
+  await page.waitForFunction(() => document.querySelector('#eventTitle')?.textContent === 'Your room', null, { timeout: 2000 }).catch(() => {});
+  await page.waitForTimeout(450);
+  await page.click('#eventChoices button:has-text("Go back down")');
+  await page.waitForFunction(() => !document.querySelector('#event[open]'), null, { timeout: 2000 });
+  await page.keyboard.press('Escape');
+  // The first line comes a moment after arriving (FIRST in src/engine/chatter.js), and stays six seconds.
+  await page.waitForSelector('.chatter', { timeout: 6000 });
+  const line = await page.evaluate(() => {
+    const el = /** @type {HTMLElement} */ (document.querySelector('.chatter'));
+    const style = getComputedStyle(el);
+    const box = el.getBoundingClientRect();
+    return { text: el.textContent ?? '', speaker: el.dataset.speaker, colour: style.color, background: style.backgroundColor, left: el.style.left, top: el.style.top, bottom: box.bottom, middle: box.left + box.width / 2 };
+  });
+  const keeper = JSON.parse((await page.getAttribute('body', 'data-hotspots')) ?? '{}').innkeeper;
+  const lines = ['I wish I had some dwarven mead.', 'Another log on the fire, then.', 'Some odd sorts about at night, lately.', 'That Alchemist owes me for three bowls of stew.'];
+  report('chatter: an innkeeper line', lines.includes(line.text) && /innkeeper$/.test(line.speaker ?? ''), JSON.stringify(line));
+  report('chatter: over their head', Boolean(keeper) && line.bottom < keeper.y && Math.abs(line.middle - keeper.x) < 4, JSON.stringify({ line, keeper }));
+  report('chatter: pale, no box, on whole pixels', line.colour === 'rgb(243, 234, 210)' && line.background === 'rgba(0, 0, 0, 0)' && /^-?\d+px$/.test(line.left) && /^-?\d+px$/.test(line.top), JSON.stringify(line));
+  report('chatter: not written to the log', !(await logText(page)).includes(line.text));
+  await page.locator('#sceneWrap').screenshot({ path: 'dist/verify/chatter.png' });
+  // Gone after six seconds.
+  await page.waitForFunction(() => !document.querySelector('.chatter'), null, { timeout: 8000 }).catch(() => {});
+  report('chatter: gone after a few seconds', (await page.locator('.chatter').count()) === 0);
+});
+
 /** A made-up event with a roll that can't miss (D192), put into the content as the page loads it. */
 const DIE_EVENT = `
 content.events['verify-die'] = { id: 'verify-die', title: ['A die'], once: false, trigger: 'meter', needs: [], first: 'a', slides: {

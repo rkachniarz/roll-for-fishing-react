@@ -16,6 +16,8 @@
 //   otherwise  with `go`: a `trigger: tap` event a tap starts while that spot
 //           isn't known, so the hotspot is always there (the stairs before the
 //           room is the player's, 8.22)
+//   chatter what it says now and then, floating over its head: a file in
+//           content/chatter/ (8.23, D199; src/engine/chatter.js)
 //
 // With neither `event` nor `go` it is scenery: drawn, never tapped (the bar,
 // and the street's fence, silent since 8.21: only the bird on it does anything).
@@ -47,6 +49,7 @@ import { spotKnown } from './knowledge.js';
  * @property {string} [event]
  * @property {string} [go]
  * @property {string} [otherwise]  With `go`: the event a tap starts while that spot isn't known (8.22).
+ * @property {string} [chatter]  What it says now and then over its head, a file in content/chatter/ (8.23; chatter.js).
  * @property {boolean | string[]} [placeholder]
  */
 

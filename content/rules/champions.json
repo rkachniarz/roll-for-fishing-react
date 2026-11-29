@@ -9,6 +9,7 @@
   "classes": [
     {
       "id": "witch",
+      "chatter": "champion-witch",
       "name": "Witch",
       "aura": "#a050ff",
       "spellCasts": { "min": 15, "max": 20 },
@@ -35,12 +36,14 @@
     },
     {
       "id": "knight",
+      "chatter": "champion-knight",
       "name": "Knight",
       "aura": "#d8dce8",
       "effects": [{ "value": "fishAdvantageChance", "add": 50 }]
     },
     {
       "id": "shaman",
+      "chatter": "champion-shaman",
       "name": "Shaman",
       "aura": "#40c8e0",
       "note": "calls up wild weather",
@@ -60,6 +63,7 @@
     },
     {
       "id": "rogue",
+      "chatter": "champion-rogue",
       "name": "Rogue",
       "aura": "#505868",
       "note": "steals what you find, and slips away after every cast",
@@ -69,6 +73,7 @@
     },
     {
       "id": "cleric",
+      "chatter": "champion-cleric",
       "name": "Cleric",
       "aura": "#f0d860",
       "effects": [{ "value": "fishResistance", "add": 3 }]

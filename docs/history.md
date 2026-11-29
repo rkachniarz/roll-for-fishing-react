@@ -419,6 +419,24 @@ How it works is D96.
   (`npm run verify sewers`) takes the offer from the bench, sees the painting, taps the Guild's man and climbs the
   ladder to town; the sewers' painting joins the frees-every-frame check. Two old tests moved with the content: 81
   fish outside the rift, and the sewers' one endangered kind.
+- **8.23** Chatter (2026-11-29, D199). **A new kind of content,** `content/chatter/` (`schemas/chatter.schema.json`):
+  one file per speaker, a list of lines, each with an id, its text and optional `needs` in the event words, read
+  once by `npm run content`, which checks that every `chatter` named exists, the line ids are unique, and warns of a
+  file nobody says; placeholder lines are listed one by one in `docs/placeholders.md`. **Speakers** name their file:
+  a hotspot's `chatter` (`schemas/location.schema.json`: the bird, the thief on the street and the Guild's man in the
+  sewers, both `guild-man`, and the innkeeper) and a class fish's class's (`schemas/champions.schema.json`, five
+  `champion-*` files). **`src/engine/chatter.js`:** `speakersHere` (the hotspots the page's view draws, passed in, as
+  only the page knows which view is up, over their heads; the class fish at the spot over their aura; none while
+  diving), `linesNow` and `pickLine` (by the needs, never the last line twice running while there is another),
+  `seeSpeakers` (a clock per speaker keyed by location, spot and speaker, staggered over the minute on arrival) and
+  `tickChatter` (once a minute, six seconds a line, a clock left behind restarted from now). **`src/ui/chatter.js`**
+  draws the lines as page elements in the scene's frame, touched only when a line comes or goes, the speakers
+  change, or the page is resized; `src/main.js` keeps the clocks, ticks them each frame with the `scenery` stream,
+  and clears them on the title screen. Content: the owner's four lines and 24 placeholder lines (CR-13). Tests in
+  `test/chatter.test.js` (the owner's lines by their needs, every speaker marked, the pick, the speakers in a view,
+  the clocks, a speaker with nothing to say); a browser check (`npm run verify chatter`) goes down to the inn and
+  waits for the innkeeper's line: over their head, `#f3ead2` with no box, on whole pixels, gone after six seconds,
+  never in the log.
 - **8.22** The owner's answers on 8.18 and 8.21 (2026-11-29, D197). Three new event words (`docs/events.md`,
   `tools/event-text.mjs`): **`needs: caught epic 1`**, fish caught of exactly a rarity, read from a new
   `book.rarities` (rarity -> how many caught), counted in `catchFish` and moved along when the Bender bends a fish;

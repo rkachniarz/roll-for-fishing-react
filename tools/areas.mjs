@@ -55,8 +55,8 @@ export const AREAS = [
   },
   {
     name: 'Places, events and the town',
-    about: 'Locations and spots, the map, events and their words, the town and its people.',
-    files: ['src/engine/events.js', 'src/engine/hotspots.js', 'tools/event-text.mjs', 'src/ui/event-words.js', 'src/ui/map.js', 'tools/map.py', 'content/events/', 'content/locations/', 'schemas/location.schema.json'],
+    about: 'Locations and spots, the map, events and their words, the town and its people, their chatter.',
+    files: ['src/engine/events.js', 'src/engine/hotspots.js', 'src/engine/chatter.js', 'content/chatter/', 'schemas/chatter.schema.json', 'tools/event-text.mjs', 'src/ui/event-words.js', 'src/ui/map.js', 'tools/map.py', 'content/events/', 'content/locations/', 'schemas/location.schema.json'],
   },
   {
     name: 'People: faces and names',

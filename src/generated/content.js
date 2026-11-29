@@ -10688,6 +10688,7 @@ export const content = {
               "shape": "figure",
               "colour": "#3a3440",
               "event": "guild-rats",
+              "chatter": "guild-man",
               "placeholder": true,
               "needs": []
             }
@@ -10738,6 +10739,7 @@ export const content = {
             }
           ],
           "event": "the-bird",
+          "chatter": "bird",
           "placeholder": true
         },
         {
@@ -10786,6 +10788,7 @@ export const content = {
             }
           ],
           "event": "guild-offer",
+          "chatter": "guild-man",
           "placeholder": true
         }
       ],
@@ -10854,6 +10857,7 @@ export const content = {
               "colour": "#7a5a3a",
               "person": "innkeeper",
               "event": "the-inn",
+              "chatter": "innkeeper",
               "placeholder": true,
               "needs": []
             },
@@ -15527,6 +15531,344 @@ export const content = {
       "role": "person.scrap-dealer.role"
     }
   },
+  "chatter": {
+    "bird": {
+      "id": "bird",
+      "lines": [
+        {
+          "id": "customer",
+          "text": "chatter.bird.lines.customer.text",
+          "needs": [
+            {
+              "kind": "no-flag",
+              "name": "bird-back"
+            }
+          ]
+        },
+        {
+          "id": "delivery",
+          "text": "chatter.bird.lines.delivery.text",
+          "needs": [
+            {
+              "kind": "flag",
+              "name": "bird-back"
+            }
+          ],
+          "placeholder": true
+        },
+        {
+          "id": "valued",
+          "text": "chatter.bird.lines.valued.text",
+          "needs": [
+            {
+              "kind": "no-flag",
+              "name": "bird-back"
+            },
+            {
+              "kind": "count",
+              "name": "bird-orders",
+              "min": 1,
+              "max": null
+            }
+          ],
+          "placeholder": true
+        },
+        {
+          "id": "in-progress",
+          "text": "chatter.bird.lines.in-progress.text",
+          "needs": [
+            {
+              "kind": "no-flag",
+              "name": "bird-back"
+            },
+            {
+              "kind": "count",
+              "name": "bird-epic",
+              "min": 1,
+              "max": null
+            }
+          ],
+          "placeholder": true
+        }
+      ]
+    },
+    "champion-cleric": {
+      "id": "champion-cleric",
+      "placeholder": true,
+      "lines": [
+        {
+          "id": "blessings",
+          "text": "chatter.champion-cleric.lines.blessings.text",
+          "needs": []
+        },
+        {
+          "id": "dawn",
+          "text": "chatter.champion-cleric.lines.dawn.text",
+          "needs": [
+            {
+              "kind": "time",
+              "part": "dawn"
+            }
+          ]
+        },
+        {
+          "id": "mercy",
+          "text": "chatter.champion-cleric.lines.mercy.text",
+          "needs": []
+        }
+      ]
+    },
+    "champion-knight": {
+      "id": "champion-knight",
+      "placeholder": true,
+      "lines": [
+        {
+          "id": "have-at-thee",
+          "text": "chatter.champion-knight.lines.have-at-thee.text",
+          "needs": []
+        },
+        {
+          "id": "for-the-shoal",
+          "text": "chatter.champion-knight.lines.for-the-shoal.text",
+          "needs": []
+        },
+        {
+          "id": "cold-steel",
+          "text": "chatter.champion-knight.lines.cold-steel.text",
+          "needs": [
+            {
+              "kind": "season",
+              "id": "winter"
+            }
+          ]
+        }
+      ]
+    },
+    "champion-rogue": {
+      "id": "champion-rogue",
+      "placeholder": true,
+      "lines": [
+        {
+          "id": "catch-me",
+          "text": "chatter.champion-rogue.lines.catch-me.text",
+          "needs": []
+        },
+        {
+          "id": "bucket",
+          "text": "chatter.champion-rogue.lines.bucket.text",
+          "needs": [
+            {
+              "kind": "fish",
+              "species": null,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "id": "dark",
+          "text": "chatter.champion-rogue.lines.dark.text",
+          "needs": [
+            {
+              "kind": "time",
+              "part": "night"
+            }
+          ]
+        }
+      ]
+    },
+    "champion-shaman": {
+      "id": "champion-shaman",
+      "placeholder": true,
+      "lines": [
+        {
+          "id": "sky-listens",
+          "text": "chatter.champion-shaman.lines.sky-listens.text",
+          "needs": []
+        },
+        {
+          "id": "wind",
+          "text": "chatter.champion-shaman.lines.wind.text",
+          "needs": [
+            {
+              "kind": "weather",
+              "level": "wind",
+              "min": 3,
+              "max": null
+            }
+          ]
+        },
+        {
+          "id": "rain",
+          "text": "chatter.champion-shaman.lines.rain.text",
+          "needs": [
+            {
+              "kind": "weather",
+              "level": "precipitation",
+              "min": 2,
+              "max": null
+            }
+          ]
+        }
+      ]
+    },
+    "champion-witch": {
+      "id": "champion-witch",
+      "placeholder": true,
+      "lines": [
+        {
+          "id": "bubble",
+          "text": "chatter.champion-witch.lines.bubble.text",
+          "needs": []
+        },
+        {
+          "id": "moon",
+          "text": "chatter.champion-witch.lines.moon.text",
+          "needs": [
+            {
+              "kind": "time",
+              "part": "night"
+            }
+          ]
+        },
+        {
+          "id": "frogs",
+          "text": "chatter.champion-witch.lines.frogs.text",
+          "needs": [
+            {
+              "kind": "fish",
+              "species": null,
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    "guild-man": {
+      "id": "guild-man",
+      "lines": [
+        {
+          "id": "a-moment",
+          "text": "chatter.guild-man.lines.a-moment.text",
+          "needs": [
+            {
+              "kind": "location",
+              "id": "town"
+            },
+            {
+              "kind": "count",
+              "name": "guild-trips",
+              "min": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "id": "rats-returned",
+          "text": "chatter.guild-man.lines.rats-returned.text",
+          "needs": [
+            {
+              "kind": "location",
+              "id": "town"
+            },
+            {
+              "kind": "count",
+              "name": "guild-trips",
+              "min": 1,
+              "max": null
+            }
+          ]
+        },
+        {
+          "id": "not-nineteen",
+          "text": "chatter.guild-man.lines.not-nineteen.text",
+          "needs": [
+            {
+              "kind": "location",
+              "id": "sewers"
+            },
+            {
+              "kind": "flag",
+              "name": "guild-order"
+            }
+          ],
+          "placeholder": true
+        },
+        {
+          "id": "ladder",
+          "text": "chatter.guild-man.lines.ladder.text",
+          "needs": [
+            {
+              "kind": "location",
+              "id": "sewers"
+            },
+            {
+              "kind": "no-flag",
+              "name": "guild-order"
+            }
+          ],
+          "placeholder": true
+        },
+        {
+          "id": "remembers",
+          "text": "chatter.guild-man.lines.remembers.text",
+          "needs": [
+            {
+              "kind": "location",
+              "id": "sewers"
+            },
+            {
+              "kind": "flag",
+              "name": "guild-paid"
+            }
+          ],
+          "placeholder": true
+        }
+      ]
+    },
+    "innkeeper": {
+      "id": "innkeeper",
+      "lines": [
+        {
+          "id": "dwarven-mead",
+          "text": "chatter.innkeeper.lines.dwarven-mead.text",
+          "needs": []
+        },
+        {
+          "id": "late",
+          "text": "chatter.innkeeper.lines.late.text",
+          "needs": [
+            {
+              "kind": "time",
+              "part": "night"
+            }
+          ],
+          "placeholder": true
+        },
+        {
+          "id": "alchemist-owes",
+          "text": "chatter.innkeeper.lines.alchemist-owes.text",
+          "needs": [
+            {
+              "kind": "flag",
+              "name": "knows-alchemist"
+            }
+          ],
+          "placeholder": true
+        },
+        {
+          "id": "shade",
+          "text": "chatter.innkeeper.lines.shade.text",
+          "needs": [
+            {
+              "kind": "flag",
+              "name": "guild-trust"
+            }
+          ],
+          "placeholder": true
+        }
+      ]
+    }
+  },
   "rules": {
     "champions": {
       "id": "champions",
@@ -15538,6 +15880,7 @@ export const content = {
       "classes": [
         {
           "id": "witch",
+          "chatter": "champion-witch",
           "name": "rules.champions.classes.witch.name",
           "aura": "#a050ff",
           "spellCasts": {
@@ -15583,6 +15926,7 @@ export const content = {
         },
         {
           "id": "knight",
+          "chatter": "champion-knight",
           "name": "rules.champions.classes.knight.name",
           "aura": "#d8dce8",
           "effects": [
@@ -15594,6 +15938,7 @@ export const content = {
         },
         {
           "id": "shaman",
+          "chatter": "champion-shaman",
           "name": "rules.champions.classes.shaman.name",
           "aura": "#40c8e0",
           "note": "rules.champions.classes.shaman.note",
@@ -15646,6 +15991,7 @@ export const content = {
         },
         {
           "id": "rogue",
+          "chatter": "champion-rogue",
           "name": "rules.champions.classes.rogue.name",
           "aura": "#505868",
           "note": "rules.champions.classes.rogue.note",
@@ -15660,6 +16006,7 @@ export const content = {
         },
         {
           "id": "cleric",
+          "chatter": "champion-cleric",
           "name": "rules.champions.classes.cleric.name",
           "aura": "#f0d860",
           "effects": [
@@ -21369,6 +21716,34 @@ export const strings = {
     "person.junk-collector.role": "Ragpicker",
     "person.scholar.role": "Scholar",
     "person.scrap-dealer.role": "Tinker",
+    "chatter.bird.lines.customer.text": "CUSTOMER! APPROACH ME!",
+    "chatter.bird.lines.delivery.text": "DELIVERY! COLLECT YOUR MERCHANDISE!",
+    "chatter.bird.lines.valued.text": "VALUED CUSTOMER! MATERIALS REQUIRED!",
+    "chatter.bird.lines.in-progress.text": "ORDER IN PROGRESS. TICK. TICK.",
+    "chatter.champion-cleric.lines.blessings.text": "Blessings upon the shoal.",
+    "chatter.champion-cleric.lines.dawn.text": "The water is holy at dawn.",
+    "chatter.champion-cleric.lines.mercy.text": "Have mercy, angler.",
+    "chatter.champion-knight.lines.have-at-thee.text": "Have at thee, angler!",
+    "chatter.champion-knight.lines.for-the-shoal.text": "For the shoal!",
+    "chatter.champion-knight.lines.cold-steel.text": "Cold water, cold steel.",
+    "chatter.champion-rogue.lines.catch-me.text": "You'll never catch me.",
+    "chatter.champion-rogue.lines.bucket.text": "Nice bucket. Be a shame if...",
+    "chatter.champion-rogue.lines.dark.text": "Darkness suits me.",
+    "chatter.champion-shaman.lines.sky-listens.text": "The sky listens to me.",
+    "chatter.champion-shaman.lines.wind.text": "Hear that wind? I called it.",
+    "chatter.champion-shaman.lines.rain.text": "Rain, as I asked.",
+    "chatter.champion-witch.lines.bubble.text": "Bubble, bubble, little angler.",
+    "chatter.champion-witch.lines.moon.text": "The night water is mine.",
+    "chatter.champion-witch.lines.frogs.text": "One more cast and you're a frog.",
+    "chatter.guild-man.lines.a-moment.text": "A moment of your time.",
+    "chatter.guild-man.lines.rats-returned.text": "The rat problem has returned.",
+    "chatter.guild-man.lines.not-nineteen.text": "Twenty ratfish. Not nineteen.",
+    "chatter.guild-man.lines.ladder.text": "The ladder's not going anywhere.",
+    "chatter.guild-man.lines.remembers.text": "The Guild remembers.",
+    "chatter.innkeeper.lines.dwarven-mead.text": "I wish I had some dwarven mead.",
+    "chatter.innkeeper.lines.late.text": "Another log on the fire, then.",
+    "chatter.innkeeper.lines.alchemist-owes.text": "That Alchemist owes me for three bowls of stew.",
+    "chatter.innkeeper.lines.shade.text": "Some odd sorts about at night, lately.",
     "rules.champions.classes.witch.name": "Witch",
     "rules.champions.classes.knight.name": "Knight",
     "rules.champions.classes.shaman.name": "Shaman",
@@ -21694,6 +22069,30 @@ export const placeholderKeys = [
   "buff.singed-hat.name",
   "buff.snap-elixir.name",
   "buff.veil-elixir.name",
+  "chatter.bird.lines.delivery.text",
+  "chatter.bird.lines.in-progress.text",
+  "chatter.bird.lines.valued.text",
+  "chatter.champion-cleric.lines.blessings.text",
+  "chatter.champion-cleric.lines.dawn.text",
+  "chatter.champion-cleric.lines.mercy.text",
+  "chatter.champion-knight.lines.cold-steel.text",
+  "chatter.champion-knight.lines.for-the-shoal.text",
+  "chatter.champion-knight.lines.have-at-thee.text",
+  "chatter.champion-rogue.lines.bucket.text",
+  "chatter.champion-rogue.lines.catch-me.text",
+  "chatter.champion-rogue.lines.dark.text",
+  "chatter.champion-shaman.lines.rain.text",
+  "chatter.champion-shaman.lines.sky-listens.text",
+  "chatter.champion-shaman.lines.wind.text",
+  "chatter.champion-witch.lines.bubble.text",
+  "chatter.champion-witch.lines.frogs.text",
+  "chatter.champion-witch.lines.moon.text",
+  "chatter.guild-man.lines.ladder.text",
+  "chatter.guild-man.lines.not-nineteen.text",
+  "chatter.guild-man.lines.remembers.text",
+  "chatter.innkeeper.lines.alchemist-owes.text",
+  "chatter.innkeeper.lines.late.text",
+  "chatter.innkeeper.lines.shade.text",
   "event.alchemist.pebbles.0",
   "event.alchemist.pebbles.text",
   "event.alchemist.start.0",

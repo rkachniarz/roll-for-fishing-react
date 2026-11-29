@@ -13,7 +13,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 
 **Files:** `content/rules/new-game.json`, `schemas/common.schema.json`, `schemas/game-values.schema.json`, `schemas/new-game.schema.json`, `src/dice.js`, `src/engine/schedule.js`, `src/engine/state.js`, `src/engine/values.js`, `src/rng.js`, `src/save.js`, `src/settings.js`.
 
-**Tests:** `test/abilities.test.js`, `test/audio.test.js`, `test/buffbar.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/clouds.test.js`, `test/content.test.js`, `test/dice.test.js`, `test/effects.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/moon.test.js`, `test/people.test.js`, `test/perks.test.js`, `test/rng.test.js`, `test/sky.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
+**Tests:** `test/abilities.test.js`, `test/audio.test.js`, `test/buffbar.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/clouds.test.js`, `test/content.test.js`, `test/dice.test.js`, `test/effects.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/moon.test.js`, `test/people.test.js`, `test/perks.test.js`, `test/rng.test.js`, `test/sky.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
 
 **Requirements** (`docs/spec.md`): R1, R2.2, R2.3, R2.4, R3.1, R3.3, R3.4, R3.5, R3.6, R4.2, R5.1, R5.2, R5.3, R6.1, R6.6, R8.5, R8.6, R9.1, R10, R10.8, R11.1, R11.8, R12, R13.1, R14, R15.5, R17.3, R17.5, R17.6, R18.2, R19.1, R19.2, R19.4, R19.5, R20.3.
 
@@ -101,7 +101,7 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 
 **Files:** `content/fish/`, `content/features/`, `content/tables/`, `content/rules/depth.json`, `content/rules/fight-styles.json`, `content/rules/fish-preferences.json`, `content/rules/size-bands.json`, `content/rules/weight.json`, `schemas/depth.schema.json`, `schemas/feature.schema.json`, `schemas/fight-styles.schema.json`, `schemas/fish-preferences.schema.json`, `schemas/fish.schema.json`, `schemas/size-bands.schema.json`, `schemas/table.schema.json`, `schemas/weight.schema.json`, `src/engine/cast.js`, `src/engine/features.js`, `src/engine/fish.js`, `src/engine/game.js`, `src/engine/tables.js`.
 
-**Tests:** `test/abilities.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/moon.test.js`, `test/perks.test.js`, `test/town.test.js`.
+**Tests:** `test/abilities.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/moon.test.js`, `test/perks.test.js`, `test/town.test.js`.
 
 **Requirements** (`docs/spec.md`): R1.5, R2, R2.3, R2.4, R3, R3.1, R3.2, R3.3, R3.4, R3.5, R3.6, R4.1, R4.2, R4.5, R5.1, R5.2, R8.10, R10.8, R11.4, R11.8, R12, R12.7, R14, R14.3, R15.2, R17.1, R19.1, R19.2, R19.3, R19.4, R19.5, R20.3, R21.1.
 
@@ -203,7 +203,7 @@ A spot's pool of fish, its turns with the time, spawning, predators, shoals, cla
 
 **Files:** `content/rules/champions.json`, `content/rules/conservation.json`, `content/rules/plants.json`, `content/rules/pool.json`, `content/rules/spawning.json`, `content/rules/tank.json`, `schemas/champions.schema.json`, `schemas/conservation.schema.json`, `schemas/plants.schema.json`, `schemas/pool.schema.json`, `schemas/spawning.schema.json`, `schemas/tank.schema.json`, `src/engine/champions.js`, `src/engine/dive.js`, `src/engine/pool.js`, `src/engine/spawning.js`, `src/scene/deep.js`, `src/scene/fish-art.js`, `src/scene/fish-shapes.js`, `src/scene/swim.js`, `src/scene/views.js`.
 
-**Tests:** `test/abilities.test.js`, `test/champions.test.js`, `test/fish-art.test.js`, `test/gear.test.js`, `test/moon.test.js`, `test/town.test.js`.
+**Tests:** `test/abilities.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/fish-art.test.js`, `test/gear.test.js`, `test/moon.test.js`, `test/town.test.js`.
 
 **Requirements** (`docs/spec.md`): R3.6, R4.5, R7.3, R17.1, R17.5, R20.1, R20.3.
 
@@ -263,6 +263,7 @@ A spot's pool of fish, its turns with the time, spawning, predators, shoals, cla
 - D159 A picture under the water per painted spot
 - D168 The moon counts for the fish, in all four ways the owner asked for
 - D194 Hotspots: point and click inside a view _(refined by D196)_
+- D199 Chatter
 
 ## Time, weather and the water
 
@@ -512,11 +513,11 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 
 ## Places, events and the town
 
-Locations and spots, the map, events and their words, the town and its people.
+Locations and spots, the map, events and their words, the town and its people, their chatter.
 
-**Files:** `content/events/`, `content/locations/`, `schemas/location.schema.json`, `src/engine/events.js`, `src/engine/hotspots.js`, `src/ui/event-words.js`, `src/ui/map.js`, `tools/event-text.mjs`, `tools/map.py`.
+**Files:** `content/chatter/`, `content/events/`, `content/locations/`, `schemas/chatter.schema.json`, `schemas/location.schema.json`, `src/engine/chatter.js`, `src/engine/events.js`, `src/engine/hotspots.js`, `src/ui/event-words.js`, `src/ui/map.js`, `tools/event-text.mjs`, `tools/map.py`.
 
-**Tests:** `test/events.test.js`, `test/game.test.js`, `test/town.test.js`.
+**Tests:** `test/chatter.test.js`, `test/events.test.js`, `test/game.test.js`, `test/town.test.js`.
 
 **Requirements** (`docs/spec.md`): R2.8, R3.1, R3.4, R4.2, R4.5, R6.7, R8.10, R10, R10.2, R10.7, R10.8, R11.1, R11.2, R11.8, R12, R14, R15.2, R17.1, R17.2, R17.3, R17.4, R17.6, R18.2, R19.1.
 
@@ -535,6 +536,7 @@ Locations and spots, the map, events and their words, the town and its people.
 
 **Traps** (each file's `Trap:` lines; the file has the detail):
 
+- `src/engine/chatter.js`: The clocks are kept by the speakers' keys, which carry where the player is: a speaker in a
 - `src/engine/events.js`: Unit tests, the sim and `tools/verify.mjs` take an event's *last* choice, since a first choice may be a trip to town; a new game opens with the welcome, which the checks pass with `passWelcome`.
 - `src/engine/hotspots.js`: A later hotspot is drawn over an earlier one and is tapped first (`hotspotAt` looks from the end of the list): put what sits on something after it (8.18's bird after the fence).
 - `src/ui/map.js`: A spot without `map` (a town's, for the whole town) can't be gone to from the map; a test wants every spot placed.
@@ -542,7 +544,9 @@ Locations and spots, the map, events and their words, the town and its people.
 
 **Decisions:**
 
+- D4 Seeded randomness, one stream per consumer
 - D5 The dice stay named functions:
+- D7 The engine is pure
 - D10 Phone and desktop are both first-class _(refined by D93 and D98)_
 - D40 How surface features behave _(refined by D62 and D102)_
 - D42 Game content is data, not code _(refined by D56)_
@@ -561,6 +565,7 @@ Locations and spots, the map, events and their words, the town and its people.
 - D104 Rift fish: the reverse of the grounded list _(refined by D106)_
 - D105 Creative work never blocks development
 - D112 Junk and stuff
+- D114 Champions: class fish
 - D115 The pond trial is the reedy shore's scene, as a trial _(refined by D116 and D117)_
 - D117 The reedy shore painted
 - D123 The night, the town and the stew _(refined by D130)_
@@ -581,6 +586,7 @@ Locations and spots, the map, events and their words, the town and its people.
 - D194 Hotspots: point and click inside a view _(refined by D196)_
 - D195 The owner's answers on 8.17's events and goblin gear _(refined by D196)_
 - D196 The owner's answers on 8.19
+- D199 Chatter
 
 ## People: faces and names
 
@@ -752,6 +758,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D194 Hotspots: point and click inside a view _(refined by D196)_
 - D195 The owner's answers on 8.17's events and goblin gear _(refined by D196)_
 - D196 The owner's answers on 8.19
+- D199 Chatter
 
 ## Tools, checks and publishing
 
@@ -836,3 +843,4 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D192 An event's choice may roll a die _(refined by D195)_
 - D193 Goblin gear rolls as the line goes out _(refined by D195)_
 - D194 Hotspots: point and click inside a view _(refined by D196)_
+- D199 Chatter

@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/chatter.schema.json",
+  "id": "champion-cleric",
+  "placeholder": true,
+  "lines": [
+    { "id": "blessings", "text": "Blessings upon the shoal." },
+    { "id": "dawn", "text": "The water is holy at dawn.", "needs": ["time dawn"] },
+    { "id": "mercy", "text": "Have mercy, angler." }
+  ]
+}

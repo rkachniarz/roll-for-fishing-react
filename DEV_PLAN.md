@@ -32,7 +32,9 @@ sending the player back where they came from; then 8.22, the owner's answers on 
 after the first epic fish, its order counting up and handed in with one choice (a new word, `tally`), orders of 3,
 5 and 8, the bog's win by class, and the inn's stairs always there; then 8.20, the Guild comes calling (D198): a man in
 the shade outside the inn at night, a sack over the head, the City's sewers with a ladder back up, 20 Sewer Ratfish
-for a Guild token, and his returns at most twice a year (a new timer form, `next half-year`). Beyond it, the open tasks below and the
+for a Guild token, and his returns at most twice a year (a new timer form, `next half-year`); then 8.23, chatter (D199): short lines
+floating over the bird, the Guild's man, the innkeeper and the class fish, once a minute each, from
+`content/chatter/`. Beyond it, the open tasks below and the
 ideas under [From our talks](#from-our-talks-not-yet-planned) are the owner's to pick from. Claude's guesses are on
 [docs/REVIEW.md](docs/REVIEW.md).
 
@@ -208,7 +210,7 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
     The bog waits for the town to open, as built.
   - The d6's flair on a 6: as built.
   - **The inn's stairs are always there;** tapped before the room is the player's, they say it isn't theirs yet.
-- [ ] **8.23** Chatter (the owner, 2026-11-29; `docs/ideas.md`, "Chatter"): short lines floating above people and
+- [x] **8.23** Chatter (the owner, 2026-11-29; `docs/ideas.md`, "Chatter"): short lines floating above people and
   class fish in the scene, apart from 8.16's dialogue question. *The owner's answers (2026-11-29):*
   - **Content:** each speaker has a list of lines, each with optional `needs:` (flags and the rest, as events have);
     only lines whose needs are met can be picked.
@@ -222,6 +224,8 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
   - **Look:** floating text, no box, one pale colour for every speaker with a dark outline so it reads over the
     scene; whole pixels. Not written to the log.
   - Which line is picked is cosmetic: the `scenery` stream, not `events` (D4).
+  *Built 2026-11-29 (D199, history.md): one file per speaker in `content/chatter/`, named by a hotspot's or a class
+  fish's `chatter`; the lines are page elements over the scene, in the dice's ivory with a dark outline.*
 - [ ] **8.24** Will the tech stack keep up? (the owner, 2026-11-29). An investigation, a written finding, no code:
   taking `docs/ideas.md` into account (the world sim, dialogue, the town and its people, many more events and
   items), will PixiJS for the scene, plain DOM for the UI, no framework and no build step to run it keep up? Where it
@@ -322,6 +326,9 @@ the owner or a place in a phase.
   well in motion (a screenshot can't show it). A manoeuvre running out after `fightMs` (D141) has never been felt
   in play. The long presses on touch since the code review's batch C (a bucket fish's menu once per press, with no
   tooltip over it; a buff cancelled only by the 1200 ms hold) have never been tried on a real phone.
+- **Chatter (8.23):** only the innkeeper's line has been seen in a browser; the bird's, the Guild's man's (street
+  and sewers) and the class fish's over their aura are tested in node only. Where a class fish's line sits while
+  the fish glides to a new place (the line goes where it is headed) has never been looked at.
 - **Faces:** a face has only been seen in screenshots and on the art sheet, never on the owner's phone; the creator's
   sticky face over a scrolled parts list has only been seen in headless Chromium. The scrap dealer and the junk
   collector have faces but no events to show them in yet (8.3, 8.12). The player's people changes nothing in play
@@ -479,7 +486,9 @@ placeholder, it's added here.
   orders (8.3, 8.6, 8.8, 8.12).
   *From Phase 10: Claude's events (`welcome`, `nightfall`, `innkeeper-first`, `the-inn`, `your-room`, `alchemist`,
   `swamp-ghost`, all `placeholder: true`) and the new log lines (`PLACEHOLDER_UI` in `src/strings.js`); the
-  innkeeper's first words are the owner's, edited.*
+  innkeeper's first words are the owner's, edited.* *From 8.23: the chatter's placeholder lines
+  (`content/chatter/`; `docs/placeholders.md` lists them): the bird's, the Guild's man's in the sewers, the
+  innkeeper's, and every line of the five class fish (`champion-*.json`).*
 - [ ] **CR-16** Stew buffs and potions (R19.4): every fish's stew buff was set by rule (D127), the potions' by the
   plants' rarity; the owner's own, fish by fish, where they matter. *Listed in `docs/placeholders.md`.*
 - [ ] **CR-17** Swimming fish drawn for swimming (R20.1): each fish its own side view, in its icon's colours, with a

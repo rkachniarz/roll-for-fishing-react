@@ -287,12 +287,44 @@ at the water can have its own `"hotspots"` too, drawn over its scene (the sewers
 | `event` | an event id | What a tap starts: an event with `trigger: tap`. |
 | `go` | a spot id | Where a tap walks to, a spot of the same location (the inn's door goes to the square, its stairs up to the room). Not shown while the player doesn't know of that spot, unless it has `otherwise`. |
 | `otherwise` | an event id | With `go`: what a tap starts while the player doesn't know of that spot, an event with `trigger: tap`; the hotspot is then always there (the inn's stairs say the room isn't the player's yet, `inn-stairs`, 8.22). |
+| `chatter` | a file in `content/chatter/` | What it says now and then over its head (below, 8.23). |
 | `placeholder` | `true` | Listed in `docs/placeholders.md` (D124). |
 
 With neither `event` nor `go`, a hotspot is scenery: drawn, never tapped (the inn's bar, the street's fence: only the
 bird on it does anything, 8.21). They are drawn in order, so
 a later one is drawn over an earlier one, and a tap takes the topmost: put what sits on something after it (the bird
 after the fence). On a desktop the pointer is a hand over one that can be tapped.
+
+## Chatter: lines over people's heads
+
+Short lines that float over a speaker in the scene now and then, apart from events (D199): no pop-up, no choices,
+never in the log. Each speaker's lines are a file in `content/chatter/`, named after its id, and a hotspot (above) or
+a class fish's class (`content/rules/champions.json`) says them by naming the file in its `"chatter"`. One file can
+be said in two places: the Guild's man on the street and in the sewers is `guild-man.json`, his lines told apart by
+`needs: location`. In `content/chatter/bird.json`:
+
+```json
+{
+  "$schema": "../../schemas/chatter.schema.json",
+  "id": "bird",
+  "lines": [
+    { "id": "customer", "text": "CUSTOMER! APPROACH ME!", "needs": ["no-flag bird-back"] },
+    { "id": "delivery", "text": "DELIVERY! COLLECT YOUR MERCHANDISE!", "needs": ["flag bird-back"], "placeholder": true }
+  ]
+}
+```
+
+| Key | | |
+|---|---|---|
+| `id` | required | Per line, lowercase-with-dashes, permanent (D44): the line's string key. |
+| `text` | required | The line, kept short: it floats on one line over the speaker. |
+| `needs` | a list | Said only while these are met, in the words above. Left out, always. |
+| `placeholder` | `true` | A placeholder line (D124), listed in `docs/placeholders.md`; on the whole file, every line. |
+
+Each speaker speaks once a minute, the first time a moment after the player arrives, the speakers in a view spread
+over the minute; a line stays six seconds. Which line is a draw among those whose needs are met, never the one said
+last while there is another; with none met, the speaker says nothing that minute. `npm run content` warns about a
+file nobody says.
 
 ## What starts an event
 

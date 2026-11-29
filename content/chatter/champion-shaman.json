@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/chatter.schema.json",
+  "id": "champion-shaman",
+  "placeholder": true,
+  "lines": [
+    { "id": "sky-listens", "text": "The sky listens to me." },
+    { "id": "wind", "text": "Hear that wind? I called it.", "needs": ["wind 3+"] },
+    { "id": "rain", "text": "Rain, as I asked.", "needs": ["precipitation 2+"] }
+  ]
+}

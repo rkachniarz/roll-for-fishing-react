@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/chatter.schema.json",
+  "id": "champion-rogue",
+  "placeholder": true,
+  "lines": [
+    { "id": "catch-me", "text": "You'll never catch me." },
+    { "id": "bucket", "text": "Nice bucket. Be a shame if...", "needs": ["fish 1"] },
+    { "id": "dark", "text": "Darkness suits me.", "needs": ["time night"] }
+  ]
+}
