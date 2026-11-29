@@ -29,33 +29,19 @@ Newest first.
 
 ## The owner's answers on 8.19 (2026-11-29, 8.21, D196)
 
-- **The d6 gets the natural 20's flair on a 6,** its top face. Or keep the flair for the d20 alone?
 - **The d6 is a sharp cube with round pips,** in the desk die's ivory, a face 22 pixels across (a little smaller
   than the d20, as on a table). SuperRollies rounds its corners; here they stay sharp to read at this size. Fine?
-- **The stairs stand just right of the door,** steps rising to the right, and the hearth moved right to make room.
-  They show only once the player knows of their room (the innkeeper's first greeting tells them), as the map would.
 - **With nowhere to go back to,** a player in a place that hides goes to the town's first spot (the square) if the
   town is open, else to where a new game starts (the reedy shore). An old save starts with nowhere to go back to.
 - **The log line:** "The place is gone; you go back to the square." (placeholder).
 
 ## The bird, the prisoner, the bog (2026-11-29, 8.18)
 
-- **The bird first comes at level 4** (100 XP, a few days of fishing), on the next arrival at the town square. Is
-  that the right moment, or should it be something else (a number of casts, the first epic fish)?
 - **Its pop-ups come only at the square,** where the fence is, not on walking into the inn. All right?
-- **The tally counts down** ("Still wanted: 1 epic fish and 2 elven cogwheels") rather than "2 of 3". Which reads
-  better?
-- **Hand-ins go one at a time,** a choice per fish or cogwheel. Fine, or a "hand over all I have"?
-- **Later orders:** 4 of each the second time, 5 from the third on, never more. A year is counted from taking the
-  bag. Bags: the first from six pieces, the second favours two rare ones, from the third on two epic ones.
 - **The ten goblin pieces' numbers** (`content/items/goblin-*.json`): which faces do what, which dice, and the fixed
   downsides. Picked by Claude to keep two pieces from rolling alike, roughly in line with the ash and dwarven rods.
   The singed hat (`content/buffs/singed-hat.json`) is −2 warmth for 10 casts.
 - **The elven cogwheel's weight** at the reedy shore: 8, about one white find in twelve there.
-- **Anyone may stand their ground in the bog,** the Rogue and the Wizard too, since every slide needs a choice with no
-  requirement; they have their own ways out besides. And the Fighter who wins stays in the swamp.
-- **The bog waits for the town to be open** (the first nightfall), since its ways out go to town. Nightfall now sets
-  the flag `town-open` for it.
 - **The prisoner's pouch comes d6+2 casts after keeping quiet,** on the next cast at the reedy shore after that.
 - **Flag names for later tasks:** `guard-rep` (a counter) and `bounty-board` for the guards, `guild-path` and
   `guild-trust` for the Guild (8.20 waits for `guild-trust`).

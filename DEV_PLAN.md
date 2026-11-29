@@ -173,6 +173,18 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
   - **A place that hides boots the player to the previous location** (where they came from), or the town's default
     spot if there is none, not to the location's first spot; the fence is no longer a place, so the log line names
     no fence.
+- [ ] **8.22** The owner's answers on 8.18 and 8.21 (2026-11-29):
+  - **The bird first comes after the player's first epic fish** (it "detects a potential customer"), not at level 4,
+    on the next arrival at the square.
+  - **The tally counts up:** "2 of 3 epic fish".
+  - **One hand-in choice that gives everything still wanted,** worded so it can't sound like giving more than the
+    order needs ("Hand over what the bird still wants", or the like), taking only up to what is missing.
+  - **Later orders grow in bigger steps:** 3, then 5, then 8 of each (Claude picks how it goes on after 8, if at all).
+  - **The bog: "Stand your ground" isn't a fight,** and anyone may pick it; winning reads by class: a Fighter scares
+    them off, a Rogue shows them who's boss, a Wizard overwhelms them with intelligence and they run away babbling.
+    The bog waits for the town to open, as built.
+  - The d6's flair on a 6: as built.
+  - **The inn's stairs are always there;** tapped before the room is the player's, they say it isn't theirs yet.
 
 ## Phase 9: Balance and finish
 
