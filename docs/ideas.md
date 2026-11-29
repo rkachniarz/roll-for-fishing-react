@@ -74,12 +74,27 @@ problem solved. Then they see the player.
 
 **Once per game.**
 
+### The Guild comes calling (the sewers)
+
+Once the player has the Guild's trust (the pouch from the reeds), a man waits **outside the inn, in the shade, at
+night**: a hotspot on the street, there only after dark. Tapped, he speaks low: "The Thieves' Guild has need of your
+services. Will you come with me?"
+
+- **Yes:** a burlap sack goes over the player's head, and they wake in the **City's sewers**, a new location. The
+  Guild's quest: fish up 20 **Sewer Ratfish**, a fish found only there. "Deal with the rats for us. Anything else you
+  pull out is yours to keep."
+- **Ignore him:** he waits a d4 of days, then is gone; some nights later he is back in the shade with the same offer.
+
+The sewers hold far more of the white items the townsfolk need than any spot on the lake. **The only way in is with
+the Guild** (another night, another sack); a ladder leads back up to town. The Sewer Ratfish is common there and
+found nowhere else. For the 20, the Guild gives a **Guild item** of its own, once.
+
 ### Legendary fish (the owner, 2026-11-29)
 
 Not a rarer kind of epic: each legendary fish is one of a kind, with its own events or rules for catching it. Some
 give a perk when eaten, others are objectives. All of them are intelligent, like the class fish.
 
-**Still open:** the sewers as a location (fish, items, how the player gets there); the goblin pieces themselves.
+**Still open:** the goblin pieces themselves.
 
 ## The world sim, group by group (2026-11-26)
 

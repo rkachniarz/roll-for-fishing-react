@@ -124,9 +124,10 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
     timer cleared on leaving the spot.
 - [ ] **8.18** The bird, the prisoner and the bog as placeholder events, once 8.17 is in, with the elven cogwheel (a
   white item, uncommon, at the reedy shore) and six or more placeholder goblin poles and trinkets. The guards'
-  bounty board and the Guild's sewers (`docs/ideas.md`) come after, as tasks of their own. The bird sits on the fence
+  bounty board (`docs/ideas.md`) comes after as a task of its own; the sewers are 8.20. The bird sits on the fence
   as a hotspot (8.19); its arrival is a short pop-up on the player's next arrival in town ("A mechanical bird sits on
-  the fence, ticking."), with no animation: it is simply there.
+  the fence, ticking."), with no animation: it is simply there. The prisoner's tie to the penal colony waits for the
+  world sim. Placeholders listed under CR-10.
 - [x] **8.19** Point and click, the event die, and the owner's answers on 8.17 (D194, D195; history.md). *The owner's answers (2026-11-29):*
   - **Hotspots:** old point-and-click style. Buildings still take the player places; each view (the town street, the
     inn) can also hold clickable things, which are common: some always drawn (the fence on the street), some shown
@@ -145,8 +146,14 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
     the dice names as built; when two pieces go off together, bad beats good, as built.
   - **A snap** loses the fish and the bait, and the piece's rolling stops while it mends: a debuff **"Rebuilding…"**,
     "The Goblin Fishing Line is rebuilding" (the piece's name), for **6 casts**, during which that piece's `rolled`
-    effects don't happen. The prisoner's tie to
-  the penal colony waits for the world sim. Placeholders listed under CR-10.
+    effects don't happen.
+- [ ] **8.20** The Guild comes calling, and the sewers (`docs/ideas.md`, "The Guild comes calling"), after 8.18. With
+  the Guild's trust (the reeds' pouch), a thief stands in the shade outside the inn at night, a hotspot shown only
+  then; "Yes" puts a sack over the player's head and `go:`es to the sewers, a new hidden location reached only this
+  way, with a ladder back up to town. The Guild's quest: 20 Sewer Ratfish (a placeholder fish, common, sewers only),
+  rewarded once with a placeholder Guild item. Ignored, he leaves after a d4 of days and comes back some nights later
+  (Claude picks the wait). The sewers' items lean heavily to the white items townsfolk need. Placeholder art: a
+  sewer spot drawn as plain shapes; listed under CR-10 and CR-5.
 
 ## Phase 9: Balance and finish
 
