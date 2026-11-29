@@ -122,7 +122,28 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
     timer cleared on leaving the spot.
 - [ ] **8.18** The bird, the prisoner and the bog as placeholder events, once 8.17 is in, with the elven cogwheel (a
   white item, uncommon, at the reedy shore) and six or more placeholder goblin poles and trinkets. The guards'
-  bounty board and the Guild's sewers (`docs/ideas.md`) come after, as tasks of their own. The prisoner's tie to
+  bounty board and the Guild's sewers (`docs/ideas.md`) come after, as tasks of their own. The bird sits on the fence
+  as a hotspot (8.19); its arrival is a short pop-up on the player's next arrival in town ("A mechanical bird sits on
+  the fence, ticking."), with no animation: it is simply there.
+- [ ] **8.19** Point and click, the event die, and the owner's answers on 8.17. *The owner's answers (2026-11-29):*
+  - **Hotspots:** old point-and-click style. Buildings still take the player places; each view (the town street, the
+    inn) can also hold clickable things, which are common: some always drawn (the fence on the street), some shown
+    only while their `needs:` are met (the bird on the fence), each starting its event when tapped. Content-driven,
+    placeholder shapes until CR-5.
+  - **The inn's inside is drawn,** placeholder shapes, with the innkeeper at the bar as a hotspot: tap them to talk.
+  - **The event die:** the player doesn't know a roll is coming. They pick a choice ("Confront them"), a die appears
+    in the pop-up and rolls, and lands gold for a success or red for a failure, with extra flair on a natural 20;
+    then the next slide. The log keeps the die and whether it was enough, never the total (Luck stays hidden).
+  - **`fish epic` means exactly epic,** not "or rarer" (legendary fish are another thing, `docs/ideas.md`).
+  - **A place that hides moves a player standing there** out to the location's first spot. Kept for later (caravans,
+    soldiers), though the fence no longer uses it.
+  - Timers in casts count only at the water; "while here" ends for good on leaving; the `loot` table kind: as built.
+  - **Goblin gear:** a log line only when its d20 sets something off (the swing shows in the roll's breakdown); a
+    scare gives no empty-hook bonus to the event meter; side effects skipped on an early reel-in, as built; stun and
+    the dice names as built; when two pieces go off together, bad beats good, as built.
+  - **A snap** loses the fish and the bait, and the piece's rolling stops while it mends: a debuff **"Rebuilding…"**,
+    "The Goblin Fishing Line is rebuilding" (the piece's name), for **6 casts**, during which that piece's `rolled`
+    effects don't happen. The prisoner's tie to
   the penal colony waits for the world sim. Placeholders listed under CR-10.
 
 ## Phase 9: Balance and finish

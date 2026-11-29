@@ -74,6 +74,11 @@ problem solved. Then they see the player.
 
 **Once per game.**
 
+### Legendary fish (the owner, 2026-11-29)
+
+Not a rarer kind of epic: each legendary fish is one of a kind, with its own events or rules for catching it. Some
+give a perk when eaten, others are objectives. All of them are intelligent, like the class fish.
+
 **Still open:** the sewers as a location (fish, items, how the player gets there); the goblin pieces themselves.
 
 ## The world sim, group by group (2026-11-26)
