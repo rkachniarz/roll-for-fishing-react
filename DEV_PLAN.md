@@ -36,7 +36,8 @@ for a Guild token, and his returns at most twice a year (a new timer form, `next
 floating over the bird, the Guild's man, the innkeeper and the class fish, once a minute each, from
 `content/chatter/`; on 2026-11-30, 8.12, the junk collector (D200): a ragpicker at the swamp, the reedy shore and
 the pond, grey junk for white stuff, a tale about the lake each trade, then away 4d10 + 10 days (a new word,
-`needs: no-timer`, and a new die, `4d10`). Beyond it, the open tasks below and the
+`needs: no-timer`, and a new die, `4d10`); then two findings for the owner to answer, 8.16 (where dialogue should
+live, `docs/dialogue.md`) and 8.24 (whether the stack keeps up, `docs/tech-stack.md`). Beyond them, the open tasks below and the
 ideas under [From our talks](#from-our-talks-not-yet-planned) are the owner's to pick from. Claude's guesses are on
 [docs/REVIEW.md](docs/REVIEW.md).
 
@@ -118,13 +119,14 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
 - [ ] **8.15** The peoples in play (D188): what being a dwarf, a human or an orc changes for the player beyond looks,
   and `{race}` in events (`docs/events.md`), so an event can name the player's people or branch on it. Questions for
   the owner before it starts: which differences (stats, perks, prices, how townsfolk greet them), and how big.
-- [ ] **8.16** Dialogue apart from events: an investigation first (the owner, 2026-11-28). The world sim's people
+- [x] **8.16** Dialogue apart from events: an investigation first (the owner, 2026-11-28). The world sim's people
   (`docs/ideas.md`, "The villagers") talk by mood, needs and personality, and the trading chains are guided by
   dialogue; putting all that into the event and quest format (D84, `docs/events.md`), clean as it is now, looks
   badly complicated. Find out what the event system can carry as it is and what it can't, and propose where dialogue
   should live instead, at least in part. Also in scope: **chatter**, short lines shown above people (and perhaps
   fish) that show a mood, an intent or a need. A written finding for the owner, no code, before anything is built.
-  *Chatter itself is built as 8.23 (the owner, 2026-11-29); the finding can build on it.*
+  *Chatter itself is built as 8.23 (the owner, 2026-11-29); the finding can build on it.* *Written 2026-11-30:
+  [docs/dialogue.md](docs/dialogue.md), with the owner's questions as multiple choice at its end.*
 - [x] **8.17** What the three new events need from the engine (`docs/ideas.md`, "Three events", 2026-11-29). Each
   addition is new words in `docs/events.md` and `tools/event-text.mjs`:
   - [x] **Rolls in choices:** a choice rolls a die from the `events` stream, with Luck added through `luckOf`, and
@@ -231,11 +233,12 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
   - Which line is picked is cosmetic: the `scenery` stream, not `events` (D4).
   *Built 2026-11-29 (D199, history.md): one file per speaker in `content/chatter/`, named by a hotspot's or a class
   fish's `chatter`; the lines are page elements over the scene, in the dice's ivory with a dark outline.*
-- [ ] **8.24** Will the tech stack keep up? (the owner, 2026-11-29). An investigation, a written finding, no code:
+- [x] **8.24** Will the tech stack keep up? (the owner, 2026-11-29). An investigation, a written finding, no code:
   taking `docs/ideas.md` into account (the world sim, dialogue, the town and its people, many more events and
   items), will PixiJS for the scene, plain DOM for the UI, no framework and no build step to run it keep up? Where it
   holds, where it strains (`src/main.js`'s size, the save's size, the content's count and load, the sim's cost,
-  test and verify times), measured where possible, with options ranked for the owner to choose from.
+  test and verify times), measured where possible, with options ranked for the owner to choose from. *Written
+  2026-11-30: [docs/tech-stack.md](docs/tech-stack.md), with the owner's questions at its end.*
 
 ## Phase 9: Balance and finish
 
@@ -325,6 +328,9 @@ Not scheduled, and with less behind them than the above.
 Loose ends, limits and things never seen working, found along the way (D182). Not tasks yet; each wants a word from
 the owner or a place in a phase.
 
+- **`npm run verify`'s server sometimes dies mid-run (2026-11-30):** twice in four full runs, the `serve` it starts on
+  :8123 stopped answering partway (ERR_CONNECTION_REFUSED from then on, at a different check each time); a rerun
+  passed. Its output goes nowhere (`stdio: 'ignore'` in `tools/verify.mjs`), so the cause is unknown.
 - **Never seen in a browser:** a fight manoeuvre's splash and its text over the bobber (no check reaches one, and
   the dev bench can't force one); the aquarium with a predator in it (its warning and Feed button); a predator's
   strike under the water; whether hiding, the shoals' turning and scatter, the pike's lunge and resting fish read
