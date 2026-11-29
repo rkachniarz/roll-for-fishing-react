@@ -155,7 +155,22 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
   way, with a ladder back up to town. The Guild's quest: 20 Sewer Ratfish (a placeholder fish, common, sewers only),
   rewarded once with a placeholder Guild item. Ignored, he leaves after a d4 of days and comes back some nights later
   (Claude picks the wait). The sewers' items lean heavily to the white items townsfolk need. Placeholder art: a
-  sewer spot drawn as plain shapes; listed under CR-10 and CR-5.
+  rough version of the owner's reference, `docs/design/sewers/reference-sewers.jpg` (2026-11-29), with its layout:
+  a brick wall with pillars across the back, an arched outflow on the left pouring into the water, a dripping pipe,
+  a ladder up the middle under a lamp (the way out, as a hotspot), a cobbled ledge along the wall, and murky brown
+  water filling the lower half, where the line goes. Listed under CR-10 and CR-5.
+- [ ] **8.21** The owner's answers on 8.19 (2026-11-29):
+  - The innkeeper's first greeting still opens on arrival, as built.
+  - **The inn's inside gets stairs** up to the room as a hotspot, beside the door to the square.
+  - **The fence is silent scenery:** no look of its own; only the bird on it does anything (drop `fence.md`'s look
+    by retiring the event, D44, or keep its id unused).
+  - The event die's timing and the natural 20's flair: fine for now (9.6).
+  - **A drawn d6 for events,** in the style of the desk's d20, borrowed from SuperRollies (`C:\Github\SuperRollies\src\d6.js`,
+    the owner's sibling project); other dice stay a plain square for now.
+  - **"Rebuilding…" stops only the piece's own d20** (its bangs); its signed die and shifting bonus keep working.
+  - **A place that hides boots the player to the previous location** (where they came from), or the town's default
+    spot if there is none, not to the location's first spot; the fence is no longer a place, so the log line names
+    no fence.
 
 ## Phase 9: Balance and finish
 
