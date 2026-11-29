@@ -39,6 +39,7 @@ by number:
   Claude's numbers came from, and how sure each is (D182). Read the area's section before changing it.
 - `docs/ideas.md`: the owner's loose ideas for events, people and the story, not requirements yet. Read it before
   writing events or content; the engine work they need is in DEV_PLAN.md.
+- `docs/dialogue.md`: where dialogue should live apart from events (8.16), a finding with questions for the owner.
 - `docs/PORTING-NOTES.md`: what to port from the React prototype (tag `legacy-prototype`; read old files with
   `git show legacy-prototype:src/Data/weather.js`) and the lessons it taught.
 - `docs/town-questions.md`, `docs/brainstorm-2026-11-14.md`, `docs/ideas/items.md`: dated records of questions and
