@@ -114,7 +114,8 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
     and soldiers will want it too.
   - [ ] **Gear that rolls:** goblin gear is unpredictable (extra dice, explosions, a bonus that changes per cast).
     Equipment today gives fixed stats; a piece whose effect is rolled on each cast needs its own stream
-    (`deriveSeed`, so a new `SAVE_VERSION`) and a way to write such effects in an item's file: an extra die, explosions,
+    (`deriveSeed`, so a new `SAVE_VERSION`) and a way to write such effects in an item's file: an extra signed die or a ±5 coin on every cast (new
+    named dice in `src/dice.js`, D5), explosions,
     a shifting bonus, wild side effects, backfiring on a 1 on its own d20 (`docs/ideas.md`).
   - [ ] **A guard who only comes while the player stays:** the timer's `needs:` together with `needs: spot`, and the
     timer cleared on leaving the spot.

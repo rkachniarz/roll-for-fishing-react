@@ -32,7 +32,9 @@ town the player can go to; it is gone when the bird leaves. Its voice is a bird'
   **goblin engineering**: a fishing pole or a trinket, picked at random. For now a few placeholder pieces, each marked.
 - **Goblin gear is unpredictable:** extra rolls, explosives, chance. A pole that now and then adds a second die to the
   cast, or blows up in the player's face; a trinket whose bonus changes from cast to cast. Never quite the same twice.
-  All four kinds, piece by piece: **an extra die** on the cast; **explosions** (a stunned fish, an easy catch; or
+  All four kinds, piece by piece: **an extra die** on the cast, added to the catch roll on every cast, half its faces
+  plus and half minus (no 0), so it averages out to nothing and is pure swing: on some pieces a signed die (−3 to +3,
+  or −5 to +5), on others a coin, +5 or −5; **explosions** (a stunned fish, an easy catch; or
   everything scared off, a snapped line); **a shifting bonus**, rolled fresh each cast; **wild side effects** (an
   extra item hauled up, a singed hat, the event meter jumping). It backfires **rarely: a 1 on its own d20**. The first
   pool has six pieces or more, so that later, bigger orders have better pieces to grow into.
