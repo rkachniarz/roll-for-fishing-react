@@ -233,6 +233,11 @@ After the research (2026-11-28):
   by some dialogue. The owner more and more thinks dialogue should grow apart from events, at least partly.
 - **Villagers make clothing** (the clothing slots); the dwarves make fishing gear.
 
+**Chatter (the owner, 2026-11-29):** text for people appearing above their heads in the scene: "A moment of your
+time." (the Guild's man), "I wish I had some dwarven mead." (the innkeeper), "CUSTOMER! APPROACH ME!" (the
+mechanical bird). A person can have lines that need flags; each shows about once a minute and stays a few seconds.
+The class fish speak too, above their aura. Planned as DEV_PLAN.md 8.23.
+
 **Follow-ups, answered (2026-11-28):**
 
 - **Dialogue apart from events:** mood-led dialogue looks too complicated for the clean event and quest format, so

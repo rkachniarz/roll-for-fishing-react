@@ -91,6 +91,12 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
 - [ ] **8.12** The junk collector (D180, `docs/ideas.md`): the crazy visitor who comes now and then and takes all
   the grey items for white stuff, through `trade: junk` (7.9) and `again:` (7.10); the one person who knows the
   story. A placeholder event until CR-13.
+  *The owner's answers (2026-11-29):*
+  - **Never in town, and no graphics:** she turns up only at the swamp, the reedy shore or the pond, as an event.
+  - **A rare, metered event:** once she has come, she can't come again (isn't back in the pool) until 4d10+10 days
+    have passed.
+  - **Each time the player agrees** (trades), she tells a new tidbit about the lake: a placeholder list of lake
+    lore, one new line each time, under CR-13.
 - [ ] **8.8** Raid supply orders in town: 10, 25 or 40 of one fish over several hand-ins, the progress shown,
   consumables and gear as the reward (7.7 and 7.8 are built; town questions 26–29).
 - [ ] **8.9** Companions at the fishing spot: the cat, once it trusts the player (`docs/ideas.md`, town questions
@@ -111,6 +117,7 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
   badly complicated. Find out what the event system can carry as it is and what it can't, and propose where dialogue
   should live instead, at least in part. Also in scope: **chatter**, short lines shown above people (and perhaps
   fish) that show a mood, an intent or a need. A written finding for the owner, no code, before anything is built.
+  *Chatter itself is built as 8.23 (the owner, 2026-11-29); the finding can build on it.*
 - [x] **8.17** What the three new events need from the engine (`docs/ideas.md`, "Three events", 2026-11-29). Each
   addition is new words in `docs/events.md` and `tools/event-text.mjs`:
   - [x] **Rolls in choices:** a choice rolls a die from the `events` stream, with Luck added through `luckOf`, and
@@ -201,6 +208,25 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
     The bog waits for the town to open, as built.
   - The d6's flair on a 6: as built.
   - **The inn's stairs are always there;** tapped before the room is the player's, they say it isn't theirs yet.
+- [ ] **8.23** Chatter (the owner, 2026-11-29; `docs/ideas.md`, "Chatter"): short lines floating above people and
+  class fish in the scene, apart from 8.16's dialogue question. *The owner's answers (2026-11-29):*
+  - **Content:** each speaker has a list of lines, each with optional `needs:` (flags and the rest, as events have);
+    only lines whose needs are met can be picked.
+  - **Speakers first:** the mechanical bird ("CUSTOMER! APPROACH ME!" while an order is open), the Guild's man
+    ("A moment of your time.", and a rat-problem line on his returns), the innkeeper ("I wish I had some dwarven
+    mead."), and the class fish (D114), the line floating above the fish and its aura in the water.
+  - **Lines:** the owner's three, plus two or three marked placeholder lines per speaker gated by existing flags,
+    listed under CR-13.
+  - **Timing:** each speaker has their own once-a-minute clock, started at staggered offsets on arrival so lines
+    rarely overlap (when they do, both show); a line stays about 6 seconds (the owner guessed 5–6).
+  - **Look:** floating text, no box, one pale colour for every speaker with a dark outline so it reads over the
+    scene; whole pixels. Not written to the log.
+  - Which line is picked is cosmetic: the `scenery` stream, not `events` (D4).
+- [ ] **8.24** Will the tech stack keep up? (the owner, 2026-11-29). An investigation, a written finding, no code:
+  taking `docs/ideas.md` into account (the world sim, dialogue, the town and its people, many more events and
+  items), will PixiJS for the scene, plain DOM for the UI, no framework and no build step to run it keep up? Where it
+  holds, where it strains (`src/main.js`'s size, the save's size, the content's count and load, the sim's cost,
+  test and verify times), measured where possible, with options ranked for the owner to choose from.
 
 ## Phase 9: Balance and finish
 
