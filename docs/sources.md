@@ -392,6 +392,106 @@ All of 8.13's colours and shapes are Claude's, from memory, with no reference lo
   with a face of about 20. So the 64×64 portrait has room for that look: what sets it apart is the drawing (eyes
   in dark bands, two or three flat tones per colour, a dark outline, big plain silhouettes), not the resolution.
 
+## Travel (the world sim, not built yet)
+
+### Caravan pace (2026-11-26)
+
+Looked up for the dwarven caravan (`docs/ideas.md`, "The world sim, group by group"). Read from search summaries,
+not the full pages; nothing from ORBIS or a study of medieval ox carts turned up.
+
+- **A laden ox wagon, about 12-15 mi (19-24 km) a day, about 10 hours on the road:** the best-supported figure. The
+  Oregon Trail's wagons averaged 10-15 mi a day (NPS, https://www.nps.gov/articles/000/traveling-emigrant-trails.htm
+  and https://www.nps.gov/jeff/planyourvisit/overland-wagon.htm; History.com agrees). Britannica's 15-20 mi is the
+  high outlier. Oxen walk at about 2 mph, about 1.5 mph averaged over a ten-hour day with rests (NPS California
+  Trail journal, https://www.nps.gov/cali/learn/historyculture/upload/OJ-spring2015-oxen.pdf). Fairly sure.
+- **Laden against light:** no source separates them. Since the ox's walk sets the pace, a light cart is likely
+  hardly faster, only less strain. Claude's inference, not a sourced figure.
+- **Horses and mules:** about 20 mi a day against the ox's 15, a mule team 25-30 on good ground; oxen move at a half
+  to two-thirds of their speed but pull more and live on grass (heritage and popular sites, e.g.
+  https://oregontrailcenter.org/mules-oxen). Low to moderate.
+- **A Roman two-ox cart (plaustrum),** about 15-25 km a day (a popular article,
+  https://imperiumromanum.pl/en/roman-geography/transport-and-travel-in-ancient-rome/). Low, but it agrees.
+- **Pack goats** carry about 25% of their body weight (Wikipedia, https://en.wikipedia.org/wiki/Pack_goat; UConn
+  says 25-30% for a fit goat) and walk about 12 mi a day, at most about 15 against a pack horse's 30
+  (https://www.spokesman.com/stories/1995/oct/01/goats-take-naturally-to-life-on-trail). Moderate. A goat may pull
+  about 1.5 times its weight in a cart (an uncited popular piece; low). **Nothing found on rams or sheep pulling
+  carts:** the dwarves' rams will be a guess.
+- **Weather and roads:** no figure found. Heavy rain could halt a wagon train for days, wagons sinking to the axles
+  (sourcing unclear). Any slowdown for mud, snow or a good road will be Claude's or the owner's guess.
+- **Rest days:** nothing found; trains stopped for weather, river crossings and repairs.
+
+## The villagers (the world sim, not built yet)
+
+### The farms around the town (2026-11-28)
+
+Looked up for the villagers (`docs/ideas.md`, "The world sim, group by group"). Read partly from search summaries;
+several figures asked for turned up nowhere and are marked missing rather than guessed.
+
+- **Land use by distance (von Thünen):** inner to outer, market gardens, fruit and dairy (perishable); timber and
+  firewood (heavy to haul); grain (light, keeps); livestock (walks to market) (https://en.wikipedia.org/wiki/Von_Th%C3%BCnen_model).
+  High, but it is a theory of transport costs on a flat plain with one market, not a record of village layout.
+- **A late-medieval German village:** farmsteads at the centre with their own gardens; arable and meadow around them
+  in the three-field rotation; commons (wood, pasture) outermost
+  (https://germanhistorydocs.org/en/from-the-reformations-to-the-thirty-years-war-1500-1648/functional-model-of-the-late-medieval-village).
+  Moderate. The Angerdorf form has a common green at the centre, often with a pond (https://en.wikipedia.org/wiki/Angerdorf).
+- **Three fields:** autumn grain (winter wheat or rye), spring crops (oats, barley, peas, beans), fallow, rotating
+  yearly; the fallow grazed and manured. Oats were mostly horse feed (https://en.wikipedia.org/wiki/Three-field_system). High.
+- **Against the owner's sketch** (Claude's inference where no source said): ducks and geese belong by the water;
+  chickens belong at every farmstead, not a ring of their own; sheep suit dry commons and fallow; rye was probably
+  the commoner bread grain (unverified); woodland is missing from the sketch, though both models have it.
+  Hay meadows on wet ground by water: plausible, unsourced.
+- **Potatoes:** in Europe from the late 16th century, a field crop only after about 1750, widespread in central
+  Europe after 1815 (https://en.wikipedia.org/wiki/Potato). High. Fine for the fantasy, just late.
+- **Households:** no average size found. Farmhands and maids lived in as part of the household; in the west families
+  were mostly nuclear, with young people in service for years before a late marriage; east of the Hajnal line, early
+  marriage and extended households (https://en.wikipedia.org/wiki/Hajnal_line; disputed). Moderate. About a third
+  of children died before five in 1800s Germany (via Statista/Gapminder). Moderate.
+- **Harvests:** grain returned low single digits per seed sown; Battle Abbey, late 14th century: wheat 4.3, barley
+  4.0, oats 2.9 (https://en.wikipedia.org/wiki/Open-field_system). Moderate. Cold springs and wet summers or harvest
+  times caused the failures (Pfister; the early 1770s,
+  https://www.environmentandsociety.org/mml/social-vulnerability-climate-little-ice-age-example-central-europe-early-1770s;
+  the wet summer of 1315). High. How often harvests failed: not found. Late frost, hail, drought: plausible, unsourced.
+- **Putting food by:** stock that couldn't be wintered was slaughtered in late autumn and smoked, dried or salted;
+  fish were salted, dried or smoked until the 19th century (https://en.wikipedia.org/wiki/Salted_fish). Moderate.
+  Salt: a modern figure only, 10-30 kg per 100 kg of herring. Brined barrel herring keeps up to a year (low).
+  Sauerkraut, salted cabbage in earthen vessels, is ancient (https://en.wikipedia.org/wiki/Sauerkraut).
+- **Glass jars:** sealed-jar preserving dates from Appert, 1809-10; the Mason jar from 1858. Before that: crocks,
+  barrels, casks. High. So the dwarves' jars are a dwarven advance, not a common thing.
+- **The farm year** (an Italian calendar of about 1305, and English ones; no German one found): spring sowing in
+  March, sheep shearing April, hay June-July, grain harvest July-September, ploughing and autumn sowing
+  September-November, pigs to the acorns in November, slaughter November-December. Moderate.
+
+### NPC personality (2026-11-28)
+
+Looked up for the villagers' adjectives (`docs/ideas.md`, "The families, answered"). Several game wikis would not
+load, so the Crusader Kings and Sims facts rest on guides and forums.
+
+- **Saucier's Big Five Mini-Markers (1994): exactly 40 adjectives, 8 per factor** (Saucier's scoring page,
+  https://pages.uoregon.edu/gsaucier/gsau41.pdf). High. Positive pole, then negative:
+  - Extraversion: talkative, extroverted, bold, energetic / shy, quiet, bashful, withdrawn.
+  - Agreeableness: sympathetic, warm, kind, cooperative / cold, unsympathetic, rude, harsh.
+  - Conscientiousness: organized, efficient, systematic, practical / disorganized, sloppy, inefficient, careless.
+  - Emotional stability: unenvious, relaxed / moody, jealous, temperamental, envious, touchy, fretful.
+  - Intellect: creative, imaginative, philosophical, intellectual, complex, deep / uncreative, unintellectual.
+
+  Office and psychology words, and nothing on courage, honesty or greed (the researcher's reading).
+- **Goldberg's 100 unipolar markers (1992)** add village words: generous, selfish, trustful, distrustful, daring,
+  timid, helpful (list via https://psywww.com/intropsych/ch11-personality/big-five.html). Moderate.
+- **HEXACO** adds a sixth factor, honesty-humility: sincerity, fairness, greed avoidance, modesty
+  (https://hexaco.org/scaledescriptions). High. The nearest thing to sharers and hoarders.
+- **Crusader Kings III:** about 35 personality traits, mostly in opposite pairs (brave/craven, generous/greedy);
+  characters tend to have no more than 3, "so that you can at a quick glance tell who they are" (a developer diary,
+  quoted at https://segmentnext.com/crusader-kings-3-characters-and-personalities/). Moderate. Opinion: about +10
+  toward someone with the same trait, -10 toward the opposite (guides; low-moderate, unchecked against the game
+  files).
+- **RimWorld:** adults have 1-3 traits; about 73 in all, some as spectrums (industrious … slothful) of which a pawn
+  holds one step; conflicting traits are never rolled together; fixed in adulthood
+  (https://www.rimworldwiki.com/wiki/Trait). High.
+- **Dwarf Fortress:** 50 facets scored 0-100, most in a neutral middle that isn't shown; a grudge forms when one
+  creature is above 60 and another below 40 on the same facet; memories can shift facets over time
+  (https://dwarffortresswiki.org/index.php/Facet). High. About 30 values (beliefs) besides: moderate.
+- **The Sims:** opposite traits exclude each other; how many an adult has, the sources disagree. Low.
+
 ## Smaller numbers and their reasons
 
 - **The dice's timing** (`ROLL_MS` 700, `HOLD_MS` 550, `FADE_MS` 200 in `src/scene/dice.js`, D99): first guesses,

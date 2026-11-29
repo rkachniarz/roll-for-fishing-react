@@ -94,6 +94,34 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
 - [ ] **8.15** The peoples in play (D188): what being a dwarf, a human or an orc changes for the player beyond looks,
   and `{race}` in events (`docs/events.md`), so an event can name the player's people or branch on it. Questions for
   the owner before it starts: which differences (stats, perks, prices, how townsfolk greet them), and how big.
+- [ ] **8.16** Dialogue apart from events: an investigation first (the owner, 2026-11-28). The world sim's people
+  (`docs/ideas.md`, "The villagers") talk by mood, needs and personality, and the trading chains are guided by
+  dialogue; putting all that into the event and quest format (D84, `docs/events.md`), clean as it is now, looks
+  badly complicated. Find out what the event system can carry as it is and what it can't, and propose where dialogue
+  should live instead, at least in part. Also in scope: **chatter**, short lines shown above people (and perhaps
+  fish) that show a mood, an intent or a need. A written finding for the owner, no code, before anything is built.
+- [ ] **8.17** What the three new events need from the engine (`docs/ideas.md`, "Three events", 2026-11-29). Each
+  addition is new words in `docs/events.md` and `tools/event-text.mjs`:
+  - [ ] **Rolls in choices:** a choice rolls a die from the `events` stream, with Luck added through `luckOf`, and
+    goes to one slide or another by the result (the bog's d20 + Luck against 14), D192.
+  - [ ] **Timers:** a timer set with a rolled length (`d6 days`, a few casts), and a `needs:` that checks whether it
+    has run out (the bird's return; the guard coming). `again:` only counts from an event's last start.
+  - [ ] **Losing a share:** `lose:` half the fish, rounded up, picked at random (the bog).
+  - [ ] **Losing by kind:** `lose:` fish by rarity (3 epic fish), as offers' `costs` already can (the bird).
+  - [ ] **A reward from a table:** an effect that picks a reward from a `content/tables/` file, apart from `trade:`
+    (the goblin bag).
+  - [ ] **Places that come and go in town:** a place shown only while a flag is set (the bird's fence); the caravans
+    and soldiers will want it too.
+  - [ ] **Gear that rolls:** goblin gear is unpredictable (extra dice, explosions, a bonus that changes per cast).
+    Equipment today gives fixed stats; a piece whose effect is rolled on each cast needs its own stream
+    (`deriveSeed`, so a new `SAVE_VERSION`) and a way to write such effects in an item's file: an extra die, explosions,
+    a shifting bonus, wild side effects, backfiring on a 1 on its own d20 (`docs/ideas.md`).
+  - [ ] **A guard who only comes while the player stays:** the timer's `needs:` together with `needs: spot`, and the
+    timer cleared on leaving the spot.
+- [ ] **8.18** The bird, the prisoner and the bog as placeholder events, once 8.17 is in, with the elven cogwheel (a
+  white item, uncommon, at the reedy shore) and six or more placeholder goblin poles and trinkets. The guards'
+  bounty board and the Guild's sewers (`docs/ideas.md`) come after, as tasks of their own. The prisoner's tie to
+  the penal colony waits for the world sim. Placeholders listed under CR-10.
 
 ## Phase 9: Balance and finish
 
@@ -299,7 +327,8 @@ placeholder, it's added here.
 ## Writing
 
 - [ ] **CR-10** Events: about ten more after the frog, the real quest chain (in place of 7.4's placeholder), the set
-  pages (8.7), and the story (`docs/ideas.md`), with the town's visitors when they come.
+  pages (8.7), and the story (`docs/ideas.md`), with the town's visitors when they come. *Coming with 8.18: the
+  bird's, the prisoner's and the bog's slides, the elven cogwheel and the goblin gear (the owner's notes, edited).*
 - [ ] **CR-12** Names: the spots (placeholder names since D101), the "Greedy" and "Bent" marks on fish (D106), and the
   perks' names and texts (all Claude's). *From Phase 11: the Conservationist's and Look
   Underwater's descriptions, the Queasy debuff, the fight styles' journal and manoeuvre lines

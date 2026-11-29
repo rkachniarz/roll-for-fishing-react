@@ -11,6 +11,257 @@ Item ideas, a hundred cut to twenty, are in [ideas/items.md](ideas/items.md).
 
 Newest first.
 
+## Three events: the bird, the prisoner, the bog (2026-11-29)
+
+From the owner's voice notes, with their answers to Claude's questions the same day. The engine work they need is
+8.17; the events themselves, as placeholders, are 8.18; their words, CR-10.
+
+### The mechanical bird (town, a delivery with a wait)
+
+A bird of brass and clockwork flutters into town and settles on a fence. While it waits, **the fence** is a place in
+town the player can go to; it is gone when the bird leaves. Its voice is a bird's, but ticking and flat:
+
+> "It has been established that a prospective customer has begun fishing in this lake. Kindly donate materials to
+> receive a sample of our merchandise."
+
+- **What it asks for:** 3 epic fish and 3 elven cogwheels. The cogwheel is a new white item (`stuff`), uncommon, fished
+  up at the reedy shore.
+- **Bit by bit:** the player can bring the materials over several visits; the bird keeps a tally ("2 of 3 epic fish")
+  and stays until the order is complete, the way raid orders work (8.8).
+- **Then it flies off,** and a d6 says how many days pass before it comes back with a bag holding one piece of
+  **goblin engineering**: a fishing pole or a trinket, picked at random. For now a few placeholder pieces, each marked.
+- **Goblin gear is unpredictable:** extra rolls, explosives, chance. A pole that now and then adds a second die to the
+  cast, or blows up in the player's face; a trinket whose bonus changes from cast to cast. Never quite the same twice.
+  All four kinds, piece by piece: **an extra die** on the cast; **explosions** (a stunned fish, an easy catch; or
+  everything scared off, a snapped line); **a shifting bonus**, rolled fresh each cast; **wild side effects** (an
+  extra item hauled up, a singed hat, the event meter jumping). It backfires **rarely: a 1 on its own d20**. The first
+  pool has six pieces or more, so that later, bigger orders have better pieces to grow into.
+- **It can come again,** at most once a year, for a new order, and what it says the second time shows that the two
+  are now doing business ("Valued customer…"). Each order asks for the same kinds of thing, but more of them, and
+  brings better goblin gear back.
+
+### The escaped prisoner (the reedy shore, a choice)
+
+A man crashes into the reeds, wild-eyed and in chains, and hisses: "You haven't seen anything." The player fishes on.
+d6+3 casts later a guard comes along the shore, searching:
+
+- **Give him up:** the guards think better of the player (a reputation counter), and the guard post in town opens a
+  **bounty board**: small jobs for rewards and more reputation. To begin with: find something lost in the lake (a
+  soldier's helmet, a seal ring), report poachers met at a spot (an event of its own), and supply the garrison with
+  fish, like the raid orders.
+- **Keep quiet:** the first step on a path to the City's **Thieves Guild**. The man leaves a marked stone in the
+  reeds, and a later cast there hooks a pouch with the Guild's sign on it and a few coins. The sign leads to a Guild
+  contact in the City's **sewers**, not the City itself: a new place to fish, underground, where the catch is rats
+  and worse.
+
+If the player leaves the shore before the guard comes, the guard never asks, and nothing changes either way.
+
+**What starts it:** for now the reedy shore's ordinary event draw. Later it is tied both ways to the penal colony
+arriving in town (soldiers bringing prisoners, "Simulating who comes to town", below): an escape can bring the
+soldiers, and the soldiers' arrival can bring an escape. That waits for the world sim. **Once per game.**
+
+### The body in the bog (the swamp, by class)
+
+Two drunken men stagger through the bog with a body rolled up in a carpet, singing about how a man in the bog is a
+problem solved. Then they see the player.
+
+- **A Rogue** slips behind a tree until they have gone, and makes for town.
+- **A Wizard** teleports to town.
+- **A Fighter** stands their ground: a d20 plus Luck against 14. Making it, the men run. Missing it, the Fighter runs
+  for town and drops half their fish on the way: half the bucket, rounded up, picked at random.
+
+**Once per game.**
+
+**Still open:** the sewers as a location (fish, items, how the player gets there); the goblin pieces themselves.
+
+## The world sim, group by group (2026-11-26)
+
+The owner's answers to "Simulating who comes to town" (below), given one group at a time and aiming at a living world.
+Nothing here is decided yet: once every group is in, they become world-sim data and requirements together.
+
+### The dwarven caravan
+
+**The route.** The caravan sets out from Ferrstad, stays two nights in town, goes on to the City (Kolradia's capital),
+comes back, stays one night, and goes home. Spring and autumn take the same route.
+
+**Twice a year, before and after winter.**
+
+- **Autumn:** they bring their harvest and trade it for supplies, mostly food and wood, and take crafting orders. They
+  must reach the City and get back home after their harvest but before the first day of winter. The window is tight,
+  with 28-day seasons and the cities some way apart, and a wet summer that delays the harvest makes it tighter. When
+  time runs short they cut their stay in town short. They carry goods their city needs, so they never give up on
+  getting home. (d12+8) dwarves.
+- **Over winter** the dwarves craft the goods ordered in autumn. A cold winter with a lot of snow keeps them inside the
+  mountain, so they make more goods, and better ones.
+- **Spring:** they set out from Ferrstad on day d4 of spring, carrying the winter's goods to sell. An easier journey.
+  (d4+3) dwarves.
+
+**What they bring to eat:** as in "What goes into the stew" in "The town and the lands around it" (below), for both
+caravans. That list gets polished before the requirements are written.
+
+**Carts and rams.** Mostly carts drawn by Giant Dwarven Rams, plus pack rams. The autumn caravan has at least two carts
+(food and wood); the spring one has one cart or none, and mostly packs. The numbers are still to be worked out. The
+rams walk at an ox's pace or a little faster, once the map gives the distances and the day's travel (`docs/sources.md`,
+"Caravan pace": a laden ox wagon makes about 12-15 miles, 19-24 km, a day).
+
+**The caravan's mood,** strongest first:
+
+1. **An accident on the road,** rare (1-2 on a d20, rolled once per journey; if it happens, a roll decides which of
+   the four legs). Bandits, or a ram or a dwarf hurt. An accident on the last leg, from town home to Ferrstad, costs
+   the town nothing, but it can come up in what they say next time ("Last time we travelled, things got rough"). Stronger than anything else, and it snowballs: it slows them, so they are likely to run late too, and a hurt
+   dwarf or ram means a smaller caravan arrives, with news of why. It never harms the player's order.
+2. **Autumn:** how good their summer harvest was. **Spring:** how good the goods they bring are, which follows how
+   harsh the winter was, with some wiggle.
+3. **What has happened in Ferrstad.** Later a source of gossip and dialogue; to begin with a d100 on a bell curve,
+   terrible on the left, amazing on the right, with generic lines.
+4. **Running late.** Arriving in town later than planned, they cut the first stay short, which sours the mood a
+   little but is no catastrophe. Real lateness bites on the way back, once they know they can't make it home before
+   winter and can do little about it: the one-night return stay is the grim one.
+5. **Rain on the road,** either way. They may grumble about the human lands' weather.
+
+**What the mood does:** flavour in what they say. In a good mood they let the player haggle for a better price (a
+luck roll, at a lower DC). In a bad mood they take no orders at all, unless the player first gives them something they
+like for free: the same things orders are paid in (a fish they like, or an item of high quality), so in effect it
+adds to the price, and it can lift their mood. Food and drink (what they eat and drink at the inn, what they put in the stew) is for later.
+
+**The people.** The dwarves stay at the inn, and some of them always guard the caravan, in shifts. The caravan master
+and his child come every time; the others are rolled from a pool and may come again in later caravans, the way the
+fish pool keeps its fish: a player seeing their second caravan should know most of the faces. The first caravan is
+the master, his child and a band of rolled dwarves. The child is a young adult (the game has no children), and since
+dwarves live long, everyone stays roughly the same over the years. Being the master's child is flavour and a constant,
+perhaps a source of events. How many come is
+mostly flavour: how packed the town and the inn are. A very early idea: any dwarf may carry an event of their own, so
+a bigger caravan means a better chance of one.
+
+**For the player (first ideas):**
+
+- Order gear in autumn, paying up front, and collect it in spring: the way to get dwarven fishing poles, lines and
+  trinkets. An order the player doesn't collect is left at the inn as a package; it waits for the player's next
+  visit and is handed over as they come in ("You got something from the dwarves").
+- The dwarves like two kinds of fish: fish that can't be caught in their river, and fish thought to taste poor. The
+  tastiest fish belong to both. Like all dwarves they prize anything of high quality; nothing in the game uses that
+  yet, so probably the usual trading, and some white items (examples of elven craftsmanship?).
+
+### The villagers (2026-11-28)
+
+Everyone who lives a day's walk from the inn or less, and so comes by often.
+
+**The Old Crossroads.** The town is hardly a town at all, but everyone knows it as the Old Crossroads. The inn and a
+few houses stand by the lake; beyond them the buildings thin out until there is nothing but farmland and pasture.
+
+**The farms, by distance from the lake.** The world is whatever the owner says, but a little research spares it
+embarrassing mistakes. A central-European climate, well watered. The owner's sketch, nearest first:
+
+1. Vegetables in season, fruit orchards, chickens.
+2. Chickens, ducks, geese, potatoes.
+3. Sheep, goats, and a horse breeder's ranch.
+4. Grain (wheat and oats), and sheep pasture.
+
+The reasoning: the further from the lake, the less water, so what is grown changes with distance. The dry country lies
+further west, in the Wildlands. (Checked against farming history in `docs/sources.md`, "The farms around the town".)
+
+After the research (2026-11-28):
+
+- **Potatoes and glass jars stay,** though both are late on Earth: this is a fantasy world.
+- **The lake is the player's.** The ducks and geese live on ponds near it instead: a lake district like Poland's, many
+  small pools, mostly unconnected, around one great lake. They are for the sim and the lore, and may never be a number
+  in the game if nothing needs one; the player never goes there.
+- **Woodland belongs in the rings.** Where exactly waits for the owner's larger map of the world, which a tool will
+  then make more realistic.
+- **Rye is the bread grain,** not wheat. Wheat and rice are more exotic crops, brought from the Wildlands.
+- **One family per farm type** to begin with, to see how many people that makes to keep up.
+
+**The families, answered (2026-11-28):**
+
+- **Three generations** under one roof, with 1d6+1 children. People from one family may help with another family's
+  work.
+- **Human only.** Any exception lives further west.
+- **Families change over the years:** births, deaths, marriages, people leaving. Perhaps the sim runs some years
+  before the game begins (ten? a generation?) so the village has a past. The player would notice little of it unless
+  devoted to one save for five years or more.
+- **The goals** show in all three ways: what a family talks about, what they ask the player for, and a level that sets
+  their mood (to refine).
+- **Personality:** a global list of adjectives, about 40 ("NPC personality" in `docs/sources.md`: psychology's
+  standard short list happens to be 40). Claude's suggestion, not yet settled: start from that list as about 20
+  opposite pairs, plain village words in place of the stiff ones, plus pairs for honesty, greed and courage
+  (generous/greedy, honest/sly, brave/timid); 2 or 3 adjectives each.
+  - **Opposite pairs,** never both halves on one person.
+  - **They set who gets on with whom,** and they run in families: children take theirs mostly from their parents,
+    with some wobble on top to mix things up.
+  - **They change over the years;** with pairs, a change can be a flip to the opposite.
+  - **Children have them too.**
+
+**The harvest, answered (2026-11-28):**
+
+- **Each farm type has its own harvest,** from the weather: a wet summer can ruin the rye and suit the vegetables.
+- **Three grades: bad, good, exceptional.** A middling harvest counts as good.
+- **The gatherings run from late summer through all of autumn,** and the dwarves' autumn caravan joins in at some
+  point. If 28-day seasons get too tight or too eventful, the 28 may change, but try it with 28 first.
+
+**Preserves and the player, answered:**
+
+- **No fixed exchange:** literally one or two jars back. Trading for more later, perhaps; to be worked out.
+- **Giving nothing in a bad year** lowers the mood. It has a floor, and the player can raise it. Nothing punishes the
+  player: metaphorical doors stay shut until opened, with bad vibes and wishes for help that come as quests and events.
+- **Standing per group, family or person:** an early concept, for later.
+
+**The good-year trading, answered:**
+
+- **Mostly general rules** ("the shepherd trades wool for anything of high quality") that players chain together, guided
+  by some dialogue. The owner more and more thinks dialogue should grow apart from events, at least partly.
+- **Villagers make clothing** (the clothing slots); the dwarves make fishing gear.
+
+**Follow-ups, answered (2026-11-28):**
+
+- **Dialogue apart from events:** mood-led dialogue looks too complicated for the clean event and quest format, so
+  it is an investigation first (DEV_PLAN.md, 8.16), together with **chatter**: short lines above people (and perhaps
+  fish) that show a mood, an intent or a need.
+- **An adjective flips only with a big event** in a person's life.
+- **The autumn gathering:** leaning towards a few villagers in town each day, to be settled by testing.
+- **The dwarves** turn up at the gathering and make it better if they have something to add, and trade with the
+  villagers too.
+- **Clothing slots:** the game has only a hat so far (rod, line, bobber, bait, hat and two trinkets); what the
+  villagers make needs more clothing slots, still to be chosen.
+
+**The named people, answered:**
+
+- **The sim is nudged so they come often enough.** The Onion Grandma is there every day with her never-ending onions.
+- **They belong to families and have needs like everyone,** but a person "upgraded" to a named character gets more
+  written by hand than the generic quests ("mood and hunger: gather food", "give this one a white item for
+  standing").
+
+**Families.** Each farm is worked by at least one family. Family sizes follow pre-industrial farming on Earth: there
+is some magic and some machinery, but families are still large, for the working hands. Some families are wholly
+generated, most partly; some people are written by hand. For example:
+
+- **The Onion Grandma,** who always brings her onions and their kin (leeks, garlic, shallots) to the inn.
+- **A hardy human shepherd** who brings meat now and then, and thanks the sheep for their sacrifice.
+- **A disgruntled oat farmer,** forever complaining about taxes, and how the Khans of the Wildlands (a word we may not
+  keep) don't make their people cough up nearly as much.
+
+**Once a family is generated, it lives.** Each person has a personality: probably a couple of adjectives from one
+global list, shared by every NPC in the game and used both by the sim and in dialogue (requirements to come). Each
+family pursues, in order: survival; a good harvest; enough food to last the winter; keeping their roof sound; a better
+life; and creative pursuits.
+
+**After a bad harvest** many of them gather in town to pool what they have and ready themselves for winter. There is
+pickling, salting and other ways of putting food by (research needed). The dwarves bring glass jars and other
+containers; salt comes from the dwarves' mines and from the City's humans (sea salt). Here the player can make a great
+difference to whether everyone gets through the winter, by giving fish. The village makes all kinds of fish preserves
+from it, and these come back to the player as consumables that give stew buffs (requirements to refine): give a lot of
+fish, get a jar or two back. Helping raises the player's standing with the villagers.
+
+**Standing, later perhaps:** a line in the log or book for each group the player knows. "Farmers: liked", "Dwarven
+caravan: suspicious".
+
+**After a good harvest** they gather too, but in a different mood: more sharing, so more variety in the stew and the
+preserves. Fish isn't what they need then; they want more, so they ask for unique white items and are open to crafting
+gear. For example: give the shepherd an artifact fished from the lake and get wool; give the wool and some water plants
+to the Onion Grandma and she makes you winter clothes. It also shows the kind of longer chain of player actions that
+leads to the better rewards.
+
+**Harvests and needs** follow farming on Earth (research needed), which should help give all this its shape.
+
 ## Simulating who comes to town (2026-11-19)
 
 The owner's question: the lands around the town are a device to bring interesting people into town and food into the

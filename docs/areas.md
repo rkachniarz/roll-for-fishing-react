@@ -562,6 +562,7 @@ Locations and spots, the map, events and their words, the town and its people.
 - D171 The open water is the default scene, for testing the sky in each spot's facing
 - D172 The stew's cooking and the inn's good morning are taken back; the stew's buff stands still in town and asleep instead
 - D187 Faces from parts, and town figures from a 3D stand-in fitted to the painting _(refined by D190, D191)_
+- D192 An event's choice may roll a die
 
 ## People: faces and names
 
