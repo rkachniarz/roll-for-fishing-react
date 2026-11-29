@@ -27,6 +27,17 @@ Items with no note are left alone.
 
 Newest first.
 
+## The owner's answers on 8.19 (2026-11-29, 8.21, D196)
+
+- **The d6 gets the natural 20's flair on a 6,** its top face. Or keep the flair for the d20 alone?
+- **The d6 is a sharp cube with round pips,** in the desk die's ivory, a face 22 pixels across (a little smaller
+  than the d20, as on a table). SuperRollies rounds its corners; here they stay sharp to read at this size. Fine?
+- **The stairs stand just right of the door,** steps rising to the right, and the hearth moved right to make room.
+  They show only once the player knows of their room (the innkeeper's first greeting tells them), as the map would.
+- **With nowhere to go back to,** a player in a place that hides goes to the town's first spot (the square) if the
+  town is open, else to where a new game starts (the reedy shore). An old save starts with nowhere to go back to.
+- **The log line:** "The place is gone; you go back to the square." (placeholder).
+
 ## The bird, the prisoner, the bog (2026-11-29, 8.18)
 
 - **The bird first comes at level 4** (100 XP, a few days of fishing), on the next arrival at the town square. Is
@@ -53,7 +64,7 @@ Newest first.
 
 - **The inn's inside:** a door on the left back to the square, a hearth with a fire, the innkeeper behind a bar on
   the right, a round table at the front. Does that layout suit until CR-5's painting?
-- **The fence stands between the inn and the Alchemist's,** behind the street.
+- **The fence stands between the inn and the Alchemist's,** behind the street (silent scenery since 8.21).
 - **The rebuilding debuff comes when the line comes back,** like the other side effects, so a line pulled out before
   a bite neither snaps nor needs mending.
 

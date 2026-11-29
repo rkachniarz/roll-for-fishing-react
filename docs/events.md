@@ -195,7 +195,8 @@ choices. The log says what the die showed and whether it was enough, but never t
 
 The player doesn't know a roll is coming (D195): once they take the choice, the die appears in the pop-up where
 the choices were, rolls, and lands with its number gold if it was enough or red if not, a natural 20 lit up; then
-the next slide opens, and the log tells the roll.
+the next slide opens, and the log tells the roll. A `d20` is the desk's d20, and a `d6` a drawn die with pips in the
+same style (8.21), lit up on a 6; any other die is a plain square with its number for now.
 
 ## Timers: `timer:`
 
@@ -230,9 +231,10 @@ Leaving the spot ends the timer, so the guard never comes. Its choices can say `
 
 A spot in `content/locations/` can have `needs`, in the words above: `"needs": ["flag bird-waiting"]`. While they
 are not met the spot isn't there: not in the town view, not on the map, and nobody can go to it. A timer works too:
-`"needs": ["timer bird-away"]`. A player standing in a place when it hides is moved out to the location's first
-spot still there, with a line in the log (D195), after the choice or the cast that hid it; an event that wants them
-somewhere else says `go:`.
+`"needs": ["timer bird-away"]`. A player standing in a place when it hides goes back where they came from (the
+place they walked, travelled or were sent there from), or to the town's first spot if they can't go back there
+(where a new game starts, before the town is open), with a line in the log (D196), after the choice or the cast
+that hid it; an event that wants them somewhere else says `go:`.
 
 ## Hotspots: things to tap in a view
 
@@ -243,7 +245,7 @@ They are written in `content/locations/`: a location's `"hotspots"` are on its s
 
 ```json
 "hotspots": [
-  { "id": "fence", "x": 116, "y": 160, "w": 30, "h": 20, "shape": "fence", "colour": "#8a6a44", "event": "fence", "placeholder": true },
+  { "id": "fence", "x": 116, "y": 160, "w": 30, "h": 20, "shape": "fence", "colour": "#8a6a44", "placeholder": true },
   { "id": "bird", "x": 122, "y": 150, "w": 12, "h": 12, "colour": "#9a9a9a", "needs": ["flag bird-waiting"], "event": "the-bird" }
 ]
 ```
@@ -253,14 +255,15 @@ They are written in `content/locations/`: a location's `"hotspots"` are on its s
 | `id` | required | lowercase-with-dashes, once per view. |
 | `x`, `y`, `w`, `h` | required | Its box in the play area's 256×256 pixels: what is drawn, and where a tap counts. |
 | `colour` | required | `#rrggbb`. |
-| `shape` | `rect` / `ellipse` / `triangle` / `figure` / `fence` | Its placeholder look until CR-5; a box by default. A `figure` is a person, in `person`'s colours. |
+| `shape` | `rect` / `ellipse` / `triangle` / `figure` / `fence` / `stairs` | Its placeholder look until CR-5; a box by default. A `figure` is a person, in `person`'s colours; `stairs` rise to the right. |
 | `person` | a person's id | A figure's townsperson in `content/people/`: their skin, hair and clothes (D187). |
 | `needs` | a list | Shown only while these are met, in the words above: `["flag bird-waiting"]`. Left out, always there. |
 | `event` | an event id | What a tap starts: an event with `trigger: tap`. |
-| `go` | a spot id | Where a tap walks to, a spot of the same location (the inn's door goes to the square). |
+| `go` | a spot id | Where a tap walks to, a spot of the same location (the inn's door goes to the square, its stairs up to the room). Not shown while the player doesn't know of that spot. |
 | `placeholder` | `true` | Listed in `docs/placeholders.md` (D124). |
 
-With neither `event` nor `go`, a hotspot is scenery: drawn, never tapped (the inn's bar). They are drawn in order, so
+With neither `event` nor `go`, a hotspot is scenery: drawn, never tapped (the inn's bar, the street's fence: only the
+bird on it does anything, 8.21). They are drawn in order, so
 a later one is drawn over an earlier one, and a tap takes the topmost: put what sits on something after it (the bird
 after the fence). On a desktop the pointer is a hand over one that can be tapped.
 

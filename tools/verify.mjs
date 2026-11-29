@@ -1190,15 +1190,21 @@ await check('the town: the inn, the innkeeper, the room (R17)', DESKTOP, '?dev&s
   report('the town: the stew opens in a pane', ((await page.textContent('#paneTitle')) ?? '') === 'The perpetual stew');
   await page.screenshot({ path: 'dist/verify/town-stew.png' });
   await page.keyboard.press('Escape');
-  // Out of the door, onto the street: its fence is there, and has a look of its own.
-  await page.mouse.click(inside.door.x, inside.door.y);
-  await page.waitForFunction(() => 'fence' in JSON.parse(document.body.dataset.hotspots ?? '{}'), null, { timeout: 2000 }).catch(() => {});
-  const street = await hotspots();
-  report('the town: out of the door, the street and its fence', Boolean(street.fence) && !street.innkeeper, Object.keys(street).join());
-  await page.screenshot({ path: 'dist/verify/town-street.png' });
-  await page.mouse.click(street.fence.x, street.fence.y);
+  // Up the stairs beside the door to the room, and back down (8.21).
+  report('the town: stairs up to the room, beside the door', Boolean(inside.stairs), Object.keys(inside).join());
+  await page.mouse.click(inside.stairs.x, inside.stairs.y);
   await page.waitForSelector('#event[open]', { timeout: 2000 });
-  report('the town: the fence, tapped', (await page.textContent('#eventTitle')) === 'The fence');
+  report('the town: up the stairs, the room', (await page.textContent('#eventTitle')) === 'Your room');
+  await page.waitForTimeout(450);
+  await page.click('#eventChoices button:has-text("Go back down")');
+  await page.waitForFunction(() => !document.querySelector('#event[open]'), null, { timeout: 2000 });
+  // Out of the door, onto the street: its fence is silent scenery, nothing to tap (8.21).
+  const door = (await hotspots()).door;
+  await page.mouse.click(door.x, door.y);
+  await page.waitForFunction(() => !('door' in JSON.parse(document.body.dataset.hotspots ?? '{}')), null, { timeout: 2000 }).catch(() => {});
+  const street = await hotspots();
+  report('the town: out of the door, the street, its fence silent', !street.door && !street.innkeeper && !street.fence, Object.keys(street).join());
+  await page.screenshot({ path: 'dist/verify/town-street.png' });
 });
 
 /** A made-up event with a roll that can't miss (D192), put into the content as the page loads it. */
@@ -1232,6 +1238,41 @@ await check('the event die: it rolls in the pop-up, lands gold, then the next sl
   report('the event die: then the next slide', true);
   const log = await logText(page);
   report('the event die: the log has the die and that it was enough, no total', /You roll a d20: \d+\. It is enough\./.test(log), log.slice(-120));
+});
+
+/** The same, rolling a d6 (8.21): the drawn d6, with pips. */
+const DIE_EVENT_D6 = DIE_EVENT.replaceAll("'verify-die'", "'verify-d6'").replace("die: 'd20'", "die: 'd6'");
+
+await check('the event die: a d6 rolls in the pop-up, drawn with pips, and lands gold (8.21)', DESKTOP, '?dev&seed=1', async (page) => {
+  await page.route('**/src/generated/content.js', async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({ response, body: (await response.text()) + DIE_EVENT_D6 });
+  });
+  await page.reload();
+  await loadFrom(page, 1);
+  await page.waitForSelector('body[data-phase="idle"]', { timeout: 15000 });
+  await openBench(page);
+  await page.selectOption('#dev-event', 'verify-d6');
+  await page.click('#devBench >> text=Start');
+  await page.waitForSelector('#event[open]', { timeout: 2000 });
+  await page.waitForTimeout(450);
+  await page.click('#eventChoices button:has-text("Roll it")');
+  await page.waitForSelector('.event-die[data-die="d6"] canvas', { timeout: 1000 });
+  report('the event die: a d6 drawn, not a plain square', (await page.locator('.event-die-face').count()) === 0);
+  await page.waitForSelector('.event-die.made', { timeout: 2000 });
+  // The landed die: its face pale, its pips outlined gold, all in whole pixels.
+  const colours = await page.evaluate(() => {
+    const canvas = /** @type {HTMLCanvasElement} */ (document.querySelector('.event-die canvas'));
+    const data = /** @type {CanvasRenderingContext2D} */ (canvas.getContext('2d')).getImageData(0, 0, canvas.width, canvas.height).data;
+    const seen = new Set();
+    for (let i = 0; i < data.length; i += 4) if (data[i + 3]) seen.add(`#${[0, 1, 2].map((k) => data[i + k].toString(16).padStart(2, '0')).join('')}`);
+    return [...seen];
+  });
+  report('the event die: the d6 landed gold', colours.includes('#ffd36b') && colours.includes('#fbf1d3'), colours.join());
+  await page.screenshot({ path: 'dist/verify/event-die-d6.png' });
+  await page.waitForFunction(() => document.querySelector('#eventText')?.textContent?.includes('After the roll'), null, { timeout: 3000 });
+  const log = await logText(page);
+  report('the event die: the log has the d6 and that it was enough', /You roll a d6: [1-6]\. It is enough\./.test(log), log.slice(-120));
 });
 
 await check('taste: a fish eaten raw (D138)', DESKTOP, '?seed=1', async (page) => {

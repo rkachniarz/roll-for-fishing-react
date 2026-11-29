@@ -394,6 +394,26 @@ How it works is D96.
   The log gets a line per piece as the line goes out and tooltips list the rolled parts, all text marked
   `PLACEHOLDER_UI`. `npm run sim` unchanged (no item has `rolled` yet). Tests in `test/gear.test.js`, one per effect
   with a fixture item, and in `test/dice.test.js` and `test/content.test.js`.
+- **8.21** The owner's answers on 8.19 (2026-11-29, D196). **Stairs in the inn:** a hotspot `stairs` beside the
+  door (`go: room`), drawn as steps rising to the right (a new placeholder shape, `stairs`, in `src/scene/views.js`
+  and the schema); the hearth and fire moved right to make room. A `go` hotspot to a spot the player doesn't know of
+  isn't shown (`hotspotsHere`). **The fence is silent scenery:** its hotspot names no event and `fence.md` is
+  retired (D44); the bird keeps its own hotspot and event, which already said all the fence's look did about it.
+  The content check no longer warns that nothing starts a retired event. **A drawn d6 for events:** `src/scene/d6.js`,
+  a sharp cube with SuperRollies' numbering (opposites add to 7) and pips on a 3×3 grid; `src/scene/dice.js` draws
+  either shape (faces as convex polygons, a d6's corners on a 19-pixel circle, a face 22 pixels across) and prints a
+  d6's pips on every face turned well to the viewer, five-pixel round pips face on, one pixel slanted, outlined in
+  the landing gold or red like the d20's number. The pop-up's flair comes on a 6 as on a natural 20 (`showEventDie`).
+  Not on the art sheet, which doesn't show the d20 either. **"Rebuilding…" rests only the piece's own d20:**
+  `rollGear` still rolls its `effects` while it mends; the log line and comments say so. **A place that hides**
+  sends the player back where they came from: a new `cameFrom` in the state (save version 30, a migration to
+  `null`), set by `travel`, an event's `go:` and a place closing, and used by `leaveHidden` when the player can still
+  go there; else the town's first spot, or a new game's start before the town is open; held at a location, a spot
+  of the same one. The log line names only where they go ("The place is gone; you go back to …", placeholder).
+  Tests in `test/town.test.js` (the silent fence, the stairs), `test/events.test.js` (where a hidden place sends the
+  player, the migration), `test/gear.test.js` (dice rolling while the d20 rests) and `test/d20.test.js` (the d6's
+  numbering, faces and rest pose); browser checks: the town walk goes up the stairs and back, finds the fence
+  untappable, and a made-up event rolls a d6 that lands gold.
 - **8.19** Point and click, the event die, and the owner's answers on 8.17 (2026-11-29). **Hotspots** (D194):
   clickable things in a view, written as `hotspots` in `content/locations/` (`schemas/location.schema.json`): on the
   location, its street; on a spot with `"inside": true`, that inside, in place of the street. Each is a box in the

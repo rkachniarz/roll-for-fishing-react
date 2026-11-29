@@ -26,7 +26,9 @@ need: event words (rolls, timers, losing half or by rarity, loot tables, places 
 rolls as the line goes out (D193), ready for 8.18's placeholders; then 8.19, point and click: hotspots in the town's
 views (D194), the inn drawn inside with the innkeeper tapped to talk, the event die in the pop-up, and the owner's
 answers on 8.17 (D195); then 8.18, the mechanical bird, the escaped prisoner and the body in the bog as placeholder
-events, with the elven cogwheel and ten pieces of goblin gear. 8.20 (the Guild and the sewers) can follow; beyond it, the open tasks below and the
+events, with the elven cogwheel and ten pieces of goblin gear; then 8.21, the owner's answers on 8.19 (D196): stairs
+in the inn, a silent fence, a drawn d6 for events, rebuilding that rests only the piece's d20, and a place that hides
+sending the player back where they came from. 8.20 (the Guild and the sewers) can follow; beyond it, the open tasks below and the
 ideas under [From our talks](#from-our-talks-not-yet-planned) are the owner's to pick from. Claude's guesses are on
 [docs/REVIEW.md](docs/REVIEW.md).
 
@@ -159,7 +161,7 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
   a brick wall with pillars across the back, an arched outflow on the left pouring into the water, a dripping pipe,
   a ladder up the middle under a lamp (the way out, as a hotspot), a cobbled ledge along the wall, and murky brown
   water filling the lower half, where the line goes. Listed under CR-10 and CR-5.
-- [ ] **8.21** The owner's answers on 8.19 (2026-11-29):
+- [x] **8.21** The owner's answers on 8.19 (2026-11-29; D196; history.md):
   - The innkeeper's first greeting still opens on arrival, as built.
   - **The inn's inside gets stairs** up to the room as a hotspot, beside the door to the square.
   - **The fence is silent scenery:** no look of its own; only the bird on it does anything (drop `fence.md`'s look
@@ -352,7 +354,7 @@ placeholder, it's added here.
 - [ ] **CR-5** The town and its people (8.3, 8.6, 8.9): the inn, the scrap dealer, the Alchemist, the cat, and the
   portraits. *Replaces the squares and triangles: the town's buildings, the room and the aquarium, the dive's water
   (`src/scene/views.js`), and the dive's dice as labels; the hotspots' shapes (8.19, D194: the street's fence; the
-  inn's inside, its walls, door, hearth, fire, bar, table and the innkeeper as a figure, in `content/locations/town.json`;
+  inn's inside, its walls, door, stairs (8.21), hearth, fire, bar, table and the innkeeper as a figure, in `content/locations/town.json`;
   the mechanical bird on the fence, a brass ellipse, 8.18). The Elven cogwheel, the Guild pouch and the goblin gear
   are on default icons.* The interiors are painted from photos like the spots;
   the owner looks for interior photos with simple, consistent perspective, so the 3D figures of 8.14 fit them
@@ -366,7 +368,9 @@ placeholder, it's added here.
 - [ ] **CR-8** Perk and ability icons (the action bar shows initials), and the look of a Greedy fish and a bent fish
   (6.3). *Also replaces the green eye around Look Underwater (D139), four flat rings in `src/scene/views.js`.*
 - [ ] **CR-9** The fixed palette and the art sheet's open trials (`art.html`). *Also replaces the event die's look
-  (8.19): the gold and red glow in the pop-up and the natural 20's two CSS sparkles (`styles.css`, `.event-die`).*
+  (8.19): the gold and red glow in the pop-up and the natural 20's two CSS sparkles (`styles.css`, `.event-die`), the
+  same on a d6's 6; the d6's look (8.21, `src/scene/d6.js` and `src/scene/dice.js`: the desk's ivory, 3×3-pixel
+  round pips), and the plain square every other die still is in the pop-up.*
 - [ ] **CR-15** Class fish (D114): how each looks on the water, its aura and the witch's spells, and their log lines.
   *The fish itself shows below the surface in its ring, seen from the bank (D131). Still Claude's: the ring of dots
   (`src/scene/scene.js`) and the lines in `src/strings.js` (`log.champion-*`).*
@@ -398,8 +402,9 @@ placeholder, it's added here.
   (`escaped-prisoner`, `prisoner-guard`, `the-marked-stone`) and the bog's (`body-in-the-bog`), from the owner's notes,
   edited; the Elven cogwheel and the Guild pouch; the ten goblin pieces (`goblin-*`), their names, flavour and
   numbers, and their three loot tables; the Singed hat debuff.
-  Also the fence's look (`content/events/fence.md`), the rebuilding debuff's words (`content/buffs/rebuilding.json`)
-  and the log lines for a piece rebuilding and a place that hides (`PLACEHOLDER_UI`), 8.19.*
+  Also the rebuilding debuff's words (`content/buffs/rebuilding.json`) and the log lines for a piece rebuilding and a
+  place that hides (`PLACEHOLDER_UI`), 8.19, both reworded in 8.21; the fence's look (`content/events/fence.md`) is
+  retired (8.21).*
 - [ ] **CR-12** Names: the spots (placeholder names since D101), the "Greedy" and "Bent" marks on fish (D106), and the
   perks' names and texts (all Claude's). *From Phase 11: the Conservationist's and Look
   Underwater's descriptions, the Queasy debuff, the fight styles' journal and manoeuvre lines

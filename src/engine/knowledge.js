@@ -98,7 +98,7 @@ export function openByFragments(state) {
 export function spotKnown(state, location, spot) {
   const data = content.locations[location]?.spots?.find((/** @type {{ id: string }} */ s) => s.id === spot);
   if (!data) return false;
-  // A place that comes and goes (8.17): there only while its needs are met, as the bird's fence in town.
+  // A place that comes and goes (8.17): there only while its needs are met (a caravan's camp, soldiers' post).
   if (data.needs?.length && !meetsAll(state, data.needs)) return false;
   return data.learnAfter === undefined || Boolean(state.known[knownKey(location, 'spot', spot)]);
 }

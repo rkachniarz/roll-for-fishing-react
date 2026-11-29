@@ -44,7 +44,7 @@ import { pick } from './tables.js';
 import { diceFrom, levelFor } from './state.js';
 import { clock } from './time.js';
 import { RARITIES } from './fish.js';
-import { learn, spotKnown } from './knowledge.js';
+import { learn, placeOpen, spotKnown } from './knowledge.js';
 import { hasPerk, levelUp } from './perks.js';
 import { vendorStatus } from './schedule.js';
 import { giveBuff } from './buffs.js';
@@ -318,8 +318,11 @@ export function tapEvent(state, id) {
 
 /**
  * A place that comes and goes (8.17) hid with the player standing in it
- * (D195): they are moved out to the location's first spot still there, as an
- * event's `go:` moves them. Changes `state` in place.
+ * (D196, refining D195): they go back where they came from (`cameFrom`), if
+ * they can still go there; or else to the town's first spot, as a new game's
+ * start if the town isn't open yet. Held at a location (R10.8), they stay in
+ * it, at its first spot still there. Moved as an event's `go:` moves them.
+ * Changes `state` in place.
  * @param {GameState} state
  * @returns {GameEvent[]}
  */
@@ -327,14 +330,45 @@ export function leaveHidden(state) {
   const loc = content.locations[state.location];
   const here = loc?.spots?.find((/** @type {{ id: string }} */ s) => s.id === state.spot);
   if (!here?.needs?.length || meetsAll(state, here.needs)) return [];
-  const to = loc.spots.find((/** @type {{ id: string }} */ s) => s.id !== here.id && spotKnown(state, loc.id, s.id));
+  const to = wayBack(state, here.id);
   if (!to) return [];
   // As with `go`: the surface features stay behind, and a lit ability goes dark.
   partFish(state);
-  state.spot = to.id;
+  state.cameFrom = { location: state.location, spot: state.spot };
+  state.location = to.location;
+  state.spot = to.spot;
   state.features = [];
   state.lit = {};
-  return [{ type: 'place-hid', location: loc.id, spot: here.id, to: to.id }];
+  return [{ type: 'place-hid', location: loc.id, spot: here.id, to }];
+}
+
+/**
+ * Where a player goes from a place that hid (D196); null if nowhere will do.
+ * @param {GameState} state
+ * @param {string} hidden  The spot that hid, at the player's location.
+ * @returns {{ location: string, spot: string | null } | null}
+ */
+function wayBack(state, hidden) {
+  /** @param {{ location: string, spot: string | null } | null | undefined} where */
+  const fits = (where) =>
+    Boolean(where && content.locations[where.location]) &&
+    !(where?.location === state.location && where?.spot === hidden) &&
+    (!state.locked || where?.location === state.locked) &&
+    (where?.location === state.location || placeOpen(state, /** @type {string} */ (where?.location))) &&
+    (where?.spot == null ? !content.locations[/** @type {string} */ (where?.location)].spots?.length : spotKnown(state, /** @type {string} */ (where?.location), where.spot));
+  if (fits(state.cameFrom)) return state.cameFrom;
+  /** @param {string} id */
+  const firstSpot = (id) => {
+    const spot = content.locations[id]?.spots?.find((/** @type {{ id: string }} */ s) => !(id === state.location && s.id === hidden) && spotKnown(state, id, s.id));
+    return spot ? { location: id, spot: spot.id } : null;
+  };
+  // Held here (R10.8): somewhere else in the same place.
+  if (state.locked) return state.locked === state.location ? firstSpot(state.location) : null;
+  const town = Object.values(content.locations).find((l) => l.town && !l.retired);
+  const inTown = town ? firstSpot(town.id) : null;
+  if (inTown && fits(inTown)) return inTown;
+  const start = content.rules['new-game'];
+  return fits({ location: start.location, spot: start.spot }) ? { location: start.location, spot: start.spot } : firstSpot(state.location);
 }
 
 /**
@@ -506,6 +540,8 @@ function applyEffect(state, effect, dice) {
       // Moved by an event (7.6): the surface features stay behind, as with travel.
       const loc = content.locations[effect.location];
       partFish(state);
+      // Where they came from, for a place that hides (D196).
+      state.cameFrom = { location: state.location, spot: state.spot };
       state.location = effect.location;
       state.spot = effect.spot ?? loc.spots?.[0]?.id ?? null;
       state.features = [];
@@ -552,6 +588,7 @@ function applyEffect(state, effect, dice) {
         if (state.locked === effect.location) state.locked = null;
         // As with `go`: the schools and big fish stay behind with their fish, and a lit ability goes dark.
         partFish(state);
+        state.cameFrom = { location: state.location, spot: state.spot };
         state.location = start.location;
         state.spot = start.spot;
         state.features = [];

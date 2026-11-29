@@ -23,7 +23,7 @@ import { windStart } from './wind.js';
 import { PLAYER_FIXED, playerLook } from './people.js';
 
 /** Bump with a migration below whenever the shape changes. */
-export const SAVE_VERSION = 29;
+export const SAVE_VERSION = 30;
 
 /**
  * One stream per consumer (D4): drawing more from one never shifts another.
@@ -77,6 +77,8 @@ export const STREAMS = ['cast-timing', 'fishing', 'line', 'effects', 'weather', 
  *   people is the look's (D188).
  * @property {string} location
  * @property {string | null} spot
+ * @property {{ location: string, spot: string | null } | null} cameFrom  Where the player was before they came
+ *   here (travel, an event's `go:`): where a place that hides sends them back to (D196). Null at a new game.
  * @property {number} time  Game minutes (time.js).
  * @property {import('./weather.js').Weather} weather
  * @property {number} wind  The wind's cell on its hexflower (wind.js, D176): which way it blows. How strong is the weather's.
@@ -187,6 +189,7 @@ export function newGame({ seed, character, month }) {
     },
     location: start.location,
     spot: start.spot,
+    cameFrom: null,
     time,
     weather,
     wind: windStart(),
@@ -270,6 +273,8 @@ export function levelFor(xp) {
  * @type {Record<number, (save: any) => any>}
  */
 const MIGRATIONS = {
+  // 29 -> 30: where the player came from (D196), not known for a save made before.
+  29: (save) => ({ ...save, cameFrom: null }),
   // 28 -> 29: goblin gear's own stream (8.17, D193).
   28: (save) => ({ ...save, streams: { ...save.streams, gear: deriveSeed(save.seed, 'gear') } }),
   // 27 -> 28: timers events set (8.17), none yet.

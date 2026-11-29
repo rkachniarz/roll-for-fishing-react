@@ -118,7 +118,7 @@ and the art sheet at `/art.html` there.
 | `src/scene/swamp-roots.js` | Photo 3's beech foot, baked into a grid of tones for the picture under the water |
 | `src/scene/swamp-pixels.js` | The swamp painted as code from the owner's photos, into plain pixel buffers: its layout, four seasons and palettes |
 | `src/scene/faces.js` | Portraits layered from parts (D187): a look drawn at 64 for the round portrait, or 32 for an icon, colours as palette swaps; placeholder shapes until CR-19 |
-| `src/scene/dice.js` | The fight's d20s thrown over the scene, coming to rest on the numbers rolled (D99; `d20.js`: the die's shape and numbering) |
+| `src/scene/dice.js` | The fight's d20s thrown over the scene, coming to rest on the numbers rolled (D99; `d20.js`: the die's shape and numbering), and the event die in the pop-up, a d20 or a d6 with pips (8.21; `src/scene/d6.js`: its shape, numbering and pips, from SuperRollies) |
 | `src/scene/icons.js` | 32×32 icons (D98): items and fish (a default for each kind), the button row, the weather; the 64×64 event pictures (D142); rarity colours |
 | `src/ui/flight.js` | A catch's icon flying from the bobber to the bucket or bag |
 | `src/ui/floater.js` | How a strike went, floating up from the bobber |

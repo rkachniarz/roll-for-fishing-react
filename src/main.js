@@ -566,16 +566,19 @@ const EVENT_DIE_HOLD_MS = 900;
 /**
  * The event die (8.19, D195): a choice's roll (D192) shown in the pop-up, where its
  * choices were. It rolls and lands gold if it was enough, red if not, with a
- * natural 20 lit up (a placeholder look, CR-9); then `done` goes on to the
- * next slide. The engine rolled it already; the total, with the hidden Luck,
- * is never shown (R6.7). A d20 is the desk's die (src/scene/dice.js), drawn at
- * a whole number of device pixels (D10); other dice are a plain square with
- * the number until they have their own. Reduced motion: it is there at once.
+ * natural 20 lit up (a placeholder look, CR-9), and a d6's 6 the same (8.21);
+ * then `done` goes on to the next slide. The engine rolled it already; the
+ * total, with the hidden Luck, is never shown (R6.7). A d20 is the desk's die
+ * and a d6 one with pips (src/scene/dice.js, 8.21), drawn at a whole number of
+ * device pixels (D10); other dice are a plain square with the number until
+ * they have their own. Reduced motion: it is there at once.
  * @param {GameEvent} roll  The `event-roll` event: its die, the face it shows, whether it was enough.
  * @param {() => void} done
  */
 function showEventDie(roll, done) {
-  const natural = roll.die === 'd20' && roll.result === 20;
+  // The die's top face: the flair a natural 20 has, a d6 has on a 6 (8.21).
+  const drawn = /** @type {Record<string, number>} */ ({ d20: 20, d6: 6 })[roll.die];
+  const natural = roll.result === drawn;
   const box = document.createElement('div');
   box.className = 'event-die';
   box.dataset.die = roll.die;
@@ -588,7 +591,7 @@ function showEventDie(roll, done) {
     if (natural) box.classList.add('natural');
     window.setTimeout(done, EVENT_DIE_HOLD_MS);
   };
-  if (roll.die !== 'd20') {
+  if (!drawn) {
     const face = Object.assign(document.createElement('span'), { className: 'event-die-face', textContent: still ? String(roll.result) : '?' });
     box.append(face);
     if (still) land();
@@ -611,7 +614,7 @@ function showEventDie(roll, done) {
   box.append(canvas);
   const ink = roll.made ? DICE_COLOURS.gold : DICE_COLOURS.crit;
   const start = performance.now();
-  const { settled } = dice.roll([{ value: roll.result, kept: true, landInk: ink }], { x: EVENT_DIE.w / 2, y: EVENT_DIE.h / 2 + 4 }, still ? start - 1e5 : start, undefined, { stay: true });
+  const { settled } = dice.roll([{ value: roll.result, kept: true, landInk: ink, shape: roll.die }], { x: EVENT_DIE.w / 2, y: EVENT_DIE.h / 2 + 4 }, still ? start - 1e5 : start, undefined, { stay: true });
   let landed = false;
   const frame = () => {
     const now = performance.now();
@@ -940,13 +943,14 @@ function describeEvent(e) {
       ];
     }
     case 'gear-rebuilding':
-      // A snapped piece mends, rolling nothing for a while (8.19).
+      // A snapped piece mends, its own d20 resting for a while (8.19, D196).
       return tParts('log.gear-rebuilding', { item: itemLink(e.item) });
     case 'place-hid': {
-      // A place that hid with the player in it (8.19).
-      const spots = content.locations[e.location]?.spots ?? [];
-      const name = (/** @type {string} */ id) => t(spots.find((/** @type {{ id: string }} */ x) => x.id === id)?.name ?? id);
-      return [t('log.place-hid', { spot: name(e.spot), to: name(e.to) })];
+      // A place that hid with the player in it (8.19): back where they came from (D196). The line names
+      // only where they go, so it fits any place that hides.
+      const loc = content.locations[e.to.location];
+      const where = loc?.spots?.find((/** @type {{ id: string }} */ x) => x.id === e.to.spot);
+      return [t('log.place-hid', { to: t(where?.name ?? loc?.name ?? e.to.location) })];
     }
     case 'gear-item': {
       const parts = tParts('log.gear-found', { item: itemLink(e.found) });

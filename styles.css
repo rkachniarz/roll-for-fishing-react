@@ -663,7 +663,7 @@ body {
   color: var(--accent);
 }
 
-/* The event die (8.19): a choice's roll lands gold if it was enough, red if not; a natural 20 shines. The glow
+/* The event die (8.19): a choice's roll lands gold if it was enough, red if not; a natural 20 shines, and a d6's 6 (8.21). The glow
    and the sparkle are a placeholder look (CR-9). */
 .event-die {
   position: relative;

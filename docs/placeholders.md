@@ -243,7 +243,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | water-lobelia | flavor |
 | waterwheel-plant | flavor |
 
-## locations (19)
+## locations (20)
 
 | id | what is a placeholder |
 |---|---|
@@ -259,6 +259,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | river / river-mouth | name |
 | town | all of it |
 | town / inn / hotspot door | all of it |
+| town / inn / hotspot stairs | all of it |
 | town / inn / hotspot hearth | all of it |
 | town / inn / hotspot fire | all of it |
 | town / inn / hotspot innkeeper | all of it |

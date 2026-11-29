@@ -8,9 +8,12 @@
 //   needs   shown only while these are met, in the event words (docs/events.md);
 //           left out, always there (the fence on the street)
 //   event   a `trigger: tap` event it starts when tapped (the innkeeper's talk)
-//   go      a spot of the same location it walks to (the inn's door, out)
+//   go      a spot of the same location it walks to (the inn's door, out; its
+//           stairs, up to the room, 8.21); not shown while the player doesn't
+//           know of that spot, as the map wouldn't show it (R11.8)
 //
-// With neither `event` nor `go` it is scenery: drawn, never tapped (the bar).
+// With neither `event` nor `go` it is scenery: drawn, never tapped (the bar,
+// and the street's fence, silent since 8.21: only the bird on it does anything).
 // Which show for a state and what a tap does is here, so the tests can play it
 // without a page; src/scene/views.js draws them and src/main.js taps them,
 // converting the pointer with scene.toScene (CLAUDE.md, whole pixels).
@@ -20,6 +23,7 @@
 
 import { content } from '../generated/content.js';
 import { meetsAll, tapEvent } from './events.js';
+import { spotKnown } from './knowledge.js';
 
 /** @typedef {import('./state.js').GameState} GameState */
 /** @typedef {import('./game.js').GameEvent} GameEvent */
@@ -31,7 +35,7 @@ import { meetsAll, tapEvent } from './events.js';
  * @property {number} y
  * @property {number} w
  * @property {number} h
- * @property {'rect' | 'ellipse' | 'triangle' | 'figure' | 'fence'} [shape]  Its placeholder look; a box by default.
+ * @property {'rect' | 'ellipse' | 'triangle' | 'figure' | 'fence' | 'stairs'} [shape]  Its placeholder look; a box by default.
  * @property {string} colour
  * @property {string} [person]  A figure's townsperson (content/people/), for their colours (D187).
  * @property {import('../../tools/event-text.mjs').Need[]} [needs]
@@ -61,7 +65,7 @@ export function hotspotsHere(state) {
   const inside = insideHere(state);
   /** @type {Hotspot[]} */
   const all = (inside ? inside.hotspots : loc.hotspots) ?? [];
-  return all.filter((h) => !h.needs?.length || meetsAll(state, h.needs));
+  return all.filter((h) => (!h.needs?.length || meetsAll(state, h.needs)) && (!h.go || spotKnown(state, state.location, h.go)));
 }
 
 /**

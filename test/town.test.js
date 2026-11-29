@@ -145,14 +145,13 @@ test('night sends the player to town; arriving at the inn the first time, the in
   assert.equal(s.event?.id, 'your-room');
 });
 
-test("hotspots: the street's fence, the inn drawn inside, the innkeeper tapped to talk (8.19, D194)", () => {
+test("hotspots: the street's silent fence, the inn drawn inside, the innkeeper tapped to talk, the stairs (8.19, 8.21, D194)", () => {
   const street = /** @type {GameState} */ ({ ...game(), location: 'town', spot: 'square', flags: { 'met-innkeeper': true } });
   assert.equal(insideHere(street), null);
   assert.deepEqual(hotspotsHere(street).map((h) => h.id), ['fence'], 'the fence, always there');
   const fence = /** @type {import('../src/engine/hotspots.js').Hotspot} */ (hotspotsHere(street)[0]);
-  assert.equal(hotspotAt(street, { x: fence.x + 1, y: fence.y + 1 })?.id, 'fence');
-  assert.equal(hotspotAt(street, { x: fence.x + fence.w, y: fence.y }), null, 'the box ends where it says');
-  assert.equal(tapHotspot(street, 'fence').state.event?.id, 'fence', 'a look at it');
+  assert.equal(hotspotAt(street, { x: fence.x + 1, y: fence.y + 1 }), null, 'silent scenery (8.21)');
+  assert.equal(tapHotspot(street, 'fence').state, street, 'no look of its own');
 
   // Arriving at the inn, once the innkeeper is met: the inside, and no dialogue until they're tapped.
   const inn = /** @type {GameState} */ ({ ...street, spot: 'inn' });
@@ -172,16 +171,22 @@ test("hotspots: the street's fence, the inn drawn inside, the innkeeper tapped t
   assert.deepEqual(tapHotspot(inn, 'door'), { state: inn, events: [], go: 'square' }, 'the door walks out');
   assert.equal(tapHotspot(inn, 'bar').state, inn);
   assert.equal(tapHotspot(inn, 'fence').state, inn, "the street's hotspots aren't inside");
+  // The stairs up to the room (8.21), beside the door, once the player knows of the room.
+  assert.ok(!here.includes('stairs'), 'not before the room is known');
+  const knows = /** @type {GameState} */ ({ ...inn, known: { ...inn.known, 'town:spot:room': 'found' } });
+  const stairs = /** @type {import('../src/engine/hotspots.js').Hotspot} */ (hotspotsHere(knows).find((h) => h.id === 'stairs'));
+  assert.equal(hotspotAt(knows, { x: stairs.x + stairs.w - 2, y: stairs.y + stairs.h - 2 })?.id, 'stairs');
+  assert.deepEqual(tapHotspot(knows, 'stairs'), { state: knows, events: [], go: 'room' }, 'up to the room');
 });
 
 test('a hotspot with needs shows only while they are met, over what it sits on (8.19, D194)', () => {
   const town = content.locations.town;
   const fence = town.hotspots[0];
-  town.hotspots.push({ id: 'test-bird', x: fence.x + 4, y: fence.y - 6, w: 10, h: 10, colour: '#888888', needs: [{ kind: 'flag', name: 'bird-waiting' }], event: 'fence' });
+  town.hotspots.push({ id: 'test-bird', x: fence.x + 4, y: fence.y - 6, w: 10, h: 10, colour: '#888888', needs: [{ kind: 'flag', name: 'bird-waiting' }], event: 'the-bird' });
   try {
     const s = /** @type {GameState} */ ({ ...game(), location: 'town', spot: 'square' });
     assert.ok(!hotspotsHere(s).some((h) => h.id === 'test-bird'));
-    assert.equal(hotspotAt(s, { x: fence.x + 6, y: fence.y + 1 })?.id, 'fence');
+    assert.equal(hotspotAt(s, { x: fence.x + 6, y: fence.y + 1 }), null, 'only the silent fence');
     assert.equal(tapHotspot(s, 'test-bird').state, s, 'not there: no tap');
     const waiting = /** @type {GameState} */ ({ ...s, flags: { 'bird-waiting': true } });
     assert.deepEqual(hotspotsHere(waiting).map((h) => h.id), ['fence', 'test-bird']);

@@ -779,7 +779,7 @@ function checkEvents(all, errors, warnings, root) {
     if (event.face && !all.people[event.face]) errors.push(`${where}: "face: ${event.face}", but there is no content/people/${event.face}.json`);
     if (event.trigger === 'needs' && event.needs.length === 0) errors.push(`${where}: "trigger: needs" with no needs would start at once`);
     if (event.trigger === 'needs' && !event.once && !event.again) warnings.push(`${where}: "trigger: needs" with "once: false" starts again after every cast while its needs are met`);
-    if ((event.trigger === 'meter' || event.trigger === 'item' || event.trigger === 'tap') && !startedBy.has(event.id)) warnings.push(`${where}: nothing starts it`);
+    if ((event.trigger === 'meter' || event.trigger === 'item' || event.trigger === 'tap') && !event.retired && !startedBy.has(event.id)) warnings.push(`${where}: nothing starts it`);
     if (event.trigger === 'arrive' && !event.needs.some((/** @type {any} */ n) => n.kind === 'location' || n.kind === 'spot')) {
       warnings.push(`${where}: "trigger: arrive" with no "needs: location" or "needs: spot" starts on arriving anywhere`);
     }

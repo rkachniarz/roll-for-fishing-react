@@ -14,7 +14,7 @@ import { buildContent, eventText } from '../tools/content.mjs';
 import { content } from '../src/generated/content.js';
 import { METER_FIRES, afterCast, arrive, canStart, choose, meets, openSlide, startEvent, textNow, uselessJunk } from '../src/engine/events.js';
 import { castLine, tick, travel } from '../src/engine/game.js';
-import { deserialize, newGame } from '../src/engine/state.js';
+import { SAVE_VERSION, deserialize, newGame } from '../src/engine/state.js';
 import { createRng } from '../src/rng.js';
 import { diceFor } from '../src/dice.js';
 import { t } from '../src/strings.js';
@@ -948,7 +948,7 @@ test('a place that comes and goes: a spot with needs is there only while they ar
   }
 });
 
-test('a place that hides moves a player standing there out to the first spot (8.19)', () => {
+test('a place that hides sends the player back where they came from, or else to town (8.19, D196)', () => {
   const lake = content.locations.lake;
   lake.spots.push({ id: 'test-fence', name: 'spot.lake.reedy-shore', map: { x: 10, y: 10 }, needs: [{ kind: 'flag', name: 'bird-waiting' }] });
   try {
@@ -965,12 +965,26 @@ x
   clear: bird-waiting
 - It stays -> end
 `), () => {
-      const there = { ...startEvent(game(), 'test-hide'), location: 'lake', spot: 'test-fence', flags: { 'bird-waiting': true } };
+      // Walked there from the swamp: travel keeps where they came from.
+      const s = { ...game(), location: 'lake', spot: 'swamp', known: { 'lake:spot:swamp': 'found' }, flags: { 'bird-waiting': true } };
+      const walked = travel(s, 'lake', 'test-fence').state;
+      assert.deepEqual(walked.cameFrom, { location: 'lake', spot: 'swamp' });
+      const there = startEvent(walked, 'test-hide');
       const stays = choose(there, 1);
       assert.equal(stays.state.spot, 'test-fence', 'still there while its needs are met');
       const gone = choose(there, 0);
-      assert.equal(gone.state.spot, lake.spots[0].id, "out to the location's first spot");
-      assert.deepEqual(gone.events.find((e) => e.type === 'place-hid'), { type: 'place-hid', location: 'lake', spot: 'test-fence', to: lake.spots[0].id });
+      assert.deepEqual([gone.state.location, gone.state.spot], ['lake', 'swamp'], 'back where they came from');
+      assert.deepEqual(gone.events.find((e) => e.type === 'place-hid'), { type: 'place-hid', location: 'lake', spot: 'test-fence', to: { location: 'lake', spot: 'swamp' } });
+      assert.deepEqual(gone.state.cameFrom, { location: 'lake', spot: 'test-fence' });
+      // Nowhere known to go back to: the town's first spot, once the town is open; before, where a new game starts.
+      const nowhere = { ...there, cameFrom: null };
+      const toTown = choose({ ...nowhere, places: { town: 'open' } }, 0);
+      assert.deepEqual([toTown.state.location, toTown.state.spot], ['town', content.locations.town.spots[0].id], "the town's first spot");
+      const start = content.rules['new-game'];
+      assert.deepEqual([choose(nowhere, 0).state.location, choose(nowhere, 0).state.spot], [start.location, start.spot], 'the town not open yet');
+      // Where they came from, gone too (a spot they no longer know of): to town.
+      const stale = choose({ ...there, known: {}, places: { town: 'open' } }, 0);
+      assert.equal(stale.state.location, 'town');
       // Elsewhere, nothing moves.
       const elsewhere = choose({ ...there, spot: lake.spots[0].id }, 0);
       assert.ok(!elsewhere.events.some((e) => e.type === 'place-hid'));
@@ -980,11 +994,19 @@ x
     lake.spots[lake.spots.length - 1].needs = [{ kind: 'timer', name: 'bird-away' }];
     const after = structuredClone(s);
     const events = afterCast(after, diceFor(createRng(1)), {});
-    assert.equal(after.spot, lake.spots[0].id);
+    assert.equal(after.spot, content.rules['new-game'].spot);
     assert.ok(events.some((e) => e.type === 'place-hid'));
   } finally {
     lake.spots.pop();
   }
+});
+
+test('a version 29 save has come from nowhere (D196)', () => {
+  const s = game();
+  const { cameFrom: _, ...old } = s;
+  const migrated = deserialize(JSON.stringify({ ...old, version: 29 }));
+  assert.equal(migrated.cameFrom, null);
+  assert.equal(migrated.version, SAVE_VERSION);
 });
 
 test('a version 27 save gets no timers', () => {

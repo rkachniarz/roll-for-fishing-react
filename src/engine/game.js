@@ -613,7 +613,8 @@ export function travel(state, location, spot, { force = false } = {}) {
   const next = structuredClone(state);
   // The schools and big fish stay behind, and their fish go from the pool with them (D156).
   partFish(next);
-  Object.assign(next, { location, spot, features: [], lit: {} });
+  // Where they came from, for a place that hides (D196).
+  Object.assign(next, { location, spot, features: [], lit: {}, cameFrom: { location: state.location, spot: state.spot } });
   // Back in the room: what happened in the aquarium meanwhile (D152).
   const meals = content.locations[location]?.town && spot === 'room' ? tankMeals(next) : [];
   return { state: next, events: [...meals, ...arrive(next)] };
@@ -989,7 +990,7 @@ function resolveCast(state, cast) {
     events.push({ type: 'gear-item', item: got.from, found: got.id, count: got.count });
   }
   for (const id of cast.gear?.buffs ?? []) events.push(...giveBuff(next, id));
-  // A piece that snapped the line rebuilds for a while, rolling nothing (8.19).
+  // A piece that snapped the line rebuilds for a while, its own d20 resting (8.19, D196).
   for (const id of cast.gear?.mend ?? []) events.push(...startRebuilding(next, id));
   if (cast.gear?.meter) next.eventMeter = Math.max(0, next.eventMeter + cast.gear.meter);
 

@@ -8,12 +8,27 @@
 // steps by a light from the top left, numbers in a 3×5 pixel font. A drawn
 // die is never scaled (R7.3); it's drawn again, turned a little further.
 // The shadow is a checkerboard, and the dice go in an ordered dither.
+//
+// Two shapes (8.21): the d20, and a d6 with pips (d6.js, borrowed from
+// SuperRollies) for the events' rolls. Any other die is a plain square in the
+// event's pop-up (src/main.js), not drawn here.
 
 import { Sprite, Texture } from 'pixi.js';
 import { FACES, NUMBERS, NORMALS, VERTS, apply, multiply, restPose, rotation } from './d20.js';
+import * as D6 from './d6.js';
 
 /** The die's corners lie on a circle this many pixels across, less one. */
 const RADIUS = 17;
+/**
+ * A d6's corners: a face 22 pixels across, about 0.8 of a d20 as on a real
+ * table (SuperRollies' size), and room for three 3-pixel pips with gaps.
+ */
+const RADIUS_D6 = 19;
+/** The shapes dice.js draws, each as d20.js lays one out. */
+const SHAPES = {
+  d20: { FACES, NUMBERS, NORMALS, VERTS, restPose, radius: RADIUS },
+  d6: { FACES: D6.FACES, NUMBERS: D6.NUMBERS, NORMALS: D6.NORMALS, VERTS: D6.VERTS, restPose: D6.restPose, radius: RADIUS_D6 },
+};
 /** From the throw to rest. */
 export const ROLL_MS = 700;
 /** At rest, the number showing. */
@@ -77,6 +92,7 @@ const LIGHT = (() => {
 
 /**
  * @typedef {Object} DieThrow
+ * @property {'d20' | 'd6'} shape  Which die (8.21): the d20 everywhere, the d6 for an event's roll.
  * @property {number} value   The number it lands on.
  * @property {boolean} kept   False for a die that didn't count.
  * @property {boolean} crit   Its number in red: a natural 20.
@@ -140,7 +156,7 @@ export function createDice(addTo, rand) {
   /**
    * Throws dice that come to rest side by side: the player's around `at`, the
    * fish's (6.8) around `fishAt`, from the other side of the desk.
-   * @param {{ value: number, kept: boolean, crit?: boolean, fish?: boolean, gold?: boolean, landInk?: string }[]} values
+   * @param {{ value: number, kept: boolean, crit?: boolean, fish?: boolean, gold?: boolean, landInk?: string, shape?: 'd20' | 'd6' }[]} values
    * @param {{ x: number, y: number }} at  Where the player's gather, in the layer's pixels.
    * @param {number} now
    * @param {{ x: number, y: number }} [fishAt]  Where the fish's gather.
@@ -163,7 +179,9 @@ export function createDice(addTo, rand) {
       const f = { x: from.x + (i - (group.length - 1) / 2) * gap * 0.6, y: from.y + (v.fish ? -i : i) * 6 };
       const dx = to.x - f.x, dy = to.y - f.y;
       const distance = Math.hypot(dx, dy);
+      const shape = v.shape ?? 'd20';
       return {
+        shape,
         value: v.value,
         kept: v.kept,
         crit: v.crit ?? false,
@@ -179,7 +197,7 @@ export function createDice(addTo, rand) {
         axis: /** @type {import('./d20.js').Vec} */ ([dy / distance, dx / distance, (rand() - 0.5) * 0.6]),
         turns: distance / RADIUS + 2 + rand() * 2,
         spin: (rand() - 0.5) * 3,
-        rest: restPose(v.value),
+        rest: SHAPES[shape].restPose(v.value),
       };
     });
     settledAt = Math.max(...dice.map((d) => d.start + d.rollMs));
@@ -276,32 +294,37 @@ export function createDice(addTo, rand) {
     const ink = rgb(dim ? C.dimInk : p.die.landInk && landed ? p.die.landInk : p.die.crit && landed ? C.crit : p.die.gold ? C.gold : fish ? C.fishInk : C.ink);
     const outlined = p.die.gold || Boolean(p.die.landInk && landed);
     const cx = p.x, cy = p.y - p.h;
+    const shape = SHAPES[p.die.shape];
+    const R = shape.radius;
 
-    // The faces that face the viewer, as triangles on the page.
-    const corners = VERTS.map((v) => apply(p.turn, v));
+    // The faces that face the viewer, as polygons on the page: triangles on a d20, squares on a d6.
+    const corners = shape.VERTS.map((v) => apply(p.turn, v));
     /** @type {{ face: number, pts: number[][], step: number, z: number }[]} */
     const front = [];
-    FACES.forEach((f, i) => {
-      const n = apply(p.turn, NORMALS[i]);
+    shape.FACES.forEach((f, i) => {
+      const n = apply(p.turn, shape.NORMALS[i]);
       if (n[2] <= 0) return;
       const light = n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2];
       const step = light >= 0.62 ? 0 : light >= 0.32 ? 1 : light >= 0.02 ? 2 : 3;
-      front.push({ face: i, pts: f.map((v) => [corners[v][0] * RADIUS, corners[v][1] * RADIUS]), step, z: n[2] });
+      front.push({ face: i, pts: f.map((v) => [corners[v][0] * R, corners[v][1] * R]), step, z: n[2] });
     });
 
     // Which face each pixel shows, -1 for none.
-    const span = RADIUS + 2;
+    const span = R + 2;
     const side = span * 2 + 1;
     const cell = new Int8Array(side * side).fill(-1);
     for (let y = 0; y < side; y++) for (let x = 0; x < side; x++) {
       // The pixel's middle, in the die's terms: x right, y up.
       const u = x - span + 0.5, v = span - y - 0.5;
       for (let k = 0; k < front.length; k++) {
-        const [a, b, c] = front[k].pts;
-        const e1 = (b[0] - a[0]) * (v - a[1]) - (b[1] - a[1]) * (u - a[0]);
-        const e2 = (c[0] - b[0]) * (v - b[1]) - (c[1] - b[1]) * (u - b[0]);
-        const e3 = (a[0] - c[0]) * (v - c[1]) - (a[1] - c[1]) * (u - c[0]);
-        if (e1 >= 0 && e2 >= 0 && e3 >= 0) {
+        // Inside a convex face turned to the viewer: to the left of every edge.
+        const pts = front[k].pts;
+        let inside = true;
+        for (let e = 0; e < pts.length && inside; e++) {
+          const a = pts[e], b = pts[(e + 1) % pts.length];
+          inside = (b[0] - a[0]) * (v - a[1]) - (b[1] - a[1]) * (u - a[0]) >= 0;
+        }
+        if (inside) {
           cell[y * side + x] = k;
           break;
         }
@@ -320,30 +343,52 @@ export function createDice(addTo, rand) {
       const edge = (right >= 0 && right !== k && front[right].step <= front[k].step) || (below >= 0 && below !== k && front[below].step <= front[k].step);
       put(gx, gy, steps[Math.min(3, front[k].step + (edge ? 1 : 0))]);
     }
-    // Numbers on the faces turned nearly to the viewer, upright on the page.
+    // What's printed on each face as page pixels: a d20's number, upright on the page, on the faces turned
+    // nearly to the viewer; a d6's pips (8.21), on every face turned well towards it, turning with the face.
+    /** @type {[number, number][][]} */
+    const prints = [];
     for (const f of front) {
-      if (f.z < 0.8) continue;
-      const mx = (f.pts[0][0] + f.pts[1][0] + f.pts[2][0]) / 3;
-      const my = (f.pts[0][1] + f.pts[1][1] + f.pts[2][1]) / 3;
-      const text = String(NUMBERS[f.face]);
-      const w = text.length * 4 - 1;
-      const left = Math.round(cx + mx - w / 2);
-      const top = Math.round(cy - my - 2.5);
-      // A gold number is outlined first, all round, so it reads on the pale face.
-      const lit = (/** @type {number} */ x, /** @type {number} */ y) => {
-        const i = Math.floor(x / 4);
-        return x >= 0 && y >= 0 && y < 5 && i < text.length && x % 4 < 3 && DIGITS[Number(text[i])][y][x % 4] === '#';
-      };
+      /** @type {[number, number][]} */
+      const lit = [];
+      if (p.die.shape === 'd6') {
+        if (f.z < 0.45) continue;
+        const { right, up } = D6.FACE_AXES[f.face];
+        const n = D6.NORMALS[f.face];
+        // The pips' grid: a third of the way from the face's middle to its edge and beyond, as on a real die.
+        const step = D6.HALF * 0.62;
+        for (const [col, row] of D6.PIPS[D6.NUMBERS[f.face]]) {
+          const at = /** @type {import('./d20.js').Vec} */ ([0, 1, 2].map((i) => n[i] * D6.HALF + right[i] * (col - 1) * step - up[i] * (row - 1) * step));
+          const q = apply(p.turn, at);
+          const px = Math.round(cx + q[0] * R), py = Math.round(cy - q[1] * R);
+          // Face on, a round pip of five pixels; slanted away, one.
+          if (f.z >= 0.8) for (const [dx, dy] of [[0, 0], [-1, 0], [1, 0], [0, -1], [0, 1]]) lit.push([px + dx, py + dy]);
+          else lit.push([px, py]);
+        }
+      } else {
+        if (f.z < 0.8) continue;
+        const mx = (f.pts[0][0] + f.pts[1][0] + f.pts[2][0]) / 3;
+        const my = (f.pts[0][1] + f.pts[1][1] + f.pts[2][1]) / 3;
+        const text = String(NUMBERS[f.face]);
+        const w = text.length * 4 - 1;
+        const left = Math.round(cx + mx - w / 2);
+        const top = Math.round(cy - my - 2.5);
+        [...text].forEach((ch, i) => {
+          DIGITS[Number(ch)].forEach((row, ry) => {
+            for (let rx = 0; rx < 3; rx++) if (row[rx] === '#') lit.push([left + i * 4 + rx, top + ry]);
+          });
+        });
+      }
+      prints.push(lit);
+    }
+    for (const lit of prints) {
+      // A gold or landed number is outlined first, all round, so it reads on the pale face.
       if (outlined) {
-        for (let y = -1; y <= 5; y++) for (let x = -1; x <= w; x++) {
-          if (!lit(x, y) && (lit(x - 1, y) || lit(x + 1, y) || lit(x, y - 1) || lit(x, y + 1))) put(left + x, top + y, outline);
+        const on = new Set(lit.map(([x, y]) => `${x},${y}`));
+        for (const [x, y] of lit) {
+          for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (!on.has(`${x + dx},${y + dy}`)) put(x + dx, y + dy, outline);
         }
       }
-      [...text].forEach((ch, i) => {
-        DIGITS[Number(ch)].forEach((row, ry) => {
-          for (let rx = 0; rx < 3; rx++) if (row[rx] === '#') put(left + i * 4 + rx, top + ry, ink);
-        });
-      });
+      for (const [x, y] of lit) put(x, y, ink);
     }
   }
 

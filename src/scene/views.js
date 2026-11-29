@@ -19,7 +19,7 @@ import { SILT_DRIFT, paintSwampUnder, underFloor } from './swamp-under.js';
 
 /**
  * @typedef {{ id: string, x: number, w: number, h: number, colour: string, roof: string }} Building
- * @typedef {{ id: string, x: number, y: number, w: number, h: number, shape: 'rect' | 'ellipse' | 'triangle' | 'figure' | 'fence',
+ * @typedef {{ id: string, x: number, y: number, w: number, h: number, shape: 'rect' | 'ellipse' | 'triangle' | 'figure' | 'fence' | 'stairs',
  *   colour: string, skin?: string, hair?: string, clothes?: string }} ViewHotspot  A hotspot's placeholder look (D194,
  *   src/engine/hotspots.js), in the play area's pixels; a figure in its townsperson's colours.
  * @typedef {{ kind: 'town', buildings: Building[], here: string | null, night?: boolean, hotspots?: ViewHotspot[] }
@@ -115,6 +115,16 @@ function shade(hex) {
   const n = parseInt(hex.slice(1), 16);
   const half = (/** @type {number} */ v) => Math.round(v * 0.45);
   return `#${[(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => half(v).toString(16).padStart(2, '0')).join('')}`;
+}
+
+/**
+ * A colour a third of the way to white, for a lit edge (the stairs' treads).
+ * @param {string} hex
+ */
+function lighter(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  const up = (/** @type {number} */ v) => Math.round(v + (255 - v) / 3);
+  return `#${[(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => up(v).toString(16).padStart(2, '0')).join('')}`;
 }
 
 /**
@@ -302,6 +312,15 @@ export function createViews(parent, rand) {
         for (let px = 0; px <= h.w - 2; px += 8) back.rect(x + px, h.y, 2, h.h).fill(c(h.colour));
         back.rect(x, h.y + Math.round(h.h * 0.25), h.w, 2).fill(c(h.colour));
         back.rect(x, h.y + Math.round(h.h * 0.65), h.w, 2).fill(c(h.colour));
+      } else if (h.shape === 'stairs') {
+        // Steps rising to the right, each a column a step taller (8.21).
+        const steps = Math.max(2, Math.round(h.h / 9));
+        for (let i = 0; i < steps; i++) {
+          const left = Math.round((i * h.w) / steps), right = Math.round(((i + 1) * h.w) / steps);
+          const top = h.y + h.h - Math.round(((i + 1) * h.h) / steps);
+          back.rect(x + left, top, right - left, h.y + h.h - top).fill(c(h.colour));
+          back.rect(x + left, top, right - left, 1).fill(c(lighter(h.colour)));
+        }
       } else if (h.shape === 'figure') {
         // A person: shoulders and body in their clothes, a round head in their skin, a cap of hair.
         const head = Math.max(3, Math.round(h.w * 0.3));

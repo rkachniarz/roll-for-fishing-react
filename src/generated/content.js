@@ -10557,7 +10557,6 @@ export const content = {
           "h": 20,
           "shape": "fence",
           "colour": "#8a6a44",
-          "event": "fence",
           "placeholder": true,
           "needs": []
         },
@@ -10601,8 +10600,20 @@ export const content = {
               "needs": []
             },
             {
+              "id": "stairs",
+              "x": 50,
+              "y": 96,
+              "w": 22,
+              "h": 54,
+              "shape": "stairs",
+              "colour": "#5e4028",
+              "go": "room",
+              "placeholder": true,
+              "needs": []
+            },
+            {
               "id": "hearth",
-              "x": 62,
+              "x": 78,
               "y": 104,
               "w": 40,
               "h": 46,
@@ -10612,7 +10623,7 @@ export const content = {
             },
             {
               "id": "fire",
-              "x": 70,
+              "x": 86,
               "y": 132,
               "w": 24,
               "h": 14,
@@ -17288,7 +17299,8 @@ export const content = {
           ]
         }
       },
-      "placeholder": true
+      "placeholder": true,
+      "retired": true
     },
     "frog": {
       "id": "frog",

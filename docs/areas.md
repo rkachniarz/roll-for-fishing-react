@@ -93,6 +93,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - D188 The three peoples: how they look, what they are called, and the player's pick _(refined by D189)_
 - D189 The creator, after the owner's first go on a phone
 - D193 Goblin gear rolls as the line goes out _(refined by D195)_
+- D196 The owner's answers on 8.19
 
 ## The cast, the bite and the catch
 
@@ -194,6 +195,7 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 - D168 The moon counts for the fish, in all four ways the owner asked for
 - D171 The open water is the default scene, for testing the sky in each spot's facing
 - D193 Goblin gear rolls as the line goes out _(refined by D195)_
+- D196 The owner's answers on 8.19
 
 ## Life under the surface
 
@@ -260,7 +262,7 @@ A spot's pool of fish, its turns with the time, spawning, predators, shoals, cla
 - D157 The simulation under the surface
 - D159 A picture under the water per painted spot
 - D168 The moon counts for the fish, in all four ways the owner asked for
-- D194 Hotspots: point and click inside a view
+- D194 Hotspots: point and click inside a view _(refined by D196)_
 
 ## Time, weather and the water
 
@@ -356,7 +358,7 @@ The sky layer, the sun and moon drawn, the clouds, the light of the hour, the wi
 
 The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, and the tools that turn photos and drawings into art.
 
-**Files:** `art.html`, `src/art-trials.js`, `src/art.js`, `src/scene/d20.js`, `src/scene/dice.js`, `src/scene/icons.js`, `src/scene/logo.js`, `src/scene/pond.js`, `src/scene/reedy.js`, `src/scene/rings.js`, `src/scene/scene.js`, `src/scene/sprites.js`, `src/scene/swamp-pixels.js`, `src/scene/swamp-roots.js`, `src/scene/swamp-under.js`, `src/scene/swamp.js`, `tools/commons.py`, `tools/cutout.py`, `tools/photo-icon.mjs`, `tools/py.mjs`, `tools/python-requirements.txt`, `tools/sprite-png.mjs`.
+**Files:** `art.html`, `src/art-trials.js`, `src/art.js`, `src/scene/d20.js`, `src/scene/d6.js`, `src/scene/dice.js`, `src/scene/icons.js`, `src/scene/logo.js`, `src/scene/pond.js`, `src/scene/reedy.js`, `src/scene/rings.js`, `src/scene/scene.js`, `src/scene/sprites.js`, `src/scene/swamp-pixels.js`, `src/scene/swamp-roots.js`, `src/scene/swamp-under.js`, `src/scene/swamp.js`, `tools/commons.py`, `tools/cutout.py`, `tools/photo-icon.mjs`, `tools/py.mjs`, `tools/python-requirements.txt`, `tools/sprite-png.mjs`.
 
 **Tests:** `test/d20.test.js`, `test/fish-art.test.js`, `test/hud.test.js`, `test/sprite-png.test.js`.
 
@@ -390,6 +392,7 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 **Decisions:**
 
 - D4 Seeded randomness, one stream per consumer
+- D6 Tests:
 - D7 The engine is pure
 - D9 Pixel art, 2D with perspective; placeholder art is generated _(refined by D90 and D178)_
 - D10 Phone and desktop are both first-class _(refined by D93 and D98)_
@@ -436,6 +439,7 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 - D186 README.md's file map names every source file
 - D187 Faces from parts, and town figures from a 3D stand-in fitted to the painting _(refined by D190, D191)_
 - D188 The three peoples: how they look, what they are called, and the player's pick _(refined by D189)_
+- D196 The owner's answers on 8.19
 
 ## The character, perks and items
 
@@ -502,7 +506,8 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 - D165 The stew cooks, and the inn says good morning _(taken back by D172)_
 - D172 The stew's cooking and the inn's good morning are taken back; the stew's buff stands still in town and asleep instead
 - D193 Goblin gear rolls as the line goes out _(refined by D195)_
-- D195 The owner's answers on 8.17's events and goblin gear
+- D195 The owner's answers on 8.17's events and goblin gear _(refined by D196)_
+- D196 The owner's answers on 8.19
 
 ## Places, events and the town
 
@@ -572,8 +577,9 @@ Locations and spots, the map, events and their words, the town and its people.
 - D172 The stew's cooking and the inn's good morning are taken back; the stew's buff stands still in town and asleep instead
 - D187 Faces from parts, and town figures from a 3D stand-in fitted to the painting _(refined by D190, D191)_
 - D192 An event's choice may roll a die _(refined by D195)_
-- D194 Hotspots: point and click inside a view
-- D195 The owner's answers on 8.17's events and goblin gear
+- D194 Hotspots: point and click inside a view _(refined by D196)_
+- D195 The owner's answers on 8.17's events and goblin gear _(refined by D196)_
+- D196 The owner's answers on 8.19
 
 ## People: faces and names
 
@@ -742,8 +748,9 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D189 The creator, after the owner's first go on a phone
 - D192 An event's choice may roll a die _(refined by D195)_
 - D193 Goblin gear rolls as the line goes out _(refined by D195)_
-- D194 Hotspots: point and click inside a view
-- D195 The owner's answers on 8.17's events and goblin gear
+- D194 Hotspots: point and click inside a view _(refined by D196)_
+- D195 The owner's answers on 8.17's events and goblin gear _(refined by D196)_
+- D196 The owner's answers on 8.19
 
 ## Tools, checks and publishing
 
@@ -827,4 +834,4 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D189 The creator, after the owner's first go on a phone
 - D192 An event's choice may roll a die _(refined by D195)_
 - D193 Goblin gear rolls as the line goes out _(refined by D195)_
-- D194 Hotspots: point and click inside a view
+- D194 Hotspots: point and click inside a view _(refined by D196)_

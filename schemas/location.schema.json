@@ -72,7 +72,7 @@
           "y": { "type": "integer", "minimum": 0, "maximum": 255 },
           "w": { "type": "integer", "minimum": 1, "maximum": 256 },
           "h": { "type": "integer", "minimum": 1, "maximum": 256 },
-          "shape": { "description": "Its placeholder look: a box (rect, the default), an ellipse, a triangle, a figure (a person: body, head, hair) or a fence (posts and two rails).", "enum": ["rect", "ellipse", "triangle", "figure", "fence"] },
+          "shape": { "description": "Its placeholder look: a box (rect, the default), an ellipse, a triangle, a figure (a person: body, head, hair), a fence (posts and two rails) or stairs (steps rising to the right).", "enum": ["rect", "ellipse", "triangle", "figure", "fence", "stairs"] },
           "colour": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
           "person": { "description": "A figure's townsperson (content/people/): drawn in their skin, hair and clothing colours (D187).", "$ref": "common.schema.json#/definitions/id" },
           "needs": { "description": "Shown only while these are met, in the event words (docs/events.md): \"flag bird-waiting\". Left out, always there.", "type": "array", "items": { "type": "string" } },

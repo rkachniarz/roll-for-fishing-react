@@ -21,7 +21,8 @@
 //
 // A snap (8.19, D195) leaves the piece rebuilding: the debuff `rebuilding`
 // (content/buffs/), one per piece, given when the line comes back, and while
-// it lasts that piece rolls nothing at all, no dice drawn for it.
+// it lasts that piece's own d20 rests, no die drawn for it, so nothing bangs
+// (D196). Its rolled effects (a signed die, a shifting bonus) still roll.
 //
 // Trap: Only `castLine` rolls gear, and from the `gear` stream alone (D4): drawing for it anywhere else,
 // or from another stream, shifts every later cast's goblin rolls (or another system's).
@@ -63,8 +64,7 @@ export function rollGear(state, dice) {
   const out = { sources: [], stun: false, scare: false, snap: false, snapped: [], items: [], buffs: [], meter: 0, events: [] };
   for (const id of equippedIds(state)) {
     const rolled = content.items[id]?.rolled;
-    // Rebuilding after a snap (8.19): nothing rolls for it until the debuff is gone.
-    if (!rolled || rebuilding(state, id)) continue;
+    if (!rolled) continue;
     const effects = (rolled.effects ?? []).map((/** @type {{ value: string, add: string }} */ e) => ({
       value: e.value,
       add: /** @type {() => number} */ (dice[EFFECT_DICE[e.add]])(),
@@ -74,7 +74,8 @@ export function rollGear(state, dice) {
     const did = [];
     /** @type {number | undefined} */
     let face;
-    if (rolled.d20) {
+    // Rebuilding after a snap (D196): its own d20 rests until the debuff is gone; its dice above still roll.
+    if (rolled.d20 && !rebuilding(state, id)) {
       face = dice.roll20();
       for (const e of rolled.d20) {
         if (![e.on].flat().includes(face)) continue;
@@ -89,6 +90,7 @@ export function rollGear(state, dice) {
         else if (e.do === 'meter') out.meter += e.add;
       }
     }
+    if (!effects.length && face === undefined) continue;
     out.events.push({ type: 'gear', item: id, effects, ...(face !== undefined ? { d20: face } : {}), did });
   }
   return out;
