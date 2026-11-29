@@ -15,13 +15,6 @@ a plain generic sentence, a stand-in rule. A town of placeholder squares is bett
 listed under the creative task that will replace it, so nothing is forgotten; a placeholder that fits no task gets a
 new one.
 
-**Resume here (2026-11-29, written as the session neared its usage limit):** 8.17–8.22 are built and committed.
-Next: 8.20 (the Guild and the sewers, with the owner's reference picture). If a session stopped mid-task, its work may
-sit half-done and uncommitted: run `git status` and `npm run check`, finish it from its task text or `git checkout .`
-and start over. One fresh Opus subagent per task; the main session reruns `npm run check` and commits after each.
-Nothing is pushed yet: push only when the owner asks. The owner likes every question as multiple choice; open
-REVIEW.md items get asked that way between tasks. Delete this note once acted on.
-
 **Where things stand (2026-11-29):** Phases 1 to 7, 10 and 12 are done, and so are the testers' fixes (T.1–T.4);
 Phases 8, 9 and 11 have a few tasks each still open, listed below. Since Phase 12: the open water as the
 default scene (D171), three skies on the art sheet only (the special sky, the blood moon, the green sun, D173–D175),
@@ -170,6 +163,14 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
   a brick wall with pillars across the back, an arched outflow on the left pouring into the water, a dripping pipe,
   a ladder up the middle under a lamp (the way out, as a hotspot), a cobbled ledge along the wall, and murky brown
   water filling the lower half, where the line goes. Listed under CR-10 and CR-5.
+  *The owner's answers (2026-11-29):*
+  - **Ignored, he comes back after d6 nights** (on top of the d4 days he waits).
+  - **The sack takes an hour:** the player wakes in the sewers an hour later; the ladder comes up in the town square.
+  - **The Guild item does nothing yet:** a keepsake with a placeholder name, marked placeholder (CR-10).
+  - **After the first trip he comes rarely: at most twice a year** (a year is 112 days), once at a random time in
+    each half (56 days), drawn from the `events` stream, and waits d4 nights each time: "The rat problem has
+    returned." Each return is a fresh order for 20 Sewer Ratfish with no reward; the Guild item comes only the first
+    time. Going down again is the payoff: the sewers are where the white items are.
 - [x] **8.21** The owner's answers on 8.19 (2026-11-29; D196; history.md):
   - The innkeeper's first greeting still opens on arrival, as built.
   - **The inn's inside gets stairs** up to the room as a hotspot, beside the door to the square.
