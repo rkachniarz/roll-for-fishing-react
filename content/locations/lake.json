@@ -201,6 +201,16 @@
         {
           "id": "floating-water-plantain",
           "weight": 4
+        },
+        {
+          "id": "elven-cogwheel",
+          "weight": 8
+        }
+      ],
+      "events": [
+        {
+          "id": "escaped-prisoner",
+          "weight": 1
         }
       ]
     },
@@ -331,6 +341,12 @@
         {
           "id": "waterwheel-plant",
           "weight": 2
+        }
+      ],
+      "events": [
+        {
+          "id": "body-in-the-bog",
+          "weight": 1
         }
       ]
     },

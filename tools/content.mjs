@@ -266,6 +266,8 @@ export async function buildContent(root = ROOT) {
         if (!all.items[r.id]) errors.push(`${where}: no item "${r.id}"`);
         if (table.kind === 'rewards' && r.min === undefined) errors.push(`${where}: "${r.id}" has no "min", the total value its tier needs`);
         if (table.kind === 'loot' && r.min !== undefined) errors.push(`${where}: "${r.id}" has a "min", but a loot table has no tiers`);
+        // A loot table's items are found through the events that gain from it (8.18, the goblin gear).
+        if (table.kind === 'loot') note(r.id, `table ${table.id}`);
       }
       continue;
     }
@@ -379,6 +381,15 @@ export async function buildContent(root = ROOT) {
   // What a vendor trades away is found there (R18).
   for (const vendor of Object.values(all.vendors ?? {})) {
     for (const offer of vendor.offers ?? []) if (offer.gives?.item) note(offer.gives.item, `${vendor.location}/${vendor.spot} (${vendor.id})`);
+  }
+
+  // An item an event gives is found there (8.18, the Guild's pouch).
+  for (const event of Object.values(all.events)) {
+    for (const slide of Object.values(event.slides ?? {})) {
+      for (const choice of /** @type {any} */ (slide).choices ?? []) {
+        for (const effect of choice.effects) if (effect.kind === 'item' && effect.add > 0) note(effect.id, `event ${event.id}`);
+      }
+    }
   }
 
   for (const item of Object.values(all.items)) {

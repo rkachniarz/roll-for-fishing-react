@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schemas/item.schema.json",
+  "id": "goblin-lodestone-charm",
+  "placeholder": true,
+  "category": "treasure",
+  "name": "Goblin lodestone charm",
+  "flavor": "A magnet on a wire, wound tight. It drags up every bit of scrap in the lake.",
+  "rarity": "uncommon",
+  "value": 3,
+  "unique": true,
+  "slot": "trinket",
+  "rolled": {
+    "d20": [
+      {
+        "on": 1,
+        "do": "snap"
+      },
+      {
+        "on": [
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "do": "item",
+        "table": "common-junk"
+      }
+    ]
+  }
+}

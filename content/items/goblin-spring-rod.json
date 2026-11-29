@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schemas/item.schema.json",
+  "id": "goblin-spring-rod",
+  "placeholder": true,
+  "category": "treasure",
+  "name": "Goblin spring-loaded rod",
+  "flavor": "It casts itself, roughly where you meant. Now and then it flings something back.",
+  "rarity": "uncommon",
+  "value": 4,
+  "unique": true,
+  "slot": "rod",
+  "rolled": {
+    "effects": [
+      {
+        "value": "castScatter",
+        "add": "±5"
+      },
+      {
+        "value": "fishingSkill",
+        "add": "±3"
+      }
+    ],
+    "d20": [
+      {
+        "on": 1,
+        "do": "buff",
+        "buff": "singed-hat"
+      },
+      {
+        "on": 20,
+        "do": "item",
+        "table": "common-treasure"
+      }
+    ]
+  }
+}

@@ -418,6 +418,28 @@ How it works is D96.
   during which nothing rolls for it (D195). No save version change. Tests in `test/town.test.js`,
   `test/events.test.js` and `test/gear.test.js`; browser checks: the town walked through the inn's inside, its
   door and the fence, and the event die with a made-up event put into the page's content.
+- **8.18** The bird, the prisoner and the bog as placeholder events (2026-11-29), from the owner's notes in
+  `docs/ideas.md`, "Three events". **The mechanical bird:** `mechanical-bird` (`trigger: arrive` at the town square,
+  once, from level 4) sets `bird-on-fence`, which shows a new hotspot, `bird`, after the fence in
+  `content/locations/town.json`; tapping it opens `the-bird`, which takes epic fish and Elven cogwheels one at a time
+  against two counters that count down (`bird-epic-left`, `bird-cogs-left`, shown with `{#…}`). With the order done it
+  flies off (`timer: bird-away d6 days`, `bird-orders` up by one); `bird-returns` brings it back with the bag
+  (`bird-back`), and taking it is `gain: table` from `goblin-gear`, `goblin-gear-2` or `goblin-gear-3` by the orders
+  done, starting `bird-year` (365 days). `mechanical-bird-again` comes when that runs out with a bigger order: 3 of
+  each, then 4, then 5 (the fifth put on the counters as the bag is taken, so the event needs one choice). The fence's
+  text says when the bird is on it. **Goblin gear:** ten placeholder pieces, `goblin-*`, four rods and six trinkets
+  across the three tables, every one rolling differently (D193): signed dice on the catch roll, shifting bonuses on
+  fish, treasure and white finds and the cast's scatter, and own-d20 faces for stun, an extra item (junk or
+  treasure), the event meter and a new debuff, the Singed hat (−2 warmth, 10 casts); scare, snap or the hat only on a
+  1. **The Elven cogwheel:** white stuff at the reedy shore, weight 8. **The escaped prisoner** (`escaped-prisoner`,
+  the reedy shore's own draw, once) sets `timer: guard d6+3 casts while here`; `prisoner-guard` (`trigger: needs`)
+  either adds `guard-rep` and sets `bounty-board`, or sets `guild-path` and a `guild-stone` timer of d6+2 casts, after
+  which `the-marked-stone` hooks the Guild pouch on the next cast at the shore and sets `guild-trust` for 8.20 (there
+  is no money, so the coins are only in its flavour). **The body in the bog** (`body-in-the-bog`, the swamp's own
+  draw, once, once the town is open): the Rogue hides and the Wizard teleports, both to town; anyone may stand their
+  ground, a d20 + Luck against 14: the men run, or the player runs for town dropping half the bucket. Nightfall now
+  sets `town-open` for it. The content check counts a loot table's rewards and an event's `gain:` as places an item
+  is found. No save version change. Tests in `test/events.test.js`, one per event's main paths through the engine.
 
 ## Phase 9: Balance and finish (in progress)
 

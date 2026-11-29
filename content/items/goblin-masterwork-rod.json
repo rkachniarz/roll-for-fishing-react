@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schemas/item.schema.json",
+  "id": "goblin-masterwork-rod",
+  "placeholder": true,
+  "category": "treasure",
+  "name": "Goblin masterwork rod",
+  "flavor": "Their finest, they say. It hums, it ticks, and it has only exploded twice in testing.",
+  "rarity": "epic",
+  "value": 10,
+  "unique": true,
+  "slot": "rod",
+  "effects": [
+    {
+      "value": "fishingSkill",
+      "add": 2
+    },
+    {
+      "value": "castScatter",
+      "add": 4
+    }
+  ],
+  "rolled": {
+    "effects": [
+      {
+        "value": "fishingSkill",
+        "add": "+5/-5"
+      }
+    ],
+    "d20": [
+      {
+        "on": 1,
+        "do": "snap"
+      },
+      {
+        "on": [
+          15,
+          16
+        ],
+        "do": "meter",
+        "add": 30
+      },
+      {
+        "on": [
+          17,
+          18,
+          19,
+          20
+        ],
+        "do": "stun"
+      }
+    ]
+  }
+}

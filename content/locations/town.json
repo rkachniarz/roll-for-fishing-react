@@ -23,6 +23,18 @@
       "colour": "#8a6a44",
       "event": "fence",
       "placeholder": true
+    },
+    {
+      "id": "bird",
+      "x": 125,
+      "y": 150,
+      "w": 12,
+      "h": 12,
+      "shape": "ellipse",
+      "colour": "#b08d3c",
+      "needs": ["flag bird-on-fence"],
+      "event": "the-bird",
+      "placeholder": true
     }
   ],
   "spots": [

@@ -7507,6 +7507,15 @@ export const content = {
         }
       ]
     },
+    "elven-cogwheel": {
+      "id": "elven-cogwheel",
+      "placeholder": true,
+      "category": "stuff",
+      "name": "item.elven-cogwheel.name",
+      "flavor": "item.elven-cogwheel.flavor",
+      "rarity": "common",
+      "value": 2
+    },
     "empty-glass-flask": {
       "id": "empty-glass-flask",
       "category": "junk",
@@ -7626,6 +7635,382 @@ export const content = {
       "use": {
         "buff": "glimmer-draught"
       }
+    },
+    "goblin-alarm-bell": {
+      "id": "goblin-alarm-bell",
+      "placeholder": true,
+      "category": "treasure",
+      "name": "item.goblin-alarm-bell.name",
+      "flavor": "item.goblin-alarm-bell.flavor",
+      "rarity": "uncommon",
+      "value": 3,
+      "unique": true,
+      "slot": "trinket",
+      "rolled": {
+        "effects": [
+          {
+            "value": "treasureFind",
+            "add": "±3"
+          }
+        ],
+        "d20": [
+          {
+            "on": 1,
+            "do": "scare"
+          },
+          {
+            "on": [
+              17,
+              18,
+              19,
+              20
+            ],
+            "do": "meter",
+            "add": 25
+          }
+        ]
+      }
+    },
+    "goblin-boomstick-pole": {
+      "id": "goblin-boomstick-pole",
+      "placeholder": true,
+      "category": "treasure",
+      "name": "item.goblin-boomstick-pole.name",
+      "flavor": "item.goblin-boomstick-pole.flavor",
+      "rarity": "uncommon",
+      "value": 4,
+      "unique": true,
+      "slot": "rod",
+      "rolled": {
+        "effects": [
+          {
+            "value": "fishingSkill",
+            "add": "+5/-5"
+          }
+        ],
+        "d20": [
+          {
+            "on": 1,
+            "do": "scare"
+          },
+          {
+            "on": [
+              19,
+              20
+            ],
+            "do": "stun"
+          }
+        ]
+      }
+    },
+    "goblin-fortune-wheel": {
+      "id": "goblin-fortune-wheel",
+      "placeholder": true,
+      "category": "treasure",
+      "name": "item.goblin-fortune-wheel.name",
+      "flavor": "item.goblin-fortune-wheel.flavor",
+      "rarity": "rare",
+      "value": 6,
+      "unique": true,
+      "slot": "trinket",
+      "rolled": {
+        "effects": [
+          {
+            "value": "fishFind",
+            "add": "d6"
+          },
+          {
+            "value": "treasureFind",
+            "add": "±3"
+          }
+        ],
+        "d20": [
+          {
+            "on": 1,
+            "do": "scare"
+          },
+          {
+            "on": [
+              19,
+              20
+            ],
+            "do": "item",
+            "table": "common-treasure"
+          }
+        ]
+      }
+    },
+    "goblin-lodestone-charm": {
+      "id": "goblin-lodestone-charm",
+      "placeholder": true,
+      "category": "treasure",
+      "name": "item.goblin-lodestone-charm.name",
+      "flavor": "item.goblin-lodestone-charm.flavor",
+      "rarity": "uncommon",
+      "value": 3,
+      "unique": true,
+      "slot": "trinket",
+      "rolled": {
+        "d20": [
+          {
+            "on": 1,
+            "do": "snap"
+          },
+          {
+            "on": [
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            "do": "item",
+            "table": "common-junk"
+          }
+        ]
+      }
+    },
+    "goblin-masterwork-rod": {
+      "id": "goblin-masterwork-rod",
+      "placeholder": true,
+      "category": "treasure",
+      "name": "item.goblin-masterwork-rod.name",
+      "flavor": "item.goblin-masterwork-rod.flavor",
+      "rarity": "epic",
+      "value": 10,
+      "unique": true,
+      "slot": "rod",
+      "effects": [
+        {
+          "value": "fishingSkill",
+          "add": 2
+        },
+        {
+          "value": "castScatter",
+          "add": 4
+        }
+      ],
+      "rolled": {
+        "effects": [
+          {
+            "value": "fishingSkill",
+            "add": "+5/-5"
+          }
+        ],
+        "d20": [
+          {
+            "on": 1,
+            "do": "snap"
+          },
+          {
+            "on": [
+              15,
+              16
+            ],
+            "do": "meter",
+            "add": 30
+          },
+          {
+            "on": [
+              17,
+              18,
+              19,
+              20
+            ],
+            "do": "stun"
+          }
+        ]
+      }
+    },
+    "goblin-pocket-cannon": {
+      "id": "goblin-pocket-cannon",
+      "placeholder": true,
+      "category": "treasure",
+      "name": "item.goblin-pocket-cannon.name",
+      "flavor": "item.goblin-pocket-cannon.flavor",
+      "rarity": "epic",
+      "value": 9,
+      "unique": true,
+      "slot": "trinket",
+      "rolled": {
+        "effects": [
+          {
+            "value": "fishFind",
+            "add": "d6"
+          },
+          {
+            "value": "stuffFind",
+            "add": "d6"
+          }
+        ],
+        "d20": [
+          {
+            "on": 1,
+            "do": "buff",
+            "buff": "singed-hat"
+          },
+          {
+            "on": [
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            "do": "item",
+            "table": "common-treasure"
+          }
+        ]
+      }
+    },
+    "goblin-spring-rod": {
+      "id": "goblin-spring-rod",
+      "placeholder": true,
+      "category": "treasure",
+      "name": "item.goblin-spring-rod.name",
+      "flavor": "item.goblin-spring-rod.flavor",
+      "rarity": "uncommon",
+      "value": 4,
+      "unique": true,
+      "slot": "rod",
+      "rolled": {
+        "effects": [
+          {
+            "value": "castScatter",
+            "add": "±5"
+          },
+          {
+            "value": "fishingSkill",
+            "add": "±3"
+          }
+        ],
+        "d20": [
+          {
+            "on": 1,
+            "do": "buff",
+            "buff": "singed-hat"
+          },
+          {
+            "on": 20,
+            "do": "item",
+            "table": "common-treasure"
+          }
+        ]
+      }
+    },
+    "goblin-thunder-rod": {
+      "id": "goblin-thunder-rod",
+      "placeholder": true,
+      "category": "treasure",
+      "name": "item.goblin-thunder-rod.name",
+      "flavor": "item.goblin-thunder-rod.flavor",
+      "rarity": "rare",
+      "value": 7,
+      "unique": true,
+      "slot": "rod",
+      "effects": [
+        {
+          "value": "fishingSkill",
+          "add": 1
+        },
+        {
+          "value": "biteDelayMax",
+          "add": 1000
+        }
+      ],
+      "rolled": {
+        "effects": [
+          {
+            "value": "fishingSkill",
+            "add": "±5"
+          }
+        ],
+        "d20": [
+          {
+            "on": 1,
+            "do": "snap"
+          },
+          {
+            "on": [
+              18,
+              19,
+              20
+            ],
+            "do": "stun"
+          }
+        ]
+      }
+    },
+    "goblin-ticking-charm": {
+      "id": "goblin-ticking-charm",
+      "placeholder": true,
+      "category": "treasure",
+      "name": "item.goblin-ticking-charm.name",
+      "flavor": "item.goblin-ticking-charm.flavor",
+      "rarity": "uncommon",
+      "value": 3,
+      "unique": true,
+      "slot": "trinket",
+      "rolled": {
+        "effects": [
+          {
+            "value": "fishFind",
+            "add": "d6"
+          }
+        ],
+        "d20": [
+          {
+            "on": 1,
+            "do": "buff",
+            "buff": "singed-hat"
+          }
+        ]
+      }
+    },
+    "goblin-whirligig-rod": {
+      "id": "goblin-whirligig-rod",
+      "placeholder": true,
+      "category": "treasure",
+      "name": "item.goblin-whirligig-rod.name",
+      "flavor": "item.goblin-whirligig-rod.flavor",
+      "rarity": "uncommon",
+      "value": 4,
+      "unique": true,
+      "slot": "rod",
+      "effects": [
+        {
+          "value": "castScatter",
+          "add": 4
+        }
+      ],
+      "rolled": {
+        "effects": [
+          {
+            "value": "fishingSkill",
+            "add": "±5"
+          }
+        ],
+        "d20": [
+          {
+            "on": 1,
+            "do": "snap"
+          },
+          {
+            "on": 20,
+            "do": "stun"
+          }
+        ]
+      }
+    },
+    "guild-pouch": {
+      "id": "guild-pouch",
+      "placeholder": true,
+      "category": "stuff",
+      "name": "item.guild-pouch.name",
+      "flavor": "item.guild-pouch.flavor",
+      "rarity": "common",
+      "value": 3,
+      "unique": true
     },
     "heavy-bait": {
       "id": "heavy-bait",
@@ -8816,6 +9201,16 @@ export const content = {
             {
               "id": "floating-water-plantain",
               "weight": 4
+            },
+            {
+              "id": "elven-cogwheel",
+              "weight": 8
+            }
+          ],
+          "events": [
+            {
+              "id": "escaped-prisoner",
+              "weight": 1
             }
           ]
         },
@@ -8949,6 +9344,12 @@ export const content = {
             {
               "id": "waterwheel-plant",
               "weight": 2
+            }
+          ],
+          "events": [
+            {
+              "id": "body-in-the-bog",
+              "weight": 1
             }
           ]
         },
@@ -10159,6 +10560,23 @@ export const content = {
           "event": "fence",
           "placeholder": true,
           "needs": []
+        },
+        {
+          "id": "bird",
+          "x": 125,
+          "y": 150,
+          "w": 12,
+          "h": 12,
+          "shape": "ellipse",
+          "colour": "#b08d3c",
+          "needs": [
+            {
+              "kind": "flag",
+              "name": "bird-on-fence"
+            }
+          ],
+          "event": "the-bird",
+          "placeholder": true
         }
       ],
       "spots": [
@@ -10517,6 +10935,123 @@ export const content = {
         },
         {
           "id": "horsehair-line",
+          "weight": 1
+        }
+      ]
+    },
+    "goblin-gear-2": {
+      "id": "goblin-gear-2",
+      "placeholder": true,
+      "kind": "loot",
+      "rewards": [
+        {
+          "id": "goblin-thunder-rod",
+          "weight": 3
+        },
+        {
+          "id": "goblin-fortune-wheel",
+          "weight": 3
+        },
+        {
+          "id": "goblin-whirligig-rod",
+          "weight": 1
+        },
+        {
+          "id": "goblin-boomstick-pole",
+          "weight": 1
+        },
+        {
+          "id": "goblin-spring-rod",
+          "weight": 1
+        },
+        {
+          "id": "goblin-ticking-charm",
+          "weight": 1
+        },
+        {
+          "id": "goblin-lodestone-charm",
+          "weight": 1
+        },
+        {
+          "id": "goblin-alarm-bell",
+          "weight": 1
+        }
+      ]
+    },
+    "goblin-gear-3": {
+      "id": "goblin-gear-3",
+      "placeholder": true,
+      "kind": "loot",
+      "rewards": [
+        {
+          "id": "goblin-masterwork-rod",
+          "weight": 3
+        },
+        {
+          "id": "goblin-pocket-cannon",
+          "weight": 3
+        },
+        {
+          "id": "goblin-thunder-rod",
+          "weight": 2
+        },
+        {
+          "id": "goblin-fortune-wheel",
+          "weight": 2
+        },
+        {
+          "id": "goblin-whirligig-rod",
+          "weight": 1
+        },
+        {
+          "id": "goblin-boomstick-pole",
+          "weight": 1
+        },
+        {
+          "id": "goblin-spring-rod",
+          "weight": 1
+        },
+        {
+          "id": "goblin-ticking-charm",
+          "weight": 1
+        },
+        {
+          "id": "goblin-lodestone-charm",
+          "weight": 1
+        },
+        {
+          "id": "goblin-alarm-bell",
+          "weight": 1
+        }
+      ]
+    },
+    "goblin-gear": {
+      "id": "goblin-gear",
+      "placeholder": true,
+      "kind": "loot",
+      "rewards": [
+        {
+          "id": "goblin-whirligig-rod",
+          "weight": 1
+        },
+        {
+          "id": "goblin-boomstick-pole",
+          "weight": 1
+        },
+        {
+          "id": "goblin-spring-rod",
+          "weight": 1
+        },
+        {
+          "id": "goblin-ticking-charm",
+          "weight": 1
+        },
+        {
+          "id": "goblin-lodestone-charm",
+          "weight": 1
+        },
+        {
+          "id": "goblin-alarm-bell",
           "weight": 1
         }
       ]
@@ -13813,6 +14348,21 @@ export const content = {
         "minutes": 360
       }
     },
+    "singed-hat": {
+      "id": "singed-hat",
+      "placeholder": true,
+      "name": "buff.singed-hat.name",
+      "debuff": true,
+      "effects": [
+        {
+          "value": "warmth",
+          "add": -2
+        }
+      ],
+      "duration": {
+        "casts": 10
+      }
+    },
     "snap-elixir": {
       "id": "snap-elixir",
       "placeholder": true,
@@ -16446,6 +16996,257 @@ export const content = {
       "face": "alchemist",
       "placeholder": true
     },
+    "bird-returns": {
+      "id": "bird-returns",
+      "title": [
+        "event.bird-returns.title"
+      ],
+      "once": false,
+      "trigger": "arrive",
+      "needs": [
+        {
+          "kind": "location",
+          "id": "town"
+        },
+        {
+          "kind": "spot",
+          "id": "square"
+        },
+        {
+          "kind": "timer-done",
+          "name": "bird-away"
+        }
+      ],
+      "first": "start",
+      "slides": {
+        "start": {
+          "text": [
+            "event.bird-returns.start.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.bird-returns.start.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "flag",
+                  "name": "bird-away",
+                  "set": false
+                },
+                {
+                  "kind": "flag",
+                  "name": "bird-on-fence",
+                  "set": true
+                },
+                {
+                  "kind": "flag",
+                  "name": "bird-back",
+                  "set": true
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "placeholder": true
+    },
+    "body-in-the-bog": {
+      "id": "body-in-the-bog",
+      "title": [
+        "event.body-in-the-bog.title"
+      ],
+      "once": true,
+      "trigger": "meter",
+      "needs": [
+        {
+          "kind": "flag",
+          "name": "town-open"
+        }
+      ],
+      "first": "start",
+      "slides": {
+        "start": {
+          "text": [
+            "event.body-in-the-bog.start.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.body-in-the-bog.start.0"
+              ],
+              "to": "hidden",
+              "needs": [
+                {
+                  "kind": "class",
+                  "id": "rogue-fisher"
+                }
+              ],
+              "effects": []
+            },
+            {
+              "text": [
+                "event.body-in-the-bog.start.1"
+              ],
+              "to": "teleported",
+              "needs": [
+                {
+                  "kind": "class",
+                  "id": "fishing-wizard"
+                }
+              ],
+              "effects": []
+            },
+            {
+              "text": [
+                "event.body-in-the-bog.start.2"
+              ],
+              "to": "they-run",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "roll",
+                  "die": "d20",
+                  "luck": true,
+                  "add": 0,
+                  "target": 14,
+                  "else": "you-run"
+                }
+              ]
+            }
+          ]
+        },
+        "hidden": {
+          "text": [
+            "event.body-in-the-bog.hidden.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.body-in-the-bog.hidden.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "go",
+                  "location": "town",
+                  "spot": null
+                }
+              ]
+            }
+          ]
+        },
+        "teleported": {
+          "text": [
+            "event.body-in-the-bog.teleported.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.body-in-the-bog.teleported.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "go",
+                  "location": "town",
+                  "spot": null
+                }
+              ]
+            }
+          ]
+        },
+        "they-run": {
+          "text": [
+            "event.body-in-the-bog.they-run.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.body-in-the-bog.they-run.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        },
+        "you-run": {
+          "text": [
+            "event.body-in-the-bog.you-run.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.body-in-the-bog.you-run.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "fish",
+                  "which": "half",
+                  "species": null,
+                  "count": 0
+                },
+                {
+                  "kind": "go",
+                  "location": "town",
+                  "spot": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "placeholder": true
+    },
+    "escaped-prisoner": {
+      "id": "escaped-prisoner",
+      "title": [
+        "event.escaped-prisoner.title"
+      ],
+      "once": true,
+      "trigger": "meter",
+      "needs": [
+        {
+          "kind": "spot",
+          "id": "reedy-shore"
+        }
+      ],
+      "first": "start",
+      "slides": {
+        "start": {
+          "text": [
+            "event.escaped-prisoner.start.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.escaped-prisoner.start.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "timer",
+                  "name": "guard",
+                  "die": "d6",
+                  "add": 3,
+                  "unit": "casts",
+                  "here": true
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "placeholder": true
+    },
     "fence": {
       "id": "fence",
       "title": [
@@ -16463,7 +17264,17 @@ export const content = {
       "slides": {
         "start": {
           "text": [
-            "event.fence.start.text"
+            "event.fence.start.text.0",
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "bird-on-fence"
+                }
+              ],
+              "text": "event.fence.start.text.1",
+              "otherwise": "event.fence.start.text.1.else"
+            }
           ],
           "choices": [
             {
@@ -16799,6 +17610,129 @@ export const content = {
       "face": "innkeeper",
       "placeholder": true
     },
+    "mechanical-bird-again": {
+      "id": "mechanical-bird-again",
+      "title": [
+        "event.mechanical-bird-again.title"
+      ],
+      "once": false,
+      "trigger": "arrive",
+      "needs": [
+        {
+          "kind": "location",
+          "id": "town"
+        },
+        {
+          "kind": "spot",
+          "id": "square"
+        },
+        {
+          "kind": "timer-done",
+          "name": "bird-year"
+        }
+      ],
+      "first": "start",
+      "slides": {
+        "start": {
+          "text": [
+            "event.mechanical-bird-again.start.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.mechanical-bird-again.start.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "flag",
+                  "name": "bird-year",
+                  "set": false
+                },
+                {
+                  "kind": "flag",
+                  "name": "bird-on-fence",
+                  "set": true
+                },
+                {
+                  "kind": "count",
+                  "name": "bird-epic-left",
+                  "add": 4
+                },
+                {
+                  "kind": "count",
+                  "name": "bird-cogs-left",
+                  "add": 4
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "placeholder": true
+    },
+    "mechanical-bird": {
+      "id": "mechanical-bird",
+      "title": [
+        "event.mechanical-bird.title"
+      ],
+      "once": true,
+      "trigger": "arrive",
+      "needs": [
+        {
+          "kind": "location",
+          "id": "town"
+        },
+        {
+          "kind": "spot",
+          "id": "square"
+        },
+        {
+          "kind": "level",
+          "at": 4
+        },
+        {
+          "kind": "no-flag",
+          "name": "bird-on-fence"
+        }
+      ],
+      "first": "start",
+      "slides": {
+        "start": {
+          "text": [
+            "event.mechanical-bird.start.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.mechanical-bird.start.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "flag",
+                  "name": "bird-on-fence",
+                  "set": true
+                },
+                {
+                  "kind": "count",
+                  "name": "bird-epic-left",
+                  "add": 3
+                },
+                {
+                  "kind": "count",
+                  "name": "bird-cogs-left",
+                  "add": 3
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "placeholder": true
+    },
     "nightfall": {
       "id": "nightfall",
       "title": [
@@ -16837,6 +17771,11 @@ export const content = {
                   "open": true
                 },
                 {
+                  "kind": "flag",
+                  "name": "town-open",
+                  "set": true
+                },
+                {
                   "kind": "go",
                   "location": "town",
                   "spot": "square"
@@ -16861,6 +17800,11 @@ export const content = {
                   "open": true
                 },
                 {
+                  "kind": "flag",
+                  "name": "town-open",
+                  "set": true
+                },
+                {
                   "kind": "go",
                   "location": "town",
                   "spot": "inn"
@@ -16883,6 +17827,11 @@ export const content = {
                   "kind": "place",
                   "location": "river",
                   "open": true
+                },
+                {
+                  "kind": "flag",
+                  "name": "town-open",
+                  "set": true
                 }
               ]
             }
@@ -16893,6 +17842,116 @@ export const content = {
       "again": {
         "days": 1
       }
+    },
+    "prisoner-guard": {
+      "id": "prisoner-guard",
+      "title": [
+        "event.prisoner-guard.title"
+      ],
+      "once": true,
+      "trigger": "needs",
+      "needs": [
+        {
+          "kind": "spot",
+          "id": "reedy-shore"
+        },
+        {
+          "kind": "timer-done",
+          "name": "guard"
+        }
+      ],
+      "first": "start",
+      "slides": {
+        "start": {
+          "text": [
+            "event.prisoner-guard.start.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.prisoner-guard.start.0"
+              ],
+              "to": "given-up",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "flag",
+                  "name": "guard",
+                  "set": false
+                },
+                {
+                  "kind": "count",
+                  "name": "guard-rep",
+                  "add": 1
+                },
+                {
+                  "kind": "flag",
+                  "name": "bounty-board",
+                  "set": true
+                }
+              ]
+            },
+            {
+              "text": [
+                "event.prisoner-guard.start.1"
+              ],
+              "to": "kept-quiet",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "flag",
+                  "name": "guard",
+                  "set": false
+                },
+                {
+                  "kind": "flag",
+                  "name": "guild-path",
+                  "set": true
+                },
+                {
+                  "kind": "timer",
+                  "name": "guild-stone",
+                  "die": "d6",
+                  "add": 2,
+                  "unit": "casts",
+                  "here": false
+                }
+              ]
+            }
+          ]
+        },
+        "given-up": {
+          "text": [
+            "event.prisoner-guard.given-up.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.prisoner-guard.given-up.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        },
+        "kept-quiet": {
+          "text": [
+            "event.prisoner-guard.kept-quiet.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.prisoner-guard.kept-quiet.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        }
+      },
+      "placeholder": true
     },
     "quest-bottle-reward": {
       "id": "quest-bottle-reward",
@@ -17161,6 +18220,409 @@ export const content = {
       },
       "placeholder": true
     },
+    "the-bird": {
+      "id": "the-bird",
+      "title": [
+        "event.the-bird.title"
+      ],
+      "once": false,
+      "trigger": "tap",
+      "needs": [
+        {
+          "kind": "location",
+          "id": "town"
+        },
+        {
+          "kind": "flag",
+          "name": "bird-on-fence"
+        }
+      ],
+      "first": "start",
+      "slides": {
+        "start": {
+          "text": [
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "bird-back"
+                }
+              ],
+              "text": "event.the-bird.start.text.0",
+              "otherwise": "event.the-bird.start.text.0.else"
+            },
+            "event.the-bird.start.text.1",
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "bird-back"
+                }
+              ],
+              "text": "event.the-bird.start.text.2"
+            },
+            "event.the-bird.start.text.3",
+            {
+              "needs": [
+                {
+                  "kind": "no-flag",
+                  "name": "bird-back"
+                },
+                {
+                  "kind": "count",
+                  "name": "bird-orders",
+                  "min": 0,
+                  "max": 0
+                }
+              ],
+              "text": "event.the-bird.start.text.4"
+            },
+            "event.the-bird.start.text.5",
+            {
+              "needs": [
+                {
+                  "kind": "no-flag",
+                  "name": "bird-back"
+                },
+                {
+                  "kind": "count",
+                  "name": "bird-orders",
+                  "min": 1,
+                  "max": null
+                }
+              ],
+              "text": "event.the-bird.start.text.6"
+            },
+            "event.the-bird.start.text.7",
+            {
+              "needs": [
+                {
+                  "kind": "no-flag",
+                  "name": "bird-back"
+                }
+              ],
+              "text": "event.the-bird.start.text.8"
+            }
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.the-bird.start.0"
+              ],
+              "to": "start",
+              "needs": [
+                {
+                  "kind": "no-flag",
+                  "name": "bird-back"
+                },
+                {
+                  "kind": "count",
+                  "name": "bird-epic-left",
+                  "min": 1,
+                  "max": null
+                },
+                {
+                  "kind": "fish",
+                  "species": null,
+                  "rarity": "epic",
+                  "count": 1
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "fish",
+                  "which": "rarity",
+                  "species": null,
+                  "rarity": "epic",
+                  "count": 1
+                },
+                {
+                  "kind": "count",
+                  "name": "bird-epic-left",
+                  "add": -1
+                }
+              ]
+            },
+            {
+              "text": [
+                "event.the-bird.start.1"
+              ],
+              "to": "start",
+              "needs": [
+                {
+                  "kind": "no-flag",
+                  "name": "bird-back"
+                },
+                {
+                  "kind": "count",
+                  "name": "bird-cogs-left",
+                  "min": 1,
+                  "max": null
+                },
+                {
+                  "kind": "item",
+                  "id": "elven-cogwheel",
+                  "count": 1
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "item",
+                  "id": "elven-cogwheel",
+                  "add": -1
+                },
+                {
+                  "kind": "count",
+                  "name": "bird-cogs-left",
+                  "add": -1
+                }
+              ]
+            },
+            {
+              "text": [
+                "event.the-bird.start.2"
+              ],
+              "to": "away",
+              "needs": [
+                {
+                  "kind": "no-flag",
+                  "name": "bird-back"
+                },
+                {
+                  "kind": "count",
+                  "name": "bird-epic-left",
+                  "min": null,
+                  "max": 0
+                },
+                {
+                  "kind": "count",
+                  "name": "bird-cogs-left",
+                  "min": null,
+                  "max": 0
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "flag",
+                  "name": "bird-on-fence",
+                  "set": false
+                },
+                {
+                  "kind": "count",
+                  "name": "bird-orders",
+                  "add": 1
+                },
+                {
+                  "kind": "timer",
+                  "name": "bird-away",
+                  "die": "d6",
+                  "add": 0,
+                  "unit": "days",
+                  "here": false
+                }
+              ]
+            },
+            {
+              "text": [
+                "event.the-bird.start.3"
+              ],
+              "to": "bag",
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "bird-back"
+                },
+                {
+                  "kind": "count",
+                  "name": "bird-orders",
+                  "min": 1,
+                  "max": 1
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "table",
+                  "table": "goblin-gear"
+                },
+                {
+                  "kind": "flag",
+                  "name": "bird-back",
+                  "set": false
+                },
+                {
+                  "kind": "flag",
+                  "name": "bird-on-fence",
+                  "set": false
+                },
+                {
+                  "kind": "timer",
+                  "name": "bird-year",
+                  "die": null,
+                  "add": 365,
+                  "unit": "days",
+                  "here": false
+                }
+              ]
+            },
+            {
+              "text": [
+                "event.the-bird.start.4"
+              ],
+              "to": "bag",
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "bird-back"
+                },
+                {
+                  "kind": "count",
+                  "name": "bird-orders",
+                  "min": 2,
+                  "max": 2
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "table",
+                  "table": "goblin-gear-2"
+                },
+                {
+                  "kind": "flag",
+                  "name": "bird-back",
+                  "set": false
+                },
+                {
+                  "kind": "flag",
+                  "name": "bird-on-fence",
+                  "set": false
+                },
+                {
+                  "kind": "timer",
+                  "name": "bird-year",
+                  "die": null,
+                  "add": 365,
+                  "unit": "days",
+                  "here": false
+                },
+                {
+                  "kind": "count",
+                  "name": "bird-epic-left",
+                  "add": 1
+                },
+                {
+                  "kind": "count",
+                  "name": "bird-cogs-left",
+                  "add": 1
+                }
+              ]
+            },
+            {
+              "text": [
+                "event.the-bird.start.5"
+              ],
+              "to": "bag",
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "bird-back"
+                },
+                {
+                  "kind": "count",
+                  "name": "bird-orders",
+                  "min": 3,
+                  "max": null
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "table",
+                  "table": "goblin-gear-3"
+                },
+                {
+                  "kind": "flag",
+                  "name": "bird-back",
+                  "set": false
+                },
+                {
+                  "kind": "flag",
+                  "name": "bird-on-fence",
+                  "set": false
+                },
+                {
+                  "kind": "timer",
+                  "name": "bird-year",
+                  "die": null,
+                  "add": 365,
+                  "unit": "days",
+                  "here": false
+                },
+                {
+                  "kind": "count",
+                  "name": "bird-epic-left",
+                  "add": 1
+                },
+                {
+                  "kind": "count",
+                  "name": "bird-cogs-left",
+                  "add": 1
+                }
+              ]
+            },
+            {
+              "text": [
+                "event.the-bird.start.6"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        },
+        "away": {
+          "text": [
+            "event.the-bird.away.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.the-bird.away.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        },
+        "bag": {
+          "text": [
+            "event.the-bird.bag.text.0",
+            {
+              "needs": [
+                {
+                  "kind": "count",
+                  "name": "bird-orders",
+                  "min": 1,
+                  "max": 1
+                }
+              ],
+              "text": "event.the-bird.bag.text.1",
+              "otherwise": "event.the-bird.bag.text.1.else"
+            }
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.the-bird.bag.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        }
+      },
+      "placeholder": true
+    },
     "the-inn": {
       "id": "the-inn",
       "title": [
@@ -17308,6 +18770,59 @@ export const content = {
         }
       },
       "face": "innkeeper",
+      "placeholder": true
+    },
+    "the-marked-stone": {
+      "id": "the-marked-stone",
+      "title": [
+        "event.the-marked-stone.title"
+      ],
+      "once": true,
+      "trigger": "needs",
+      "needs": [
+        {
+          "kind": "spot",
+          "id": "reedy-shore"
+        },
+        {
+          "kind": "timer-done",
+          "name": "guild-stone"
+        }
+      ],
+      "first": "start",
+      "slides": {
+        "start": {
+          "text": [
+            "event.the-marked-stone.start.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.the-marked-stone.start.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "flag",
+                  "name": "guild-stone",
+                  "set": false
+                },
+                {
+                  "kind": "item",
+                  "id": "guild-pouch",
+                  "add": 1
+                },
+                {
+                  "kind": "flag",
+                  "name": "guild-trust",
+                  "set": true
+                }
+              ]
+            }
+          ]
+        }
+      },
       "placeholder": true
     },
     "the-scholar": {
@@ -17965,6 +19480,8 @@ export const strings = {
     "item.dwarven-stein.flavor": "Somehow, still smells of beer.",
     "item.eight-leaf-underwater-clover.name": "Eight-leaf underwater clover",
     "item.eight-leaf-underwater-clover.flavor": "Sometimes luck only makes things complicated.",
+    "item.elven-cogwheel.name": "Elven cogwheel",
+    "item.elven-cogwheel.flavor": "A tiny wheel of pale metal, its teeth cut finer than any smith could. The reeds keep giving them up.",
     "item.empty-glass-flask.name": "An empty glass flask",
     "item.empty-glass-flask.flavor": "Something tiny is living inside.",
     "item.fish-compendium.name": "Fish and where to find them - waterproof compendium",
@@ -17980,6 +19497,28 @@ export const strings = {
     "item.freshwater-seaweed.flavor": "Wait, there's no regular word for it?",
     "item.glimmer-draught.name": "Glimmer draught",
     "item.glimmer-draught.flavor": "Shimmers like a shoal. Things on the water come to look.",
+    "item.goblin-alarm-bell.name": "Goblin alarm bell",
+    "item.goblin-alarm-bell.flavor": "Rings at nothing. Things come running to see what it rang at.",
+    "item.goblin-boomstick-pole.name": "Goblin boomstick pole",
+    "item.goblin-boomstick-pole.flavor": "There is a fuse where the handle ends. Do not light the fuse. It lights itself.",
+    "item.goblin-fortune-wheel.name": "Goblin fortune wheel",
+    "item.goblin-fortune-wheel.flavor": "A little wheel that spins on every cast. Where it stops, nobody can read.",
+    "item.goblin-lodestone-charm.name": "Goblin lodestone charm",
+    "item.goblin-lodestone-charm.flavor": "A magnet on a wire, wound tight. It drags up every bit of scrap in the lake.",
+    "item.goblin-masterwork-rod.name": "Goblin masterwork rod",
+    "item.goblin-masterwork-rod.flavor": "Their finest, they say. It hums, it ticks, and it has only exploded twice in testing.",
+    "item.goblin-pocket-cannon.name": "Goblin pocket cannon",
+    "item.goblin-pocket-cannon.flavor": "Fires a net of sparks across the water. Fish and treasure alike come up to look.",
+    "item.goblin-spring-rod.name": "Goblin spring-loaded rod",
+    "item.goblin-spring-rod.flavor": "It casts itself, roughly where you meant. Now and then it flings something back.",
+    "item.goblin-thunder-rod.name": "Goblin thunder rod",
+    "item.goblin-thunder-rod.flavor": "Valued-customer grade. The bang is louder, and the fish more often stunned by it.",
+    "item.goblin-ticking-charm.name": "Goblin ticking charm",
+    "item.goblin-ticking-charm.flavor": "It ticks louder when fish are near. Or when it is about to go off. Hard to say.",
+    "item.goblin-whirligig-rod.name": "Goblin whirligig rod",
+    "item.goblin-whirligig-rod.flavor": "A propeller spins on the tip for no reason anyone will explain. Some casts it helps.",
+    "item.guild-pouch.name": "Guild pouch",
+    "item.guild-pouch.flavor": "Oiled leather, stitched with a sign you were never meant to know: an open hand over a closed eye. A few coins clink inside.",
     "item.heavy-bait.name": "Heavy bait",
     "item.heavy-bait.flavor": "If you manage to hit 'em, they ain't got no chance",
     "item.heavyweight-heavy-weights.name": "Heavyweight heavy weights",
@@ -18434,6 +19973,7 @@ export const strings = {
     "buff.rebuilding.name": "Rebuilding…",
     "buff.rebuilding.text": "The {item} is rebuilding",
     "buff.rested.name": "Well rested",
+    "buff.singed-hat.name": "Singed hat",
     "buff.snap-elixir.name": "Snap elixir",
     "buff.veil-elixir.name": "Veil elixir",
     "vendor.alchemist.name": "The Alchemist",
@@ -19059,8 +20599,29 @@ export const strings = {
     "event.alchemist.start.3": "Leave",
     "event.alchemist.pebbles.text": "The Alchemist turns a pebble over in their fingers. \"Wouldn't you like to know.\" They put it in a drawer with a lot of others, and lock it.",
     "event.alchemist.pebbles.0": "Fair enough",
+    "event.bird-returns.title": "A delivery",
+    "event.bird-returns.start.text": "The mechanical bird sits on the fence again, ticking, a little canvas bag hanging from its claws.",
+    "event.bird-returns.start.0": "Go and see",
+    "event.body-in-the-bog.title": "A song in the bog",
+    "event.body-in-the-bog.start.text": "Two men come staggering through the bog with a rolled-up carpet between them, sagging in the middle. A boot sticks out of one end. They are singing, badly:\n\n\"Oh, a man in the bog is a problem solved, a problem solved, a problem solved...\"\n\nThen they see you, and the song stops.",
+    "event.body-in-the-bog.start.0": "Slip behind a tree",
+    "event.body-in-the-bog.start.1": "Speak the word, and be elsewhere",
+    "event.body-in-the-bog.start.2": "Stand your ground",
+    "event.body-in-the-bog.hidden.text": "You press yourself into the shadow of a dead willow and hold your breath. They curse, peer about, and stagger on. You don't wait to see where the carpet ends up.",
+    "event.body-in-the-bog.hidden.0": "Make for town",
+    "event.body-in-the-bog.teleported.text": "A word, a twist of the air, and the bog is gone. You stand in the town square, smelling faintly of marsh.",
+    "event.body-in-the-bog.teleported.0": "Breathe",
+    "event.body-in-the-bog.they-run.text": "You square up to them. They look at you, then at each other, then drop the carpet in the mud and run, still humming.",
+    "event.body-in-the-bog.they-run.0": "Let them go",
+    "event.body-in-the-bog.you-run.text": "There are two of them, and one has a shovel. You run for town, and your bucket swings and spills the whole way.",
+    "event.body-in-the-bog.you-run.0": "Keep running",
+    "event.escaped-prisoner.title": "A man in the reeds",
+    "event.escaped-prisoner.start.text": "The reeds thrash and part. A man crashes out of them, wild-eyed, his wrists in iron and a length of chain dragging in the mud. He sees you and goes still. Then he hisses:\n\n\"You haven't seen anything.\"\n\nHe sinks down among the reeds and is gone from sight, though not, you suspect, very far.",
+    "event.escaped-prisoner.start.0": "Fish on",
     "event.fence.title": "The fence",
-    "event.fence.start.text": "A low wooden fence along the street, grey with weather. Nothing sits on it.",
+    "event.fence.start.text.0": "A low wooden fence along the street, grey with weather. ",
+    "event.fence.start.text.1": "A brass bird sits on one post, ticking.",
+    "event.fence.start.text.1.else": "Nothing sits on it.",
     "event.fence.start.0": "Walk on",
     "event.frog.title": "A froggy encounter",
     "event.frog.start.text": "You see a frog in the shallow water, just outside your reach.",
@@ -19086,11 +20647,25 @@ export const strings = {
     "event.innkeeper-first.stew.text": "The innkeeper nods at the great pot over the fire. \"The stew. It's been going since my grandmother's time. Put your fish in, take a bowl out. It'll keep the cold off your bones longer than any coat.\"",
     "event.innkeeper-first.stew.0": "Let me see the pot",
     "event.innkeeper-first.stew.1": "Maybe later",
+    "event.mechanical-bird-again.title": "The bird is back",
+    "event.mechanical-bird-again.start.text": "The mechanical bird sits on the fence again, ticking, a fresh order tucked under one brass wing.",
+    "event.mechanical-bird-again.start.0": "Back for more business",
+    "event.mechanical-bird.title": "A bird on the fence",
+    "event.mechanical-bird.start.text": "A mechanical bird sits on the fence, ticking.",
+    "event.mechanical-bird.start.0": "How odd",
     "event.nightfall.title": "Nightfall",
     "event.nightfall.start.text": "The light is gone and the cold comes up off the water. Somewhere behind you, the lights of the town are on, and the inn's chimney is smoking.",
     "event.nightfall.start.0": "Head into town",
     "event.nightfall.start.1": "Go straight to the inn",
     "event.nightfall.start.2": "Stay out here and fish",
+    "event.prisoner-guard.title": "A guard on the shore",
+    "event.prisoner-guard.start.text": "Boots squelch along the shore. A guard in a dented helmet, spear in hand, looks you over, then looks at the reeds.\n\n\"A prisoner got loose from the convoy. Chains on him, mad eyes. You seen him?\"",
+    "event.prisoner-guard.start.0": "Point at the reeds",
+    "event.prisoner-guard.start.1": "\"Nobody's been by.\"",
+    "event.prisoner-guard.given-up.text": "The guard wades in. A shout, a splash, a rattle of chain, and he comes back hauling the man by the collar.\n\n\"The watch won't forget this. Come by the guard post some time; there's always work for a sharp pair of eyes.\"",
+    "event.prisoner-guard.given-up.0": "Just doing my part",
+    "event.prisoner-guard.kept-quiet.text": "The guard grunts and moves on down the shore. When his boots have gone quiet, a hand reaches out of the reeds and sets a flat stone on the bank beside you. Scratched into it is a sign: an open hand over a closed eye.\n\nThen the reeds are still.",
+    "event.prisoner-guard.kept-quiet.0": "Remember the stone",
     "event.quest-bottle-reward.title": "A package on the line",
     "event.quest-bottle-reward.start.text": "Something is tangled on your line: a small package, with your name on it.",
     "event.quest-bottle-reward.start.0": "Open it",
@@ -19109,6 +20684,30 @@ export const strings = {
     "event.swamp-ghost.start.1": "Back away, slowly",
     "event.swamp-ghost.doll.text": "The ghost goes very still. A small, see-through hand closes on the doll, and the doll is gone, and so is the child. The frogs start up again. The swamp is only a swamp.",
     "event.swamp-ghost.doll.0": "Rest well",
+    "event.the-bird.title": "The mechanical bird",
+    "event.the-bird.start.text.0": "The mechanical bird holds out a little canvas bag, stamped with a cog.",
+    "event.the-bird.start.text.0.else": "The mechanical bird turns its head to you with a click. Its voice is a bird's, but flat, and ticking.",
+    "event.the-bird.start.text.1": "\n\n",
+    "event.the-bird.start.text.2": "\"Delivery. One sample of our merchandise, as agreed. Thank you for your custom.\"",
+    "event.the-bird.start.text.3": " ",
+    "event.the-bird.start.text.4": "\"It has been established that a prospective customer has begun fishing in this lake. Kindly donate materials to receive a sample of our merchandise.\"",
+    "event.the-bird.start.text.5": " ",
+    "event.the-bird.start.text.6": "\"Valued customer. Our records show continued business between us. A new order follows. Kindly donate materials.\"",
+    "event.the-bird.start.text.7": "\n\n",
+    "event.the-bird.start.text.8": "Still wanted: {#bird-epic-left} epic fish and {#bird-cogs-left} elven cogwheels.",
+    "event.the-bird.start.0": "Hand over an epic fish",
+    "event.the-bird.start.1": "Hand over an elven cogwheel",
+    "event.the-bird.start.2": "That should be everything",
+    "event.the-bird.start.3": "Take the bag",
+    "event.the-bird.start.4": "Take the bag",
+    "event.the-bird.start.5": "Take the bag",
+    "event.the-bird.start.6": "Walk on",
+    "event.the-bird.away.text": "The bird stuffs it all into a hatch in its chest, which should not have held half of it.\n\n\"Order complete. Expect delivery.\"\n\nIts wings whirr, it lifts off the fence, and it is gone over the rooftops, ticking.",
+    "event.the-bird.away.0": "Watch it go",
+    "event.the-bird.bag.text.0": "The bird lets go of the bag, gives one last tick, and flies off over the rooftops.\n\n",
+    "event.the-bird.bag.text.1": "\"Until next time, prospective customer.\"",
+    "event.the-bird.bag.text.1.else": "\"Until next year, valued customer.\"",
+    "event.the-bird.bag.0": "Open the bag",
     "event.the-inn.title": "The inn",
     "event.the-inn.start.text.0": "The fire crackles. The innkeeper nods at you from behind the counter.",
     "event.the-inn.start.text.1": "\" Late one, isn't it?\"",
@@ -19123,6 +20722,9 @@ export const strings = {
     "event.the-inn.town.text.1.else": "There's an Alchemist on the corner, from Friday to Sunday. Never before one in the afternoon, mind, they sleep like the dead.",
     "event.the-inn.town.text.2": "\"",
     "event.the-inn.town.0": "Thanks",
+    "event.the-marked-stone.title": "Something on the hook",
+    "event.the-marked-stone.start.text": "Your line comes back heavy, by the marked stone. Snagged on the hook is a pouch of oiled leather, and stitched on it is the same sign: an open hand over a closed eye. Something clinks inside.",
+    "event.the-marked-stone.start.0": "Keep it",
     "event.the-scholar.title": "A scholar on the shore",
     "event.the-scholar.start.text": "A thin figure in ink-stained robes is waiting by your things. \"You've found pages of the old lorebook. I'd give a great deal for the whole of it.\"",
     "event.the-scholar.start.0": "Hand over all three pages",
@@ -19174,6 +20776,7 @@ export const placeholderKeys = [
   "buff.rebuilding.name",
   "buff.rebuilding.text",
   "buff.rested.name",
+  "buff.singed-hat.name",
   "buff.snap-elixir.name",
   "buff.veil-elixir.name",
   "event.alchemist.pebbles.0",
@@ -19190,8 +20793,29 @@ export const placeholderKeys = [
   "event.alchemist.start.text.5",
   "event.alchemist.start.text.6",
   "event.alchemist.title",
+  "event.bird-returns.start.0",
+  "event.bird-returns.start.text",
+  "event.bird-returns.title",
+  "event.body-in-the-bog.hidden.0",
+  "event.body-in-the-bog.hidden.text",
+  "event.body-in-the-bog.start.0",
+  "event.body-in-the-bog.start.1",
+  "event.body-in-the-bog.start.2",
+  "event.body-in-the-bog.start.text",
+  "event.body-in-the-bog.teleported.0",
+  "event.body-in-the-bog.teleported.text",
+  "event.body-in-the-bog.they-run.0",
+  "event.body-in-the-bog.they-run.text",
+  "event.body-in-the-bog.title",
+  "event.body-in-the-bog.you-run.0",
+  "event.body-in-the-bog.you-run.text",
+  "event.escaped-prisoner.start.0",
+  "event.escaped-prisoner.start.text",
+  "event.escaped-prisoner.title",
   "event.fence.start.0",
-  "event.fence.start.text",
+  "event.fence.start.text.0",
+  "event.fence.start.text.1",
+  "event.fence.start.text.1.else",
   "event.fence.title",
   "event.inn-morning.start.0",
   "event.inn-morning.start.1",
@@ -19208,11 +20832,25 @@ export const placeholderKeys = [
   "event.innkeeper-first.stew.1",
   "event.innkeeper-first.stew.text",
   "event.innkeeper-first.title",
+  "event.mechanical-bird-again.start.0",
+  "event.mechanical-bird-again.start.text",
+  "event.mechanical-bird-again.title",
+  "event.mechanical-bird.start.0",
+  "event.mechanical-bird.start.text",
+  "event.mechanical-bird.title",
   "event.nightfall.start.0",
   "event.nightfall.start.1",
   "event.nightfall.start.2",
   "event.nightfall.start.text",
   "event.nightfall.title",
+  "event.prisoner-guard.given-up.0",
+  "event.prisoner-guard.given-up.text",
+  "event.prisoner-guard.kept-quiet.0",
+  "event.prisoner-guard.kept-quiet.text",
+  "event.prisoner-guard.start.0",
+  "event.prisoner-guard.start.1",
+  "event.prisoner-guard.start.text",
+  "event.prisoner-guard.title",
   "event.quest-bottle-reward.start.0",
   "event.quest-bottle-reward.start.text",
   "event.quest-bottle-reward.title",
@@ -19231,6 +20869,30 @@ export const placeholderKeys = [
   "event.swamp-ghost.start.1",
   "event.swamp-ghost.start.text",
   "event.swamp-ghost.title",
+  "event.the-bird.away.0",
+  "event.the-bird.away.text",
+  "event.the-bird.bag.0",
+  "event.the-bird.bag.text.0",
+  "event.the-bird.bag.text.1",
+  "event.the-bird.bag.text.1.else",
+  "event.the-bird.start.0",
+  "event.the-bird.start.1",
+  "event.the-bird.start.2",
+  "event.the-bird.start.3",
+  "event.the-bird.start.4",
+  "event.the-bird.start.5",
+  "event.the-bird.start.6",
+  "event.the-bird.start.text.0",
+  "event.the-bird.start.text.0.else",
+  "event.the-bird.start.text.1",
+  "event.the-bird.start.text.2",
+  "event.the-bird.start.text.3",
+  "event.the-bird.start.text.4",
+  "event.the-bird.start.text.5",
+  "event.the-bird.start.text.6",
+  "event.the-bird.start.text.7",
+  "event.the-bird.start.text.8",
+  "event.the-bird.title",
   "event.the-inn.start.0",
   "event.the-inn.start.1",
   "event.the-inn.start.2",
@@ -19245,6 +20907,9 @@ export const placeholderKeys = [
   "event.the-inn.town.text.1",
   "event.the-inn.town.text.1.else",
   "event.the-inn.town.text.2",
+  "event.the-marked-stone.start.0",
+  "event.the-marked-stone.start.text",
+  "event.the-marked-stone.title",
   "event.the-scholar.start.0",
   "event.the-scholar.start.1",
   "event.the-scholar.start.text",
@@ -19297,9 +20962,33 @@ export const placeholderKeys = [
   "item.calming-draught.flavor",
   "item.calming-draught.name",
   "item.canadian-waterweed.flavor",
+  "item.elven-cogwheel.flavor",
+  "item.elven-cogwheel.name",
   "item.floating-water-plantain.flavor",
   "item.glimmer-draught.flavor",
   "item.glimmer-draught.name",
+  "item.goblin-alarm-bell.flavor",
+  "item.goblin-alarm-bell.name",
+  "item.goblin-boomstick-pole.flavor",
+  "item.goblin-boomstick-pole.name",
+  "item.goblin-fortune-wheel.flavor",
+  "item.goblin-fortune-wheel.name",
+  "item.goblin-lodestone-charm.flavor",
+  "item.goblin-lodestone-charm.name",
+  "item.goblin-masterwork-rod.flavor",
+  "item.goblin-masterwork-rod.name",
+  "item.goblin-pocket-cannon.flavor",
+  "item.goblin-pocket-cannon.name",
+  "item.goblin-spring-rod.flavor",
+  "item.goblin-spring-rod.name",
+  "item.goblin-thunder-rod.flavor",
+  "item.goblin-thunder-rod.name",
+  "item.goblin-ticking-charm.flavor",
+  "item.goblin-ticking-charm.name",
+  "item.goblin-whirligig-rod.flavor",
+  "item.goblin-whirligig-rod.name",
+  "item.guild-pouch.flavor",
+  "item.guild-pouch.name",
   "item.heavyweight-heavy-weights.flavor",
   "item.hornwort-tonic.flavor",
   "item.hornwort-tonic.name",

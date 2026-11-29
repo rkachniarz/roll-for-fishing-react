@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schemas/table.schema.json",
+  "id": "goblin-gear",
+  "placeholder": true,
+  "kind": "loot",
+  "rewards": [
+    {
+      "id": "goblin-whirligig-rod",
+      "weight": 1
+    },
+    {
+      "id": "goblin-boomstick-pole",
+      "weight": 1
+    },
+    {
+      "id": "goblin-spring-rod",
+      "weight": 1
+    },
+    {
+      "id": "goblin-ticking-charm",
+      "weight": 1
+    },
+    {
+      "id": "goblin-lodestone-charm",
+      "weight": 1
+    },
+    {
+      "id": "goblin-alarm-bell",
+      "weight": 1
+    }
+  ]
+}

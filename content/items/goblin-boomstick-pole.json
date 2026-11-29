@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schemas/item.schema.json",
+  "id": "goblin-boomstick-pole",
+  "placeholder": true,
+  "category": "treasure",
+  "name": "Goblin boomstick pole",
+  "flavor": "There is a fuse where the handle ends. Do not light the fuse. It lights itself.",
+  "rarity": "uncommon",
+  "value": 4,
+  "unique": true,
+  "slot": "rod",
+  "rolled": {
+    "effects": [
+      {
+        "value": "fishingSkill",
+        "add": "+5/-5"
+      }
+    ],
+    "d20": [
+      {
+        "on": 1,
+        "do": "scare"
+      },
+      {
+        "on": [
+          19,
+          20
+        ],
+        "do": "stun"
+      }
+    ]
+  }
+}

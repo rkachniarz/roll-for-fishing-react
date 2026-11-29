@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/buff.schema.json",
+  "id": "singed-hat",
+  "placeholder": true,
+  "name": "Singed hat",
+  "debuff": true,
+  "effects": [
+    {
+      "value": "warmth",
+      "add": -2
+    }
+  ],
+  "duration": {
+    "casts": 10
+  }
+}

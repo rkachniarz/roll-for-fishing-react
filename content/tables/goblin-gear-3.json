@@ -1,0 +1,48 @@
+{
+  "$schema": "../../schemas/table.schema.json",
+  "id": "goblin-gear-3",
+  "placeholder": true,
+  "kind": "loot",
+  "rewards": [
+    {
+      "id": "goblin-masterwork-rod",
+      "weight": 3
+    },
+    {
+      "id": "goblin-pocket-cannon",
+      "weight": 3
+    },
+    {
+      "id": "goblin-thunder-rod",
+      "weight": 2
+    },
+    {
+      "id": "goblin-fortune-wheel",
+      "weight": 2
+    },
+    {
+      "id": "goblin-whirligig-rod",
+      "weight": 1
+    },
+    {
+      "id": "goblin-boomstick-pole",
+      "weight": 1
+    },
+    {
+      "id": "goblin-spring-rod",
+      "weight": 1
+    },
+    {
+      "id": "goblin-ticking-charm",
+      "weight": 1
+    },
+    {
+      "id": "goblin-lodestone-charm",
+      "weight": 1
+    },
+    {
+      "id": "goblin-alarm-bell",
+      "weight": 1
+    }
+  ]
+}

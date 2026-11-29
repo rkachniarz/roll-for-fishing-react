@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/item.schema.json",
+  "id": "guild-pouch",
+  "placeholder": true,
+  "category": "stuff",
+  "name": "Guild pouch",
+  "flavor": "Oiled leather, stitched with a sign you were never meant to know: an open hand over a closed eye. A few coins clink inside.",
+  "rarity": "common",
+  "value": 3,
+  "unique": true
+}

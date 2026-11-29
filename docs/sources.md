@@ -508,3 +508,12 @@ load, so the Crusader Kings and Sims facts rest on guides and forums.
 - **A Tiny fish forgets its kind on the hook** ("You put Tiny Roach on the hook", later "has eaten Small fish") and,
   taken off, goes to the bags, not the bucket. Its +10 Fish Find is the placeholder bait value; its real pull is
   the predators that like small-fish bait (D101).
+- **Goblin gear's numbers** (8.18, `content/items/goblin-*.json`): Claude's, not tested in play. The fixed effects
+  are kept to the size of the rods and trinkets they sit beside (+1 or +2 Fishing Skill on the rare and epic pieces,
+  as the dwarven steel rod; +4 cast scatter, as the ash rod). Each piece rolls a different mix, so that two pieces
+  rarely share effects; the better tables' pieces go off on more good faces (the thunder rod stuns on 18-20, the
+  masterwork rod on 17-20) and have a fixed bonus besides. Anything bad sits on a 1 only (the owner's "backfires
+  rarely", D193). The meter jumps (25, 30) are a quarter of the meter or so.
+- **The bird's orders** (8.18): 3 epic fish and 3 cogwheels are the owner's; 4 and 5 after them, and a cap at 5, are
+  Claude's, to make each order bigger without running away. The level 4 that brings the bird (100 XP) is Claude's
+  reading of "has begun fishing in this lake": a few days in, once epic fish are within reach.

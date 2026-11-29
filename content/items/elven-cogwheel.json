@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/item.schema.json",
+  "id": "elven-cogwheel",
+  "placeholder": true,
+  "category": "stuff",
+  "name": "Elven cogwheel",
+  "flavor": "A tiny wheel of pale metal, its teeth cut finer than any smith could. The reeds keep giving them up.",
+  "rarity": "common",
+  "value": 2
+}

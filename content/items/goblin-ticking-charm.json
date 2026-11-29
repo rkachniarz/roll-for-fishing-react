@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schemas/item.schema.json",
+  "id": "goblin-ticking-charm",
+  "placeholder": true,
+  "category": "treasure",
+  "name": "Goblin ticking charm",
+  "flavor": "It ticks louder when fish are near. Or when it is about to go off. Hard to say.",
+  "rarity": "uncommon",
+  "value": 3,
+  "unique": true,
+  "slot": "trinket",
+  "rolled": {
+    "effects": [
+      {
+        "value": "fishFind",
+        "add": "d6"
+      }
+    ],
+    "d20": [
+      {
+        "on": 1,
+        "do": "buff",
+        "buff": "singed-hat"
+      }
+    ]
+  }
+}

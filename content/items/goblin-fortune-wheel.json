@@ -1,0 +1,38 @@
+{
+  "$schema": "../../schemas/item.schema.json",
+  "id": "goblin-fortune-wheel",
+  "placeholder": true,
+  "category": "treasure",
+  "name": "Goblin fortune wheel",
+  "flavor": "A little wheel that spins on every cast. Where it stops, nobody can read.",
+  "rarity": "rare",
+  "value": 6,
+  "unique": true,
+  "slot": "trinket",
+  "rolled": {
+    "effects": [
+      {
+        "value": "fishFind",
+        "add": "d6"
+      },
+      {
+        "value": "treasureFind",
+        "add": "±3"
+      }
+    ],
+    "d20": [
+      {
+        "on": 1,
+        "do": "scare"
+      },
+      {
+        "on": [
+          19,
+          20
+        ],
+        "do": "item",
+        "table": "common-treasure"
+      }
+    ]
+  }
+}

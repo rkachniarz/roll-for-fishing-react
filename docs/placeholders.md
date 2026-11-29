@@ -8,7 +8,7 @@ placeholder, then take its mark away (or the field's name from the list). The ga
 **Not here:** anything written by hand; this file is rebuilt from `content/`. The art's placeholders are listed under
 their `CR-n` task in `DEV_PLAN.md`.
 
-## buffs (14)
+## buffs (15)
 
 | id | what is a placeholder |
 |---|---|
@@ -24,6 +24,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | queasy | all of it |
 | rebuilding | all of it |
 | rested | all of it |
+| singed-hat | all of it |
 | snap-elixir | all of it |
 | veil-elixir | all of it |
 
@@ -33,20 +34,28 @@ their `CR-n` task in `DEV_PLAN.md`.
 |---|---|
 | rogue-fisher | effects |
 
-## events (13)
+## events (21)
 
 | id | what is a placeholder |
 |---|---|
 | alchemist | all of it |
+| bird-returns | all of it |
+| body-in-the-bog | all of it |
+| escaped-prisoner | all of it |
 | fence | all of it |
 | inn-morning | all of it |
 | innkeeper-first | all of it |
+| mechanical-bird-again | all of it |
+| mechanical-bird | all of it |
 | nightfall | all of it |
+| prisoner-guard | all of it |
 | quest-bottle-reward | all of it |
 | quest-bottle-river | all of it |
 | quest-bottle | all of it |
 | swamp-ghost | all of it |
+| the-bird | all of it |
 | the-inn | all of it |
+| the-marked-stone | all of it |
 | the-scholar | all of it |
 | welcome | all of it |
 | your-room | all of it |
@@ -190,7 +199,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | yellow-perch | stew |
 | zander | stew |
 
-## items (27)
+## items (39)
 
 | id | what is a placeholder |
 |---|---|
@@ -198,8 +207,20 @@ their `CR-n` task in `DEV_PLAN.md`.
 | alchemists-vial | flavor |
 | calming-draught | all of it |
 | canadian-waterweed | flavor |
+| elven-cogwheel | all of it |
 | floating-water-plantain | flavor |
 | glimmer-draught | all of it |
+| goblin-alarm-bell | all of it |
+| goblin-boomstick-pole | all of it |
+| goblin-fortune-wheel | all of it |
+| goblin-lodestone-charm | all of it |
+| goblin-masterwork-rod | all of it |
+| goblin-pocket-cannon | all of it |
+| goblin-spring-rod | all of it |
+| goblin-thunder-rod | all of it |
+| goblin-ticking-charm | all of it |
+| goblin-whirligig-rod | all of it |
+| guild-pouch | all of it |
 | heavyweight-heavy-weights | flavor, rarity, value |
 | hornwort-tonic | all of it |
 | hornwort | flavor |
@@ -222,7 +243,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | water-lobelia | flavor |
 | waterwheel-plant | flavor |
 
-## locations (18)
+## locations (19)
 
 | id | what is a placeholder |
 |---|---|
@@ -244,6 +265,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | town / inn / hotspot bar | all of it |
 | town / inn / hotspot table | all of it |
 | town / hotspot fence | all of it |
+| town / hotspot bird | all of it |
 
 ## people (5)
 
@@ -278,6 +300,14 @@ their `CR-n` task in `DEV_PLAN.md`.
 | spawning | all of it |
 | stew | all of it |
 | tank | all of it |
+
+## tables (3)
+
+| id | what is a placeholder |
+|---|---|
+| goblin-gear-2 | all of it |
+| goblin-gear-3 | all of it |
+| goblin-gear | all of it |
 
 ## vendors (4)
 

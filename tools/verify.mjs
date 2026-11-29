@@ -1590,6 +1590,10 @@ await check('slot list with a mouse: a click opens it, a click equips (D164)', D
 await check('events: the frog, from the event meter', PHONE, '?dev&seed=1&wait=600', async (page, tap) => {
   await openBench(page);
   await page.selectOption('#dev-class', 'rogue-fisher');
+  // The still water draws only from the Lake's list, the frog: the reedy shore has its own escaped prisoner (8.18).
+  await page.selectOption('#dev-location', 'lake');
+  await page.selectOption('#dev-spot', 'still-water');
+  await page.waitForTimeout(300);
   await page.click('text=Fill the meter');
   await closePane(page);
   await tap();

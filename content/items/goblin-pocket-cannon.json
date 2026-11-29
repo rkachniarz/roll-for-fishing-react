@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schemas/item.schema.json",
+  "id": "goblin-pocket-cannon",
+  "placeholder": true,
+  "category": "treasure",
+  "name": "Goblin pocket cannon",
+  "flavor": "Fires a net of sparks across the water. Fish and treasure alike come up to look.",
+  "rarity": "epic",
+  "value": 9,
+  "unique": true,
+  "slot": "trinket",
+  "rolled": {
+    "effects": [
+      {
+        "value": "fishFind",
+        "add": "d6"
+      },
+      {
+        "value": "stuffFind",
+        "add": "d6"
+      }
+    ],
+    "d20": [
+      {
+        "on": 1,
+        "do": "buff",
+        "buff": "singed-hat"
+      },
+      {
+        "on": [
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "do": "item",
+        "table": "common-treasure"
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "../../schemas/item.schema.json",
+  "id": "goblin-thunder-rod",
+  "placeholder": true,
+  "category": "treasure",
+  "name": "Goblin thunder rod",
+  "flavor": "Valued-customer grade. The bang is louder, and the fish more often stunned by it.",
+  "rarity": "rare",
+  "value": 7,
+  "unique": true,
+  "slot": "rod",
+  "effects": [
+    {
+      "value": "fishingSkill",
+      "add": 1
+    },
+    {
+      "value": "biteDelayMax",
+      "add": 1000
+    }
+  ],
+  "rolled": {
+    "effects": [
+      {
+        "value": "fishingSkill",
+        "add": "±5"
+      }
+    ],
+    "d20": [
+      {
+        "on": 1,
+        "do": "snap"
+      },
+      {
+        "on": [
+          18,
+          19,
+          20
+        ],
+        "do": "stun"
+      }
+    ]
+  }
+}

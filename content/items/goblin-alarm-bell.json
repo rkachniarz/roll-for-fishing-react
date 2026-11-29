@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schemas/item.schema.json",
+  "id": "goblin-alarm-bell",
+  "placeholder": true,
+  "category": "treasure",
+  "name": "Goblin alarm bell",
+  "flavor": "Rings at nothing. Things come running to see what it rang at.",
+  "rarity": "uncommon",
+  "value": 3,
+  "unique": true,
+  "slot": "trinket",
+  "rolled": {
+    "effects": [
+      {
+        "value": "treasureFind",
+        "add": "±3"
+      }
+    ],
+    "d20": [
+      {
+        "on": 1,
+        "do": "scare"
+      },
+      {
+        "on": [
+          17,
+          18,
+          19,
+          20
+        ],
+        "do": "meter",
+        "add": 25
+      }
+    ]
+  }
+}

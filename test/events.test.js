@@ -18,6 +18,7 @@ import { deserialize, newGame } from '../src/engine/state.js';
 import { createRng } from '../src/rng.js';
 import { diceFor } from '../src/dice.js';
 import { t } from '../src/strings.js';
+import { hotspotsHere, tapHotspot } from '../src/engine/hotspots.js';
 
 /** @typedef {import('../src/engine/state.js').GameState} GameState */
 
@@ -383,7 +384,8 @@ test('location and spot requirements, and an empty gain line', () => {
 
 test('the event meter: a d20 per cast, +5 for an empty hook, fires above 100 at the Lake', () => {
   const dice = diceFor(createRng(5));
-  const s = structuredClone(game());
+  // The reedy shore's own draw (the escaped prisoner, 8.18) seen, to leave the Lake's frog.
+  const s = structuredClone({ ...game(), eventsSeen: { welcome: 1, 'escaped-prisoner': 1 } });
   afterCast(s, dice, {});
   assert.ok(s.eventMeter >= 1 && s.eventMeter <= 20);
   const before = s.eventMeter;
@@ -813,7 +815,9 @@ test('a guard who only comes while the player stays: a timer while here and trig
         const next = structuredClone({ ...s, book: { ...s.book, casts: s.book.casts + 1 } });
         return { state: next, events: afterCast(next, dice, {}) };
       };
-      let s = choose(startEvent(game(), 'test-prisoner'), 0).state;
+      // The real guard (8.18) seen, so only the test's comes on the timer named guard.
+      const seen = { ...game(), eventsSeen: { welcome: 1, 'prisoner-guard': 1 } };
+      let s = choose(startEvent(seen, 'test-prisoner'), 0).state;
       let out = cast(s);
       assert.deepEqual(out.events, [], 'one cast: not yet');
       out = cast(out.state);
@@ -821,7 +825,7 @@ test('a guard who only comes while the player stays: a timer while here and trig
       s = choose(out.state, 0).state;
       assert.equal(s.timers.guard, undefined);
       // Leaving before he comes: he never does.
-      s = choose(startEvent(game(), 'test-prisoner'), 0).state;
+      s = choose(startEvent(seen, 'test-prisoner'), 0).state;
       s = travel(s, 'lake', 'swamp', { force: true }).state;
       s = travel(s, 'lake', 'reedy-shore', { force: true }).state;
       out = cast(cast(cast(s).state).state);
@@ -987,4 +991,208 @@ test('a version 27 save gets no timers', () => {
   const { timers, ...v27 } = game();
   const migrated = deserialize(JSON.stringify({ ...v27, version: 27 }));
   assert.deepEqual(migrated.timers, {});
+});
+
+// ---------- 8.18: the bird, the prisoner, the bog ----------
+
+/** A fish of a rarity, for the bucket. */
+const fishOf = (/** @type {string} */ rarity, size = 50) => ({ species: 'northern-pike', subname: -1, band: 2, size, difficulty: 1, xp: 1, rarity });
+
+/** The words on the open slide, filled in. */
+const slideText = (/** @type {GameState} */ s) => {
+  const slide = openSlide(s);
+  return slide ? sayEventText(textNow(s, slide.text), eventWords(s), s.flags) : '';
+};
+
+/** A cast at the water that doesn't fill the meter: the casts count, and needs-events start. */
+const castOnce = (/** @type {GameState} */ s) => {
+  const next = structuredClone({ ...s, book: { ...s.book, casts: s.book.casts + 1 } });
+  return { state: next, events: afterCast(next, diceFor(createRng(next.book.casts)), { fill: 0 }) };
+};
+
+test('the mechanical bird: it comes at level 4, takes its order bit by bit, flies off, and brings goblin gear (8.18)', () => {
+  const square = (/** @type {number} */ xp) => {
+    const g = game();
+    return /** @type {GameState} */ ({ ...g, location: 'town', spot: 'square', character: { ...g.character, xp }, flags: { 'town-open': true, 'met-innkeeper': true } });
+  };
+  const early = structuredClone(square(50));
+  assert.deepEqual(arrive(early), [], 'level 3: not yet');
+  let s = structuredClone(square(100));
+  assert.deepEqual(arrive(s), [{ type: 'event-started', event: 'mechanical-bird' }]);
+  assert.deepEqual(hotspotsHere(s).map((h) => h.id), ['fence'], 'not on the fence until the pop-up closes');
+  s = choose(s, 0).state;
+  assert.deepEqual(hotspotsHere(s).map((h) => h.id), ['fence', 'bird'], 'on the fence, after it, so it takes the tap');
+  assert.equal(s.flags['bird-epic-left'], 3);
+  assert.equal(s.flags['bird-cogs-left'], 3);
+
+  // Tapped with nothing to give: only walking on.
+  let tap = tapHotspot(s, 'bird').state;
+  assert.equal(tap.event?.id, 'the-bird');
+  assert.deepEqual(choices(tap), ['Walk on']);
+  assert.match(slideText(tap), /prospective customer/);
+  assert.match(slideText(tap), /Still wanted: 3 epic fish and 3 elven cogwheels/);
+
+  // Bit by bit: two epic fish and a cogwheel now (a legendary fish is no epic one)...
+  s = { ...choose(tap, 6).state, bucket: [{ fish: fishOf('epic'), count: 2 }, { fish: fishOf('legendary'), count: 1 }], bags: [...tap.bags, { id: 'elven-cogwheel', count: 1 }] };
+  tap = tapHotspot(s, 'bird').state;
+  tap = choose(tap, 0).state;
+  tap = choose(tap, 0).state;
+  assert.deepEqual(choices(tap), ['Hand over an elven cogwheel', 'Walk on'], 'no epic fish left to give');
+  tap = choose(tap, 1).state;
+  assert.match(slideText(tap), /Still wanted: 1 epic fish and 2 elven cogwheels/);
+  assert.deepEqual(tap.bucket, [{ fish: fishOf('legendary'), count: 1 }]);
+  // ...and the rest later.
+  s = { ...choose(tap, 6).state, bucket: [{ fish: fishOf('epic'), count: 1 }], bags: [...tap.bags, { id: 'elven-cogwheel', count: 2 }] };
+  tap = tapHotspot(s, 'bird').state;
+  tap = choose(choose(choose(tap, 0).state, 1).state, 1).state;
+  assert.deepEqual(choices(tap), ['That should be everything', 'Walk on']);
+  const away = choose(tap, 2).state;
+  assert.equal(away.event?.slide, 'away');
+  assert.equal(away.flags['bird-orders'], 1);
+  assert.deepEqual(hotspotsHere(away).map((h) => h.id), ['fence'], 'flown off');
+  const back = /** @type {number} */ (away.timers['bird-away'].time);
+  const days = (back - away.time) / (24 * 60);
+  assert.ok(Number.isInteger(days) && days >= 1 && days <= 6, String(days));
+
+  // Back a d6 of days later, with the bag.
+  s = choose(away, 0).state;
+  const soon = structuredClone({ ...s, time: back - 1 });
+  assert.deepEqual(arrive(soon), [], 'not back yet');
+  s = structuredClone({ ...s, time: back });
+  assert.deepEqual(arrive(s), [{ type: 'event-started', event: 'bird-returns' }]);
+  s = choose(s, 0).state;
+  tap = tapHotspot(s, 'bird').state;
+  assert.deepEqual(choices(tap), ['Take the bag', 'Walk on']);
+  const bag = choose(tap, 3);
+  const gained = /** @type {any} */ (bag.events.find((e) => e.type === 'event-gained'));
+  assert.ok(gained && content.tables['goblin-gear'].rewards.some((/** @type {{ id: string }} */ r) => r.id === gained.item), JSON.stringify(gained));
+  assert.ok(content.items[gained.item].rolled, 'goblin gear rolls');
+  s = choose(bag.state, 0).state;
+  assert.deepEqual(hotspotsHere(s).map((h) => h.id), ['fence']);
+
+  // A year on, a bigger order, and better gear for it; the one after is bigger still.
+  const year = /** @type {number} */ (s.timers['bird-year'].time);
+  assert.equal(year - s.time, 365 * 24 * 60);
+  s = structuredClone({ ...s, time: year });
+  assert.deepEqual(arrive(s), [{ type: 'event-started', event: 'mechanical-bird-again' }]);
+  s = choose(s, 0).state;
+  assert.equal(s.flags['bird-epic-left'], 4);
+  tap = tapHotspot(s, 'bird').state;
+  assert.match(slideText(tap), /Valued customer/);
+  s = { ...tap, flags: { ...tap.flags, 'bird-epic-left': 0, 'bird-cogs-left': 0 } };
+  s = choose(choose(s, 2).state, 0).state;
+  s = structuredClone({ ...s, time: /** @type {number} */ (s.timers['bird-away'].time) });
+  arrive(s);
+  s = choose(s, 0).state;
+  const second = choose(tapHotspot(s, 'bird').state, 4);
+  const better = /** @type {any} */ (second.events.find((e) => e.type === 'event-gained'));
+  assert.ok(better && content.tables['goblin-gear-2'].rewards.some((/** @type {{ id: string }} */ r) => r.id === better.item));
+  s = structuredClone({ ...choose(second.state, 0).state, time: /** @type {number} */ (second.state.timers['bird-year'].time) });
+  arrive(s);
+  assert.equal(choose(s, 0).state.flags['bird-epic-left'], 5, 'the third order: five of each');
+});
+
+test('goblin gear: every piece rolls on a rod or a trinket, and no two roll alike (8.18)', () => {
+  const pieces = ['goblin-gear', 'goblin-gear-2', 'goblin-gear-3'].flatMap((id) => content.tables[id].rewards.map((/** @type {{ id: string }} */ r) => r.id));
+  const ids = [...new Set(pieces)];
+  assert.ok(ids.length >= 6);
+  const looks = new Set();
+  for (const id of ids) {
+    const item = content.items[id];
+    assert.ok(item.placeholder && item.rolled && ['rod', 'trinket'].includes(item.slot), id);
+    looks.add(JSON.stringify(item.rolled));
+  }
+  assert.equal(looks.size, ids.length);
+});
+
+test('the escaped prisoner: the guard comes while the player stays; giving him up or keeping quiet (8.18)', () => {
+  const g = game();
+  assert.equal(g.spot, 'reedy-shore');
+  assert.ok(canStart(g, 'escaped-prisoner'));
+  const shore = content.locations.lake.spots.find((/** @type {{ id: string }} */ sp) => sp.id === 'reedy-shore');
+  assert.ok(shore.events.some((/** @type {{ id: string }} */ e) => e.id === 'escaped-prisoner'), 'in the reedy shore draw');
+  const fished = choose(startEvent(g, 'escaped-prisoner'), 0).state;
+  assert.ok(!canStart(fished, 'escaped-prisoner'), 'once per game');
+
+  /** Casts at the shore until an event starts. */
+  const until = (/** @type {GameState} */ s) => {
+    for (let i = 1; i <= 12; i++) {
+      const out = castOnce(s);
+      if (out.events.length) return { ...out, casts: i };
+      s = out.state;
+    }
+    throw new Error('nothing came');
+  };
+  const guard = until(fished);
+  assert.deepEqual(guard.events, [{ type: 'event-started', event: 'prisoner-guard' }]);
+  assert.ok(guard.casts >= 4 && guard.casts <= 9, String(guard.casts));
+
+  const told = choose(choose(guard.state, 0).state, 0).state;
+  assert.equal(told.flags['guard-rep'], 1);
+  assert.equal(told.flags['bounty-board'], true);
+  assert.equal(told.timers.guard, undefined);
+
+  const quiet = choose(choose(guard.state, 1).state, 0).state;
+  assert.equal(quiet.flags['guild-path'], true);
+  assert.ok(!quiet.flags['bounty-board']);
+  const stone = until(quiet);
+  assert.deepEqual(stone.events, [{ type: 'event-started', event: 'the-marked-stone' }]);
+  assert.ok(stone.casts >= 3 && stone.casts <= 8, String(stone.casts));
+  const pouch = choose(stone.state, 0).state;
+  assert.ok(pouch.bags.some((b) => b.id === 'guild-pouch'));
+  assert.equal(pouch.flags['guild-trust'], true);
+  assert.equal(pouch.timers['guild-stone'], undefined);
+
+  // Leaving the shore before the guard comes: he never does.
+  let left = travel(fished, 'lake', 'swamp', { force: true }).state;
+  left = travel(left, 'lake', 'reedy-shore', { force: true }).state;
+  for (let i = 0; i < 12; i++) {
+    const out = castOnce(left);
+    assert.deepEqual(out.events, []);
+    left = out.state;
+  }
+});
+
+test('the body in the bog: the Rogue hides, the Wizard teleports, the Fighter stands or runs (8.18)', () => {
+  const bog = (/** @type {string} */ classId, luck = 0) => {
+    const g = game(classId);
+    return /** @type {GameState} */ ({ ...g, spot: 'swamp', flags: { 'town-open': true }, character: { ...g.character, luck } });
+  };
+  assert.ok(!canStart({ ...bog('fish-fighter'), flags: {} }, 'body-in-the-bog'), 'not before the town is open');
+  assert.ok(canStart(bog('fish-fighter'), 'body-in-the-bog'));
+  const swamp = content.locations.lake.spots.find((/** @type {{ id: string }} */ sp) => sp.id === 'swamp');
+  assert.ok(swamp.events.some((/** @type {{ id: string }} */ e) => e.id === 'body-in-the-bog'), 'in the swamp draw');
+
+  let s = startEvent(bog('rogue-fisher'), 'body-in-the-bog');
+  assert.deepEqual(choices(s), ['Slip behind a tree', 'Stand your ground']);
+  s = choose(s, 0).state;
+  assert.equal(s.event?.slide, 'hidden');
+  s = choose(s, 0).state;
+  assert.equal(s.location, 'town');
+
+  s = startEvent(bog('fishing-wizard'), 'body-in-the-bog');
+  assert.deepEqual(choices(s), ['Speak the word, and be elsewhere', 'Stand your ground']);
+  s = choose(choose(s, 1).state, 0).state;
+  assert.equal(s.location, 'town');
+
+  const win = choose(startEvent(bog('fish-fighter', 20), 'body-in-the-bog'), 2).state;
+  assert.equal(win.event?.slide, 'they-run');
+  const stayed = choose(win, 0).state;
+  assert.equal(stayed.location, 'lake');
+  assert.equal(stayed.spot, 'swamp');
+
+  const bucket = [{ fish: fishOf('common', 20), count: 3 }, { fish: fishOf('rare', 60), count: 2 }];
+  const lose = choose({ ...startEvent(bog('fish-fighter', -20), 'body-in-the-bog'), bucket }, 2).state;
+  assert.equal(lose.event?.slide, 'you-run');
+  const ran = choose(lose, 0).state;
+  assert.equal(ran.bucket.reduce((n, b) => n + b.count, 0), 2, 'five fish: three dropped');
+  assert.equal(ran.location, 'town');
+});
+
+test('the elven cogwheel: white stuff, fished up at the reedy shore (8.18)', () => {
+  const cog = content.items['elven-cogwheel'];
+  assert.equal(cog.category, 'stuff');
+  assert.equal(cog.rarity, 'common');
+  const shore = content.locations.lake.spots.find((/** @type {{ id: string }} */ sp) => sp.id === 'reedy-shore');
+  assert.ok(shore.stuff.some((/** @type {{ id: string }} */ e) => e.id === 'elven-cogwheel'));
 });
