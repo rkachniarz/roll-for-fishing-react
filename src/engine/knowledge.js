@@ -8,13 +8,17 @@
 // of it: by finding it there, by a fish getting away there, or by an event
 // telling them (`learn:`). Spots are known from the start unless the location
 // says otherwise: a spot with `learnAfter` is noticed after that many casts at
-// its location, and an event can point one out.
+// its location, and an event can point one out. A spot with `needs` (event
+// words, read by `npm run content`) is there only while they are met (8.17):
+// hidden, it isn't on the map or in town, and can't be gone to.
 //
 // The state keeps `known`: "lake:fish:roach" -> 'found' or 'heard', and
 // "lake:spot:swamp" -> 'heard'; and `castsAt`, casts gone out per location.
 
 import { content } from '../generated/content.js';
 import { levelFor } from './state.js';
+// events.js imports this file too: only functions cross, called long after both have loaded.
+import { meetsAll } from './events.js';
 
 /** @typedef {import('./state.js').GameState} GameState */
 /** @typedef {'fish' | 'item' | 'spot'} KnownKind */
@@ -94,6 +98,8 @@ export function openByFragments(state) {
 export function spotKnown(state, location, spot) {
   const data = content.locations[location]?.spots?.find((/** @type {{ id: string }} */ s) => s.id === spot);
   if (!data) return false;
+  // A place that comes and goes (8.17): there only while its needs are met, as the bird's fence in town.
+  if (data.needs?.length && !meetsAll(state, data.needs)) return false;
   return data.learnAfter === undefined || Boolean(state.known[knownKey(location, 'spot', spot)]);
 }
 

@@ -22,7 +22,7 @@
 // The first slide is where the event starts. A choice's arrow points at a
 // slide, or at `end`. Counters (7.7), fish from the bucket (7.8), visitors who
 // come back (`again:`, 7.10), moving and holding the player (7.6) and trading
-// junk (7.9) are words like the rest. Text may hold placeholders, `{name}`, and conditional
+// junk (7.9), and rolls, timers and loot tables (8.17) are words like the rest. Text may hold placeholders, `{name}`, and conditional
 // text, `[wind 3+: The wind howls. | All is still.]` (D88).
 // The indented lines under a choice are its requirements
 // (`needs:`) and effects (`gain:`, `lose:`, `set:`, `clear:`), one per line;
@@ -51,7 +51,7 @@ export const NEEDS = {
   time: 'time <part of day>: night, dawn, morning, noon, afternoon, sunset or evening',
   caught: 'caught <fish id> <n>: at least n of that fish caught, ever (R4.2)',
   count: 'count <name> <amount>: a counter (add:) is at that amount; 5 exactly, 5+ at least, 5- at most, 3..8 between (7.7)',
-  fish: 'fish [fish id] [n]: n fish (default 1) in the bucket, of that species if given (7.8)',
+  fish: 'fish [fish id | rarity] [n]: n fish (default 1) in the bucket, of that species, or of that rarity or rarer, if given (7.8, 8.17)',
   set: 'set <set id> <n> | all: n different pieces of the set (or all of them) in the bags (8.7)',
   temperature: 'temperature <amount>: the temperature now; 5 exactly, 5+ at least, 5- at most, 3..8 between',
   wind: 'wind <amount>: the wind now, 0 (none) to 5 (extreme), as temperature',
@@ -60,7 +60,19 @@ export const NEEDS = {
   vendor: 'vendor <vendor id> open | asleep | away | closed: whether the vendor is in now, and if not, why (R17.6)',
   perk: 'perk <perk id>: the player has taken the perk',
   weekday: 'weekday mon | tue | wed | thu | fri | sat | sun: the day of the week (R17.6)',
+  timer: 'timer <name>: the timer (timer:) is running (8.17)',
+  'timer-done': 'timer-done <name>: the timer was set and has run out (8.17)',
 };
+
+/** Fish rarities, lowest first, as src/engine/fish.js has them (a test checks the two agree). */
+export const RARITY_WORDS = ['poor', 'common', 'uncommon', 'rare', 'epic', 'legendary'];
+
+/**
+ * The dice a choice's `roll:` or a timer's length can name (8.17, D192). Each is one of the named
+ * dice in src/dice.js (D5); src/engine/events.js maps the word to its function, and a test checks
+ * the two lists agree. A new die here is a new function there first.
+ */
+export const DIE_WORDS = ['d4', 'd6', 'd12', 'd14', 'd20', 'd100', '2d6'];
 
 /** What `needs: vendor` can say of a vendor (src/engine/schedule.js). */
 export const VENDOR_STATES = ['open', 'asleep', 'away', 'closed'];
@@ -90,10 +102,12 @@ export const PLACEHOLDERS = {
 
 /** Effect words (D84). `gain` and `lose` take an amount and what of. */
 export const EFFECTS = {
-  gain: 'gain: [n] luck | xp | <item id>   (n defaults to 1)',
-  lose: 'lose: [n] luck | <item id> | fish [fish id] | rarest fish | set <set id>   (fish from the bucket: the least valuable first, 7.8; every piece of a set, 8.7)',
+  gain: 'gain: [n] luck | xp | <item id> | table <table id>   (n defaults to 1; a table: one reward from a loot table, by weight, 8.17)',
+  lose: 'lose: [n] luck | <item id> | fish [fish id | rarity] | rarest fish | half fish | set <set id>   (fish from the bucket: the least valuable first, 7.8; half the bucket at random, 8.17; every piece of a set, 8.7)',
   set: 'set: <flag name>',
-  clear: 'clear: <flag name>   (a counter too)',
+  clear: 'clear: <flag name>   (a counter or a timer too)',
+  roll: 'roll: <die> [+ luck] [+ n] <target>+ else <slide id>: the choice goes to its arrow if the total reaches the target, else to that slide (8.17, D192)',
+  timer: 'timer: <name> <n | die [+ n]> casts | days [while here]: runs out after that many casts or game days; "while here" ends it when the player leaves the spot (8.17)',
   add: 'add: <counter name> <n>: the counter goes up by n, or down with -n (7.7)',
   go: 'go: <location id> [spot id]: the player is moved there (7.6)',
   lock: "lock: the player can't leave the location they are at (R10.8, 7.6)",
@@ -126,18 +140,20 @@ const INT = /^-?\d+$/;
  *   | { kind: 'gender', gender: 'm' | 'f' }
  *   | { kind: 'location' | 'spot', id: string }
  *   | { kind: 'count', name: string, min: number | null, max: number | null }
- *   | { kind: 'fish', species: string | null, count: number }
- *   | { kind: 'set', set: string, count: number | 'all' }
+ *   | { kind: 'fish', species: string | null, rarity?: string, count: number }
+ *   | { kind: 'set', set: string, count: number | 'all' } | { kind: 'timer' | 'timer-done', name: string }
  *   | { kind: 'vendor', id: string, status: string } | { kind: 'perk', id: string } | { kind: 'weekday', day: number }} Need
  * @typedef {{ kind: 'luck' | 'xp', add: number } | { kind: 'item', id: string, add: number }
  *   | { kind: 'flag', name: string, set: boolean } | { kind: 'count', name: string, add: number }
- *   | { kind: 'fish', which: 'any' | 'species' | 'rarest', species: string | null, count: number }
+ *   | { kind: 'fish', which: 'any' | 'species' | 'rarest' | 'rarity' | 'half', species: string | null, rarity?: string, count: number }
  *   | { kind: 'go', location: string, spot: string | null } | { kind: 'lock', set: boolean }
  *   | { kind: 'trade', what: 'junk', table: string }
  *   | { kind: 'learn', what: 'spot' | 'fish' | 'item', location: string, id: string }
  *   | { kind: 'place', location: string, open: boolean } | { kind: 'set', set: string }
  *   | { kind: 'buff', id: string } | { kind: 'wait', hours: number | 'morning' } | { kind: 'sleep' }
- *   | { kind: 'shop', id: string }} Effect
+ *   | { kind: 'shop', id: string } | { kind: 'table', table: string }
+ *   | { kind: 'roll', die: string, luck: boolean, add: number, target: number, else: string }
+ *   | { kind: 'timer', name: string, die: string | null, add: number, unit: 'casts' | 'days', here: boolean }} Effect
  * @typedef {string | { needs: Need[], text: string, otherwise?: string }} Part  Plain text, or text
  *   shown only when its needs are met, with what to show otherwise (D88).
  * @typedef {Part[]} Text
@@ -187,6 +203,10 @@ function parseNeed(words) {
     case 'no-flag':
       if (args.length !== 1) return `"${word}" takes one flag name`;
       return { kind: word, name: args[0] };
+    case 'timer':
+    case 'timer-done':
+      if (args.length !== 1 || !ID.test(args[0])) return `"${word}" takes one timer name`;
+      return { kind: word, name: args[0] };
     case 'time':
       if (args.length !== 1 || !TIMES.includes(args[0])) return `"time" takes one of ${TIMES.join(', ')}`;
       return { kind: 'time', part: args[0] };
@@ -206,7 +226,7 @@ function parseNeed(words) {
       return { kind: 'set', set: args[0], count };
     }
     case 'fish': {
-      // fish | fish 3 | fish roach | fish roach 3
+      // fish | fish 3 | fish roach | fish roach 3 | fish epic 3 (that rarity or rarer, 8.17)
       let species = null;
       let count = 1;
       if (args.length === 1 && INT.test(args[0])) count = Number(args[0]);
@@ -214,7 +234,8 @@ function parseNeed(words) {
         species = args[0];
         if (args.length === 2) count = n(args[1]);
       }
-      if (args.length > 2 || Number.isNaN(count) || count < 1) return '"fish" takes a fish id, a count, or both: fish roach 3';
+      if (args.length > 2 || Number.isNaN(count) || count < 1) return '"fish" takes a fish id or a rarity, a count, or both: fish roach 3, fish epic 3';
+      if (species && RARITY_WORDS.includes(species)) return { kind: 'fish', species: null, rarity: species, count };
       return { kind: 'fish', species, count };
     }
     case 'temperature':
@@ -344,6 +365,34 @@ function parseEffect(verb, words) {
     if (args.length === 2 && INT.test(args[0]) && Number(args[0]) > 0 && /^hours?$/.test(args[1])) return { kind: 'wait', hours: Number(args[0]) };
     return '"wait" takes a number of hours or "morning": wait: 2 hours, wait: morning';
   }
+  if (verb === 'roll') {
+    // roll: d20 + luck 14+ else run (D192)
+    const m = /^(\S+)((?:\s*[+-]\s*(?:luck|\d+))*)\s+(\d+)\+\s+else\s+(\S+)$/.exec(words.trim());
+    const mods = m ? parseMods(m[2]) : null;
+    if (!m || !DIE_WORDS.includes(m[1]) || !mods || !ID.test(m[4])) {
+      return `"roll" takes a die (${DIE_WORDS.join(', ')}), what is added, a target and the slide for a miss: roll: d20 + luck 14+ else run`;
+    }
+    return { kind: 'roll', die: m[1], luck: mods.luck, add: mods.add, target: Number(m[3]), else: m[4] };
+  }
+  if (verb === 'timer') {
+    // timer: guard d6+3 casts while here | timer: bird-away d6 days | timer: nap 5 casts (8.17)
+    const m = /^(\S+)\s+(\d+|\S+?(?:\s*[+-]\s*\d+)*)\s+(casts?|days?)(\s+while\s+here)?$/.exec(words.trim());
+    const fixed = Boolean(m && INT.test(m[2]));
+    const dm = m && !fixed ? /^(\S+?)((?:\s*[+-]\s*\d+)*)$/.exec(m[2]) : null;
+    const mods = dm ? parseMods(dm[2]) : null;
+    const length = fixed ? Number(m?.[2]) : null;
+    if (!m || !ID.test(m[1]) || (fixed ? Number(length) < 1 : !dm || !DIE_WORDS.includes(dm[1]) || !mods)) {
+      return `"timer" takes a name, a length (a number, or a die: ${DIE_WORDS.join(', ')}, with + n if you like), casts or days, and "while here" if you like: timer: guard d6+3 casts while here`;
+    }
+    return {
+      kind: 'timer',
+      name: m[1],
+      die: dm ? dm[1] : null,
+      add: length ?? mods?.add ?? 0,
+      unit: m[3].startsWith('cast') ? 'casts' : 'days',
+      here: Boolean(m[4]),
+    };
+  }
   if (verb === 'trade') {
     if (args.length !== 2 || args[0] !== 'junk') return '"trade" takes "junk" and a table id: trade: junk junk-collector';
     return { kind: 'trade', what: 'junk', table: args[1] };
@@ -352,6 +401,16 @@ function parseEffect(verb, words) {
   if (verb === 'set' || verb === 'clear') {
     if (args.length !== 1 || !args[0]) return `"${verb}" takes one flag name`;
     return { kind: 'flag', name: args[0], set: verb === 'set' };
+  }
+  // One reward from a loot table, by weight (8.17).
+  if (args[0] === 'table') {
+    if (verb !== 'gain' || args.length !== 2 || !ID.test(args[1])) return '"table" takes a table id, and can only be gained: gain: table goblin-gear';
+    return { kind: 'table', table: args[1] };
+  }
+  // Half the bucket, rounded up, picked at random (8.17).
+  if (args[0] === 'half' && args[1] === 'fish') {
+    if (verb === 'gain' || args.length !== 2) return '"half fish" can only be lost, with nothing after it: lose: half fish';
+    return { kind: 'fish', which: 'half', species: null, count: 0 };
   }
   const amount = args.length >= 2 && INT.test(args[0]) ? Number(args.shift()) : 1;
   if (amount < 1) return `"${verb}" takes an amount above 0`;
@@ -365,8 +424,9 @@ function parseEffect(verb, words) {
     if (verb === 'gain') return 'fish can only be lost from the bucket, not gained';
     if (args[0] === 'rarest') return args.length === 2 ? { kind: 'fish', which: 'rarest', species: null, count: amount } : '"rarest fish" takes nothing after it';
     if (args.length === 1) return { kind: 'fish', which: 'any', species: null, count: amount };
+    if (args.length === 2 && RARITY_WORDS.includes(args[1])) return { kind: 'fish', which: 'rarity', species: null, rarity: args[1], count: amount };
     if (args.length === 2) return { kind: 'fish', which: 'species', species: args[1], count: amount };
-    return '"fish" takes at most a fish id after it: lose: 3 fish roach';
+    return '"fish" takes at most a fish id or a rarity after it: lose: 3 fish roach, lose: 3 fish epic';
   }
   if (args.length !== 1) return `"${verb}" takes an amount above 0 and one thing`;
   const what = args[0];
@@ -374,6 +434,23 @@ function parseEffect(verb, words) {
   if (what === 'luck') return { kind: 'luck', add };
   if (what === 'xp') return verb === 'gain' ? { kind: 'xp', add } : "XP can't be lost";
   return { kind: 'item', id: what, add };
+}
+
+/**
+ * What is added to a die: `+ luck`, `+ 3`, `- 1`, in any order, Luck at most once and never taken away.
+ * @param {string} text
+ * @returns {{ luck: boolean, add: number } | null}
+ */
+function parseMods(text) {
+  let luck = false;
+  let add = 0;
+  for (const m of text.matchAll(/([+-])\s*(luck|\d+)/g)) {
+    if (m[2] === 'luck') {
+      if (luck || m[1] === '-') return null;
+      luck = true;
+    } else add += (m[1] === '-' ? -1 : 1) * Number(m[2]);
+  }
+  return { luck, add };
 }
 
 export { parseNeed };
@@ -509,7 +586,12 @@ export function parseEvent(text) {
       } else if (m[1] in EFFECTS) {
         const effect = parseEffect(m[1], m[2]);
         if (typeof effect === 'string') fail(i, effect);
-        else choice.effects.push(effect);
+        else if (effect.kind === 'roll' && choice.effects.some((e) => e.kind === 'roll')) fail(i, 'one "roll" per choice');
+        else {
+          choice.effects.push(effect);
+          // A miss goes to its own slide (D192).
+          if (effect.kind === 'roll') arrows.push({ to: effect.else, line: i });
+        }
       } else fail(i, `no word "${m[1]}" (known: needs, ${Object.keys(EFFECTS).join(', ')})`);
       continue;
     }

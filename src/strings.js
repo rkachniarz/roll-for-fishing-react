@@ -137,6 +137,9 @@ const UI_STRINGS = {
   'log.event-gained': 'You receive: {item}',
   'log.event-lost': 'You lose: {item}',
   'log.event-xp': 'You gain {xp} XP.',
+  // A choice's roll (D192): the die and whether it was enough, never the total, which would show Luck (R6.7).
+  'log.event-roll-made': 'You roll a {die}: {result}. It is enough.',
+  'log.event-roll-missed': 'You roll a {die}: {result}. It is not enough.',
 
   // ---- A full bucket (D59) ----
   'release.title': 'Your bucket is full',
@@ -492,6 +495,8 @@ const UI_STRINGS = {
  * owner's (CR-13 and the like). Content marks its own with "placeholder".
  */
 export const PLACEHOLDER_UI = new Set([
+  'log.event-roll-made',
+  'log.event-roll-missed',
   'log.waited',
   'log.slept',
   'log.buff-gained',

@@ -12,8 +12,16 @@
 //   arrive  the player arriving somewhere, a new game included (D89)
 //
 // The open event and its slide are in the state, so a reload comes back to
-// the same slide. Choices draw no dice, what a choice does being written on
-// it, except a trade's reward (7.9), from the `events` stream.
+// the same slide. A choice draws from the `events` stream when it rolls a die
+// (`roll:`, D192), sets a timer with a rolled length, loses half the bucket at
+// random, or picks a reward from a table (a trade's, 7.9, or a loot table's,
+// 8.17); the draws happen when the choice is taken, so a reload on the slide
+// before it rolls the same (D53).
+//
+// Timers (8.17) are in `state.timers`: the cast count or game minute each runs
+// out at. One set "while here" is bound to the location and spot it was set
+// at, and goes when the player is anywhere else (`tendTimers`, on arriving and
+// after every cast).
 //
 // Trap: Unit tests, the sim and `tools/verify.mjs` take an event's *last* choice, since a first
 // choice may be a trip to town; a new game opens with the welcome, which the checks pass with
@@ -24,6 +32,9 @@
 //   event, WoW's gossip window, and a tap on the place the player is at opens it again. An event's
 //   `go:` arrives once the event closes, and a `go:` into the room runs the aquarium's meals, as
 //   `travel` does (D152).
+//  A choice's `roll:` changes where it goes (D192): the slide after `else` is reached only through
+//   it, so code that follows a choice's arrow alone (`choice.to`) misses it; `choose` and the
+//   content check's `reached` look at both.
 
 import { content } from '../generated/content.js';
 import { pick } from './tables.js';
@@ -45,6 +56,27 @@ import { partFish } from './features.js';
 /** @typedef {import('../../tools/event-text.mjs').Effect} Effect */
 /** @typedef {import('../../tools/event-text.mjs').Choice} Choice */
 /** @typedef {ReturnType<import('../dice.js').diceFor>} Dice */
+
+/**
+ * @typedef {{ casts?: number, time?: number, location?: string, spot?: string | null }} Timer  When a timer runs
+ *   out, at a cast count or a game minute, and where it holds if it was set "while here" (8.17).
+ */
+
+/**
+ * The dice a choice's `roll:` and a timer's length can name, each one of the
+ * named dice (D5); the words are tools/event-text.mjs's DIE_WORDS, and a test
+ * checks the two agree. A new die is a new function in src/dice.js first.
+ * @type {Record<string, (dice: Dice) => number>}
+ */
+export const EVENT_DICE = {
+  d4: (d) => d.roll4(),
+  d6: (d) => d.roll6(),
+  d12: (d) => d.roll12(),
+  d14: (d) => d.roll14(),
+  d20: (d) => d.roll20(),
+  d100: (d) => d.roll100(),
+  '2d6': (d) => d.roll2d6(),
+};
 
 /** The meter fires above this (the prototype's number, R10.2). */
 export const METER_FIRES = 100;
@@ -94,7 +126,12 @@ export function meets(state, need) {
       return need.count === 'all' ? have === setPieces(need.set).length : have >= need.count;
     }
     case 'fish':
-      return state.bucket.filter((b) => !need.species || b.fish.species === need.species).reduce((n, b) => n + b.count, 0) >= need.count;
+      return state.bucket.filter((b) => (!need.species || b.fish.species === need.species) && rareEnough(b.fish, need.rarity)).reduce((n, b) => n + b.count, 0) >= need.count;
+    case 'timer':
+    case 'timer-done': {
+      const timer = timerHere(state, need.name);
+      return Boolean(timer) && timerDone(state, /** @type {Timer} */ (timer)) === (need.kind === 'timer-done');
+    }
     case 'vendor':
       return vendorStatus(state, need.id) === need.status;
     case 'perk':
@@ -125,6 +162,48 @@ export function counter(state, name) {
 
 /** Game minutes in a day (time.js: 48 casts of 30 minutes). */
 const DAY = 24 * 60;
+
+/**
+ * Is a fish of this rarity or rarer, as offers' costs count it (8.17)? Any fish
+ * if no rarity is asked for.
+ * @param {import('./fish.js').FishInstance} fish
+ * @param {string | undefined} rarity
+ */
+function rareEnough(fish, rarity) {
+  return !rarity || RARITIES.indexOf(fish.rarity) >= RARITIES.indexOf(rarity);
+}
+
+/**
+ * A timer, if it is set and holds where the player is: one set "while here"
+ * holds only at the place it was set (8.17).
+ * @param {GameState} state
+ * @param {string} name
+ * @returns {Timer | null}
+ */
+function timerHere(state, name) {
+  const timer = state.timers?.[name];
+  if (!timer) return null;
+  if (timer.location !== undefined && (timer.location !== state.location || timer.spot !== state.spot)) return null;
+  return timer;
+}
+
+/**
+ * Has a timer run out?
+ * @param {GameState} state
+ * @param {Timer} timer
+ */
+function timerDone(state, timer) {
+  return timer.casts !== undefined ? state.book.casts >= timer.casts : state.time >= (timer.time ?? 0);
+}
+
+/**
+ * Timers set "while here" go once the player is somewhere else (8.17): on
+ * arriving, and after every cast. Changes `state` in place.
+ * @param {GameState} state
+ */
+export function tendTimers(state) {
+  for (const name of Object.keys(state.timers ?? {})) if (!timerHere(state, name)) delete state.timers[name];
+}
 
 /**
  * Can this event start now? Its own needs are met, an event that happens
@@ -228,6 +307,7 @@ export function startEvent(state, id) {
  * @returns {GameEvent[]}
  */
 export function arrive(state) {
+  tendTimers(state);
   if (state.event) return [];
   for (const event of Object.values(content.events)) {
     if (event.trigger === 'arrive' && canStart(state, event.id)) return [open(state, event.id)];
@@ -250,6 +330,7 @@ export function afterCast(state, dice, { found, empty = false, fill = 100 }) {
   state.eventMeter += Math.round(((dice.roll20() + (empty ? METER_EMPTY_BONUS : 0)) * fill) / 100);
   const meterFull = state.eventMeter > METER_FIRES;
   if (meterFull) state.eventMeter = 0;
+  tendTimers(state);
   if (state.event) return [];
 
   const itemEvent = found ? content.items[found]?.event : null;
@@ -288,11 +369,21 @@ export function choose(state, index) {
   /** @type {GameEvent[]} */
   const events = [];
   const { dice, commit } = diceFrom(next);
-  for (const effect of choice.effects) events.push(...applyEffect(next, effect, dice));
+  let to = choice.to;
+  for (const effect of choice.effects) {
+    if (effect.kind !== 'roll') {
+      events.push(...applyEffect(next, effect, dice));
+      continue;
+    }
+    // A die for the outcome (D192): the arrow on a hit, its own slide on a miss.
+    const roll = rollChoice(next, effect, dice.events);
+    events.push(roll);
+    if (!roll.made) to = effect.else;
+  }
   next.streams = commit();
   levelUp(next, levelBefore, events);
 
-  next.event = choice.to === 'end' ? null : { id: event.id, slide: choice.to };
+  next.event = to === 'end' ? null : { id: event.id, slide: to };
   if (!next.event) {
     events.push({ type: 'event-ended', event: event.id });
     // Moved by the event: arriving there happens now it's closed (R17.3), so
@@ -300,6 +391,21 @@ export function choose(state, index) {
     if (choice.effects.some((e) => e.kind === 'go' || (e.kind === 'place' && !e.open))) events.push(...arrive(next));
   }
   return { state: next, events };
+}
+
+/**
+ * A choice's roll (D192): the die, from the `events` stream, with Luck added
+ * through luckOf (D150) if it says so, and whatever else it adds. The log
+ * shows only the die and whether it was enough, since Luck is hidden (R6.7).
+ * @param {GameState} state
+ * @param {{ die: string, luck: boolean, add: number, target: number }} roll
+ * @param {Dice} dice  The `events` stream.
+ * @returns {GameEvent & { made: boolean }}
+ */
+function rollChoice(state, roll, dice) {
+  const result = EVENT_DICE[roll.die](dice);
+  const total = result + (roll.luck ? luckOf(state) : 0) + roll.add;
+  return { type: 'event-roll', die: roll.die, result, total, target: roll.target, made: total >= roll.target };
 }
 
 /**
@@ -330,13 +436,28 @@ function applyEffect(state, effect, dice) {
     }
     case 'flag':
       if (effect.set) state.flags[effect.name] = true;
-      else delete state.flags[effect.name];
+      else {
+        delete state.flags[effect.name];
+        // `clear:` stops a timer of the name too (8.17).
+        if (state.timers?.[effect.name]) delete state.timers[effect.name];
+      }
       return [];
+    case 'timer': {
+      // From now (8.17): a fixed length, or a die from the `events` stream and what it adds; at least 1.
+      const length = Math.max(1, (effect.die ? EVENT_DICE[effect.die](dice.events) : 0) + effect.add);
+      /** @type {Timer} */
+      const timer = effect.unit === 'casts' ? { casts: state.book.casts + length } : { time: state.time + length * DAY };
+      if (effect.here) Object.assign(timer, { location: state.location, spot: state.spot });
+      state.timers = { ...state.timers, [effect.name]: timer };
+      return [];
+    }
+    case 'table':
+      return gainFromTable(state, effect.table, dice.events);
     case 'count':
       state.flags[effect.name] = counter(state, effect.name) + effect.add;
       return [];
     case 'fish':
-      return takeFish(state, effect).map(({ fish, count }) => ({ type: 'event-lost-fish', fish, count }));
+      return takeFish(state, effect, dice.events).map(({ fish, count }) => ({ type: 'event-lost-fish', fish, count }));
     case 'go': {
       // Moved by an event (7.6): the surface features stay behind, as with travel.
       const loc = content.locations[effect.location];
@@ -407,20 +528,30 @@ function applyEffect(state, effect, dice) {
 
 /**
  * Takes fish out of the bucket for an event (7.8): the least valuable first
- * (lowest rarity, then smallest), the smallest of a species, or the rarest
- * (highest rarity, then largest). As many as there are, up to the count.
+ * (lowest rarity, then smallest), the smallest of a species, the least
+ * valuable of a rarity or rarer (8.17), or the rarest (highest rarity, then
+ * largest). As many as there are, up to the count. Half: half the fish in the
+ * bucket, rounded up, each picked at random from the `events` stream (8.17).
  * @param {GameState} state  Changed in place.
- * @param {{ which: 'any' | 'species' | 'rarest', species: string | null, count: number }} what
+ * @param {{ which: 'any' | 'species' | 'rarest' | 'rarity' | 'half', species: string | null, rarity?: string, count: number }} what
+ * @param {Dice} dice  The `events` stream, for half.
  * @returns {{ fish: import('./fish.js').FishInstance, count: number }[]}  What went, a line per kind of fish.
  */
-function takeFish(state, what) {
+function takeFish(state, what, dice) {
   const rank = (/** @type {import('./fish.js').FishInstance} */ f) => RARITIES.indexOf(f.rarity) * 10000 + f.size;
+  const inBucket = () => state.bucket.reduce((n, b) => n + b.count, 0);
+  const count = what.which === 'half' ? Math.ceil(inBucket() / 2) : what.count;
   /** @type {{ fish: import('./fish.js').FishInstance, count: number }[]} */
   const taken = [];
-  for (let i = 0; i < what.count; i++) {
-    const stacks = state.bucket.filter((b) => what.which !== 'species' || b.fish.species === what.species);
+  for (let i = 0; i < count; i++) {
+    const stacks = state.bucket.filter((b) => (what.which !== 'species' || b.fish.species === what.species) && (what.which !== 'rarity' || rareEnough(b.fish, what.rarity)));
     if (!stacks.length) break;
-    const stack = stacks.reduce((a, b) => ((what.which === 'rarest' ? rank(b.fish) > rank(a.fish) : rank(b.fish) < rank(a.fish)) ? b : a));
+    let stack;
+    if (what.which === 'half') {
+      // One fish of all those in the bucket, each as likely as the next.
+      let n = dice.getRandomNumber(1, inBucket());
+      stack = stacks.find((b) => (n -= b.count) <= 0) ?? stacks[stacks.length - 1];
+    } else stack = stacks.reduce((a, b) => ((what.which === 'rarest' ? rank(b.fish) > rank(a.fish) : rank(b.fish) < rank(a.fish)) ? b : a));
     stack.count--;
     const line = taken.find((t) => t.fish === stack.fish);
     if (line) line.count++;
@@ -469,6 +600,27 @@ function tradeJunk(state, tableId, dice) {
     events.push({ type: 'event-gained', item: reward.id, count });
   }
   return events;
+}
+
+/**
+ * One reward from a loot table (8.17), by weight, from the `events` stream. A
+ * unique reward already found is left out (R8.10), as in a trade.
+ * @param {GameState} state  Changed in place.
+ * @param {string} tableId
+ * @param {Dice} dice
+ * @returns {GameEvent[]}
+ */
+function gainFromTable(state, tableId, dice) {
+  /** @type {{ id: string, weight: number, count?: number }[]} */
+  const rewards = (content.tables[tableId]?.rewards ?? []).filter((/** @type {{ id: string }} */ r) => !(content.items[r.id]?.unique && state.found[r.id]));
+  const reward = pick(rewards, dice);
+  if (!reward) return [];
+  const count = reward.count ?? 1;
+  const stack = state.bags.find((b) => b.id === reward.id);
+  if (stack) stack.count += count;
+  else state.bags.push({ id: reward.id, count });
+  state.found[reward.id] = (state.found[reward.id] ?? 0) + count;
+  return [{ type: 'event-gained', item: reward.id, count }];
 }
 
 /**

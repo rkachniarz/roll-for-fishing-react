@@ -132,6 +132,10 @@
             "type": "integer",
             "minimum": 1
           },
+          "needs": {
+            "description": "A place that comes and goes (8.17): the spot is there only while these are met, in the event words (docs/events.md): \"flag bird-waiting\". Hidden, it isn't on the map or in town, and can't be gone to.",
+            "type": "array", "items": { "type": "string" }
+          },
           "fish": { "$ref": "common.schema.json#/definitions/entries" },
           "treasure": { "$ref": "common.schema.json#/definitions/entries" },
           "stuff": { "$ref": "common.schema.json#/definitions/entries" },

@@ -21,7 +21,8 @@ default scene (D171), three skies on the art sheet only (the special sky, the bl
 the wind's direction (D176) and waves that follow it (D177); on 2026-11-23 the docs were put in order (D182–D185:
 `docs/sources.md`, the self-checking pointers, `docs/areas.md`, traps beside their code), and a code review of the whole codebase was fixed in four batches (history.md); then 8.13, faces and names from
 parts: the owner's name lists in `content/names/`, a look per person, the named townsfolk, portraits of placeholder
-shapes, the player's creator and face (D187, D188). Nothing is scheduled next; the open tasks below and the
+shapes, the player's creator and face (D187, D188). On 2026-11-29, 8.17's event words for the three new events
+(rolls, timers, losing half or by rarity, loot tables, places that come and go), all but goblin gear. Nothing is scheduled next; the open tasks below and the
 ideas under [From our talks](#from-our-talks-not-yet-planned) are the owner's to pick from. Claude's guesses are on
 [docs/REVIEW.md](docs/REVIEW.md).
 
@@ -102,22 +103,22 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
   fish) that show a mood, an intent or a need. A written finding for the owner, no code, before anything is built.
 - [ ] **8.17** What the three new events need from the engine (`docs/ideas.md`, "Three events", 2026-11-29). Each
   addition is new words in `docs/events.md` and `tools/event-text.mjs`:
-  - [ ] **Rolls in choices:** a choice rolls a die from the `events` stream, with Luck added through `luckOf`, and
+  - [x] **Rolls in choices:** a choice rolls a die from the `events` stream, with Luck added through `luckOf`, and
     goes to one slide or another by the result (the bog's d20 + Luck against 14), D192.
-  - [ ] **Timers:** a timer set with a rolled length (`d6 days`, a few casts), and a `needs:` that checks whether it
+  - [x] **Timers:** a timer set with a rolled length (`d6 days`, a few casts), and a `needs:` that checks whether it
     has run out (the bird's return; the guard coming). `again:` only counts from an event's last start.
-  - [ ] **Losing a share:** `lose:` half the fish, rounded up, picked at random (the bog).
-  - [ ] **Losing by kind:** `lose:` fish by rarity (3 epic fish), as offers' `costs` already can (the bird).
-  - [ ] **A reward from a table:** an effect that picks a reward from a `content/tables/` file, apart from `trade:`
+  - [x] **Losing a share:** `lose:` half the fish, rounded up, picked at random (the bog).
+  - [x] **Losing by kind:** `lose:` fish by rarity (3 epic fish), as offers' `costs` already can (the bird).
+  - [x] **A reward from a table:** an effect that picks a reward from a `content/tables/` file, apart from `trade:`
     (the goblin bag).
-  - [ ] **Places that come and go in town:** a place shown only while a flag is set (the bird's fence); the caravans
+  - [x] **Places that come and go in town:** a place shown only while a flag is set (the bird's fence); the caravans
     and soldiers will want it too.
   - [ ] **Gear that rolls:** goblin gear is unpredictable (extra dice, explosions, a bonus that changes per cast).
     Equipment today gives fixed stats; a piece whose effect is rolled on each cast needs its own stream
     (`deriveSeed`, so a new `SAVE_VERSION`) and a way to write such effects in an item's file: an extra signed die or a ±5 coin on every cast (new
     named dice in `src/dice.js`, D5), explosions,
     a shifting bonus, wild side effects, backfiring on a 1 on its own d20 (`docs/ideas.md`).
-  - [ ] **A guard who only comes while the player stays:** the timer's `needs:` together with `needs: spot`, and the
+  - [x] **A guard who only comes while the player stays:** the timer's `needs:` together with `needs: spot`, and the
     timer cleared on leaving the spot.
 - [ ] **8.18** The bird, the prisoner and the bog as placeholder events, once 8.17 is in, with the elven cogwheel (a
   white item, uncommon, at the reedy shore) and six or more placeholder goblin poles and trinkets. The guards'

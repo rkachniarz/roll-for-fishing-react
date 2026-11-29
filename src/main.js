@@ -972,6 +972,8 @@ function describeEvent(e) {
     }
     case 'event-xp':
       return [t('log.event-xp', { xp: e.xp })];
+    case 'event-roll':
+      return [t(e.made ? 'log.event-roll-made' : 'log.event-roll-missed', { die: e.die, result: e.result })];
     case 'event-lost-fish': {
       const parts = tParts('log.event-lost-fish', { fish: fishLink(e.fish) });
       return e.count > 1 ? [...parts, ` ×${e.count}`] : parts;

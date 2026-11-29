@@ -23,7 +23,7 @@ import { windStart } from './wind.js';
 import { PLAYER_FIXED, playerLook } from './people.js';
 
 /** Bump with a migration below whenever the shape changes. */
-export const SAVE_VERSION = 27;
+export const SAVE_VERSION = 28;
 
 /**
  * One stream per consumer (D4): drawing more from one never shifts another.
@@ -106,6 +106,8 @@ export const STREAMS = ['cast-timing', 'fishing', 'line', 'effects', 'weather', 
  * @property {Record<string, number>} eventsSeen  Event id -> how many times it has started.
  * @property {Record<string, { cast: number, time: number }>} eventsLast  Event id -> the cast count and
  *   game time it last started, for a visitor who comes back (7.10).
+ * @property {Record<string, import('./events.js').Timer>} timers  Timers events set (8.17), by name: when each runs
+ *   out, and the place it is bound to ("while here").
  * @property {string | null} locked  A location an event holds the player at until another lets them
  *   go (R10.8, 7.6).
  * @property {Record<string, 'found' | 'heard'>} known  What the player knows of each location
@@ -206,6 +208,7 @@ export function newGame({ seed, character, month }) {
     event: null,
     eventsSeen: {},
     eventsLast: {},
+    timers: {},
     locked: null,
     known: {},
     castsAt: {},
@@ -265,6 +268,8 @@ export function levelFor(xp) {
  * @type {Record<number, (save: any) => any>}
  */
 const MIGRATIONS = {
+  // 27 -> 28: timers events set (8.17), none yet.
+  27: (save) => ({ ...save, timers: {} }),
   // 26 -> 27: the player is bareheaded (D189); a hat will be one they wear, not one they were made with.
   26: (save) => (save.character?.look ? { ...save, character: { ...save.character, look: { ...save.character.look, ...PLAYER_FIXED } } } : save),
   // 25 -> 26: the player's look (8.13, D187), rolled from the seed as a new game's is before the player picks; there

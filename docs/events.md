@@ -80,12 +80,15 @@ or a player could be stuck (`npm run content` warns about that).
 | `needs: time dawn` | night, dawn, morning, noon, afternoon, sunset or evening (the words on the HUD) |
 | `needs: caught northern-pike 10` | at least 10 northern pike caught, ever (the accomplishments book) |
 | `needs: fish` / `needs: fish 3` / `needs: fish roach 3` | that many fish in the bucket (default 1), of that species if named |
+| `needs: fish epic 3` | that many fish of that rarity or rarer: `poor`, `common`, `uncommon`, `rare`, `epic`, `legendary` (as an offer's `costs` count them) |
 | `needs: set old-lorebook 2` / `needs: set old-lorebook all` | that many different pieces of the set are in the bags, or every one |
 | `needs: count cat-trust 5+` | a counter (see `add:`) is at that amount: `5` exactly, `5+`, `5-`, `3..8`, as the weather |
 | `needs: wind 3+` | the weather now: `temperature`, `wind`, `clouds` or `precipitation`, with an amount |
 | `needs: vendor alchemist open` | the vendor is in now; or `asleep`, `away` (off getting ingredients) or `closed` (not a day they work), R17.6 |
 | `needs: perk aquarium` | the player has taken the perk |
 | `needs: weekday fri` | it is that day of the week: `mon`, `tue`, `wed`, `thu`, `fri`, `sat`, `sun` |
+| `needs: timer bird-away` | the timer (see `timer:`) is running |
+| `needs: timer-done bird-away` | the timer was set and has run out (a timer never set, or cleared, is neither) |
 
 **Weather amounts:** `3` exactly, `3+` at least, `3-` at most, `2..4` between (both included). Wind, clouds and
 precipitation go from 0 to 5, as the bench shows them; precipitation is rain or snow, by the temperature. Temperature
@@ -137,12 +140,17 @@ They are checked when the slide opens. If a condition shows nothing, the spaces 
 | `gain: 50 xp` | XP, with a level-up if it is enough; the log says so |
 | `gain: iron-key` / `gain: 3 bread-crumbs` | puts items in the bags; the log says so |
 | `lose: bent-fork` / `lose: 2 bent-fork` | takes items out of the bags (equipped ones are safe); the log says so |
-| `set: met-the-frog` / `clear: met-the-frog` | sets or clears a flag, for later events and quests |
+| `set: met-the-frog` / `clear: met-the-frog` | sets or clears a flag, for later events and quests (`clear:` stops a timer of the name too) |
 | `add: cat-trust 1` / `add: cat-trust -2` | a counter goes up or down; it starts at 0, and `clear:` sets it back |
 | `lose: fish` / `lose: 3 fish` | takes fish from the bucket, the least valuable first (lowest rarity, then smallest); the log says so |
 | `lose: 10 fish roach` | that many of a species, the smallest first |
 | `lose: set old-lorebook` | every piece of the set in the bags, handed in; the log says so |
 | `lose: rarest fish` / `lose: 2 rarest fish` | the rarest fish in the bucket, the biggest if there's a tie (the cat's theft) |
+| `lose: 3 fish epic` | that many fish of that rarity or rarer, the least valuable first; the log says so |
+| `lose: half fish` | half the fish in the bucket, rounded up, each picked at random; the log says so |
+| `gain: table goblin-gear` | one reward from a loot table, picked by weight (below); the log says so |
+| `roll: d20 + luck 14+ else run` | rolls a die: the choice goes to its arrow if the total reaches the target, else to the slide named (below) |
+| `timer: bird-away d6 days` / `timer: guard d6+3 casts while here` | starts a timer, see below; `clear: bird-away` stops it |
 | `go: river` / `go: river upper-river` | moves the player there, to the first spot if none is named; the log says so |
 | `lock:` / `unlock:` | the player can't leave the location they're at (other spots there are fine) until an event says `unlock:`. The event should say why (R10.8) |
 | `learn: spot river lower-river` / `learn: fish lake wels-catfish` / `learn: item lake iron-key` | the player learns it's there: a spot shows on the map (the log says so), a fish or item in the journal as not yet found |
@@ -164,6 +172,62 @@ quest piece, an Alchemist's ingredient, a set's piece, is `"category": "stuff"`,
 `content/tables/` file of kind `rewards`: each reward has a `min`, the total value its tier needs, a `weight` and a
 `count`. The trade picks among the richest tier the total reaches, by weight. See
 `content/tables/junk-collector.json`, a placeholder.
+
+**A loot table** is a `content/tables/` file of kind `loot`: `rewards` as in a trade's table, each with a
+`weight` and a `count`, but no `min`. `gain: table` picks one by weight; a unique item already found is left out.
+
+## Rolling a die: `roll:`
+
+A choice can roll a die and go one way or the other by the result (D192):
+
+```
+- Stand your ground -> they-run
+  needs: class fish-fighter
+  roll: d20 + luck 14+ else you-run
+```
+
+The die is rolled when the player takes the choice. With `+ luck` the player's Luck is added (the marimo's too); a
+number can be added or taken away as well: `roll: 2d6 + 1 14+ else miss`. If the total reaches the target (`14+`:
+14 or more), the choice goes to its arrow, `they-run`; if not, to the slide after `else` (or `end`). The dice:
+`d4`, `d6`, `d12`, `d14`, `d20`, `d100`, `2d6` (another is code work, D5). One `roll:` per choice. The
+choice's other effects happen whichever way it goes, so what only a hit or a miss brings goes on the next slide's
+choices. The log says what the die showed and whether it was enough, but never the total, since Luck is hidden.
+
+## Timers: `timer:`
+
+A timer starts now and runs out after a number of casts or game days, fixed or rolled when it starts:
+
+| Words | Runs out |
+|---|---|
+| `timer: nap 5 casts` | after 5 more casts |
+| `timer: bird-away d6 days` | after a d6 of game days |
+| `timer: guard d6+3 casts while here` | after a d6 + 3 casts; `while here` ends it once the player is anywhere but the spot they were at when it started |
+
+`needs: timer bird-away` is met while it runs, `needs: timer-done bird-away` once it has run out, until something
+says `clear: bird-away`. Setting a timer again starts it over. Casts are only counted at the water: a timer in casts
+waits while the player is in town, one in days doesn't. To have something happen when it runs out, give an event
+`trigger: needs` (checked after every cast) or `trigger: arrive` (checked on arriving) with `needs: timer-done`.
+
+**Someone who comes only while the player stays** (the prisoner's guard): the choice says
+`timer: guard d6+3 casts while here`, and the guard's event is
+
+```
+---
+id: the-guard
+title: A guard on the shore
+trigger: needs
+needs: timer-done guard
+---
+```
+
+Leaving the spot ends the timer, so the guard never comes. Its choices can say `clear: guard`.
+
+## Places that come and go
+
+A spot in `content/locations/` can have `needs`, in the words above: `"needs": ["flag bird-waiting"]`. While they
+are not met the spot isn't there: not in the town view, not on the map, and nobody can go to it. A timer works too:
+`"needs": ["timer bird-away"]`. The event that hides a place should move a player who is there somewhere else with
+`go:`.
 
 ## What starts an event
 
@@ -214,7 +278,7 @@ One event is open at a time, and no cast goes out until it ends. A reload comes 
 ## Trying one out
 
 The `?dev` bench has an Events section: start any event straight away (its needs aren't checked), fill the meter so
-the next cast fires it, forget which events have been seen, and clear flags. The Character section can change the
+the next cast fires it, forget which events have been seen, and clear flags and timers (the line under it lists the timers running). The Character section can change the
 class, for choices like the rogue's.
 
 ## Not there yet

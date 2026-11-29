@@ -364,7 +364,7 @@ export function createBench(root, { getState, setState, overrides, extraSources,
       el('div', { className: 'dev-row' }, [
         button('Fill the meter', () => edit((s) => ({ ...s, eventMeter: METER_FIRES }))),
         button('Forget seen events', () => edit((s) => ({ ...s, eventsSeen: {} }))),
-        button('Clear flags', () => edit((s) => ({ ...s, flags: {} }))),
+        button('Clear flags and timers', () => edit((s) => ({ ...s, flags: {}, timers: {} }))),
       ]),
       eventsLine,
     ]),
@@ -438,9 +438,11 @@ export function createBench(root, { getState, setState, overrides, extraSources,
       if (document.activeElement !== classSelect) classSelect.value = s.character.classId;
       const seen = Object.entries(s.eventsSeen).map(([id, n]) => `${id} ×${n}`).join(', ');
       const flags = Object.entries(s.flags).map(([k, v]) => (v === true ? k : `${k}=${v}`)).join(', ');
+      // Timers (8.17): when each runs out, and where it holds if set while here.
+      const timers = Object.entries(s.timers ?? {}).map(([k, v]) => `${k} until ${v.casts !== undefined ? `cast ${v.casts}` : `minute ${v.time}`}${v.location ? ` at ${v.location}/${v.spot}` : ''}`).join(', ');
       eventsLine.textContent =
         `Meter ${s.eventMeter} (fires above ${METER_FIRES}). Open: ${s.event ? `${s.event.id}, slide ${s.event.slide}` : '-'}. ` +
-        `Seen: ${seen || '-'}. Flags: ${flags || '-'}.`;
+        `Seen: ${seen || '-'}. Flags: ${flags || '-'}. Timers: ${timers || '-'}.`;
 
       buffsLine.textContent = s.buffs.length
         ? s.buffs.map((b) => `${b.id}: ${b.casts !== undefined ? `${b.casts} casts` : `${Math.ceil((b.ms ?? 0) / 1000)} s`}`).join(', ')

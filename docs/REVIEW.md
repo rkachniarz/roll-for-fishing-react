@@ -27,6 +27,23 @@ Items with no note are left alone.
 
 Newest first.
 
+## Rolls, timers and the other words for the three events (2026-11-29, 8.17, D192)
+
+- **A roll is written `roll: d20 + luck 14+ else you-run`** on the choice: a hit goes to the choice's arrow, a miss
+  to the slide after `else`. Does that read well, or would you rather name both outcomes on the `roll:` line?
+- **The log shows the die and whether it was enough** ("You roll a d20: 12. It is not enough."), never the total, so
+  Luck stays hidden. Should it show more, or nothing at all?
+- **`lose: 3 fish epic` takes epic fish or rarer** (a legendary counts), the least valuable first, as an offer's
+  `costs` count rarity. Should the bird want exactly epic instead?
+- **A timer in casts only counts casts at the water,** so it waits while the player is in town; a timer in days is
+  game days from the moment it starts (a d6 of days from noon runs out at noon). Is that how the bird and the guard
+  should count?
+- **A timer "while here" ends for good when the player leaves the spot,** even for a moment: coming straight back
+  doesn't bring the guard. Right for the prisoner?
+- **A loot table is a new kind, `loot`,** beside a trade's `rewards`: the same list without the value tiers. Fine?
+- **A place that hides (the fence) leaves a player standing there where they are** until something moves them; the
+  docs ask the event that hides it to use `go:`. Should the game move them itself?
+
 ## Face templates and shading (2026-11-25)
 
 - **Brows in the hair's own colour,** no longer its shade (which is lighter on dark hair, so the brows looked grey),

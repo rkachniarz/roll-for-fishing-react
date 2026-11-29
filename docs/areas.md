@@ -440,7 +440,7 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 
 **Files:** `content/classes/`, `content/perks/`, `content/buffs/`, `content/items/`, `content/sets/`, `content/vendors/`, `content/rules/levels.json`, `content/rules/names.json`, `content/rules/stew.json`, `schemas/buff.schema.json`, `schemas/class.schema.json`, `schemas/item.schema.json`, `schemas/levels.schema.json`, `schemas/names.schema.json`, `schemas/perk.schema.json`, `schemas/set.schema.json`, `schemas/stew.schema.json`, `schemas/vendor.schema.json`, `src/engine/abilities.js`, `src/engine/barter.js`, `src/engine/buffs.js`, `src/engine/character.js`, `src/engine/equipment.js`, `src/engine/knowledge.js`, `src/engine/perks.js`.
 
-**Tests:** `test/abilities.test.js`, `test/equipment.test.js`, `test/game.test.js`, `test/perks.test.js`, `test/town.test.js`.
+**Tests:** `test/abilities.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/game.test.js`, `test/perks.test.js`, `test/town.test.js`.
 
 **Requirements** (`docs/spec.md`): R1.5, R3.6, R4.4, R4.5, R4.6, R5.2, R5.3, R6.1, R6.3, R8.1, R8.2, R8.4, R8.5, R8.10, R10.2, R11.2, R11.8, R12, R12.7, R13.4, R17.5, R17.6, R18, R18.2, R18.3, R18.4, R18.5, R18.7, R18.8, R19.1, R19.4, R19.5, R21, R21.1.
 
@@ -528,6 +528,7 @@ Locations and spots, the map, events and their words, the town and its people.
 
 **Decisions:**
 
+- D5 The dice stay named functions:
 - D10 Phone and desktop are both first-class _(refined by D93 and D98)_
 - D40 How surface features behave _(refined by D62 and D102)_
 - D42 Game content is data, not code _(refined by D56)_
@@ -607,7 +608,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 
 **Tests:** `test/audio.test.js`, `test/buffbar.test.js`, `test/content.test.js`, `test/effects.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/hud.test.js`, `test/people.test.js`, `test/weather.test.js`.
 
-**Requirements** (`docs/spec.md`): R2.1, R2.6, R4.2, R4.3, R4.4, R4.5, R5, R5.2, R5.3, R6.6, R7.3, R7.6, R8.1, R8.6, R8.7, R9.5, R10, R10.8, R12.3, R12.4, R13.4, R15.5, R16.2, R16.3, R16.4, R16.5, R17, R17.1, R17.5, R18.2, R18.7, R18.8, R19.2, R19.3, R19.4, R19.5, R20.2, R20.3, R20.4, R21.1.
+**Requirements** (`docs/spec.md`): R2.1, R2.6, R4.2, R4.3, R4.4, R4.5, R5, R5.2, R5.3, R6.6, R6.7, R7.3, R7.6, R8.1, R8.6, R8.7, R9.5, R10, R10.8, R12.3, R12.4, R13.4, R15.5, R16.2, R16.3, R16.4, R16.5, R17, R17.1, R17.5, R18.2, R18.7, R18.8, R19.2, R19.3, R19.4, R19.5, R20.2, R20.3, R20.4, R21.1.
 
 **Read also:**
 
@@ -729,6 +730,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D187 Faces from parts, and town figures from a 3D stand-in fitted to the painting _(refined by D190, D191)_
 - D188 The three peoples: how they look, what they are called, and the player's pick _(refined by D189)_
 - D189 The creator, after the owner's first go on a phone
+- D192 An event's choice may roll a die
 
 ## Tools, checks and publishing
 

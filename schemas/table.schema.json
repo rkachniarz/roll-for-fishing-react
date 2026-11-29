@@ -6,20 +6,20 @@
     "$schema": { "type": "string" },
     "placeholder": { "$ref": "common.schema.json#/definitions/placeholder" },
     "id": { "$ref": "common.schema.json#/definitions/id" },
-    "kind": { "description": "What the entries are: fish or items for a location to include, or rewards for a trade (7.9).", "enum": ["fish", "items", "rewards"] },
+    "kind": { "description": "What the entries are: fish or items for a location to include, rewards for a trade (7.9), or loot for an event's gain: table (8.17).", "enum": ["fish", "items", "rewards", "loot"] },
     "entries": { "$ref": "common.schema.json#/definitions/entries" },
     "rewards": {
-      "description": "A trade's rewards (trade: junk, 7.9): the richest tier whose min the traded junk's total value reaches, one picked by weight.",
+      "description": "A trade's rewards (trade: junk, 7.9): the richest tier whose min the traded junk's total value reaches, one picked by weight. In a loot table (gain: table, 8.17), one picked by weight, with no min.",
       "type": "array",
       "items": {
         "type": "object",
         "properties": {
           "id": { "$ref": "common.schema.json#/definitions/id" },
           "weight": { "$ref": "common.schema.json#/definitions/weight" },
-          "min": { "description": "The total value this tier needs.", "type": "integer", "minimum": 0 },
+          "min": { "description": "The total value this tier needs; a trade's rewards only.", "type": "integer", "minimum": 0 },
           "count": { "description": "How many of the item; 1 if left out.", "type": "integer", "minimum": 1 }
         },
-        "required": ["id", "weight", "min"],
+        "required": ["id", "weight"],
         "additionalProperties": false
       }
     }

@@ -206,9 +206,14 @@ export async function buildContent(root = ROOT) {
   for (const table of Object.values(all.tables)) {
     const where = `content/tables/${table.id}.json`;
     // A trade's rewards (7.9): items, and nothing else in it.
-    if (table.kind === 'rewards') {
-      if (!table.rewards?.length || table.entries) errors.push(`${where}: a rewards table has "rewards" and no "entries"`);
-      for (const r of table.rewards ?? []) if (!all.items[r.id]) errors.push(`${where}: no item "${r.id}"`);
+    // A loot table's (gain: table, 8.17) the same, with no tiers.
+    if (table.kind === 'rewards' || table.kind === 'loot') {
+      if (!table.rewards?.length || table.entries) errors.push(`${where}: a ${table.kind} table has "rewards" and no "entries"`);
+      for (const r of table.rewards ?? []) {
+        if (!all.items[r.id]) errors.push(`${where}: no item "${r.id}"`);
+        if (table.kind === 'rewards' && r.min === undefined) errors.push(`${where}: "${r.id}" has no "min", the total value its tier needs`);
+        if (table.kind === 'loot' && r.min !== undefined) errors.push(`${where}: "${r.id}" has a "min", but a loot table has no tiers`);
+      }
       continue;
     }
     if (!table.entries || table.rewards) errors.push(`${where}: a ${table.kind} table has "entries" and no "rewards"`);
@@ -646,6 +651,19 @@ function checkEvents(all, errors, warnings, root) {
       });
     }
   }
+  // Places that come and go (8.17): a spot's needs are event words, read here once too.
+  for (const loc of Object.values(all.locations)) {
+    for (const spot of loc.spots ?? []) {
+      if (!spot.needs) continue;
+      const at = `content/locations/${loc.id}.json (${spot.id})`;
+      spot.needs = spot.needs.map((/** @type {string} */ words) => {
+        const need = parseNeed(words);
+        if (typeof need === 'string') errors.push(`${at}: ${need}`);
+        else checkNeed(at, need);
+        return need;
+      });
+    }
+  }
   for (const item of Object.values(all.items)) {
     if (item.use && !all.buffs?.[item.use.buff]) errors.push(`content/items/${item.id}.json: no buff "${item.use.buff}"`);
   }
@@ -683,6 +701,8 @@ function checkEvents(all, errors, warnings, root) {
         reached.add(choice.to);
         for (const need of choice.needs) checkNeed(`${where} (${id})`, need);
         for (const effect of choice.effects) {
+          if (effect.kind === 'roll') reached.add(effect.else);
+          if (effect.kind === 'table' && all.tables[effect.table]?.kind !== 'loot') errors.push(`${where} (${id}): no loot table "${effect.table}"`);
           if (effect.kind === 'item' && !all.items[effect.id]) errors.push(`${where} (${id}): no item "${effect.id}"`);
           if (effect.kind === 'fish' && effect.species && !all.fish[effect.species]) errors.push(`${where} (${id}): no fish "${effect.species}"`);
           if (effect.kind === 'go') {

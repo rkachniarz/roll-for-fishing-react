@@ -650,3 +650,258 @@ test('sets: pieces in the bags are counted, all of them handed in at once (8.7)'
   assert.deepEqual(out.state.bags.map((b) => b.id).sort(), ['bent-fork', 'worms']);
   assert.equal(out.state.flags['lorebook-given'], true);
 });
+
+// ---------- Rolls, timers, losing a share or by kind, loot tables, places that come and go (8.17) ----------
+
+test('the 8.17 words read, and mistakes in them are reported', async () => {
+  const { DIE_WORDS, RARITY_WORDS } = await import('../tools/event-text.mjs');
+  const { EVENT_DICE } = await import('../src/engine/events.js');
+  const { RARITIES } = await import('../src/engine/fish.js');
+  assert.deepEqual(DIE_WORDS, Object.keys(EVENT_DICE), 'the parser and the engine know the same dice');
+  assert.deepEqual(RARITY_WORDS, RARITIES, 'and the same rarities');
+  const event = eventFrom(`---
+id: test-words-2
+title: x
+needs: fish epic 3
+needs: timer-done guard
+needs: timer bird-away
+---
+
+## a
+x
+
+- x -> b
+  roll: d20 + luck 14+ else end
+  timer: guard d6+3 casts while here
+  timer: bird-away d6 days
+  timer: nap 5 casts
+  lose: half fish
+  lose: 3 fish epic
+  gain: table goblin-gear
+  clear: guard
+- y -> end
+  roll: 2d6 - 1 7+ else b
+
+## b
+y
+
+- z -> end
+`);
+  assert.deepEqual(event.needs, [
+    { kind: 'fish', species: null, rarity: 'epic', count: 3 },
+    { kind: 'timer-done', name: 'guard' },
+    { kind: 'timer', name: 'bird-away' },
+  ]);
+  assert.deepEqual(event.slides.a.choices[0].effects, [
+    { kind: 'roll', die: 'd20', luck: true, add: 0, target: 14, else: 'end' },
+    { kind: 'timer', name: 'guard', die: 'd6', add: 3, unit: 'casts', here: true },
+    { kind: 'timer', name: 'bird-away', die: 'd6', add: 0, unit: 'days', here: false },
+    { kind: 'timer', name: 'nap', die: null, add: 5, unit: 'casts', here: false },
+    { kind: 'fish', which: 'half', species: null, count: 0 },
+    { kind: 'fish', which: 'rarity', species: null, rarity: 'epic', count: 3 },
+    { kind: 'table', table: 'goblin-gear' },
+    { kind: 'flag', name: 'guard', set: false },
+  ]);
+  assert.deepEqual(event.slides.a.choices[1].effects, [{ kind: 'roll', die: '2d6', luck: false, add: -1, target: 7, else: 'b' }]);
+  const bad = (/** @type {string} */ lines) => parseEvent(`---\nid: x\ntitle: x\n---\n\n## a\nx\n\n- x -> end\n  ${lines}\n`).errors.join(' ');
+  assert.match(bad('roll: d7 14+ else end'), /"roll" takes a die/);
+  assert.match(bad('roll: d20 14 else end'), /"roll" takes a die/, 'the target says "or more"');
+  assert.match(bad('roll: d20 - luck 14+ else end'), /"roll" takes a die/);
+  assert.match(bad('roll: d20 14+ else nowhere'), /no slide "nowhere"/);
+  assert.match(bad('roll: d20 14+ else end\n  roll: d6 3+ else end'), /one "roll" per choice/);
+  assert.match(bad('timer: guard soon'), /"timer" takes a name/);
+  assert.match(bad('timer: guard 0 casts'), /"timer" takes a name/);
+  assert.match(bad('timer: guard d6 weeks'), /"timer" takes a name/);
+  assert.match(bad('gain: half fish'), /can only be lost/);
+  assert.match(bad('lose: table goblin-gear'), /can only be gained/);
+  assert.match(bad('needs: timer'), /"timer" takes one timer name/);
+});
+
+test('npm run content checks a loot table, a gain from it, and a spot that comes and goes', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'rff-events-'));
+  try {
+    await cp(join(root, 'schemas'), join(dir, 'schemas'), { recursive: true });
+    await cp(join(root, 'content'), join(dir, 'content'), { recursive: true });
+    await writeFile(join(dir, 'content/tables/test-loot.json'), JSON.stringify({ id: 'test-loot', kind: 'loot', rewards: [{ id: 'worms', weight: 1, min: 3 }, { id: 'no-such-thing', weight: 1 }] }));
+    await writeFile(join(dir, 'content/events/broken.md'), '---\nid: broken\ntitle: Broken\ntrigger: needs\nneeds: flag x\n---\n## a\nText.\n- Hi -> end\n  gain: table junk-collector\n  roll: d20 14+ else b\n## b\nAfter a miss.\n- Bye -> end\n');
+    const town = JSON.parse(await readFile(join(dir, 'content/locations/town.json'), 'utf8'));
+    town.spots.push({ id: 'fence', name: 'the fence', needs: ['flag bird-waiting', 'colour blue'] });
+    await writeFile(join(dir, 'content/locations/town.json'), JSON.stringify(town));
+    const built = await buildContent(dir);
+    const has = (/** @type {string[]} */ list, /** @type {string} */ text) => list.some((e) => e.includes(text));
+    assert.ok(has(built.errors, 'test-loot.json: "worms" has a "min"'), built.errors.join('\n'));
+    assert.ok(has(built.errors, 'test-loot.json: no item "no-such-thing"'));
+    assert.ok(has(built.errors, 'broken.md (a): no loot table "junk-collector"'));
+    assert.ok(!has(built.warnings, 'nothing leads to slide "b"'), 'a miss leads there');
+    assert.ok(has(built.errors, 'town.json (fence): no requirement "colour"'));
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test('a choice rolls a die with Luck, and goes one way on a hit and another on a miss (D192)', () => {
+  withEvent(eventFrom(`---\nid: test-roll\ntitle: x\nonce: false\n---\n\n## a\nx\n\n- Stand -> win\n  add: tries 1\n  roll: d20 + luck 14+ else lose\n\n## win\nx\n\n- ok -> end\n\n## lose\nx\n\n- ok -> end\n`), () => {
+    const at = (/** @type {number} */ luck) => {
+      const s = startEvent(game(), 'test-roll');
+      return { ...s, character: { ...s.character, luck } };
+    };
+    const hit = choose(at(20), 0);
+    assert.equal(hit.state.event?.slide, 'win', 'Luck 20: a d20 + 20 always reaches 14');
+    assert.equal(hit.state.flags.tries, 1, 'the other effects happen too');
+    const roll = hit.events.find((e) => e.type === 'event-roll');
+    assert.ok(roll && roll.die === 'd20' && roll.result >= 1 && roll.result <= 20 && roll.total === roll.result + 20 && roll.made, JSON.stringify(roll));
+    assert.notEqual(hit.state.streams.events, at(20).streams.events, 'from the events stream');
+    const miss = choose(at(-20), 0);
+    assert.equal(miss.state.event?.slide, 'lose');
+    assert.equal(miss.events.find((e) => e.type === 'event-roll')?.made, false);
+    // The marimo's Luck counts (D150).
+    const marimo = { ...at(12 - (content.rules.plants?.luck ?? 0)), bags: [{ id: 'marimo', count: 1 }] };
+    const withMarimo = choose(marimo, 0).events.find((e) => e.type === 'event-roll');
+    assert.equal(withMarimo?.total, withMarimo?.result + 12);
+    // A reload on the slide rolls the same (D53).
+    const s = at(0);
+    const again = deserialize(JSON.stringify(s));
+    assert.deepEqual(choose(again, 0).events, choose(s, 0).events);
+    // Over many seeds, both ways come up with no Luck.
+    const slides = new Set(Array.from({ length: 40 }, (_, i) => choose(startEvent(game('fish-fighter', i + 1), 'test-roll'), 0).state.event?.slide));
+    assert.deepEqual([...slides].sort(), ['lose', 'win']);
+  });
+});
+
+test('timers: rolled or fixed, in casts or days, checked by needs, cleared, and held to a spot (8.17)', () => {
+  withEvent(
+    eventFrom(`---\nid: test-timer\ntitle: x\nonce: false\n---\n\n## a\nx\n\n- casts -> end\n  timer: nap 3 casts\n- days -> end\n  timer: bird-away d6 days\n- here -> end\n  timer: guard d6+3 casts while here\n- stop -> end\n  clear: bird-away\n`),
+    () => {
+      const s = startEvent(game(), 'test-timer');
+      const nap = choose(s, 0).state;
+      assert.deepEqual(nap.timers.nap, { casts: s.book.casts + 3 });
+      assert.equal(nap.streams.events, s.streams.events, 'a fixed length draws nothing');
+      const need = (/** @type {GameState} */ st, /** @type {'timer' | 'timer-done'} */ kind, /** @type {string} */ name) => meets(st, { kind, name });
+      assert.ok(need(nap, 'timer', 'nap') && !need(nap, 'timer-done', 'nap'));
+      const later = { ...nap, book: { ...nap.book, casts: nap.book.casts + 3 } };
+      assert.ok(!need(later, 'timer', 'nap') && need(later, 'timer-done', 'nap'));
+      assert.ok(!need(s, 'timer', 'nap') && !need(s, 'timer-done', 'nap'), 'never set: neither');
+
+      const bird = choose(s, 1).state;
+      const time = /** @type {number} */ (bird.timers['bird-away'].time);
+      const days = (time - s.time) / (24 * 60);
+      assert.ok(Number.isInteger(days) && days >= 1 && days <= 6, String(days));
+      assert.notEqual(bird.streams.events, s.streams.events, 'a d6 from the events stream');
+      assert.ok(need({ ...bird, time }, 'timer-done', 'bird-away'));
+      const stopped = choose({ ...bird, event: s.event }, 3).state;
+      assert.equal(stopped.timers['bird-away'], undefined, 'clear: stops it');
+
+      const guard = choose(s, 2).state;
+      const length = /** @type {number} */ (guard.timers.guard.casts) - s.book.casts;
+      assert.ok(length >= 4 && length <= 9, String(length));
+      assert.equal(guard.timers.guard.location, 'lake');
+      assert.equal(guard.timers.guard.spot, 'reedy-shore');
+      const elsewhere = travel(guard, 'lake', 'swamp', { force: true }).state;
+      assert.equal(elsewhere.timers.guard, undefined, 'leaving the spot ends it');
+      assert.equal(travel(elsewhere, 'lake', 'reedy-shore', { force: true }).state.timers.guard, undefined, 'and coming back does not bring it back');
+    },
+  );
+});
+
+test('a guard who only comes while the player stays: a timer while here and trigger: needs (8.17)', () => {
+  const prisoner = eventFrom(`---\nid: test-prisoner\ntitle: x\n---\n\n## a\nx\n\n- Fish on -> end\n  timer: guard 2 casts while here\n`);
+  const guard = eventFrom(`---\nid: test-guard\ntitle: x\ntrigger: needs\nneeds: spot reedy-shore\nneeds: timer-done guard\n---\n\n## a\nx\n\n- Say nothing -> end\n  clear: guard\n`);
+  withEvent(prisoner, () =>
+    withEvent(guard, () => {
+      const dice = diceFor(createRng(5));
+      const cast = (/** @type {GameState} */ s) => {
+        const next = structuredClone({ ...s, book: { ...s.book, casts: s.book.casts + 1 } });
+        return { state: next, events: afterCast(next, dice, {}) };
+      };
+      let s = choose(startEvent(game(), 'test-prisoner'), 0).state;
+      let out = cast(s);
+      assert.deepEqual(out.events, [], 'one cast: not yet');
+      out = cast(out.state);
+      assert.deepEqual(out.events, [{ type: 'event-started', event: 'test-guard' }], 'two casts: the guard comes');
+      s = choose(out.state, 0).state;
+      assert.equal(s.timers.guard, undefined);
+      // Leaving before he comes: he never does.
+      s = choose(startEvent(game(), 'test-prisoner'), 0).state;
+      s = travel(s, 'lake', 'swamp', { force: true }).state;
+      s = travel(s, 'lake', 'reedy-shore', { force: true }).state;
+      out = cast(cast(cast(s).state).state);
+      assert.deepEqual(out.events, []);
+    }),
+  );
+});
+
+test('losing half the bucket at random, and fish by rarity, least valuable first (8.17)', () => {
+  const fish = (/** @type {string} */ species, /** @type {number} */ size, /** @type {string} */ rarity) => ({ species, subname: -1, band: 2, size, difficulty: 1, xp: 1, rarity });
+  const roach = fish('roach', 20, 'common');
+  const pike = fish('northern-pike', 80, 'epic');
+  const bigPike = fish('northern-pike', 95, 'epic');
+  const carp = fish('golden-carp', 60, 'legendary');
+  withEvent(eventFrom(`---\nid: test-share\ntitle: x\nonce: false\n---\n\n## a\nx\n\n- half -> end\n  lose: half fish\n- epic -> end\n  needs: fish epic 3\n  lose: 3 fish epic\n`), () => {
+    const base = { ...startEvent(game(), 'test-share'), bucket: [{ fish: roach, count: 2 }, { fish: pike, count: 1 }, { fish: bigPike, count: 1 }, { fish: carp, count: 1 }] };
+    const half = choose(base, 0);
+    const lost = half.events.filter((e) => e.type === 'event-lost-fish').reduce((n, e) => n + e.count, 0);
+    assert.equal(lost, 3, 'five fish: three go');
+    assert.equal(half.state.bucket.reduce((n, b) => n + b.count, 0), 2);
+    assert.notEqual(half.state.streams.events, base.streams.events, 'picked from the events stream');
+    // Different seeds pick different fish.
+    const picks = new Set(
+      Array.from({ length: 12 }, (_, i) => JSON.stringify(choose({ ...base, streams: { ...base.streams, events: i * 7919 + 1 } }, 0).state.bucket)),
+    );
+    assert.ok(picks.size > 1);
+    assert.deepEqual(choose({ ...base, bucket: [{ fish: roach, count: 1 }] }, 0).state.bucket, [], 'one fish: rounded up, it goes');
+
+    assert.ok(meets(base, { kind: 'fish', species: null, rarity: 'epic', count: 3 }), 'two epic and a legendary: three, epic or rarer');
+    assert.ok(!meets(base, { kind: 'fish', species: null, rarity: 'epic', count: 4 }));
+    const epic = choose(base, 1);
+    assert.deepEqual(epic.events.filter((e) => e.type === 'event-lost-fish'), [
+      { type: 'event-lost-fish', fish: pike, count: 1 },
+      { type: 'event-lost-fish', fish: bigPike, count: 1 },
+      { type: 'event-lost-fish', fish: carp, count: 1 },
+    ]);
+    assert.deepEqual(epic.state.bucket, [{ fish: roach, count: 2 }], 'the common ones stay');
+    assert.equal(openSlide({ ...base, bucket: [{ fish: pike, count: 2 }, { fish: roach, count: 5 }] })?.choices.length, 1, 'two epic: the hand-in is hidden');
+  });
+});
+
+test('a reward from a loot table, picked by weight (8.17)', () => {
+  content.tables['test-loot'] = { id: 'test-loot', kind: 'loot', rewards: [{ id: 'worms', weight: 1, count: 3 }, { id: 'willow-rod', weight: 1 }] };
+  try {
+    withEvent(eventFrom(`---\nid: test-loot\ntitle: x\nonce: false\n---\n\n## a\nx\n\n- Open the bag -> end\n  gain: table test-loot\n`), () => {
+      const s = startEvent(game(), 'test-loot');
+      const out = choose(s, 0);
+      const gained = out.events.find((e) => e.type === 'event-gained');
+      assert.ok(gained && ((gained.item === 'worms' && gained.count === 3) || (gained.item === 'willow-rod' && gained.count === 1)), JSON.stringify(gained));
+      assert.ok(out.state.bags.some((b) => b.id === gained?.item));
+      assert.equal(out.state.found[gained?.item], gained?.count);
+      assert.notEqual(out.state.streams.events, s.streams.events);
+      const both = new Set(Array.from({ length: 20 }, (_, i) => choose({ ...s, streams: { ...s.streams, events: i * 104729 + 3 } }, 0).events[0]?.item));
+      assert.deepEqual([...both].sort(), ['willow-rod', 'worms']);
+    });
+  } finally {
+    delete content.tables['test-loot'];
+  }
+});
+
+test('a place that comes and goes: a spot with needs is there only while they are met (8.17)', async () => {
+  const { spotKnown, mapMarks } = await import('../src/engine/knowledge.js');
+  const lake = content.locations.lake;
+  lake.spots.push({ id: 'test-fence', name: 'spot.lake.reedy-shore', map: { x: 10, y: 10 }, needs: [{ kind: 'flag', name: 'bird-waiting' }] });
+  try {
+    const s = game();
+    assert.ok(!spotKnown(s, 'lake', 'test-fence'));
+    assert.ok(!mapMarks(s).some((m) => m.spot === 'test-fence'));
+    assert.equal(travel(s, 'lake', 'test-fence').error, 'unknownSpot');
+    const waiting = { ...s, flags: { 'bird-waiting': true } };
+    assert.ok(spotKnown(waiting, 'lake', 'test-fence'));
+    assert.ok(mapMarks(waiting).some((m) => m.spot === 'test-fence'));
+    assert.equal(travel(waiting, 'lake', 'test-fence').state.spot, 'test-fence');
+  } finally {
+    lake.spots.pop();
+  }
+});
+
+test('a version 27 save gets no timers', () => {
+  const { timers, ...v27 } = game();
+  const migrated = deserialize(JSON.stringify({ ...v27, version: 27 }));
+  assert.deepEqual(migrated.timers, {});
+});

@@ -366,6 +366,21 @@ How it works is D96.
   icon at 32 and the pane's portrait at 64. The art sheet's "Faces: thirty at once" rolls thirty with their names,
   by town shares or one people, and shows the named townsfolk. Tests: `test/people.test.js`; browser checks: the
   creator, and the innkeeper's face and name.
+- **8.17** What the bird, the prisoner and the bog need from the engine (2026-11-29; all but "Gear that rolls"), as
+  event words in `tools/event-text.mjs` and `docs/events.md`. **`roll:`** (D192): `roll: d20 + luck 14+ else
+  you-run` rolls one of the named dice (`EVENT_DICE` in `src/engine/events.js`, d4 to d100 and 2d6) from the `events`
+  stream when the choice is taken, adds Luck through `luckOf` and any number, and sends a miss to the slide after
+  `else`; the log shows the die and whether it was enough, not the total. **Timers:** `timer: guard d6+3 casts while
+  here` / `timer: bird-away d6 days` / `timer: nap 5 casts`, kept in `state.timers` (save version 28) as the cast
+  count or game minute each runs out at; `needs: timer` while it runs, `needs: timer-done` once it has run out;
+  `clear:` stops one; "while here" binds it to the spot, and `tendTimers` drops it on arriving anywhere else or after
+  a cast there, so a guard with `trigger: needs` and `needs: timer-done guard` comes only to a player who stayed.
+  **`lose: half fish`**: half the bucket, rounded up, each fish picked at random. **`lose: 3 fish epic`** and
+  `needs: fish epic 3`: that rarity or rarer, the least valuable first, as offers' costs count it. **`gain: table
+  <id>`**: one reward by weight from a new table kind, `loot` (a trade's list without tiers). **Places that come and
+  go:** a spot's `needs` (event words, read by `npm run content`) hide it while unmet, through `spotKnown`, so it is
+  off the map and the town view and can't be travelled to. The bench's Events section clears timers with the flags
+  and lists them. Tests in `test/events.test.js`.
 
 ## Phase 9: Balance and finish (in progress)
 
