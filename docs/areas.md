@@ -95,6 +95,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - D193 Goblin gear rolls as the line goes out _(refined by D195)_
 - D196 The owner's answers on 8.19
 - D200 The junk collector
+- D201 Chatter that calls the player
 
 ## The cast, the bite and the catch
 
@@ -537,6 +538,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 
 **Traps** (each file's `Trap:` lines; the file has the detail):
 
+- `src/engine/chatter.js`: A call's key leaves out its `location` and `spot` words on purpose: walking away and back is
 - `src/engine/chatter.js`: The clocks are kept by the speakers' keys, which carry where the player is: a speaker in a
 - `src/engine/events.js`: Unit tests, the sim and `tools/verify.mjs` take an event's *last* choice, since a first choice may be a trip to town; a new game opens with the welcome, which the checks pass with `passWelcome`.
 - `src/engine/hotspots.js`: A later hotspot is drawn over an earlier one and is tapped first (`hotspotAt` looks from the end of the list): put what sits on something after it (8.18's bird after the fence).
@@ -590,6 +592,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 - D196 The owner's answers on 8.19
 - D199 Chatter
 - D200 The junk collector
+- D201 Chatter that calls the player
 
 ## People: faces and names
 
@@ -848,3 +851,4 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D193 Goblin gear rolls as the line goes out _(refined by D195)_
 - D194 Hotspots: point and click inside a view _(refined by D196)_
 - D199 Chatter
+- D201 Chatter that calls the player

@@ -1242,6 +1242,45 @@ await check('chatter: the innkeeper says a line over their head, pale and outlin
   report('chatter: gone after a few seconds', (await page.locator('.chatter').count()) === 0);
 });
 
+await check('chatter: the bird calls, a tap quiets its call, life goes on after a reload (8.25)', DESKTOP, '?seed=1', async (page) => {
+  // The saved game, by day on the street with the bird's first order under way, and loaded again.
+  await page.evaluate(() => {
+    const save = JSON.parse(localStorage.getItem('roll-for-fishing:save:1') ?? '{}');
+    save.location = 'town';
+    save.spot = 'square';
+    save.time = Math.floor(save.time / 1440) * 1440 + 11 * 60;
+    save.flags = { ...save.flags, 'bird-on-fence': true, 'bird-order': 3, 'bird-epic': 1 };
+    localStorage.setItem('roll-for-fishing:save:1', JSON.stringify(save));
+  });
+  await page.reload();
+  await loadFrom(page, 1);
+  await page.waitForSelector('body[data-phase="idle"]', { timeout: 15000 });
+  if (await page.isVisible('#event[open]')) {
+    await page.waitForTimeout(450);
+    await page.click('#eventChoices button:last-child');
+  }
+  const bird = '.chatter[data-speaker$="hotspot/bird"]';
+  // The call, said first though ORDER IN PROGRESS is met too.
+  await page.waitForSelector(bird, { timeout: 6000 });
+  report('chatter: the bird calls first', (await page.textContent(bird)) === 'CUSTOMER! APPROACH ME!', (await page.textContent(bird)) ?? '');
+  const at = JSON.parse((await page.getAttribute('body', 'data-hotspots')) ?? '{}').bird;
+  await page.mouse.click(at.x, at.y);
+  await page.waitForSelector('#event[open]', { timeout: 2000 });
+  await page.waitForFunction((sel) => !document.querySelector(sel), bird, { timeout: 2000 }).catch(() => {});
+  report('chatter: tapped, the call stops at once', (await page.locator(bird).count()) === 0);
+  report('chatter: the quiet is in the save', await page.evaluate(() => Boolean(JSON.parse(localStorage.getItem('roll-for-fishing:save:1') ?? '{}').quiet?.bird)));
+  await page.waitForTimeout(450);
+  await page.click('#eventChoices button:has-text("Walk on")');
+  // A reload starts the clocks afresh: the bird speaks again soon, and says its life line, not the call.
+  await page.reload();
+  await loadFrom(page, 1);
+  await page.waitForSelector('body[data-phase="idle"]', { timeout: 15000 });
+  await page.waitForSelector(bird, { timeout: 6000 });
+  const life = (await page.textContent(bird)) ?? '';
+  report('chatter: quiet after a reload, its other line still said', life === 'ORDER IN PROGRESS. TICK. TICK.', life);
+  await page.locator('#sceneWrap').screenshot({ path: 'dist/verify/chatter-quiet.png' });
+});
+
 /** A made-up event with a roll that can't miss (D192), put into the content as the page loads it. */
 const DIE_EVENT = `
 content.events['verify-die'] = { id: 'verify-die', title: ['A die'], once: false, trigger: 'meter', needs: [], first: 'a', slides: {

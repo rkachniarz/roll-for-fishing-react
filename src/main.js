@@ -1896,6 +1896,7 @@ function tapSpot(id) {
   if (!state || state.event) return;
   const out = tapHotspot(state, id);
   if (out.go) {
+    state = out.state;
     travelTo(state.location, out.go);
     return;
   }

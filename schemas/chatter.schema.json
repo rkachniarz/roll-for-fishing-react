@@ -17,6 +17,7 @@
           "id": { "description": "Permanent, as all ids (D44): the line's string key.", "$ref": "common.schema.json#/definitions/id" },
           "text": { "$ref": "common.schema.json#/definitions/text" },
           "needs": { "description": "Said only while these are met, in the event words (docs/events.md): \"flag bird-on-fence\". Left out, always.", "type": "array", "items": { "type": "string" } },
+          "call": { "description": "A call (8.25, D201): the speaker calling the player over. While one is met and not quieted, a call is what the speaker says; tapping the speaker quiets its calls until the request changes. Only for a hotspot that can be tapped.", "type": "boolean" },
           "placeholder": { "description": "The line is a placeholder (D124), listed under CR-13.", "type": "boolean" },
           "retired": { "$ref": "common.schema.json#/definitions/retired" }
         },

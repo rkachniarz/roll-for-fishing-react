@@ -76,7 +76,7 @@ and the art sheet at `/art.html` there.
 | `src/engine/gear.js` | Goblin gear: an item's `rolled` effects, rolled from the gear stream as the line goes out (D193) |
 | `src/engine/events.js` | Events: requirements, choices and their effects, the event meter and other triggers |
 | `src/engine/hotspots.js` | Hotspots: the things to tap in a town's views, which show for a state and what a tap does (D194) |
-| `src/engine/chatter.js` | Chatter (D199): who speaks in a view, which lines their needs allow, each speaker's once-a-minute clock |
+| `src/engine/chatter.js` | Chatter (D199): who speaks in a view, which lines their needs allow, each speaker's once-a-minute clock; calls said first and quieted by a tap (D201) |
 | `src/engine/character.js` | Character creation: names, classes, stat rolls |
 | `src/engine/perks.js` | Perks: what each level offers, what is owed and taken, passive perks' effects |
 | `src/engine/knowledge.js` | What the player knows of each place: spots noticed, its list, completion, hidden places opened (D109, D110) |

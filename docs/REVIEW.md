@@ -27,6 +27,22 @@ Items with no note are left alone.
 
 Newest first.
 
+## Chatter that calls the player (2026-11-30, 8.25, D201)
+
+- **The quiet is kept in the save** (`state.quiet`, an optional field, so no save version): it survives a reload and
+  goes with an exported save, and a new game starts with nothing quiet. Or should a reload bring every call back?
+- **"The request" leaves out where the player stands:** a call quieted in town stays quiet after a trip to the lake
+  and back. A new request is what the call's own needs read changing (a flag, a counter, a timer).
+- **The Guild's man's two calls now also need `timer guild-wait`** (he is only on the street while it runs, so they
+  are said as before): that is what tells one visit from the next, so a call turned down comes back on his next
+  visit. Without it, turning him down would quiet him on every visit until the first trip.
+- **One tap quiets all of a speaker's calls at once:** the bird with an order and earlier orders done says both
+  CUSTOMER and VALUED CUSTOMER; a tap quiets the two together, as one request.
+- **The tap quiets even when nothing else happens** (an event whose needs aren't met), and a call showing at the tap
+  goes at once rather than staying its six seconds.
+- **A quieted speaker with no life line met says nothing:** the bird on its first order, before anything is handed
+  in, has only its call, so once tapped it is silent until the bag is ready.
+
 ## The junk collector (2026-11-30, 8.12, D200)
 
 - **Her tales come in order,** one per trade, from vague ("this lake has no bottom... the floor has streets") to the

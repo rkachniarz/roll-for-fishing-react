@@ -15583,7 +15583,8 @@ export const content = {
               "kind": "no-flag",
               "name": "bird-back"
             }
-          ]
+          ],
+          "call": true
         },
         {
           "id": "delivery",
@@ -15594,6 +15595,7 @@ export const content = {
               "name": "bird-back"
             }
           ],
+          "call": true,
           "placeholder": true
         },
         {
@@ -15611,6 +15613,7 @@ export const content = {
               "max": null
             }
           ],
+          "call": true,
           "placeholder": true
         },
         {
@@ -15799,8 +15802,13 @@ export const content = {
               "name": "guild-trips",
               "min": 0,
               "max": 0
+            },
+            {
+              "kind": "timer",
+              "name": "guild-wait"
             }
-          ]
+          ],
+          "call": true
         },
         {
           "id": "rats-returned",
@@ -15815,8 +15823,13 @@ export const content = {
               "name": "guild-trips",
               "min": 1,
               "max": null
+            },
+            {
+              "kind": "timer",
+              "name": "guild-wait"
             }
-          ]
+          ],
+          "call": true
         },
         {
           "id": "not-nineteen",

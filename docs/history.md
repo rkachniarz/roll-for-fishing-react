@@ -452,6 +452,20 @@ How it works is D96.
   and the frog's browser check moved off her spots (the frog's to the rocky shore). A browser check
   (`npm run verify junk`) starts her from the bench: her face and name ("the Ragpicker"), the owner's words, the
   trade and the first tale.
+- **8.25** Chatter that calls the player (2026-11-30, D201). **A per-line mark,** `"call": true` in
+  `schemas/chatter.schema.json`, on the owner's five calls (the bird's CUSTOMER, DELIVERY and VALUED CUSTOMER, the
+  Guild's man's two street lines, which also gained `timer guild-wait` so each visit is a new request).
+  **`src/engine/chatter.js`:** `callsNow`, `isCall`, `requestOf` (the met calls, their `location`/`spot` words set
+  aside, with what their other needs read: flags, counters, timers), `quieted`, `quietCalls` and `choicesNow` (the
+  calls while not quieted, else the life lines), which `pickLine` now draws from; `tickChatter` takes down a call the
+  frame it is quieted. **`tapHotspot`** (`src/engine/hotspots.js`) quiets a speaker's calls on every tap, kept in
+  the save as the optional `state.quiet` (no save version). **`npm run content`** refuses calls in a class fish's
+  file and warns of calls no tappable hotspot says. Tests in `test/chatter.test.js` (exactly the five calls; a call
+  picked first and life once quiet; the tap, through a save and load, the showing call taken down; the bird's bag
+  and its next two orders bringing the call back; the Guild's man quiet after a walk to the lake and back, calling
+  again on his next visit and on a return); the 8.23 tests now give the Guild's man his wait. A browser check
+  (`npm run verify chatter`) loads a save by the bird with an order under way: it calls CUSTOMER first, a tap takes
+  the call down at once and writes the quiet into the save, and after a reload it says ORDER IN PROGRESS instead.
 - **8.22** The owner's answers on 8.18 and 8.21 (2026-11-29, D197). Three new event words (`docs/events.md`,
   `tools/event-text.mjs`): **`needs: caught epic 1`**, fish caught of exactly a rarity, read from a new
   `book.rarities` (rarity -> how many caught), counted in `catchFish` and moved along when the Bender bends a fish;

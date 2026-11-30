@@ -13,6 +13,21 @@
 // alone, never saved. Like the rest of the engine, nothing here reads a clock
 // (D7): `now` comes in. src/ui/chatter.js draws the lines.
 //
+// Calls (8.25, D201): a line marked `"call": true` is a person calling the
+// player over. While a speaker has a call whose needs are met and it isn't
+// quieted, a call is the line that speaker says, on the same clock; tapping the
+// speaker's hotspot quiets its calls (tapHotspot, hotspots.js) until the
+// request changes, and its other lines carry on meanwhile. The request is a key
+// made from the speaker's calls (requestOf): which ones are met, where the
+// player stands set aside, and the flags, counters and timers they read. The
+// quiet is kept in the save (`state.quiet`, chatter id -> that key), an
+// optional field: no save version.
+//
+// Trap: A call's key leaves out its `location` and `spot` words on purpose: walking away and back is
+//   not a new request, so a call quieted in town stays quiet after a trip to the lake. What makes a
+//   new request must be a flag, a counter or a timer the call's needs name (the Guild's man's calls
+//   need `timer guild-wait`, which each visit sets anew).
+//
 // Trap: The clocks are kept by the speakers' keys, which carry where the player is: a speaker in a
 //   new view is a new speaker, so arriving starts its clock afresh. Keep the location and spot in
 //   the key, or a speaker met again elsewhere would carry its old clock along.
@@ -76,26 +91,132 @@ export function speakersHere(state, hotspots) {
 }
 
 /**
- * The string keys of a speaker's lines that can be said now.
+ * A speaker's lines still in use.
+ * @param {string} id  A file in content/chatter/.
+ * @returns {any[]}
+ */
+function linesOf(id) {
+  const chatter = content.chatter[id];
+  if (!chatter || chatter.retired) return [];
+  return chatter.lines.filter((/** @type {any} */ l) => !l.retired);
+}
+
+/** @param {GameState} state @param {any} line */
+const metNow = (state, line) => !line.needs?.length || meetsAll(state, line.needs);
+
+/**
+ * The string keys of a speaker's lines that can be said now, calls and the rest.
  * @param {GameState} state
  * @param {string} id  A file in content/chatter/.
  * @returns {string[]}
  */
 export function linesNow(state, id) {
-  const chatter = content.chatter[id];
-  if (!chatter || chatter.retired) return [];
-  return chatter.lines.filter((/** @type {any} */ l) => !l.retired && (!l.needs?.length || meetsAll(state, l.needs))).map((/** @type {any} */ l) => l.text);
+  return linesOf(id).filter((l) => metNow(state, l)).map((l) => l.text);
 }
 
 /**
- * A line to say now, not the one said last if there is another; null for none.
+ * The string keys of a speaker's calls that are active now (8.25): marked
+ * `"call": true`, their needs met.
+ * @param {GameState} state
+ * @param {string} id
+ * @returns {string[]}
+ */
+export function callsNow(state, id) {
+  return linesOf(id).filter((l) => l.call && metNow(state, l)).map((l) => l.text);
+}
+
+/**
+ * Whether a line, by its string key, is one of a speaker's calls.
+ * @param {string} id
+ * @param {string} line
+ */
+export function isCall(id, line) {
+  return linesOf(id).some((l) => l.call && l.text === line);
+}
+
+/** What a call's need reads, to tell one request from the next: the flag or counter, the timer. @param {GameState} state @param {any} need */
+function readOf(state, need) {
+  switch (need.kind) {
+    case 'flag':
+    case 'no-flag':
+      return state.flags[need.name] || 0;
+    case 'count':
+      return [state.flags[need.name] || 0, need.than ? state.flags[need.than] || 0 : 0];
+    case 'timer':
+    case 'timer-done':
+    case 'no-timer':
+      return state.timers?.[need.name] ?? 0;
+    default:
+      return 0;
+  }
+}
+
+/**
+ * What a speaker is asking for now (8.25): a key made from its calls whose
+ * needs are met, where the player stands set aside, with what those needs
+ * read (flags, counters, timers). '' when it asks for nothing. A different key
+ * is a new request, and a quieted call comes back.
+ * @param {GameState} state
+ * @param {string} id
+ * @returns {string}
+ */
+export function requestOf(state, id) {
+  const parts = [];
+  for (const l of linesOf(id)) {
+    if (!l.call) continue;
+    const needs = (l.needs ?? []).filter((/** @type {any} */ n) => n.kind !== 'location' && n.kind !== 'spot');
+    if (!meetsAll(state, needs)) continue;
+    parts.push([l.id, needs.map((/** @type {any} */ n) => readOf(state, n))]);
+  }
+  return parts.length ? JSON.stringify(parts) : '';
+}
+
+/**
+ * Whether a speaker's calls are quieted: tapped while asking for what it asks now.
+ * @param {GameState} state
+ * @param {string} id
+ */
+export function quieted(state, id) {
+  const now = requestOf(state, id);
+  return now !== '' && state.quiet?.[id] === now;
+}
+
+/**
+ * The speaker tapped (8.25): its calls quiet until it asks for something new.
+ * The same state when it has no call to quiet.
+ * @param {GameState} state
+ * @param {string} id
+ * @returns {GameState}
+ */
+export function quietCalls(state, id) {
+  const now = requestOf(state, id);
+  if (!now || state.quiet?.[id] === now) return state;
+  return { ...state, quiet: { ...state.quiet, [id]: now } };
+}
+
+/**
+ * The lines a speaker would pick from now: its active calls while they aren't
+ * quieted, else the rest (life goes on, 8.25).
+ * @param {GameState} state
+ * @param {string} id
+ * @returns {string[]}
+ */
+export function choicesNow(state, id) {
+  const calls = callsNow(state, id);
+  if (calls.length && !quieted(state, id)) return calls;
+  return linesOf(id).filter((l) => !l.call && metNow(state, l)).map((l) => l.text);
+}
+
+/**
+ * A line to say now, a call first (8.25), not the one said last if there is
+ * another; null for none.
  * @param {GameState} state
  * @param {string} id
  * @param {() => number} rand  The `scenery` stream (D4).
  * @param {string | null} [last]
  */
 export function pickLine(state, id, rand, last = null) {
-  const lines = linesNow(state, id);
+  const lines = choicesNow(state, id);
   const fresh = lines.length > 1 && last ? lines.filter((l) => l !== last) : lines;
   if (!fresh.length) return null;
   return fresh[Math.floor(rand() * fresh.length)];
@@ -133,7 +254,7 @@ export function seeSpeakers(clocks, speakers, now) {
 }
 
 /**
- * Each frame: lines whose time is up go, and speakers whose turn has come say
+ * Each frame: lines whose time is up go, and so does a call just quieted; speakers whose turn has come say
  * a line, if they have one whose needs are met (or stay quiet this minute). A
  * clock behind (a tab in the background stops the frames) starts again from
  * now, rather than catching up.
@@ -146,7 +267,7 @@ export function seeSpeakers(clocks, speakers, now) {
 export function tickChatter(clocks, state, now, rand) {
   let changed = false;
   for (const c of clocks.values()) {
-    if (c.line && now >= c.until) {
+    if (c.line && (now >= c.until || (isCall(c.chatter, c.line) && quieted(state, c.chatter)))) {
       c.line = null;
       changed = true;
     }

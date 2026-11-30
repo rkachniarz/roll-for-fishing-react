@@ -105,6 +105,8 @@ export const STREAMS = ['cast-timing', 'fishing', 'line', 'effects', 'weather', 
  *   accomplishments book (R4.2); `champions`: class -> how many caught (D114); `rarities`: rarity -> how many
  *   caught (8.22, `needs: caught epic 1`).
  * @property {Record<string, boolean | number | string>} flags  For events (R10).
+ * @property {Record<string, string>} [quiet]  Chatter's calls quieted by a tap (8.25, D201): speaker -> the request
+ *   it was making then (chatter.js, requestOf). Cosmetic; left out, none, so no save version.
  * @property {number} eventMeter  Fills with each cast; an event may start above 100 (events.js).
  * @property {{ id: string, slide: string } | null} event  The open event and its slide (D84).
  *   No cast goes out until it ends.

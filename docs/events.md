@@ -343,12 +343,23 @@ be said in two places: the Guild's man on the street and in the sewers is `guild
 | `id` | required | Per line, lowercase-with-dashes, permanent (D44): the line's string key. |
 | `text` | required | The line, kept short: it floats on one line over the speaker. |
 | `needs` | a list | Said only while these are met, in the words above. Left out, always. |
+| `call` | `true` | A call: the speaker calling the player over (8.25, D201). Below. |
 | `placeholder` | `true` | A placeholder line (D124), listed in `docs/placeholders.md`; on the whole file, every line. |
 
 Each speaker speaks once a minute, the first time a moment after the player arrives, the speakers in a view spread
 over the minute; a line stays six seconds. Which line is a draw among those whose needs are met, never the one said
 last while there is another; with none met, the speaker says nothing that minute. `npm run content` warns about a
 file nobody says.
+
+**Calls** (8.25, D201). A line marked `"call": true` is a notification: the bird's CUSTOMER, the Guild's man's "A
+moment of your time.". While a speaker has a call whose needs are met, a call is the line it says (same look, same
+clock). Tapping the speaker's hotspot quiets its calls until the request changes; its other lines carry on
+meanwhile. The request is which calls are met, with their `location` and `spot` words set aside, and what their other
+needs read: the flags, counters and timers they name. So whatever makes a new request must be in a call's needs: the
+bird's `flag bird-back` (its bag is ready) and `count bird-orders 1+` (the next order), the Guild's man's
+`timer guild-wait` (set anew on each visit). Walking off and back is not a new request. Only a hotspot that can be
+tapped can quiet a call, so a class fish's file has none (`npm run content` refuses them). The quiet is kept in the
+save (`quiet`).
 
 ## What starts an event
 

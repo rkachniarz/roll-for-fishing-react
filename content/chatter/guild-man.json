@@ -2,8 +2,8 @@
   "$schema": "../../schemas/chatter.schema.json",
   "id": "guild-man",
   "lines": [
-    { "id": "a-moment", "text": "A moment of your time.", "needs": ["location town", "count guild-trips 0"] },
-    { "id": "rats-returned", "text": "The rat problem has returned.", "needs": ["location town", "count guild-trips 1+"] },
+    { "id": "a-moment", "text": "A moment of your time.", "needs": ["location town", "count guild-trips 0", "timer guild-wait"], "call": true },
+    { "id": "rats-returned", "text": "The rat problem has returned.", "needs": ["location town", "count guild-trips 1+", "timer guild-wait"], "call": true },
     { "id": "not-nineteen", "text": "Twenty ratfish. Not nineteen.", "needs": ["location sewers", "flag guild-order"], "placeholder": true },
     { "id": "ladder", "text": "The ladder's not going anywhere.", "needs": ["location sewers", "no-flag guild-order"], "placeholder": true },
     { "id": "remembers", "text": "The Guild remembers.", "needs": ["location sewers", "flag guild-paid"], "placeholder": true }

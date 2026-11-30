@@ -17,7 +17,8 @@
 //           isn't known, so the hotspot is always there (the stairs before the
 //           room is the player's, 8.22)
 //   chatter what it says now and then, floating over its head: a file in
-//           content/chatter/ (8.23, D199; src/engine/chatter.js)
+//           content/chatter/ (8.23, D199; src/engine/chatter.js); a tap
+//           quiets its calls until it asks for something new (8.25, D201)
 //
 // With neither `event` nor `go` it is scenery: drawn, never tapped (the bar,
 // and the street's fence, silent since 8.21: only the bird on it does anything).
@@ -31,6 +32,7 @@
 import { content } from '../generated/content.js';
 import { meetsAll, tapEvent } from './events.js';
 import { spotKnown } from './knowledge.js';
+import { quietCalls } from './chatter.js';
 
 /** @typedef {import('./state.js').GameState} GameState */
 /** @typedef {import('./game.js').GameEvent} GameEvent */
@@ -106,6 +108,7 @@ export function hotspotAt(state, p) {
 /**
  * A hotspot tapped: its event starts, if it can; or the page is told where to
  * walk (`go`), as a building would take it (travel's to do, with its checks).
+ * A speaker's calls go quiet (8.25), even when nothing else happens.
  * @param {GameState} state
  * @param {string} id
  * @returns {{ state: GameState, events: GameEvent[], go?: string }}  The same state if nothing happens.
@@ -113,6 +116,8 @@ export function hotspotAt(state, p) {
 export function tapHotspot(state, id) {
   const h = hotspotsHere(state).find((x) => x.id === id);
   if (!h || state.event) return { state, events: [] };
+  // Its calls heard (8.25, D201): quiet until it asks for something new, whatever the tap then does.
+  if (h.chatter) state = quietCalls(state, h.chatter);
   if (h.event) return tapEvent(state, h.event);
   if (h.go && h.otherwise && !spotKnown(state, state.location, h.go)) return tapEvent(state, h.otherwise);
   if (h.go && h.go !== state.spot) return { state, events: [], go: h.go };

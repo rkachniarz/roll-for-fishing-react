@@ -37,7 +37,9 @@ floating over the bird, the Guild's man, the innkeeper and the class fish, once 
 `content/chatter/`; on 2026-11-30, 8.12, the junk collector (D200): a ragpicker at the swamp, the reedy shore and
 the pond, grey junk for white stuff, a tale about the lake each trade, then away 4d10 + 10 days (a new word,
 `needs: no-timer`, and a new die, `4d10`); then two findings for the owner to answer, 8.16 (where dialogue should
-live, `docs/dialogue.md`) and 8.24 (whether the stack keeps up, `docs/tech-stack.md`). Beyond them, the open tasks below and the
+live, `docs/dialogue.md`) and 8.24 (whether the stack keeps up, `docs/tech-stack.md`); then 8.25, chatter that
+calls the player (D201): the bird's and the Guild's man's calls said first, quiet once the speaker is tapped until
+they want something new. Beyond them, the open tasks below and the
 ideas under [From our talks](#from-our-talks-not-yet-planned) are the owner's to pick from. Claude's guesses are on
 [docs/REVIEW.md](docs/REVIEW.md).
 
@@ -233,7 +235,7 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
   - Which line is picked is cosmetic: the `scenery` stream, not `events` (D4).
   *Built 2026-11-29 (D199, history.md): one file per speaker in `content/chatter/`, named by a hotspot's or a class
   fish's `chatter`; the lines are page elements over the scene, in the dice's ivory with a dark outline.*
-- [ ] **8.25** Chatter that calls the player (the owner, 2026-11-30), after 8.23 (D199). Some chatter is a
+- [x] **8.25** Chatter that calls the player (the owner, 2026-11-30), after 8.23 (D199). Some chatter is a
   notification: a person calling the player over. Tapping that person quiets the call; the rest of chatter is life
   going on around the player. *The owner's answers (2026-11-30):*
   - **Which lines:** the calls to come over, marked per line in `content/chatter/`: the bird's CUSTOMER, DELIVERY and
@@ -244,6 +246,8 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
   - **Life goes on:** only the call stops; the speaker's other lines carry on.
   - **Same look, always picked first:** a call has the same pale text and the same minute clock, but while one is
     active and not quieted, it is the line that speaker says.
+  *Built 2026-11-30 (history.md): `"call": true` on those five lines; the request is the met calls and what their
+  needs read, so the Guild's man's calls also need `timer guild-wait`; the quiet is kept in the save (D201).*
 - [x] **8.24** Will the tech stack keep up? (the owner, 2026-11-29). An investigation, a written finding, no code:
   taking `docs/ideas.md` into account (the world sim, dialogue, the town and its people, many more events and
   items), will PixiJS for the scene, plain DOM for the UI, no framework and no build step to run it keep up? Where it

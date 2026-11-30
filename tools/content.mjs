@@ -792,19 +792,27 @@ function checkEvents(all, errors, warnings, root) {
   // Chatter (8.23, D199): each line's needs are event words, read here once; who says them must exist.
   /** @type {Set<string>} */
   const spoken = new Set();
-  const speaks = (/** @type {string} */ where, /** @type {string | undefined} */ id) => {
+  // A call (8.25, D201) is quieted by tapping who says it: a hotspot with an event or a way to go.
+  /** @type {Set<string>} */
+  const tapped = new Set();
+  const speaks = (/** @type {string} */ where, /** @type {string | undefined} */ id, /** @type {boolean} */ canTap) => {
     if (!id) return;
     if (!all.chatter[id]) errors.push(`${where}: no content/chatter/${id}.json`);
     spoken.add(id);
+    if (canTap) tapped.add(id);
   };
   for (const loc of Object.values(all.locations)) {
-    for (const h of loc.hotspots ?? []) speaks(`content/locations/${loc.id}.json (${h.id})`, h.chatter);
-    for (const spot of loc.spots ?? []) for (const h of spot.hotspots ?? []) speaks(`content/locations/${loc.id}.json (${spot.id}, ${h.id})`, h.chatter);
+    for (const h of loc.hotspots ?? []) speaks(`content/locations/${loc.id}.json (${h.id})`, h.chatter, Boolean(h.event || h.go));
+    for (const spot of loc.spots ?? []) for (const h of spot.hotspots ?? []) speaks(`content/locations/${loc.id}.json (${spot.id}, ${h.id})`, h.chatter, Boolean(h.event || h.go));
   }
-  for (const c of all.rules.champions?.classes ?? []) speaks(`content/rules/champions.json (${c.id})`, c.chatter);
+  for (const c of all.rules.champions?.classes ?? []) {
+    speaks(`content/rules/champions.json (${c.id})`, c.chatter, false);
+    if (all.chatter[c.chatter]?.lines.some((/** @type {any} */ l) => l.call)) errors.push(`content/rules/champions.json (${c.id}): "${c.chatter}" has calls, but a class fish can't be tapped to quiet them`);
+  }
   for (const chatter of Object.values(all.chatter)) {
     const where = `content/chatter/${chatter.id}.json`;
     if (!spoken.has(chatter.id) && !chatter.retired) warnings.push(`${where}: no hotspot or class fish says it`);
+    if (spoken.has(chatter.id) && !tapped.has(chatter.id) && chatter.lines.some((/** @type {any} */ l) => l.call && !l.retired)) warnings.push(`${where}: has calls, but no hotspot that says it can be tapped to quiet them`);
     const ids = new Set();
     for (const line of chatter.lines) {
       const at = `${where} (${line.id})`;
