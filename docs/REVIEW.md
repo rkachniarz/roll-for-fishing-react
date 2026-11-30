@@ -27,13 +27,6 @@ Items with no note are left alone.
 
 Newest first.
 
-## Chatter that calls the player (2026-11-30, 8.25, D201)
-
-- **"The request" leaves out where the player stands:** a call quieted in town stays quiet after a trip to the lake
-  and back. A new request is what the call's own needs read changing (a flag, a counter, a timer).
-- **One tap quiets all of a speaker's calls at once:** the bird with an order and earlier orders done says both
-  CUSTOMER and VALUED CUSTOMER; a tap quiets the two together, as one request.
-
 ## The junk collector (2026-11-30, 8.12, D200)
 
 - **Her tales come in order,** one per trade, from vague ("this lake has no bottom... the floor has streets") to the
