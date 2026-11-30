@@ -233,6 +233,17 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
   - Which line is picked is cosmetic: the `scenery` stream, not `events` (D4).
   *Built 2026-11-29 (D199, history.md): one file per speaker in `content/chatter/`, named by a hotspot's or a class
   fish's `chatter`; the lines are page elements over the scene, in the dice's ivory with a dark outline.*
+- [ ] **8.25** Chatter that calls the player (the owner, 2026-11-30), after 8.23 (D199). Some chatter is a
+  notification: a person calling the player over. Tapping that person quiets the call; the rest of chatter is life
+  going on around the player. *The owner's answers (2026-11-30):*
+  - **Which lines:** the calls to come over, marked per line in `content/chatter/`: the bird's CUSTOMER, DELIVERY and
+    VALUED CUSTOMER, and the Guild's man's "A moment of your time." and "The rat problem has returned." Everything
+    else (ORDER IN PROGRESS, the sewer lines, the innkeeper, the class fish) is life.
+  - **Quiet until they want something new:** a tap on the speaker silences their call until the request changes
+    (the bird's next order, or its bag ready to collect; the Guild's man's next visit); then the call comes back.
+  - **Life goes on:** only the call stops; the speaker's other lines carry on.
+  - **Same look, always picked first:** a call has the same pale text and the same minute clock, but while one is
+    active and not quieted, it is the line that speaker says.
 - [x] **8.24** Will the tech stack keep up? (the owner, 2026-11-29). An investigation, a written finding, no code:
   taking `docs/ideas.md` into account (the world sim, dialogue, the town and its people, many more events and
   items), will PixiJS for the scene, plain DOM for the UI, no framework and no build step to run it keep up? Where it
