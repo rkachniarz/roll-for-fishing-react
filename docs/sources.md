@@ -209,6 +209,97 @@ Which photo gave what is in the comments at the head of `src/scene/pond.js`, `re
   _Perca fluviatilis_, strange giant catfish _Silurus glanis_, strange cod _Gadus morhua_, strange shark
   _Carcharhinus leucas_), so a fish's kin for behaviour and for weight can differ, on purpose.
 
+### The lake's fish and their real species (the owner's list, 2026-11-30)
+
+The owner's fish list came from Claude's research, with the Latin names; the names were dropped from the CSV later and
+survived in the image-reference script (the owner, 2026-11-30). Every lake fish's `lengthWeight.from` matched it
+exactly then, so for the lake's fish (not the rift's) `from` is also the real species, except the ratfish, which
+borrows. The rift's fish are read in the section above. Kept here by hand (the owner's choice, D203), not in the data.
+
+| In the game | The real fish | Latin |
+|---|---|---|
+| Asp | Asp | _Leuciscus aspius_ |
+| Barbel | Barbel | _Barbus barbus_ |
+| Black crappie | Black crappie | _Pomoxis nigromaculatus_ |
+| Bleak | Bleak | _Alburnus alburnus_ |
+| Bluegill | Bluegill | _Lepomis macrochirus_ |
+| Bowfin | Bowfin | _Amia calva_ |
+| Brook trout | Brook trout | _Salvelinus fontinalis_ |
+| Brown bullhead | Brown bullhead | _Ameiurus nebulosus_ |
+| Brown trout | Brown trout | _Salmo trutta_ |
+| Burbot | Burbot | _Lota lota_ |
+| Cassalan pike | Amur pike | _Esox reichertii_ |
+| Cassalan sleeper | Amur sleeper | _Perccottus glenii_ |
+| Central mudminnow | Central mudminnow | _Umbra limi_ |
+| Chain pickerel | Chain pickerel | _Esox niger_ |
+| Channel catfish | Channel catfish | _Ictalurus punctatus_ |
+| Chub | Chub | _Squalius cephalus_ |
+| Cisco | Cisco | _Coregonus artedi_ |
+| Common bream | Common bream | _Abramis brama_ |
+| Common carp | Common carp | _Cyprinus carpio_ |
+| Crucian carp | Crucian carp | _Carassius carassius_ |
+| Dace | Dace | _Leuciscus leuciscus_ |
+| Deepwater sculpin | Deepwater sculpin | _Myoxocephalus thompsonii_ |
+| Ferrstad carp | Prussian carp | _Carassius gibelio_ |
+| Frostfin char | Arctic char | _Salvelinus alpinus_ |
+| Frostfin grayling | Arctic grayling | _Thymallus arcticus_ |
+| Frostfin sturgeon | Siberian sturgeon | _Acipenser baerii_ |
+| Golden dorado | Golden dorado | _Salminus brasiliensis_ |
+| Golden shiner | Golden shiner | _Notemigonus crysoleucas_ |
+| Golomyanka | Golomyanka | _Comephorus baicalensis_ |
+| Grass carp | Grass carp | _Ctenopharyngodon idella_ |
+| Grasslands silverside | Pampas silverside | _Odontesthes bonariensis_ |
+| Grayling | Grayling | _Thymallus thymallus_ |
+| Great Sea salmon | Atlantic salmon | _Salmo salar_ |
+| Gudgeon | Gudgeon | _Gobio gobio_ |
+| Huchen | Huchen | _Hucho hucho_ |
+| Ide | Ide | _Leuciscus idus_ |
+| Lake brown trout | Lake brown trout | _Salmo trutta_ |
+| Lake sturgeon | Lake sturgeon | _Acipenser fulvescens_ |
+| Lake trout | Lake trout | _Salvelinus namaycush_ |
+| Lake whitefish | Lake whitefish | _Coregonus clupeaformis_ |
+| Landlocked Great Sea salmon | Landlocked Atlantic salmon | _Salmo salar_ |
+| Largemouth bass | Largemouth bass | _Micropterus salmoides_ |
+| Lenok | Lenok | _Brachymystax lenok_ |
+| Mainland bullhead | European bullhead | _Cottus gobio_ |
+| Mainland eel | European eel | _Anguilla anguilla_ |
+| Mainland mudminnow | European mudminnow | _Umbra krameri_ |
+| Mainland whitefish | European whitefish | _Coregonus lavaretus_ |
+| Minnow | Minnow | _Phoxinus phoxinus_ |
+| Muskellunge | Muskellunge | _Esox masquinongy_ |
+| Nase | Nase | _Chondrostoma nasus_ |
+| Northern pike | Northern pike | _Esox lucius_ |
+| Northern snakehead | Northern snakehead | _Channa argus_ |
+| Omul | Baikal omul | _Coregonus migratorius_ |
+| Perch | Perch | _Perca fluviatilis_ |
+| Pumpkinseed | Pumpkinseed | _Lepomis gibbosus_ |
+| Rainbow trout | Rainbow trout | _Oncorhynchus mykiss_ |
+| Roach | Roach | _Rutilus rutilus_ |
+| Rock bass | Rock bass | _Ambloplites rupestris_ |
+| Rudd | Rudd | _Scardinius erythrophthalmus_ |
+| Ruffe | Ruffe | _Gymnocephalus cernua_ |
+| Sauger | Sauger | _Sander canadensis_ |
+| Sea lamprey | Sea lamprey | _Petromyzon marinus_ |
+| Sewer ratfish | none (made up; weighs as a brown bullhead) | _Ameiurus nebulosus_ |
+| Silver bream | Silver bream | _Blicca bjoerkna_ |
+| Silver carp | Silver carp | _Hypophthalmichthys molitrix_ |
+| Smallmouth bass | Smallmouth bass | _Micropterus dolomieu_ |
+| Smelt | Smelt | _Osmerus eperlanus_ |
+| Sterlet | Sterlet | _Acipenser ruthenus_ |
+| Stone loach | Stone loach | _Barbatula barbatula_ |
+| Taimen | Taimen | _Hucho taimen_ |
+| Tench | Tench | _Tinca tinca_ |
+| Trahira | Trahira | _Hoplias malabaricus_ |
+| Vendace | Vendace | _Coregonus albula_ |
+| Walleye | Walleye | _Sander vitreus_ |
+| Weatherfish | Weatherfish | _Misgurnus fossilis_ |
+| Wels catfish | Wels catfish | _Silurus glanis_ |
+| White sucker | White sucker | _Catostomus commersonii_ |
+| Wildlands pejerrey | Patagonian pejerrey | _Odontesthes hatcheri_ |
+| Wildlands perch | Creole perch | _Percichthys trucha_ |
+| Yellow perch | Yellow perch | _Perca flavescens_ |
+| Zander | Zander | _Sander lucioperca_ |
+
 ### Sizes, difficulty and rarity (D101, D104)
 
 - **Sizes in cm are Claude's figures** for what an angler meets, not record sizes (roach 10-40, northern pike

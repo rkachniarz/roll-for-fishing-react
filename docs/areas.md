@@ -61,12 +61,12 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - D85 The owner's first review _(refined by D156)_
 - D95 Both dice on an advantage roll
 - D96 How classes, perks and abilities work _(refined by D106, D113 and D128; partly replaced by D120)_
-- D99 Dice rolled over the scene
+- D99 Dice rolled over the scene _(refined by D202)_
 - D101 Fish and spots from the owner's spawn table; fish prefer a time, a weather, a season and a bait _(refined by D102 and D103)_
 - D104 Rift fish: the reverse of the grounded list _(refined by D106)_
-- D106 The last level 3 and 5 perks
+- D106 The last level 3 and 5 perks _(refined by D202)_
 - D107 The number a fish needed shows from level 1
-- D114 Champions: class fish
+- D114 Champions: class fish _(refined by D203)_
 - D123 The night, the town and the stew _(refined by D130)_
 - D124 Placeholders are marked where they live
 - D125 White items are the middle tier of a non-fish
@@ -77,13 +77,13 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - D139 The fish under the surface, and Look Underwater _(refined by D153; partly replaced by D156)_
 - D141 How fish fight on the line
 - D144 Background: plain or pattern
-- D146 Weight from length
-- D148 Set your depth, with an adjustable line
+- D146 Weight from length _(refined by D203)_
+- D148 Set your depth, with an adjustable line _(refined by D203)_
 - D149 Spawning, by the water's temperature _(refined by D153 and D157)_
-- D152 Who eats whom _(refined by D157)_
+- D152 Who eats whom _(refined by D157 and D203)_
 - D153 Review 3's three fixes to the lake
 - D156 The pool turns over, and a shadow is a fish to aim at _(refined by D157)_
-- D157 The simulation under the surface
+- D157 The simulation under the surface _(refined by D203)_
 - D165 The stew cooks, and the inn says good morning _(taken back by D172)_
 - D167 The sun and the moon are worked out from the clock, and the moon goes round in 14 game days
 - D171 The open water is the default scene, for testing the sky in each spot's facing
@@ -93,8 +93,8 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - D188 The three peoples: how they look, what they are called, and the player's pick _(refined by D189)_
 - D189 The creator, after the owner's first go on a phone
 - D193 Goblin gear rolls as the line goes out _(refined by D195)_
-- D196 The owner's answers on 8.19
-- D200 The junk collector
+- D196 The owner's answers on 8.19 _(refined by D204)_
+- D200 The junk collector _(refined by D204)_
 - D201 Chatter that calls the player
 
 ## The cast, the bite and the catch
@@ -172,32 +172,32 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 - D101 Fish and spots from the owner's spawn table; fish prefer a time, a weather, a season and a bait _(refined by D102 and D103)_
 - D102 Schools and big fish per spot _(refined by D154, D155 and D156)_
 - D104 Rift fish: the reverse of the grounded list _(refined by D106)_
-- D106 The last level 3 and 5 perks
+- D106 The last level 3 and 5 perks _(refined by D202)_
 - D107 The number a fish needed shows from level 1
-- D114 Champions: class fish
+- D114 Champions: class fish _(refined by D203)_
 - D125 White items are the middle tier of a non-fish
-- D128 Jump In becomes the dive _(refined by D130 and D139)_
+- D128 Jump In becomes the dive _(refined by D130, D139 and D202)_
 - D131 Every fish drawn to swim
 - D136 Fish keep to their depth
 - D137 Fish Find by depth
 - D138 Taste
 - D139 The fish under the surface, and Look Underwater _(refined by D153; partly replaced by D156)_
-- D140 Endangered fish and the Conservationist
+- D140 Endangered fish and the Conservationist _(refined by D203)_
 - D141 How fish fight on the line
-- D146 Weight from length
+- D146 Weight from length _(refined by D203)_
 - D147 How each fish swims
-- D148 Set your depth, with an adjustable line
+- D148 Set your depth, with an adjustable line _(refined by D203)_
 - D149 Spawning, by the water's temperature _(refined by D153 and D157)_
 - D150 Plants and fish together
 - D151 Shoaling _(refined by D154)_
-- D152 Who eats whom _(refined by D157)_
+- D152 Who eats whom _(refined by D157 and D203)_
 - D153 Review 3's three fixes to the lake
 - D156 The pool turns over, and a shadow is a fish to aim at _(refined by D157)_
-- D157 The simulation under the surface
+- D157 The simulation under the surface _(refined by D203)_
 - D168 The moon counts for the fish, in all four ways the owner asked for
 - D171 The open water is the default scene, for testing the sky in each spot's facing
 - D193 Goblin gear rolls as the line goes out _(refined by D195)_
-- D196 The owner's answers on 8.19
+- D196 The owner's answers on 8.19 _(refined by D204)_
 
 ## Life under the surface
 
@@ -245,27 +245,28 @@ A spot's pool of fish, its turns with the time, spawning, predators, shoals, cla
 - D96 How classes, perks and abilities work _(refined by D106, D113 and D128; partly replaced by D120)_
 - D98 Icons are 32×32; fish lie tilted
 - D105 Creative work never blocks development
-- D114 Champions: class fish
-- D128 Jump In becomes the dive _(refined by D130 and D139)_
+- D114 Champions: class fish _(refined by D203)_
+- D128 Jump In becomes the dive _(refined by D130, D139 and D202)_
 - D129 Fish that swim _(partly replaced by D131)_
 - D131 Every fish drawn to swim
 - D134 The title screen is under the water
 - D136 Fish keep to their depth
 - D139 The fish under the surface, and Look Underwater _(refined by D153; partly replaced by D156)_
-- D140 Endangered fish and the Conservationist
-- D146 Weight from length
+- D140 Endangered fish and the Conservationist _(refined by D203)_
+- D146 Weight from length _(refined by D203)_
 - D147 How each fish swims
 - D149 Spawning, by the water's temperature _(refined by D153 and D157)_
 - D150 Plants and fish together
 - D151 Shoaling _(refined by D154)_
-- D152 Who eats whom _(refined by D157)_
+- D152 Who eats whom _(refined by D157 and D203)_
 - D153 Review 3's three fixes to the lake
 - D156 The pool turns over, and a shadow is a fish to aim at _(refined by D157)_
-- D157 The simulation under the surface
+- D157 The simulation under the surface _(refined by D203)_
 - D159 A picture under the water per painted spot
 - D168 The moon counts for the fish, in all four ways the owner asked for
 - D194 Hotspots: point and click inside a view _(refined by D196)_
 - D199 Chatter
+- D202 The owner's answers on REVIEW.md, first batch
 
 ## Time, weather and the water
 
@@ -304,10 +305,10 @@ The clock and the seasons, the weather hexflower, the wind, the water temperatur
 - D85 The owner's first review _(refined by D156)_
 - D92 First notes from the phone
 - D101 Fish and spots from the owner's spawn table; fish prefer a time, a weather, a season and a bait _(refined by D102 and D103)_
-- D114 Champions: class fish
+- D114 Champions: class fish _(refined by D203)_
 - D126 Cold, worked out, never stored _(refined by D130)_
 - D149 Spawning, by the water's temperature _(refined by D153 and D157)_
-- D157 The simulation under the surface
+- D157 The simulation under the surface _(refined by D203)_
 - D160 The map, then the sun and moon, then clouds that follow the weather
 - D166 Each spot that shows sky has a compass facing, and every spot sees the same 60° of it
 - D167 The sun and the moon are worked out from the clock, and the moon goes round in 14 game days
@@ -411,9 +412,9 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 - D94 Second notes from the phone
 - D97 Art starts from a photo
 - D98 Icons are 32×32; fish lie tilted
-- D99 Dice rolled over the scene
+- D99 Dice rolled over the scene _(refined by D202)_
 - D104 Rift fish: the reverse of the grounded list _(refined by D106)_
-- D114 Champions: class fish
+- D114 Champions: class fish _(refined by D203)_
 - D115 The pond trial is the reedy shore's scene, as a trial _(refined by D116 and D117)_
 - D116 The pond is still water, not the reedy shore _(refined by D117)_
 - D117 The reedy shore painted
@@ -427,7 +428,7 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 - D149 Spawning, by the water's temperature _(refined by D153 and D157)_
 - D151 Shoaling _(refined by D154)_
 - D156 The pool turns over, and a shadow is a fish to aim at _(refined by D157)_
-- D157 The simulation under the surface
+- D157 The simulation under the surface _(refined by D203)_
 - D158 The swamp, painted
 - D159 A picture under the water per painted spot
 - D166 Each spot that shows sky has a compass facing, and every spot sees the same 60° of it
@@ -442,8 +443,8 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 - D186 README.md's file map names every source file
 - D187 Faces from parts, and town figures from a 3D stand-in fitted to the painting _(refined by D190, D191)_
 - D188 The three peoples: how they look, what they are called, and the player's pick _(refined by D189)_
-- D196 The owner's answers on 8.19
-- D198 The Guild comes calling, and the sewers
+- D196 The owner's answers on 8.19 _(refined by D204)_
+- D198 The Guild comes calling, and the sewers _(refined by D204)_
 
 ## The character, perks and items
 
@@ -494,24 +495,24 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 - D96 How classes, perks and abilities work _(refined by D106, D113 and D128; partly replaced by D120)_
 - D101 Fish and spots from the owner's spawn table; fish prefer a time, a weather, a season and a bait _(refined by D102 and D103)_
 - D104 Rift fish: the reverse of the grounded list _(refined by D106)_
-- D106 The last level 3 and 5 perks
+- D106 The last level 3 and 5 perks _(refined by D202)_
 - D107 The number a fish needed shows from level 1
 - D112 Junk and stuff
 - D113 A cooldown counts from the next line out
-- D114 Champions: class fish
+- D114 Champions: class fish _(refined by D203)_
 - D123 The night, the town and the stew _(refined by D130)_
 - D124 Placeholders are marked where they live
 - D127 The stew's bowl _(refined by D138 and D165)_
 - D138 Taste
 - D139 The fish under the surface, and Look Underwater _(refined by D153; partly replaced by D156)_
-- D140 Endangered fish and the Conservationist
-- D148 Set your depth, with an adjustable line
-- D152 Who eats whom _(refined by D157)_
+- D140 Endangered fish and the Conservationist _(refined by D203)_
+- D148 Set your depth, with an adjustable line _(refined by D203)_
+- D152 Who eats whom _(refined by D157 and D203)_
 - D165 The stew cooks, and the inn says good morning _(taken back by D172)_
 - D172 The stew's cooking and the inn's good morning are taken back; the stew's buff stands still in town and asleep instead
 - D193 Goblin gear rolls as the line goes out _(refined by D195)_
 - D195 The owner's answers on 8.17's events and goblin gear _(refined by D196)_
-- D196 The owner's answers on 8.19
+- D196 The owner's answers on 8.19 _(refined by D204)_
 
 ## Places, events and the town
 
@@ -568,7 +569,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 - D104 Rift fish: the reverse of the grounded list _(refined by D106)_
 - D105 Creative work never blocks development
 - D112 Junk and stuff
-- D114 Champions: class fish
+- D114 Champions: class fish _(refined by D203)_
 - D115 The pond trial is the reedy shore's scene, as a trial _(refined by D116 and D117)_
 - D117 The reedy shore painted
 - D123 The night, the town and the stew _(refined by D130)_
@@ -577,7 +578,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 - D130 The owner's answers to the night's questions
 - D142 Event pictures are icons, in a round portrait
 - D150 Plants and fish together
-- D152 Who eats whom _(refined by D157)_
+- D152 Who eats whom _(refined by D157 and D203)_
 - D158 The swamp, painted
 - D161 The map is the owner's paper and outline, over the whole screen
 - D165 The stew cooks, and the inn says good morning _(taken back by D172)_
@@ -589,9 +590,9 @@ Locations and spots, the map, events and their words, the town and its people, t
 - D192 An event's choice may roll a die _(refined by D195)_
 - D194 Hotspots: point and click inside a view _(refined by D196)_
 - D195 The owner's answers on 8.17's events and goblin gear _(refined by D196)_
-- D196 The owner's answers on 8.19
+- D196 The owner's answers on 8.19 _(refined by D204)_
 - D199 Chatter
-- D200 The junk collector
+- D200 The junk collector _(refined by D204)_
 - D201 Chatter that calls the player
 
 ## People: faces and names
@@ -628,7 +629,7 @@ How people look and what they are called: the parts and colours of a face, portr
 - D189 The creator, after the owner's first go on a phone
 - D190 Faces are drawn 1.25 times bigger
 - D191 Faces are shaded on the lower left
-- D200 The junk collector
+- D200 The junk collector _(refined by D204)_
 
 ## The page: layout, UI and text
 
@@ -717,12 +718,12 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D94 Second notes from the phone
 - D96 How classes, perks and abilities work _(refined by D106, D113 and D128; partly replaced by D120)_
 - D98 Icons are 32×32; fish lie tilted
-- D99 Dice rolled over the scene
+- D99 Dice rolled over the scene _(refined by D202)_
 - D101 Fish and spots from the owner's spawn table; fish prefer a time, a weather, a season and a bait _(refined by D102 and D103)_
-- D106 The last level 3 and 5 perks
+- D106 The last level 3 and 5 perks _(refined by D202)_
 - D107 The number a fish needed shows from level 1
 - D112 Junk and stuff
-- D114 Champions: class fish
+- D114 Champions: class fish _(refined by D203)_
 - D115 The pond trial is the reedy shore's scene, as a trial _(refined by D116 and D117)_
 - D117 The reedy shore painted
 - D119 Tooltips on hover; a fish's tooltip shows the fish
@@ -735,19 +736,19 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D135 The title's logo and a bare title screen
 - D138 Taste
 - D139 The fish under the surface, and Look Underwater _(refined by D153; partly replaced by D156)_
-- D140 Endangered fish and the Conservationist
+- D140 Endangered fish and the Conservationist _(refined by D203)_
 - D141 How fish fight on the line
 - D142 Event pictures are icons, in a round portrait
 - D143 The first load, and the light theme's tabletop
 - D144 Background: plain or pattern
 - D145 The dark theme's pattern is obsidian
-- D146 Weight from length
-- D148 Set your depth, with an adjustable line
+- D146 Weight from length _(refined by D203)_
+- D148 Set your depth, with an adjustable line _(refined by D203)_
 - D150 Plants and fish together
 - D151 Shoaling _(refined by D154)_
-- D152 Who eats whom _(refined by D157)_
+- D152 Who eats whom _(refined by D157 and D203)_
 - D156 The pool turns over, and a shadow is a fish to aim at _(refined by D157)_
-- D157 The simulation under the surface
+- D157 The simulation under the surface _(refined by D203)_
 - D159 A picture under the water per painted spot
 - D161 The map is the owner's paper and outline, over the whole screen
 - D162 On a phone, a tap on the scene closes an open pane first
@@ -764,8 +765,9 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D193 Goblin gear rolls as the line goes out _(refined by D195)_
 - D194 Hotspots: point and click inside a view _(refined by D196)_
 - D195 The owner's answers on 8.17's events and goblin gear _(refined by D196)_
-- D196 The owner's answers on 8.19
+- D196 The owner's answers on 8.19 _(refined by D204)_
 - D199 Chatter
+- D202 The owner's answers on REVIEW.md, first batch
 
 ## Tools, checks and publishing
 
@@ -811,19 +813,19 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D93 A wider scene on a phone
 - D94 Second notes from the phone
 - D96 How classes, perks and abilities work _(refined by D106, D113 and D128; partly replaced by D120)_
-- D99 Dice rolled over the scene
+- D99 Dice rolled over the scene _(refined by D202)_
 - D101 Fish and spots from the owner's spawn table; fish prefer a time, a weather, a season and a bait _(refined by D102 and D103)_
 - D102 Schools and big fish per spot _(refined by D154, D155 and D156)_
 - D104 Rift fish: the reverse of the grounded list _(refined by D106)_
-- D106 The last level 3 and 5 perks
+- D106 The last level 3 and 5 perks _(refined by D202)_
 - D112 Junk and stuff
-- D114 Champions: class fish
+- D114 Champions: class fish _(refined by D203)_
 - D117 The reedy shore painted
 - D119 Tooltips on hover; a fish's tooltip shows the fish
 - D120 The action bar is drawn on the scene, bottom left
 - D124 Placeholders are marked where they live
 - D125 White items are the middle tier of a non-fish
-- D128 Jump In becomes the dive _(refined by D130 and D139)_
+- D128 Jump In becomes the dive _(refined by D130, D139 and D202)_
 - D130 The owner's answers to the night's questions
 - D132 Alegreya Sans by default, Pixelify Sans as a setting
 - D138 Taste
@@ -831,7 +833,7 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D141 How fish fight on the line
 - D142 Event pictures are icons, in a round portrait
 - D144 Background: plain or pattern
-- D148 Set your depth, with an adjustable line
+- D148 Set your depth, with an adjustable line _(refined by D203)_
 - D151 Shoaling _(refined by D154)_
 - D159 A picture under the water per painted spot
 - D162 On a phone, a tap on the scene closes an open pane first

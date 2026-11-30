@@ -16,7 +16,7 @@ listed under the creative task that will replace it, so nothing is forgotten; a 
 new one.
 
 **Where things stand (2026-11-30):** Phases 1 to 7, 10 and 12 are done, and so are the testers' fixes (T.1–T.4);
-Phases 8, 9 and 11 have a few tasks each still open, listed below. Since Phase 12: the open water as the
+Phases 8, 9 and 11 have a few tasks each still open, listed below, and Phase 13 holds the owner's answers on REVIEW.md (D202), planned and not started. Since Phase 12: the open water as the
 default scene (D171), three skies on the art sheet only (the special sky, the blood moon, the green sun, D173–D175),
 the wind's direction (D176) and waves that follow it (D177); on 2026-11-23 the docs were put in order (D182–D185:
 `docs/sources.md`, the self-checking pointers, `docs/areas.md`, traps beside their code), and a code review of the whole codebase was fixed in four batches (history.md); then 8.13, faces and names from
@@ -51,7 +51,7 @@ ideas under [From our talks](#from-our-talks-not-yet-planned) are the owner's to
 | `R1.1`… `§C.1`… | Vision, requirements, catalogues | [docs/spec.md](docs/spec.md) |
 | `PORTING-NOTES §n` | What carries over from the prototype, and its lessons | [docs/PORTING-NOTES.md](docs/PORTING-NOTES.md) |
 | `0.1`…, `T.n` | Finished phases and tasks, task by task | [docs/history.md](docs/history.md) |
-| `Q-n`, `8.x`–`11.x` | Open questions, development still to do | here |
+| `Q-n`, `8.x`–`13.x` | Open questions, development still to do | here |
 | `CR-n` | Creative work: art, writing, sound | here, [Creative work](#creative-work) |
 | | The owner's loose ideas: events, people, the story | [docs/ideas.md](docs/ideas.md), [docs/ideas/items.md](docs/ideas/items.md) |
 | | Questions about the town, many still open | [docs/town-questions.md](docs/town-questions.md) |
@@ -275,6 +275,178 @@ Done: 11.1–11.9, 11.11–11.14 (D138–D141, D146–D157).
   spot's bites); a new bed of plants rolled now and then; seasons that turn gradually instead of in a step. The
   mechanics exist and are knobs in `content/rules/`; the numbers wait for the simulations.
 
+## Phase 13: The owner's answers on REVIEW.md
+
+The owner's notes in `docs/REVIEW.md`, settled on 2026-11-30 (D202; the fish pass, D203; the town and its events, D204); more batches may follow as the owner works
+through the rest. Each task stands alone, written for one agent at a time: **What** is to change, **Where** to start
+looking (not every file it will touch), **Done when** says how to tell. Any order; 13.7 takes this batch's dice items
+off 9.6. Each task ends with `npm test` and the checks it names passing, a line in history.md, and a REVIEW.md item for
+any call the agent makes that the owner didn't (D76).
+
+- [ ] **13.1** The event meter: a d4 per cast, +1 when the hook comes up empty (D202, refines R10.2).
+  - **What:** `afterCast` rolls `dice.roll4()` instead of `roll20()`; `METER_EMPTY_BONUS` 1. `METER_FIRES` stays 100
+    and the `eventMeterFill` game value still scales it.
+  - **Where:** `src/engine/events.js` (`afterCast`, its header comment's "a d20 per cast (+5…)"), `docs/spec.md`
+    R10.2, `docs/events.md` if it gives the meter's numbers, tests that count casts to an event.
+  - **Done when:** a test shows the meter fires after about 40 casts (36–46 at fill 100, no empty hooks); `npm run
+    sim` re-run and the events per cast written in history.md.
+- [ ] **13.2** Event text in the log, Baldur's Gate style (D202).
+  - **What:** every slide shown in the event pop-up writes its title (on the first slide) and text to the log, and the
+    chosen choice as "> {choice}", in a tone of its own (a new `tone` in `src/ui/log.js`, a colour token in
+    `styles.css` for both themes). The roll's lines (D192) already log; keep their order: slide, choice, roll,
+    gains. Placeholder marks (°, `?ph`) carry over. Not saved, like the rest of the log.
+  - **Where:** `src/main.js` (the event dialog, from about `const dialog = … $('event')`), `src/ui/log.js`,
+    `styles.css`.
+  - **Done when:** a verify check opens an event from the bench, picks a choice, and finds the slide's text and
+    "> choice" in the log; screenshots in both themes.
+- [ ] **13.3** The first weekday rolled, the weekday hidden (D202, refines R17.6).
+  - **What:** a new game rolls the first day's weekday: a d8 rerolled on 8, a new named die in `src/dice.js` in the
+    style of the others (D5), from its own `deriveSeed(seed, 'weekday')` drawn once and not kept, as the start day is
+    (`src/engine/state.js`, `startTime`), so no other draw shifts. Kept in the state as an optional offset (left out
+    = Monday, as now): no `SAVE_VERSION`, no migration. `clock()` adds it to `weekday`. The HUD's date drops the
+    weekday ("Spring 5"); the `weekday.*` strings stay, for later use.
+  - **Where:** `src/engine/time.js` (`weekday`, `WEEKDAYS`), `src/engine/state.js`, `src/dice.js`, `src/main.js`
+    (`hud.seasonDay`), `src/strings.js`; the Alchemist's `days` in `content/vendors/alchemist.json` read the weekday.
+  - **Done when:** tests show seeds giving different first weekdays, old saves still Monday, vendor hours following
+    the offset; the HUD shows no weekday.
+- [ ] **13.4** A class fish's log lines leave out its size (D202): "A Witch Northern pike rises to the surface."
+  - **What:** when the fish has a `champion`, the log's name skips the size band (`fishNameKeys`' band). Only the
+    log; the tooltip, the bucket and the journal keep the full name.
+  - **Where:** `src/engine/fish.js` (`fishNameKeys`), the log's fish names in `src/main.js` (`fishLink`).
+  - **Done when:** a unit test for the name with and without a class.
+- [ ] **13.5** A bent fish is like all others (D202, refines D106).
+  - **What:** Bend Reality still makes the fish bigger and rarer, but drops the mark: no `fish.bent` in its name, and
+    `sameFish` no longer compares `bent`, so it stacks with a plain twin. The log line `log.bent` no longer names it
+    "Bent" (e.g. "You bend reality around {fish}. It grows to {size} cm. +{xp} XP."). An old save's `bent: true` is
+    ignored; the field can stay on old fish. Retire the `fish.bent` string rather than leave it unused.
+  - **Where:** `src/engine/fish.js` (`fishNameKeys`, `sameFish`, `bendFish`), `src/strings.js`, tests on stacking.
+  - **Done when:** tests: a bent fish stacks with an identical plain one, and its name has no mark.
+- [ ] **13.6** The rift fish's line (D202): just "This fish is not from here.", straight after the catch line.
+  - **What:** `log.rift` becomes "This fish is not from here."; check the `rift` event comes right after the catch's
+    line in the log, and move it there if not.
+  - **Where:** `src/strings.js` (`log.rift`), the event order in `src/engine/game.js` and `logEvents` in `src/main.js`.
+  - **Done when:** a test or verify check sees the two lines in that order.
+- [ ] **13.7** The dice (D202, refines D99, D128). Takes this batch's items off 9.6.
+  - **What:** (a) **everything waits for the dice:** the bucket's count, the XP bar and anything else that changes at
+    the strike (a level-up too) change when the dice land, as the log already does; (b) **a natural 20 is gold on
+    the player's die** (`DICE_COLOURS.gold`, as the title's die, outlined to read on ivory) and **red on the
+    opposing die** (`crit`, the fish's teal die); (c) **in the dive, the player's dice under and the fish's over**,
+    as above water.
+  - **Where:** `src/main.js` (the trap at the top: what waits for the dice, `body[data-dice]`), `src/scene/dice.js`
+    (`DICE_COLOURS`, `drawDie`), the dive's dice (D128).
+  - **Done when:** verify checks that the bucket count and XP bar don't change until `data-dice` goes; screenshots of
+    a natural 20 on both dice and of the dive's dice.
+- [ ] **13.8** Reading windows (D202, refines D111): right-click to read.
+  - **What:** an item with `page` text (the lorebook's pages, `content/items/lorebook-page-*.json`) opens a reading
+    window on right-click, or a long press on a phone (as D163 equips), instead of showing its text in the tooltip.
+    Copy WoW's book frame (D29): a parchment page, the item's name as the title, a close button, page turns once a
+    text is longer than a page. The tooltip's hint reads "Right-click to read" / "Long press to read" by the pointer
+    last used, as D163's hints do. A placeholder look (flat colours), listed under the creative task for UI art.
+  - **Where:** the bags and their tooltips (`src/ui/`), `src/main.js`, `styles.css`, `src/strings.js`.
+  - **Done when:** verify opens a page from the bags by right-click and by a long press on the phone viewport,
+    screenshots in both themes; the tooltip no longer holds the text.
+- [ ] **13.9** A list of knobs (D202): `knobs.md` in `docs/`, generated.
+  - **What:** `npm run knobs` (a new `knobs.mjs` in `tools/`) writes every tunable number with its value, what it does (one line)
+    and where it lives: every key of `content/rules/*.json` (descriptions from their schema, or a line added there)
+    and the constants in `src/` marked as knobs (a tag in their doc comment, e.g. `@knob`; mark the obvious ones:
+    `METER_FIRES`, `ROLL_MS`, `WAVE_LEVELS`, `SKY_SIZE`…), grouped by area as `docs/areas.md` is. A test fails while
+    it is behind, as for `npm run areas` (D184).
+  - **Where:** `tools/areas.mjs` as the model, `test/docs.test.js`, `package.json`, CLAUDE.md's docs list and
+    commands, README.md.
+  - **Done when:** the file lists them all, the test catches a changed value, and CLAUDE.md says to mark a new knob.
+- [ ] **13.10** A UI style guide (D202): `ui.md` in `docs/`, a finding first.
+  - **What:** written from what exists: the colour tokens in `styles.css` per theme (rarity, good and bad, muted,
+    tooltips, panels), fonts and sizes, whole-pixel rules (D10), and the WoW patterns copied so far (D29: tooltips,
+    the flyout D164, hints D163, the chat-frame log), with the decisions behind each; questions for the owner at its
+    end. No code changes.
+  - **Where:** `styles.css`, `docs/decisions.md`, `docs/art.md` (the scene's style, which this mirrors for the UI).
+  - **Done when:** written, listed in CLAUDE.md's docs list and the area index (`tools/areas.mjs`).
+- [ ] **13.11** The marbled lungfish borrows the European eel's weight numbers (D203, refines D146).
+  - **What:** its `lengthWeight` takes _Anguilla anguilla_'s `a` and `b` (as `content/fish/electric-eel.json` does),
+    `from` saying so; about 20 kg at 2 m instead of 52.
+  - **Where:** `content/fish/marbled-lungfish.json`, then `npm run content`; `docs/sources.md` ("Weight from length").
+  - **Done when:** `npm test` passes and sources.md no longer calls it heavy.
+- [ ] **13.12** The scholar as a guest at the inn (D203, refines D111).
+  - **What:** once the player holds a lorebook page, the scholar sits at the inn's round table: a hotspot to tap and
+    talk to (as the innkeeper is, D194), his face from `content/people/`, with chatter in `content/chatter/` whose
+    call ("Those pages... may I?") is quieted by a tap (D201), and a life line or two. Tapping opens the hand-in
+    (the event's slides as now: all three pages for 100 XP and ten worms, or "not yet"). He leaves after the
+    hand-in. The shore pop-up goes: `content/events/the-scholar.md` stops being a meter or `needs` event (retire it
+    and write a new one if the trigger can't change in place, D44). Placeholder words (CR-13).
+  - **Where:** `content/events/the-scholar.md`, the inn's hotspots (`src/engine/hotspots.js`, the inn's view),
+    `content/chatter/`, `docs/events.md` for the trigger words.
+  - **Done when:** tests: holding a page puts him at the table, the hand-in clears him; a verify check taps him in
+    the inn; no pop-up on the shore.
+- [ ] **13.13** Plain fish in the bucket (D203, refines D146, D114).
+  - **What:** `sameFish` ignores `condition`, so same species, subname, length and band share a slot; the slot keeps
+    the first fish's condition (records are taken at the catch, so nothing is lost). A caught class fish goes into
+    the bucket without its `champion` (its class leaves its name and it stacks with plain twins); the journal's
+    class tally (`book.champions`) still counts it. Lines before and at the catch still name its class.
+  - **Where:** `src/engine/fish.js` (`sameFish`), `src/engine/game.js` (the catch, `catchFish`, the champion branch).
+    Goes with 13.5 (bent fish), which touches the same function.
+  - **Done when:** tests: two fish of different condition stack; a caught Witch pike stacks with a plain pike of the
+    same size and the class tally still goes up.
+- [ ] **13.14** The aquarium: hiding by the actual fish, and live food (D203, refines D152).
+  - **What:** a fish hides from a predator only if it is under half that predator's actual length (the meal rule),
+    not by the species' middle lengths. Feeding takes, in order: a live bait from the bags (worms, maggots,
+    crayfish, shrimp, live frog, small fish), else the smallest bucket fish the predator could eat; with neither,
+    Feed is refused with a line saying what it needs. Nothing in the tank is protected from being eaten.
+  - **Where:** `src/scene/swim.js` (the hiding check, `hideRatio`), `content/rules/tank.json`, the tank's feeding in
+    `src/engine/` and its button in `src/main.js`, the bait items in `content/items/` (mark them live, e.g.
+    `"live": true` in the schema).
+  - **Done when:** tests for the food order and the refusal; a verify check feeds a tank with a predator.
+- [ ] **13.15** The Conservationist counts each fish once (D203, refines D140).
+  - **What:** a fish let go marks itself (e.g. `released: true` on the fish in the pool); letting it go again adds
+    nothing to the count or the 10th/20th hints. Both ways of letting go (the fish's options and the full bucket).
+  - **Where:** the release in `src/engine/game.js`, the pool (`src/engine/pool.js`).
+  - **Done when:** a test catches, lets go, Recalls and lets go the same fish, counting one.
+- [ ] **13.16** Retire the old school lists (D203, refines D154).
+  - **What:** the school features get `"retired": true` (ids stay, D44); `schools` in `content/rules/spawning.json`
+    and its schema go; the dev bench stops offering them. Check nothing in play reads them first.
+  - **Where:** `content/features/*-school.json`, `content/rules/spawning.json`,
+    `src/dev.js`, `npm run content`.
+  - **Done when:** `npm test` and `npm run verify` pass; the bench lists no schools.
+- [ ] **13.17** "Any depth" on the adjustable line (D203, refines D148).
+  - **What:** a fifth choice in the line's window, back to every depth alike; the action bar shows a dash, as when
+    unset.
+  - **Where:** the line's window and button in `src/main.js` / `src/ui/`, the depth in the engine.
+  - **Done when:** a test sets a depth and clears it; a verify screenshot of the window.
+- [ ] **13.18** Predators may eat any pool fish (D203, refines D157).
+  - **What:** the pool's predators no longer skip fish that got away or were let go; the "known" fish can be eaten
+    like the rest.
+  - **Where:** the pool's turn in `src/engine/pool.js` (`eat`).
+  - **Done when:** a test sees a met fish eaten.
+- [ ] **13.19** The Guild's man leaves without a word (D204, refines D198).
+  - **What:** `guild-man-gone` and `guild-man-leaves` show nothing: their effects (`clear: guild-wait`, and
+    `timer: guild-call d6 days` or `next half-year`) happen silently once `guild-wait` runs out, counted from then
+    rather than from the next arrival at the square. Either the engine runs a pop-up-less event (a front-matter word
+    such as `silent: true`, written up in `docs/events.md`), or the engine clears the wait itself; pick the smaller.
+    His first coming stays a pop-up.
+  - **Where:** `content/events/guild-man-gone.md`, `content/events/guild-man-leaves.md`, `src/engine/events.js`,
+    `tools/event-text.mjs` if a word is added.
+  - **Done when:** tests: he is gone and his return timer set with no event shown, whether or not the player comes by.
+- [ ] **13.20** The room is always the player's (D204, refines D197).
+  - **What:** the inn's stairs always go up to the room; the room is known from the start of a town visit, not from
+    the innkeeper's first talk. `content/events/inn-stairs.md` is retired (D44) and the stairs hotspot loses its
+    `otherwise`. The innkeeper's `learn: spot town room` lines stay harmless or go.
+  - **Where:** `content/locations/town.json` (the `stairs` hotspot), `content/events/inn-stairs.md`,
+    `content/events/innkeeper-first.md`, what learns the town's spots when the town opens.
+  - **Done when:** a test or verify check climbs the stairs before talking to the innkeeper.
+- [ ] **13.21** No log line when a place hides (D204, refines D196).
+  - **What:** the player is still sent back (to the square, or where a new game starts), silently; `log.place-hid`
+    goes from `src/strings.js` and from where it is logged.
+  - **Where:** `src/strings.js`, `src/main.js` (`logEvents`), the engine's event for it.
+  - **Done when:** `npm test` passes and the string is gone.
+- [ ] **13.22** The junk collector: random tales, and empty bags (D204, refines D200).
+  - **What:** each trade tells a tale she hasn't told yet, picked at random from the events stream (D4), not in
+    order; once all ten are told, "I've told you all I know" (placeholder). With no junk in the bags she only says
+    she wants junk: no trade choice, no tale; she still sets her 4d10 + 10 days away. Likely needs a small event
+    word or two: a requirement for having junk (e.g. `needs: junk`) and a way to pick an untold line at random (e.g.
+    a flag per tale and a roll among those not set); write them up in `docs/events.md`.
+  - **Where:** `content/events/junk-collector.md`, `tools/event-text.mjs`, `src/engine/events.js`, `docs/events.md`.
+  - **Done when:** tests: ten trades tell ten different tales, the eleventh says she's told all; with no junk there
+    is no trade and no tale, and her timer is set.
+
 ## From our talks, not yet planned
 
 Ideas the owner and Claude have talked over, written down so they have a place, but not yet a task or an order. A
@@ -317,6 +489,9 @@ Wildlands), simulated as the pools are, their doings reaching the town and the l
 
 **The story's things** (`docs/ideas.md`, "The story"): elven treasure and ruins under the water, dragon things of fire
 and of water, the water that once stopped dragonfire. Items, spots and events; writing under CR-10.
+
+**A treasure pass** (the owner, 2026-11-30): once the town is fuller, go through where every piece of gear comes
+from (treasure, vendors, rewards); the adjustable line stays in the common treasure until then.
 
 **Items** (`docs/ideas/items.md`): twenty picked from a hundred, among them the Lucky d20 bobber, the Fish-scale
 compass, Polarised spectacles, the Trophy plaque in the room, the Stopped pocket watch and the Last Bobber. Each
@@ -429,7 +604,8 @@ placeholder, it's added here.
 - [ ] **CR-2** Weather and life on the painted spots (D100; the art half of 8.11): clouds per weather, rain, wind,
   light, moving plants and water. The clouds are in as code (D170), from Wikimedia Commons references (contact sheets
   in `docs/design/commons/`, local only; the files used are in `docs/sources.md`); the owner's own sky photos would go in
-  beside them, as references only.
+  beside them, as references only; most wanted: towering cumulus seen side on, whole, from a distance (the
+  towers were drawn without a good reference).
   *Placeholders still here:* every cloud pattern, the table and the palettes in `content/rules/sky.json` (marked
   `placeholder`) are Claude's first go; the still water mirrors the live sky only faintly over its photo's baked
   sky (`mirrorSky`), not as a true reflection; the clouds' tints at dusk and night (`CLOUD_TINT`); the sky's
