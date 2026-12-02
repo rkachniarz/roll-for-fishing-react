@@ -315,18 +315,20 @@ any call the agent makes that the owner didn't (D76).
     (`hud.seasonDay`), `src/strings.js`; the Alchemist's `days` in `content/vendors/alchemist.json` read the weekday.
   - **Done when:** tests show seeds giving different first weekdays, old saves still Monday, vendor hours following
     the offset; the HUD shows no weekday.
-- [ ] **13.4** A class fish's log lines leave out its size (D202): "A Witch Northern pike rises to the surface."
+- [x] **13.4** A class fish's log lines leave out its size (D202): "A Witch Northern pike rises to the surface."
   - **What:** when the fish has a `champion`, the log's name skips the size band (`fishNameKeys`' band). Only the
     log; the tooltip, the bucket and the journal keep the full name.
   - **Where:** `src/engine/fish.js` (`fishNameKeys`), the log's fish names in `src/main.js` (`fishLink`).
   - **Done when:** a unit test for the name with and without a class.
-- [ ] **13.5** A bent fish is like all others (D202, refines D106).
+  *Built 2026-12-02 (history.md): `fishNameKeys(fish, { log: true })`, and `link()` takes the log's name.*
+- [x] **13.5** A bent fish is like all others (D202, refines D106).
   - **What:** Bend Reality still makes the fish bigger and rarer, but drops the mark: no `fish.bent` in its name, and
     `sameFish` no longer compares `bent`, so it stacks with a plain twin. The log line `log.bent` no longer names it
     "Bent" (e.g. "You bend reality around {fish}. It grows to {size} cm. +{xp} XP."). An old save's `bent: true` is
     ignored; the field can stay on old fish. Retire the `fish.bent` string rather than leave it unused.
   - **Where:** `src/engine/fish.js` (`fishNameKeys`, `sameFish`, `bendFish`), `src/strings.js`, tests on stacking.
   - **Done when:** tests: a bent fish stacks with an identical plain one, and its name has no mark.
+  *Built 2026-12-02 (history.md): `bendFish` sets no mark; the `fish.bent` string removed.*
 - [ ] **13.6** The rift fish's line (D202): just "This fish is not from here.", straight after the catch line.
   - **What:** `log.rift` becomes "This fish is not from here."; check the `rift` event comes right after the catch's
     line in the log, and move it there if not.
@@ -383,7 +385,7 @@ any call the agent makes that the owner didn't (D76).
     `content/chatter/`, `docs/events.md` for the trigger words.
   - **Done when:** tests: holding a page puts him at the table, the hand-in clears him; a verify check taps him in
     the inn; no pop-up on the shore.
-- [ ] **13.13** Plain fish in the bucket (D203, refines D146, D114).
+- [x] **13.13** Plain fish in the bucket (D203, refines D146, D114).
   - **What:** `sameFish` ignores `condition`, so same species, subname, length and band share a slot; the slot keeps
     the first fish's condition (records are taken at the catch, so nothing is lost). A caught class fish goes into
     the bucket without its `champion` (its class leaves its name and it stacks with plain twins); the journal's
@@ -392,6 +394,8 @@ any call the agent makes that the owner didn't (D76).
     Goes with 13.5 (bent fish), which touches the same function.
   - **Done when:** tests: two fish of different condition stack; a caught Witch pike stacks with a plain pike of the
     same size and the class tally still goes up.
+  *Built 2026-12-02 (history.md): the class is stripped in `catchFish` and `light`; `sameFish` still compares it, for
+  old saves' class fish (REVIEW.md asks).*
 - [ ] **13.14** The aquarium: hiding by the actual fish, and live food (D203, refines D152).
   - **What:** a fish hides from a predator only if it is under half that predator's actual length (the meal rule),
     not by the species' middle lengths. Feeding takes, in order: a live bait from the bags (worms, maggots,

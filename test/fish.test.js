@@ -7,7 +7,7 @@ import { createRng, deriveSeed } from '../src/rng.js';
 import { diceFor } from '../src/dice.js';
 import { applyValue, deriveValues } from '../src/engine/values.js';
 import { locationTable, pick, preferenceFactor, preferencesMet, weatherWords } from '../src/engine/tables.js';
-import { fishNameKeys, fishRarity, rollFish, sameFish, sizeBands } from '../src/engine/fish.js';
+import { bendFish, fishNameKeys, fishRarity, rollFish, sameFish, sizeBands } from '../src/engine/fish.js';
 import { weatherAt } from '../src/engine/weather.js';
 import { content } from '../src/generated/content.js';
 import { t } from '../src/strings.js';
@@ -151,6 +151,31 @@ test('a fish has a name: band, subname, species', () => {
   assert.equal(fishNameKeys({ ...f, species: 'roach', subname: 2 }).map(t).join(' '), 'Gigantic Roach', "an old save's subname the Roach no longer has (D101)");
   assert.ok(sameFish(f, { ...f }));
   assert.ok(!sameFish(f, { ...f, size: 121 }));
+});
+
+test("a class fish's log name leaves out its size; elsewhere it is whole (D202)", () => {
+  const f = { species: 'northern-pike', subname: -1, band: 3, size: 100, difficulty: 6, xp: 12, rarity: 'rare' };
+  const witch = { ...f, champion: 'witch' };
+  assert.equal(fishNameKeys(witch, { log: true }).map(t).join(' '), 'Witch Northern pike');
+  assert.equal(fishNameKeys(witch).map(t).join(' '), 'Witch Large Northern pike', 'the tooltip, bucket and journal keep it');
+  assert.equal(fishNameKeys(f, { log: true }).map(t).join(' '), 'Large Northern pike', 'a plain fish keeps its size in the log');
+});
+
+test('fish of a different condition stack: the slot keeps the first (D203)', () => {
+  const f = { species: 'roach', subname: -1, band: 2, size: 20, difficulty: 2, xp: 2, rarity: 'common', condition: 0.95 };
+  assert.ok(sameFish(f, { ...f, condition: 1.08 }));
+  assert.ok(sameFish(f, { ...f, condition: undefined }), 'one from before conditions, at 1');
+});
+
+test('a bent fish has no mark, and stacks with an identical plain one (D202)', () => {
+  const f = { species: 'northern-pike', subname: -1, band: 2, size: 80, difficulty: 5, xp: 5, rarity: 'uncommon' };
+  const bent = bendFish(f, dice(4, 'abilities'));
+  assert.equal(bent.band, 3);
+  assert.equal(bent.bent, undefined);
+  assert.equal(fishNameKeys(bent).map(t).join(' '), 'Large Northern pike', 'no "Bent" in its name');
+  const { bent: _, ...plainTwin } = { ...bent };
+  assert.ok(sameFish(bent, plainTwin));
+  assert.ok(sameFish({ ...plainTwin, bent: true }, plainTwin), "an old save's bent: true is ignored");
 });
 
 test('the same seed rolls the same fish', () => {

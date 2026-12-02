@@ -78,9 +78,24 @@ test('a cast by a champion hooks it; caught, it goes into the bucket, off the wa
   const done = strikeOn(out.state, out.cast);
   assert.ok(done.events.some((e) => e.type === 'champion-caught'));
   assert.deepEqual(championsHere(done.state), [], 'gone from the water');
-  assert.equal(done.state.bucket[0].fish.champion, 'cleric', 'its class kept in the bucket');
+  assert.equal(done.state.bucket[0].fish.champion, undefined, 'into the bucket without its class (D203)');
+  assert.ok(done.events.some((e) => e.type === 'caught' && e.fish.champion === 'cleric'), 'the catch line still names it');
   assert.equal(done.state.book.champions?.cleric, 1, 'marked in the book');
   assert.equal(valuesFor(done.state).flat.fishResistance, 0, 'its effect is gone');
+});
+
+test('a caught Witch pike stacks with a plain pike of the same size, and the class tally goes up (D203)', () => {
+  const start = withChampion(game(60), 'witch', { spell: 'darkness', spellLeft: 15 });
+  const witch = championsHere(start)[0].fish;
+  // A plain twin, of another condition (D203: condition doesn't split a stack).
+  const { champion, ...twin } = { ...witch, xp: witch.xp / 2, condition: 0.93 };
+  const before = { ...start, bucket: [{ fish: twin, count: 1 }], pendingCatch: null, book: { ...start.book, champions: { witch: 2 } } };
+  const out = castLine(before, 0, { landing: AT });
+  const done = strikeOn(out.state, out.cast);
+  assert.ok(done.events.some((e) => e.type === 'champion-caught'));
+  assert.deepEqual(done.state.bucket.map((b) => b.count), [2], 'one slot, two fish');
+  assert.equal(done.state.bucket[0].fish.condition, 0.93, "the slot keeps the first fish's condition");
+  assert.equal(done.state.book.champions?.witch, 3, 'the class tally still counts it');
 });
 
 test("one that gets away stays where it is, and isn't in the pool", () => {

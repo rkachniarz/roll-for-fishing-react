@@ -11,7 +11,7 @@
 //
 // Trap: A fish's weight is worked out, never stored (D146): `fishWeight` from its species'
 // `lengthWeight` and its own `condition`, rolled from the `condition` stream wherever a fish is
-// rolled. Two fish of a different condition don't stack (`sameFish`).
+// rolled. Two fish of a different condition still stack (D203): the slot keeps the first one's.
 //
 // Trap: The fish schema requires only id, name, size, difficulty and rarity, and the code falls
 // back quietly when `swim`, `fights`, `taste` or `lengthWeight` is missing: a new fish wants them
@@ -37,9 +37,11 @@ const EPIC = RARITIES.indexOf('epic');
  * @property {number} difficulty
  * @property {number} xp
  * @property {string} rarity
- * @property {boolean} [bent]  Made bigger and rarer by Bend Reality (D106); never stacks with a plain twin.
+ * @property {boolean} [bent]  Only on fish from an older save: Bend Reality marked them (D106). No longer set,
+ *   named or compared (D202).
  * @property {boolean} [greedy]  Only on the fish in a log line: it had something caught on it (D106).
- * @property {string} [champion]  A class fish's class (D114), kept in the bucket; it goes when the fish is let go.
+ * @property {string} [champion]  A class fish's class (D114), on it until it is caught: it goes into the bucket
+ *   without it (D203). An older save's bucket may still hold one.
  * @property {number} [condition]  How fat or thin it is against its species' length-weight formula, 0.9 to 1.1
  *   (D146): its weight is that formula times this. Left out, 1.
  */
@@ -124,7 +126,7 @@ function sizeIn(species, band, dice) {
 /**
  * Bend Reality (D106): the fish one size band up, a new size in it, harder and
  * worth more for the band, and one rarity up (Epic at most, D49). A fish in
- * the top band keeps its size.
+ * the top band keeps its size. Unmarked: a bent fish is like all others (D202).
  * @param {FishInstance} fish
  * @param {Dice} dice  The `abilities` stream.
  * @returns {FishInstance}
@@ -136,7 +138,7 @@ export function bendFish(fish, dice) {
   const harder = bands[band].difficulty - bands[fish.band].difficulty;
   const i = RARITIES.indexOf(fish.rarity);
   const rarity = RARITIES[Math.max(i, Math.min(i + 1, EPIC))];
-  return { ...fish, band, size, difficulty: fish.difficulty + harder, xp: Math.max(fish.xp + harder, 1), rarity, bent: true };
+  return { ...fish, band, size, difficulty: fish.difficulty + harder, xp: Math.max(fish.xp + harder, 1), rarity };
 }
 
 /**
@@ -155,25 +157,28 @@ export function fishRarity(species, shift) {
  * The string keys that make up the fish's name: band, subname, species
  * ("Gigantic" "Northern pike"). A plain band, Medium, has no word (D85). A
  * subname the species no longer has is left out: a roach from an old save
- * (D101).
+ * (D101). In the log a class fish's size is left out, its class says enough
+ * ("Witch Northern pike", D202); the tooltip, bucket and journal keep it.
  * @param {FishInstance} fish
+ * @param {{ log?: boolean }} [options]  For a log line.
  */
-export function fishNameKeys(fish) {
+export function fishNameKeys(fish, { log = false } = {}) {
   const s = content.fish[fish.species];
   const band = sizeBands()[fish.band];
   const subname = s.subnames?.[fish.subname];
   return [
     ...(fish.greedy ? ['fish.greedy'] : []),
-    ...(fish.bent ? ['fish.bent'] : []),
     ...(fish.champion ? [content.rules.champions.classes.find((/** @type {{ id: string }} */ c) => c.id === fish.champion)?.name ?? 'fish.champion'] : []),
-    ...(band.plain ? [] : [band.name]),
+    ...(band.plain || (log && fish.champion) ? [] : [band.name]),
     ...(subname ? [subname] : []),
     s.name,
   ];
 }
 
 /**
- * Two fish stack in the bucket only if they are identical twins (D50).
+ * Two fish stack in the bucket only if they are identical twins (D50): species, subname, length and band.
+ * Not their condition (D203: the slot keeps the first fish's; records are taken at the catch) nor Bend
+ * Reality's old mark (D202). The class still counts, for an older save's class fish in the bucket.
  * @param {FishInstance} a
  * @param {FishInstance} b
  */
@@ -183,8 +188,6 @@ export function sameFish(a, b) {
     a.subname === b.subname &&
     a.size === b.size &&
     a.band === b.band &&
-    Boolean(a.bent) === Boolean(b.bent) &&
-    a.champion === b.champion &&
-    (a.condition ?? 1) === (b.condition ?? 1)
+    a.champion === b.champion
   );
 }

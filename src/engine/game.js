@@ -1035,7 +1035,8 @@ function resolveCast(state, cast) {
 function light(state, what, fish, events) {
   for (const [id, by] of Object.entries(LIGHTS)) {
     if (by !== what || !Object.values(state.character.perks).includes(id)) continue;
-    const { tries, ...instance } = fish;
+    // As it went into the bucket: a class fish without its class (D203), so the ability finds its slot.
+    const { tries, champion, ...instance } = fish;
     state.lit[id] = { fish: instance };
     if (abilityStatus(state, id).usable) events.push({ type: 'lit', perk: id });
     else delete state.lit[id];
@@ -1173,7 +1174,8 @@ export function useAbility(state, id, extra = []) {
  * @param {number} bucketSize
  */
 export function catchFish(state, fish, bucketSize) {
-  const { tries, wild, looks, since, stays, x, y, of, n, plain, ...instance } = fish;
+  // A class fish goes in without its class, a fish like its plain twins (D203); the book's tally counts it.
+  const { tries, wild, looks, since, stays, x, y, of, n, plain, champion, ...instance } = fish;
   // Caught either way: the book and the XP count it. A full bucket holds it
   // back until the player lets one go (D59).
   if (fishInBucket(state) >= bucketSize) state.pendingCatch = instance;

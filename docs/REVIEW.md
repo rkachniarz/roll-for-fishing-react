@@ -45,6 +45,10 @@ or say what's off. The art sheet shows them all (the open water's Weather and Wi
 Claude's guesses that no one has watched in play. Delete a line once it looks right, or say what's off. The aquarium,
 the dive and Look Underwater show most of them.
 
+- **A class fish already in an old save's bucket** keeps its class and stacks only with others of the same class;
+  only fish caught from now on go in plain (13.13, D203). Strip the class from old saves too?
+- **Bend Reality's log line names the fish as it was** ("You bend reality around [Medium Northern pike]. It grows to
+  95 cm."), so the new band shows only in its tooltip and the bucket. Name the new one instead?
 - **A predator's strike under the water:** its shadow swims to where the prey was, three rings and a little foam.
   Big enough to notice?
 - **The deep water shows few shadows,** since its fish swim low (bottom swimmers show 15% of the time).

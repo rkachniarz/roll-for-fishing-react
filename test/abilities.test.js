@@ -308,11 +308,12 @@ test('Bend Reality lights up after a catch and makes the fish bigger and rarer',
     const fish = /** @type {import('../src/engine/fish.js').FishInstance} */ (s.lit['bend-reality'].fish);
     const used = useAbility(s, 'bend-reality');
     const bent = used.events.find((e) => e.type === 'bent')?.fish;
-    assert.ok(bent?.bent);
+    assert.ok(bent);
+    assert.equal(bent.bent, undefined, 'unmarked (D202)');
     assert.equal(bent.band, Math.min(fish.band + 1, content.rules['size-bands'].bands.length - 1));
     assert.ok(bent.size >= fish.size);
     assert.equal(RARITIES.indexOf(bent.rarity), Math.min(RARITIES.indexOf(fish.rarity) + 1, 4));
-    assert.ok(used.state.bucket.some((b) => b.fish.bent), 'in the bucket, bent');
+    assert.ok(used.state.bucket.some((b) => b.fish.band === bent.band && b.fish.size === bent.size), 'in the bucket, bigger');
     assert.equal(used.state.character.xp - s.character.xp, bent.xp - fish.xp);
     assert.deepEqual(used.state.cooldowns['bend-reality'], { casts: 10, pending: true });
     // The book holds the bent fish: a record is the whole catch, here and now.

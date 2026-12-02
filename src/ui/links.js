@@ -51,6 +51,8 @@ export function tasteLines(species) {
 
 /** @param {FishInstance} fish */
 export const fishName = (fish) => fishNameKeys(fish).map((k) => t(k)).join(' ');
+/** A fish's name in the log: a class fish without its size (D202). @param {FishInstance} fish */
+export const logFishName = (fish) => fishNameKeys(fish, { log: true }).map((k) => t(k)).join(' ');
 /** @param {string} id */
 export const itemName = (id) => t(content.items[id].name);
 /**
@@ -146,13 +148,14 @@ function rolledLines(item) {
 /**
  * A link to a thing: "[Large Roach]" in its rarity colour.
  * @param {Thing} thing
+ * @param {string} [name]  What the brackets say, if not the tooltip's title: a class fish in the log (D202).
  */
-export function link(thing) {
+export function link(thing, name) {
   const tip = tipFor(thing);
   const b = document.createElement('button');
   b.type = 'button';
   b.className = 'link';
-  b.textContent = `[${tip.title}]`;
+  b.textContent = `[${name ?? tip.title}]`;
   b.style.color = tip.colour ?? '';
   bindTip(b, tip);
   return b;

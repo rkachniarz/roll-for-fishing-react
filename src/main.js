@@ -64,7 +64,7 @@ import { createBench } from './dev.js';
 import { createBuffBar } from './ui/buffbar.js';
 import { flyIcon } from './ui/flight.js';
 import { createLog } from './ui/log.js';
-import { bagTab, fishName, hoursText, link, rarityColour, showStatusWhen, showTasteWhen, weightText } from './ui/links.js';
+import { bagTab, fishName, hoursText, link, logFishName, rarityColour, showStatusWhen, showTasteWhen, weightText } from './ui/links.js';
 import { fishWeight } from './engine/fish.js';
 import { createMap } from './ui/map.js';
 import { bagPane, bucketPane, journalPane, menuPane, playerPane, settingsPane, shopPane, slotFlyout } from './ui/panels.js';
@@ -935,8 +935,11 @@ function shownBuffs() {
 
 // ---------- The log (R16.5) ----------
 
-/** @param {import('./engine/fish.js').FishInstance} fish */
-const fishLink = (fish) => link({ kind: 'fish', fish });
+/**
+ * A fish in a log line: a class fish's size left out of the name (D202), its tooltip whole.
+ * @param {import('./engine/fish.js').FishInstance} fish
+ */
+const fishLink = (fish) => link({ kind: 'fish', fish }, logFishName(fish));
 /** @param {string} id */
 const itemLink = (id) => link({ kind: 'item', id });
 
@@ -990,7 +993,7 @@ function describeEvent(e) {
     case 'kept':
       return tParts('log.kept', { item: itemLink(e.item) });
     case 'bent':
-      return tParts('log.bent', { fish: fishLink(e.from), bent: fishLink(e.fish), size: e.fish.size, xp: e.xp });
+      return tParts('log.bent', { fish: fishLink(e.from), size: e.fish.size, xp: e.xp });
     case 'bait-saved':
       return tParts('log.bait-saved', { bait: itemLink(e.bait) });
     case 'bait-eaten':

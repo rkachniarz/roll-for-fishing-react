@@ -937,3 +937,19 @@ sheet throws to try C6 on.
 - **D6** `.gitattributes` keeps text files LF, so `docs/areas.md` isn't "behind" under `core.autocrlf=true`.
 - **D7** "drops CR-3 and CR-4" now counts both as dropped.
 - **D8** "CLAUDE.md names every doc" matches whole paths, so `art/README.md` no longer passes for `README.md`.
+
+## Phase 13: The owner's answers on REVIEW.md (in progress)
+
+- **13.5** A bent fish is like all others (2026-12-02, D202): `bendFish` no longer marks it, `fishNameKeys` has no
+  "Bent" and `sameFish` no longer compares `bent`, so it stacks with a plain twin; an old save's `bent: true` is
+  ignored. `log.bent` reads "You bend reality around {fish}. It grows to {size} cm. +{xp} XP."; the `fish.bent`
+  string is gone. Tests in `test/fish.test.js` and `test/abilities.test.js`.
+- **13.13** Plain fish in the bucket (2026-12-02, D203): `sameFish` ignores `condition` (the slot keeps the first
+  fish's), and `catchFish` puts a class fish into the bucket without its `champion`, as does the fish an ability
+  lights on (`light`), so Bend Reality and Gut find its slot. The catch's lines still name its class, and
+  `book.champions` still counts it. `sameFish` still compares the class, for an old save's class fish. Tests in
+  `test/fish.test.js` and `test/champions.test.js` (a Witch pike stacking with a plain one of another condition).
+- **13.4** A class fish's log lines leave out its size (2026-12-02, D202): `fishNameKeys(fish, { log: true })`
+  skips the band when the fish has a class; `fishLink` in `src/main.js` names it so through `logFishName` and a
+  new optional name for `link()`, while its tooltip, the bucket and the journal keep the full name. A unit test in
+  `test/fish.test.js`.

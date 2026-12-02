@@ -130,7 +130,7 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 - `src/engine/cast.js`: `tickCast` checks for a late strike straight after the bite starts, in the same tick.
 - `src/engine/features.js`: A big fish is a pool fish marked `of` its feature's `born` (D156), brought in by `bringFeature` and taken out by `partFish` when the feature goes or the player travels; the pool's turns, its room and a random bite leave it alone.
 - `src/engine/features.js`: "Predator" means two things: a surface feature's predator prefers predator bait (D102); the tank and hiding use the fish's `predator` mark (D152).
-- `src/engine/fish.js`: A fish's weight is worked out, never stored (D146): `fishWeight` from its species' `lengthWeight` and its own `condition`, rolled from the `condition` stream wherever a fish is rolled. Two fish of a different condition don't stack (`sameFish`).
+- `src/engine/fish.js`: A fish's weight is worked out, never stored (D146): `fishWeight` from its species' `lengthWeight` and its own `condition`, rolled from the `condition` stream wherever a fish is rolled. Two fish of a different condition still stack (D203): the slot keeps the first one's.
 - `src/engine/fish.js`: The fish schema requires only id, name, size, difficulty and rarity, and the code falls back quietly when `swim`, `fights`, `taste` or `lengthWeight` is missing: a new fish wants them all.
 - `src/engine/game.js`: Every item that comes to the player goes through `receive()` (D106).
 - `src/engine/game.js`: `strikeLine` may return a cast in phase `fight` instead of `done` (D141); the next strike, at or after `fightAt`, answers it.
@@ -198,6 +198,8 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 - D171 The open water is the default scene, for testing the sky in each spot's facing
 - D193 Goblin gear rolls as the line goes out _(refined by D195)_
 - D196 The owner's answers on 8.19 _(refined by D204)_
+- D202 The owner's answers on REVIEW.md, first batch
+- D203 The owner's answers on REVIEW.md: the fish pass
 
 ## Life under the surface
 
