@@ -938,7 +938,11 @@ sheet throws to try C6 on.
 - **D7** "drops CR-3 and CR-4" now counts both as dropped.
 - **D8** "CLAUDE.md names every doc" matches whole paths, so `art/README.md` no longer passes for `README.md`.
 
-## Phase 13: The owner's answers on REVIEW.md (in progress)
+## Phase 13: The owner's answers on REVIEW.md (2026-12-02)
+
+The owner's notes on `docs/REVIEW.md` (D202, the fish pass D203, the town and its events D204), tasks 13.1–13.23, built
+in batches on 2026-12-02. Listed in the order they landed; the owner's questions that came out of it are in
+`docs/REVIEW.md` and `docs/ui.md`.
 
 - **13.5** A bent fish is like all others (2026-12-02, D202): `bendFish` no longer marks it, `fishNameKeys` has no
   "Bent" and `sameFish` no longer compares `bent`, so it stacks with a plain twin; an old save's `bent: true` is
