@@ -461,7 +461,7 @@ any call the agent makes that the owner didn't (D76).
   - **Where:** `src/strings.js`, `src/main.js` (`logEvents`), the engine's event for it.
   - **Done when:** `npm test` passes and the string is gone.
   *Built 2026-12-02 (history.md): the event stays, unlogged; `log.place-hid` removed.*
-- [ ] **13.22** The junk collector: random tales, and empty bags (D204, refines D200).
+- [x] **13.22** The junk collector: random tales, and empty bags (D204, refines D200).
   - **What:** each trade tells a tale she hasn't told yet, picked at random from the events stream (D4), not in
     order; once all ten are told, "I've told you all I know" (placeholder). With no junk in the bags she only says
     she wants junk: no trade choice, no tale; she still sets her 4d10 + 10 days away. Likely needs a small event
@@ -470,6 +470,7 @@ any call the agent makes that the owner didn't (D76).
   - **Where:** `content/events/junk-collector.md`, `tools/event-text.mjs`, `src/engine/events.js`, `docs/events.md`.
   - **Done when:** tests: ten trades tell ten different tales, the eleventh says she's told all; with no junk there
     is no trade and no tale, and her timer is set.
+  *Built 2026-12-02 (history.md): new words `needs: junk` / `no-junk` and `pick:`; save version 32.*
 
 ## From our talks, not yet planned
 
@@ -721,9 +722,9 @@ placeholder, it's added here.
   innkeeper's first words are the owner's, edited.* *From 8.23: the chatter's placeholder lines
   (`content/chatter/`; `docs/placeholders.md` lists them): the bird's, the Guild's man's in the sewers, the
   innkeeper's, and every line of the five class fish (`champion-*.json`).* *From 8.12: the junk collector's event
-  (`content/events/junk-collector.md`): her greetings past the owner's first words, and her ten tales about the lake
-  and the line after the last, which tell `docs/ideas.md`'s story a piece at a time; her trade table
-  (`content/tables/junk-collector.json`).*
+  (`content/events/junk-collector.md`): her greetings past the owner's first words, her line when the bags hold no
+  junk (13.22), and her ten tales about the lake and the line after the last, which tell `docs/ideas.md`'s story a
+  piece at a time; her trade table (`content/tables/junk-collector.json`).*
 - [ ] **CR-16** Stew buffs and potions (R19.4): every fish's stew buff was set by rule (D127), the potions' by the
   plants' rarity; the owner's own, fish by fish, where they matter. *Listed in `docs/placeholders.md`.*
 - [ ] **CR-17** Swimming fish drawn for swimming (R20.1): each fish its own side view, in its icon's colours, with a

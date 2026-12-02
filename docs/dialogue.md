@@ -18,7 +18,7 @@ people a mood to talk about.
   things (`gain:`, `lose:`, `set:`, `add:`, `timer:`, `roll:`, `trade:`, `shop:` and more), and go to another slide.
   Text can change with a condition: `[time night: Late one. | Good day.]`. One event is open at a time, and play
   stops while it is.
-- **Flags and counters:** one shared list of names for the whole game (`met-junk-collector`, `junk-tales`). They
+- **Flags and counters:** one shared list of names for the whole game (`met-junk-collector`, `junk-tale`). They
   belong to nobody in particular.
 - **Chatter** (D199, `content/chatter/`): a list of short lines per speaker, each with optional `needs:`. One line
   floats over the speaker once a minute. No window, no choices, no effects.

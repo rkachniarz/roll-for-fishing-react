@@ -93,6 +93,7 @@ or a player could be stuck (`npm run content` warns about that).
 | `needs: timer bird-away` | the timer (see `timer:`) is running |
 | `needs: timer-done bird-away` | the timer was set and has run out (a timer never set, or cleared, is neither) |
 | `needs: no-timer junk-away` | the timer is not running: never set, cleared, or run out (8.12): a visitor away for a rolled time, below |
+| `needs: junk` / `needs: no-junk` | at least one useless junk item (grey, what `trade: junk` takes) is in the bags, or none is (13.22): the junk collector's trade shows only with junk to trade |
 
 **Weather amounts:** `3` exactly, `3+` at least, `3-` at most, `2..4` between (both included). Wind, clouds and
 precipitation go from 0 to 5, as the bench shows them; precipitation is rain or snow, by the temperature. Temperature
@@ -161,6 +162,7 @@ They are checked when the slide opens. If a condition shows nothing, the spaces 
 | `learn: spot river lower-river` / `learn: fish lake wels-catfish` / `learn: item lake iron-key` | the player learns it's there: a spot shows on the map (the log says so), a fish or item in the journal as not yet found |
 | `open: mage-tower` / `close: mage-tower` | a hidden location shows on the map, or a quest's location is gone from it (a player there goes back to where a new game starts); the log says so |
 | `trade: junk junk-collector` | every useless junk item in the bags goes, and their values, added up, pick the reward from the table (below) |
+| `pick: junk-tale 10` | one of 1 to 10 not picked before, at random from the `events` stream: sets the flag `junk-tale-3` and the counter `junk-tale` to 3; once all ten are picked, the counter goes to 0. A line told once each, in no set order (13.22, below) |
 | `buff: hornwort-tonic` | the player gets a buff from `content/buffs/` (it starts over if they have it already) |
 | `wait: 2 hours` / `wait: morning` | time passes, as in waiting at the inn: the clock, the weather once per half hour, buffs that last game time (R17.2) |
 | `sleep:` | the player sleeps until the next morning and wakes with the buff `rested` (R17.4) |
@@ -191,6 +193,11 @@ Each `tally` takes what the player has of it, up to what is still missing, and c
 **shown only while at least one of them would take something**, as if it had a need: with nothing the order still
 wants, it isn't offered, and once every tally is full it is gone. A tally goes after an item, or fish of a species, a
 rarity or any, with no amount before it (the tally sets the amount).
+
+**Something told once each, at random: `pick:`** (13.22, the junk collector's ten tales). `pick: junk-tale 10`
+picks one of the ten not yet picked and puts its number in the counter `junk-tale`, so the next slide shows that
+one with `[count junk-tale 3: …]`, one bracket per tale, and what's said once all are told with
+`[count junk-tale 0: …]`. Each one picked is the flag `junk-tale-3`, for any event to read.
 
 **Trading junk:** only complete junk goes, the gray items (`"category": "junk"`). Anything used for something, a
 quest piece, an Alchemist's ingredient, a set's piece, is `"category": "stuff"`, in white, and stays (D112). The reward table is a
@@ -282,7 +289,8 @@ Leaving the spot ends the timer, so the guard never comes. Its choices can say `
 
 **A visitor away for a rolled time** (the junk collector, 8.12): `again:` is a fixed wait, so a wait that is rolled
 anew each visit is a timer instead. The event is `once: false` with `needs: no-timer junk-away`, and every way out of
-it sets the timer, so she is out of the draw until it runs out, whatever the player chose:
+it sets the timer, so she is out of the draw until it runs out, whatever the player chose. With no junk in the bags
+the trade isn't offered (`needs: junk`), and she only asks for some (13.22):
 
 ```
 ---
@@ -294,11 +302,14 @@ needs: no-timer junk-away
 
 ## start
 ...
+[no-junk: "Nothing? Bring me junk next time."]
 
 - Trade -> tale
+  needs: junk
   trade: junk junk-collector
+  pick: junk-tale 10
   timer: junk-away 4d10+10 days
-- Not today -> end
+- [junk: Not today | Next time, then] -> end
   timer: junk-away 4d10+10 days
 ```
 

@@ -63,6 +63,8 @@ export const NEEDS = {
   timer: 'timer <name>: the timer (timer:) is running (8.17)',
   'timer-done': 'timer-done <name>: the timer was set and has run out (8.17)',
   'no-timer': 'no-timer <name>: the timer is not running: never set, cleared, or run out (8.12)',
+  junk: 'junk: at least one useless junk item (grey, the kind trade: junk takes) is in the bags (13.22)',
+  'no-junk': 'no-junk: no useless junk item is in the bags (13.22)',
 };
 
 /** Fish rarities, lowest first, as src/engine/fish.js has them (a test checks the two agree). */
@@ -121,6 +123,7 @@ export const EFFECTS = {
   wait: 'wait: <n> hours | morning: time passes, as in waiting at the inn (R17.2)',
   sleep: 'sleep: the player sleeps until the next morning, and wakes rested (R17.4)',
   shop: "shop: <vendor id>: the vendor's barter window opens when the event ends (R18.2)",
+  pick: 'pick: <name> <n>: one of 1 to n not picked before, at random: sets the flag <name>-<k> and the counter <name> to k; with all n picked, the counter goes to 0 (13.22)',
 };
 
 /** Front matter `again:`: a visitor who comes back after so many casts or days (7.10). */
@@ -146,7 +149,8 @@ const INT = /^-?\d+$/;
  *   | { kind: 'count', name: string, min: number | null, max: number | null, than?: string }
  *   | { kind: 'fish', species: string | null, rarity?: string, count: number }
  *   | { kind: 'set', set: string, count: number | 'all' } | { kind: 'timer' | 'timer-done' | 'no-timer', name: string }
- *   | { kind: 'vendor', id: string, status: string } | { kind: 'perk', id: string } | { kind: 'weekday', day: number }} Need
+ *   | { kind: 'vendor', id: string, status: string } | { kind: 'perk', id: string } | { kind: 'weekday', day: number }
+ *   | { kind: 'junk' | 'no-junk' }} Need
  * @typedef {{ name: string, to: number | string }} Tally  A hand-in counted up to a number or another counter (8.22).
  * @typedef {{ kind: 'luck' | 'xp', add: number } | { kind: 'item', id: string, add: number, tally?: Tally }
  *   | { kind: 'flag', name: string, set: boolean } | { kind: 'count', name: string, add: number }
@@ -158,7 +162,8 @@ const INT = /^-?\d+$/;
  *   | { kind: 'buff', id: string } | { kind: 'wait', hours: number | 'morning' } | { kind: 'sleep' }
  *   | { kind: 'shop', id: string } | { kind: 'table', table: string }
  *   | { kind: 'roll', die: string, luck: boolean, add: number, target: number, else: string }
- *   | { kind: 'timer', name: string, die: string | null, add: number, unit: 'casts' | 'days' | 'half-year', here: boolean }} Effect
+ *   | { kind: 'timer', name: string, die: string | null, add: number, unit: 'casts' | 'days' | 'half-year', here: boolean }
+ *   | { kind: 'pick', name: string, of: number }} Effect
  * @typedef {string | { needs: Need[], text: string, otherwise?: string }} Part  Plain text, or text
  *   shown only when its needs are met, with what to show otherwise (D88).
  * @typedef {Part[]} Text
@@ -213,6 +218,11 @@ function parseNeed(words) {
     case 'no-timer':
       if (args.length !== 1 || !ID.test(args[0])) return `"${word}" takes one timer name`;
       return { kind: word, name: args[0] };
+    case 'junk':
+    case 'no-junk':
+      // Useless junk in the bags (13.22): what `trade: junk` would take.
+      if (args.length) return `"${word}" takes nothing after it`;
+      return { kind: word };
     case 'time':
       if (args.length !== 1 || !TIMES.includes(args[0])) return `"time" takes one of ${TIMES.join(', ')}`;
       return { kind: 'time', part: args[0] };
@@ -407,6 +417,11 @@ function parseEffect(verb, words) {
       unit: m[3].startsWith('cast') ? 'casts' : 'days',
       here: Boolean(m[4]),
     };
+  }
+  if (verb === 'pick') {
+    // pick: junk-tale 10 (13.22): one of 1..10 not picked before, at random.
+    if (args.length !== 2 || !ID.test(args[0]) || !/^\d+$/.test(args[1]) || Number(args[1]) < 1) return '"pick" takes a name and how many there are: pick: junk-tale 10';
+    return { kind: 'pick', name: args[0], of: Number(args[1]) };
   }
   if (verb === 'trade') {
     if (args.length !== 2 || args[0] !== 'junk') return '"trade" takes "junk" and a table id: trade: junk junk-collector';

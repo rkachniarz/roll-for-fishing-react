@@ -1015,3 +1015,13 @@ sheet throws to try C6 on.
   and no longer placeholders; an old save mid-wait settles the same way. Tests in `test/events.test.js`: he is gone
   and his return set from the wait's end with nothing shown, at the Lake, after a cast, or arriving at the square;
   and the word's checks.
+- **13.22** The junk collector's tales at random, and empty bags (2026-12-02, D204): two new words
+  (`tools/event-text.mjs`, `docs/events.md`). `needs: junk` / `no-junk`, met while useless junk (what `trade: junk`
+  takes) is or isn't in the bags; and `pick: junk-tale 10`, which picks one of 1 to 10 whose flag `junk-tale-<n>`
+  isn't set, from the `events` stream, sets that flag and the counter `junk-tale` to it, or to 0 once all ten are
+  picked. `content/events/junk-collector.md` shows each tale by `[count junk-tale n: …]` and "I've told you all I
+  know" by `[count junk-tale 0: …]`; the trade needs junk, and with none she asks for some (a placeholder line) and
+  the one choice, "Next time, then", sets her 4d10 + 10 days as the others do. Save version 32: an old save's
+  `junk-tales` (heard in order) becomes the flags of the first n tales. Tests in `test/events.test.js`: ten trades
+  tell ten different tales, not in order, the eleventh tells all; with no junk, no trade, no tale, her timer set;
+  `pick:` and the migration. The junk collector's verify check puts a bent fork in the bags first.

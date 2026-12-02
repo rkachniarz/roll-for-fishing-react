@@ -1591,11 +1591,12 @@ test('the junk collector is drawn only at the swamp, the reedy shore and the pon
   }
 });
 
-test('the junk collector: junk for white stuff, a new tale each trade, away 4d10 + 10 days either way (8.12)', () => {
+test('the junk collector: junk for white stuff, an untold tale each trade, away 4d10 + 10 days either way (8.12, 13.22)', () => {
   /** She comes to the reedy shore, with junk and a pebble in the bags. */
   const meet = (/** @type {GameState} */ s) => ({ ...startEvent({ ...s, location: 'lake', spot: 'reedy-shore' }, 'junk-collector'), bags: [{ id: 'bent-fork', count: 2 }, { id: 'dwarven-stein', count: 1 }, { id: 'worms', count: 3 }] });
   let s = meet(game());
   assert.match(slideText(s), /Only a fool would fish in these waters! But if you're already doing it\.\.\./);
+  assert.doesNotMatch(slideText(s), /Bring me junk next time/, 'junk in the bags: no asking for it');
   assert.deepEqual(choices(s), ['Hand over your junk', 'Not today']);
   const traded = choose(s, 0);
   s = traded.state;
@@ -1603,9 +1604,9 @@ test('the junk collector: junk for white stuff, a new tale each trade, away 4d10
   assert.ok(s.bags.some((b) => b.id === 'worms' && b.count === 3), 'the rest stays');
   const gained = traded.events.find((e) => e.type === 'event-gained');
   assert.equal(content.items[gained?.item]?.category, 'stuff', 'white stuff');
-  assert.equal(counter(s, 'junk-tales'), 1);
-  assert.match(slideText(s), /this lake has no bottom/);
-  assert.doesNotMatch(slideText(s), /Ever wonder/, 'one tale at a time');
+  const first = counter(s, 'junk-tale');
+  assert.ok(first >= 1 && first <= 10 && s.flags[`junk-tale-${first}`], 'a tale, marked told');
+  assert.equal((slideText(s).match(/"/g) ?? []).length, 2, 'one tale at a time');
   s = choose(s, 0).state;
   assert.equal(s.event, null);
 
@@ -1615,25 +1616,100 @@ test('the junk collector: junk for white stuff, a new tale each trade, away 4d10
   assert.ok(!canStart({ ...s, time: until - 1 }, 'junk-collector'), 'still away');
   assert.ok(canStart({ ...s, time: until }, 'junk-collector'), 'back in the draw');
 
-  // Each trade the next tale, in order; after the tenth, no more.
+  // Ten trades, ten different tales, in no set order; the eleventh, she has told all she knows.
+  const told = [first];
+  /** @type {Set<string>} */
+  const texts = new Set();
   for (let n = 2; n <= 11; n++) {
     s = meet({ ...s, time: /** @type {number} */ (s.timers['junk-away'].time) });
     assert.match(slideText(s), /Still fishing\? Still a fool/, 'she knows the player now');
     s = choose(s, 0).state;
-    assert.equal(counter(s, 'junk-tales'), n);
     const text = slideText(s);
-    if (n === 2) assert.match(text, /Ever wonder why nothing burns/);
-    if (n === 10) assert.match(text, /The capital's still down there/);
-    if (n === 11) assert.match(text, /No more stories/);
     assert.equal((text.match(/"/g) ?? []).length, 2, `one tale only (${n})`);
+    if (n <= 10) {
+      told.push(counter(s, 'junk-tale'));
+      texts.add(text);
+      assert.doesNotMatch(text, /told you all I know/);
+    } else {
+      assert.equal(counter(s, 'junk-tale'), 0);
+      assert.match(text, /I've told you all I know/);
+    }
     s = choose(s, 0).state;
   }
+  assert.deepEqual([...told].sort((a, b) => a - b), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 'each tale once');
+  assert.equal(texts.size, 9, 'nine more different tales');
+  assert.notDeepEqual(told, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 'at random, not in order');
 
   // Declining: she leaves, no tale, but she is away all the same.
   const no = choose(meet(game()), 1).state;
   assert.equal(no.event, null);
-  assert.equal(counter(no, 'junk-tales'), 0);
+  assert.equal(counter(no, 'junk-tale'), 0);
   assert.ok(no.bags.some((b) => b.id === 'bent-fork'), 'the junk stays');
   assert.ok(no.flags['met-junk-collector']);
   assert.ok(!canStart(no, 'junk-collector'), 'away, traded with or not');
+});
+
+test('the junk collector with no junk in the bags: she only asks for some, no trade, no tale, and goes away (13.22, D204)', () => {
+  const s = { ...startEvent({ ...game(), location: 'lake', spot: 'reedy-shore' }, 'junk-collector'), bags: [{ id: 'worms', count: 3 }] };
+  assert.ok(meets(s, { kind: 'no-junk' }) && !meets(s, { kind: 'junk' }));
+  assert.match(slideText(s), /Bring me junk next time/);
+  assert.deepEqual(choices(s), ['Next time, then'], 'no trade choice');
+  const left = choose(s, /** @type {any} */ (openSlide(s)).choices[0].index);
+  assert.equal(left.state.event, null, 'no tale');
+  assert.ok(!left.events.some((e) => e.type === 'event-gained' || e.type === 'event-lost'), 'nothing traded');
+  assert.deepEqual(left.state.bags, [{ id: 'worms', count: 3 }]);
+  assert.equal(counter(left.state, 'junk-tale'), 0);
+  assert.ok(!Object.keys(left.state.flags).some((f) => f.startsWith('junk-tale-')), 'no tale told');
+  const until = /** @type {number} */ (left.state.timers['junk-away'].time);
+  assert.ok((until - left.state.time) / DAY >= 14 && (until - left.state.time) / DAY <= 50, 'her 4d10 + 10 days set');
+  assert.ok(!canStart(left.state, 'junk-collector'), 'away');
+});
+
+test('pick: one not picked before, at random, then 0 (13.22); and an older save keeps the tales it has heard (save version 32)', () => {
+  const event = eventFrom(`---
+id: test-pick
+title: x
+once: false
+---
+
+## a
+x
+
+- Pick -> end
+  pick: tale 3
+`);
+  assert.deepEqual(event.slides.a.choices[0].effects, [{ kind: 'pick', name: 'tale', of: 3 }]);
+  assert.match(String(parseEvent(`---
+id: x
+title: x
+---
+## a
+x
+- P -> end
+  pick: tale
+`).errors), /"pick" takes a name/);
+  assert.match(String(parseEvent(`---
+id: x
+title: x
+---
+## a
+x
+- P -> end
+  needs: junk 2
+`).errors), /"junk" takes nothing/);
+  withEvent(event, () => {
+    let s = game();
+    const got = [];
+    for (let i = 0; i < 4; i++) {
+      s = choose(startEvent(s, 'test-pick'), 0).state;
+      got.push(counter(s, 'tale'));
+    }
+    assert.deepEqual(got.slice(0, 3).sort(), [1, 2, 3]);
+    assert.equal(got[3], 0, 'all picked');
+  });
+  const g = game();
+  const old = (/** @type {Record<string, any>} */ flags) => deserialize(JSON.stringify({ ...g, version: 31, flags })).flags;
+  assert.deepEqual(old({ 'junk-tales': 2, x: true }), { x: true, 'junk-tale-1': true, 'junk-tale-2': true, 'junk-tale': 2 });
+  assert.equal(Object.keys(old({ 'junk-tales': 11 })).filter((f) => f.startsWith('junk-tale-')).length, 10);
+  assert.deepEqual(old({}), {});
 });

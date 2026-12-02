@@ -1800,8 +1800,11 @@ await check('events: a fighter only sees two choices, and a quick tap picks noth
   report('events: Thank you, frog closes it', !(await page.isVisible('#event')));
 });
 
-await check('events: the junk collector, her face, her junk and her first tale (8.12)', PHONE, '?dev&seed=1', async (page) => {
+await check('events: the junk collector, her face, her junk and a tale (8.12, 13.22)', PHONE, '?dev&seed=1', async (page) => {
   await openBench(page);
+  // Junk in the bags, or she only asks for some (13.22).
+  await page.selectOption('#devBench select:has(option[value="bent-fork"])', 'bent-fork');
+  await page.click('#devBench >> text=Add to bags');
   await page.selectOption('#dev-event', 'junk-collector');
   await page.click('#devBench >> text=Start');
   await page.waitForSelector('#event[open]', { timeout: 2000 });
@@ -1811,8 +1814,10 @@ await check('events: the junk collector, her face, her junk and her first tale (
   await page.screenshot({ path: 'dist/verify/event-junk-collector.png' });
   await page.waitForTimeout(450);
   await page.click('text=Hand over your junk');
-  await page.waitForFunction(() => (document.querySelector('#eventText')?.textContent ?? '').includes('no bottom'), null, { timeout: 2000 }).catch(() => {});
-  report('events: a trade, then her first tale about the lake', ((await page.textContent('#eventText')) ?? '').includes('this lake has no bottom'));
+  await page.waitForFunction(() => (document.querySelector('#eventText')?.textContent ?? '').includes('settles on a stone'), null, { timeout: 2000 }).catch(() => {});
+  // A tale at random (13.22): one of her ten, in quotes.
+  const tale = (await page.textContent('#eventText')) ?? '';
+  report('events: a trade, then one of her tales about the lake', tale.includes('settles on a stone') && (tale.match(/"/g) ?? []).length === 2, tale);
   await page.waitForTimeout(450);
   await page.click('text=Thank her');
   report('events: Thank her closes it', !(await page.isVisible('#event')));

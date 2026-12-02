@@ -98,6 +98,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - D201 Chatter that calls the player
 - D202 The owner's answers on REVIEW.md, first batch _(refined by D205)_
 - D203 The owner's answers on REVIEW.md: the fish pass
+- D204 The owner's answers on REVIEW.md: the town and its events
 
 ## The cast, the bite and the catch
 

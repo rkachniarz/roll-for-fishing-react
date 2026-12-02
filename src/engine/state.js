@@ -23,7 +23,7 @@ import { windStart } from './wind.js';
 import { PLAYER_FIXED, playerLook } from './people.js';
 
 /** Bump with a migration below whenever the shape changes. */
-export const SAVE_VERSION = 31;
+export const SAVE_VERSION = 32;
 
 /**
  * One stream per consumer (D4): drawing more from one never shifts another.
@@ -282,6 +282,9 @@ export function levelFor(xp) {
  * @type {Record<number, (save: any) => any>}
  */
 const MIGRATIONS = {
+  // 31 -> 32 (13.22, D204): the junk collector's tales come at random, each told one a flag, junk-tale-1 to
+  // junk-tale-10; before, they came in order, counted by junk-tales, so a save that has heard n has heard the first n.
+  31: (save) => ({ ...save, flags: junkTales(save.flags ?? {}) }),
   // 30 -> 31 (8.22): fish caught by rarity, counted from now (the book never kept it before); and the mechanical
   // bird's order counts up, with its size in bird-order (3, then 5, then 8), where it counted down in
   // bird-epic-left and bird-cogs-left (3, then 4, then 5).
@@ -491,6 +494,19 @@ function birdTally(flags, timers) {
     // Between orders: the bag still to come grows the order (the-bird.md), or has.
     rest['bird-order'] = rest['bird-back'] || timers['bird-away'] ? size(orders - 1) : size(orders);
   }
+  return rest;
+}
+
+/**
+ * The junk collector's tales, from in order to at random (save version 32, 13.22): the first n told, each a flag.
+ * @param {Record<string, any>} flags
+ */
+function junkTales(flags) {
+  const { 'junk-tales': told, ...rest } = flags;
+  const n = Number(told) || 0;
+  for (let k = 1; k <= Math.min(10, n); k++) rest[`junk-tale-${k}`] = true;
+  // The last told, as `pick:` leaves it (0 once all are), for a save made on her tale's slide.
+  if (n > 0) rest['junk-tale'] = n > 10 ? 0 : n;
   return rest;
 }
 

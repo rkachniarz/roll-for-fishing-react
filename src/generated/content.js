@@ -18776,6 +18776,15 @@ export const content = {
               ],
               "text": "event.junk-collector.start.text.2",
               "otherwise": "event.junk-collector.start.text.2.else"
+            },
+            "event.junk-collector.start.text.3",
+            {
+              "needs": [
+                {
+                  "kind": "no-junk"
+                }
+              ],
+              "text": "event.junk-collector.start.text.4"
             }
           ],
           "choices": [
@@ -18784,7 +18793,11 @@ export const content = {
                 "event.junk-collector.start.0"
               ],
               "to": "tale",
-              "needs": [],
+              "needs": [
+                {
+                  "kind": "junk"
+                }
+              ],
               "effects": [
                 {
                   "kind": "trade",
@@ -18792,9 +18805,9 @@ export const content = {
                   "table": "junk-collector"
                 },
                 {
-                  "kind": "count",
-                  "name": "junk-tales",
-                  "add": 1
+                  "kind": "pick",
+                  "name": "junk-tale",
+                  "of": 10
                 },
                 {
                   "kind": "flag",
@@ -18813,7 +18826,15 @@ export const content = {
             },
             {
               "text": [
-                "event.junk-collector.start.1"
+                {
+                  "needs": [
+                    {
+                      "kind": "junk"
+                    }
+                  ],
+                  "text": "event.junk-collector.start.1.0",
+                  "otherwise": "event.junk-collector.start.1.0.else"
+                }
               ],
               "to": "end",
               "needs": [],
@@ -18842,7 +18863,7 @@ export const content = {
               "needs": [
                 {
                   "kind": "count",
-                  "name": "junk-tales",
+                  "name": "junk-tale",
                   "min": 1,
                   "max": 1
                 }
@@ -18854,7 +18875,7 @@ export const content = {
               "needs": [
                 {
                   "kind": "count",
-                  "name": "junk-tales",
+                  "name": "junk-tale",
                   "min": 2,
                   "max": 2
                 }
@@ -18866,7 +18887,7 @@ export const content = {
               "needs": [
                 {
                   "kind": "count",
-                  "name": "junk-tales",
+                  "name": "junk-tale",
                   "min": 3,
                   "max": 3
                 }
@@ -18878,7 +18899,7 @@ export const content = {
               "needs": [
                 {
                   "kind": "count",
-                  "name": "junk-tales",
+                  "name": "junk-tale",
                   "min": 4,
                   "max": 4
                 }
@@ -18890,7 +18911,7 @@ export const content = {
               "needs": [
                 {
                   "kind": "count",
-                  "name": "junk-tales",
+                  "name": "junk-tale",
                   "min": 5,
                   "max": 5
                 }
@@ -18902,7 +18923,7 @@ export const content = {
               "needs": [
                 {
                   "kind": "count",
-                  "name": "junk-tales",
+                  "name": "junk-tale",
                   "min": 6,
                   "max": 6
                 }
@@ -18914,7 +18935,7 @@ export const content = {
               "needs": [
                 {
                   "kind": "count",
-                  "name": "junk-tales",
+                  "name": "junk-tale",
                   "min": 7,
                   "max": 7
                 }
@@ -18926,7 +18947,7 @@ export const content = {
               "needs": [
                 {
                   "kind": "count",
-                  "name": "junk-tales",
+                  "name": "junk-tale",
                   "min": 8,
                   "max": 8
                 }
@@ -18938,7 +18959,7 @@ export const content = {
               "needs": [
                 {
                   "kind": "count",
-                  "name": "junk-tales",
+                  "name": "junk-tale",
                   "min": 9,
                   "max": 9
                 }
@@ -18950,7 +18971,7 @@ export const content = {
               "needs": [
                 {
                   "kind": "count",
-                  "name": "junk-tales",
+                  "name": "junk-tale",
                   "min": 10,
                   "max": 10
                 }
@@ -18962,9 +18983,9 @@ export const content = {
               "needs": [
                 {
                   "kind": "count",
-                  "name": "junk-tales",
-                  "min": 11,
-                  "max": null
+                  "name": "junk-tale",
+                  "min": 0,
+                  "max": 0
                 }
               ],
               "text": "event.junk-collector.tale.text.21"
@@ -22122,8 +22143,11 @@ export const strings = {
     "event.junk-collector.start.text.1": "\n\n",
     "event.junk-collector.start.text.2": "\"Only a fool would fish in these waters! But if you're already doing it... you'll be pulling up rubbish. I'll take it off your hands. All of it. I've better things for you.\"",
     "event.junk-collector.start.text.2.else": "\"Still fishing? Still a fool, then. Got any rubbish for me?\"",
+    "event.junk-collector.start.text.3": "\n\n",
+    "event.junk-collector.start.text.4": "She peers into your bags, sniffs, and shakes her head. \"Nothing? Fish I don't want. Junk, fool. Bring me junk next time.\"",
     "event.junk-collector.start.0": "Hand over your junk",
-    "event.junk-collector.start.1": "Not today",
+    "event.junk-collector.start.1.0": "Not today",
+    "event.junk-collector.start.1.0.else": "Next time, then",
     "event.junk-collector.tale.text.0": "She stuffs it all into her sack without looking, presses something better into your hands, and settles on a stone to talk, eyes on the water.\n\n",
     "event.junk-collector.tale.text.1": "\"They'll tell you this lake has no bottom. Wrong. It has a floor, and the floor has streets.\"",
     "event.junk-collector.tale.text.2": " ",
@@ -22145,7 +22169,7 @@ export const strings = {
     "event.junk-collector.tale.text.18": " ",
     "event.junk-collector.tale.text.19": "\"So the valley filled, and here's your lake. The capital's still down there, under all that. Your hook's touched its roofs, I'd wager, and never known it.\"",
     "event.junk-collector.tale.text.20": " ",
-    "event.junk-collector.tale.text.21": "\"No more stories. I've told you all of it. The lake can tell you the rest, if you fish long enough.\"",
+    "event.junk-collector.tale.text.21": "\"No more stories. I've told you all I know. The lake can tell you the rest, if you fish long enough.\"",
     "event.junk-collector.tale.0": "Thank her",
     "event.mechanical-bird-again.title": "The bird is back",
     "event.mechanical-bird-again.start.text": "The mechanical bird sits on the fence again, ticking, a fresh order tucked under one brass wing.",
@@ -22396,12 +22420,15 @@ export const placeholderKeys = [
   "event.innkeeper-first.stew.text",
   "event.innkeeper-first.title",
   "event.junk-collector.start.0",
-  "event.junk-collector.start.1",
+  "event.junk-collector.start.1.0",
+  "event.junk-collector.start.1.0.else",
   "event.junk-collector.start.text.0",
   "event.junk-collector.start.text.0.else",
   "event.junk-collector.start.text.1",
   "event.junk-collector.start.text.2",
   "event.junk-collector.start.text.2.else",
+  "event.junk-collector.start.text.3",
+  "event.junk-collector.start.text.4",
   "event.junk-collector.tale.0",
   "event.junk-collector.tale.text.0",
   "event.junk-collector.tale.text.1",

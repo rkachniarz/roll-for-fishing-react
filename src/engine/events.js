@@ -23,8 +23,8 @@
 // The open event and its slide are in the state, so a reload comes back to
 // the same slide. A choice draws from the `events` stream when it rolls a die
 // (`roll:`, D192), sets a timer with a rolled length, loses half the bucket at
-// random, or picks a reward from a table (a trade's, 7.9, or a loot table's,
-// 8.17); the draws happen when the choice is taken, so a reload on the slide
+// random, picks a reward from a table (a trade's, 7.9, or a loot table's,
+// 8.17), or picks one of so many not picked before (`pick:`, 13.22); the draws happen when the choice is taken, so a reload on the slide
 // before it rolls the same (D53).
 //
 // Timers (8.17) are in `state.timers`: the cast count or game minute each runs
@@ -163,6 +163,10 @@ export function meets(state, need) {
       return hasPerk(state, need.id);
     case 'weekday':
       return clockOf(state).weekday === need.day;
+    case 'junk':
+    case 'no-junk':
+      // What `trade: junk` would take (13.22): the junk collector with nothing to trade only asks for some.
+      return state.bags.some((b) => b.count > 0 && uselessJunk(b.id)) === (need.kind === 'junk');
     default:
       return false;
   }
@@ -671,6 +675,15 @@ function applyEffect(state, effect, dice) {
       return [];
     case 'trade':
       return tradeJunk(state, effect.table, dice.events);
+    case 'pick': {
+      // One not picked before, at random from the `events` stream (13.22, D204): the junk collector's next tale.
+      const left = [];
+      for (let k = 1; k <= effect.of; k++) if (!state.flags[`${effect.name}-${k}`]) left.push(k);
+      const k = left.length ? left[dice.events.getRandomNumber(0, left.length - 1)] : 0;
+      if (k) state.flags[`${effect.name}-${k}`] = true;
+      state.flags[effect.name] = k;
+      return [];
+    }
     case 'buff':
       return giveBuff(state, effect.id);
     case 'shop':
