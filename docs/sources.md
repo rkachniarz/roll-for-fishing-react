@@ -413,8 +413,8 @@ borrows. The rift's fish are read in the section above. Kept here by hand (the o
   trout, Wildlands perch, payara, goliath tigerfish, arapaima, goonch.
 - **Left out,** eating a little fish among much else: bluegill, lenok, rainbow trout, capelin. **In,** since
   FishBase says the bigger ones eat mainly fish: perch, yellow perch, ide, chub.
-- **The tank's numbers** (`rules/tank.json`: under half its length, 15% a day, up to 7 days, 3 days for a feeding,
-  twice the size to hide) are guesses.
+- **The tank's numbers** (`rules/tank.json`: under half its length, 15% a day, up to 7 days, 3 days for a feeding)
+  are guesses. A fish hides from one that could eat it by the same half (D203).
 - **Big fish kept though the predator rule wouldn't make them today:** channel catfish, landlocked salmon, eel, sea
   lamprey, pejerrey (no predator mark); black crappie and silverside (they shoal). Left out as too small: Cassalan
   sleeper, Wildlands perch.

@@ -59,6 +59,12 @@ or say what's off. The art sheet shows them all (the open water's Weather and Wi
 Claude's guesses that no one has watched in play. Delete a line once it looks right, or say what's off. The aquarium,
 the dive and Look Underwater show most of them.
 
+- **Feeding the tank** (13.14, D203): the first live bait in the bags goes, whichever it is (a crayfish as soon as
+  worms); with none, the smallest bucket fish a hunter in the tank could eat, and only if there is such a hunter.
+  The Feed button is always pressable, and with nothing to feed the log says what it needs
+  (`dist/verify/aquarium-fed.png`). Should it rather take the cheapest bait first, or be greyed out?
+- **Hiding on the title screen** (13.14): its fish are species with no actual fish behind them, so there they hide
+  by their species' middle lengths. Fine?
 - **"Any depth" sits below the adjustable line's drawn line,** not on it, as it isn't a depth
   (`dist/verify/depth-picker.png`). Right place, or at the top?
 - **A bucket slot counts the fish in it you have let go before** (13.15, D203): twins with and without the mark
@@ -84,7 +90,7 @@ the dive and Look Underwater show most of them.
   lake trout, char and whitefish as long runners; mangrove jack as a bottom-hugger. The whole list is `fights` in
   the fish files.
 - **A manoeuvre's splash and its text over the bobber** ("It leaps!"); no browser check reaches one yet.
-- **The tank's hunger warning and Feed button,** never opened with a predator in it by a browser check.
+- **The tank's warning** on putting a fish in beside a predator: no browser check opens it yet.
 
 ## Town and events: to look at in the game
 

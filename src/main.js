@@ -826,6 +826,7 @@ function useFromBar(id) {
       fish: looked.fish.map((/** @type {{ species: string, size: number, looks: number }} */ f, /** @type {number} */ i) => ({
         key: `look-${i}-${f.species}-${f.size}`,
         species: f.species,
+        size: f.size,
         look: lookStage(f.looks) === 'shadow' ? /** @type {const} */ ('shadow') : /** @type {const} */ ('own'),
       })),
     };
@@ -1136,7 +1137,10 @@ function describeEvent(e) {
     case 'tank-eaten':
       return tParts('log.tank-eaten', { eater: fishLink(e.eater), fish: fishLink(e.fish) });
     case 'tank-fed':
-      return tParts('log.tank-fed', { item: itemLink(e.item) });
+      // A live bait, or a small fish from the bucket (D203).
+      return e.fish ? tParts('log.tank-fed-fish', { fish: fishLink(e.fish) }) : tParts('log.tank-fed', { item: itemLink(e.item) });
+    case 'tank-hungry':
+      return [t('log.tank-hungry')];
     case 'depth-set':
       return [e.depth ? t('log.depth-set', { depth: t(`depth.${e.depth}`) }) : t('log.depth-cleared')];
     case 'conserved':
@@ -1828,7 +1832,7 @@ let diveStruck = new Set();
  * The wizard's look under the water (D139), while it lasts: where, and the
  * pool's fish as they were seen. The page's own, never saved: a reload is back
  * on the bank.
- * @type {{ where: string, fish: { key: string, species: string, look: 'own' | 'shadow' }[] } | null}
+ * @type {{ where: string, fish: { key: string, species: string, size: number, look: 'own' | 'shadow' }[] } | null}
  */
 let looking = null;
 
@@ -1868,13 +1872,13 @@ function viewFor(s) {
   }
   if (s.dive) {
     diveMap = [];
-    /** @type {{ key: string, species: string }[]} */
+    /** @type {{ key: string, species: string, size: number }[]} */
     const fish = [];
     s.dive.fish.forEach((f, i) => {
       // A fish caught is gone once its dice are.
       if (f.struck && f.caught && !diveStruck.has(i)) return;
       diveMap.push(i);
-      fish.push({ key: `dive-${i}`, species: f.fish.species });
+      fish.push({ key: `dive-${i}`, species: f.fish.species, size: f.fish.size });
     });
     const spot = content.locations[s.location]?.spots?.find((/** @type {{ id: string }} */ x) => x.id === s.spot);
     document.body.dataset.under = spot?.look?.painting ?? '';
@@ -1896,7 +1900,7 @@ function viewFor(s) {
       twins[id] = (twins[id] ?? 0) + 1;
       return `tank-${id}-${twins[id]}`;
     };
-    return { kind: 'room', tank: hasPerk(s, 'aquarium') ? (s.aquarium ?? []).map((f) => ({ key: tankKey(f), species: f.species })) : null };
+    return { kind: 'room', tank: hasPerk(s, 'aquarium') ? (s.aquarium ?? []).map((f) => ({ key: tankKey(f), species: f.species, size: f.size })) : null };
   }
   const part = clock(s.time).partOfDay;
   const night = part === 'night' || part === 'evening';

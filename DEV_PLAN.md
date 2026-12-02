@@ -370,13 +370,15 @@ any call the agent makes that the owner didn't (D76).
   - **Where:** `tools/areas.mjs` as the model, `test/docs.test.js`, `package.json`, CLAUDE.md's docs list and
     commands, README.md.
   - **Done when:** the file lists them all, the test catches a changed value, and CLAUDE.md says to mark a new knob.
-- [ ] **13.10** A UI style guide (D202): `ui.md` in `docs/`, a finding first.
+- [x] **13.10** A UI style guide (D202): `ui.md` in `docs/`, a finding first.
   - **What:** written from what exists: the colour tokens in `styles.css` per theme (rarity, good and bad, muted,
     tooltips, panels), fonts and sizes, whole-pixel rules (D10), and the WoW patterns copied so far (D29: tooltips,
     the flyout D164, hints D163, the chat-frame log), with the decisions behind each; questions for the owner at its
     end. No code changes.
   - **Where:** `styles.css`, `docs/decisions.md`, `docs/art.md` (the scene's style, which this mirrors for the UI).
   - **Done when:** written, listed in CLAUDE.md's docs list and the area index (`tools/areas.mjs`).
+  *Written 2026-12-02: [docs/ui.md](docs/ui.md), with ten things that don't agree and the owner's questions as
+  multiple choice at its end.*
 - [x] **13.11** The marbled lungfish borrows the European eel's weight numbers (D203, refines D146).
   - **What:** its `lengthWeight` takes _Anguilla anguilla_'s `a` and `b` (as `content/fish/electric-eel.json` does),
     `from` saying so; about 20 kg at 2 m instead of 52.
@@ -406,7 +408,7 @@ any call the agent makes that the owner didn't (D76).
     same size and the class tally still goes up.
   *Built 2026-12-02 (history.md): the class is stripped in `catchFish` and `light`; `sameFish` still compares it, for
   old saves' class fish (REVIEW.md asks).*
-- [ ] **13.14** The aquarium: hiding by the actual fish, and live food (D203, refines D152).
+- [x] **13.14** The aquarium: hiding by the actual fish, and live food (D203, refines D152).
   - **What:** a fish hides from a predator only if it is under half that predator's actual length (the meal rule),
     not by the species' middle lengths. Feeding takes, in order: a live bait from the bags (worms, maggots,
     crayfish, shrimp, live frog, small fish), else the smallest bucket fish the predator could eat; with neither,
@@ -415,6 +417,7 @@ any call the agent makes that the owner didn't (D76).
     `src/engine/` and its button in `src/main.js`, the bait items in `content/items/` (mark them live, e.g.
     `"live": true` in the schema).
   - **Done when:** tests for the food order and the refusal; a verify check feeds a tank with a predator.
+  *Built 2026-12-02 (history.md): `"live": true` on six baits; `tankFood` picks; `hideRatio` gone, hiding uses `preyRatio`.*
 - [x] **13.15** The Conservationist counts each fish once (D203, refines D140).
   - **What:** a fish let go marks itself (e.g. `released: true` on the fish in the pool); letting it go again adds
     nothing to the count or the 10th/20th hints. Both ways of letting go (the fish's options and the full bucket).
@@ -552,7 +555,7 @@ Loose ends, limits and things never seen working, found along the way (D182). No
 the owner or a place in a phase.
 
 - **Never seen in a browser:** a fight manoeuvre's splash and its text over the bobber (no check reaches one, and
-  the dev bench can't force one); the aquarium with a predator in it (its warning and Feed button); a predator's
+  the dev bench can't force one); the aquarium's warning on putting in a fish beside a predator (Feed is checked since 13.14); a predator's
   strike under the water; whether hiding, the shoals' turning and scatter, the pike's lunge and resting fish read
   well in motion (a screenshot can't show it). A manoeuvre running out after `fightMs` (D141) has never been felt
   in play. The long presses on touch since the code review's batch C (a bucket fish's menu once per press, with no
@@ -599,9 +602,8 @@ the owner or a place in a phase.
 - **From Review 3, small rules meeting oddly:** a second twin is lost without a word when the bucket is full; a
   predator can eat an endangered fish or a class fish in the tank; a Conservationist can let the same fish go,
   Recall it and let it go again, counting each time; a pool fish struck at in a dive and missed is still "new".
-- **The tank's two sizes:** a meal needs the prey under half the eater's own length, but hiding compares the
-  species' middle lengths, so a trophy roach hides from a small pike that can't eat it. The hiding zone (80 by 36)
-  covers most of the glass (96 by 66), so small fish beside a pike flee about a third of the time.
+- **The tank's hiding zone** (80 by 36) covers most of the glass (96 by 66), so small fish beside a pike flee about a
+  third of the time. (Hiding now goes by the actual fish, as meals do, since 13.14.)
 - **The swamp's picture under the water is one all year:** no sinking leaves in autumn, no darker winter.
 - **The reedy shore's winter grass** sweeps through the lower reeds and may be too much next to the photo's dark
   mass; never judged.

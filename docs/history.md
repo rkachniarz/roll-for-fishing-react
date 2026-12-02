@@ -1067,4 +1067,22 @@ sheet throws to try C6 on.
   `.buff-bar[hidden]` now is, as `.actions[hidden]` already was. Verify: "the title after a game" plays a warrior's
   cast with Battle Focus, goes to the main menu, and finds nothing showing over the scene but the canvas, and no dice
   out (`dist/verify/title-after-game.png`).
+- **13.14** The aquarium (2026-12-02, D203): (a) a fish hides from a predator only if that fish could eat it, by
+  the two fish's own lengths and the meal rule's `preyRatio`; `hideRatio` is gone from `rules/tank.json`. The tank,
+  the dive and the look pass each fish's `size` to `createShoal`'s `set` (`src/scene/swim.js`); the title screen's
+  fish have none, so they use their species' middle length. (b) Feed takes live food: the six baits marked
+  `"live": true` (worms, maggots, crayfish, shrimp, the live frog, the small fish; `npm run content` refuses `live`
+  off the bait slot), the first in the bags; else the smallest bucket fish a hunter in the tank could eat
+  (`tankFood` in `src/engine/barter.js`); with neither, refused with a log line saying what it needs
+  (`tank-hungry`), so the button is always pressable. Bread crumbs, flies, sweetcorn and the lures feed nothing now.
+  A test in `test/town.test.js` walks the order and the refusal; verify "the aquarium" feeds a tank with a pike:
+  the worms, then a roach from the bucket (not the bream, too big), then the refusal
+  (`dist/verify/aquarium-fed.png`).
 - **The flaky verify server, found (2026-12-02):** `npm run verify` started `serve` through a shell, and on Windows `server.kill()` stopped only the shell; 86 leftover node processes sat on :8123, so later runs failed with connection refused partway. `tools/verify.mjs` now stops the whole process tree (`taskkill /T`); none is left after a run.
+- **13.10** A UI style guide (2026-12-02, D202): `docs/ui.md`, written from `styles.css`, `src/ui/` and the
+  decisions, as `docs/art.md` is for the scene: the colour variables of both themes and the colours fixed over the
+  scene, the fonts and the ten text sizes in use, what `fit` sets, the whole-pixel rules, the three border families,
+  touch and pointer, and the WoW patterns copied so far with their decisions. It found ten things that don't agree
+  (D71's pixel-art panels aren't built, two window looks, the buff's own tooltip, tap targets under 44 px, three
+  bolds, the event die's sizes ignoring `--type`, no creative task for UI art among them) and ends with eight
+  questions for the owner. No code changed; `tools/areas.mjs` reads its sections into the area index.

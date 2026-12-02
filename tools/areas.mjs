@@ -1,7 +1,7 @@
 // The area index (D184): docs/areas.md, generated. The areas and their files are
 // kept by hand below; everything else is read from the repo: the decisions and
 // requirements each area's files cite (or that name them), the tests that import
-// them, the sections of docs/sources.md, docs/art.md and docs/events.md about
+// them, the sections of docs/sources.md, docs/art.md, docs/ui.md and docs/events.md about
 // them, and the `Trap:` lines in its files' header comments. A test fails if a source file
 // is in no area, or if docs/areas.md is behind (`npm run areas` rewrites it).
 //
@@ -169,7 +169,7 @@ function importsOf(/** @type {string} */ test) {
 export function areasMarkdown() {
   const files = repoFiles();
   const rows = decisionRows();
-  const sections = ['docs/sources.md', 'docs/art.md', 'docs/events.md'].flatMap(sectionsOf);
+  const sections = ['docs/sources.md', 'docs/art.md', 'docs/ui.md', 'docs/events.md'].flatMap(sectionsOf);
   const tests = files.filter((f) => /^test\/.+\.test\.js$/.test(f));
   const basenames = new Map();
   for (const f of files) basenames.set(f.split('/').pop(), (basenames.get(f.split('/').pop()) ?? 0) + 1);

@@ -1147,11 +1147,47 @@ test('who eats whom (D152): a predator eats a tank-mate well under its length, n
   // Fed for the whole time: nobody eats.
   const fed = /** @type {GameState} */ (structuredClone({ ...room, tank: { day: 0, fedUntil: 8 * 24 * 60 }, time: 7 * 24 * 60 + 600 }));
   assert.deepEqual(tankMeals(fed), []);
-  // Feeding uses a bait.
-  const bagged = /** @type {GameState} */ ({ ...room, bags: [{ id: 'bread-crumbs', count: 2 }] });
+  // Feeding uses a live bait.
+  const bagged = /** @type {GameState} */ ({ ...room, bags: [{ id: 'worms', count: 2 }] });
   const out = feedTank(bagged);
   assert.equal(out.state.bags[0].count, 1);
   assert.ok(out.state.tank.fedUntil > bagged.time);
+});
+
+test('feeding the tank (D203): a live bait first, else the smallest bucket fish a hunter could eat, else refused', () => {
+  const pike = { ...fish('northern-pike', 'rare', 90) };
+  const room = /** @type {GameState} */ ({ ...game(), location: 'town', spot: 'room', aquarium: [pike] });
+  room.character = { ...room.character, xp: content.rules.levels.xp[2], perks: { 2: 'aquarium' } };
+  // The live baits are marked, and only they.
+  const live = Object.values(content.items).filter((i) => i.live).map((i) => i.id).sort();
+  assert.deepEqual(live, ['crayfish', 'live-frog', 'maggots', 'shrimp', 'small-fish', 'worms']);
+  const roach = { ...fish('roach', 'common', 20) };
+  const bleak = { ...fish('bleak', 'common', 12) };
+  const bream = { ...fish('common-bream', 'common', 50) };
+  const bucket = [{ fish: roach, count: 2 }, { fish: bream, count: 1 }, { fish: bleak, count: 1 }];
+  // Bread crumbs are no food for a hunter; the shrimp is, and the bucket is left alone.
+  let s = /** @type {GameState} */ ({ ...room, bags: [{ id: 'bread-crumbs', count: 3 }, { id: 'shrimp', count: 1 }], bucket });
+  let out = feedTank(s);
+  assert.deepEqual(out.events, [{ type: 'tank-fed', item: 'shrimp' }]);
+  assert.deepEqual(out.state.bags, [{ id: 'bread-crumbs', count: 3 }]);
+  assert.deepEqual(out.state.bucket, bucket);
+  assert.ok(out.state.tank.fedUntil > s.time);
+  // No live bait: the smallest fish the pike could eat, the bleak; then the roach; never the bream, too big.
+  s = out.state;
+  out = feedTank(s);
+  assert.equal(out.events[0].type, 'tank-fed');
+  assert.equal(out.events[0].fish.species, 'bleak');
+  assert.deepEqual(out.state.bucket.map((b) => [b.fish.species, b.count]), [['roach', 2], ['common-bream', 1]]);
+  assert.equal(feedTank(out.state).state.bucket[0].count, 1, 'then a roach');
+  // Neither: refused, with a line, nothing changed.
+  s = /** @type {GameState} */ ({ ...room, bags: [{ id: 'bread-crumbs', count: 3 }], bucket: [{ fish: bream, count: 1 }] });
+  out = feedTank(s);
+  assert.equal(out.state, s);
+  assert.deepEqual(out.events, [{ type: 'tank-hungry' }]);
+  // A tank with no hunter can't be fed a bucket fish, only live bait.
+  assert.deepEqual(feedTank({ ...s, aquarium: [roach], bucket }).events, [{ type: 'tank-hungry' }]);
+  // Nothing in the tank hides from being eaten: a tank-mate small enough is always prey.
+  assert.ok(eats(pike, bleak) && eats(pike, roach));
 });
 
 test('the aquarium has its days whichever way the room is come into; a fish just put in is safe (D152)', () => {

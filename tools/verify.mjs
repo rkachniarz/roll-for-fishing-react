@@ -1297,6 +1297,44 @@ await check('the town: the inn, the innkeeper, the room (R17)', DESKTOP, '?dev&s
   await page.screenshot({ path: 'dist/verify/town-street.png' });
 });
 
+await check('the aquarium: Feed takes live bait, then the smallest fish a hunter could eat, then is refused (13.14)', DESKTOP, '?seed=1', async (page) => {
+  // The saved game, in the room with the aquarium, a pike in the tank, worms in the bags and two fish in the bucket.
+  await page.evaluate(() => {
+    const save = JSON.parse(localStorage.getItem('roll-for-fishing:save:1') ?? '{}');
+    const fish = (/** @type {string} */ species, /** @type {number} */ size) => ({ species, subname: -1, band: 2, size, difficulty: 1, xp: 1, rarity: 'common' });
+    save.location = 'town';
+    save.spot = 'room';
+    save.character = { ...save.character, xp: 25, perks: { ...save.character.perks, 2: 'aquarium' } };
+    save.aquarium = [fish('northern-pike', 90)];
+    save.bags = [{ id: 'worms', count: 1 }];
+    save.bucket = [{ fish: fish('roach', 20), count: 1 }, { fish: fish('common-bream', 60), count: 1 }];
+    localStorage.setItem('roll-for-fishing:save:1', JSON.stringify(save));
+  });
+  await page.reload();
+  await loadFrom(page, 1);
+  await page.waitForSelector('body[data-phase="idle"]', { timeout: 15000 });
+  // A tap anywhere in the room opens its dialog.
+  if (!(await page.isVisible('#event[open]'))) {
+    const box = await page.locator('#scene').boundingBox();
+    if (box) await page.mouse.click(box.x + box.width * 0.3, box.y + box.height * 0.2);
+    await page.waitForSelector('#event[open]', { timeout: 2000 });
+  }
+  await page.waitForTimeout(450);
+  await page.click('#eventChoices button:has-text("Look at the aquarium")');
+  await page.waitForSelector('#feedTank', { timeout: 2000 });
+  await page.click('#feedTank');
+  await page.waitForFunction(() => document.querySelector('#log')?.textContent?.includes('You feed the aquarium some'), null, { timeout: 2000 }).catch(() => {});
+  report('the aquarium: fed the worms first', /You feed the aquarium some \[?Worms/.test(await logText(page)));
+  await page.click('#feedTank');
+  await page.waitForFunction(() => /You feed the .* to the aquarium/.test(document.querySelector('#log')?.textContent ?? ''), null, { timeout: 2000 }).catch(() => {});
+  const fed = await page.evaluate(() => JSON.parse(localStorage.getItem('roll-for-fishing:save:1') ?? '{}').bucket?.map((/** @type {any} */ b) => b.fish.species));
+  report('the aquarium: then the roach from the bucket, not the bream', /You feed the .* to the aquarium/.test(await logText(page)) && JSON.stringify(fed) === '["common-bream"]', JSON.stringify(fed));
+  await page.screenshot({ path: 'dist/verify/aquarium-fed.png' });
+  await page.click('#feedTank');
+  await page.waitForFunction(() => document.querySelector('#log')?.textContent?.includes('The hunters want live food'), null, { timeout: 2000 }).catch(() => {});
+  report('the aquarium: nothing to feed, refused with what it needs', (await logText(page)).includes('The hunters want live food'));
+});
+
 await check('chatter: the innkeeper says a line over their head, pale and outlined, not in the log (8.23)', DESKTOP, '?dev&seed=1', async (page) => {
   await openBench(page);
   await page.selectOption('#dev-event', 'nightfall');

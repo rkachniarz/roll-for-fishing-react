@@ -24,6 +24,15 @@ const QUARTER = { surface: 0, upper: 1, lower: 2, bottom: 3 };
 /** How often a fish heads somewhere outside its quarter, so the water doesn't look ruled into bands. */
 const WANDER = 0.15;
 
+/**
+ * A species' middle length in cm, for a swimmer with no actual fish behind it (the title screen's).
+ * @param {string} species
+ */
+function sizeOf(species) {
+  const size = content.fish[species]?.size;
+  return size ? (size.min + size.max) / 2 : 0;
+}
+
 /** Frames of the tail's beat. */
 const FRAMES = 6;
 
@@ -173,6 +182,7 @@ function alphaOf(art, look) {
  * @property {{ x: number, y: number }} place  Where it keeps in its shoal, from the leader.
  * @property {number} scatterUntil  Bolting from a strike at its shoal until then (D151).
  * @property {number} fleeUntil  Keeping away from a passing predator until then (D152).
+ * @property {number} size  Its length in cm: the fish's own, or its species' middle length (D203).
  * @property {number} burstUntil
  * @property {number} nextGoal
  * @property {number} beat  Where the tail is in its beat, in frames.
@@ -258,8 +268,9 @@ export function createShoal(parent, rand) {
     layer,
     /**
      * Who swims, and where: fish already swimming keep going.
-     * @param {{ key: string, species: string, look?: 'own' | 'shadow' | 'small', x?: number, y?: number,
+     * @param {{ key: string, species: string, size?: number, look?: 'own' | 'shadow' | 'small', x?: number, y?: number,
      *   box?: { x0: number, y0: number, x1: number, y1: number } }[]} list  `box`: where this one swims, if not the shoal's.
+     *   `size`: the actual fish's length in cm, which hiding goes by (D203); left out, its species' middle length.
      * @param {{ x0: number, y0: number, x1: number, y1: number }} bounds
      */
     set(list, bounds) {
@@ -306,6 +317,7 @@ export function createShoal(parent, rand) {
           place: { x: 0, y: 0 },
           scatterUntil: 0,
           fleeUntil: 0,
+          size: f.size ?? sizeOf(f.species),
           burstUntil: 0,
           nextGoal: 0,
           beat: rand() * 6,
@@ -361,17 +373,16 @@ export function createShoal(parent, rand) {
     update(now) {
       const dt = Math.min(0.1, last ? (now - last) / 1000 : 0);
       last = now;
-      // Small fish keep away from a predator swimming near (D152): checked a few times a second.
+      // A fish keeps away from a predator swimming near that could eat it (D152, D203): the meal rule,
+      // by the two fish's own lengths. Checked a few times a second.
       if (now - lastHide > 200) {
         lastHide = now;
+        const prey = content.rules.tank?.preyRatio ?? 0.5;
         for (const s of swimmers) {
           if (now < s.fleeUntil) continue;
-          const mine = content.fish[s.species];
-          const myLength = mine ? (mine.size.min + mine.size.max) / 2 : 0;
           for (const p of swimmers) {
-            const them = content.fish[p.species];
-            if (p === s || !them?.predator || (s.box ?? box) !== (p.box ?? box)) continue;
-            if ((them.size.min + them.size.max) / 2 < myLength * (content.rules.tank?.hideRatio ?? 2)) continue;
+            if (p === s || !content.fish[p.species]?.predator || (s.box ?? box) !== (p.box ?? box)) continue;
+            if (!(s.size < p.size * prey)) continue;
             const dx = s.x - p.x;
             const dy = s.y - p.y;
             if (Math.abs(dx) > 40 || Math.abs(dy) > 18) continue;

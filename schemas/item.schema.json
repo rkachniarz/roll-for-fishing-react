@@ -24,6 +24,7 @@
       "description": "A bait's kind, from rules/fish-preferences.json: the fish that prefer it are likelier (D101). Only for the bait slot.",
       "$ref": "common.schema.json#/definitions/id"
     },
+    "live": { "description": "A live bait (D203): worms, a frog, a small fish. The aquarium's Feed takes one of these before a fish from the bucket. Only for the bait slot.", "type": "boolean" },
     "bobber": {
       "description": "A bobber's looks (D83): colours in place of the red feather and the tan float. Bobbers are cosmetic.",
       "type": "object",

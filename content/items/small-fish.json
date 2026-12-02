@@ -8,6 +8,7 @@
   "value": 0,
   "slot": "bait",
   "bait": "small-fish",
+  "live": true,
   "effects": [
     {
       "value": "fishFind",

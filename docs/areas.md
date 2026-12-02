@@ -31,6 +31,10 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - `docs/sources.md`: Taste (D138)
 - `docs/sources.md`: People's names (D187)
 - `docs/sources.md`: Faces (D187, D188)
+- `docs/ui.md`: Colours (D81)
+- `docs/ui.md`: Rarity (D49, D81)
+- `docs/ui.md`: Colours that ignore the theme (D81)
+- `docs/ui.md`: Type (D132, D121)
 
 **Decisions:**
 
@@ -127,6 +131,7 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 - `docs/sources.md`: Who eats whom (D152, D155)
 - `docs/sources.md`: Endangered fish (D140)
 - `docs/sources.md`: Taste (D138)
+- `docs/ui.md`: Rarity (D49, D81)
 
 **Traps** (each file's `Trap:` lines; the file has the detail):
 
@@ -391,6 +396,11 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 - `docs/sources.md`: Shoaling (D151, D154)
 - `docs/sources.md`: People's names (D187)
 - `docs/sources.md`: Faces (D187, D188)
+- `docs/ui.md`: Rarity (D49, D81)
+- `docs/ui.md`: Type (D132, D121)
+- `docs/ui.md`: Sizes and the page's scale (D121, D10, D119)
+- `docs/ui.md`: Whole pixels (D10, R7.3)
+- `docs/ui.md`: Touch and pointer (D10, D119, D163, D164)
 
 **Traps** (each file's `Trap:` lines; the file has the detail):
 
@@ -474,6 +484,7 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 - `docs/sources.md`: Who eats whom (D152, D155)
 - `docs/sources.md`: Endangered fish (D140)
 - `docs/sources.md`: Taste (D138)
+- `docs/ui.md`: WoW's patterns, copied so far (D29)
 
 **Traps** (each file's `Trap:` lines; the file has the detail):
 
@@ -547,6 +558,9 @@ Locations and spots, the map, events and their words, the town and its people, t
 - `docs/sources.md`: Who eats whom (D152, D155)
 - `docs/sources.md`: People's names (D187)
 - `docs/sources.md`: Faces (D187, D188)
+- `docs/ui.md`: Sizes and the page's scale (D121, D10, D119)
+- `docs/ui.md`: Whole pixels (D10, R7.3)
+- `docs/ui.md`: Touch and pointer (D10, D119, D163, D164)
 
 **Traps** (each file's `Trap:` lines; the file has the detail):
 
@@ -623,6 +637,7 @@ How people look and what they are called: the parts and colours of a face, portr
 
 - `docs/sources.md`: People's names (D187)
 - `docs/sources.md`: Faces (D187, D188)
+- `docs/ui.md`: WoW's patterns, copied so far (D29)
 
 **Traps** (each file's `Trap:` lines; the file has the detail):
 
@@ -673,6 +688,15 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - `docs/sources.md`: Taste (D138)
 - `docs/sources.md`: People's names (D187)
 - `docs/sources.md`: Faces (D187, D188)
+- `docs/ui.md`: Colours (D81)
+- `docs/ui.md`: Rarity (D49, D81)
+- `docs/ui.md`: Colours that ignore the theme (D81)
+- `docs/ui.md`: Type (D132, D121)
+- `docs/ui.md`: Sizes and the page's scale (D121, D10, D119)
+- `docs/ui.md`: Whole pixels (D10, R7.3)
+- `docs/ui.md`: Shapes: frames, borders, corners (D79)
+- `docs/ui.md`: Touch and pointer (D10, D119, D163, D164)
+- `docs/ui.md`: WoW's patterns, copied so far (D29)
 
 **Traps** (each file's `Trap:` lines; the file has the detail):
 
@@ -810,6 +834,9 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - `docs/sources.md`: Taste (D138)
 - `docs/sources.md`: People's names (D187)
 - `docs/sources.md`: Faces (D187, D188)
+- `docs/ui.md`: Type (D132, D121)
+- `docs/ui.md`: Sizes and the page's scale (D121, D10, D119)
+- `docs/ui.md`: Touch and pointer (D10, D119, D163, D164)
 
 **Decisions:**
 

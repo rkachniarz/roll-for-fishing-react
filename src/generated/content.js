@@ -7489,6 +7489,7 @@ export const content = {
       "value": 1,
       "slot": "bait",
       "bait": "crayfish",
+      "live": true,
       "effects": [
         {
           "value": "fishFind",
@@ -8261,6 +8262,7 @@ export const content = {
       "value": 1,
       "slot": "bait",
       "bait": "frog",
+      "live": true,
       "effects": [
         {
           "value": "fishFind",
@@ -8372,6 +8374,7 @@ export const content = {
       "value": 1,
       "slot": "bait",
       "bait": "maggot",
+      "live": true,
       "effects": [
         {
           "value": "fishFind",
@@ -8688,6 +8691,7 @@ export const content = {
       "value": 1,
       "slot": "bait",
       "bait": "shrimp",
+      "live": true,
       "effects": [
         {
           "value": "fishFind",
@@ -8741,6 +8745,7 @@ export const content = {
       "value": 0,
       "slot": "bait",
       "bait": "small-fish",
+      "live": true,
       "effects": [
         {
           "value": "fishFind",
@@ -9050,6 +9055,7 @@ export const content = {
       "value": 1,
       "slot": "bait",
       "bait": "worm",
+      "live": true,
       "effects": [
         {
           "value": "fishFind",
@@ -17100,8 +17106,7 @@ export const content = {
       "preyRatio": 0.5,
       "chancePerDay": 15,
       "days": 7,
-      "fedDays": 3,
-      "hideRatio": 2
+      "fedDays": 3
     },
     "weather-scales": {
       "id": "weather-scales",

@@ -456,14 +456,14 @@ function aquariumPane(state, on) {
 }
 
 /**
- * Feeding the tank (D152): a button that uses one bait from the bags; how long the last feeding lasts.
+ * Feeding the tank (D152, D203): a button that feeds a live bait or a small bucket fish; how long the last
+ * feeding lasts. Always pressable: with nothing to feed, the engine refuses with a line saying what it needs.
  * @param {GameState} state
  * @param {{ feed?: () => void }} on
  */
 function feedRow(state, on) {
-  const bait = state.bags.find((b) => content.items[b.id]?.slot === 'bait');
   const fed = (state.tank?.fedUntil ?? 0) > state.time;
-  const button = el('button', { type: 'button', className: 'trade-button', id: 'feedTank', textContent: t('aquarium.feed'), disabled: !bait });
+  const button = el('button', { type: 'button', className: 'trade-button', id: 'feedTank', textContent: t('aquarium.feed') });
   button.addEventListener('click', () => on.feed?.());
   return [
     el('p', { className: 'muted', textContent: fed ? t('aquarium.fed', { hours: hoursText((state.tank?.fedUntil ?? 0) - state.time) }) : t('aquarium.hungry') }),

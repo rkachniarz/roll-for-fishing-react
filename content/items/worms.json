@@ -7,6 +7,7 @@
   "value": 1,
   "slot": "bait",
   "bait": "worm",
+  "live": true,
   "effects": [
     {
       "value": "fishFind",

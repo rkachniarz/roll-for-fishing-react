@@ -13,7 +13,7 @@
       "const": "tank"
     },
     "preyRatio": {
-      "description": "A predator can eat a fish shorter than this share of its own length.",
+      "description": "A predator can eat a fish shorter than this share of its own length; drawn swimming, a fish hides from one that could eat it (D203).",
       "type": "number",
       "exclusiveMinimum": 0,
       "maximum": 1
@@ -30,13 +30,8 @@
       "minimum": 1
     },
     "fedDays": {
-      "description": "Game days a bait fed to the tank keeps the predators from hunting.",
+      "description": "Game days a feeding (a live bait, or a small fish from the bucket, D203) keeps the predators from hunting.",
       "type": "integer",
-      "minimum": 1
-    },
-    "hideRatio": {
-      "description": "Drawn swimming, a fish keeps away from a predator whose species is this many times its size.",
-      "type": "number",
       "minimum": 1
     }
   },
@@ -45,8 +40,7 @@
     "preyRatio",
     "chancePerDay",
     "days",
-    "fedDays",
-    "hideRatio"
+    "fedDays"
   ],
   "additionalProperties": false
 }

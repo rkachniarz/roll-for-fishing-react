@@ -24,9 +24,9 @@ import { SILT_DRIFT, paintSwampUnder, underFloor } from './swamp-under.js';
  *   src/engine/hotspots.js), in the play area's pixels; a figure in its townsperson's colours.
  * @typedef {{ kind: 'town', buildings: Building[], here: string | null, night?: boolean, hotspots?: ViewHotspot[] }
  *   | { kind: 'inside', hotspots: ViewHotspot[], night?: boolean }
- *   | { kind: 'room', tank: { key: string, species: string }[] | null }
- *   | { kind: 'dive', fish: { key: string, species: string }[], under?: string }
- *   | { kind: 'look', fish: { key: string, species: string, look: 'own' | 'shadow' }[], plants: string[], under?: string }
+ *   | { kind: 'room', tank: { key: string, species: string, size?: number }[] | null }
+ *   | { kind: 'dive', fish: { key: string, species: string, size?: number }[], under?: string }
+ *   | { kind: 'look', fish: { key: string, species: string, size?: number, look: 'own' | 'shadow' }[], plants: string[], under?: string }
  *   | { kind: 'title', fish: { key: string, species: string }[] }} View
  */
 

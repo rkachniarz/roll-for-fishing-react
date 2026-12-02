@@ -434,20 +434,46 @@ export function tankMeals(state, given) {
 }
 
 /**
- * Feeds the tank (D152): one bait from the bags, and the predators don't hunt
- * for a few game days.
+ * What feeding the tank would take now (D203, refines D152): a live bait from
+ * the bags, the first there; else the smallest fish in the bucket that a
+ * hunter in the tank could eat; else nothing, and Feed is refused.
+ * @param {GameState} state
+ * @returns {{ item: string } | { index: number } | null}  The bait, or the bucket stack.
+ */
+export function tankFood(state) {
+  const bait = state.bags.find((b) => content.items[b.id]?.live);
+  if (bait) return { item: bait.id };
+  const hunters = (state.aquarium ?? []).filter((f) => content.fish[f.species]?.predator);
+  let best = -1;
+  state.bucket.forEach((b, i) => {
+    if (!hunters.some((h) => eats(h, b.fish))) return;
+    if (best < 0 || b.fish.size < state.bucket[best].fish.size) best = i;
+  });
+  return best >= 0 ? { index: best } : null;
+}
+
+/**
+ * Feeds the tank (D152, D203): a live bait from the bags, else the smallest
+ * bucket fish a hunter could eat, and the predators don't hunt for a few game
+ * days. With neither, refused with a line saying what it needs.
  * @param {GameState} state
  * @returns {{ state: GameState, events: GameEvent[] }}
  */
 export function feedTank(state) {
-  const bait = state.bags.find((b) => content.items[b.id]?.slot === 'bait');
-  if (!atAquarium(state) || !bait) return { state, events: [] };
+  if (!atAquarium(state)) return { state, events: [] };
+  const food = tankFood(state);
+  if (!food) return { state, events: [{ type: 'tank-hungry' }] };
   const next = structuredClone(state);
-  const mine = /** @type {{ id: string, count: number }} */ (next.bags.find((b) => b.id === bait.id));
-  mine.count--;
-  next.bags = next.bags.filter((b) => b.count > 0);
+  /** @type {GameEvent} */
+  let event;
+  if ('item' in food) {
+    const mine = /** @type {{ id: string, count: number }} */ (next.bags.find((b) => b.id === food.item));
+    mine.count--;
+    next.bags = next.bags.filter((b) => b.count > 0);
+    event = { type: 'tank-fed', item: food.item };
+  } else event = { type: 'tank-fed', fish: /** @type {FishInstance} */ (fromBucket(next, food.index)) };
   next.tank = { ...(next.tank ?? { day: 0, fedUntil: 0 }), fedUntil: next.time + content.rules.tank.fedDays * 24 * 60 };
-  return { state: next, events: [{ type: 'tank-fed', item: bait.id }] };
+  return { state: next, events: [event] };
 }
 
 /**
