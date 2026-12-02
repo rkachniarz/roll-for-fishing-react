@@ -597,6 +597,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 - D200 The junk collector _(refined by D204)_
 - D201 Chatter that calls the player
 - D202 The owner's answers on REVIEW.md, first batch
+- D204 The owner's answers on REVIEW.md: the town and its events
 
 ## People: faces and names
 
@@ -771,6 +772,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D196 The owner's answers on 8.19 _(refined by D204)_
 - D199 Chatter
 - D202 The owner's answers on REVIEW.md, first batch
+- D204 The owner's answers on REVIEW.md: the town and its events
 
 ## Tools, checks and publishing
 

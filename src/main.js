@@ -973,13 +973,9 @@ function describeEvent(e) {
     case 'gear-rebuilding':
       // A snapped piece mends, its own d20 resting for a while (8.19, D196).
       return tParts('log.gear-rebuilding', { item: itemLink(e.item) });
-    case 'place-hid': {
-      // A place that hid with the player in it (8.19): back where they came from (D196). The line names
-      // only where they go, so it fits any place that hides.
-      const loc = content.locations[e.to.location];
-      const where = loc?.spots?.find((/** @type {{ id: string }} */ x) => x.id === e.to.spot);
-      return [t('log.place-hid', { to: t(where?.name ?? loc?.name ?? e.to.location) })];
-    }
+    case 'place-hid':
+      // A place that hid with the player in it sends them back where they came from (D196), silently (D204).
+      return null;
     case 'gear-item': {
       const parts = tParts('log.gear-found', { item: itemLink(e.found) });
       return e.count > 1 ? [...parts, ` ×${e.count}`] : parts;

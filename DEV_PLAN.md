@@ -330,11 +330,12 @@ any call the agent makes that the owner didn't (D76).
   - **Where:** `src/engine/fish.js` (`fishNameKeys`, `sameFish`, `bendFish`), `src/strings.js`, tests on stacking.
   - **Done when:** tests: a bent fish stacks with an identical plain one, and its name has no mark.
   *Built 2026-12-02 (history.md): `bendFish` sets no mark; the `fish.bent` string removed.*
-- [ ] **13.6** The rift fish's line (D202): just "This fish is not from here.", straight after the catch line.
+- [x] **13.6** The rift fish's line (D202): just "This fish is not from here.", straight after the catch line.
   - **What:** `log.rift` becomes "This fish is not from here."; check the `rift` event comes right after the catch's
     line in the log, and move it there if not.
   - **Where:** `src/strings.js` (`log.rift`), the event order in `src/engine/game.js` and `logEvents` in `src/main.js`.
   - **Done when:** a test or verify check sees the two lines in that order.
+  *Built 2026-12-02 (history.md): the new line; the `rift` event already came straight after `caught`.*
 - [ ] **13.7** The dice (D202, refines D99, D128). Takes this batch's items off 9.6.
   - **What:** (a) **everything waits for the dice:** the bucket's count, the XP bar and anything else that changes at
     the strike (a level-up too) change when the dice land, as the log already does; (b) **a natural 20 is gold on
@@ -443,11 +444,12 @@ any call the agent makes that the owner didn't (D76).
   - **Where:** `content/locations/town.json` (the `stairs` hotspot), `content/events/inn-stairs.md`,
     `content/events/innkeeper-first.md`, what learns the town's spots when the town opens.
   - **Done when:** a test or verify check climbs the stairs before talking to the innkeeper.
-- [ ] **13.21** No log line when a place hides (D204, refines D196).
+- [x] **13.21** No log line when a place hides (D204, refines D196).
   - **What:** the player is still sent back (to the square, or where a new game starts), silently; `log.place-hid`
     goes from `src/strings.js` and from where it is logged.
   - **Where:** `src/strings.js`, `src/main.js` (`logEvents`), the engine's event for it.
   - **Done when:** `npm test` passes and the string is gone.
+  *Built 2026-12-02 (history.md): the event stays, unlogged; `log.place-hid` removed.*
 - [ ] **13.22** The junk collector: random tales, and empty bags (D204, refines D200).
   - **What:** each trade tells a tale she hasn't told yet, picked at random from the events stream (D4), not in
     order; once all ten are told, "I've told you all I know" (placeholder). With no junk in the bags she only says

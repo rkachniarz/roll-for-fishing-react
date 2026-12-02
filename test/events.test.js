@@ -1023,6 +1023,8 @@ x
     const events = afterCast(after, diceFor(createRng(1)), {});
     assert.equal(after.spot, content.rules['new-game'].spot);
     assert.ok(events.some((e) => e.type === 'place-hid'));
+    // Sent back silently (D204): the event moves the player, and no log line names it.
+    assert.equal(t('log.place-hid'), 'log.place-hid', 'no string for it');
   } finally {
     lake.spots.pop();
   }

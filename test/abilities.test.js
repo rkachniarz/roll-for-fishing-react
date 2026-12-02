@@ -268,6 +268,23 @@ test('Rift Fishing brings fish from the rift table now and then; Bend Reality do
   assert.ok(doubled > alone * 1.5, `about twice as often: ${doubled} against ${alone}`);
 });
 
+test("a rift fish's line comes straight after the catch's (D202)", () => {
+  let seen = 0;
+  for (let seed = 1; seed <= 200 && seen < 5; seed++) {
+    const s = hero('fishing-wizard', { 1: 'summon-fish', 3: 'rift-fishing' }, seed);
+    const out = castLine(s, 0, { extra: [FISH, boost('riftChance', 100)] });
+    if (out.cast.line.kind !== 'fish' || !out.cast.line.rift) continue;
+    const bitten = tick(out.state, out.cast, out.cast.biteAt);
+    const done = strikeLine(bitten.state, bitten.cast, out.cast.biteAt + 100);
+    const struck = done.cast.phase === 'fight' ? strikeLine(done.state, done.cast, done.cast.fightAt + 100) : done;
+    if (resultOf(struck) !== 'caught') continue;
+    const types = struck.events.map((e) => e.type);
+    assert.equal(types[types.indexOf('caught') + 1], 'rift', `seed ${seed}: ${types.join(', ')}`);
+    seen++;
+  }
+  assert.ok(seen >= 3, `enough rift catches to tell: ${seen}`);
+});
+
 test('a Greedy fish brings what was caught on it into the bags', () => {
   for (let seed = 1; seed <= 100; seed++) {
     const s = hero('rogue-fisher', { 1: 'gut', 3: 'greedy-fish' }, seed);

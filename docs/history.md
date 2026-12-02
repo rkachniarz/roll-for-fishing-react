@@ -960,3 +960,9 @@ sheet throws to try C6 on.
   the meter fired 59.4 → 14.7 times per game (Fighter), 57.0 → 14.0 (Wizard), 57.5 → 14.2 (Rogue), once every 34–36
   casts with empty hooks, gear and perks; events started stayed at 15.8–15.9 per game, 0.032 per cast, since the
   Lake's meter events come once a game either way (nightfall, by its needs, is about 10 of them).
+- **13.6** The rift fish's line (2026-12-02, D202): `log.rift` reads "This fish is not from here."; `resolveCast`
+  already pushed the `rift` event straight after `caught`, so nothing moved. A test in `test/abilities.test.js`
+  catches rift fish and finds `rift` right after `caught` in the events, the order the log writes them in.
+- **13.21** No log line when a place hides (2026-12-02, D204): `leaveHidden` still sends the player back and returns
+  its `place-hid` event (the tests read it), but `describeEvent` in `src/main.js` gives it no line, and the
+  `log.place-hid` string is gone, from the placeholders too. `test/events.test.js` checks the string is gone.

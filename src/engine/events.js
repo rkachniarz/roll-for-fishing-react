@@ -368,6 +368,7 @@ export function tapEvent(state, id) {
  * they can still go there; or else to the town's first spot, as a new game's
  * start if the town isn't open yet. Held at a location (R10.8), they stay in
  * it, at its first spot still there. Moved as an event's `go:` moves them.
+ * The event it returns writes no log line (D204).
  * Changes `state` in place.
  * @param {GameState} state
  * @returns {GameEvent[]}
