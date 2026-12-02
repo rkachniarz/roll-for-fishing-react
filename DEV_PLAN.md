@@ -683,7 +683,7 @@ placeholder, it's added here.
 
 ## Writing
 
-- [ ] **CR-10** Events: about ten more after the frog, the real quest chain (in place of 7.4's placeholder), the set
+- [ ] **CR-10** Events: at least 200 meter events in the end (D205), starting with about ten more after the frog, the real quest chain (in place of 7.4's placeholder), the set
   pages (8.7), and the story (`docs/ideas.md`), with the town's visitors when they come. *From 8.18: the
   bird's events (`mechanical-bird`, `mechanical-bird-again`, `bird-returns`, `the-bird`), the prisoner's
   (`escaped-prisoner`, `prisoner-guard`, `the-marked-stone`) and the bog's (`body-in-the-bog`), from the owner's notes,

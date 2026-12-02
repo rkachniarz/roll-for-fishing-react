@@ -67,10 +67,6 @@ the dive and Look Underwater show most of them.
 Claude's guesses and first goes in the town and its events, unchecked in play. Delete a line once it looks right, or
 say what's off.
 
-- **The slower event meter changed no event count yet** (13.1, D202): in `npm run sim` the meter now fires about 14
-  times in 500 casts instead of 58, but the Lake's meter events each come once a game either way (the frog and the
-  escaped prisoner are `once`; the junk collector stays away 14–50 days after, and came once in every simulated game), so events per
-  cast stay at 0.032. Should more meter events come back, or is that right for now?
 - **Chatter's timing and size:** the first line 2.5 seconds after arriving, the others spread over the minute; the
   text six scene pixels tall, never under 10 CSS pixels (`dist/verify/chatter.png`).
 - **The sewers' placeholder painting** (`src/scene/sewers.js`): lamp-lit at any hour, dry in any weather. Does the
