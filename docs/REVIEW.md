@@ -77,6 +77,11 @@ the dive and Look Underwater show most of them.
 Claude's guesses and first goes in the town and its events, unchecked in play. Delete a line once it looks right, or
 say what's off.
 
+- **The Guild's man leaving unseen is a new event word,** `silent: true` (13.19, D204): an event never shown, whose
+  choice only sets flags, counters and timers. Fine as a general word, or should the engine have cleared his wait
+  itself?
+- **The hotspot word `otherwise`** (D197) is kept in the engine though nothing uses it since the stairs always lead
+  up (13.20). Keep it for later, or take it out?
 - **Chatter's timing and size:** the first line 2.5 seconds after arriving, the others spread over the minute; the
   text six scene pixels tall, never under 10 CSS pixels (`dist/verify/chatter.png`).
 - **The sewers' placeholder painting** (`src/scene/sewers.js`): lamp-lit at any hour, dry in any weather. Does the

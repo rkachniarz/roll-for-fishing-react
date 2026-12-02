@@ -10744,7 +10744,6 @@ export const content = {
               "shape": "stairs",
               "colour": "#5e4028",
               "go": "room",
-              "otherwise": "inn-stairs",
               "placeholder": true,
               "needs": []
             },
@@ -10808,8 +10807,7 @@ export const content = {
         },
         {
           "id": "room",
-          "name": "location.town.spots.room.name",
-          "learnAfter": 1000000
+          "name": "location.town.spots.room.name"
         },
         {
           "id": "alchemist",
@@ -18032,16 +18030,8 @@ export const content = {
         "event.guild-man-gone.title"
       ],
       "once": false,
-      "trigger": "arrive",
+      "trigger": "needs",
       "needs": [
-        {
-          "kind": "location",
-          "id": "town"
-        },
-        {
-          "kind": "spot",
-          "id": "square"
-        },
         {
           "kind": "timer-done",
           "name": "guild-wait"
@@ -18085,7 +18075,7 @@ export const content = {
           ]
         }
       },
-      "placeholder": true
+      "silent": true
     },
     "guild-man-leaves": {
       "id": "guild-man-leaves",
@@ -18093,16 +18083,8 @@ export const content = {
         "event.guild-man-leaves.title"
       ],
       "once": false,
-      "trigger": "arrive",
+      "trigger": "needs",
       "needs": [
-        {
-          "kind": "location",
-          "id": "town"
-        },
-        {
-          "kind": "spot",
-          "id": "square"
-        },
         {
           "kind": "timer-done",
           "name": "guild-wait"
@@ -18146,7 +18128,7 @@ export const content = {
           ]
         }
       },
-      "placeholder": true
+      "silent": true
     },
     "guild-man": {
       "id": "guild-man",
@@ -18612,7 +18594,8 @@ export const content = {
           ]
         }
       },
-      "placeholder": true
+      "placeholder": true,
+      "retired": true
     },
     "innkeeper-first": {
       "id": "innkeeper-first",
@@ -18671,12 +18654,6 @@ export const content = {
                   "set": true
                 },
                 {
-                  "kind": "learn",
-                  "what": "spot",
-                  "location": "town",
-                  "id": "room"
-                },
-                {
                   "kind": "go",
                   "location": "town",
                   "spot": "room"
@@ -18711,12 +18688,6 @@ export const content = {
                   "set": true
                 },
                 {
-                  "kind": "learn",
-                  "what": "spot",
-                  "location": "town",
-                  "id": "room"
-                },
-                {
                   "kind": "go",
                   "location": "town",
                   "spot": "room"
@@ -18743,12 +18714,6 @@ export const content = {
                   "set": true
                 },
                 {
-                  "kind": "learn",
-                  "what": "spot",
-                  "location": "town",
-                  "id": "room"
-                },
-                {
                   "kind": "shop",
                   "id": "stew"
                 }
@@ -18765,12 +18730,6 @@ export const content = {
                   "kind": "flag",
                   "name": "met-innkeeper",
                   "set": true
-                },
-                {
-                  "kind": "learn",
-                  "what": "spot",
-                  "location": "town",
-                  "id": "room"
                 }
               ]
             }
@@ -22111,11 +22070,11 @@ export const strings = {
     "event.guild-man-back.start.text.0.else": "The man in the dark hood is back in the shade beside the inn's door, and this time he nods to you.",
     "event.guild-man-back.start.0": "Best not to stare",
     "event.guild-man-gone.title": "An empty shade",
-    "event.guild-man-gone.start.text": "The shade beside the inn's door is empty. The man in the hood is gone.",
-    "event.guild-man-gone.start.0": "Never mind",
+    "event.guild-man-gone.start.text": "Never shown: the man in the hood leaves the shade beside the inn's door.",
+    "event.guild-man-gone.start.0": "He is gone",
     "event.guild-man-leaves.title": "An empty shade",
-    "event.guild-man-leaves.start.text": "The shade beside the inn's door is empty. The man in the hood is gone; the rats will have to wait.",
-    "event.guild-man-leaves.start.0": "Never mind",
+    "event.guild-man-leaves.start.text": "Never shown: the man in the hood leaves the shade beside the inn's door; the rats will have to wait.",
+    "event.guild-man-leaves.start.0": "He is gone",
     "event.guild-man.title": "A man in the shade",
     "event.guild-man.start.text": "In the shade beside the inn's door, a man in a dark hood leans on the wall. On his sleeve, stitched small, is an open hand over a closed eye.",
     "event.guild-man.start.0": "Best not to stare",
@@ -22395,12 +22354,6 @@ export const placeholderKeys = [
   "event.guild-man-back.start.text.0",
   "event.guild-man-back.start.text.0.else",
   "event.guild-man-back.title",
-  "event.guild-man-gone.start.0",
-  "event.guild-man-gone.start.text",
-  "event.guild-man-gone.title",
-  "event.guild-man-leaves.start.0",
-  "event.guild-man-leaves.start.text",
-  "event.guild-man-leaves.title",
   "event.guild-man.start.0",
   "event.guild-man.start.text",
   "event.guild-man.title",

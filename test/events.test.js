@@ -1474,7 +1474,7 @@ test('the Guild comes calling: the man in the shade at night, the sack, the sewe
   assert.equal(counter(again.state, 'guild-orders'), 2);
 });
 
-test('the Guild ignored: gone after a d4 of days, back a d6 of nights later; after the first trip, in the next half of the year (8.20)', () => {
+test('the Guild ignored: gone after a d4 of days without a word, back a d6 of nights later; after the first trip, in the next half of the year (8.20, 13.19)', () => {
   let s = guildSquare({ 'guild-trust': true });
   arrive(s);
   s = choose(s, 0).state;
@@ -1483,24 +1483,54 @@ test('the Guild ignored: gone after a d4 of days, back a d6 of nights later; aft
   assert.ok(spotIds(s).includes('thief'));
   const gone = /** @type {number} */ (s.timers['guild-wait'].time);
   assert.ok(!spotIds({ ...s, time: night(Math.floor(gone / DAY) + 1) }).includes('thief'), 'gone once his wait is up');
-  s = structuredClone({ ...s, time: gone });
-  assert.deepEqual(arrive(s), [{ type: 'event-started', event: 'guild-man-gone' }]);
-  s = choose(s, 0).state;
-  const comes = /** @type {number} */ (s.timers['guild-call'].time);
-  const nights = (comes - s.time) / DAY;
-  assert.ok(Number.isInteger(nights) && nights >= 1 && nights <= 6, String(nights));
+
+  // He leaves without a word (D204): no event shown, wherever the player is when it is noticed, and his return
+  // counted from when his wait ran out, not from then.
+  const later = gone + 10 * DAY;
+  /** @param {GameState} from @param {number} time */
+  const leftAt = (from, time) => structuredClone({ ...from, location: 'lake', spot: content.locations.lake.spots[0].id, time });
+  const away = leftAt(s, later);
+  assert.deepEqual(arrive(away), [], 'arriving at the Lake: nothing shown');
+  assert.equal(away.timers['guild-wait'], undefined, 'his wait cleared');
+  assert.equal(away.event, null);
+  const comes = /** @type {number} */ (away.timers['guild-call'].time);
+  const nights = (comes - gone) / DAY;
+  assert.ok(Number.isInteger(nights) && nights >= 1 && nights <= 6, `from the wait's end: ${nights}`);
+  assert.notEqual(away.streams.events, s.streams.events, 'the d6 from the events stream');
+  // The same after a cast by day, never coming by the square at all.
+  const cast = leftAt(s, later + 11 * 60);
+  assert.deepEqual(afterCast(cast, diceFor(createRng(5)), {}).filter((e) => e.type === 'event-started'), []);
+  assert.equal(cast.timers['guild-wait'], undefined);
+  assert.ok(cast.timers['guild-call'].time >= gone + DAY && cast.timers['guild-call'].time <= gone + 6 * DAY);
+  // And arriving at the square: no empty shade, only the man back if his nights are up.
   s = structuredClone({ ...s, time: night(Math.floor(comes / DAY) + 1) });
   assert.deepEqual(arrive(s), [{ type: 'event-started', event: 'guild-man-back' }]);
+  assert.equal(s.eventsLast?.['guild-man-gone']?.time, gone, 'settled as of the end of his wait');
   s = choose(s, 0).state;
   assert.match(slideText(tapHotspot(s, 'thief').state), /Will you come with me\?/, 'the same offer');
 
-  // After a trip, ignored again: back on a day of the next half of the year.
-  s = structuredClone({ ...s, time: /** @type {number} */ (s.timers['guild-wait'].time), flags: { ...s.flags, 'guild-trips': 1 } });
-  assert.deepEqual(arrive(s), [{ type: 'event-started', event: 'guild-man-leaves' }]);
-  s = choose(s, 0).state;
+  // After a trip, ignored again: gone without a word, back on a day of the half of the year after his wait ran out.
+  const wait = /** @type {number} */ (s.timers['guild-wait'].time);
+  s = leftAt({ ...s, flags: { ...s.flags, 'guild-trips': 1 } }, wait + 60 * DAY);
+  assert.deepEqual(arrive(s), []);
+  assert.equal(s.timers['guild-wait'], undefined);
   const call = /** @type {number} */ (s.timers['guild-call'].time) / DAY;
-  const half = Math.floor(Math.floor(s.time / DAY) / 56);
+  const half = Math.floor(Math.floor(wait / DAY) / 56);
   assert.ok(call >= (half + 1) * 56 && call < (half + 2) * 56, String(call));
+});
+
+test('a silent event: only flags, counters and timers, one slide, started by its needs (13.19)', () => {
+  /** @param {string} front @param {string} body */
+  const file = (front, body) => `---\nid: test-quiet\ntitle: x\n${front}needs: flag a\n---\n\n## a\nx\n\n${body}`;
+  const ok = parseEvent(file('trigger: needs\nsilent: true\n', '- Done -> end\n  clear: a\n  add: b 1\n  timer: c 3 days\n'));
+  assert.deepEqual(ok.errors, []);
+  assert.equal(ok.event?.silent, true);
+  const bad = (/** @type {string} */ text) => parseEvent(text).errors.join(' | ');
+  assert.match(bad(file('silent: true\n', '- Done -> end\n  clear: a\n')), /trigger: needs/);
+  assert.match(bad(file('trigger: needs\nsilent: true\n', '- Done -> end\n  gain: 5 xp\n')), /not "xp"/);
+  assert.match(bad(file('trigger: needs\nsilent: true\n', '- On -> b\n\n## b\ny\n\n- Done -> end\n')), /one slide/);
+  assert.equal(content.events['guild-man-gone'].silent, true);
+  assert.equal(content.events['guild-man-leaves'].silent, true);
 });
 
 test('the sewers: hidden, a ratfish found only there, and the white items townsfolk need (8.20)', () => {

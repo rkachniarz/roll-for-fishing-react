@@ -20,7 +20,6 @@ house: give something to take something."
 - I gave you all my money? -> money
 - Thank you. I'll go up. -> end
   set: met-innkeeper
-  learn: spot town room
   go: town room
 
 ## money
@@ -30,7 +29,6 @@ The innkeeper shrugs. "Not my business what you remember."
 - Give something to take something? -> stew
 - I'll go up to my room -> end
   set: met-innkeeper
-  learn: spot town room
   go: town room
 
 ## stew
@@ -39,8 +37,6 @@ your fish in, take a bowl out. It'll keep the cold off your bones longer than an
 
 - Let me see the pot -> end
   set: met-innkeeper
-  learn: spot town room
   shop: stew
 - Maybe later -> end
   set: met-innkeeper
-  learn: spot town room

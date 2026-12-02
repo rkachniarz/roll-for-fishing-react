@@ -7,7 +7,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { content } from '../src/generated/content.js';
 import { deserialize, diceFrom, newGame, serialize } from '../src/engine/state.js';
-import { castLine, catchFish, lineAdjustable, poolKey, releaseFish, setLineDepth, useAbility, valuesFor } from '../src/engine/game.js';
+import { castLine, catchFish, lineAdjustable, poolKey, releaseFish, setLineDepth, travel, useAbility, valuesFor } from '../src/engine/game.js';
 import { lookStage, poolDue, tended } from '../src/engine/pool.js';
 import { spawningIn, stepWater } from '../src/engine/spawning.js';
 import { hasPlants, preferenceFactor } from '../src/engine/tables.js';
@@ -19,7 +19,7 @@ import { vendorStatus } from '../src/engine/schedule.js';
 import { addToStew, bowlOf, costStatus, eatFish, eatStew, eats, feedTank, letGo, offersFor, tankDanger, tankMeals, tasteFactor, toAquarium, trade } from '../src/engine/barter.js';
 import { coldLevel, coldPoints, conditionBuffs } from '../src/engine/conditions.js';
 import { passTime } from '../src/engine/passage.js';
-import { placeOpen } from '../src/engine/knowledge.js';
+import { placeOpen, spotKnown } from '../src/engine/knowledge.js';
 import { hotspotAt, hotspotsHere, insideHere, tapHotspot } from '../src/engine/hotspots.js';
 import { createRng } from '../src/rng.js';
 import { diceFor } from '../src/dice.js';
@@ -213,16 +213,29 @@ test("hotspots: the street's silent fence, the inn drawn inside, the innkeeper t
   assert.deepEqual(tapHotspot(inn, 'door'), { state: inn, events: [], go: 'square' }, 'the door walks out');
   assert.equal(tapHotspot(inn, 'bar').state, inn);
   assert.equal(tapHotspot(inn, 'fence').state, inn, "the street's hotspots aren't inside");
-  // The stairs up to the room (8.21), beside the door: always there (8.22); before the room is the player's, a
-  // line that it isn't theirs yet, and once they know of it, up they go.
-  assert.ok(here.includes('stairs'), 'there before the room is known');
-  const notYet = tapHotspot(inn, 'stairs');
-  assert.equal(notYet.state.event?.id, 'inn-stairs');
-  assert.equal(notYet.go, undefined);
-  const knows = /** @type {GameState} */ ({ ...inn, known: { ...inn.known, 'town:spot:room': 'found' } });
-  const stairs = /** @type {import('../src/engine/hotspots.js').Hotspot} */ (hotspotsHere(knows).find((h) => h.id === 'stairs'));
-  assert.equal(hotspotAt(knows, { x: stairs.x + stairs.w - 2, y: stairs.y + stairs.h - 2 })?.id, 'stairs');
-  assert.deepEqual(tapHotspot(knows, 'stairs'), { state: knows, events: [], go: 'room' }, 'up to the room');
+  // The stairs up to the room (8.21), beside the door: the room is always the player's (13.20, D204), so up they go.
+  assert.ok(here.includes('stairs'));
+  const stairs = /** @type {import('../src/engine/hotspots.js').Hotspot} */ (hotspotsHere(inn).find((h) => h.id === 'stairs'));
+  assert.equal(hotspotAt(inn, { x: stairs.x + stairs.w - 2, y: stairs.y + stairs.h - 2 })?.id, 'stairs');
+  assert.deepEqual(tapHotspot(inn, 'stairs'), { state: inn, events: [], go: 'room' }, 'up to the room');
+});
+
+test("the room is the player's from the start: up the stairs before talking to the innkeeper (13.20, D204)", () => {
+  // Sent to the inn by the night, and the innkeeper's first talk closed straight away: nothing learned from it.
+  let s = /** @type {GameState} */ ({ ...game({ hour: 23 }), event: { id: 'nightfall', slide: 'start' } });
+  s = choose(s, 1).state;
+  assert.equal(s.event?.id, 'innkeeper-first');
+  assert.ok(spotKnown(s, 'town', 'room'), 'known from the start of the town visit');
+  const unmet = /** @type {GameState} */ ({ ...s, event: null });
+  assert.ok(!unmet.flags['met-innkeeper']);
+  const up = tapHotspot(unmet, 'stairs');
+  assert.equal(up.go, 'room', 'the stairs lead up');
+  assert.equal(up.state.event, null, 'no "not yours yet"');
+  const room = travel(unmet, 'town', 'room');
+  assert.equal(room.error, undefined);
+  assert.equal(room.state.spot, 'room');
+  assert.ok(content.events['inn-stairs'].retired, 'its line retired (D44)');
+  assert.equal(content.locations.town.spots.find((/** @type {{ id: string }} */ sp) => sp.id === 'inn').hotspots.find((/** @type {{ id: string }} */ h) => h.id === 'stairs').otherwise, undefined);
 });
 
 test('a hotspot with needs shows only while they are met, over what it sits on (8.19, D194)', () => {

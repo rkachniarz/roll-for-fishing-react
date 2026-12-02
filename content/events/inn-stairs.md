@@ -6,8 +6,9 @@ once: false
 needs: location town
 needs: spot inn
 placeholder: true
-# The inn's stairs tapped before the room is the player's (8.22): the stairs hotspot in content/locations/town.json
-# is always there, and walks up to the room once the player knows of it (its "otherwise").
+retired: true
+# Retired (13.20, D204): the room is always the player's, so the inn's stairs always lead up to it. This was the
+# stairs' line before the room was the player's (8.22), the stairs hotspot's "otherwise" in content/locations/town.json.
 ---
 
 ## start

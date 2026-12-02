@@ -89,7 +89,6 @@
           "shape": "stairs",
           "colour": "#5e4028",
           "go": "room",
-          "otherwise": "inn-stairs",
           "placeholder": true
         },
         {
@@ -147,8 +146,7 @@
     },
     {
       "id": "room",
-      "name": "your room",
-      "learnAfter": 1000000
+      "name": "your room"
     },
     {
       "id": "alchemist",

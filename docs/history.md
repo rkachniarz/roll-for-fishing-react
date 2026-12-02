@@ -1001,3 +1001,17 @@ sheet throws to try C6 on.
   leaving the button's dash. A test in `test/town.test.js` sets the bottom and clears it, the values back to the
   line's own; the depth verify check counts five choices, clears it and finds the dash
   (`dist/verify/depth-picker.png`, `depth-picker-set.png`).
+- **13.20** The room is always the player's (2026-12-02, D204): the town's `room` spot lost its `learnAfter`, so it
+  is known as soon as the town is; the inn's `stairs` hotspot lost its `otherwise`, and `content/events/inn-stairs.md`
+  is retired (D44). The innkeeper's four `learn: spot town room` lines went. The engine keeps the `otherwise` word,
+  unused. A test in `test/town.test.js` arrives at the inn from the night, closes the innkeeper's first talk unread,
+  and goes up the stairs.
+- **13.19** The Guild's man leaves without a word (2026-12-02, D204): the smaller of the two ways, a new front-matter
+  word, `silent: true` (`tools/event-text.mjs`, `docs/events.md`), for a `trigger: needs` event of one slide whose
+  choices only set, clear and count flags and set timers. `settleSilent` in `src/engine/events.js` takes its first
+  open choice unseen on arriving anywhere (`arrive`, drawing from the `events` stream) and after every cast, with the
+  clock set back to when its last `timer-done` timer ran out, so `timer: guild-call d6 days` or `next half-year`
+  counts from the end of his wait. `guild-man-gone` and `guild-man-leaves` are silent, with no place in their needs,
+  and no longer placeholders; an old save mid-wait settles the same way. Tests in `test/events.test.js`: he is gone
+  and his return set from the wait's end with nothing shown, at the Lake, after a cast, or arriving at the square;
+  and the word's checks.

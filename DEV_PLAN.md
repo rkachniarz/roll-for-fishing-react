@@ -437,7 +437,7 @@ any call the agent makes that the owner didn't (D76).
   - **Where:** the pool's turn in `src/engine/pool.js` (`eat`).
   - **Done when:** a test sees a met fish eaten.
   *Built 2026-12-02 (history.md): the prey no longer has to be wild.*
-- [ ] **13.19** The Guild's man leaves without a word (D204, refines D198).
+- [x] **13.19** The Guild's man leaves without a word (D204, refines D198).
   - **What:** `guild-man-gone` and `guild-man-leaves` show nothing: their effects (`clear: guild-wait`, and
     `timer: guild-call d6 days` or `next half-year`) happen silently once `guild-wait` runs out, counted from then
     rather than from the next arrival at the square. Either the engine runs a pop-up-less event (a front-matter word
@@ -446,13 +446,15 @@ any call the agent makes that the owner didn't (D76).
   - **Where:** `content/events/guild-man-gone.md`, `content/events/guild-man-leaves.md`, `src/engine/events.js`,
     `tools/event-text.mjs` if a word is added.
   - **Done when:** tests: he is gone and his return timer set with no event shown, whether or not the player comes by.
-- [ ] **13.20** The room is always the player's (D204, refines D197).
+  *Built 2026-12-02 (history.md): `silent: true`, taken unseen on arriving or casting, counted from the wait's end.*
+- [x] **13.20** The room is always the player's (D204, refines D197).
   - **What:** the inn's stairs always go up to the room; the room is known from the start of a town visit, not from
     the innkeeper's first talk. `content/events/inn-stairs.md` is retired (D44) and the stairs hotspot loses its
     `otherwise`. The innkeeper's `learn: spot town room` lines stay harmless or go.
   - **Where:** `content/locations/town.json` (the `stairs` hotspot), `content/events/inn-stairs.md`,
     `content/events/innkeeper-first.md`, what learns the town's spots when the town opens.
   - **Done when:** a test or verify check climbs the stairs before talking to the innkeeper.
+  *Built 2026-12-02 (history.md): the room has no `learnAfter`, the stairs no `otherwise`; `inn-stairs` retired.*
 - [x] **13.21** No log line when a place hides (D204, refines D196).
   - **What:** the player is still sent back (to the square, or where a new game starts), silently; `log.place-hid`
     goes from `src/strings.js` and from where it is logged.
@@ -705,9 +707,8 @@ placeholder, it's added here.
   Also the rebuilding debuff's words (`content/buffs/rebuilding.json`) and the log lines for a piece rebuilding and a
   place that hides (`PLACEHOLDER_UI`), 8.19, both reworded in 8.21; the fence's look (`content/events/fence.md`) is
   retired (8.21). From 8.22: the bird's tally line and hand-in, the bog's three wins by class, and the stairs' line
-  before the room is the player's (`inn-stairs`). From 8.20: the Guild's events (`guild-man`, `guild-man-gone`,
-  `guild-man-leaves`, `guild-man-back`, `guild-offer`, `guild-rats`, `sewer-ladder`), the night's line kept out of the
-  sewers (`nightfall`), the Sewer ratfish (name, taste line, numbers), the Guild token (name, flavour), and the
+  before the room is the player's (`inn-stairs`, retired in 13.20). From 8.20: the Guild's events (`guild-man`,
+  `guild-man-back`, `guild-offer`, `guild-rats`, `sewer-ladder`), the night's line kept out of the sewers (`nightfall`), the Sewer ratfish (name, taste line, numbers), the Guild token (name, flavour), and the
   sewers' names (`the City's sewers`, `the outflow`).*
 - [ ] **CR-12** Names: the spots (placeholder names since D101), the "Greedy" and "Bent" marks on fish (D106), and the
   perks' names and texts (all Claude's). *From Phase 11: the Conservationist's and Look

@@ -53,7 +53,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 |---|---|
 | rogue-fisher | effects |
 
-## events (30)
+## events (28)
 
 | id | what is a placeholder |
 |---|---|
@@ -63,8 +63,6 @@ their `CR-n` task in `DEV_PLAN.md`.
 | escaped-prisoner | all of it |
 | fence | all of it |
 | guild-man-back | all of it |
-| guild-man-gone | all of it |
-| guild-man-leaves | all of it |
 | guild-man | all of it |
 | guild-offer | all of it |
 | guild-rats | all of it |

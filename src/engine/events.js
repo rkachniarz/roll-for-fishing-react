@@ -14,6 +14,12 @@
 //   tap     a hotspot in a view that names it being tapped (8.19, D194;
 //           src/engine/hotspots.js)
 //
+// A `silent: true` event (13.19, D204) is never shown: once its needs are met,
+// checked on arriving anywhere and after every cast, its first open choice is
+// taken unseen (`settleSilent`), counted from when its last `timer-done` timer
+// ran out rather than from whenever the player next comes by. The Guild's man
+// leaving the shade is one.
+//
 // The open event and its slide are in the state, so a reload comes back to
 // the same slide. A choice draws from the `events` stream when it rolls a die
 // (`roll:`, D192), sets a timer with a rolled length, loses half the bucket at
@@ -428,11 +434,57 @@ function wayBack(state, hidden) {
  */
 export function arrive(state) {
   tendTimers(state);
+  // Whatever happened unseen meanwhile (13.19), from the `events` stream as a choice draws.
+  const { dice, commit } = diceFrom(state);
+  if (settleSilent(state, dice)) state.streams = commit();
   if (state.event) return [];
   for (const event of Object.values(content.events)) {
     if (event.trigger === 'arrive' && canStart(state, event.id)) return [open(state, event.id)];
   }
   return [];
+}
+
+/**
+ * The silent events that can start, each taken unseen (13.19, D204): its
+ * first slide's first open choice, with the clock set back to when the last
+ * of its `timer-done` timers ran out (if any did, by the game clock), so a
+ * timer it sets counts from then, not from whenever this runs. It writes
+ * nothing to the log. Changes `state` in place.
+ * @param {GameState} state
+ * @param {Record<string, Dice>} dice  At least the `events` stream, as a choice's.
+ * @returns {boolean}  Whether any ran, so the caller knows to commit the dice.
+ */
+function settleSilent(state, dice) {
+  let ran = false;
+  for (const event of Object.values(content.events)) {
+    if (!event.silent || !canStart(state, event.id)) continue;
+    /** @type {Choice | undefined} */
+    const choice = event.slides[event.first].choices.find((/** @type {Choice} */ c) => choiceOpen(state, c));
+    if (!choice) continue;
+    const now = state.time;
+    state.time = dueAt(state, event.needs);
+    state.eventsSeen[event.id] = (state.eventsSeen[event.id] ?? 0) + 1;
+    state.eventsLast = { ...(state.eventsLast ?? {}), [event.id]: { cast: state.book.casts, time: state.time } };
+    for (const effect of choice.effects) applyEffect(state, effect, dice);
+    state.time = now;
+    ran = true;
+  }
+  return ran;
+}
+
+/**
+ * When an event's needs came due (13.19): the moment the last of its
+ * `timer-done` timers kept by the game clock ran out, or now if none is.
+ * @param {GameState} state
+ * @param {Need[]} needs
+ */
+function dueAt(state, needs) {
+  let at = -Infinity;
+  for (const need of needs) {
+    const timer = need.kind === 'timer-done' ? state.timers?.[need.name] : undefined;
+    if (timer?.time !== undefined) at = Math.max(at, timer.time);
+  }
+  return at === -Infinity ? state.time : Math.min(at, state.time);
 }
 
 /**
@@ -451,6 +503,7 @@ export function afterCast(state, dice, { found, empty = false, fill = 100 }) {
   const meterFull = state.eventMeter > METER_FIRES;
   if (meterFull) state.eventMeter = 0;
   tendTimers(state);
+  settleSilent(state, /** @type {Record<string, Dice>} */ ({ events: dice }));
   // A place that hid with the player in it (8.19).
   const hid = leaveHidden(state);
   if (state.event) return hid;
@@ -459,7 +512,7 @@ export function afterCast(state, dice, { found, empty = false, fill = 100 }) {
   if (itemEvent && canStart(state, itemEvent)) return [...hid, open(state, itemEvent)];
 
   for (const event of Object.values(content.events)) {
-    if (event.trigger === 'needs' && canStart(state, event.id)) return [...hid, open(state, event.id)];
+    if (event.trigger === 'needs' && !event.silent && canStart(state, event.id)) return [...hid, open(state, event.id)];
   }
 
   if (meterFull) {

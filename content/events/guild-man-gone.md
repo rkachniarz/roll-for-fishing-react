@@ -1,21 +1,19 @@
 ---
 id: guild-man-gone
 title: An empty shade
-trigger: arrive
+trigger: needs
+silent: true
 once: false
-needs: location town
-needs: spot square
 needs: timer-done guild-wait
 needs: count guild-trips 0
-placeholder: true
-# The Guild's man ignored before the first trip down (8.20): he waited a d4 of days (guild-wait) and is gone, noticed
-# on the next arrival at the square, and back a d6 of nights later (the owner's answer; guild-man-back.md). After the
-# first trip, guild-man-leaves.md instead.
+# The Guild's man ignored before the first trip down (8.20): he waited a d4 of days (guild-wait) and leaves without a
+# word (13.19, D204): never shown, it happens once guild-wait runs out, wherever the player is, and he is back a d6 of
+# nights after that (guild-man-back.md). After the first trip, guild-man-leaves.md instead.
 ---
 
 ## start
-The shade beside the inn's door is empty. The man in the hood is gone.
+Never shown: the man in the hood leaves the shade beside the inn's door.
 
-- Never mind -> end
+- He is gone -> end
   clear: guild-wait
   timer: guild-call d6 days

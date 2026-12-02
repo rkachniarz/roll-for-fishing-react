@@ -14,8 +14,8 @@
 //           stairs, up to the room, 8.21); not shown while the player doesn't
 //           know of that spot, as the map wouldn't show it (R11.8), unless
 //   otherwise  with `go`: a `trigger: tap` event a tap starts while that spot
-//           isn't known, so the hotspot is always there (the stairs before the
-//           room is the player's, 8.22)
+//           isn't known, so the hotspot is always there (8.22; none uses it
+//           since the room is the player's from the start, 13.20)
 //   chatter what it says now and then, floating over its head: a file in
 //           content/chatter/ (8.23, D199; src/engine/chatter.js); a tap
 //           quiets its calls until it asks for something new (8.25, D201)

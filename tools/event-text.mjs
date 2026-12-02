@@ -129,6 +129,9 @@ const AGAIN = /^(\d+)\s+(casts?|days?)$/;
 export const TIMES = ['night', 'dawn', 'morning', 'noon', 'afternoon', 'sunset', 'evening'];
 export const TRIGGERS = ['meter', 'needs', 'item', 'arrive', 'tap'];
 
+/** What a silent event may do (13.19): the effect kinds a player wouldn't see happen. */
+const SILENT_EFFECTS = ['flag', 'count', 'timer'];
+
 const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const INT = /^-?\d+$/;
 
@@ -163,7 +166,7 @@ const INT = /^-?\d+$/;
  * @typedef {{ text: Text, choices: Choice[] }} Slide
  * @typedef {{ id: string, title: Text, once: boolean, trigger: string, needs: Need[],
  *   art?: string, face?: string, again?: { casts?: number, days?: number }, first: string, slides: Record<string, Slide>,
- *   placeholder?: boolean, retired?: boolean }} GameEventData
+ *   placeholder?: boolean, retired?: boolean, silent?: boolean }} GameEventData
  */
 
 /**
@@ -507,7 +510,7 @@ export function parseEvent(text) {
       const need = parseNeed(m[2]);
       if (typeof need === 'string') fail(i, need);
       else eventNeeds.push(need);
-    } else if (!['id', 'title', 'once', 'trigger', 'art', 'face', 'again', 'placeholder', 'retired'].includes(m[1])) fail(i, `no front matter key "${m[1]}"`);
+    } else if (!['id', 'title', 'once', 'trigger', 'art', 'face', 'again', 'placeholder', 'retired', 'silent'].includes(m[1])) fail(i, `no front matter key "${m[1]}"`);
     else if (m[1] in front) fail(i, `"${m[1]}" twice (an event has one ${m[1]})`);
     else front[m[1]] = m[2];
   }
@@ -519,6 +522,10 @@ export function parseEvent(text) {
   if (front.once !== undefined && front.once !== 'true' && front.once !== 'false') fail(0, '"once" is true or false');
   if (front.placeholder !== undefined && front.placeholder !== 'true' && front.placeholder !== 'false') fail(0, '"placeholder" is true or false (D124)');
   if (front.retired !== undefined && front.retired !== 'true' && front.retired !== 'false') fail(0, '"retired" is true or false (D44)');
+  if (front.silent !== undefined && front.silent !== 'true' && front.silent !== 'false') fail(0, '"silent" is true or false (13.19)');
+  const silent = front.silent === 'true';
+  if (silent && front.trigger !== 'needs') fail(0, 'a silent event starts on its needs: "trigger: needs" (13.19)');
+  if (silent && (front.art !== undefined || front.face !== undefined)) fail(0, 'a silent event shows nothing: no "art" or "face" (13.19)');
   // A face in the portrait is someone's from content/people/ (D187); a picture is an icon (D142). One or the other.
   if (front.face !== undefined && !ID.test(front.face)) fail(0, '"face" is the id of someone in content/people/');
   if (front.face !== undefined && front.art !== undefined) fail(0, '"art" or "face": the portrait shows one picture');
@@ -628,6 +635,14 @@ export function parseEvent(text) {
   endSlide();
 
   if (!first) errors.push('no slides (a slide starts with "## id")');
+  // A silent event (13.19, D204): one slide, and only what a player wouldn't see happen (flags, counters, timers).
+  if (silent) {
+    if (Object.keys(slides).length !== 1) errors.push('a silent event has one slide: nothing moves from slide to slide unseen');
+    for (const c of Object.values(slides).flatMap((sl) => sl.choices)) {
+      if (c.to !== 'end') errors.push('the choices of a silent event go "-> end"');
+      for (const e of c.effects) if (!SILENT_EFFECTS.includes(e.kind)) errors.push(`a silent event only sets, clears and counts flags and sets timers, not "${e.kind}"`);
+    }
+  }
   for (const a of arrows) if (a.to !== 'end' && !slides[a.to]) fail(a.line, `no slide "${a.to}"`);
   if (errors.length) return { event: null, errors };
 
@@ -651,6 +666,8 @@ export function parseEvent(text) {
   if (front.placeholder === 'true') event.placeholder = true;
   // Ids are permanent (D44): an event no longer used stays, and never opens.
   if (front.retired === 'true') event.retired = true;
+  // Never shown: its first open choice is taken unseen once it can start (13.19, D204).
+  if (silent) event.silent = true;
   if (again) event.again = again[2].startsWith('cast') ? { casts: Number(again[1]) } : { days: Number(again[1]) };
   return { event, errors };
 }

@@ -51,6 +51,7 @@ You lunge forward and get wet, and it's like it was never there.
 | `face` | a person's id | Someone's face in the portrait instead of a picture, with their name under the title (`Name the Role`, D188): a townsperson in `content/people/` (8.13, D187), as `face: innkeeper`. An event has `art` or `face`, not both. |
 | `placeholder` | `true` | Claude's stand-in, to be rewritten (D124): listed in `docs/placeholders.md`, marked with a ° under `?ph`. |
 | `retired` | `true` | No longer used: it never opens, but its id stays (D44). Never delete an event file. |
+| `silent` | `true` | Never shown (13.19, D204): with `trigger: needs`, its first open choice is taken unseen, see "Something that happens unseen" below. |
 
 A line in the front matter starting with `#` is a note to yourself; the game ignores it.
 
@@ -239,6 +240,32 @@ says `clear: bird-away`. Setting a timer again starts it over. Casts are only co
 waits while the player is in town, one in days doesn't. To have something happen when it runs out, give an event
 `trigger: needs` (checked after every cast) or `trigger: arrive` (checked on arriving) with `needs: timer-done`.
 
+**Something that happens unseen** (13.19, D204): the Guild's man leaves the shade without a word when his wait runs
+out, wherever the player is. A `silent: true` event with `trigger: needs` is never shown: once its `needs` are met,
+checked on arriving anywhere and after every cast, its first slide's first open choice is taken without a pop-up or
+a log line. Its clock is set back to when the last of its `timer-done` timers ran out, so a timer it sets counts from
+then, however long the player stayed away. It has one slide, its choices go `-> end`, and it may only `set:`,
+`clear:`, `add:` and `timer:`; its title and text are never read, so write what happens, for whoever reads the file:
+
+```
+---
+id: guild-man-gone
+title: An empty shade
+trigger: needs
+silent: true
+once: false
+needs: timer-done guild-wait
+needs: count guild-trips 0
+---
+
+## start
+Never shown: the man in the hood leaves the shade beside the inn's door.
+
+- He is gone -> end
+  clear: guild-wait
+  timer: guild-call d6 days
+```
+
 **Someone who comes only while the player stays** (the prisoner's guard): the choice says
 `timer: guard d6+3 casts while here`, and the guard's event is
 
@@ -310,7 +337,7 @@ at the water can have its own `"hotspots"` too, drawn over its scene (the sewers
 | `needs` | a list | Shown only while these are met, in the words above: `["flag bird-waiting"]`. Left out, always there. |
 | `event` | an event id | What a tap starts: an event with `trigger: tap`. |
 | `go` | a spot id | Where a tap walks to, a spot of the same location (the inn's door goes to the square, its stairs up to the room). Not shown while the player doesn't know of that spot, unless it has `otherwise`. |
-| `otherwise` | an event id | With `go`: what a tap starts while the player doesn't know of that spot, an event with `trigger: tap`; the hotspot is then always there (the inn's stairs say the room isn't the player's yet, `inn-stairs`, 8.22). |
+| `otherwise` | an event id | With `go`: what a tap starts while the player doesn't know of that spot, an event with `trigger: tap`; the hotspot is then always there (8.22). None uses it since the room became the player's from the start (13.20). |
 | `chatter` | a file in `content/chatter/` | What it says now and then over its head (below, 8.23). |
 | `placeholder` | `true` | Listed in `docs/placeholders.md` (D124). |
 
@@ -385,7 +412,7 @@ save (`quiet`).
   with `"event": "doodad"` in both halves' item files.
 - **`trigger: needs`**: as soon as its `needs` are met, checked after every cast, anywhere. For hidden objectives:
   `needs: caught northern-pike 10` and the minor deity who loves pike turns up (D51). Leave `once` at its default: with
-  `once: false` it starts again after every cast.
+  `once: false` it starts again after every cast. With `silent: true` it is never shown (above, under timers).
 
 One event is open at a time, and no cast goes out until it ends. A reload comes back to the same slide.
 
