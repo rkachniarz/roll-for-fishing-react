@@ -18,7 +18,7 @@ new one.
 **Resume here (2026-12-02):** Phase 13 is being built, the owner's go given 2026-12-02. One fresh subagent per batch,
 in this order, each committed on its own: (1) 13.5+13.13+13.4, (2) 13.1, (3) 13.6+13.21, (4) 13.3, (5) 13.15+13.18,
 (6) 13.16+13.11, (7) 13.17, (8) 13.20+13.19, (9) 13.22, (10) 13.12, (11) 13.2, (12) 13.7, (13) 13.14, (14) 13.8,
-(15) 13.9, (16) 13.10. Ticked tasks below are committed. On restart: `git status` (an uncommitted half-done batch:
+(15) 13.9, (16) 13.10, (17) 13.23. Ticked tasks below are committed. On restart: `git status` (an uncommitted half-done batch:
 finish it or `git checkout .`), `npm run check`, carry on with the first unticked batch; push once at the end.
 
 **Where things stand (2026-11-30):** Phases 1 to 7, 10 and 12 are done, and so are the testers' fixes (T.1–T.4);
@@ -347,6 +347,8 @@ any call the agent makes that the owner didn't (D76).
     (`DICE_COLOURS`, `drawDie`), the dive's dice (D128).
   - **Done when:** verify checks that the bucket count and XP bar don't change until `data-dice` goes; screenshots of
     a natural 20 on both dice and of the dive's dice.
+  - **Bug (the owner, 2026-12-02):** in the dive, tapping a fish to try for it shows square dice, not d20s. Fix
+    with (c).
 - [ ] **13.8** Reading windows (D202, refines D111): right-click to read.
   - **What:** an item with `page` text (the lorebook's pages, `content/items/lorebook-page-*.json`) opens a reading
     window on right-click, or a long press on a phone (as D163 equips), instead of showing its text in the tooltip.
