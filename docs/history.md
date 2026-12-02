@@ -1067,3 +1067,4 @@ sheet throws to try C6 on.
   `.buff-bar[hidden]` now is, as `.actions[hidden]` already was. Verify: "the title after a game" plays a warrior's
   cast with Battle Focus, goes to the main menu, and finds nothing showing over the scene but the canvas, and no dice
   out (`dist/verify/title-after-game.png`).
+- **The flaky verify server, found (2026-12-02):** `npm run verify` started `serve` through a shell, and on Windows `server.kill()` stopped only the shell; 86 leftover node processes sat on :8123, so later runs failed with connection refused partway. `tools/verify.mjs` now stops the whole process tree (`taskkill /T`); none is left after a run.

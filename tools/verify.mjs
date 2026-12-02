@@ -8,7 +8,7 @@
 // each viewport go to dist/verify/ (not tracked) for a look by eye.
 
 import { chromium } from 'playwright';
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { mkdir, readFile } from 'node:fs/promises';
 import { decodePng } from './sprite-png.mjs';
 
@@ -2163,9 +2163,19 @@ if (!ONLY || 'art sheet on a phone'.includes(ONLY)) {
 }
 
 await browser.close();
-server.kill();
+stopServer();
 console.log(failures ? `\n${failures} check(s) failed` : '\nAll checks passed');
 process.exit(failures ? 1 : 0);
+
+/**
+ * Stop the server and what it started. On Windows `server.kill()` stops only
+ * the shell, and the server under it lived on: dozens piled up on the port and
+ * later runs failed with connection refused (13.23's run, 2026-12-02).
+ */
+function stopServer() {
+  if (process.platform === 'win32') spawnSync('taskkill', ['/pid', String(server.pid), '/T', '/F'], { stdio: 'ignore' });
+  else server.kill();
+}
 
 async function waitForServer() {
   for (let i = 0; i < 50; i++) {

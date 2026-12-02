@@ -551,9 +551,6 @@ Not scheduled, and with less behind them than the above.
 Loose ends, limits and things never seen working, found along the way (D182). Not tasks yet; each wants a word from
 the owner or a place in a phase.
 
-- **`npm run verify`'s server sometimes dies mid-run (2026-11-30):** twice in four full runs, the `serve` it starts on
-  :8123 stopped answering partway (ERR_CONNECTION_REFUSED from then on, at a different check each time); a rerun
-  passed. Its output goes nowhere (`stdio: 'ignore'` in `tools/verify.mjs`), so the cause is unknown.
 - **Never seen in a browser:** a fight manoeuvre's splash and its text over the bobber (no check reaches one, and
   the dev bench can't force one); the aquarium with a predator in it (its warning and Feed button); a predator's
   strike under the water; whether hiding, the shoals' turning and scatter, the pike's lunge and resting fish read
