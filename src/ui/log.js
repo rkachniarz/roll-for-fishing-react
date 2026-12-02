@@ -4,7 +4,7 @@
 // unless the player has scrolled up to read. An event's slides and choices
 // go in too (13.2, D202); like the rest, the log isn't saved.
 
-/** How many lines it keeps; older ones drop off the top. */
+/** How many lines it keeps; older ones drop off the top. @knob */
 const LIMIT = 200;
 
 /**

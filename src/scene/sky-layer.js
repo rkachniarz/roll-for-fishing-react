@@ -131,11 +131,11 @@ const clamp01 = (x) => Math.max(0, Math.min(1, x));
 /** @param {number} deg */
 const wrap180 = (deg) => ((((deg % 360) + 540) % 360) - 180);
 
-/** How long a new sky takes to fade in over the old one. */
+/** How long a new sky takes to fade in over the old one. @knob */
 const SKY_FADE_MS = 5000;
-/** How much of the sky the still water mirrors over its own colour. */
+/** How much of the sky the still water mirrors over its own colour. @knob */
 const MIRROR_ALPHA = 0.4;
-/** How much the light dims while a cloud is over the sun, as a share of the overcast tint (Claude's guess). */
+/** How much the light dims while a cloud is over the sun, as a share of the overcast tint (Claude's guess). @knob */
 const SUN_SHADE = 0.12;
 /** The clouds' tint by the sun's height: day, low sun, twilight; the night's goes from dark to moonlit. */
 const CLOUD_TINT = { day: [255, 255, 255], low: [242, 214, 190], twilight: [140, 127, 153], night: [44, 53, 80], moonlit: [106, 117, 144] };

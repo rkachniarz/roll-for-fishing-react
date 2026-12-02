@@ -62,6 +62,7 @@ const dither = (x, y) => (BAYER[y & 3][x & 3] + 0.5) / 16;
  * from the still water's old summer clouds (about 120 x 35 px over the same
  * 110 rows of sky) and the owner's photo of heaped cloud over distant trees,
  * which both say 3 to 5; 3 is the low end, so it errs small (docs/sources.md).
+ * @knob
  */
 export const SKY_SIZE = 3;
 
@@ -1149,9 +1150,9 @@ const PLACE = {
 };
 /** Slower further off. */
 const BAND_SPEED = { far: 0.45, mid: 0.7, near: 1 };
-/** The most single clouds laid out in one sky. */
+/** The most single clouds laid out in one sky. @knob */
 const MOST_CLOUDS = 40;
-/** How many shapes of each pattern, per band, a session draws: more is less repetition. */
+/** How many shapes of each pattern, per band, a session draws: more is less repetition. @knob */
 const VARIANTS = 5;
 
 /**

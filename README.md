@@ -27,6 +27,7 @@ npm run planks   # the light theme's tabletop tile into styles.css (`pine` or `o
 npm run obsidian # the dark theme's obsidian tile into styles.css (`banded`: the art trial, D145)
 npm run map      # the map's paper and outline into src/generated/map-paper.js (D161)
 npm run areas    # rebuild docs/areas.md, the index of where to look by area (D184)
+npm run knobs    # rebuild docs/knobs.md, every tunable number with its value and where it lives (D202)
 npm run names    # the owner's name lists (docs/names/, local only) into content/names/, then npm run content
 
 npm run sprite list                    # the sprites that can go out to MS Paint
@@ -136,6 +137,7 @@ and the art sheet at `/art.html` there.
 | `tools/names.mjs` | `npm run names`: the owner's name lists (`docs/names/*.csv`, local only) into `content/names/`, then `npm run content` |
 | `tools/sim.mjs` | `npm run sim`: seeded games played headless per class, for balance (9.1) |
 | `tools/areas.mjs` | `npm run areas`: the areas of the game and their files, kept by hand, and `docs/areas.md` written from them (D184) |
+| `tools/knobs.mjs` | `npm run knobs`: `docs/knobs.md`, every key of `content/rules/` and every constant marked `@knob` in `src/`, with its value, by area (D202) |
 | `tools/prompts.mjs` | `npm run prompts`: the owner's prompts per Claude Code session, added to `docs/prompts.json` |
 | `src/ui/event-words.js` | The placeholders in event text (`{name}`, `{class}`…), and putting a slide's text together |
 | `src/ui/effects.js` | An item's effects as tooltip lines, green or red |
@@ -156,7 +158,7 @@ and the art sheet at `/art.html` there.
 | `tools/commons.py` | Wikimedia Commons pictures: search to a contact sheet, fetch a pick with its licence |
 | `tools/py.mjs` | Runs the Python tools in their own environment, `.venv-cutout/` (`npm run cutout setup`); `tools/python-requirements.txt` lists what it installs |
 | `tools/build-artifact.mjs` | Builds `dist/artifact.html` |
-| `docs/` | Spec, decisions, history, porting notes; `docs/design/` holds sketches and photos, local only (D97); `docs/events.md` is how to write an event, `docs/art.md` how the art is made, `docs/ideas.md` the owner's ideas for events and the story, `docs/placeholders.md` every placeholder (generated, D124), `docs/REVIEW.md` calls the owner hasn't checked yet (D76), `docs/areas.md` the index of where to look by area (generated, D184), `docs/sources.md` where the real-world facts and Claude's numbers came from (D182), `docs/prompts.json` the prompt count; `docs/town-questions.md`, `docs/brainstorm-2026-11-14.md` and `docs/ideas/items.md` are dated records |
+| `docs/` | Spec, decisions, history, porting notes; `docs/design/` holds sketches and photos, local only (D97); `docs/events.md` is how to write an event, `docs/art.md` how the art is made, `docs/ideas.md` the owner's ideas for events and the story, `docs/placeholders.md` every placeholder (generated, D124), `docs/REVIEW.md` calls the owner hasn't checked yet (D76), `docs/areas.md` the index of where to look by area (generated, D184), `docs/knobs.md` every tunable number (generated, D202), `docs/sources.md` where the real-world facts and Claude's numbers came from (D182), `docs/prompts.json` the prompt count; `docs/town-questions.md`, `docs/brainstorm-2026-11-14.md` and `docs/ideas/items.md` are dated records |
 | `.claude/skills/photo-to-icon/SKILL.md` | The photo-to-icon skill: a photo to a 32×32 icon (D97, D98) |
 | `.github/workflows/` | `pages.yml` publishes to GitHub Pages (D91); `ci.yml` is disabled on GitHub (D133) |
 | `assets/CREDITS.md` | Where outside pictures the art is drawn from came from, with their licences |

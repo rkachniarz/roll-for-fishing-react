@@ -15,6 +15,7 @@
  * ripples near the viewer move across, in pixels a second; `roll`: how fast they come in or go
  * out, as a share of the water's depth a second; `mirror`: how far the still water's rows are
  * pushed sideways, [far, near], in pixels.
+ * @knob
  */
 export const WAVE_LEVELS = {
   share: [0.12, 0.3, 0.5, 0.68, 0.85, 1],

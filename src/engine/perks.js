@@ -20,7 +20,7 @@ import { levelFor } from './state.js';
 
 /** @typedef {import('./state.js').GameState} GameState */
 
-/** How many universal perks a universal level offers. */
+/** How many universal perks a universal level offers. @knob */
 const UNIVERSAL_CHOICES = 2;
 
 /** @param {string} id */

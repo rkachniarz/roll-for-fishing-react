@@ -27,6 +27,19 @@ Items with no note are left alone.
 
 Newest first.
 
+## The list of knobs: to look at in `docs/knobs.md`
+
+Claude's calls in 13.9 (D202). Delete a line once it looks right, or say what's off.
+
+- **Which constants count as knobs:** 42 in `src/`, the game's timings and chances, the sky's and the water's feel,
+  the UI's timings. Left out: positions and sizes in the pictures, colours, the sky's palette, the save's version.
+  Any you want added or dropped?
+- **A long value is summed up** ("a list of 6", "by spring, summer, autumn, winter") rather than written out, and
+  no line numbers, which would go stale with every edit. Enough to find them?
+- **Seven constants had no comment;** Claude wrote one for each (the long presses, the error messages, the catch's
+  flight, the floating text), and a description for six rules keys (the size bands, the fight styles, the champion
+  classes, the name parts, the stew's name). Do they say it right?
+
 ## The reading window: to look at in the game
 
 Claude's calls in 13.8 (D202). Delete a line once it looks right, or say what's off.

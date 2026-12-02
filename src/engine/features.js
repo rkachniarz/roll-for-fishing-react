@@ -89,7 +89,7 @@ export function partFish(state, feature) {
   };
 }
 
-/** How far a big fish swims off when it gets away, at the least, in scene pixels (D85). */
+/** How far a big fish swims off when it gets away, at the least, in scene pixels (D85). @knob */
 export const SWIM_OFF = 60;
 
 /**

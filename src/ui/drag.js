@@ -24,6 +24,7 @@ import { hideTip } from './tooltip.js';
 /**
  * How long a finger holds still for a long press, in ms. Android fires
  * contextmenu about then too; iOS may not, so the timer is the sure way.
+ * @knob
  */
 const LONG_PRESS = 500;
 /** How far a pointer may wander before a press counts as a move, in CSS px. */

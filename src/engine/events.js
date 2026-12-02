@@ -95,9 +95,9 @@ export const EVENT_DICE = {
   '4d10': (d) => d.roll4d10(),
 };
 
-/** The meter fires above this (the prototype's number, R10.2). */
+/** The meter fires above this (the prototype's number, R10.2). @knob */
 export const METER_FIRES = 100;
-/** Added to the meter when the hook comes up empty (D202). */
+/** Added to the meter when the hook comes up empty (D202). @knob */
 export const METER_EMPTY_BONUS = 1;
 
 /**

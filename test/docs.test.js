@@ -4,7 +4,7 @@
 // exists, the docs that describe the present name files that exist, nothing
 // keeps its reasons on REVIEW.md, a decision that changes an earlier one is
 // named on the earlier one too, every doc says what it is for, and README.md's
-// file map names every source file (D186).
+// file map names every source file (D186), and docs/knobs.md is up to date (D202).
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -130,6 +130,25 @@ test('every source file belongs to an area, and docs/areas.md is up to date (D18
   const loose = files.filter((f) => !tracked.has(f) && (placed.has(f) || /^test\/.+\.test\.js$/.test(f)));
   assert.deepEqual(loose, [], 'git add it (then npm run areas), or delete it if it is a loose file');
   assert.ok(read('docs/areas.md') === areasMarkdown(), 'docs/areas.md is behind: run npm run areas');
+});
+
+test('docs/knobs.md is up to date, and every knob says what it does (D202)', async () => {
+  const { knobsMarkdown, undescribed } = await import('../tools/knobs.mjs');
+  assert.deepEqual(undescribed(), [], 'describe it: a line in its schema, or a doc comment over the @knob constant');
+  assert.ok(read('docs/knobs.md') === knobsMarkdown(), 'docs/knobs.md is behind: run npm run knobs');
+});
+
+test('the knobs list reads a constant, an object key by key, and sees a changed number (D202)', async () => {
+  const { codeKnobs } = await import('../tools/knobs.mjs');
+  const { TIMING } = await import('../src/engine/cast.js');
+  const { METER_FIRES } = await import('../src/engine/events.js');
+  const timing = codeKnobs('src/engine/cast.js').knobs.find((k) => k.name === 'TIMING');
+  assert.equal(timing?.keys?.find((k) => k.name === 'fastMs')?.value, `\`${TIMING.fastMs}\``);
+  const meter = (/** @type {string} */ src) => codeKnobs('src/engine/events.js', src).knobs.find((k) => k.name === 'METER_FIRES')?.value;
+  const src = read('src/engine/events.js');
+  assert.equal(meter(src), `\`${METER_FIRES}\``);
+  // A changed number changes the list, so the check above fails until npm run knobs.
+  assert.equal(meter(src.replace(`METER_FIRES = ${METER_FIRES};`, `METER_FIRES = ${METER_FIRES + 1};`)), `\`${METER_FIRES + 1}\``);
 });
 
 test("README.md's file map names every source file and page (D186)", async () => {

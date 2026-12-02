@@ -54,7 +54,7 @@ export const SIZE = 256;
 /** The widest the scene gets, strips included (D93). */
 export const MAX_WIDTH = 320;
 
-/** How long the bobber is in the air after a cast. */
+/** How long the bobber is in the air after a cast. @knob */
 const FLIGHT_MS = 450;
 /** Casts landing above this line use the far-band sprites. */
 const FAR_LINE = 95;

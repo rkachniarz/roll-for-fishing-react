@@ -29,11 +29,11 @@ const SHAPES = {
   d20: { FACES, NUMBERS, NORMALS, VERTS, restPose, radius: RADIUS },
   d6: { FACES: D6.FACES, NUMBERS: D6.NUMBERS, NORMALS: D6.NORMALS, VERTS: D6.VERTS, restPose: D6.restPose, radius: RADIUS_D6 },
 };
-/** From the throw to rest. */
+/** How long a die rolls, in ms, from the throw to rest. @knob */
 export const ROLL_MS = 700;
-/** At rest, the number showing. */
+/** How long it then lies at rest, the number showing, in ms. @knob */
 export const HOLD_MS = 550;
-/** Dithering away. */
+/** How long it then takes dithering away, in ms. @knob */
 export const FADE_MS = 200;
 
 /** Colours, light to dark faces, then the outline and the numbers' ink. */

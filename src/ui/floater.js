@@ -6,6 +6,7 @@
 // A page element in the layer over the scene (D71), like the catch's flight.
 // The game never waits for it (R7.6).
 
+/** How long a floating text rises and fades, in ms. @knob */
 const MS = 1100;
 
 /**

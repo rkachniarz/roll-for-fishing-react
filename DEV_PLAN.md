@@ -362,7 +362,7 @@ any call the agent makes that the owner didn't (D76).
   - **Done when:** verify opens a page from the bags by right-click and by a long press on the phone viewport,
     screenshots in both themes; the tooltip no longer holds the text.
   *Built 2026-12-02 (history.md): `src/ui/book.js`, pages cut by measuring; a placeholder look under the new CR-20.*
-- [ ] **13.9** A list of knobs (D202): `knobs.md` in `docs/`, generated.
+- [x] **13.9** A list of knobs (D202): `knobs.md` in `docs/`, generated.
   - **What:** `npm run knobs` (a new `knobs.mjs` in `tools/`) writes every tunable number with its value, what it does (one line)
     and where it lives: every key of `content/rules/*.json` (descriptions from their schema, or a line added there)
     and the constants in `src/` marked as knobs (a tag in their doc comment, e.g. `@knob`; mark the obvious ones:
@@ -371,6 +371,7 @@ any call the agent makes that the owner didn't (D76).
   - **Where:** `tools/areas.mjs` as the model, `test/docs.test.js`, `package.json`, CLAUDE.md's docs list and
     commands, README.md.
   - **Done when:** the file lists them all, the test catches a changed value, and CLAUDE.md says to mark a new knob.
+  *Built 2026-12-02 (history.md): `tools/knobs.mjs`, 148 knobs (92 rules keys, 42 constants marked `@knob`).*
 - [x] **13.10** A UI style guide (D202): `ui.md` in `docs/`, a finding first.
   - **What:** written from what exists: the colour tokens in `styles.css` per theme (rarity, good and bad, muted,
     tooltips, panels), fonts and sizes, whole-pixel rules (D10), and the WoW patterns copied so far (D29: tooltips,

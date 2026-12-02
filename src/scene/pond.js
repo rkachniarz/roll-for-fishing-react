@@ -432,7 +432,7 @@ const waterShades = () =>
     P.waterDeep, P.waterDark, P.waterMid, P.waterLight, P.waterSheen, P.waterSky,
     P.reflectDark, P.reflectOlive, P.reflectLight, P.reflectGold,
   ].map(rgb);
-/** How much of what's mirrored shows: the rest is the water's own colour. */
+/** How much of what's mirrored shows: the rest is the water's own colour. @knob */
 const REFLECTION = 0.45;
 /** @param {number[]} c @param {number[][]} shades */
 const nearestShade = (c, shades) => {

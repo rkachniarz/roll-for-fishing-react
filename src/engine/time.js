@@ -12,6 +12,7 @@ import { seasons } from './weather.js';
 /**
  * The baseline from D66, as game values the ?dev bench can change: a cast is
  * 30 minutes, so a day is 48 casts; a season is 28 days.
+ * @knob
  */
 export const TIME = {
   castMinutes: 30,
@@ -26,6 +27,7 @@ const DAY = 24 * 60;
  * taken as 1 March; the longest day, 21 June, falls 0.307 of the way through.
  * Sunrise runs from 04:12 at midsummer to 07:48 at midwinter, sunset from
  * 21:22 to 15:28.
+ * @knob
  */
 export const SUN = {
   midsummer: 0.307,

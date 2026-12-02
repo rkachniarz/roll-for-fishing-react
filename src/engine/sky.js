@@ -22,6 +22,7 @@ import { TIME, sunAt } from './time.js';
  * centred on the spot's facing. Claude's pick, about a phone camera's width:
  * the sun or the moon is in the picture for a good part of its day at a spot
  * facing its way, but not always; 90° would squeeze its path (docs/sources.md).
+ * @knob
  */
 export const VIEW = {
   width: 60,
@@ -77,7 +78,7 @@ const TILT = 23.44;
 /** How far below the horizon the sun's centre is at sunrise and sunset (the disc, and the air bending its light). */
 export const HORIZON = -0.833;
 
-/** The moon's cycle, in game days (D167, the owner's answer): two full moons a season. */
+/** The moon's cycle, in game days (D167, the owner's answer): two full moons a season. @knob */
 export const MOON = { cycleDays: 14 };
 
 /**

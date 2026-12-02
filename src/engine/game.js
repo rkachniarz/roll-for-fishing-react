@@ -77,7 +77,7 @@ export { poolKey };
 /** @typedef {{ x: number, y: number }} Point */
 /** @typedef {{ x0: number, y0: number, x1: number, y1: number }} Bounds */
 
-/** A second missed splash in a row reels the line in (D64). */
+/** A second missed splash in a row reels the line in (D64). @knob */
 export const MISS_LIMIT = 2;
 
 /**

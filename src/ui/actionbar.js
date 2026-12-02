@@ -16,6 +16,7 @@ import { hideTip, showTip } from './tooltip.js';
 
 /** @typedef {ReturnType<typeof import('../engine/abilities.js').abilityStatus>} Status */
 
+/** How long a finger holds a button before its tooltip shows, in ms. @knob */
 const LONG_PRESS_MS = 500;
 
 /**

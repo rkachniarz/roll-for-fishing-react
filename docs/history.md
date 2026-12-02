@@ -1098,3 +1098,9 @@ sheet throws to try C6 on.
   (`dist/verify/read-dark.png`, `read-light.png`, `read-phone-dark.png`, `read-phone-light.png`), and turns the pages
   of a text made long by a changed content file served to the page: ten pages on the desktop, no word lost
   (`read-pages.png`).
+- **13.9** A list of knobs (2026-12-02, D202): `npm run knobs` (`tools/knobs.mjs`) writes `docs/knobs.md`, by area
+  as `docs/areas.md` is: every key of `content/rules/*.json` with its schema's description (six keys given one), and
+  every constant in `src/` whose doc comment carries `@knob` (42 marked, an object listed key by key). 148 knobs in
+  all (92 from the rules, 56 from the code). `test/docs.test.js` fails while the list is behind or a knob has no
+  description, and shows that a changed number changes the list. Not part of `npm run check`: `npm test` already
+  fails while it is behind, as for `docs/areas.md`.

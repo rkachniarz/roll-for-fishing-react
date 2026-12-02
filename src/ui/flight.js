@@ -10,7 +10,9 @@
 import { paintIcon } from '../scene/icons.js';
 import { rarityColour } from './links.js';
 
+/** How long the caught icon pops up before it flies, in ms. @knob */
 const POP_MS = 250;
+/** How long it then flies to the bucket or the bags, in ms. @knob */
 const FLIGHT_MS = 650;
 
 /**

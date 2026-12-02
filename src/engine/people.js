@@ -32,6 +32,7 @@ import { PEOPLES, rollLook } from './looks.js';
  * Who a stranger in town is likely to be (D188: the town lies in the human kingdom, so mostly human). Claude's
  * guess at the shares, until the world's numbers (docs/ideas.md) say otherwise.
  * @type {[People, number][]}
+ * @knob
  */
 export const TOWN_PEOPLES = [['human', 8], ['dwarf', 1], ['orc', 1]];
 

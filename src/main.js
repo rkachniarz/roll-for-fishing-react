@@ -636,7 +636,7 @@ function logEventLine(parts) {
 
 /** The event die's pixels, as drawn by src/scene/dice.js: room for the die to roll in from the right and bounce. */
 const EVENT_DIE = { w: 112, h: 64 };
-/** How long the event die stays still, its colour showing, before the next slide. */
+/** How long the event die stays still, its colour showing, before the next slide. @knob */
 const EVENT_DIE_HOLD_MS = 900;
 
 /**

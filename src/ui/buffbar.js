@@ -12,6 +12,7 @@ import { content } from '../generated/content.js';
 
 /** @typedef {import('../engine/state.js').Buff} Buff */
 
+/** How long a finger holds a buff to cancel it, in ms: longer than the 500 at which Android fires its own long press. @knob */
 const LONG_PRESS_MS = 1200;
 
 /**

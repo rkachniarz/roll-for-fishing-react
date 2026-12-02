@@ -3,7 +3,9 @@
 // error frame (D29, D83): "Must have a fishing pole equipped." It fades after
 // a few seconds; the same message again doesn't stack, it starts over.
 
+/** How long a message shows before it has faded, in ms. @knob */
 const MS = 2500;
+/** The most messages shown at once; the oldest goes first. @knob */
 const MAX = 3;
 
 /**

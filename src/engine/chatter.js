@@ -39,11 +39,11 @@ import { championClass, championsHere } from './champions.js';
 /** @typedef {import('./state.js').GameState} GameState */
 /** @typedef {import('./hotspots.js').Hotspot} Hotspot */
 
-/** Once a minute each (the owner, 2026-11-29). */
+/** Once a minute each (the owner, 2026-11-29). @knob */
 export const EVERY = 60_000;
-/** How long a line stays: the owner guessed 5 to 6 seconds. */
+/** How long a line stays: the owner guessed 5 to 6 seconds. @knob */
 export const SHOWS = 6_000;
-/** The first line after arriving: soon enough to be seen at all, not on the very first frame. A guess. */
+/** The first line after arriving: soon enough to be seen at all, not on the very first frame. A guess. @knob */
 export const FIRST = 2_500;
 
 /**

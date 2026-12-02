@@ -27,6 +27,7 @@
 /**
  * Timings, in milliseconds. Defaults are the Phase 1 trial's starting point
  * (DEV_PLAN.md, 1.4); ?dev can override them to try others.
+ * @knob
  */
 export const TIMING = {
   /** Shortest and longest wait from the cast to the bite, flight included. */

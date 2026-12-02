@@ -10,7 +10,7 @@ import { moonPosition, sunPosition } from '../engine/sky.js';
 
 /** @typedef {{ rise: number, set: number }} Sun  Sunrise and sunset, in hours. */
 
-/** How dark the night is. */
+/** How dark the night is. @knob */
 export const NIGHT = 0.55;
 
 /**

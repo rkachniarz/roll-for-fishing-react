@@ -20,11 +20,11 @@
  *   trials), the wind blows from the left of the view, as the scene was first drawn.
  */
 
-/** How far a variable wind swings either way, as a share of a full cross wind (Claude's pick). */
+/** How far a variable wind swings either way, as a share of a full cross wind (Claude's pick). @knob */
 const VARIABLE_SWING = 0.5;
-/** A variable wind's slow swing from one side to the other, in ms a radian. */
+/** A variable wind's slow swing from one side to the other, in ms a radian. @knob */
 const VARIABLE_MS = 40000;
-/** How much an unsettled wind's gusts speed it up and slow it down (Claude's pick). */
+/** How much an unsettled wind's gusts speed it up and slow it down (Claude's pick). @knob */
 const GUSTS = 0.4;
 
 /**

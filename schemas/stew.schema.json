@@ -6,7 +6,7 @@
     "$schema": { "type": "string" },
     "placeholder": { "$ref": "common.schema.json#/definitions/placeholder" },
     "id": { "const": "stew" },
-    "name": { "$ref": "common.schema.json#/definitions/text" },
+    "name": { "description": "The stew's name on its buff, in the log.", "$ref": "common.schema.json#/definitions/text" },
     "minutes": {
       "description": "Game minutes of buff each fish put in adds, by its rarity.",
       "type": "object",

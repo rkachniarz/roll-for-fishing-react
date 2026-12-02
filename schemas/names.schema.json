@@ -13,6 +13,7 @@
       "const": "names"
     },
     "prefixes": {
+      "description": "A name's first half, one picked at random.",
       "type": "array",
       "items": {
         "type": "string",
@@ -21,6 +22,7 @@
       "minItems": 1
     },
     "suffixes": {
+      "description": "A name's second half, one picked at random and put after the prefix.",
       "type": "array",
       "items": {
         "type": "string",

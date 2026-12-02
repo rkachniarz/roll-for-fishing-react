@@ -44,6 +44,7 @@
       "minimum": 1
     },
     "classes": {
+      "description": "The classes a champion may have: the word before its name, its aura's colour, its chatter, and what it does to the casts at its spot (effects, spells, weathers).",
       "type": "array",
       "items": {
         "type": "object",

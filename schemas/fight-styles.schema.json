@@ -44,6 +44,7 @@
       "additionalProperties": false
     },
     "styles": {
+      "description": "The fight styles: each a manoeuvre a fish may make after the strike, its words in the journal and over the bobber, and what it does to the roll.",
       "type": "array",
       "items": {
         "type": "object",

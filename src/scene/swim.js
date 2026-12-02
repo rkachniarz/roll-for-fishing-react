@@ -21,7 +21,7 @@ import { content } from '../generated/content.js';
 
 /** Which quarter of the water, top to bottom, a fish keeps to (a fish's `swims`, D136). */
 const QUARTER = { surface: 0, upper: 1, lower: 2, bottom: 3 };
-/** How often a fish heads somewhere outside its quarter, so the water doesn't look ruled into bands. */
+/** How often a fish heads somewhere outside its quarter, so the water doesn't look ruled into bands. @knob */
 const WANDER = 0.15;
 
 /**
@@ -197,7 +197,7 @@ function alphaOf(art, look) {
  * @param {Container} parent
  * @param {() => number} rand  Cosmetic only (D4).
  */
-/** How long a shoal bolts after a strike at one of it (D151). */
+/** How long a shoal bolts after a strike at one of it (D151). @knob */
 const SCATTER_MS = 1500;
 
 export function createShoal(parent, rand) {
