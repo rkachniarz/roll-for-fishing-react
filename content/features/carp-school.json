@@ -12,5 +12,6 @@
       "id": "common-carp",
       "weight": 1
     }
-  ]
+  ],
+  "retired": true
 }

@@ -9,9 +9,9 @@
     "max": 200
   },
   "lengthWeight": {
-    "a": 0.0038,
-    "b": 3.1,
-    "from": "Protopterus aethiopicus"
+    "a": 0.00095,
+    "b": 3.17,
+    "from": "Anguilla anguilla"
   },
   "difficulty": 2,
   "rarity": "epic",

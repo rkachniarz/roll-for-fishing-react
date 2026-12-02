@@ -49,6 +49,8 @@ the dive and Look Underwater show most of them.
   still share a slot, and whatever takes a fish out of it (letting go, a trade, the stew, Gut, the hook) takes a
   marked one first. So letting go from a mixed slot counts nothing for the Conservationist until the marked ones
   are gone. Fine, or should letting go take an unmarked one first?
+- **The marbled lungfish on the eel's numbers** (13.11, D203) is about 19 kg at 2 m, but a small one is light:
+  0.4 kg at 60 cm, as an eel is slimmer. Fine?
 - **A fish you let go can be eaten under the water before Recall brings it back** (13.18, D203), and one that got
   away with Jump In lit can be gone before the dive (the ability then does nothing). Fine?
 - **A class fish already in an old save's bucket** keeps its class and stacks only with others of the same class;

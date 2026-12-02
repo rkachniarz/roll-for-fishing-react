@@ -980,20 +980,23 @@ await check('the buff bar', DESKTOP, '?dev&seed=3', async (page) => {
   report('buff bar: a click on it is not a cast', (await page.getAttribute('body', 'data-phase')) === 'idle');
 });
 
-await check('surface features', PHONE, '?dev&seed=3&wait=600', async (page) => {
+await check('surface features', PHONE, '?dev&seed=1&wait=600', async (page) => {
   await openBench(page);
-  await page.selectOption('#dev-feature', 'roach-school');
+  // The old schools are retired and off the bench (D203): schools form in the pool now (D157).
+  const offered = await page.locator('#dev-feature option').allTextContents();
+  report('surface features: the bench offers no schools', offered.length > 0 && !offered.some((o) => o.startsWith('school:')), offered.join(', '));
+  // A glint is small (radius 8): seed 1's cast lands inside it, where seed 3's scatters past.
+  await page.selectOption('#dev-feature', 'glint');
   await page.click('text=Spawn in the middle');
   await closePane(page);
   await page.waitForTimeout(400);
   await page.screenshot({ path: 'dist/verify/surface-feature.png' });
-  // Cast at the middle of the scene (128, 100), where the school is.
   const box = await page.locator('#scene').boundingBox();
   // The middle of the reedy shore's water (x 40-216, y 118-180, D117), where the bench spawned it.
   await page.touchscreen.tap(box.x + (box.width * 128) / 256, box.y + (box.height * 149) / 256);
   await page.waitForSelector('body[data-phase="waiting"]', { timeout: 2000 });
   const log = await logText(page);
-  report('surface features: landing in a school says so', log.includes('Your bobber lands in a school of roach.'), log);
+  report('surface features: landing in one says so', log.includes('Your bobber lands in something glinting in the water.'), log);
 });
 
 await check('class fish (D114)', PHONE, '?dev&seed=3', async (page) => {

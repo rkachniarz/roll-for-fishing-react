@@ -190,7 +190,8 @@ export function createBench(root, { getState, setState, overrides, extraSources,
   const clockLine = el('p');
 
   const featureSelect = el('select', { id: 'dev-feature' });
-  for (const f of Object.values(content.features)) featureSelect.append(el('option', { value: f.id, textContent: `${f.kind}: ${t(f.name)}` }));
+  // Retired features are left out: the old schools among them (D203); schools now form in the pool (D157).
+  for (const f of Object.values(content.features)) if (!f.retired) featureSelect.append(el('option', { value: f.id, textContent: `${f.kind}: ${t(f.name)}` }));
   const spawnFeature = button('Spawn in the middle', () =>
     edit((s) => {
       const def = content.features[featureSelect.value];

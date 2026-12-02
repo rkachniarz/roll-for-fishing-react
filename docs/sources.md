@@ -332,9 +332,10 @@ borrows. The rift's fish are read in the section above. Kept here by hand (the o
 
 - **FishBase's numbers, from each species' summary page** (the raw pages kept locally). Many are FishBase's own
   estimates from relatives, not measurements of the species; each fish's `lengthWeight.from` says whose.
-- **Heavy for the real fish:** the marbled lungfish comes out at 52 kg at 2 m (the real one is nearer 17 kg),
-  FishBase's estimate for its body shape. The electric eel did too (118 kg at 2.5 m), so it borrows the European
-  eel's numbers and comes out near 20 kg.
+- **Two borrow the European eel's numbers** (_Anguilla anguilla_), as FishBase's estimates for their body shapes made
+  them far too heavy: the electric eel (118 kg at 2.5 m; now near 20 kg) and the marbled lungfish (52 kg at 2 m, the
+  real one nearer 17 kg; now about 19 kg, D203). An eel is slimmer than a lungfish, so a small lungfish may come
+  out light (0.4 kg at 60 cm; not checked against a real one).
 - **The goonch** is listed on FishBase as _Bagarius bagarius_, whose page opens as _B. yarrelli_; the numbers are
   that page's. **The giant freshwater stingray** is weighed by total length, tail included: 389 kg at 3 m.
 - **The Blackfish is read as the Alaska blackfish** (_Dallia pectoralis_), since it sits among the swamp's other

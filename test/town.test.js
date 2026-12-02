@@ -1164,17 +1164,19 @@ test('the pot and the tank give a fish back only to a bucket with room; a trade 
   assert.equal(trade({ ...s, location: 'lake', spot: 'reedy-shore' }, 'alchemist', 'potion-of-breath').events.length, 0, 'not from the lake');
 });
 
-test('a school on the water is of a fish that shoals, and listed where that fish lives (D154)', () => {
+test('the old school lists are retired: schools form in the pool now (D203, D157)', () => {
+  const schools = Object.values(content.features).filter((f) => f.kind === 'school');
+  assert.ok(schools.length, 'the ids stay (D44)');
+  for (const f of schools) assert.equal(f.retired, true, f.id);
   for (const loc of Object.values(content.locations)) {
+    for (const e of loc.features ?? []) assert.notEqual(content.features[e.id].kind, 'school', `${loc.id} lists ${e.id}`);
     for (const spot of loc.spots ?? []) {
-      for (const e of spot.features ?? []) {
-        const f = content.features[e.id];
-        if (f.kind !== 'school') continue;
-        assert.ok(!f.retired, `${spot.id} lists the retired ${e.id}`);
-        assert.equal(content.fish[f.fish[0].id].shoals, true, `${e.id} at ${spot.id}`);
-      }
+      for (const e of spot.features ?? []) assert.notEqual(content.features[e.id].kind, 'school', `${spot.id} lists ${e.id}`);
+      // A spot that lists features still lists some, so the class fish's roll is made as before (features.js).
+      if (spot.features) assert.ok(spot.features.length > 0, spot.id);
     }
   }
+  assert.ok(!('schools' in content.rules.spawning), "spawning's school weight is gone");
 });
 
 test('every fish FishBase calls a fish-eater is a predator; the small fish are not (D152)', () => {

@@ -4073,9 +4073,9 @@ export const content = {
         "max": 200
       },
       "lengthWeight": {
-        "a": 0.0038,
-        "b": 3.1,
-        "from": "Protopterus aethiopicus"
+        "a": 0.00095,
+        "b": 3.17,
+        "from": "Anguilla anguilla"
       },
       "difficulty": 2,
       "rarity": "epic",
@@ -9203,18 +9203,6 @@ export const content = {
           ],
           "features": [
             {
-              "id": "roach-school",
-              "weight": 5
-            },
-            {
-              "id": "rudd-school",
-              "weight": 4
-            },
-            {
-              "id": "perch-school",
-              "weight": 3
-            },
-            {
               "id": "big-pike",
               "weight": 1
             },
@@ -9354,14 +9342,6 @@ export const content = {
           ],
           "features": [
             {
-              "id": "crucian-carp-school",
-              "weight": 5
-            },
-            {
-              "id": "ferrstad-carp-school",
-              "weight": 4
-            },
-            {
               "id": "big-mainland-eel",
               "weight": 1
             },
@@ -9497,18 +9477,6 @@ export const content = {
             }
           ],
           "features": [
-            {
-              "id": "common-bream-school",
-              "weight": 5
-            },
-            {
-              "id": "silver-bream-school",
-              "weight": 4
-            },
-            {
-              "id": "carp-school",
-              "weight": 3
-            },
             {
               "id": "big-black-crappie",
               "weight": 4
@@ -9687,14 +9655,6 @@ export const content = {
           ],
           "features": [
             {
-              "id": "perch-school",
-              "weight": 5
-            },
-            {
-              "id": "yellow-perch-school",
-              "weight": 4
-            },
-            {
               "id": "big-lake-brown-trout",
               "weight": 2
             },
@@ -9817,18 +9777,6 @@ export const content = {
           ],
           "features": [
             {
-              "id": "bleak-school",
-              "weight": 5
-            },
-            {
-              "id": "smelt-school",
-              "weight": 4
-            },
-            {
-              "id": "vendace-school",
-              "weight": 3
-            },
-            {
               "id": "big-wildlands-pejerrey",
               "weight": 2
             },
@@ -9924,10 +9872,6 @@ export const content = {
             }
           ],
           "features": [
-            {
-              "id": "ruffe-school",
-              "weight": 5
-            },
             {
               "id": "big-burbot",
               "weight": 4
@@ -10233,18 +10177,6 @@ export const content = {
           ],
           "features": [
             {
-              "id": "minnow-school",
-              "weight": 5
-            },
-            {
-              "id": "grayling-school",
-              "weight": 4
-            },
-            {
-              "id": "frostfin-grayling-school",
-              "weight": 3
-            },
-            {
               "id": "big-huchen",
               "weight": 1
             },
@@ -10381,18 +10313,6 @@ export const content = {
             }
           ],
           "features": [
-            {
-              "id": "dace-school",
-              "weight": 5
-            },
-            {
-              "id": "gudgeon-school",
-              "weight": 4
-            },
-            {
-              "id": "roach-school",
-              "weight": 3
-            },
             {
               "id": "big-channel-catfish",
               "weight": 1
@@ -10542,18 +10462,6 @@ export const content = {
             }
           ],
           "features": [
-            {
-              "id": "bleak-school",
-              "weight": 5
-            },
-            {
-              "id": "smelt-school",
-              "weight": 4
-            },
-            {
-              "id": "white-sucker-school",
-              "weight": 3
-            },
             {
               "id": "big-walleye",
               "weight": 3
@@ -13711,7 +13619,8 @@ export const content = {
           "id": "bleak",
           "weight": 1
         }
-      ]
+      ],
+      "retired": true
     },
     "carp-school": {
       "id": "carp-school",
@@ -13726,7 +13635,8 @@ export const content = {
           "id": "common-carp",
           "weight": 1
         }
-      ]
+      ],
+      "retired": true
     },
     "central-mudminnow-school": {
       "id": "central-mudminnow-school",
@@ -13773,7 +13683,8 @@ export const content = {
           "id": "common-bream",
           "weight": 1
         }
-      ]
+      ],
+      "retired": true
     },
     "crucian-carp-school": {
       "id": "crucian-carp-school",
@@ -13788,7 +13699,8 @@ export const content = {
           "id": "crucian-carp",
           "weight": 1
         }
-      ]
+      ],
+      "retired": true
     },
     "dace-school": {
       "id": "dace-school",
@@ -13803,7 +13715,8 @@ export const content = {
           "id": "dace",
           "weight": 1
         }
-      ]
+      ],
+      "retired": true
     },
     "deepwater-sculpin-school": {
       "id": "deepwater-sculpin-school",
@@ -13834,7 +13747,8 @@ export const content = {
           "id": "ferrstad-carp",
           "weight": 1
         }
-      ]
+      ],
+      "retired": true
     },
     "frostfin-grayling-school": {
       "id": "frostfin-grayling-school",
@@ -13852,7 +13766,8 @@ export const content = {
       ],
       "placeholder": [
         "name"
-      ]
+      ],
+      "retired": true
     },
     "glint": {
       "id": "glint",
@@ -13889,7 +13804,8 @@ export const content = {
       ],
       "placeholder": [
         "name"
-      ]
+      ],
+      "retired": true
     },
     "gudgeon-school": {
       "id": "gudgeon-school",
@@ -13904,7 +13820,8 @@ export const content = {
           "id": "gudgeon",
           "weight": 1
         }
-      ]
+      ],
+      "retired": true
     },
     "mainland-bullhead-school": {
       "id": "mainland-bullhead-school",
@@ -13935,7 +13852,8 @@ export const content = {
           "id": "minnow",
           "weight": 1
         }
-      ]
+      ],
+      "retired": true
     },
     "perch-school": {
       "id": "perch-school",
@@ -13950,7 +13868,8 @@ export const content = {
           "id": "perch",
           "weight": 1
         }
-      ]
+      ],
+      "retired": true
     },
     "roach-school": {
       "id": "roach-school",
@@ -13965,7 +13884,8 @@ export const content = {
           "id": "roach",
           "weight": 1
         }
-      ]
+      ],
+      "retired": true
     },
     "rock-bass-school": {
       "id": "rock-bass-school",
@@ -13996,7 +13916,8 @@ export const content = {
           "id": "rudd",
           "weight": 1
         }
-      ]
+      ],
+      "retired": true
     },
     "ruffe-school": {
       "id": "ruffe-school",
@@ -14011,7 +13932,8 @@ export const content = {
           "id": "ruffe",
           "weight": 1
         }
-      ]
+      ],
+      "retired": true
     },
     "silver-bream-school": {
       "id": "silver-bream-school",
@@ -14026,7 +13948,8 @@ export const content = {
           "id": "silver-bream",
           "weight": 1
         }
-      ]
+      ],
+      "retired": true
     },
     "smelt-school": {
       "id": "smelt-school",
@@ -14041,7 +13964,8 @@ export const content = {
           "id": "smelt",
           "weight": 1
         }
-      ]
+      ],
+      "retired": true
     },
     "stone-loach-school": {
       "id": "stone-loach-school",
@@ -14072,7 +13996,8 @@ export const content = {
           "id": "vendace",
           "weight": 1
         }
-      ]
+      ],
+      "retired": true
     },
     "white-sucker-school": {
       "id": "white-sucker-school",
@@ -14087,7 +14012,8 @@ export const content = {
           "id": "white-sucker",
           "weight": 1
         }
-      ]
+      ],
+      "retired": true
     },
     "yellow-perch-school": {
       "id": "yellow-perch-school",
@@ -14102,7 +14028,8 @@ export const content = {
           "id": "yellow-perch",
           "weight": 1
         }
-      ]
+      ],
+      "retired": true
     }
   },
   "perks": {
@@ -17070,8 +16997,7 @@ export const content = {
       "lag": 48,
       "minWater": 1,
       "trendLag": 336,
-      "gather": 3,
-      "schools": 3
+      "gather": 3
     },
     "stew": {
       "id": "stew",

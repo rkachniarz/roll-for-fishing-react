@@ -778,6 +778,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D196 The owner's answers on 8.19 _(refined by D204)_
 - D199 Chatter
 - D202 The owner's answers on REVIEW.md, first batch _(refined by D205)_
+- D203 The owner's answers on REVIEW.md: the fish pass
 - D204 The owner's answers on REVIEW.md: the town and its events
 
 ## Tools, checks and publishing
@@ -846,6 +847,7 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D144 Background: plain or pattern
 - D148 Set your depth, with an adjustable line _(refined by D203)_
 - D151 Shoaling _(refined by D154)_
+- D157 The simulation under the surface _(refined by D203)_
 - D159 A picture under the water per painted spot
 - D162 On a phone, a tap on the scene closes an open pane first
 - D163 A long press equips on a touch screen, and touch dragging goes
@@ -866,3 +868,4 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D199 Chatter
 - D201 Chatter that calls the player
 - D202 The owner's answers on REVIEW.md, first batch _(refined by D205)_
+- D203 The owner's answers on REVIEW.md: the fish pass

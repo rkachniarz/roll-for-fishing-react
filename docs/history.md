@@ -984,3 +984,14 @@ sheet throws to try C6 on.
 - **13.18** Predators may eat any pool fish (2026-12-02, D203): `stepPools` no longer skips met fish when a predator
   picks its prey (a big fish's and a school's are still left alone); one just put back with no place yet leaves the
   eater where it was. A test in `test/town.test.js` sees a roach let go eaten by a pike.
+- **13.16** The old school lists retired (2026-12-02, D203): nothing in play read them any more (`updateFeatures`
+  already skipped schools, D157, and nothing read `rules/spawning.json`'s `schools`). All 25 `*-school` features are
+  `retired` (19 newly, ids kept, D44) and gone from the spots' `features` lists in `content/locations/lake.json` and
+  `river.json`; every such spot still lists its big fish, so the class fish's roll is drawn as before. `schools` is
+  gone from `rules/spawning.json` and its schema; the dev bench offers no retired feature. The D154 test in
+  `test/town.test.js` now checks every school retired and listed nowhere; the surface-features verify check finds
+  no school on the bench and casts into a glint instead. The engine's code for a `school` feature stays (DEV_PLAN.md,
+  "Known gaps").
+- **13.11** The marbled lungfish borrows the European eel's weight numbers (2026-12-02, D203): `lengthWeight` a
+  0.00095, b 3.17, `from` _Anguilla anguilla_, as the electric eel's; 18.7 kg at 2 m (was 52), 0.4 kg at 60 cm.
+  `docs/sources.md` ("Weight from length") updated.

@@ -139,18 +139,6 @@
       ],
       "features": [
         {
-          "id": "roach-school",
-          "weight": 5
-        },
-        {
-          "id": "rudd-school",
-          "weight": 4
-        },
-        {
-          "id": "perch-school",
-          "weight": 3
-        },
-        {
           "id": "big-pike",
           "weight": 1
         },
@@ -287,14 +275,6 @@
       ],
       "features": [
         {
-          "id": "crucian-carp-school",
-          "weight": 5
-        },
-        {
-          "id": "ferrstad-carp-school",
-          "weight": 4
-        },
-        {
           "id": "big-mainland-eel",
           "weight": 1
         },
@@ -427,18 +407,6 @@
         }
       ],
       "features": [
-        {
-          "id": "common-bream-school",
-          "weight": 5
-        },
-        {
-          "id": "silver-bream-school",
-          "weight": 4
-        },
-        {
-          "id": "carp-school",
-          "weight": 3
-        },
         {
           "id": "big-black-crappie",
           "weight": 4
@@ -614,14 +582,6 @@
       ],
       "features": [
         {
-          "id": "perch-school",
-          "weight": 5
-        },
-        {
-          "id": "yellow-perch-school",
-          "weight": 4
-        },
-        {
           "id": "big-lake-brown-trout",
           "weight": 2
         },
@@ -741,18 +701,6 @@
       ],
       "features": [
         {
-          "id": "bleak-school",
-          "weight": 5
-        },
-        {
-          "id": "smelt-school",
-          "weight": 4
-        },
-        {
-          "id": "vendace-school",
-          "weight": 3
-        },
-        {
           "id": "big-wildlands-pejerrey",
           "weight": 2
         },
@@ -845,10 +793,6 @@
         }
       ],
       "features": [
-        {
-          "id": "ruffe-school",
-          "weight": 5
-        },
         {
           "id": "big-burbot",
           "weight": 4

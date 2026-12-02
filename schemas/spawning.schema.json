@@ -30,11 +30,6 @@
       "description": "A spawning fish's weight in its spot's tables is multiplied by this.",
       "type": "integer",
       "minimum": 1
-    },
-    "schools": {
-      "description": "A spawning fish's school is this many times likelier to come up on the water.",
-      "type": "integer",
-      "minimum": 1
     }
   },
   "required": [
@@ -42,8 +37,7 @@
     "lag",
     "minWater",
     "trendLag",
-    "gather",
-    "schools"
+    "gather"
   ],
   "additionalProperties": false
 }

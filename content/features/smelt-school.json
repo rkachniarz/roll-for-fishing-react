@@ -12,5 +12,6 @@
       "id": "smelt",
       "weight": 1
     }
-  ]
+  ],
+  "retired": true
 }

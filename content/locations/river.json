@@ -151,18 +151,6 @@
       ],
       "features": [
         {
-          "id": "minnow-school",
-          "weight": 5
-        },
-        {
-          "id": "grayling-school",
-          "weight": 4
-        },
-        {
-          "id": "frostfin-grayling-school",
-          "weight": 3
-        },
-        {
           "id": "big-huchen",
           "weight": 1
         },
@@ -296,18 +284,6 @@
         }
       ],
       "features": [
-        {
-          "id": "dace-school",
-          "weight": 5
-        },
-        {
-          "id": "gudgeon-school",
-          "weight": 4
-        },
-        {
-          "id": "roach-school",
-          "weight": 3
-        },
         {
           "id": "big-channel-catfish",
           "weight": 1
@@ -454,18 +430,6 @@
         }
       ],
       "features": [
-        {
-          "id": "bleak-school",
-          "weight": 5
-        },
-        {
-          "id": "smelt-school",
-          "weight": 4
-        },
-        {
-          "id": "white-sucker-school",
-          "weight": 3
-        },
         {
           "id": "big-walleye",
           "weight": 3

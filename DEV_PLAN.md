@@ -372,11 +372,12 @@ any call the agent makes that the owner didn't (D76).
     end. No code changes.
   - **Where:** `styles.css`, `docs/decisions.md`, `docs/art.md` (the scene's style, which this mirrors for the UI).
   - **Done when:** written, listed in CLAUDE.md's docs list and the area index (`tools/areas.mjs`).
-- [ ] **13.11** The marbled lungfish borrows the European eel's weight numbers (D203, refines D146).
+- [x] **13.11** The marbled lungfish borrows the European eel's weight numbers (D203, refines D146).
   - **What:** its `lengthWeight` takes _Anguilla anguilla_'s `a` and `b` (as `content/fish/electric-eel.json` does),
     `from` saying so; about 20 kg at 2 m instead of 52.
   - **Where:** `content/fish/marbled-lungfish.json`, then `npm run content`; `docs/sources.md` ("Weight from length").
   - **Done when:** `npm test` passes and sources.md no longer calls it heavy.
+  *Built 2026-12-02 (history.md): `a` 0.00095, `b` 3.17 from _Anguilla anguilla_; about 19 kg at 2 m.*
 - [ ] **13.12** The scholar as a guest at the inn (D203, refines D111).
   - **What:** once the player holds a lorebook page, the scholar sits at the inn's round table: a hotspot to tap and
     talk to (as the innkeeper is, D194), his face from `content/people/`, with chatter in `content/chatter/` whose
@@ -414,12 +415,13 @@ any call the agent makes that the owner didn't (D76).
   - **Where:** the release in `src/engine/game.js`, the pool (`src/engine/pool.js`).
   - **Done when:** a test catches, lets go, Recalls and lets go the same fish, counting one.
   *Built 2026-12-02 (history.md): `released: true` on the fish let go; a bucket slot counts its marked fish.*
-- [ ] **13.16** Retire the old school lists (D203, refines D154).
+- [x] **13.16** Retire the old school lists (D203, refines D154).
   - **What:** the school features get `"retired": true` (ids stay, D44); `schools` in `content/rules/spawning.json`
     and its schema go; the dev bench stops offering them. Check nothing in play reads them first.
   - **Where:** `content/features/*-school.json`, `content/rules/spawning.json`,
     `src/dev.js`, `npm run content`.
   - **Done when:** `npm test` and `npm run verify` pass; the bench lists no schools.
+  *Built 2026-12-02 (history.md): all school features retired and off the spots' lists; the bench skips retired ones.*
 - [ ] **13.17** "Any depth" on the adjustable line (D203, refines D148).
   - **What:** a fifth choice in the line's window, back to every depth alike; the action bar shows a dash, as when
     unset.
@@ -556,6 +558,10 @@ the owner or a place in a phase.
 - **Uncredited icons:** the fish and item icons drawn from Commons photos (D97, D98) aren't in `assets/CREDITS.md`;
   their sources are only in the local, untracked `docs/design/refs/credits.csv`. Many are CC BY or CC BY-SA, so
   they want listing before the game is shared more widely.
+- **The old schools' code stays (13.16, D203):** the school features are retired and listed nowhere, but the engine
+  still handles a feature of kind `school` (its few fish in the pool, `rules/pool.json`'s `school`, the scene's
+  milling shadows), and `test/game.test.js` still spawns `roach-school` to test it. Nothing in play brings one up;
+  it could go with its tests.
 - **A failed load** (the scripts never arrive, say no network for the graphics library) leaves a blank background.
   A line of text could say so.
 - **The rivers' unlock order** is still the interim one (D161): the upper river opens with the town, the lower river

@@ -2,7 +2,8 @@
 // Spawning (D149): a fish spawns when the water is at its temperature and
 // going its way (warming for spring and summer spawners, cooling for autumn
 // and winter ones). Spawning fish gather: they are likelier at the spots they
-// live in, and their schools come up on the water more often. The player is
+// live in, and come to the pools in numbers (pool.js), where a shoaling kind
+// draws into a school (D157; the old school lists are retired, D203). The player is
 // never told (the owner's call); a perk or an item may later show it.
 //
 // The water's temperature follows the air's (the weather's own scale, 0 to
