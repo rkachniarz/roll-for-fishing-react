@@ -8,12 +8,13 @@
 // `trades-alchemist`, and per offer `trades-alchemist-potion-of-breath`.
 //
 // Trap: Conservation (D140) counts in the flag `endangered-released` through `conserve`, called
-// from both release paths, `letGo` and `releaseFish`.
+// from both release paths, `letGo` and `releaseFish`. Each marks the fish `released` as it goes back
+// into the pool, so letting it go again counts nothing (D203).
 //  A test wants two endangered kinds per spot (one in the tower's pool), so adding a fish to a spot
 //   or marking one endangered can fail it.
 
 import { content } from '../generated/content.js';
-import { RARITIES, sameFish } from './fish.js';
+import { RARITIES, stackFish, unstackFish } from './fish.js';
 import { meetsAll } from './events.js';
 import { vendorStatus } from './schedule.js';
 import { addBuff, buffFrom, giveBuff } from './buffs.js';
@@ -142,7 +143,7 @@ function takeFish(state, cost) {
     const stacks = state.bucket.filter((b) => qualifies(b.fish, cost));
     if (!stacks.length) break;
     const stack = stacks.reduce((a, b) => (rank(b.fish) < rank(a.fish) ? b : a));
-    stack.count--;
+    unstackFish(stack);
     const line = taken.find((t) => t.fish === stack.fish);
     if (line) line.count++;
     else taken.push({ fish: stack.fish, count: 1 });
@@ -162,9 +163,9 @@ function takeFish(state, cost) {
 function fromBucket(state, index) {
   const stack = state.bucket[index];
   if (!stack) return null;
-  stack.count--;
+  const fish = unstackFish(stack);
   state.bucket = state.bucket.filter((b) => b.count > 0);
-  return stack.fish;
+  return fish;
 }
 
 /**
@@ -182,7 +183,8 @@ export function letGo(state, index) {
   const fish = fromBucket(next, index);
   if (!fish) return { state, events: [] };
   const { champion, ...plain } = /** @type {FishInstance & { champion?: string }} */ (fish);
-  joinPool(next, { ...plain, tries: 0 });
+  // Marked as let go: it counts for the Conservationist only once, however often it comes back (D203).
+  joinPool(next, { ...plain, tries: 0, released: true });
   return { state: next, events: [{ type: 'released', fish }, ...conserve(next, fish)] };
 }
 
@@ -191,7 +193,7 @@ export const CONSERVED = 'endangered-released';
 
 /**
  * A fish has been let go (D140): for a character with the Conservationist
- * perk an endangered one counts. Every `releasesPerLuck` of them give 1 Luck,
+ * perk an endangered one counts, once: not if it was let go before (D203). Every `releasesPerLuck` of them give 1 Luck,
  * unseen, until `maxLuck`; after that each gives a share of its XP, rounded
  * up. Changes `state` in place.
  * @param {GameState} state
@@ -199,7 +201,8 @@ export const CONSERVED = 'endangered-released';
  * @returns {GameEvent[]}
  */
 export function conserve(state, fish) {
-  if (!hasPerk(state, 'conservationist') || !content.fish[fish.species]?.endangered) return [];
+  // A fish let go before counted then (D203).
+  if (fish.released || !hasPerk(state, 'conservationist') || !content.fish[fish.species]?.endangered) return [];
   const rules = content.rules.conservation;
   const count = Number(state.flags[CONSERVED] ?? 0) + 1;
   state.flags = { ...state.flags, [CONSERVED]: count };
@@ -301,9 +304,7 @@ export function takeFromStew(state, index) {
   if (fishInBucket(state) >= valuesFor(state).flat.bucketSize) return { state, events: [{ type: 'bucket-full' }] };
   const next = structuredClone(state);
   next.stewPot = next.stewPot.filter((_, i) => i !== index);
-  const twin = next.bucket.find((b) => sameFish(b.fish, fish));
-  if (twin) twin.count++;
-  else next.bucket.push({ fish, count: 1 });
+  stackFish(next.bucket, fish);
   return { state: next, events: [] };
 }
 
@@ -483,8 +484,6 @@ export function fromAquarium(state, index) {
   if (fishInBucket(state) >= valuesFor(state).flat.bucketSize) return { state, events: [{ type: 'bucket-full' }] };
   const next = structuredClone(state);
   next.aquarium = next.aquarium.filter((_, i) => i !== index);
-  const twin = next.bucket.find((b) => sameFish(b.fish, fish));
-  if (twin) twin.count++;
-  else next.bucket.push({ fish, count: 1 });
+  stackFish(next.bucket, fish);
   return { state: next, events: [] };
 }

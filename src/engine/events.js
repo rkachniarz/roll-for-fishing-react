@@ -49,7 +49,7 @@ import { content } from '../generated/content.js';
 import { pick } from './tables.js';
 import { diceFrom, levelFor } from './state.js';
 import { clock, clockOf } from './time.js';
-import { RARITIES } from './fish.js';
+import { RARITIES, unstackFish } from './fish.js';
 import { learn, placeOpen, spotKnown } from './knowledge.js';
 import { hasPerk, levelUp } from './perks.js';
 import { vendorStatus } from './schedule.js';
@@ -708,7 +708,7 @@ function takeFish(state, what, dice) {
       let n = dice.getRandomNumber(1, inBucket());
       stack = stacks.find((b) => (n -= b.count) <= 0) ?? stacks[stacks.length - 1];
     } else stack = stacks.reduce((a, b) => ((what.which === 'rarest' ? rank(b.fish) > rank(a.fish) : rank(b.fish) < rank(a.fish)) ? b : a));
-    stack.count--;
+    unstackFish(stack);
     const line = taken.find((t) => t.fish === stack.fish);
     if (line) line.count++;
     else taken.push({ fish: stack.fish, count: 1 });

@@ -727,7 +727,7 @@ test('letting the new fish go puts it back in the water here', () => {
   const { state, events } = releaseFish(out.state, 'new');
   assert.equal(state.pendingCatch, null);
   assert.equal(fishInBucket(state), 16);
-  assert.deepEqual(state.escaped[POOL].at(-1), { ...fish, tries: 0, since: state.time }, 'met, and counting its days');
+  assert.deepEqual(state.escaped[POOL].at(-1), { ...fish, tries: 0, since: state.time, released: true }, 'met, marked as let go (D203), and counting its days');
   assert.equal(events[0].type, 'released');
 });
 

@@ -47,7 +47,7 @@
 import { content } from '../generated/content.js';
 import { applyValue, deriveValues } from './values.js';
 import { listTable, locationTable, pick } from './tables.js';
-import { bendFish, fishWeight, rollFish, sameFish } from './fish.js';
+import { bendFish, fishWeight, rollFish, sameFish, stackFish, unstackFish } from './fish.js';
 import { featureAt, partFish, swimOff, updateFeatures, waterAt } from './features.js';
 import { TIMING, fightStrike, startCast, strike, tickCast } from './cast.js';
 import { diceFrom, levelFor } from './state.js';
@@ -1099,8 +1099,7 @@ export function useAbility(state, id, extra = []) {
       const fish = next.lit[id]?.fish;
       const stack = fish ? next.bucket.find((b) => sameFish(b.fish, fish)) : null;
       if (!fish || !stack) return { state, events: [] };
-      const before = stack.fish;
-      stack.count--;
+      const before = unstackFish(stack);
       next.bucket = next.bucket.filter((b) => b.count > 0);
       const { dice, commit } = diceFrom(next);
       const bent = bendFish(before, dice.abilities);
@@ -1143,7 +1142,7 @@ export function useAbility(state, id, extra = []) {
       const fish = next.lit[id]?.fish;
       const stack = fish ? next.bucket.find((b) => sameFish(b.fish, fish)) : null;
       if (!fish || !stack) return { state, events: [] };
-      stack.count--;
+      unstackFish(stack);
       next.bucket = next.bucket.filter((b) => b.count > 0);
       const { dice, commit } = diceFrom(next);
       // Both from the abilities' stream: Gut mustn't move the casts' dice (D4).
@@ -1221,9 +1220,7 @@ export function fishInBucket(state) {
  * @param {import('./fish.js').FishInstance} fish
  */
 function addToBucket(state, fish) {
-  const twin = state.bucket.find((b) => sameFish(b.fish, fish));
-  if (twin) twin.count++;
-  else state.bucket.push({ fish, count: 1 });
+  stackFish(state.bucket, fish);
 }
 
 /**
@@ -1242,15 +1239,14 @@ export function releaseFish(state, choice) {
   if (choice !== 'new') {
     const stack = next.bucket[choice];
     if (!stack) return { state, events: [] };
-    released = stack.fish;
-    stack.count--;
+    released = unstackFish(stack);
     next.bucket = next.bucket.filter((b) => b.count > 0);
     addToBucket(next, caught);
   }
   next.pendingCatch = null;
-  // A class fish let go is an ordinary fish now (D114).
+  // A class fish let go is an ordinary fish now (D114); marked as let go, it counts only once (D203).
   const { champion, ...plain } = released;
-  joinPool(next, { ...plain, tries: 0 });
+  joinPool(next, { ...plain, tries: 0, released: true });
   return { state: next, events: [{ type: 'released', fish: released }, ...conserve(next, released)] };
 }
 

@@ -97,6 +97,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - D200 The junk collector _(refined by D204)_
 - D201 Chatter that calls the player
 - D202 The owner's answers on REVIEW.md, first batch _(refined by D205)_
+- D203 The owner's answers on REVIEW.md: the fish pass
 
 ## The cast, the bite and the catch
 
@@ -132,6 +133,7 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 - `src/engine/features.js`: A big fish is a pool fish marked `of` its feature's `born` (D156), brought in by `bringFeature` and taken out by `partFish` when the feature goes or the player travels; the pool's turns, its room and a random bite leave it alone.
 - `src/engine/features.js`: "Predator" means two things: a surface feature's predator prefers predator bait (D102); the tank and hiding use the fish's `predator` mark (D152).
 - `src/engine/fish.js`: A fish's weight is worked out, never stored (D146): `fishWeight` from its species' `lengthWeight` and its own `condition`, rolled from the `condition` stream wherever a fish is rolled. Two fish of a different condition still stack (D203): the slot keeps the first one's.
+- `src/engine/fish.js`: A fish goes into the bucket with `stackFish` and comes out with `unstackFish`, never by `count++` or `count--` on a stack: a stack counts its fish let go once already (`released`, D203), and a slot that loses track counts a fish for the Conservationist twice, or never.
 - `src/engine/fish.js`: The fish schema requires only id, name, size, difficulty and rarity, and the code falls back quietly when `swim`, `fights`, `taste` or `lengthWeight` is missing: a new fish wants them all.
 - `src/engine/game.js`: Every item that comes to the player goes through `receive()` (D106).
 - `src/engine/game.js`: `strikeLine` may return a cast in phase `fight` instead of `done` (D141); the next strike, at or after `fightAt`, answers it.
@@ -270,6 +272,7 @@ A spot's pool of fish, its turns with the time, spawning, predators, shoals, cla
 - D194 Hotspots: point and click inside a view _(refined by D196)_
 - D199 Chatter
 - D202 The owner's answers on REVIEW.md, first batch _(refined by D205)_
+- D203 The owner's answers on REVIEW.md: the fish pass
 
 ## Time, weather and the water
 
@@ -472,7 +475,7 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 **Traps** (each file's `Trap:` lines; the file has the detail):
 
 - `src/engine/abilities.js`: Cooldowns and an ability's "next cast" count attempts, not casts (D96): a strike in time on a splash, the empty hook included.
-- `src/engine/barter.js`: Conservation (D140) counts in the flag `endangered-released` through `conserve`, called from both release paths, `letGo` and `releaseFish`.
+- `src/engine/barter.js`: Conservation (D140) counts in the flag `endangered-released` through `conserve`, called from both release paths, `letGo` and `releaseFish`. Each marks the fish `released` as it goes back into the pool, so letting it go again counts nothing (D203).
 - `src/engine/equipment.js`: Equipped items are not in the bags (D83): move items with this file, never by editing `equipped` and `bags` by hand.
 - `src/engine/gear.js`: Only `castLine` rolls gear, and from the `gear` stream alone (D4): drawing for it anywhere else, or from another stream, shifts every later cast's goblin rolls (or another system's).
 - `src/engine/perks.js`: The save keeps only the perks taken, level -> id (D96), and only the lowest owed level can be chosen, so a later level's random offer never depends on a choice not yet made.
@@ -517,6 +520,7 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 - D193 Goblin gear rolls as the line goes out _(refined by D195)_
 - D195 The owner's answers on 8.17's events and goblin gear _(refined by D196)_
 - D196 The owner's answers on 8.19 _(refined by D204)_
+- D203 The owner's answers on REVIEW.md: the fish pass
 
 ## Places, events and the town
 

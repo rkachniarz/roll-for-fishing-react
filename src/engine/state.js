@@ -87,7 +87,8 @@ export const STREAMS = ['cast-timing', 'fishing', 'line', 'effects', 'weather', 
  * @property {Record<string, { id: string, count: number } | null>} equipped  Slot -> what is in it
  *   (equipment.js, D83). Equipped items aren't in the bags.
  * @property {{ id: string, count: number }[]} bags
- * @property {{ fish: import('./fish.js').FishInstance, count: number }[]} bucket
+ * @property {import('./fish.js').BucketStack[]} bucket  Each slot also counts the fish in it let go once already
+ *   (`released`, D203); left out, none, so no save version.
  * @property {Record<string, number>} found  Item id -> how many ever found.
  * @property {Record<string, PoolFish[]>} escaped  Each spot's pool of fish, per location or
  *   location/spot (R3.6, D59, D139).

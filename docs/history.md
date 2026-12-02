@@ -974,3 +974,13 @@ sheet throws to try C6 on.
   the dev bench's clock line names the weekday. Tests in `test/town.test.js` (700 seeds: every weekday, each within 61–139
   times; an old save a Monday; the Alchemist's days from a Thursday start), and the sky's verify check finds no
   weekday in the HUD.
+- **13.15** The Conservationist counts each fish once (2026-12-02, D203): both ways of letting go (`letGo`,
+  `releaseFish`) put the fish back marked `released: true`, and `conserve` counts nothing for a marked fish. The mark
+  rides on the fish in the pool, on the line, in the stew pot and the aquarium; in the bucket the stack counts its
+  marked fish instead (`released`, left out none, so no save version), so marked and plain twins still share a slot.
+  Every way into and out of the bucket goes through `stackFish` / `unstackFish` (`src/engine/fish.js`), which take a
+  marked one out first. A test in `test/town.test.js` lets a sturgeon go, Recalls it, catches it and lets it go again:
+  one counted; also the full bucket's two choices and a mixed slot.
+- **13.18** Predators may eat any pool fish (2026-12-02, D203): `stepPools` no longer skips met fish when a predator
+  picks its prey (a big fish's and a school's are still left alone); one just put back with no place yet leaves the
+  eater where it was. A test in `test/town.test.js` sees a roach let go eaten by a pike.

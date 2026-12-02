@@ -7,7 +7,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { content } from '../src/generated/content.js';
 import { deserialize, diceFrom, newGame, serialize } from '../src/engine/state.js';
-import { castLine, catchFish, lineAdjustable, setLineDepth, useAbility, valuesFor } from '../src/engine/game.js';
+import { castLine, catchFish, lineAdjustable, poolKey, releaseFish, setLineDepth, useAbility, valuesFor } from '../src/engine/game.js';
 import { lookStage, poolDue, tended } from '../src/engine/pool.js';
 import { spawningIn, stepWater } from '../src/engine/spawning.js';
 import { hasPlants, preferenceFactor } from '../src/engine/tables.js';
@@ -523,6 +523,26 @@ test('a predator in the pool takes a small fish now and then, likelier in warm w
   assert.ok(summer.seen > 0, 'seen from the bank when both show');
 });
 
+test('a predator in the pool may eat a fish the player has met too (D203)', async () => {
+  const { stepPools } = await import('../src/engine/pool.js');
+  const key = 'lake/reedy-shore';
+  let eaten = 0;
+  for (let seed = 1; seed <= 300; seed++) {
+    const base = tended(game({ seed }));
+    const pike = { ...fish('northern-pike', 'rare', 90), wild: true, x: 100, y: 150, n: 900 };
+    // Let go once: met, with its days still to come.
+    const roach = { ...fish('roach', 'common', 20), tries: 1, released: true, since: base.time, stays: 4, x: 140, y: 160, n: 901 };
+    const s = structuredClone({ ...base, water: 13, escaped: { [key]: [pike, roach] }, pools: { [key]: { ...base.pools[key], size: 0 } } });
+    const { dice } = diceFrom(s);
+    stepPools(s, dice);
+    if (!s.escaped[key].some((f) => f.n === 901)) {
+      eaten++;
+      assert.ok(s.escaped[key].some((f) => f.n === 900 && f.x === 140 && f.y === 160), 'the pike is where the roach was');
+    }
+  }
+  assert.ok(eaten > 5, `eaten ${eaten} times in 300`);
+});
+
 test('three of a shoaling kind draw together into a school, and always show (D157)', async () => {
   const { driftPool, shoalsIn, shadowsOf } = await import('../src/engine/pool.js');
   const key = 'lake/reedy-shore';
@@ -753,6 +773,46 @@ test('Conservationist: endangered fish let go give Luck twice, then a quarter of
       assert.equal(n, loc.id === 'mage-tower' || loc.id === 'sewers' ? 1 : 2, `${loc.id}/${spot.id}`);
     }
   }
+});
+
+test('Conservationist: a fish let go counts once, however often it is caught and let go again (D203)', () => {
+  const sturgeon = { ...fish('lake-sturgeon', 'epic'), xp: 9 };
+  const w = game({ classId: 'fishing-wizard' });
+  let s = /** @type {GameState} */ ({ ...w, character: { ...w.character, xp: content.rules.levels.xp[3], perks: { 1: 'summon-fish', 2: 'conservationist', 3: 'recall' } }, bucket: [{ fish: sturgeon, count: 1 }] });
+  const key = poolKey(s);
+  const counted = (/** @type {GameState} */ g) => Number(g.flags['endangered-released'] ?? 0);
+  s = letGo(s, 0).state;
+  assert.equal(counted(s), 1);
+  assert.ok(s.escaped[key].some((f) => f.species === 'lake-sturgeon' && f.released), 'marked in the pool');
+  // Recall brings that very fish back; caught, it goes into the bucket; let go again, it counts nothing.
+  s = useAbility(useAbility(s, 'summon-fish').state, 'recall').state;
+  const out = castLine(s, 0);
+  const line = /** @type {any} */ (out.cast.line);
+  assert.equal(line.kind === 'fish' && line.fish.species, 'lake-sturgeon');
+  s = structuredClone(out.state);
+  catchFish(s, line.fish, 16);
+  const i = s.bucket.findIndex((b) => b.fish.species === 'lake-sturgeon');
+  assert.equal(s.bucket[i].released, 1, 'the bucket slot knows it');
+  const again = letGo(s, i);
+  assert.ok(again.events.some((e) => e.type === 'released'));
+  assert.equal(counted(again.state), 1, 'counted once');
+
+  // With a full bucket too, whether the new fish goes or one from the bucket.
+  const marked = { ...sturgeon, released: true };
+  const full = /** @type {GameState} */ ({ ...s, bucket: [{ fish: fish('roach', 'common'), count: 1 }], pendingCatch: marked });
+  assert.equal(counted(releaseFish(full, 'new').state), 1);
+  const swapped = releaseFish({ ...full, bucket: [{ fish: sturgeon, count: 2, released: 1 }], pendingCatch: fish('roach', 'common') }, 0).state;
+  assert.equal(counted(swapped), 1, 'the marked one of the slot went first');
+  assert.equal(counted(releaseFish({ ...swapped, pendingCatch: fish('roach', 'common') }, 0).state), 2, 'the other one counts');
+
+  // A marked fish and its plain twin share a slot; let both go and one counts.
+  const both = structuredClone({ ...s, bucket: [] });
+  catchFish(both, marked, 16);
+  catchFish(both, sturgeon, 16);
+  assert.deepEqual(both.bucket.map((b) => [b.count, b.released]), [[2, 1]]);
+  const once = letGo(letGo(both, 0).state, 0).state;
+  assert.equal(counted(once), 2, 'one more than before');
+  assert.equal(once.escaped[key].filter((f) => f.species === 'lake-sturgeon' && f.released).length, 2, 'both marked now');
 });
 
 test('fight styles: every fish has one; each tilts the roll by the strike; calm fish fight plainly (D141)', () => {

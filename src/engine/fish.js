@@ -13,6 +13,10 @@
 // `lengthWeight` and its own `condition`, rolled from the `condition` stream wherever a fish is
 // rolled. Two fish of a different condition still stack (D203): the slot keeps the first one's.
 //
+// Trap: A fish goes into the bucket with `stackFish` and comes out with `unstackFish`, never by
+// `count++` or `count--` on a stack: a stack counts its fish let go once already (`released`,
+// D203), and a slot that loses track counts a fish for the Conservationist twice, or never.
+//
 // Trap: The fish schema requires only id, name, size, difficulty and rarity, and the code falls
 // back quietly when `swim`, `fights`, `taste` or `lengthWeight` is missing: a new fish wants them
 // all.
@@ -44,6 +48,9 @@ const EPIC = RARITIES.indexOf('epic');
  *   without it (D203). An older save's bucket may still hold one.
  * @property {number} [condition]  How fat or thin it is against its species' length-weight formula, 0.9 to 1.1
  *   (D146): its weight is that formula times this. Left out, 1.
+ * @property {boolean} [released]  Let go once already (D203): letting it go again counts nothing for the
+ *   Conservationist (D140). Kept on the fish in the pool, on the line, in the stew pot and the aquarium; in the
+ *   bucket its stack counts such fish instead (`stackFish`).
  */
 
 /** The size bands, smallest first. */
@@ -190,4 +197,38 @@ export function sameFish(a, b) {
     a.band === b.band &&
     a.champion === b.champion
   );
+}
+
+/**
+ * @typedef {{ fish: FishInstance, count: number, released?: number }} BucketStack  A slot in the bucket: its
+ *   first fish, how many, and how many of them were let go once already (D203). Left out, none.
+ */
+
+/**
+ * A fish into the bucket, stacked with an identical twin (D50). A fish let go once already (D203) leaves its
+ * mark with the stack, which counts such fish, so twins with and without it still share a slot. Changes
+ * `bucket` in place.
+ * @param {BucketStack[]} bucket
+ * @param {FishInstance} fish
+ */
+export function stackFish(bucket, fish) {
+  const { released, ...plain } = fish;
+  let stack = bucket.find((b) => sameFish(b.fish, plain));
+  if (stack) stack.count++;
+  else bucket.push((stack = { fish: plain, count: 1 }));
+  if (released) stack.released = (stack.released ?? 0) + 1;
+}
+
+/**
+ * One fish out of a bucket stack, the ones let go before first (D203), so the stack never counts more of
+ * them than it holds. Every way a fish leaves the bucket goes through here. Leaves an empty stack for the
+ * caller to drop. Changes `stack` in place.
+ * @param {BucketStack} stack
+ * @returns {FishInstance}  The fish, marked `released` if it was let go before.
+ */
+export function unstackFish(stack) {
+  stack.count--;
+  if (!stack.released) return stack.fish;
+  if (--stack.released === 0) delete stack.released;
+  return { ...stack.fish, released: true };
 }

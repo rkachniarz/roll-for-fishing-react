@@ -408,11 +408,12 @@ any call the agent makes that the owner didn't (D76).
     `src/engine/` and its button in `src/main.js`, the bait items in `content/items/` (mark them live, e.g.
     `"live": true` in the schema).
   - **Done when:** tests for the food order and the refusal; a verify check feeds a tank with a predator.
-- [ ] **13.15** The Conservationist counts each fish once (D203, refines D140).
+- [x] **13.15** The Conservationist counts each fish once (D203, refines D140).
   - **What:** a fish let go marks itself (e.g. `released: true` on the fish in the pool); letting it go again adds
     nothing to the count or the 10th/20th hints. Both ways of letting go (the fish's options and the full bucket).
   - **Where:** the release in `src/engine/game.js`, the pool (`src/engine/pool.js`).
   - **Done when:** a test catches, lets go, Recalls and lets go the same fish, counting one.
+  *Built 2026-12-02 (history.md): `released: true` on the fish let go; a bucket slot counts its marked fish.*
 - [ ] **13.16** Retire the old school lists (D203, refines D154).
   - **What:** the school features get `"retired": true` (ids stay, D44); `schools` in `content/rules/spawning.json`
     and its schema go; the dev bench stops offering them. Check nothing in play reads them first.
@@ -424,11 +425,12 @@ any call the agent makes that the owner didn't (D76).
     unset.
   - **Where:** the line's window and button in `src/main.js` / `src/ui/`, the depth in the engine.
   - **Done when:** a test sets a depth and clears it; a verify screenshot of the window.
-- [ ] **13.18** Predators may eat any pool fish (D203, refines D157).
+- [x] **13.18** Predators may eat any pool fish (D203, refines D157).
   - **What:** the pool's predators no longer skip fish that got away or were let go; the "known" fish can be eaten
     like the rest.
   - **Where:** the pool's turn in `src/engine/pool.js` (`eat`).
   - **Done when:** a test sees a met fish eaten.
+  *Built 2026-12-02 (history.md): the prey no longer has to be wild.*
 - [ ] **13.19** The Guild's man leaves without a word (D204, refines D198).
   - **What:** `guild-man-gone` and `guild-man-leaves` show nothing: their effects (`clear: guild-wait`, and
     `timer: guild-call d6 days` or `next half-year`) happen silently once `guild-wait` runs out, counted from then

@@ -14,6 +14,7 @@
 //   used up from it.
 
 import { content } from '../generated/content.js';
+import { unstackFish } from './fish.js';
 
 /** @typedef {import('./state.js').GameState} GameState */
 /** @typedef {{ id: string, count: number }} Stack */
@@ -189,7 +190,7 @@ export function hookFish(state, index) {
   if (!isTiny(stack.fish)) return { state, error: 'notTiny' };
   const next = structuredClone(state);
   const from = next.bucket[index];
-  from.count--;
+  unstackFish(from);
   if (from.count === 0) next.bucket.splice(index, 1);
   const old = next.equipped.bait;
   if (old?.id === SMALL_FISH) old.count++;

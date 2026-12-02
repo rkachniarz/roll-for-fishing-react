@@ -45,6 +45,12 @@ or say what's off. The art sheet shows them all (the open water's Weather and Wi
 Claude's guesses that no one has watched in play. Delete a line once it looks right, or say what's off. The aquarium,
 the dive and Look Underwater show most of them.
 
+- **A bucket slot counts the fish in it you have let go before** (13.15, D203): twins with and without the mark
+  still share a slot, and whatever takes a fish out of it (letting go, a trade, the stew, Gut, the hook) takes a
+  marked one first. So letting go from a mixed slot counts nothing for the Conservationist until the marked ones
+  are gone. Fine, or should letting go take an unmarked one first?
+- **A fish you let go can be eaten under the water before Recall brings it back** (13.18, D203), and one that got
+  away with Jump In lit can be gone before the dive (the ability then does nothing). Fine?
 - **A class fish already in an old save's bucket** keeps its class and stacks only with others of the same class;
   only fish caught from now on go in plain (13.13, D203). Strip the class from old saves too?
 - **Bend Reality's log line names the fish as it was** ("You bend reality around [Medium Northern pike]. It grows to

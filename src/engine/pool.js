@@ -264,20 +264,21 @@ function turn(state, key, dice) {
     return dice.pool.roll100() > rules.leave / content.rules['fish-preferences'].factor ** suits;
   });
 
-  // Who eats whom (D152, D157): a predator with a wild fish under half its length there may take one, the
+  // Who eats whom (D152, D157): a predator with a fish under half its length there may take one, the
   // likelier the warmer the water, and in a period of the moon tables (D168); dice only when there is prey.
+  // Any of the pool's own, a fish the player has met too (D203); not a big fish's or a school's.
   const period = periodRule(moonNow(state)?.period);
   const chance = Math.round((state.water ?? state.weather.temperature) * rules.eat * 10 * (period?.eat ?? 1));
   for (const eater of pool.filter((f) => content.fish[f.species]?.predator)) {
     if (!pool.includes(eater)) continue;
-    const prey = pool.filter((f) => f !== eater && f.wild && f.of === undefined && f.size < eater.size * content.rules.tank.preyRatio);
+    const prey = pool.filter((f) => f !== eater && f.of === undefined && f.size < eater.size * content.rules.tank.preyRatio);
     if (!prey.length || dice.pool.getRandomNumber(1, 1000) > chance) continue;
     const eaten = prey[dice.pool.getRandomNumber(0, prey.length - 1)];
     pool = pool.filter((f) => f !== eaten);
     if (eater.of !== undefined) continue;
     if (shown.has(eater.n) && shown.has(eaten.n)) events.push({ type: 'pool-strike', at: { x: eaten.x, y: eaten.y }, from: { x: eater.x, y: eater.y } });
-    // It is where its prey was.
-    pool = pool.map((f) => (f === eater ? { ...f, x: eaten.x, y: eaten.y } : f));
+    // It is where its prey was; a met fish just put back has no place yet (joinPool), and the eater keeps its own.
+    if (eaten.x !== undefined) pool = pool.map((f) => (f === eater ? { ...f, x: eaten.x, y: eaten.y } : f));
   }
 
   // Others come, drawn for the moment: 1d4 - 1 of them, up to the spot's number. A kind that is spawning comes
