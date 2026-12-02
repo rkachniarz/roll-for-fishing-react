@@ -424,11 +424,12 @@ any call the agent makes that the owner didn't (D76).
     `src/dev.js`, `npm run content`.
   - **Done when:** `npm test` and `npm run verify` pass; the bench lists no schools.
   *Built 2026-12-02 (history.md): all school features retired and off the spots' lists; the bench skips retired ones.*
-- [ ] **13.17** "Any depth" on the adjustable line (D203, refines D148).
+- [x] **13.17** "Any depth" on the adjustable line (D203, refines D148).
   - **What:** a fifth choice in the line's window, back to every depth alike; the action bar shows a dash, as when
     unset.
   - **Where:** the line's window and button in `src/main.js` / `src/ui/`, the depth in the engine.
   - **Done when:** a test sets a depth and clears it; a verify screenshot of the window.
+  *Built 2026-12-02 (history.md): a fifth radio, "Any depth", below the drawn line; `setLineDepth(state, null)`.*
 - [x] **13.18** Predators may eat any pool fish (D203, refines D157).
   - **What:** the pool's predators no longer skip fish that got away or were let go; the "known" fish can be eaten
     like the rest.

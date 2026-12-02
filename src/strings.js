@@ -448,6 +448,7 @@ const UI_STRINGS = {
   'depth.upper': 'Upper water',
   'depth.lower': 'Lower water',
   'depth.bottom': 'Bottom',
+  'depth.any': 'Any depth',
   'depth.surface.short': 'S',
   'depth.upper.short': 'U',
   'depth.lower.short': 'L',

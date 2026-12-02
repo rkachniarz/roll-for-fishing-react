@@ -1957,7 +1957,7 @@ button.perk[aria-pressed='true'] {
 }
 
 /* The adjustable line's depth (D148): a small window over the scene, the line drawn from the float down with its
-   four depths as radio buttons along it. */
+   four depths as radio buttons along it, and "Any depth" below (D203). */
 .depth-picker {
   position: absolute;
   left: 12px;
@@ -1990,6 +1990,11 @@ button.perk[aria-pressed='true'] {
   gap: 8px;
   margin-left: -21px;
   cursor: pointer;
+}
+
+/* "Any depth" (D203): off the line, below it, its radio lined up with the depths' above. */
+.depth-any {
+  margin: 10px 0 0 -9px;
 }
 
 .depth-close {

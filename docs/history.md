@@ -995,3 +995,9 @@ sheet throws to try C6 on.
 - **13.11** The marbled lungfish borrows the European eel's weight numbers (2026-12-02, D203): `lengthWeight` a
   0.00095, b 3.17, `from` _Anguilla anguilla_, as the electric eel's; 18.7 kg at 2 m (was 52), 0.4 kg at 60 cm.
   `docs/sources.md` ("Weight from length") updated.
+- **13.17** "Any depth" on the adjustable line (2026-12-02, D203): the line's window has a fifth radio button,
+  "Any depth" (`depth.any`), below the drawn line rather than on it, checked while no depth is set; choosing it calls
+  `setLineDepth(state, null)`, which the engine already took, logging "Your line is no longer set for a depth." and
+  leaving the button's dash. A test in `test/town.test.js` sets the bottom and clears it, the values back to the
+  line's own; the depth verify check counts five choices, clears it and finds the dash
+  (`dist/verify/depth-picker.png`, `depth-picker-set.png`).

@@ -1485,7 +1485,8 @@ await check('the adjustable line: a depth button and its picker (D148)', DESKTOP
   const button = page.locator('[data-ability="line-depth"]');
   report('the adjustable line: its button is on the bar', (await button.count()) === 1);
   await button.click();
-  report('the adjustable line: the picker shows four depths', (await page.locator('#depthPicker input[type=radio]').count()) === 4);
+  report('the adjustable line: the picker shows four depths and "Any depth"', (await page.locator('#depthPicker input[type=radio]').count()) === 5);
+  report('the adjustable line: unset, "Any depth" is chosen', await page.isChecked('#depth-any'));
   await page.screenshot({ path: 'dist/verify/depth-picker.png' });
   await page.click('#depth-bottom');
   report('the adjustable line: set to the bottom, the picker closes', (await page.locator('#depthPicker').count()) === 0);
@@ -1495,6 +1496,13 @@ await check('the adjustable line: a depth button and its picker (D148)', DESKTOP
   const key = (await button.locator('.action-key').textContent()) ?? '';
   await page.keyboard.press(key);
   report('the adjustable line: its number key opens the picker', (await page.locator('#depthPicker').count()) === 1, `key ${key}`);
+  report('the adjustable line: the bottom is chosen', await page.isChecked('#depth-bottom'));
+  await page.screenshot({ path: 'dist/verify/depth-picker-set.png' });
+  // "Any depth" clears it (D203).
+  await page.click('#depth-any');
+  report('the adjustable line: "Any depth" closes the picker', (await page.locator('#depthPicker').count()) === 0);
+  report('the adjustable line: "Any depth" is logged', (await logText(page)).includes('Your line is no longer set for a depth.'), await logText(page));
+  report('the adjustable line: cleared, the button shows a dash', ((await button.textContent()) ?? '').includes('–'), (await button.textContent()) ?? '');
 });
 
 await check('a Tiny fish on the hook', PHONE, '?dev&seed=1', async (page) => {

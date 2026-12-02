@@ -1005,6 +1005,21 @@ test('the adjustable line (D148): a depth set counts only with the line on; its 
   assert.ok(bottom.other > surface.other, `not fish: ${bottom.other} at the bottom, ${surface.other} at the surface`);
 });
 
+test('"Any depth" clears the adjustable line, back to every depth alike (D203)', () => {
+  const base = game();
+  const lined = /** @type {GameState} */ ({ ...base, equipped: { ...base.equipped, line: { id: 'adjustable-line', count: 1 } } });
+  const set = setLineDepth(lined, 'bottom').state;
+  assert.equal(set.lineDepth, 'bottom');
+  const cleared = setLineDepth(set, null);
+  assert.equal(cleared.state.lineDepth, null);
+  assert.deepEqual(cleared.events, [{ type: 'depth-set', depth: null }]);
+  const v = valuesFor(cleared.state).flat;
+  for (const d of ['surface', 'upper', 'lower', 'bottom']) assert.equal(v[`${d}FishFind`], valuesFor(lined).flat[`${d}FishFind`], d);
+  assert.equal(v.nonFishChance, valuesFor(lined).flat.nonFishChance);
+  // Already clear, nothing happens.
+  assert.equal(setLineDepth(cleared.state, null).state, cleared.state);
+});
+
 test('a save from version 15 loads with no depth set (D148)', () => {
   const v15 = /** @type {any} */ ({ ...game(), version: 15 });
   delete v15.lineDepth;

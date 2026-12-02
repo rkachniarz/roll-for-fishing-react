@@ -45,6 +45,8 @@ or say what's off. The art sheet shows them all (the open water's Weather and Wi
 Claude's guesses that no one has watched in play. Delete a line once it looks right, or say what's off. The aquarium,
 the dive and Look Underwater show most of them.
 
+- **"Any depth" sits below the adjustable line's drawn line,** not on it, as it isn't a depth
+  (`dist/verify/depth-picker.png`). Right place, or at the top?
 - **A bucket slot counts the fish in it you have let go before** (13.15, D203): twins with and without the mark
   still share a slot, and whatever takes a fish out of it (letting go, a trade, the stew, Gut, the hook) takes a
   marked one first. So letting go from a mixed slot counts nothing for the Conservationist until the marked ones

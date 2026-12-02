@@ -819,7 +819,8 @@ function renderActions() {
 
 /**
  * The adjustable line's depth (D148): a small window over the scene drawing
- * the line from the float down, with its four depths as radio buttons.
+ * the line from the float down, with its four depths as radio buttons, and
+ * below the line a fifth, "Any depth", that clears it (D203).
  */
 function openDepthPicker() {
   if (!state || !lineAdjustable(state)) return;
@@ -839,30 +840,34 @@ function openDepthPicker() {
   title.textContent = t('depth.title');
   const line = document.createElement('div');
   line.className = 'depth-line';
-  for (const depth of DEPTHS) {
+  /** @param {typeof DEPTHS[number] | null} depth */
+  const choice = (depth) => {
     const label = document.createElement('label');
-    label.className = 'depth-spot';
+    label.className = depth ? 'depth-spot' : 'depth-spot depth-any';
     const input = document.createElement('input');
     input.type = 'radio';
     input.name = 'line-depth';
-    input.id = `depth-${depth}`;
-    input.checked = state.lineDepth === depth;
+    input.id = `depth-${depth ?? 'any'}`;
+    input.checked = (state?.lineDepth ?? null) === depth;
     input.addEventListener('change', () => {
       if (lineOut()) return box.remove();
       changeState(setLineDepth(/** @type {GameState} */ (state), depth));
       box.remove();
     });
     const span = document.createElement('span');
-    span.textContent = t(`depth.${depth}`);
+    span.textContent = t(`depth.${depth ?? 'any'}`);
     label.append(input, span);
-    line.append(label);
-  }
+    return label;
+  };
+  for (const depth of DEPTHS) line.append(choice(depth));
+  // The fifth choice, off the line: back to every depth alike (D203).
+  const any = choice(null);
   const close = document.createElement('button');
   close.type = 'button';
   close.className = 'depth-close';
   close.textContent = t('depth.close');
   close.addEventListener('click', () => box.remove());
-  box.append(title, line, close);
+  box.append(title, line, any, close);
   box.addEventListener('pointerdown', (e) => e.stopPropagation());
   $('sceneWrap').append(box);
 }
