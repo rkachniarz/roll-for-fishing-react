@@ -1059,3 +1059,11 @@ sheet throws to try C6 on.
   waits for the dice" (the bucket's count and the XP bar hold while they roll, then change) and "the dive's dice"
   (`dist/verify/dive-dice.png`, `dive-dice-rolling.png`); the art sheet's new "The desk's dice" shows a natural 20 on
   both, and its check finds the gold and the red (`dist/verify/dice-natural-20.png`).
+- **13.23** The owner's bug, a grey square with "10" over the title's lake bed after leaving a game for the main menu
+  (2026-12-02): the action bar, its first button (key 1) greyed and cooling with ten casts left. The bar and the buff
+  bar draw over the scene, outside the `.hud` that `body[data-title]` hides, and `render()` returned early with no
+  state without emptying them, so they kept the last game's buttons. With no state it now updates both with nothing.
+  Also, `.buff-bar`'s `display: flex` won over `hidden`, so an empty buff bar was never really hidden;
+  `.buff-bar[hidden]` now is, as `.actions[hidden]` already was. Verify: "the title after a game" plays a warrior's
+  cast with Battle Focus, goes to the main menu, and finds nothing showing over the scene but the canvas, and no dice
+  out (`dist/verify/title-after-game.png`).

@@ -474,6 +474,11 @@ any call the agent makes that the owner didn't (D76).
   - **Done when:** tests: ten trades tell ten different tales, the eleventh says she's told all; with no junk there
     is no trade and no tale, and her timer is set.
   *Built 2026-12-02 (history.md): new words `needs: junk` / `no-junk` and `pick:`; save version 32.*
+- [x] **13.23** The owner's bug: a grey square with "10" over the title scene after leaving a game for the menu.
+  - **What:** find what is left over from play on the title's water, and why leaving doesn't clear it.
+  - **Where:** `src/main.js` (`toTitle`, `render`), the bars over the scene.
+  - **Done when:** a verify check plays a cast, goes back to the menu, and finds nothing left on the title.
+  *Fixed 2026-12-02 (history.md): the action bar and buff bar, never emptied without a game; now they are.*
 
 ## From our talks, not yet planned
 

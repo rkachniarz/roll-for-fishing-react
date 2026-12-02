@@ -608,6 +608,30 @@ await check('action bar: on the scene, a next-cast ability and its cooldown', PH
   report('action bar: the buff did its job', /Battle Focus/.test(detail) || !/d20/.test(detail), detail);
 });
 
+await check('the title after a game: nothing of the game left over the water (13.23)', PHONE, '?dev&seed=1&wait=600', async (page, tap) => {
+  // A warrior's bar, a cooldown and a buff: all drawn over the scene, outside the HUD the title hides.
+  await warriorAtLevel3(page);
+  await page.tap('[data-ability="battle-focus"]');
+  await tap();
+  await page.waitForSelector('body[data-phase="bite"]', { timeout: 3000 });
+  await tap();
+  await page.waitForSelector('body[data-phase="done"]', { timeout: 2000 });
+  await page.waitForSelector('body:not([data-dice])', { timeout: 3000 });
+  report('title after a game: a cooldown showing before leaving', ((await page.textContent('[data-ability="battle-focus"] .action-cd')) ?? '') !== '');
+  await page.click('#menu');
+  await page.click('#mainMenu');
+  await page.waitForSelector('#title[open]', { timeout: 2000 });
+  // Whatever over the scene still shows something: only the canvas should.
+  const left = await page.evaluate(() =>
+    [...(/** @type {HTMLElement} */ (document.getElementById('sceneWrap'))).children]
+      .filter((el) => el.id !== 'scene' && el.checkVisibility() && (el.textContent?.trim() || el.children.length))
+      .map((el) => el.id || el.className),
+  );
+  await page.screenshot({ path: 'dist/verify/title-after-game.png' });
+  report('title after a game: nothing left over the water', left.length === 0, left.join());
+  report('title after a game: no dice out', await page.evaluate(() => document.body.dataset.dice === undefined));
+});
+
 await check('action bar: Jump In lights up when a fish gets away', PHONE, '?dev&seed=1&wait=600', async (page, tap) => {
   await warriorAtLevel3(page);
   await openBench(page);

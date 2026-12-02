@@ -1735,6 +1735,10 @@ function render() {
   if (!state) {
     chatterClocks.clear();
     chatterLayer.clear();
+    // The bars draw over the scene, not in the HUD the title hides: emptied, or the last game's
+    // buttons and buffs stay over the title's water (13.23).
+    buffBar.update([]);
+    actionBar.update([]);
     titleView ??= titleScene();
     scene.setView(titleView);
     renderPane();

@@ -524,6 +524,11 @@ body {
   line-height: 1;
 }
 
+/* Its `display` would otherwise win over `hidden`: the empty bar stayed on the page (13.23). */
+.buff-bar[hidden] {
+  display: none;
+}
+
 .buff-row {
   display: flex;
   flex-direction: row-reverse;
