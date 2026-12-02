@@ -80,6 +80,16 @@ export function diceFor(rng) {
     return getRandomNumber(1, 4);
   }
 
+  /**
+   * A d8 rerolled on an 8, as a DM picks a day of the week (D202): 1 to 7, even
+   * odds. The first day's weekday, 1 for Monday.
+   */
+  function roll8Reroll8() {
+    let face = getRandomNumber(1, 8);
+    while (face === 8) face = getRandomNumber(1, 8);
+    return face;
+  }
+
   function roll2d6() {
     return getRandomNumber(1, 6) + getRandomNumber(1, 6);
   }
@@ -109,5 +119,5 @@ export function diceFor(rng) {
     return getRandomNumber(1, 2) === 1 ? 5 : -5;
   }
 
-  return { getRandomNumber, roll20, roll20Kept, roll100, roll14, roll12, roll6, roll4, roll2d6, roll4d10, rollSigned6, rollSigned10, flipCoin5 };
+  return { getRandomNumber, roll20, roll20Kept, roll100, roll14, roll12, roll6, roll4, roll8Reroll8, roll2d6, roll4d10, rollSigned6, rollSigned10, flipCoin5 };
 }

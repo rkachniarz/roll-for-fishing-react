@@ -966,3 +966,11 @@ sheet throws to try C6 on.
 - **13.21** No log line when a place hides (2026-12-02, D204): `leaveHidden` still sends the player back and returns
   its `place-hid` event (the tests read it), but `describeEvent` in `src/main.js` gives it no line, and the
   `log.place-hid` string is gone, from the placeholders too. `test/events.test.js` checks the string is gone.
+- **13.3** The first weekday rolled, the weekday hidden (2026-12-02, D202): `newGame` rolls `firstWeekday` (0 for
+  Monday to 6) with a new die, `roll8Reroll8()` in `src/dice.js`, from its own `deriveSeed(seed, 'weekday')` drawn
+  once and not kept, as the start day and the first full moon are. Left out, a Monday, so an old save is unchanged
+  and there is no save version. `clock(minutes, time, firstWeekday)` adds it, and `clockOf(state)` passes the
+  state's; the Alchemist's hours (`vendorStatus`) and `needs: weekday` read through it. The HUD reads "Winter 5";
+  the dev bench's clock line names the weekday. Tests in `test/town.test.js` (700 seeds: every weekday, each within 61–139
+  times; an old save a Monday; the Alchemist's days from a Thursday start), and the sky's verify check finds no
+  weekday in the HUD.

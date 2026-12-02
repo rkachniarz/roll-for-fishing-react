@@ -1034,7 +1034,8 @@ await check('the sky', PHONE, '?dev&seed=3', async (page) => {
   await page.waitForTimeout(1500);
   await page.screenshot({ path: 'dist/verify/sky-blizzard-night.png' });
   const shown = [await page.textContent('#timeOfDay'), await page.textContent('#seasonDay'), await page.getAttribute('#weather', 'data-icon')].join(' ');
-  report('the sky: the time and weather are shown', /^Night \w{3}, \w+ \d+ weather\/snow$/.test(shown), shown);
+  // The date without a weekday (D202): "Winter 5".
+  report('the sky: the time and weather are shown, no weekday', /^Night \w+ \d+ weather\/snow$/.test(shown) && !/Mon|Tue|Wed|Thu|Fri|Sat|Sun/.test(shown), shown);
   await page.click('#weather');
   report('the sky: a tap on the weather names it', (await page.textContent('.tip .tip-title')) === 'Blizzard', (await page.textContent('.tip')) ?? '');
   // And the moon's phase under it (D168).

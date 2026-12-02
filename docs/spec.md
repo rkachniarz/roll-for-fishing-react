@@ -371,7 +371,9 @@ From the owner's brainstorm of 2026-11-14 (`docs/brainstorm-2026-11-14.md`, D123
 - **R17.5** **The room** holds decorations, and what some perks bring: the aquarium.
 - **R17.6** **Vendors keep hours** that suit them: days of the week, hours of the day, and days away. The Alchemist
   is open Friday to Sunday, sleeps from 5 AM to 1 PM, and is sometimes off getting ingredients. The clock has a
-  weekday for this. Whether a vendor is in is something events can check.
+  weekday for this: the first day of a new game is a rolled weekday (a d8, rerolled on 8), and the HUD doesn't show
+  it, so the player learns a vendor's days by visiting. Whether a vendor is in is something events can check.
+  *(D202)*
 - **R17.7** Every vendor but the innkeeper is paid in things fished up (R18).
 
 ### R18: Barter

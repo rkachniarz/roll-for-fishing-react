@@ -79,5 +79,7 @@ say what's off.
   downsides; the singed hat is −2 warmth for 10 casts.
 - **The junk collector's trade table** (`content/tables/junk-collector.json`): roughly the junk's worth back in white
   stuff, from one pebble under 5 in value to twelve pebbles, eight vials or four resin from 30.
+- **The weekday shows only on the dev bench** (`?dev`, its clock line: "spring day 5 (Fri)"), now the HUD hides it
+  (13.3, D202): the `weekday.*` strings are used there until the game needs them. Fine?
 - **Smaller event numbers:** the elven cogwheel at weight 8 at the reedy shore (one white find in twelve); the
   prisoner's pouch d6+2 casts after keeping quiet.

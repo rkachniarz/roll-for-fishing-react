@@ -1235,7 +1235,8 @@ function renderHud() {
   }
   const now = clock(state.time);
   $('timeOfDay').textContent = t(`time.${now.partOfDay}`);
-  $('seasonDay').textContent = t('hud.seasonDay', { weekday: t(`weekday.${now.weekday}`), season: t(content.weather[now.season].name), day: now.day });
+  // No weekday (D202): the game keeps one, and the player learns the Alchemist's days by visiting.
+  $('seasonDay').textContent = t('hud.seasonDay', { season: t(content.weather[now.season].name), day: now.day });
   // The exact time isn't shown (R16.4); the checks read it from here.
   $('world').dataset.clock = `${String(now.hour).padStart(2, '0')}:${String(now.minute).padStart(2, '0')}`;
   const icon = weatherIcon(state.weather, now.partOfDay === 'night' || now.partOfDay === 'evening');

@@ -13,7 +13,7 @@ import { createRng, deriveSeed } from '../rng.js';
 import { diceFor } from '../dice.js';
 import { content } from '../generated/content.js';
 import { weatherAt } from './weather.js';
-import { clock, seasonOfMonth, startTime } from './time.js';
+import { clock, firstWeekdayRoll, seasonOfMonth, startTime } from './time.js';
 import { emptyEquipment } from './equipment.js';
 import { knownKey, locationList } from './knowledge.js';
 import { fishWeight } from './fish.js';
@@ -80,6 +80,8 @@ export const STREAMS = ['cast-timing', 'fishing', 'line', 'effects', 'weather', 
  * @property {{ location: string, spot: string | null } | null} cameFrom  Where the player was before they came
  *   here (travel, an event's `go:`): where a place that hides sends them back to (D196). Null at a new game.
  * @property {number} time  Game minutes (time.js).
+ * @property {number} [firstWeekday]  The first day's weekday, 0 for Monday to 6 (D202), rolled at a new game; left
+ *   out, a Monday, as every game was before, so no save version. Read the weekday through `clockOf(state)`.
  * @property {import('./weather.js').Weather} weather
  * @property {number} wind  The wind's cell on its hexflower (wind.js, D176): which way it blows. How strong is the weather's.
  * @property {Record<string, { id: string, count: number } | null>} equipped  Slot -> what is in it
@@ -176,6 +178,8 @@ export function newGame({ seed, character, month }) {
   const time = startTime(month === undefined ? start.weather.season : seasonOfMonth(month), diceFor(createRng(deriveSeed(seed, 'start'))));
   // The first full moon, once, at the start: its own stream, not kept either (D167).
   const fullMoonAt = firstFullMoon(time, diceFor(createRng(deriveSeed(seed, 'moon'))));
+  // The first day's weekday, once, at the start: its own stream, not kept (D202).
+  const firstWeekday = firstWeekdayRoll(diceFor(createRng(deriveSeed(seed, 'weekday'))));
   const weatherRng = createRng(streams.weather);
   const weather = weatherAt(clock(time).season, start.weather.cell, diceFor(weatherRng));
   streams.weather = weatherRng.state;
@@ -234,6 +238,7 @@ export function newGame({ seed, character, month }) {
     waterSlow: weather.temperature,
     tank: { day: 0, fedUntil: 0 },
     fullMoonAt,
+    firstWeekday,
   };
 }
 

@@ -14,7 +14,7 @@ import { hasPlants, preferenceFactor } from '../src/engine/tables.js';
 import { luckOf } from '../src/engine/events.js';
 import { offers } from '../src/engine/perks.js';
 import { arrive, choose, openSlide } from '../src/engine/events.js';
-import { clock, minutesToMorning } from '../src/engine/time.js';
+import { clock, clockOf, minutesToMorning } from '../src/engine/time.js';
 import { vendorStatus } from '../src/engine/schedule.js';
 import { addToStew, bowlOf, costStatus, eatFish, eatStew, eats, feedTank, letGo, offersFor, tankDanger, tankMeals, tasteFactor, toAquarium, trade } from '../src/engine/barter.js';
 import { coldLevel, coldPoints, conditionBuffs } from '../src/engine/conditions.js';
@@ -31,7 +31,8 @@ const DAY = 24 * 60;
 /** A game whose welcome is behind it, at a given day (0 is a Monday) and hour. */
 function game({ day = 0, hour = 10, seed = 1, classId = 'fish-fighter' } = {}) {
   const s = newGame({ seed, character: { name: 'Testek', gender: 'f', classId, stats: { fishingSkill: 3, fishFind: 5, treasureFind: 0 }, luck: 0, xp: 0 } });
-  return { ...s, time: day * DAY + hour * 60, eventsSeen: { welcome: 1 } };
+  // A Monday first day, whatever the seed rolled (D202), so day 0 is a Monday.
+  return { ...s, time: day * DAY + hour * 60, eventsSeen: { welcome: 1 }, firstWeekday: 0 };
 }
 
 /** @param {string} species @param {string} rarity */
@@ -47,6 +48,47 @@ test('the clock has a weekday, and the first day is a Monday (R17.6)', () => {
   assert.equal(clock(0).weekday, 0);
   assert.equal(clock(4 * DAY + 600).weekday, 4, 'a Friday');
   assert.equal(clock(13 * DAY).weekday, 6, 'a Sunday');
+});
+
+test('a new game rolls its first weekday, a d8 rerolled on 8, from its own stream (D202)', () => {
+  const firsts = new Map();
+  for (let seed = 1; seed <= 700; seed++) {
+    const s = newGame({ seed, character: { name: 'Testek', gender: 'f', classId: 'fish-fighter', stats: { fishingSkill: 3, fishFind: 5, treasureFind: 0 }, luck: 0, xp: 0 } });
+    const w = /** @type {number} */ (s.firstWeekday);
+    assert.ok(Number.isInteger(w) && w >= 0 && w <= 6, String(w));
+    assert.equal(clockOf(s).weekday, (Math.floor(s.time / DAY) + w) % 7, 'the clock adds it');
+    assert.ok(!('weekday' in s.streams), 'drawn once, not kept');
+    firsts.set(w, (firsts.get(w) ?? 0) + 1);
+  }
+  assert.equal(firsts.size, 7, 'every day of the week comes up');
+  for (const [day, n] of firsts) assert.ok(n > 60 && n < 140, `day ${day}: ${n} of 700`);
+  const dice = diceFor(createRng(5));
+  for (let i = 0; i < 2000; i++) {
+    const face = dice.roll8Reroll8();
+    assert.ok(face >= 1 && face <= 7, String(face));
+  }
+});
+
+test('an old save without a first weekday still starts on a Monday (D202)', () => {
+  const { firstWeekday, ...old } = game({ day: 0 });
+  const back = deserialize(serialize(/** @type {GameState} */ (old)));
+  assert.equal(back.firstWeekday, undefined);
+  assert.equal(clockOf(back).weekday, 0, 'a Monday');
+  assert.equal(clockOf({ ...back, time: 4 * DAY }).weekday, 4, 'a Friday');
+  assert.equal(vendorStatus({ ...back, time: 4 * DAY + 15 * 60 }, 'alchemist') !== 'closed', true, 'the Alchemist works Fridays');
+});
+
+test("the Alchemist's days follow the rolled weekday (D202)", () => {
+  // The first day a Thursday: day 0 is closed, day 1 a Friday, day 4 a Monday.
+  const at = (/** @type {number} */ day, hour = 15) => ({ ...game({ day, hour }), firstWeekday: 3 });
+  assert.equal(clockOf(at(1)).weekday, 4);
+  assert.equal(vendorStatus(at(0), 'alchemist'), 'closed', 'Thursday');
+  assert.notEqual(vendorStatus(at(1), 'alchemist'), 'closed', 'Friday');
+  assert.notEqual(vendorStatus(at(3), 'alchemist'), 'closed', 'Sunday');
+  assert.equal(vendorStatus(at(4), 'alchemist'), 'closed', 'Monday');
+  assert.equal(vendorStatus(at(1, 8), 'alchemist'), 'asleep', 'Friday morning');
+  // As a Monday-first game, the same days would be the other way round.
+  assert.notEqual(vendorStatus(game({ day: 4, hour: 15 }), 'alchemist'), 'closed');
 });
 
 test('the next morning: from the night, the evening, and from a morning, the next day\'s', () => {

@@ -14,7 +14,7 @@ import { weatherWords } from './engine/tables.js';
 import { diceFrom, levelFor } from './engine/state.js';
 import { weatherAt } from './engine/weather.js';
 import { windFrom, windKind } from './engine/wind.js';
-import { clock, TIME } from './engine/time.js';
+import { clockOf, TIME } from './engine/time.js';
 import { EQUIPMENT_SLOTS, quickEquip } from './engine/equipment.js';
 import { METER_FIRES, startEvent } from './engine/events.js';
 import { owedLevels } from './engine/perks.js';
@@ -394,9 +394,10 @@ export function createBench(root, { getState, setState, overrides, extraSources,
         seasonSelect.value = s.weather.season;
         fillCells();
       }
-      const c = clock(s.time);
+      // The weekday the HUD hides (D202).
+      const c = clockOf(s);
       clockLine.textContent =
-        `Year ${c.year}, ${c.season} day ${c.day}, ${String(c.hour).padStart(2, '0')}:${String(c.minute).padStart(2, '0')} (${c.partOfDay}). ` +
+        `Year ${c.year}, ${c.season} day ${c.day} (${t(`weekday.${c.weekday}`)}), ${String(c.hour).padStart(2, '0')}:${String(c.minute).padStart(2, '0')} (${c.partOfDay}). ` +
         `Weather: ${s.weather.season} #${s.weather.cell}, temperature ${s.weather.temperature}, wind ${s.weather.wind} ${windFrom(s.wind) === null ? 'variable' : `from ${windFrom(s.wind)}°, ${windKind(s.wind)}`} (cell ${s.wind}), ` +
         `clouds ${s.weather.clouds}, precipitation ${s.weather.precipitation} (${weatherWords(s.weather).join(', ') || 'no weather words'}).`;
 

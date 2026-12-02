@@ -306,7 +306,7 @@ any call the agent makes that the owner didn't (D76).
     `styles.css`.
   - **Done when:** a verify check opens an event from the bench, picks a choice, and finds the slide's text and
     "> choice" in the log; screenshots in both themes.
-- [ ] **13.3** The first weekday rolled, the weekday hidden (D202, refines R17.6).
+- [x] **13.3** The first weekday rolled, the weekday hidden (D202, refines R17.6).
   - **What:** a new game rolls the first day's weekday: a d8 rerolled on 8, a new named die in `src/dice.js` in the
     style of the others (D5), from its own `deriveSeed(seed, 'weekday')` drawn once and not kept, as the start day is
     (`src/engine/state.js`, `startTime`), so no other draw shifts. Kept in the state as an optional offset (left out
@@ -316,6 +316,7 @@ any call the agent makes that the owner didn't (D76).
     (`hud.seasonDay`), `src/strings.js`; the Alchemist's `days` in `content/vendors/alchemist.json` read the weekday.
   - **Done when:** tests show seeds giving different first weekdays, old saves still Monday, vendor hours following
     the offset; the HUD shows no weekday.
+  *Built 2026-12-02 (history.md): `firstWeekday` from `roll8Reroll8()`, read through `clockOf(state)`; "Winter 5".*
 - [x] **13.4** A class fish's log lines leave out its size (D202): "A Witch Northern pike rises to the surface."
   - **What:** when the fish has a `champion`, the log's name skips the size band (`fishNameKeys`' band). Only the
     log; the tooltip, the bucket and the journal keep the full name.

@@ -6,7 +6,7 @@
 import { content } from '../generated/content.js';
 import { createRng, deriveSeed } from '../rng.js';
 import { diceFor } from '../dice.js';
-import { WEEKDAYS, clock } from './time.js';
+import { WEEKDAYS, clockOf } from './time.js';
 
 /** @typedef {'open' | 'asleep' | 'away' | 'closed'} VendorStatus */
 
@@ -20,7 +20,8 @@ export function vendorStatus(state, id) {
   if (!vendor) return 'closed';
   const s = vendor.schedule;
   if (!s) return 'open';
-  const now = clock(state.time);
+  // The game's own weekday (D202): the first day was rolled.
+  const now = clockOf(state);
   if (s.days && !s.days.includes(WEEKDAYS[now.weekday])) return 'closed';
   if (s.sleeps) {
     const h = now.hour;

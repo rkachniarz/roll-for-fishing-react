@@ -48,7 +48,7 @@
 import { content } from '../generated/content.js';
 import { pick } from './tables.js';
 import { diceFrom, levelFor } from './state.js';
-import { clock } from './time.js';
+import { clock, clockOf } from './time.js';
 import { RARITIES } from './fish.js';
 import { learn, placeOpen, spotKnown } from './knowledge.js';
 import { hasPerk, levelUp } from './perks.js';
@@ -156,7 +156,7 @@ export function meets(state, need) {
     case 'perk':
       return hasPerk(state, need.id);
     case 'weekday':
-      return clock(state.time).weekday === need.day;
+      return clockOf(state).weekday === need.day;
     default:
       return false;
   }

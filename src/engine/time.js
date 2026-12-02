@@ -53,7 +53,8 @@ export function sunAt(yearFraction) {
  * @property {number} minute
  * @property {{ rise: number, set: number }} sun  Today's sunrise and sunset, in hours.
  * @property {PartOfDay} partOfDay  Shown instead of the clock (R16.4).
- * @property {number} weekday     0 for Monday to 6 for Sunday (R17.6); the first day of the first spring is a Monday.
+ * @property {number} weekday     0 for Monday to 6 for Sunday (R17.6); the first day of the first spring is the
+ *   game's rolled weekday (`firstWeekday`, D202), a Monday when it has none.
  * @property {number} dayIndex    Days since the start of the first spring.
  */
 
@@ -83,9 +84,10 @@ export function partOfDay(h, sun) {
 /**
  * @param {number} minutes  Game minutes since the start.
  * @param {typeof TIME} [time]
+ * @param {number} [firstWeekday]  The first day's weekday, 0 for Monday: the state's `firstWeekday` (D202).
  * @returns {Clock}
  */
-export function clock(minutes, time = TIME) {
+export function clock(minutes, time = TIME, firstWeekday = 0) {
   const order = seasons();
   const dayIndex = Math.floor(minutes / DAY);
   const seasonIndex = Math.floor(dayIndex / time.seasonDays);
@@ -101,9 +103,29 @@ export function clock(minutes, time = TIME) {
     minute: inDay % 60,
     sun,
     partOfDay: partOfDay(inDay / 60, sun),
-    weekday: dayIndex % 7,
+    weekday: (dayIndex + firstWeekday) % 7,
     dayIndex,
   };
+}
+
+/**
+ * The clock of a game, now, with its rolled weekday (D202). Anything that
+ * reads the weekday goes through this rather than `clock(state.time)`.
+ * @param {{ time: number, firstWeekday?: number }} state
+ * @param {typeof TIME} [time]
+ */
+export function clockOf(state, time = TIME) {
+  return clock(state.time, time, state.firstWeekday ?? 0);
+}
+
+/**
+ * The first day's weekday for a new game (D202): a d8 rerolled on 8, as a DM
+ * would, from its own stream drawn once at the start.
+ * @param {ReturnType<import('../dice.js').diceFor>} dice
+ * @returns {number}  0 for Monday to 6 for Sunday.
+ */
+export function firstWeekdayRoll(dice) {
+  return dice.roll8Reroll8() - 1;
 }
 
 /**

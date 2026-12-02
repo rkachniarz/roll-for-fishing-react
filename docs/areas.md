@@ -96,6 +96,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - D196 The owner's answers on 8.19 _(refined by D204)_
 - D200 The junk collector _(refined by D204)_
 - D201 Chatter that calls the player
+- D202 The owner's answers on REVIEW.md, first batch _(refined by D205)_
 
 ## The cast, the bite and the catch
 
@@ -320,6 +321,7 @@ The clock and the seasons, the weather hexflower, the wind, the water temperatur
 - D172 The stew's cooking and the inn's good morning are taken back; the stew's buff stands still in town and asleep instead
 - D176 The wind has a direction, on a hexflower like the weather's
 - D186 README.md's file map names every source file
+- D202 The owner's answers on REVIEW.md, first batch _(refined by D205)_
 
 ## The sky, the light and the waves on screen
 

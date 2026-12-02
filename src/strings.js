@@ -373,7 +373,8 @@ const UI_STRINGS = {
   'person.fullName': '{name} {surname}',
 
   // ---- The night, the town and the stew (R17-R21, D123) ----
-  'hud.seasonDay': '{weekday}, {season} {day}',
+  // The HUD hides the weekday (D202); these stay for later use, and the dev bench shows them.
+  'hud.seasonDay': '{season} {day}',
   'weekday.0': 'Mon',
   'weekday.1': 'Tue',
   'weekday.2': 'Wed',
