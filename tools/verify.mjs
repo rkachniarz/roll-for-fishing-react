@@ -1396,6 +1396,7 @@ await check('the event die: it rolls in the pop-up, lands gold, then the next sl
   report('the event die: then the next slide', true);
   const log = await logText(page);
   report('the event die: the log has the die and that it was enough, no total', /You roll a d20: \d+\. It is enough\./.test(log), log.slice(-120));
+  report('the event die: in the log the choice comes before its roll (13.2)', log.indexOf('> Roll it') >= 0 && log.indexOf('> Roll it') < log.indexOf('You roll a d20') && log.indexOf('You roll a d20') < log.indexOf('After the roll'), log.slice(-200));
 });
 
 /** The same, rolling a d6 (8.21): the drawn d6, with pips. */
@@ -1840,6 +1841,48 @@ await check('events: a fighter only sees two choices, and a quick tap picks noth
   await page.waitForTimeout(450);
   await page.click('text=Thank you, frog');
   report('events: Thank you, frog closes it', !(await page.isVisible('#event')));
+});
+
+await check("events: the slides and the choice in the log, Baldur's Gate style (13.2)", DESKTOP, '?dev&seed=1', async (page) => {
+  await openBench(page);
+  await page.selectOption('#dev-class', 'fish-fighter');
+  await page.selectOption('#dev-event', 'frog');
+  await page.click('#devBench >> text=Start');
+  await page.waitForSelector('#event[open]', { timeout: 2000 });
+  await page.waitForTimeout(450);
+  await page.click('#eventChoices button:has-text("Observe it closely")');
+  await page.waitForFunction(() => (document.querySelector('#eventText')?.textContent ?? '').includes('wave of calm'), null, { timeout: 2000 });
+  /** The log's event lines, in order, from the frog's title (the welcome is in the log before it). */
+  const lines = async () => {
+    const all = await page.locator('#log .line.event').allTextContents();
+    return all.slice(all.indexOf('A froggy encounter'));
+  };
+  const seen = await lines();
+  report(
+    'event log: the title, the slide, the choice, the next slide, in order',
+    seen.length === 4 && seen[0] === 'A froggy encounter' && seen[1].startsWith('You see a frog') && seen[2] === '> Observe it closely' && seen[3].startsWith('After a moment'),
+    JSON.stringify(seen),
+  );
+  const colours = await page.evaluate(() => {
+    const event = document.querySelector('#log .line.event');
+    const plain = document.createElement('p');
+    plain.className = 'line';
+    document.querySelector('#log')?.append(plain);
+    const out = [event && getComputedStyle(event).color, getComputedStyle(plain).color];
+    plain.remove();
+    return out;
+  });
+  report('event log: in a colour of its own', Boolean(colours[0]) && colours[0] !== colours[1], JSON.stringify(colours));
+  await page.waitForTimeout(450);
+  await page.click('#eventChoices button:has-text("Thank you, frog")');
+  await page.waitForFunction(() => !document.querySelector('#event[open]'), null, { timeout: 2000 });
+  const after = await lines();
+  report('event log: the last choice too, nothing written twice', after.length === 5 && after[4] === '> Thank you, frog', JSON.stringify(after));
+  // Both themes, the pop-up closed so the log shows.
+  await page.screenshot({ path: 'dist/verify/event-log.png' });
+  await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'light'));
+  await page.waitForTimeout(200);
+  await page.screenshot({ path: 'dist/verify/event-log-light.png' });
 });
 
 await check('events: the junk collector, her face, her junk and a tale (8.12, 13.22)', PHONE, '?dev&seed=1', async (page) => {

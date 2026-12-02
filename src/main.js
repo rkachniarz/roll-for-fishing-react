@@ -521,7 +521,8 @@ function openRelease() {
 function openEvent() {
   const dialog = /** @type {HTMLDialogElement} */ ($('event'));
   const slide = state ? openSlide(state) : null;
-  if (!slide) {
+  if (!slide || !state?.event) {
+    eventLogged = null;
     if (dialog.open) dialog.close();
     return;
   }
@@ -530,6 +531,14 @@ function openEvent() {
   const words = eventWords(state);
   const say = (/** @type {string[]} */ keys) => sayEventText(keys, words, state?.flags);
   $('eventTitle').textContent = say(slide.title);
+  // Into the log as well, Baldur's Gate style (13.2, D202): the title when the event first shows, then the slide's
+  // text, once per slide shown; asked again for the same slide (promptPlayer), it isn't written twice.
+  const key = `${state.event.id}/${state.event.slide}`;
+  if (eventLogged?.key !== key) {
+    if (eventLogged?.id !== slide.id) logEventLine([Object.assign(document.createElement('strong'), { textContent: say(slide.title) })]);
+    for (const p of say(slide.text).split('\n\n')) logEventLine([p]);
+    eventLogged = { id: slide.id, key };
+  }
   // Its picture in the round frame, or the old scroll (D142); or someone's face, with their name under the title (D187, D188).
   const who = slide.face && content.people[slide.face] ? townsperson(slide.face) : null;
   $('eventArt').replaceChildren(who ? paintFace(who) : paintIcon(eventIcon(slide.art)));
@@ -545,6 +554,9 @@ function openEvent() {
       b.textContent = say(c.text);
       b.addEventListener('click', () => {
         if (!state || performance.now() - openedAt < 400) return;
+        // The choice goes in before its roll and what came of it (13.2); the next slide is written again, even the same one.
+        logEventLine([t('log.event-choice', { choice: say(c.text) })]);
+        if (eventLogged) eventLogged.key = null;
         const out = choose(state, c.index);
         state = out.state;
         save(state);
@@ -553,6 +565,7 @@ function openEvent() {
           logEvents(out.events);
           if (state.event) openEvent();
           else {
+            eventLogged = null;
             dialog.close();
             if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
             // A choice that opened a barter window (R18.2).
@@ -571,6 +584,21 @@ function openEvent() {
   if (!dialog.open) {
       dialog.showModal();
   }
+}
+
+/**
+ * What of the open event is in the log already (13.2): its id, for the title, and the slide last written, null once
+ * a choice is taken. Null with no event open, or the log cleared.
+ * @type {{ id: string, key: string | null } | null}
+ */
+let eventLogged = null;
+
+/**
+ * One line of an event in the log, in the event's own colour (13.2, D202).
+ * @param {(string | Node)[]} parts
+ */
+function logEventLine(parts) {
+  log.add(parts, 'event');
 }
 
 /** The event die's pixels, as drawn by src/scene/dice.js: room for the die to roll in from the right and bounce. */
@@ -2375,6 +2403,7 @@ function openCreation(chosen) {
     arrive(state);
     save(state);
     log.clear();
+    eventLogged = null;
     cast = /** @type {GameCast} */ ({ phase: 'idle' });
     dialog.close();
     dropCreationEntry();
@@ -2481,6 +2510,7 @@ function openTitle(view = 'main', imported) {
       pane = state.shop ? 'shop' : null;
       cast = /** @type {GameCast} */ ({ phase: 'idle' });
       log.clear();
+      eventLogged = null;
       logEvents([...settled.taken.map((id) => ({ type: 'perk', perk: id })), ...(owedLevels(state).length ? [{ type: 'perk-owed' }] : [])]);
       render();
       promptPlayer();
@@ -2602,6 +2632,7 @@ function toTitle() {
   pane = null;
   bagOpen = false;
   log.clear();
+  eventLogged = null;
   render();
   openTitle();
 }

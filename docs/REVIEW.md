@@ -77,6 +77,10 @@ the dive and Look Underwater show most of them.
 Claude's guesses and first goes in the town and its events, unchecked in play. Delete a line once it looks right, or
 say what's off.
 
+- **Event text in the log** (13.2, `dist/verify/event-log.png`, `event-log-light.png`): its colour is a pale gold
+  on the dark theme and a slate blue on the light (`--log-event` in `styles.css`), and the event's title goes in bold
+  above its first slide. The roll's line and what the choice gave keep the log's usual colours. Right colours, and
+  should the roll and the gains take the event's colour too?
 - **The junk collector with empty bags** (13.22, `content/events/junk-collector.md`): she peers into the bags and
   says "Nothing? Fish I don't want. Junk, fool. Bring me junk next time.", and the one choice reads "Next time,
   then". Do the line and the choice read right?

@@ -298,7 +298,7 @@ any call the agent makes that the owner didn't (D76).
   - **Done when:** a test shows the meter fires after about 40 casts (36–46 at fill 100, no empty hooks); `npm run
     sim` re-run and the events per cast written in history.md.
   *Built 2026-12-02 (history.md): `roll4()` and +1; the meter fires a quarter as often, events per cast unchanged.*
-- [ ] **13.2** Event text in the log, Baldur's Gate style (D202).
+- [x] **13.2** Event text in the log, Baldur's Gate style (D202).
   - **What:** every slide shown in the event pop-up writes its title (on the first slide) and text to the log, and the
     chosen choice as "> {choice}", in a tone of its own (a new `tone` in `src/ui/log.js`, a colour token in
     `styles.css` for both themes). The roll's lines (D192) already log; keep their order: slide, choice, roll,
@@ -307,6 +307,7 @@ any call the agent makes that the owner didn't (D76).
     `styles.css`.
   - **Done when:** a verify check opens an event from the bench, picks a choice, and finds the slide's text and
     "> choice" in the log; screenshots in both themes.
+  *Built 2026-12-02 (history.md): a tone `event` in `--log-event`; the title in bold, each slide once, "> choice" before its roll.*
 - [x] **13.3** The first weekday rolled, the weekday hidden (D202, refines R17.6).
   - **What:** a new game rolls the first day's weekday: a d8 rerolled on 8, a new named die in `src/dice.js` in the
     style of the others (D5), from its own `deriveSeed(seed, 'weekday')` drawn once and not kept, as the start day is

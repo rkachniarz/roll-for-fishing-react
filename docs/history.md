@@ -1036,3 +1036,12 @@ sheet throws to try C6 on.
   the shore with a page; at the table with a page; tapped, quieted; "Not yet" keeps him; the hand-in clears him for
   good) and `test/chatter.test.js` (the calls); a verify check loads a save in the inn with the three pages, hears
   his call, taps him and hands them in (`dist/verify/scholar-inn.png`).
+- **13.2** Event text in the log, Baldur's Gate style (2026-12-02, D202): `openEvent` in `src/main.js` writes the
+  event's title (in bold, when the event first shows) and each paragraph of a slide's text to the log, once per slide
+  shown (`eventLogged`, so `promptPlayer` asking again writes nothing twice, while a choice that leads back to the
+  same slide writes it again); a choice writes "> {choice}" (`log.event-choice`) as it is taken, before its roll and
+  what came of it, so the order is slide, choice, roll, gains. A new tone `event` in `src/ui/log.js`, coloured by
+  `--log-event` in `styles.css` (a pale gold on the dark theme, a slate blue on the light). The text goes through
+  `sayEventText`, so `?ph`'s ° marks carry over. A verify check opens the frog from the bench and finds its title,
+  slide, "> Observe it closely", the next slide and "> Thank you, frog" in order, in a colour of their own
+  (`dist/verify/event-log.png`, `event-log-light.png`); the event die's check finds "> Roll it" before the roll.

@@ -138,6 +138,8 @@ const UI_STRINGS = {
   'log.event-lost': 'You lose: {item}',
   'log.event-xp': 'You gain {xp} XP.',
   // A choice's roll (D192): the die and whether it was enough, never the total, which would show Luck (R6.7).
+  // The choice taken in an event, in the log (13.2, D202).
+  'log.event-choice': '> {choice}',
   'log.event-roll-made': 'You roll a {die}: {result}. It is enough.',
   'log.event-roll-missed': 'You roll a {die}: {result}. It is not enough.',
 

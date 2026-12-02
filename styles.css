@@ -24,6 +24,8 @@
   --good: #7bdc7f;
   --bad: #ff8f8f;
   --accent: #ffd36b;
+  /* An event's lines in the log (13.2, D202): a colour of their own, as Baldur's Gate's dialogue. */
+  --log-event: #e8d39a;
   /* The frames around the buttons and the log, after the owner's sketch. */
   --frame: #8a1f2d;
   /* The icons' own tiles: the sketch draws them on white. */
@@ -79,6 +81,7 @@
   --good: #2e7d32;
   --bad: #b3261e;
   --accent: #8a4b0f;
+  --log-event: #1f5a78;
   --frame: #7a2a1c;
   --tile: #f7ecd4;
   --log-bg: rgb(246 232 203 / 0.75);
@@ -913,6 +916,11 @@ body {
 
 .log .bad {
   color: var(--bad);
+}
+
+/* An event's title, text and choices (13.2, D202). */
+.log .event {
+  color: var(--log-event);
 }
 
 .log-frame .menu {
