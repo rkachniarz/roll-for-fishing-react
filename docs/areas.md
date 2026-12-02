@@ -604,6 +604,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 - D200 The junk collector _(refined by D204)_
 - D201 Chatter that calls the player
 - D202 The owner's answers on REVIEW.md, first batch _(refined by D205)_
+- D203 The owner's answers on REVIEW.md: the fish pass
 - D204 The owner's answers on REVIEW.md: the town and its events
 
 ## People: faces and names

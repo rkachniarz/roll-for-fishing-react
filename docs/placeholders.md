@@ -28,7 +28,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | snap-elixir | all of it |
 | veil-elixir | all of it |
 
-## chatter (14)
+## chatter (15)
 
 | id | what is a placeholder |
 |---|---|
@@ -46,6 +46,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | innkeeper / late | the line |
 | innkeeper / alchemist-owes | the line |
 | innkeeper / shade | the line |
+| scholar | all of it |
 
 ## classes (1)
 
@@ -271,7 +272,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | water-lobelia | flavor |
 | waterwheel-plant | flavor |
 
-## locations (26)
+## locations (27)
 
 | id | what is a placeholder |
 |---|---|
@@ -294,6 +295,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | town / inn / hotspot stairs | all of it |
 | town / inn / hotspot hearth | all of it |
 | town / inn / hotspot fire | all of it |
+| town / inn / hotspot scholar | all of it |
 | town / inn / hotspot innkeeper | all of it |
 | town / inn / hotspot bar | all of it |
 | town / inn / hotspot table | all of it |

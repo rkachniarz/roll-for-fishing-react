@@ -381,7 +381,7 @@ any call the agent makes that the owner didn't (D76).
   - **Where:** `content/fish/marbled-lungfish.json`, then `npm run content`; `docs/sources.md` ("Weight from length").
   - **Done when:** `npm test` passes and sources.md no longer calls it heavy.
   *Built 2026-12-02 (history.md): `a` 0.00095, `b` 3.17 from _Anguilla anguilla_; about 19 kg at 2 m.*
-- [ ] **13.12** The scholar as a guest at the inn (D203, refines D111).
+- [x] **13.12** The scholar as a guest at the inn (D203, refines D111).
   - **What:** once the player holds a lorebook page, the scholar sits at the inn's round table: a hotspot to tap and
     talk to (as the innkeeper is, D194), his face from `content/people/`, with chatter in `content/chatter/` whose
     call ("Those pages... may I?") is quieted by a tap (D201), and a life line or two. Tapping opens the hand-in
@@ -392,6 +392,7 @@ any call the agent makes that the owner didn't (D76).
     `content/chatter/`, `docs/events.md` for the trigger words.
   - **Done when:** tests: holding a page puts him at the table, the hand-in clears him; a verify check taps him in
     the inn; no pop-up on the shore.
+  *Built 2026-12-02 (history.md): `the-scholar` became `trigger: tap` in place; a `scholar` hotspot at the round table.*
 - [x] **13.13** Plain fish in the bucket (D203, refines D146, D114).
   - **What:** `sameFish` ignores `condition`, so same species, subname, length and band share a slot; the slot keeps
     the first fish's condition (records are taken at the catch, so nothing is lost). A caught class fish goes into
@@ -724,7 +725,8 @@ placeholder, it's added here.
   innkeeper's, and every line of the five class fish (`champion-*.json`).* *From 8.12: the junk collector's event
   (`content/events/junk-collector.md`): her greetings past the owner's first words, her line when the bags hold no
   junk (13.22), and her ten tales about the lake and the line after the last, which tell `docs/ideas.md`'s story a
-  piece at a time; her trade table (`content/tables/junk-collector.json`).*
+  piece at a time; her trade table (`content/tables/junk-collector.json`).* *From 13.12: the scholar at the inn: his event's
+  words (`content/events/the-scholar.md`) and his chatter (`content/chatter/scholar.json`), calls and life lines.*
 - [ ] **CR-16** Stew buffs and potions (R19.4): every fish's stew buff was set by rule (D127), the potions' by the
   plants' rarity; the owner's own, fish by fish, where they matter. *Listed in `docs/placeholders.md`.*
 - [ ] **CR-17** Swimming fish drawn for swimming (R20.1): each fish its own side view, in its icon's colours, with a

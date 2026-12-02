@@ -111,6 +111,20 @@
           "placeholder": true
         },
         {
+          "id": "scholar",
+          "x": 50,
+          "y": 152,
+          "w": 22,
+          "h": 40,
+          "shape": "figure",
+          "colour": "#3a3a5a",
+          "person": "scholar",
+          "needs": ["set old-lorebook 1", "no-flag lorebook-given"],
+          "event": "the-scholar",
+          "chatter": "scholar",
+          "placeholder": true
+        },
+        {
           "id": "innkeeper",
           "x": 164,
           "y": 88,

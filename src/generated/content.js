@@ -10769,6 +10769,30 @@ export const content = {
               "needs": []
             },
             {
+              "id": "scholar",
+              "x": 50,
+              "y": 152,
+              "w": 22,
+              "h": 40,
+              "shape": "figure",
+              "colour": "#3a3a5a",
+              "person": "scholar",
+              "needs": [
+                {
+                  "kind": "set",
+                  "set": "old-lorebook",
+                  "count": 1
+                },
+                {
+                  "kind": "no-flag",
+                  "name": "lorebook-given"
+                }
+              ],
+              "event": "the-scholar",
+              "chatter": "scholar",
+              "placeholder": true
+            },
+            {
               "id": "innkeeper",
               "x": 164,
               "y": 88,
@@ -15845,6 +15869,46 @@ export const content = {
           "placeholder": true
         }
       ]
+    },
+    "scholar": {
+      "id": "scholar",
+      "placeholder": true,
+      "lines": [
+        {
+          "id": "may-i",
+          "text": "chatter.scholar.lines.may-i.text",
+          "needs": [
+            {
+              "kind": "set",
+              "set": "old-lorebook",
+              "count": 1
+            }
+          ],
+          "call": true
+        },
+        {
+          "id": "all-three",
+          "text": "chatter.scholar.lines.all-three.text",
+          "needs": [
+            {
+              "kind": "set",
+              "set": "old-lorebook",
+              "count": "all"
+            }
+          ],
+          "call": true
+        },
+        {
+          "id": "dragons",
+          "text": "chatter.scholar.lines.dragons.text",
+          "needs": []
+        },
+        {
+          "id": "ink",
+          "text": "chatter.scholar.lines.ink.text",
+          "needs": []
+        }
+      ]
     }
   },
   "rules": {
@@ -20247,12 +20311,16 @@ export const content = {
         "event.the-scholar.title"
       ],
       "once": false,
-      "trigger": "needs",
+      "trigger": "tap",
       "needs": [
         {
           "kind": "set",
           "set": "old-lorebook",
           "count": 1
+        },
+        {
+          "kind": "no-flag",
+          "name": "lorebook-given"
         }
       ],
       "first": "start",
@@ -20322,10 +20390,7 @@ export const content = {
         }
       },
       "face": "scholar",
-      "placeholder": true,
-      "again": {
-        "casts": 100
-      }
+      "placeholder": true
     },
     "welcome": {
       "id": "welcome",
@@ -21949,6 +22014,10 @@ export const strings = {
     "chatter.innkeeper.lines.late.text": "Another log on the fire, then.",
     "chatter.innkeeper.lines.alchemist-owes.text": "That Alchemist owes me for three bowls of stew.",
     "chatter.innkeeper.lines.shade.text": "Some odd sorts about at night, lately.",
+    "chatter.scholar.lines.may-i.text": "Those pages... may I?",
+    "chatter.scholar.lines.all-three.text": "All three? Bring them here!",
+    "chatter.scholar.lines.dragons.text": "Dragons, a flood, a valley. But in what order?",
+    "chatter.scholar.lines.ink.text": "This ink is older than the town.",
     "rules.champions.classes.witch.name": "Witch",
     "rules.champions.classes.knight.name": "Knight",
     "rules.champions.classes.shaman.name": "Shaman",
@@ -22254,11 +22323,11 @@ export const strings = {
     "event.the-marked-stone.title": "Something on the hook",
     "event.the-marked-stone.start.text": "Your line comes back heavy, by the marked stone. Snagged on the hook is a pouch of oiled leather, and stitched on it is the same sign: an open hand over a closed eye. Something clinks inside.",
     "event.the-marked-stone.start.0": "Keep it",
-    "event.the-scholar.title": "A scholar on the shore",
-    "event.the-scholar.start.text": "A thin figure in ink-stained robes is waiting by your things. \"You've found pages of the old lorebook. I'd give a great deal for the whole of it.\"",
+    "event.the-scholar.title": "A scholar at the inn",
+    "event.the-scholar.start.text": "A thin figure in ink-stained robes looks up from the round table, a candle burning low beside his notes. \"You've found pages of the old lorebook. I'd give a great deal for the whole of it.\"",
     "event.the-scholar.start.0": "Hand over all three pages",
     "event.the-scholar.start.1": "Not yet",
-    "event.the-scholar.thanks.text": "\"At last. The valley, the dragons, the flood: it's all here.\" The scholar presses a purse of bait into your hands and hurries off.",
+    "event.the-scholar.thanks.text": "\"At last. The valley, the dragons, the flood: it's all here.\" The scholar presses a purse of bait into your hands, gathers his notes and is gone before his candle goes out.",
     "event.the-scholar.thanks.0": "Farewell",
     "event.welcome.title": "A familiar shore",
     "event.welcome.start.text": "Morning mist lies on the water. You know this shore, though you couldn't say from when. Your rod is in your hand and your boots are wet. Who were you, before you came here?",
@@ -22332,6 +22401,10 @@ export const placeholderKeys = [
   "chatter.innkeeper.lines.alchemist-owes.text",
   "chatter.innkeeper.lines.late.text",
   "chatter.innkeeper.lines.shade.text",
+  "chatter.scholar.lines.all-three.text",
+  "chatter.scholar.lines.dragons.text",
+  "chatter.scholar.lines.ink.text",
+  "chatter.scholar.lines.may-i.text",
   "event.alchemist.pebbles.0",
   "event.alchemist.pebbles.text",
   "event.alchemist.start.0",

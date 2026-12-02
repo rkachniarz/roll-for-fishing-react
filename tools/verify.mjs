@@ -1285,6 +1285,48 @@ await check('chatter: the bird calls, a tap quiets its call, life goes on after 
   await page.locator('#sceneWrap').screenshot({ path: 'dist/verify/chatter-quiet.png' });
 });
 
+await check("the scholar: at the inn's round table with the pages, calling; tapped, the hand-in, and he leaves (13.12)", DESKTOP, '?seed=1', async (page) => {
+  // The saved game, by day in the inn with all three lorebook pages, and loaded again.
+  await page.evaluate(() => {
+    const save = JSON.parse(localStorage.getItem('roll-for-fishing:save:1') ?? '{}');
+    save.location = 'town';
+    save.spot = 'inn';
+    save.time = Math.floor(save.time / 1440) * 1440 + 11 * 60;
+    save.flags = { ...save.flags, 'met-innkeeper': true };
+    save.bags = [...save.bags, { id: 'lorebook-page-1', count: 1 }, { id: 'lorebook-page-2', count: 1 }, { id: 'lorebook-page-3', count: 1 }];
+    localStorage.setItem('roll-for-fishing:save:1', JSON.stringify(save));
+  });
+  await page.reload();
+  await loadFrom(page, 1);
+  await page.waitForSelector('body[data-phase="idle"]', { timeout: 15000 });
+  if (await page.isVisible('#event[open]')) {
+    await page.waitForTimeout(450);
+    await page.click('#eventChoices button:last-child');
+    await page.waitForFunction(() => !document.querySelector('#event[open]'), null, { timeout: 2000 });
+  }
+  /** Where the tappable hotspots are on the page, as the game notes them (src/main.js). */
+  const hotspots = async () => /** @type {Record<string, { x: number, y: number }>} */ (JSON.parse((await page.getAttribute('body', 'data-hotspots')) ?? '{}'));
+  const here = await hotspots();
+  report('the scholar: at the round table', Boolean(here.scholar), Object.keys(here).join());
+  const voice = '.chatter[data-speaker$="hotspot/scholar"]';
+  await page.waitForSelector(voice, { timeout: 6000 }).catch(() => {});
+  const said = (await page.locator(voice).count()) ? ((await page.textContent(voice)) ?? '') : '';
+  report('the scholar: calls the player over', ['Those pages... may I?', 'All three? Bring them here!'].includes(said), said);
+  await page.locator('#sceneWrap').screenshot({ path: 'dist/verify/scholar-inn.png' });
+  await page.mouse.click(here.scholar.x, here.scholar.y);
+  await page.waitForSelector('#event[open]', { timeout: 2000 });
+  report('the scholar: tapped, his talk', (await page.textContent('#eventTitle')) === 'A scholar at the inn', (await page.textContent('#eventTitle')) ?? '');
+  await page.waitForTimeout(450);
+  await page.click('#eventChoices button:has-text("Hand over all three pages")');
+  await page.waitForFunction(() => document.querySelector('#eventText')?.textContent?.includes('At last'), null, { timeout: 2000 }).catch(() => {});
+  await page.waitForTimeout(450);
+  await page.click('#eventChoices button:has-text("Farewell")');
+  await page.waitForFunction(() => !document.querySelector('#event[open]'), null, { timeout: 2000 });
+  await page.waitForFunction(() => !('scholar' in JSON.parse(document.body.dataset.hotspots ?? '{}')), null, { timeout: 2000 }).catch(() => {});
+  const after = await hotspots();
+  report('the scholar: gone after the hand-in', !after.scholar && Boolean(after.innkeeper), Object.keys(after).join());
+});
+
 /** A made-up event with a roll that can't miss (D192), put into the content as the page loads it. */
 const DIE_EVENT = `
 content.events['verify-die'] = { id: 'verify-die', title: ['A die'], once: false, trigger: 'meter', needs: [], first: 'a', slides: {

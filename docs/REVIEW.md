@@ -80,6 +80,12 @@ say what's off.
 - **The junk collector with empty bags** (13.22, `content/events/junk-collector.md`): she peers into the bags and
   says "Nothing? Fish I don't want. Junk, fool. Bring me junk next time.", and the one choice reads "Next time,
   then". Do the line and the choice read right?
+- **The scholar at the inn** (13.12, D203): he sits behind the round table, at the front left; his calls are "Those
+  pages... may I?" and, once all three are held, "All three? Bring them here!" (a new request, so his call comes back
+  after a "Not yet"); his life lines are "Dragons, a flood, a valley. But in what order?" and "This ink is older than
+  the town.". Right place, and do the lines read right?
+- **The scholar's event kept its id** (13.12): `the-scholar` changed its trigger in place to a tap rather than being
+  retired for a new one, since its slides and flag stayed the same. Fine?
 - **The Guild's man leaving unseen is a new event word,** `silent: true` (13.19, D204): an event never shown, whose
   choice only sets flags, counters and timers. Fine as a general word, or should the engine have cleared his wait
   itself?

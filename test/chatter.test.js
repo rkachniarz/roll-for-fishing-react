@@ -155,9 +155,9 @@ test('chatter: a speaker with no line whose needs are met stays quiet that minut
 /** The bird on the fence with an order open: the first order unless `orders` says otherwise. @param {Record<string, any>} [flags] */
 const birdUp = (flags = {}) => at(game(), 'town', 'square', { 'bird-on-fence': true, 'bird-order': 3, ...flags });
 
-test("chatter: the calls are exactly the owner's five lines (8.25)", () => {
+test("chatter: the calls are exactly the owner's five lines (8.25) and the scholar's (13.12, D203)", () => {
   const calls = Object.values(content.chatter).flatMap((c) => c.lines.filter((/** @type {any} */ l) => l.call).map((/** @type {any} */ l) => strings.en[l.text]));
-  assert.deepEqual(calls.sort(), ['A moment of your time.', 'CUSTOMER! APPROACH ME!', 'DELIVERY! COLLECT YOUR MERCHANDISE!', 'The rat problem has returned.', 'VALUED CUSTOMER! MATERIALS REQUIRED!'].sort());
+  assert.deepEqual(calls.sort(), ['A moment of your time.', 'CUSTOMER! APPROACH ME!', 'DELIVERY! COLLECT YOUR MERCHANDISE!', 'The rat problem has returned.', 'VALUED CUSTOMER! MATERIALS REQUIRED!', 'Those pages... may I?', 'All three? Bring them here!'].sort());
 });
 
 test('chatter: while a call is active and not quieted, it is the line said; life only once it is quiet', () => {

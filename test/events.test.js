@@ -20,6 +20,7 @@ import { createRng } from '../src/rng.js';
 import { diceFor } from '../src/dice.js';
 import { t } from '../src/strings.js';
 import { hotspotsHere, tapHotspot } from '../src/engine/hotspots.js';
+import { quieted } from '../src/engine/chatter.js';
 
 /** @typedef {import('../src/engine/state.js').GameState} GameState */
 
@@ -661,17 +662,59 @@ test('sets: pieces in the bags are counted, all of them handed in at once (8.7)'
   let s = { ...game(), bags: [{ id: 'lorebook-page-1', count: 1 }, { id: 'bent-fork', count: 1 }] };
   assert.ok(meets(s, { kind: 'set', set: 'old-lorebook', count: 1 }));
   assert.ok(!meets(s, { kind: 'set', set: 'old-lorebook', count: 'all' }));
-  assert.ok(canStart(s, 'the-scholar'), 'the scholar turns up once a page is held');
+  assert.ok(canStart(s, 'the-scholar'), 'the scholar can be talked to once a page is held');
   s = startEvent(s, 'the-scholar');
   assert.equal(openSlide(s)?.choices.length, 1, 'only "Not yet" without every page');
-  s = choose(s, 0).state;
-  assert.ok(!canStart(s, 'the-scholar'), 'and comes back only after a while');
+  s = choose(s, 1).state;
+  assert.equal(s.event, null, '"Not yet" closes it');
+  assert.ok(canStart(s, 'the-scholar'), 'and again, as often as he is tapped (13.12)');
   s = { ...s, bags: [...s.bags, { id: 'lorebook-page-2', count: 1 }, { id: 'lorebook-page-3', count: 1 }] };
   s = startEvent(s, 'the-scholar');
   const out = choose(s, 0);
   assert.deepEqual(out.events.filter((e) => e.type === 'event-lost').map((e) => e.item), pieces);
   assert.deepEqual(out.state.bags.map((b) => b.id).sort(), ['bent-fork', 'worms']);
   assert.equal(out.state.flags['lorebook-given'], true);
+});
+
+test("the scholar: a guest at the inn's round table while a page is held, gone after the hand-in; no pop-up on the shore (13.12, D203)", () => {
+  const dice = diceFor(createRng(1));
+  const page = { id: 'lorebook-page-1', count: 1 };
+  /** @type {GameState} */
+  const inn = { ...game(), location: 'town', spot: 'inn', flags: { 'met-innkeeper': true } };
+  assert.equal(content.events['the-scholar'].trigger, 'tap', 'started by a tap, never by the meter or its needs');
+  assert.ok(!hotspotsHere(inn).some((h) => h.id === 'scholar'), 'no page, no scholar');
+  // On the shore with a page: the casts go by and nothing opens.
+  /** @type {GameState} */
+  const shore = { ...game(), bags: [page] };
+  assert.deepEqual(afterCast(shore, dice, {}), [], 'no pop-up on the shore');
+  assert.equal(shore.event, null);
+  // At the inn with a page: at the round table, drawn behind it.
+  let s = /** @type {GameState} */ ({ ...inn, bags: [page] });
+  const ids = hotspotsHere(s).map((h) => h.id);
+  assert.ok(ids.includes('scholar') && ids.indexOf('scholar') < ids.indexOf('table'), ids.join());
+  const scholar = /** @type {any} */ (hotspotsHere(s).find((h) => h.id === 'scholar'));
+  assert.equal(scholar.person, 'scholar');
+  assert.equal(scholar.chatter, 'scholar');
+  // Tapped: his event, his call quieted; "Not yet", and he stays.
+  let tap = tapHotspot(s, 'scholar');
+  assert.equal(tap.state.event?.id, 'the-scholar');
+  assert.ok(tap.state.quiet?.scholar, 'his call heard');
+  s = choose(tap.state, 1).state;
+  assert.equal(s.event, null);
+  assert.ok(hotspotsHere(s).some((h) => h.id === 'scholar'), 'still at the table');
+  // All three pages: handed in, and he is gone, from the inn and from his talk.
+  assert.ok(quieted(s, 'scholar'), 'his call quiet after "Not yet"');
+  s = { ...s, bags: [page, { id: 'lorebook-page-2', count: 1 }, { id: 'lorebook-page-3', count: 1 }] };
+  assert.ok(!quieted(s, 'scholar'), 'and calling again once all three pages are held (D201)');
+  tap = tapHotspot(s, 'scholar');
+  s = choose(tap.state, 0).state;
+  s = choose(s, 0).state;
+  assert.equal(s.event, null);
+  assert.equal(s.flags['lorebook-given'], true);
+  assert.ok(!hotspotsHere(s).some((h) => h.id === 'scholar'), 'he leaves after the hand-in');
+  s = { ...s, bags: [page] };
+  assert.ok(!hotspotsHere(s).some((h) => h.id === 'scholar'), 'and stays gone, a page or not');
+  assert.ok(!canStart(s, 'the-scholar'));
 });
 
 // ---------- Rolls, timers, losing a share or by kind, loot tables, places that come and go (8.17) ----------

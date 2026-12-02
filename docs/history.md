@@ -1025,3 +1025,14 @@ sheet throws to try C6 on.
   `junk-tales` (heard in order) becomes the flags of the first n tales. Tests in `test/events.test.js`: ten trades
   tell ten different tales, not in order, the eleventh tells all; with no junk, no trade, no tale, her timer set;
   `pick:` and the migration. The junk collector's verify check puts a bent fork in the bags first.
+- **13.12** The scholar as a guest at the inn (2026-12-02, D203): `content/events/the-scholar.md` changed in place
+  (same id and slides), from `trigger: needs` with `again: 100 casts` to `trigger: tap`, `once: false`, needing a
+  lorebook page and `no-flag lorebook-given`, so it never opens on the shore. A `scholar` hotspot in the inn
+  (`content/locations/town.json`), a figure in his colours (`person: scholar`) behind the round table, shown under
+  the same needs, so he leaves with the hand-in's `set: lorebook-given`. He is listed before the innkeeper, so his
+  chatter comes first in the inn's minute. `content/chatter/scholar.json`: two calls, "Those pages... may I?" (a page
+  held) and "All three? Bring them here!" (all three, a new request, so a call quieted by "Not yet" comes back once
+  the set is whole), and two life lines, all placeholders. Tests in `test/events.test.js` (no pop-up after a cast on
+  the shore with a page; at the table with a page; tapped, quieted; "Not yet" keeps him; the hand-in clears him for
+  good) and `test/chatter.test.js` (the calls); a verify check loads a save in the inn with the three pages, hears
+  his call, taps him and hands them in (`dist/verify/scholar-inn.png`).

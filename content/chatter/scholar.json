@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/chatter.schema.json",
+  "id": "scholar",
+  "placeholder": true,
+  "lines": [
+    { "id": "may-i", "text": "Those pages... may I?", "needs": ["set old-lorebook 1"], "call": true },
+    { "id": "all-three", "text": "All three? Bring them here!", "needs": ["set old-lorebook all"], "call": true },
+    { "id": "dragons", "text": "Dragons, a flood, a valley. But in what order?" },
+    { "id": "ink", "text": "This ink is older than the town." }
+  ]
+}
