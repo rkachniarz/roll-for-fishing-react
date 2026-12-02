@@ -15,8 +15,8 @@ a plain generic sentence, a stand-in rule. A town of placeholder squares is bett
 listed under the creative task that will replace it, so nothing is forgotten; a placeholder that fits no task gets a
 new one.
 
-**Resume here (2026-12-02):** Phase 13 is being built, the owner's go given 2026-12-02. Batches (1)–(13), (16) and (17) are built and
-committed, not yet pushed; stopped there for the owner's weekly usage. Next: batch (14). One fresh subagent per batch,
+**Resume here (2026-12-02):** Phase 13 is being built, the owner's go given 2026-12-02. Batches (1)–(14), (16) and (17) are built and
+committed, not yet pushed; stopped there for the owner's weekly usage. Next: batch (15). One fresh subagent per batch,
 in this order, each committed on its own: (1) 13.5+13.13+13.4, (2) 13.1, (3) 13.6+13.21, (4) 13.3, (5) 13.15+13.18,
 (6) 13.16+13.11, (7) 13.17, (8) 13.20+13.19, (9) 13.22, (10) 13.12, (11) 13.2, (12) 13.7, (13) 13.14, (14) 13.8,
 (15) 13.9, (16) 13.10, (17) 13.23. Ticked tasks below are committed. On restart: `git status` (an uncommitted half-done batch:
