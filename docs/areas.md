@@ -198,7 +198,7 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 - D171 The open water is the default scene, for testing the sky in each spot's facing
 - D193 Goblin gear rolls as the line goes out _(refined by D195)_
 - D196 The owner's answers on 8.19 _(refined by D204)_
-- D202 The owner's answers on REVIEW.md, first batch
+- D202 The owner's answers on REVIEW.md, first batch _(refined by D205)_
 - D203 The owner's answers on REVIEW.md: the fish pass
 
 ## Life under the surface
@@ -268,7 +268,7 @@ A spot's pool of fish, its turns with the time, spawning, predators, shoals, cla
 - D168 The moon counts for the fish, in all four ways the owner asked for
 - D194 Hotspots: point and click inside a view _(refined by D196)_
 - D199 Chatter
-- D202 The owner's answers on REVIEW.md, first batch
+- D202 The owner's answers on REVIEW.md, first batch _(refined by D205)_
 
 ## Time, weather and the water
 
@@ -596,7 +596,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 - D199 Chatter
 - D200 The junk collector _(refined by D204)_
 - D201 Chatter that calls the player
-- D202 The owner's answers on REVIEW.md, first batch
+- D202 The owner's answers on REVIEW.md, first batch _(refined by D205)_
 - D204 The owner's answers on REVIEW.md: the town and its events
 
 ## People: faces and names
@@ -771,7 +771,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D195 The owner's answers on 8.17's events and goblin gear _(refined by D196)_
 - D196 The owner's answers on 8.19 _(refined by D204)_
 - D199 Chatter
-- D202 The owner's answers on REVIEW.md, first batch
+- D202 The owner's answers on REVIEW.md, first batch _(refined by D205)_
 - D204 The owner's answers on REVIEW.md: the town and its events
 
 ## Tools, checks and publishing
@@ -859,4 +859,4 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D194 Hotspots: point and click inside a view _(refined by D196)_
 - D199 Chatter
 - D201 Chatter that calls the player
-- D202 The owner's answers on REVIEW.md, first batch
+- D202 The owner's answers on REVIEW.md, first batch _(refined by D205)_
