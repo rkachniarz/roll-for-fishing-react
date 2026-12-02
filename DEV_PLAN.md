@@ -15,6 +15,12 @@ a plain generic sentence, a stand-in rule. A town of placeholder squares is bett
 listed under the creative task that will replace it, so nothing is forgotten; a placeholder that fits no task gets a
 new one.
 
+**Resume here (2026-12-02):** Phase 13 is being built, the owner's go given 2026-12-02. One fresh subagent per batch,
+in this order, each committed on its own: (1) 13.5+13.13+13.4, (2) 13.1, (3) 13.6+13.21, (4) 13.3, (5) 13.15+13.18,
+(6) 13.16+13.11, (7) 13.17, (8) 13.20+13.19, (9) 13.22, (10) 13.12, (11) 13.2, (12) 13.7, (13) 13.14, (14) 13.8,
+(15) 13.9, (16) 13.10. Ticked tasks below are committed. On restart: `git status` (an uncommitted half-done batch:
+finish it or `git checkout .`), `npm run check`, carry on with the first unticked batch; push once at the end.
+
 **Where things stand (2026-11-30):** Phases 1 to 7, 10 and 12 are done, and so are the testers' fixes (T.1–T.4);
 Phases 8, 9 and 11 have a few tasks each still open, listed below, and Phase 13 holds the owner's answers on REVIEW.md (D202), planned and not started. Since Phase 12: the open water as the
 default scene (D171), three skies on the art sheet only (the special sky, the blood moon, the green sun, D173–D175),
