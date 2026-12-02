@@ -47,6 +47,7 @@ import { diceFor } from '../src/dice.js';
  * @property {number[]} levelGames  How many games reached each level.
  * @property {number} abilities  Abilities used.
  * @property {number} events  Events started.
+ * @property {number} meter  Times the event meter emptied (R10.2, D202), whether or not an event was left to start.
  */
 
 /**
@@ -91,6 +92,8 @@ function playGame(classId, seed, options, tally) {
     const missed = done.cast.phase === 'done' && done.cast.outcome.result === 'missed';
     if (missed) done = { ...strikeLine(done.state, done.cast, /** @type {any} */ (done.cast).endedAt + 1), events: done.events };
     tallyCast(done, tally);
+    // The meter empties when it fires; a cast that adds to it otherwise leaves it above 0.
+    if (state.eventMeter > 0 && done.state.eventMeter === 0) tally.meter++;
     state = done.state;
     noteLevels(n + 1);
     tally.casts++;
@@ -168,7 +171,7 @@ export function simulate(given = {}) {
   const out = {};
   for (const classId of options.classes) {
     /** @type {Tally} */
-    const tally = { casts: 0, results: {}, found: {}, rarity: {}, rift: 0, xp: 0, levelAt: [], levelGames: [], abilities: 0, events: 0 };
+    const tally = { casts: 0, results: {}, found: {}, rarity: {}, rift: 0, xp: 0, levelAt: [], levelGames: [], abilities: 0, events: 0, meter: 0 };
     for (let g = 0; g < options.games; g++) playGame(classId, 1000 + g, options, tally);
     out[classId] = tally;
   }
@@ -194,7 +197,7 @@ export function report(results, options) {
     lines.push(`  XP         ${(t.xp / casts).toFixed(2)} per cast`);
     const levels = t.levelGames.map((g, l) => (g ? `L${l} ${Math.round(t.levelAt[l] / g)} (${g}/${options.games})` : '')).filter(Boolean);
     lines.push(`  levels     ${levels.join(', ') || 'none reached'}   (mean casts to reach; games that did)`);
-    lines.push(`  abilities  ${(t.abilities / (options.games || 1)).toFixed(1)} used per game; events ${(t.events / (options.games || 1)).toFixed(1)} per game`);
+    lines.push(`  abilities  ${(t.abilities / (options.games || 1)).toFixed(1)} used per game; events ${(t.events / (options.games || 1)).toFixed(1)} per game (${(t.events / casts).toFixed(3)} per cast); the meter fired ${(t.meter / (options.games || 1)).toFixed(1)} times per game`);
     lines.push('');
   }
   return lines.join('\n');

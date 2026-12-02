@@ -953,3 +953,10 @@ sheet throws to try C6 on.
   skips the band when the fish has a class; `fishLink` in `src/main.js` names it so through `logFishName` and a
   new optional name for `link()`, while its tooltip, the bucket and the journal keep the full name. A unit test in
   `test/fish.test.js`.
+- **13.1** The event meter, a d4 per cast (2026-12-02, D202): `afterCast` rolls `roll4()` and `METER_EMPTY_BONUS` is
+  1; `METER_FIRES` stays 100 and `eventMeterFill` still scales it. `test/events.test.js` measures casts to the meter
+  firing over 200 seeds at fill 100 with no empty hooks: a mean between 36 and 46, never under 26 or over 101. The
+  sim now also counts the meter's fires. Measured (`npm run sim`, 20 games of 500 casts per class, before → after):
+  the meter fired 59.4 → 14.7 times per game (Fighter), 57.0 → 14.0 (Wizard), 57.5 → 14.2 (Rogue), once every 34–36
+  casts with empty hooks, gear and perks; events started stayed at 15.8–15.9 per game, 0.032 per cast, since the
+  Lake's meter events come once a game either way (nightfall, by its needs, is about 10 of them).

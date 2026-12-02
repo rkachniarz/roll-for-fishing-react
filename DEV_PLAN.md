@@ -289,13 +289,14 @@ looking (not every file it will touch), **Done when** says how to tell. Any orde
 off 9.6. Each task ends with `npm test` and the checks it names passing, a line in history.md, and a REVIEW.md item for
 any call the agent makes that the owner didn't (D76).
 
-- [ ] **13.1** The event meter: a d4 per cast, +1 when the hook comes up empty (D202, refines R10.2).
+- [x] **13.1** The event meter: a d4 per cast, +1 when the hook comes up empty (D202, refines R10.2).
   - **What:** `afterCast` rolls `dice.roll4()` instead of `roll20()`; `METER_EMPTY_BONUS` 1. `METER_FIRES` stays 100
     and the `eventMeterFill` game value still scales it.
   - **Where:** `src/engine/events.js` (`afterCast`, its header comment's "a d20 per cast (+5…)"), `docs/spec.md`
     R10.2, `docs/events.md` if it gives the meter's numbers, tests that count casts to an event.
   - **Done when:** a test shows the meter fires after about 40 casts (36–46 at fill 100, no empty hooks); `npm run
     sim` re-run and the events per cast written in history.md.
+  *Built 2026-12-02 (history.md): `roll4()` and +1; the meter fires a quarter as often, events per cast unchanged.*
 - [ ] **13.2** Event text in the log, Baldur's Gate style (D202).
   - **What:** every slide shown in the event pop-up writes its title (on the first slide) and text to the log, and the
     chosen choice as "> {choice}", in a tone of its own (a new `tone` in `src/ui/log.js`, a colour token in

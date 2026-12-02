@@ -596,6 +596,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 - D199 Chatter
 - D200 The junk collector _(refined by D204)_
 - D201 Chatter that calls the player
+- D202 The owner's answers on REVIEW.md, first batch
 
 ## People: faces and names
 
@@ -779,7 +780,7 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 
 **Tests:** `test/content.test.js`, `test/docs.test.js`, `test/events.test.js`, `test/gear.test.js`, `test/sim.test.js`.
 
-**Requirements** (`docs/spec.md`): R8.5, R16.4, R17, R17.3, R18, R19.1, R20.3, R21.1.
+**Requirements** (`docs/spec.md`): R8.5, R10.2, R16.4, R17, R17.3, R18, R19.1, R20.3, R21.1.
 
 **Read also:**
 
@@ -856,3 +857,4 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D194 Hotspots: point and click inside a view _(refined by D196)_
 - D199 Chatter
 - D201 Chatter that calls the player
+- D202 The owner's answers on REVIEW.md, first batch

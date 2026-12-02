@@ -4,8 +4,9 @@
 // (tools/event-text.mjs has the format and its words).
 //
 // What starts one:
-//   meter   the event meter, a d20 per cast (+5 when the hook comes up empty),
-//           fires above 100 and picks from the location's events (R10.2)
+//   meter   the event meter, a d4 per cast (+1 when the hook comes up empty),
+//           fires above 100 and picks from the location's events (R10.2), about one
+//           event every 40 casts (D202)
 //   item    fishing up an item that names the event
 //   needs   its requirements being met, checked after every cast: hidden
 //           objectives on flags and counters (R10.7, D51)
@@ -90,8 +91,8 @@ export const EVENT_DICE = {
 
 /** The meter fires above this (the prototype's number, R10.2). */
 export const METER_FIRES = 100;
-/** Added to the meter when the hook comes up empty. */
-export const METER_EMPTY_BONUS = 5;
+/** Added to the meter when the hook comes up empty (D202). */
+export const METER_EMPTY_BONUS = 1;
 
 /**
  * @param {GameState} state
@@ -445,7 +446,7 @@ export function arrive(state) {
  * @returns {GameEvent[]}
  */
 export function afterCast(state, dice, { found, empty = false, fill = 100 }) {
-  state.eventMeter += Math.round(((dice.roll20() + (empty ? METER_EMPTY_BONUS : 0)) * fill) / 100);
+  state.eventMeter += Math.round(((dice.roll4() + (empty ? METER_EMPTY_BONUS : 0)) * fill) / 100);
   const meterFull = state.eventMeter > METER_FIRES;
   if (meterFull) state.eventMeter = 0;
   tendTimers(state);

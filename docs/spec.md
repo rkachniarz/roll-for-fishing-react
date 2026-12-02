@@ -218,8 +218,9 @@ The game has no end goal; collecting is the long-term pull. *(D23)*
 
 - **R10.1** Events are pop-ups with slides and choices, defined as data: options may have requirements (class, stats,
   items, flags, weather, time) and effects (stats, items, XP, flags, unlocks, follow-up events).
-- **R10.2** Triggers: an event meter that fills with each cast (the prototype: a d20 per cast, +5 for finding nothing,
-  fires above 100), world conditions (weather, season, time of day), and fishing up certain items.
+- **R10.2** Triggers: an event meter that fills with each cast (a d4 per cast, +1 for finding nothing, fires above
+  100, so about one event every 40 casts; the prototype's d20 and +5 were four times as often), world conditions
+  (weather, season, time of day), and fishing up certain items. *(D202)*
 - **R10.3** Choices matter: each leads to a visible reward, cost or change.
 - **R10.4** Events drive meta progression: upgrading the inn, unlocking vendors.
 - **R10.5** The first event is the frog encounter (§C.6).

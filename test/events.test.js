@@ -383,15 +383,15 @@ test('location and spot requirements, and an empty gain line', () => {
   assert.ok(parseEvent('---\nid: x\ntitle: X\n---\n## a\nT.\n- Hi -> end\n  gain:\n').errors.some((e) => e.includes('"gain" needs something to gain')));
 });
 
-test('the event meter: a d20 per cast, +5 for an empty hook, fires above 100 at the Lake', () => {
+test('the event meter: a d4 per cast, +1 for an empty hook, fires above 100 at the Lake', () => {
   const dice = diceFor(createRng(5));
   // The reedy shore's own draws (the escaped prisoner, 8.18; the junk collector away, 8.12) out, to leave the Lake's frog.
   const s = structuredClone({ ...game(), eventsSeen: { welcome: 1, 'escaped-prisoner': 1 }, timers: { 'junk-away': { time: 1e9 } } });
   afterCast(s, dice, {});
-  assert.ok(s.eventMeter >= 1 && s.eventMeter <= 20);
+  assert.ok(s.eventMeter >= 1 && s.eventMeter <= 4);
   const before = s.eventMeter;
   afterCast(s, dice, { empty: true });
-  assert.ok(s.eventMeter >= before + 6 && s.eventMeter <= before + 25);
+  assert.ok(s.eventMeter >= before + 2 && s.eventMeter <= before + 5);
 
   s.eventMeter = METER_FIRES;
   const events = afterCast(s, dice, {});
@@ -404,6 +404,26 @@ test('the event meter: a d20 per cast, +5 for an empty hook, fires above 100 at 
   after.eventMeter = METER_FIRES;
   assert.deepEqual(afterCast(after, dice, {}), []);
   assert.equal(after.eventMeter, 0);
+});
+
+test('the event meter fires after about 40 casts at fill 100 with no empty hooks (D202)', () => {
+  // Casts until the meter empties, from an empty meter, over many seeds: a d4 averages 2.5, so above 100 takes ~40.
+  const seen = structuredClone({ ...game(), event: { id: 'frog', slide: 'start' } });
+  const counts = [];
+  for (let seed = 1; seed <= 200; seed++) {
+    const dice = diceFor(createRng(seed));
+    const s = structuredClone(seen);
+    let casts = 0;
+    do {
+      afterCast(s, dice, { fill: 100 });
+      casts++;
+    } while (s.eventMeter > 0);
+    counts.push(casts);
+  }
+  const mean = counts.reduce((a, b) => a + b, 0) / counts.length;
+  assert.ok(mean >= 36 && mean <= 46, `mean ${mean}`);
+  // Never sooner than 26 casts of 4s, never later than 101 of 1s.
+  assert.ok(Math.min(...counts) >= 26 && Math.max(...counts) <= 101);
 });
 
 test('an event can start from an item fished up, or once its needs are met', () => {

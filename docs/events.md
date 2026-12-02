@@ -363,9 +363,9 @@ save (`quiet`).
 
 ## What starts an event
 
-- **`trigger: meter`** (the default): the event meter. Every cast adds a d20 to it (+5 when the hook comes up empty),
-  and above 100 it empties and picks an event from the location's `events` list, by weight, among those whose
-  `needs` are met and that haven't used up their `once`. So `needs` is how an event joins the draw only when
+- **`trigger: meter`** (the default): the event meter. Every cast adds a d4 to it (+1 when the hook comes up empty, D202),
+  and above 100, about every 40 casts, it empties and picks an event from the location's `events` list, by weight,
+  among those whose `needs` are met and that haven't used up their `once`. So `needs` is how an event joins the draw only when
   something is true: `needs: season winter`, `needs: flag met-the-frog`, `needs: wind 4+`. Add the event to a location:
   `"events": [{ "id": "frog", "weight": 1 }]` in `content/locations/lake.json` (spots can have their own list).
 - **`trigger: item`**: fishing up an item that names it, with `"event": "the-event-id"` in the item's file. Its
