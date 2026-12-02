@@ -107,7 +107,8 @@ export function diveStrike(state, index) {
   one.struck = true;
   /** @type {GameEvent[]} */
   const events = [];
-  const roll = { player: one.playerRoll, total: one.playerTotal, fish: one.fishRoll, required: one.required };
+  // The fish's d20 as `fishRoll`: as `fish` it took the place of the fish itself in the events.
+  const roll = { player: one.playerRoll, total: one.playerTotal, fishRoll: one.fishRoll, required: one.required };
   const full = fishInBucket(next) >= valuesFor(next).flat.bucketSize;
   if (one.caught && !(full && next.pendingCatch)) {
     catchFish(next, one.fish, valuesFor(next).flat.bucketSize);

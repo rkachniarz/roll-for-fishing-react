@@ -427,6 +427,7 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 - D116 The pond is still water, not the reedy shore _(refined by D117)_
 - D117 The reedy shore painted
 - D118 The reedy shore in all four seasons; the original scene off the art sheet
+- D128 Jump In becomes the dive _(refined by D130, D139 and D202)_
 - D131 Every fish drawn to swim
 - D132 Alegreya Sans by default, Pixelify Sans as a setting
 - D134 The title screen is under the water
@@ -453,6 +454,7 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 - D188 The three peoples: how they look, what they are called, and the player's pick _(refined by D189)_
 - D196 The owner's answers on 8.19 _(refined by D204)_
 - D198 The Guild comes calling, and the sewers _(refined by D204)_
+- D202 The owner's answers on REVIEW.md, first batch _(refined by D205)_
 
 ## The character, perks and items
 
@@ -676,7 +678,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 
 - `index.html`: The script in `<head>` reads the theme, the background (D144) and the font (D132) from the settings key before the page draws, so a light page doesn't flash dark. It duplicates `src/settings.js`'s key on purpose (D81).
 - `src/main.js`: `biteAt` is reset to the frame that first shows the splash (D16).
-- `src/main.js`: The roll's log lines, the catch's flight and any dialog wait for the dice (D99); the next `apply` ends the show at once (`finishDice`).
+- `src/main.js`: The roll's log lines, the catch's flight and any dialog wait for the dice (D99), and so does everything else the strike changed (D202): the HUD, the action bar, the buffs and the panes draw `shown()`, the state from before the strike, until they land; the next `apply` ends the show at once (`finishDice`).
 - `src/main.js`: A tap within 500 ms of the last action is ignored after a cast ends, so a double tap on the splash strikes once instead of striking and instantly recasting.
 - `src/main.js`: `castInProgress()` is not `lineOut()`.
 - `src/main.js`: A cast in the phase `fight` (D141) is a line still out; the scene is given it as `waiting`, then `bite`.

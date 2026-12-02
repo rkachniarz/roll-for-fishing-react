@@ -418,8 +418,9 @@ From the owner's brainstorm of 2026-11-14 (`docs/brainstorm-2026-11-14.md`, D123
 - **R20.2** They swim in the aquarium, just under the surface (schools and big fish), and under the water in the
   Fighter's dive; also on the title screen (D134), in Look Underwater and as the pool's shadows (D139).
 - **R20.3** **The dive** (the Fighter's Jump In): the scene goes under the water for a few seconds; a few fish swim by,
-  the one that got away among them. Each can be clicked for its own roll: the player's d20 above the fish, the fish's
-  below, showing whether it's caught. While its dice show, the fish can't be clicked again. Time up, the dive ends.
+  the one that got away among them. Each can be clicked for its own roll: the desk's d20s (D99), the player's landing
+  under the fish and the fish's over it, as above water (D202), and the log says whether it's caught. A fish can be
+  struck once. Time up, the dive ends.
 - **R20.4** The pointer is a fish hook over water that can be fished, and over a fish in the dive.
 
 ### R21: A fish's options

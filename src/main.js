@@ -13,10 +13,12 @@
 //  The engine's scheduled time can be most of a frame earlier; the player is timed from what they
 //   can see.
 //
-// Trap: The roll's log lines, the catch's flight and any dialog wait for the dice (D99); the next
-// `apply` ends the show at once (`finishDice`).
-//  `body[data-dice]` is set while they're out; `tools/verify.mjs` waits for it to go before reading
-//   the log.
+// Trap: The roll's log lines, the catch's flight and any dialog wait for the dice (D99), and so does
+// everything else the strike changed (D202): the HUD, the action bar, the buffs and the panes
+// draw `shown()`, the state from before the strike, until they land; the next `apply` ends the
+// show at once (`finishDice`).
+//  `body[data-dice]` is set while they're out, "landed" once they land; `tools/verify.mjs` waits
+//   for it to go before reading the log.
 //
 // Trap: A tap within 500 ms of the last action is ignored after a cast ends, so a double tap on the
 // splash strikes once instead of striking and instantly recasting.
@@ -38,7 +40,7 @@
 //   bags.
 
 import { createRng, deriveSeed, mulberry32, randomSeed } from './rng.js';
-import { DICE_COLOURS, ROLL_MS, createDice } from './scene/dice.js';
+import { DICE_COLOURS, RADIUS as DIE_RADIUS, ROLL_MS, createDice } from './scene/dice.js';
 import { diceFor } from './dice.js';
 import { content } from './generated/content.js';
 import { t, tParts } from './strings.js';
@@ -287,6 +289,7 @@ function lineOut() {
 function apply(out) {
   // Whatever the last dice held back happens now: the game never waits for them (R7.6).
   finishDice();
+  const before = state;
   const changed = out.state !== state;
   const ended = out.cast.phase === 'done' && cast.phase !== 'done';
   // The line whips out (9.2); not again for the recast after a missed splash.
@@ -327,8 +330,11 @@ function apply(out) {
   // While a cast is in progress, only the checkpoint is saved (D74).
   if (out.checkpoint) save(out.checkpoint);
   else if (changed && !castInProgress()) save(state);
+  const dicing = Boolean(roll) && cast.phase === 'done' && showDice(settings, reducedMotion.matches);
+  // The bucket, the XP bar, a level-up and the rest wait for the dice too (D202): drawn from before the strike.
+  heldState = dicing ? before : null;
   render();
-  if (roll && cast.phase === 'done' && showDice(settings, reducedMotion.matches)) rollDice(cast.outcome.rolls[0], reveal, flights);
+  if (dicing) rollDice(cast.outcome.rolls[0], reveal, flights);
   else {
     reveal();
     flights();
@@ -361,6 +367,13 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
  * @type {{ settled: number, gone: number, landed: (() => void) | null, after: (() => void) | null } | null}
  */
 let diceShow = null;
+/** While the dice roll, what the HUD and panes draw (D202): the state from before the strike. */
+let heldState = /** @type {GameState | null} */ (null);
+
+/** What the HUD, the action bar, the buffs and the panes show: the state, or while the dice roll, the one before (D202). */
+function shown() {
+  return heldState ?? state;
+}
 
 /**
  * Rolls the fight's d20 over the scene, every die of it, each to rest on
@@ -379,16 +392,34 @@ function rollDice(roll, landed, after) {
     ? [...(theirs.dropped ?? []).map((value) => ({ value, kept: false, fish: true })), { value: theirs.result, kept: true, crit: theirs.result === 20, fish: true }]
     : [];
   const out = scene.rollDice([...values, ...fishValues], now);
+  showThrow(out, values.length, { total: roll.total, crit: crit || Boolean(roll.crit) }, theirs ? theirs.total : null, landed, after);
+}
+
+/**
+ * Dice thrown (D99): when they land, what was held back and the totals floating over the kept dice;
+ * when they go, `after`.
+ * @param {{ settled: number, gone: number, points: { x: number, y: number }[] }} out  As the scene threw them.
+ * @param {number} mine  How many of them are the player's, first.
+ * @param {{ total: number, crit: boolean }} total  The player's total.
+ * @param {number | null} fishTotal  The fish's, if its dice were thrown.
+ * @param {() => void} landed
+ * @param {() => void} after
+ */
+function showThrow(out, mine, total, fishTotal, landed, after) {
   audio.play('dice');
-  const kept = out.points[values.length - 1];
+  const kept = out.points[mine - 1];
   const fishKept = out.points[out.points.length - 1];
   diceShow = {
     settled: out.settled,
     gone: out.gone,
     landed: () => {
+      // The held state goes first, so what `landed` draws is the new one (D202).
+      heldState = null;
       landed();
-      floatText({ text: String(roll.total), tone: crit || roll.crit ? 'crit' : 'roll', at: scene.toClient(kept), scale: scene.pixelScale() });
-      if (theirs) floatText({ text: String(theirs.total), tone: 'fish', at: scene.toClient(fishKept), scale: scene.pixelScale() });
+      render();
+      if (diceShow) document.body.dataset.dice = 'landed';
+      floatText({ text: String(total.total), tone: total.crit ? 'crit' : 'roll', at: scene.toClient(kept), scale: scene.pixelScale() });
+      if (fishTotal !== null) floatText({ text: String(fishTotal), tone: 'fish', at: scene.toClient(fishKept), scale: scene.pixelScale() });
     },
     after,
   };
@@ -421,6 +452,7 @@ function finishDice() {
 function dropDice() {
   if (!diceShow) return;
   diceShow = null;
+  heldState = null;
   delete document.body.dataset.dice;
   scene.clearDice();
 }
@@ -816,8 +848,8 @@ function barIds(s) {
 
 /** The bar, from the state. */
 function renderActions() {
-  if (!state) return;
-  const s = state;
+  const s = shown();
+  if (!s) return;
   /** @type {any[]} */
   const statuses = barIds(s).filter((id) => id !== 'line-depth').map((id) => abilityStatus(s, id));
   // An adjustable line equipped: its depth button, after the abilities (D148).
@@ -957,11 +989,12 @@ let conditions = [];
 
 /** Every buff for the bar: the state's, with game time left (R19.5), the class fish's, the cold's. */
 function shownBuffs() {
-  if (!state) return [];
-  const time = state.time;
+  const s = shown();
+  if (!s) return [];
+  const time = s.time;
   return [
-    ...state.buffs.map((b) => (b.until !== undefined ? { ...b, gameLeft: b.until - time } : b)),
-    ...championDebuffs(state),
+    ...s.buffs.map((b) => (b.until !== undefined ? { ...b, gameLeft: b.until - time } : b)),
+    ...championDebuffs(s),
     ...conditions,
   ];
 }
@@ -1256,6 +1289,8 @@ bindTip($('weather'), () => {
 });
 
 function renderHud() {
+  // From before the strike while the dice roll (D202): the XP bar fills as they land.
+  const state = shown();
   if (!state) return;
   // The character's button shows the player's face (8.13, D188), at 32 like the other icons.
   const player = $('player');
@@ -1397,7 +1432,8 @@ function renderPane() {
     b.setAttribute('aria-pressed', String(name === 'bag' ? bagOpen && Boolean(state) : name === pane));
   }
   if (!pane || !state || pane === 'map') return;
-  const s = state;
+  // From before the strike while the dice roll (D202): the bucket's count changes as they land.
+  const s = /** @type {GameState} */ (shown());
   const body = $('paneBody');
   // Another pane starts at its top, not where the last one was scrolled to.
   const fresh = body.dataset.shown !== pane;
@@ -1469,7 +1505,7 @@ function renderBag() {
   if (box.hidden || !state) return;
   $('bagTitle').textContent = t('hud.bag');
   $('bagBody').replaceChildren(
-    ...bagPane(state, bagTabShown, (tab) => {
+    ...bagPane(/** @type {GameState} */ (shown()), bagTabShown, (tab) => {
       bagTabShown = tab;
       hideTip();
       renderBag();
@@ -1736,7 +1772,7 @@ function render() {
   renderHud();
   // A perk to choose: the character button glows, as WoW's does for a talent
   // point, without stopping the game (D96).
-  const owed = owedLevels(state).length > 0;
+  const owed = owedLevels(/** @type {GameState} */ (shown())).length > 0;
   $('player').classList.toggle('badge', owed);
   $('player').setAttribute('aria-label', owed ? `${t('hud.player')}: ${t('hud.perkOwed')}` : t('hud.player'));
   renderPane();
@@ -1748,6 +1784,8 @@ function render() {
  */
 function learnPerk(id) {
   if (!state) return;
+  // The pane drew the state from before the strike while the dice rolled (D202): they end now (R7.6).
+  finishDice();
   const next = takePerk(state, id);
   if (next === state) return;
   state = next;
@@ -1776,12 +1814,11 @@ let diveMap = [];
 /** When the dive's breath runs out (performance.now()). */
 let diveEndsAt = 0;
 /**
- * The dice over and under a fish struck at in the dive (R20.3), until they go.
- * @type {{ index: number, until: number, els: HTMLElement[] }[]}
+ * The fish struck at in the dive whose dice are still out (R20.3): one caught
+ * swims on until they go.
+ * @type {Set<number>}
  */
-let diveBadges = [];
-/** How long a struck fish's dice stay. */
-const DIVE_DICE_MS = 1600;
+let diveStruck = new Set();
 
 /**
  * The wizard's look under the water (D139), while it lasts: where, and the
@@ -1831,7 +1868,7 @@ function viewFor(s) {
     const fish = [];
     s.dive.fish.forEach((f, i) => {
       // A fish caught is gone once its dice are.
-      if (f.struck && f.caught && !diveBadges.some((b) => b.index === i)) return;
+      if (f.struck && f.caught && !diveStruck.has(i)) return;
       diveMap.push(i);
       fish.push({ key: `dive-${i}`, species: f.fish.species });
     });
@@ -1960,38 +1997,63 @@ function visit(spot) {
 }
 
 /**
- * Strikes at a fish in the dive: its dice show over and under it (R20.3).
+ * Strikes at a fish in the dive: the desk's d20s are thrown to it (D99), the
+ * player's to land under it and the fish's over it, as above water (D202); the
+ * log, the bucket and the rest wait for them to land, as a cast's do.
  * @param {number} index  Into state.dive.fish.
  */
 function strikeInDive(index) {
   if (!state?.dive || index === undefined) return;
+  // The last strike's dice give way to this one's (R7.6).
+  finishDice();
   // The rest of its shoal bolt (D151): the swimmer is its place among those shown.
-  const shown = diveMap.indexOf(index);
-  if (shown >= 0) scene.viewScatter(shown);
+  const place = diveMap.indexOf(index);
+  const at = place >= 0 ? scene.viewFishAt(place) : null;
+  if (place >= 0) scene.viewScatter(place);
+  const before = state;
   const out = diveStrike(state, index);
   if (out.state === state) return;
   state = out.state;
   const f = /** @type {import('./engine/dive.js').DiveFish} */ (state.dive?.fish[index]);
-  const die = (/** @type {string} */ cls, /** @type {string} */ text) => {
-    const el = document.createElement('span');
-    el.className = `dive-die ${cls} ${f.caught ? 'caught' : 'missed'}`;
-    el.textContent = text;
-    $('sceneWrap').append(el);
-    return el;
+  const reveal = () => {
+    logEvents(out.events);
+    if (out.events.some((e) => e.type === 'dive-caught')) audio.play('catch');
   };
-  diveBadges.push({ index, until: performance.now() + DIVE_DICE_MS, els: [die('player', String(f.playerRoll)), die('fish', String(f.fishRoll))] });
-  audio.play('dice');
-  logEvents(out.events);
-  if (out.events.some((e) => e.type === 'dive-caught')) audio.play('catch');
+  const after = () => {
+    diveStruck.delete(index);
+    render();
+    promptPlayer();
+  };
   // Mid-cast the checkpoint stays the save (D74); no line goes out under a dive, but should one be out, it holds.
   if (!castInProgress()) save(state);
+  if (!at || !showDice(settings, reducedMotion.matches)) {
+    audio.play('dice');
+    reveal();
+    render();
+    promptPlayer();
+    return;
+  }
+  diveStruck.add(index);
+  heldState = before;
   render();
-  promptPlayer();
+  // Clear of the fish, and inside the play area.
+  const y = (/** @type {number} */ v) => Math.round(Math.min(256 - DIE_RADIUS - 2, Math.max(DIE_RADIUS + 2, v)));
+  const x = Math.round(Math.min(256 - DIE_RADIUS - 2, Math.max(DIE_RADIUS + 2, at.x)));
+  const thrown = scene.rollDiceAt(
+    [
+      { value: f.playerRoll, kept: true, crit: f.playerRoll === 20 },
+      { value: f.fishRoll, kept: true, crit: f.fishRoll === 20, fish: true },
+    ],
+    performance.now(),
+    { x, y: y(at.y + at.h / 2 + DIE_RADIUS + 2) },
+    { x, y: y(at.y - at.h / 2 - DIE_RADIUS - 2) },
+  );
+  showThrow(thrown, 1, { total: f.playerTotal, crit: f.playerRoll === 20 }, f.required, reveal, after);
 }
 
 /**
- * The dive, each frame: its dice follow their fish, the breath counts down,
- * and at the end the player comes up.
+ * The dive, each frame: the breath counts down, and at the end the player
+ * comes up.
  * @param {number} now
  */
 function updateDive(now) {
@@ -1999,34 +2061,23 @@ function updateDive(now) {
   const timer = $('diveTimer');
   timer.hidden = false;
   timer.textContent = t('dive.time', { seconds: Math.max(0, Math.ceil((diveEndsAt - now) / 1000)) });
-  let gone = false;
-  const wrap = $('sceneWrap').getBoundingClientRect();
-  const scale = scene.pixelScale();
-  for (const b of diveBadges) {
-    const at = scene.viewFishAt(diveMap.indexOf(b.index));
-    if (!at) continue;
-    const above = scene.toClient({ x: at.x, y: at.y - at.h / 2 - 8 });
-    const below = scene.toClient({ x: at.x, y: at.y + at.h / 2 + 8 });
-    for (const [el, p] of /** @type {[HTMLElement, { x: number, y: number }][]} */ ([[b.els[0], above], [b.els[1], below]])) {
-      el.style.left = `${p.x - wrap.left}px`;
-      el.style.top = `${p.y - wrap.top}px`;
-      el.style.fontSize = `${Math.max(10, Math.round(6 * scale))}px`;
-    }
-  }
-  for (const b of diveBadges.filter((b) => now >= b.until)) {
-    for (const el of b.els) el.remove();
-    gone = true;
-  }
-  diveBadges = diveBadges.filter((b) => now < b.until);
-  if (gone) render();
+  // Where the fish are on the page, for tools/verify.mjs to tap one.
+  document.body.dataset.diveFish = JSON.stringify(
+    diveMap.map((_, i) => {
+      const at = scene.viewFishAt(i);
+      return at ? scene.toClient(at) : null;
+    }),
+  );
   if (now >= diveEndsAt && !state.pendingCatch) finishDive();
 }
 
 /** Up for air: the dive ends. */
 function finishDive() {
   if (!state?.dive) return;
-  for (const b of diveBadges) for (const el of b.els) el.remove();
-  diveBadges = [];
+  // The last strike's dice land first: their lines belong before coming up.
+  finishDice();
+  diveStruck.clear();
+  delete document.body.dataset.diveFish;
   $('diveTimer').hidden = true;
   const out = endDive(state);
   state = out.state;
@@ -2042,6 +2093,8 @@ function finishDive() {
  */
 function changeState(out) {
   if (!state) return;
+  // An action ends the dice's show (R7.6): the panes drew the state from before the strike (D202).
+  finishDice();
   // Refused, with a reason to tell (a full bucket): nothing else changes.
   if (out.state === state) return logEvents(out.events);
   state = out.state;
@@ -2621,11 +2674,11 @@ function titleScene() {
 /** Back to the title screen from the menu, between casts. The game is already saved. */
 function toTitle() {
   if (!state || castInProgress()) return;
-  // Up from a dive first: its timer and dice would stay over the title.
-  finishDive();
-  document.getElementById('depthPicker')?.remove();
   // Dice still rolling would land their lines in the next game's log.
   dropDice();
+  // Up from a dive: its timer would stay over the title.
+  finishDive();
+  document.getElementById('depthPicker')?.remove();
   save(state);
   state = null;
   cast = /** @type {GameCast} */ ({ phase: 'idle' });

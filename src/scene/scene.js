@@ -739,6 +739,19 @@ export async function createScene(canvas, rand, look = {}) {
       const out = dice.roll(values, { x: offset + SIZE / 2, y: 196 }, now, { x: offset + SIZE / 2, y: 64 });
       return { ...out, points: out.points.map((p) => ({ x: p.x - offset, y: p.y })) };
     },
+    /**
+     * Rolls dice as `rollDice` does, to rest where they're told: the dive's
+     * (D128, D202), the player's under the fish struck at and the fish's over it.
+     * @param {{ value: number, kept: boolean, crit?: boolean, fish?: boolean }[]} values
+     * @param {number} now
+     * @param {{ x: number, y: number }} at  Where the player's gather, in the play area's pixels.
+     * @param {{ x: number, y: number }} fishAt  Where the fish's gather.
+     * @returns {{ settled: number, gone: number, points: { x: number, y: number }[] }}
+     */
+    rollDiceAt(values, now, at, fishAt) {
+      const out = dice.roll(values, { x: offset + at.x, y: at.y }, now, { x: offset + fishAt.x, y: fishAt.y });
+      return { ...out, points: out.points.map((p) => ({ x: p.x - offset, y: p.y })) };
+    },
     /** Takes any dice away at once. */
     clearDice: dice.clear,
     /**

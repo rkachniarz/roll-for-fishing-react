@@ -159,7 +159,14 @@ test('Jump In lights up when a fish gets away, dives after it among others, and 
     assert.equal(pooled.length, 3, 'the others are from the pool');
     assert.equal(used.state.escaped[poolKey(s)].length, pool - 4, 'out of the pool while the dive lasts');
     let after = used.state;
-    for (let n = 0; n < dive.fish.length; n++) after = diveStrike(after, n).state;
+    for (let n = 0; n < dive.fish.length; n++) {
+      const struck = diveStrike(after, n);
+      // The event carries the fish itself, its d20 apart (13.7: the d20 had taken its place).
+      const told = /** @type {any} */ (struck.events.find((e) => e.type === 'dive-caught' || e.type === 'dive-escaped'));
+      assert.equal(told.fish.species, dive.fish[n].fish.species);
+      assert.equal(told.fishRoll, dive.fish[n].fishRoll);
+      after = struck.state;
+    }
     assert.equal(diveStrike(after, 0).state, after, 'struck once only');
     const caught = dive.fish.filter((/** @type {any} */ f) => f.caught).length;
     assert.equal(after.bucket.reduce((n, b) => n + b.count, 0), bucket + caught);

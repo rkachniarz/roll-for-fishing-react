@@ -266,8 +266,8 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
 
 Done: 9.1–9.4, 9.7.
 
-- [ ] **9.6** The dice's feel (D99): timing, where they land, the floating total; the open items on
-  `docs/REVIEW.md`. The ivory colour is settled.
+- [ ] **9.6** The dice's feel (D99): timing, where they land, the floating total. The ivory colour is settled, and
+  13.7 settled what waits for the dice, a natural 20's colours and the dive's dice (D202).
 - [ ] **9.5** Installable and offline: web app manifest and service worker (R9.8, D55).
 
 ## Phase 11: What the real species do
@@ -339,7 +339,7 @@ any call the agent makes that the owner didn't (D76).
   - **Where:** `src/strings.js` (`log.rift`), the event order in `src/engine/game.js` and `logEvents` in `src/main.js`.
   - **Done when:** a test or verify check sees the two lines in that order.
   *Built 2026-12-02 (history.md): the new line; the `rift` event already came straight after `caught`.*
-- [ ] **13.7** The dice (D202, refines D99, D128). Takes this batch's items off 9.6.
+- [x] **13.7** The dice (D202, refines D99, D128). Takes this batch's items off 9.6.
   - **What:** (a) **everything waits for the dice:** the bucket's count, the XP bar and anything else that changes at
     the strike (a level-up too) change when the dice land, as the log already does; (b) **a natural 20 is gold on
     the player's die** (`DICE_COLOURS.gold`, as the title's die, outlined to read on ivory) and **red on the
@@ -351,6 +351,7 @@ any call the agent makes that the owner didn't (D76).
     a natural 20 on both dice and of the dive's dice.
   - **Bug (the owner, 2026-12-02):** in the dive, tapping a fish to try for it shows square dice, not d20s. Fix
     with (c).
+  *Built 2026-12-02 (history.md): the HUD and panes held until the dice land, a gold and a red 20, the desk's d20s in the dive (they had always been page badges).*
 - [ ] **13.8** Reading windows (D202, refines D111): right-click to read.
   - **What:** an item with `page` text (the lorebook's pages, `content/items/lorebook-page-*.json`) opens a reading
     window on right-click, or a long press on a phone (as D163 equips), instead of showing its text in the tooltip.

@@ -1045,3 +1045,17 @@ sheet throws to try C6 on.
   `sayEventText`, so `?ph`'s ° marks carry over. A verify check opens the frog from the bench and finds its title,
   slide, "> Observe it closely", the next slide and "> Thank you, frog" in order, in a colour of their own
   (`dist/verify/event-log.png`, `event-log-light.png`); the event die's check finds "> Roll it" before the roll.
+- **13.7** The dice (2026-12-02, D202): (a) everything waits for the dice. While they roll, the HUD (the XP bar), the
+  action bar, the buff bar, the perk badge and the panes and bags draw `shown()`, the state from before the strike
+  (`heldState` in `src/main.js`), and draw the new one when the dice land, as the log does; `body[data-dice]` reads
+  "landed" from then until they go. (b) A natural 20 is gold on the player's die (`DICE_COLOURS.gold`, as the
+  title's) and red (`crit`) on the fish's, both outlined (`drawDie` in `src/scene/dice.js`). (c) The dive throws the
+  desk's d20s (`scene.rollDiceAt`): the player's to land under the fish struck at, the fish's over it, both totals
+  floating up as above water; the log line and the catch wait for them, and a second strike ends the first's show
+  (R7.6). The owner's bug, square dice in the dive: the dive never had the drawn dice. Since D128 (Phase 7) its dice
+  were page badges, a bordered box with the number (`.dive-die`, gone now), which 8.21's d6 didn't touch. Also fixed:
+  every dive strike threw before its log line, the save and the redraw, since `diveStrike`'s events had the fish's d20
+  (`fish`) overwrite the fish; the d20 is `fishRoll` now (a check in `test/abilities.test.js`). Verify: "everything
+  waits for the dice" (the bucket's count and the XP bar hold while they roll, then change) and "the dive's dice"
+  (`dist/verify/dive-dice.png`, `dive-dice-rolling.png`); the art sheet's new "The desk's dice" shows a natural 20 on
+  both, and its check finds the gold and the red (`dist/verify/dice-natural-20.png`).

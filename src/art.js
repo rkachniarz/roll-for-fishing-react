@@ -32,7 +32,8 @@ import { TRIALS } from './art-trials.js';
 import { SWIM_FRAMES, fishFrames, paint } from './scene/fish-art.js';
 import { content } from './generated/content.js';
 import { t } from './strings.js';
-import { createRng, deriveSeed } from './rng.js';
+import { createRng, deriveSeed, mulberry32 } from './rng.js';
+import { createDice } from './scene/dice.js';
 import { DEEP_BANDS, paintDeep } from './scene/deep.js';
 import { paintFace } from './scene/faces.js';
 import { CLOTHES, EYES, HAIR, PEOPLES, SKIN } from './engine/looks.js';
@@ -1048,6 +1049,53 @@ section(
       const backing = band === 'far' ? PALETTE.waterFar : band === 'mid' ? PALETTE.waterMid : PALETTE.waterNear;
       frames.forEach((rows, i) => spriteCard(sceneSprites, `wave-${band}-${i + 1}`, paintGrid(rows), backing));
     }
+  },
+);
+
+// ---------- The desk's dice (D99) ----------
+
+/**
+ * Dice landed as the game throws them, the player's below and the fish's above, enlarged in whole steps.
+ * @param {HTMLElement} parent @param {string} caption
+ * @param {{ value: number, kept: boolean, crit?: boolean, fish?: boolean }[]} values
+ */
+function diceCard(parent, caption, values) {
+  const W = 128;
+  const H = 128;
+  const dice = createDice(() => {}, mulberry32(seed));
+  dice.setSize(W, H);
+  const now = performance.now();
+  // Long since thrown: still, on the numbers given.
+  dice.roll(values, { x: W / 2, y: 96 }, now - 1e5, { x: W / 2, y: 32 }, { stay: true });
+  dice.update(now);
+  const zoom = 3;
+  const big = /** @type {HTMLCanvasElement} */ (el('canvas', { width: String(W * zoom), height: String(H * zoom) }));
+  const ctx = /** @type {CanvasRenderingContext2D} */ (big.getContext('2d'));
+  ctx.fillStyle = PALETTE.waterMid;
+  ctx.fillRect(0, 0, big.width, big.height);
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(dice.canvas(), 0, 0, W * zoom, H * zoom);
+  parent.append(el('figure', { class: 'dice' }, [big, el('figcaption', {}, [caption])]));
+}
+
+section(
+  "The desk's dice",
+  "Landed, three times their size: the player's d20 below and the fish's above, as in the game and the dive (D202). A natural 20 is gold on the player's die and red on the fish's.",
+  (body) => {
+    const row = el('div', { class: 'row' });
+    body.append(row);
+    diceCard(row, 'A natural 20 on both', [
+      { value: 20, kept: true, crit: true },
+      { value: 20, kept: true, crit: true, fish: true },
+    ]);
+    diceCard(row, 'Plain rolls', [
+      { value: 13, kept: true },
+      { value: 7, kept: true, fish: true },
+    ]);
+    diceCard(row, 'Advantage: a 20 kept, a 4 that did not count', [
+      { value: 4, kept: false },
+      { value: 20, kept: true, crit: true },
+    ]);
   },
 );
 

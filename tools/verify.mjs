@@ -477,6 +477,68 @@ await check("the fish's dice, once its roll shows (6.8)", PHONE, '?dev&seed=1&wa
   report("the fish's dice: its total floats over its die", needed !== undefined && floated.includes(needed), `${floated} vs ${detail}`);
 });
 
+await check('everything waits for the dice (D202)', DESKTOP, '?dev&seed=1&wait=600', async (page) => {
+  await openBench(page);
+  // A catch for sure: every roll lands it.
+  for (const [name, value] of [['fishFind', '100'], ['naturalCatch', '1'], ['fishingSkill', '99']]) {
+    await page.fill(`#dev-${name}`, value);
+    await page.press(`#dev-${name}`, 'Enter');
+  }
+  await page.click('#bucket');
+  const count = () => page.textContent('#paneBody .muted');
+  const xp = () => page.evaluate(() => /** @type {HTMLElement} */ (document.getElementById('xpFill')).style.width);
+  const before = { count: await count(), xp: await xp() };
+  // The pane covers the scene's left: the water at its right.
+  const box = await page.locator('#scene').boundingBox();
+  const water = () => page.mouse.click(box.x + box.width - 60, box.y + box.height * 0.6);
+  await water();
+  await page.waitForSelector('body[data-phase="bite"]', { timeout: 3000 });
+  await water();
+  await page.waitForSelector('body[data-phase="done"]', { timeout: 2000 });
+  const rolling = { dice: await page.getAttribute('body', 'data-dice'), count: await count(), xp: await xp() };
+  report('waits for the dice: the bucket and the XP bar hold while they roll', rolling.dice === '' && rolling.count === before.count && rolling.xp === before.xp, JSON.stringify({ before, rolling }));
+  await page.waitForSelector('body:not([data-dice])', { timeout: 3000 });
+  const after = { count: await count(), xp: await xp() };
+  report('waits for the dice: then they change', /You caught/.test(await logText(page)) && after.count !== before.count && after.xp !== before.xp, JSON.stringify({ before, after }));
+});
+
+await check("the dive's dice (D202)", PHONE, '?dev&seed=1&wait=600', async (page, tap) => {
+  await warriorAtLevel3(page);
+  await openBench(page);
+  for (const [name, value] of [['fishFind', '100'], ['fishDifficulty', '99']]) {
+    await page.fill(`#dev-${name}`, value);
+    await page.press(`#dev-${name}`, 'Enter');
+  }
+  await closePane(page);
+  for (let i = 0; i < 6; i++) {
+    await tap();
+    await page.waitForSelector('body[data-phase="bite"]', { timeout: 3000 });
+    await tap();
+    await page.waitForSelector('body[data-phase="done"]', { timeout: 2000 });
+    await page.waitForSelector('body:not([data-dice])', { timeout: 3000 });
+    if (/got away/.test(await logText(page))) break;
+    await page.waitForTimeout(600);
+  }
+  await page.keyboard.press('1');
+  await page.waitForSelector('body[data-dive-fish]', { timeout: 2000 });
+  const fish = JSON.parse((await page.getAttribute('body', 'data-dive-fish')) ?? '[]').filter(Boolean);
+  // The fish swims on: tapped where it is now.
+  const at = fish[0];
+  await page.touchscreen.tap(at.x, at.y);
+  await page.waitForSelector('body[data-dice]', { timeout: 1000 });
+  report("the dive's dice: thrown over the scene, not squares on the page", (await page.locator('.dive-die').count()) === 0);
+  report("the dive's dice: the log waits for them to land", !/Underwater:/.test(await logText(page)));
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: 'dist/verify/dive-dice-rolling.png' });
+  await page.waitForSelector('body[data-dice="landed"]', { timeout: 2000 });
+  await page.waitForTimeout(100);
+  await page.screenshot({ path: 'dist/verify/dive-dice.png' });
+  const log = await logText(page);
+  const line = /Underwater: d20 \d+, (\d+) against (\d+)/.exec(log);
+  const floated = await page.locator('.floater').allTextContents();
+  report("the dive's dice: then the log, and both totals float", line !== null && floated.includes(line[1]) && floated.includes(line[2]), `${floated} | ${log.slice(-120)}`);
+});
+
 await check('perks: a badge, then a choice in the character pane', PHONE, '?dev&seed=1', async (page) => {
   await openBench(page);
   await page.selectOption('#dev-class', 'fish-fighter');
@@ -2024,6 +2086,19 @@ if (!ONLY || 'art sheet'.includes(ONLY)) {
       sprites: document.querySelectorAll('figure.sprite').length,
     }));
     report('art sheet: scenes and sprites drawn', counts.scenes > 0 && counts.sprites > 0, `${counts.scenes} scenes, ${counts.sprites} sprites`);
+    // A natural 20 on both dice (D202): gold on the player's, red on the fish's.
+    const inks = await page.evaluate(() => {
+      const canvas = /** @type {HTMLCanvasElement} */ (document.querySelector('figure.dice canvas'));
+      const data = /** @type {CanvasRenderingContext2D} */ (canvas.getContext('2d')).getImageData(0, 0, canvas.width, canvas.height).data;
+      let gold = 0, red = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        if (data[i] === 0xff && data[i + 1] === 0xd3 && data[i + 2] === 0x6b) gold++;
+        if (data[i] === 0xc4 && data[i + 1] === 0x24 && data[i + 2] === 0x1b) red++;
+      }
+      return { gold, red };
+    });
+    report("art sheet: a natural 20 is gold on the player's die and red on the fish's", inks.gold > 0 && inks.red > 0, JSON.stringify(inks));
+    await page.locator('figure.dice').first().screenshot({ path: 'dist/verify/dice-natural-20.png' });
     await page.waitForTimeout(500);
     await page.screenshot({ path: 'dist/verify/art.png', fullPage: true });
     // Save as PNG gives the owner the scene at its real size, to draw over.

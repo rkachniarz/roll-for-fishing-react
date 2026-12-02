@@ -1911,8 +1911,7 @@ button.perk[aria-pressed='true'] {
   color: var(--good);
 }
 
-/* The dive (R20.3): the breath left, and each struck fish's dice, the
-   player's over it in ivory, the fish's under it in deep-water teal (6.8). */
+/* The dive (R20.3): the breath left. A struck fish's dice are the desk's (D99, D202), drawn in the scene. */
 .dive-timer {
   position: absolute;
   top: 6px;
@@ -1930,38 +1929,6 @@ button.perk[aria-pressed='true'] {
 
 .dive-timer[hidden] {
   display: none;
-}
-
-.dive-die {
-  position: absolute;
-  z-index: 3;
-  transform: translate(-50%, -50%);
-  min-width: 2.2em;
-  padding: 1px 4px;
-  font-weight: 700;
-  line-height: 1.2;
-  text-align: center;
-  border: 2px solid;
-  border-radius: 3px;
-  pointer-events: none;
-}
-
-.dive-die.player {
-  color: #2a2418;
-  background: #f3ead2;
-}
-
-.dive-die.fish {
-  color: #f3ead2;
-  background: #31899f;
-}
-
-.dive-die.caught {
-  border-color: #4fd04f;
-}
-
-.dive-die.missed {
-  border-color: #ff5a5a;
 }
 
 /* The adjustable line's depth (D148): a small window over the scene, the line drawn from the float down with its

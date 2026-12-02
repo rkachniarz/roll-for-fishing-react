@@ -27,6 +27,20 @@ Items with no note are left alone.
 
 Newest first.
 
+## The dice: to look at in the game
+
+Claude's calls in 13.7 (D202). Delete a line once it looks right, or say what's off.
+
+- **The dive's dice land where the fish was struck** and stay there while it swims on, rather than following it; a
+  second strike clears the first's dice at once (`dist/verify/dive-dice.png`). Fine?
+- **The dive's dice no longer say caught or missed** (the old badges' green and red borders): both totals float up as
+  above water, and the log says. Grey the losing die instead?
+- **With "Show dice" off, the dive shows no dice,** only the log line. Fine?
+- **A natural 20's red on the fish's teal die is outlined dark,** as the gold is (`dist/verify/dice-natural-20.png`,
+  the art sheet's "The desk's dice"). Does it read?
+- **What waits for the dice:** the bucket and the XP bar, and also the action bar (Jump In lights as they land), the
+  buff bar, the perk badge, the bags and the HUD's time and weather; the sky in the scene moves at once. Fine?
+
 ## Weather and sky: to look at with your own eyes
 
 Claude tuned these by eye or by guess, and no one has checked them in the game. Delete a line once it looks right,

@@ -18,7 +18,7 @@ import { FACES, NUMBERS, NORMALS, VERTS, apply, multiply, restPose, rotation } f
 import * as D6 from './d6.js';
 
 /** The die's corners lie on a circle this many pixels across, less one. */
-const RADIUS = 17;
+export const RADIUS = 17;
 /**
  * A d6's corners: a face 22 pixels across, about 0.8 of a d20 as on a real
  * table (SuperRollies' size), and room for three 3-pixel pips with gaps.
@@ -44,9 +44,9 @@ export const DICE_COLOURS = {
   dark: '#8f7146',
   outline: '#2a1a10',
   ink: '#2a1a10',
-  /** A natural 20's number. */
+  /** A natural 20's number on the fish's die (D202); the player's is `gold`. */
   crit: '#c4241b',
-  /** The title's die (D134): its 20 in the logo's gold, outlined so it reads on the pale face. */
+  /** The title's die (D134), and a natural 20 on the player's (D202): in the logo's gold, outlined so it reads on the pale face. */
   gold: '#ffd36b',
   /** The fish's dice (6.8): its own colour, a deep-water teal, with pale numbers. */
   fishLight: '#5fb3c4',
@@ -95,7 +95,7 @@ const LIGHT = (() => {
  * @property {'d20' | 'd6'} shape  Which die (8.21): the d20 everywhere, the d6 for an event's roll.
  * @property {number} value   The number it lands on.
  * @property {boolean} kept   False for a die that didn't count.
- * @property {boolean} crit   Its number in red: a natural 20.
+ * @property {boolean} crit   A natural 20 (D202): its number gold on the player's die, red on the fish's, once it lands.
  * @property {boolean} fish   The fish's die (6.8): teal, thrown from the top right.
  * @property {boolean} gold   The title's die (D134): its number in gold, outlined.
  * @property {string | null} landInk  Its number's colour once every die is still, outlined (the event die, 8.19).
@@ -291,8 +291,10 @@ export function createDice(addTo, rand) {
       dim ? [C.dimLight, C.dimMid, C.dimShade, C.dimDark] : fish ? [C.fishLight, C.fishMid, C.fishShade, C.fishDark] : [C.light, C.mid, C.shade, C.dark]
     ).map(rgb);
     const outline = rgb(C.outline);
-    const ink = rgb(dim ? C.dimInk : p.die.landInk && landed ? p.die.landInk : p.die.crit && landed ? C.crit : p.die.gold ? C.gold : fish ? C.fishInk : C.ink);
-    const outlined = p.die.gold || Boolean(p.die.landInk && landed);
+    // A natural 20 (D202): gold on the player's die, as the title's, and red on the fish's; outlined, so each reads on its face.
+    const critInk = !dim && p.die.crit && landed ? (fish ? C.crit : C.gold) : null;
+    const ink = rgb(dim ? C.dimInk : p.die.landInk && landed ? p.die.landInk : critInk ?? (p.die.gold ? C.gold : fish ? C.fishInk : C.ink));
+    const outlined = !dim && (p.die.gold || Boolean(p.die.landInk && landed) || critInk !== null);
     const cx = p.x, cy = p.y - p.h;
     const shape = SHAPES[p.die.shape];
     const R = shape.radius;
