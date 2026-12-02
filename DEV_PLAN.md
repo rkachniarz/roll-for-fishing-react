@@ -352,7 +352,7 @@ any call the agent makes that the owner didn't (D76).
   - **Bug (the owner, 2026-12-02):** in the dive, tapping a fish to try for it shows square dice, not d20s. Fix
     with (c).
   *Built 2026-12-02 (history.md): the HUD and panes held until the dice land, a gold and a red 20, the desk's d20s in the dive (they had always been page badges).*
-- [ ] **13.8** Reading windows (D202, refines D111): right-click to read.
+- [x] **13.8** Reading windows (D202, refines D111): right-click to read.
   - **What:** an item with `page` text (the lorebook's pages, `content/items/lorebook-page-*.json`) opens a reading
     window on right-click, or a long press on a phone (as D163 equips), instead of showing its text in the tooltip.
     Copy WoW's book frame (D29): a parchment page, the item's name as the title, a close button, page turns once a
@@ -361,6 +361,7 @@ any call the agent makes that the owner didn't (D76).
   - **Where:** the bags and their tooltips (`src/ui/`), `src/main.js`, `styles.css`, `src/strings.js`.
   - **Done when:** verify opens a page from the bags by right-click and by a long press on the phone viewport,
     screenshots in both themes; the tooltip no longer holds the text.
+  *Built 2026-12-02 (history.md): `src/ui/book.js`, pages cut by measuring; a placeholder look under the new CR-20.*
 - [ ] **13.9** A list of knobs (D202): `knobs.md` in `docs/`, generated.
   - **What:** `npm run knobs` (a new `knobs.mjs` in `tools/`) writes every tunable number with its value, what it does (one line)
     and where it lives: every key of `content/rules/*.json` (descriptions from their schema, or a line added there)
@@ -697,6 +698,10 @@ placeholder, it's added here.
   templates follow it. The placeholders' eyes come out a little different at each
   size, and a pupil can vanish at 32, because their shapes are sampled pixel by pixel (the owner noticed,
   2026-11-25); the drawn eyes must keep a one-pixel pupil at 64 and at 32, which means each size drawn by hand.
+- [ ] **CR-20** The UI's art (`docs/ui.md`): the frames, buttons and window edges, which are all flat CSS today, with no
+  drawing planned until the owner answers ui.md's question 2. *Placeholders:* the reading window (13.8, D202;
+  `#book` in `index.html`, `.book` in `styles.css`), WoW's book frame as a flat parchment page (`#ead9ae`, a
+  `#a8875a` edge) in the dialogs' plain frame, with text buttons for Prev and Next where WoW has arrows.
   *8.13's placeholders, all in
   `src/scene/faces.js` unless named: every head, ear, eye, brow, nose, mouth, beard, tusk, hair, hat and hood shape
   (plain ellipses, boxes and triangles); the shoulders and neck; the skin, hair, eye and clothes palettes

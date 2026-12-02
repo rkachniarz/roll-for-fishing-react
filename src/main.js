@@ -69,6 +69,7 @@ import { createLog } from './ui/log.js';
 import { bagTab, fishName, hoursText, link, logFishName, rarityColour, showStatusWhen, showTasteWhen, weightText } from './ui/links.js';
 import { fishWeight } from './engine/fish.js';
 import { createMap } from './ui/map.js';
+import { createBook } from './ui/book.js';
 import { bagPane, bucketPane, journalPane, menuPane, playerPane, settingsPane, shopPane, slotFlyout } from './ui/panels.js';
 import { floatText } from './ui/floater.js';
 import { createChatterLayer } from './ui/chatter.js';
@@ -1625,13 +1626,25 @@ setupDrag({
   },
 });
 
+/** The reading window (13.8, D202): a page from the bags, WoW's book frame. */
+const book = createBook(/** @type {HTMLDialogElement} */ ($('book')));
+
 /**
  * A right-click, or a long press on a phone (drag.js, D163): a bag item into
- * its slot, an equipped item back to the bags, as WoW's.
+ * its slot, an equipped item back to the bags, a page read, as WoW's.
  * @param {string} from  The slot's data-drag: "bag:3" / "equip:rod".
  */
 function quickMove(from) {
   if (!state) return;
+  const spotFrom = parseSpot(from);
+  const reading = spotFrom.kind === 'bag' && spotFrom.index !== null ? state.bags[spotFrom.index]?.id : null;
+  // A page is read (13.8, D202), even with the line out: reading changes nothing.
+  if (reading && content.items[reading]?.page) {
+    hideTip();
+    const item = content.items[reading];
+    book.open(t(item.name), rarityColour(item.rarity), t(item.page));
+    return;
+  }
   if (lineOut()) {
     showError($('errors'), t('error.busy'));
     return;

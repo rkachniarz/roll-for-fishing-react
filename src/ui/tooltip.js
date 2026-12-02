@@ -15,7 +15,7 @@ import { paintIcon } from '../scene/icons.js';
  * @property {string} title
  * @property {string} [colour]  The title's colour; plain text if missing.
  * @property {string} [icon]  An icon to show beside the words, twice its size in a slot (D119).
- * @property {{ text: string, tone?: 'flavor' | 'good' | 'bad' | 'page' | 'hint' }[]} lines
+ * @property {{ text: string, tone?: 'flavor' | 'good' | 'bad' | 'hint' }[]} lines
  */
 
 /** @type {HTMLElement | null} */

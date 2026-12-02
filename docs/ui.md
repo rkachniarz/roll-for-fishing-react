@@ -93,6 +93,7 @@ in `styles.css`, not variables:
 | The XP bar's fill | `#8f4fd6` | A purple, after WoW's XP bar. Not a theme colour, though the bar's frame is. |
 | The event die (8.19) | ivory face, gold `#b8860b` made, red `#c4241b` missed | The desk's dice (`DICE_COLOURS` in `src/scene/dice.js`). A placeholder look (CR-9). |
 | The map (D161) | ink `#4a3121`, red `#8a2a1c` | Printed on the owner's paper, which doesn't change. |
+| The reading window's page (13.8) | parchment `#ead9ae`, ink `#3b2a18`, edge `#a8875a` | The thing being read, like the map's paper. A placeholder look (CR-20). |
 | A slot dragged over | white ring | Was picked for dark only (see "What doesn't agree"). |
 
 Overlays darken what is behind a window: black at 60% behind a dialog, 55% behind the map, 15% behind the title
@@ -192,8 +193,8 @@ gets a white ring, a slot it may go to an `--accent` ring.
   that moves first is a scroll; only a mouse drags (D83). A long press never selects text (`user-select: none`,
   `-webkit-touch-callout: none` on slots and actions).
 - **Say how:** an item that can be equipped or used ends its tooltip with how, in `--muted` italics, by the pointer
-  last used: "Right-click to equip" / "Long press to equip" (D163), "Click to equip" / "Tap again to equip" in the
-  flyout (D164).
+  last used: "Right-click to equip" / "Long press to equip" (D163), "Right-click to read" / "Long press to read"
+  (13.8, D202), "Click to equip" / "Tap again to equip" in the flyout (D164).
 - **Two taps on touch where a mouse has hover:** the map's spots and the flyout's items take a first tap to show
   what it is and a second to do it (D161, D164).
 - **Taps on the UI never reach the water** (D71); the scene has `touch-action: none` so a tap on it is a strike.
@@ -223,7 +224,7 @@ gets a white ring, a slot it may go to an `--accent` ring.
 | The gossip and quest windows | Events: a title beside a round portrait, text, choices in gold | D84, D123, D142 |
 | Right-click menus | A fish's options in the bucket (`src/ui/menu.js`) | R21.1 |
 | Character creation | One row per face part, arrows either side | D188, D189 |
-| The book frame | Readable items in a window of their own (planned, 13.8) | D202 |
+| The book frame | A readable item opens in a window of its own on right-click or a long press: its name as the title, a parchment page, Prev and Next once the text is longer than a page (`src/ui/book.js`, 13.8) | D202, D111 |
 
 **From elsewhere:** the dice thrown across the scene as on a table (D99); an event's lines in the log in a colour of
 their own, as Baldur's Gate's dialogue (D202); the map on the owner's own paper (D161).
@@ -246,7 +247,8 @@ their own, as Baldur's Gate's dialogue (D202); the map on the owner's own paper 
 - Anything with an effect says it in green or red from the effect itself (`src/ui/effects.js`, R8.6); anything that
   can be used says how in its tooltip (D163).
 - A placeholder look is fine (flat colours, initials for icons), but list it under the creative task that will
-  replace it, as the event die's is under CR-9 and the ability icons under CR-8.
+  replace it, as the event die's is under CR-9, the ability icons under CR-8 and the reading window under CR-20,
+  the UI's art.
 - Words go in `src/strings.js`; the owner's changes there stand (D85).
 
 ## What doesn't agree today
@@ -270,9 +272,9 @@ Found while writing this; each is a question below.
 7. **The event die's number (22 px) and its sparkles (18 px) ignore `--type`**, against the stylesheet's own rule;
    they don't grow on a wide screen or with the font.
 8. **The white ring on a slot dragged over** barely shows on the light theme's cream tiles.
-9. **No creative task for the UI's art.** 13.8 asks for the reading window's placeholder to be listed "under the
-   creative task for UI art", and there is none: the frames, buttons and windows are flat CSS with no plan to draw
-   them.
+9. **No plan for the UI's art.** 13.8 asked for the reading window's placeholder to be listed "under the creative
+   task for UI art", and there was none; CR-20 now holds it, but the frames, buttons and windows are flat CSS with
+   no drawing planned until question 2 is answered.
 10. **Keyboard focus** shows only the browser's default ring, except on the map.
 
 ## Questions for the owner
@@ -284,8 +286,8 @@ Each has Claude's recommendation first. Answer under each, as in `docs/town-ques
      *Recommended.*
    - b) A record of what is built, updated as things change.
 2. **Should the frames and windows become pixel art?** (D71's wording, and the missing creative task.)
-   - a) Yes, later: add a creative task for UI art (frames, buttons, the window edges, the book page) drawn at the
-     scene's whole-number scale as D71 meant; flat colours until then. *Recommended.*
+   - a) Yes, later: CR-20, the creative task for UI art (frames, buttons, the window edges, the book page), drawn at
+     the scene's whole-number scale as D71 meant; flat colours until then. *Recommended.*
    - b) No: the page stays crisp CSS, and D71 is changed to say only the pictures are pixel art.
    - c) Only some: the HUD's frame and buttons drawn, windows stay CSS.
 3. **One look for windows?**

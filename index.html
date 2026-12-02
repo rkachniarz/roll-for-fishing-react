@@ -116,6 +116,20 @@
   <div class="event-choices" id="eventChoices"></div>
 </dialog>
 
+<!-- The reading window (13.8, D202): WoW's book frame, filled by src/ui/book.js. -->
+<dialog class="create book" id="book" aria-labelledby="bookTitle">
+  <div class="create-head">
+    <h2 id="bookTitle"></h2>
+    <button type="button" class="pane-close" id="bookClose">×</button>
+  </div>
+  <div class="book-page" id="bookPage"></div>
+  <div class="book-foot" id="bookFoot" hidden>
+    <button type="button" id="bookPrev"></button>
+    <span id="bookNumber"></span>
+    <button type="button" id="bookNext"></button>
+  </div>
+</dialog>
+
 <dialog class="create" id="create">
   <form method="dialog" id="createForm">
     <!-- The face shows over both pages; the second page picks it part by part, as WoW's creation does (8.13, D29).

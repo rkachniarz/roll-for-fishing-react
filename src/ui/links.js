@@ -114,8 +114,7 @@ export function tipFor(thing) {
   if (item.bobber) lines.push({ text: t('effect.cosmetic') });
   if (item.set) lines.push({ text: t('tip.set', { set: t(content.sets[item.set].name) }) });
   if (item.flavor) lines.push({ text: `"${t(item.flavor)}"`, tone: 'flavor' });
-  // A page that can be read (8.7).
-  if (item.page) lines.push({ text: t(item.page), tone: 'page' });
+  // A page that can be read (8.7) opens in the reading window, not here (13.8, D202; src/ui/book.js).
   // A potion (R18.8): what it gives when used.
   const buff = item.use ? content.buffs?.[item.use.buff] : null;
   if (buff) lines.push({ text: t('tip.use', { buff: t(buff.name), effects: effectsText(buff.effects), duration: durationText(buff.duration) }), tone: 'good' });
@@ -175,14 +174,14 @@ export function slot(thing, count = 1, hint) {
 }
 
 /**
- * An item in the bags (D163): its slot, its tooltip ending with how to equip
- * or use it, a long press or a right-click by what the player last used.
+ * An item in the bags (D163): its slot, its tooltip ending with how to equip,
+ * use or read it (13.8), a long press or a right-click by what the player last used.
  * @param {string} id
  * @param {number} count
  */
 export function bagSlot(id, count) {
   const item = content.items[id];
-  const how = item.use ? 'use' : item.slot ? 'equip' : null;
+  const how = item.use ? 'use' : item.slot ? 'equip' : item.page ? 'read' : null;
   const base = tipFor({ kind: 'item', id });
   if (!how) return slotButton({ kind: 'item', id }, count, base);
   const hint = () => ({ ...base, lines: [...base.lines, { text: t(`tip.${how}${usingTouch() ? 'Touch' : 'Mouse'}`), tone: /** @type {const} */ ('hint') }] });

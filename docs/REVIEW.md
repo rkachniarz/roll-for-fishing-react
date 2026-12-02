@@ -27,6 +27,17 @@ Items with no note are left alone.
 
 Newest first.
 
+## The reading window: to look at in the game
+
+Claude's calls in 13.8 (D202). Delete a line once it looks right, or say what's off.
+
+- **A page can be read with the line out,** as WoW lets you read while fishing; equipping still can't. Fine?
+- **The page is parchment in both themes** (`dist/verify/read-dark.png`, `read-light.png`), its text a size up from
+  the tooltips' (17 px), and the title in the item's rarity colour. Does it read?
+- **The page turns are text buttons,** "Prev" and "Next" either side of "Page 2", where WoW has arrows
+  (`dist/verify/read-pages.png`). Fine until CR-20 draws them?
+- **A click outside the window closes it,** as do × and Escape. Fine?
+
 ## The dice: to look at in the game
 
 Claude's calls in 13.7 (D202). Delete a line once it looks right, or say what's off.

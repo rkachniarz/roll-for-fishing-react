@@ -776,6 +776,60 @@ body {
   }
 }
 
+/* ---------- The reading window: WoW's book frame (13.8, D202) ---------- */
+
+/* A placeholder look of flat colours (CR-20). The page is parchment in both themes, as the map's paper is: it is
+   the thing being read, not the page's furniture. Its height is fixed, so a long text turns pages (src/ui/book.js). */
+.book {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.book[open] {
+  display: flex;
+}
+
+.book h2 {
+  overflow-wrap: anywhere;
+}
+
+.book-page {
+  height: min(calc(260px * var(--type)), calc(100dvh - 2 * var(--gutter) - 180px));
+  overflow: hidden;
+  padding: 14px 16px;
+  color: #3b2a18;
+  background: #ead9ae;
+  border: 2px solid #a8875a;
+  border-radius: 3px;
+  font-size: calc(17px * var(--type));
+  line-height: 1.4;
+}
+
+.book-page p {
+  margin: 0 0 10px;
+}
+
+.book-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.book-foot[hidden] {
+  display: none;
+}
+
+.book-foot span {
+  color: var(--muted);
+}
+
+.create .book-foot button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
 /* Long item names mustn't push the bench wider than a phone. */
 .dev select {
   max-width: 100%;
@@ -1333,14 +1387,6 @@ body.is-dragging {
 
 .tip-flavor {
   color: var(--accent);
-}
-
-/* A page that can be read (8.7): set apart from the item's lines, in the plain text colour. */
-.tip-page {
-  margin-top: 6px;
-  padding-top: 6px;
-  border-top: 1px solid var(--panel-edge);
-  color: var(--text);
 }
 
 .tip-good {

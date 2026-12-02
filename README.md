@@ -128,6 +128,7 @@ and the art sheet at `/art.html` there.
 | `src/ui/log.js` | The log under the scene |
 | `src/ui/links.js` | Names of fish and items, links to them in rarity colours, bag tabs |
 | `src/ui/tooltip.js` | The one tooltip, for links and slots |
+| `src/ui/book.js` | The reading window, WoW's book frame: a readable item's text, in pages (13.8) |
 | `src/ui/drag.js` | Dragging items between the bag and the slots, by mouse and long-press |
 | `src/ui/menu.js` | A fish's options on right-click or long-press (R21.1) |
 | `src/audio.js` | Sound: placeholder sounds made with the Web Audio API, and the volume (9.2) |

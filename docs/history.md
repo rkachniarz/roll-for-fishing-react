@@ -1086,3 +1086,15 @@ sheet throws to try C6 on.
   (D71's pixel-art panels aren't built, two window looks, the buff's own tooltip, tap targets under 44 px, three
   bolds, the event die's sizes ignoring `--type`, no creative task for UI art among them) and ends with eight
   questions for the owner. No code changed; `tools/areas.mjs` reads its sections into the area index.
+- **13.8** Reading windows (2026-12-02, D202, refines D111): a readable item (the lorebook's pages) opens WoW's book
+  frame on a right-click, or a long press on a phone, through the same quick move as equipping (`quickMove` in
+  `src/main.js`); reading is allowed with the line out, since it changes nothing. `src/ui/book.js` shows the item's
+  name as the title, in its rarity colour, a parchment page of fixed height, a close button (Escape and a click
+  outside close it too), and Prev, "Page N" and Next once the text runs past a page. Pages are cut by measuring the
+  words in the open window, again on a resize, so a bigger font or a narrower phone just gives more pages. The
+  tooltip lost the page's text and its `page` tone, and ends with "Right-click to read" / "Long press to read" by
+  the pointer last used (D163). The look is a placeholder, listed under a new creative task, CR-20, the UI's art.
+  Verify: "reading" right-clicks each page on the desktop and long-presses on the phone, both themes
+  (`dist/verify/read-dark.png`, `read-light.png`, `read-phone-dark.png`, `read-phone-light.png`), and turns the pages
+  of a text made long by a changed content file served to the page: ten pages on the desktop, no word lost
+  (`read-pages.png`).

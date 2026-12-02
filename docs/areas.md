@@ -709,6 +709,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - `src/main.js`: The event dialog ignores clicks for 400 ms after it opens (`openedAt`), so the Space press or tap that ended the cast can't pick a choice.
 - `src/main.js`: A tap or left click on a paper-doll slot opens its list (D164), WoW's flyout, and relies on the click after a long press or right-click being swallowed (`src/ui/drag.js`): one that fired a click would open the list too.
 - `src/ui/actionbar.js`: The bar takes statuses that aren't perks (D148): the adjustable line's depth button brings its own `label` and `tip`; `useFromBar` sends `line-depth` to its window.
+- `src/ui/book.js`: The text is cut into pages by measuring it in the open window (`paginate`), so the page must be shown before it is cut, and is cut again when the screen changes size. Nothing about a page's length is written down: a longer text, a bigger font or a narrower phone just gives more pages.
 - `src/ui/drag.js`: A long press or a right-click must fire no click: the click after it is swallowed, and the paper doll's slot list (D164) relies on it.
 - `src/ui/links.js`: A fish's tooltip can't see the game, so `src/main.js` tells this file when to show a taste (`showTasteWhen`, D138); the journal reads the state itself.
 - `src/ui/map.js`: A spot without `map` (a town's, for the whole town) can't be gone to from the map; a test wants every spot placed.
@@ -760,6 +761,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D101 Fish and spots from the owner's spawn table; fish prefer a time, a weather, a season and a bait _(refined by D102 and D103)_
 - D106 The last level 3 and 5 perks _(refined by D202)_
 - D107 The number a fish needed shows from level 1
+- D111 Item sets and readable pages _(refined by D202 and D203)_
 - D112 Junk and stuff
 - D114 Champions: class fish _(refined by D203)_
 - D115 The pond trial is the reedy shore's scene, as a trial _(refined by D116 and D117)_

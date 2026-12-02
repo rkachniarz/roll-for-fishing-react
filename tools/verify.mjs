@@ -1852,6 +1852,138 @@ await check('equipment by touch: a long press equips (D163)', PHONE, '?dev&seed=
   await page.screenshot({ path: 'dist/verify/tooltip-effects.png' });
 });
 
+// ---------- Reading windows, WoW's book frame (13.8, D202) ----------
+
+/** The three lorebook pages' names, in the bags' order. */
+const PAGES = ['A sodden page (1 of 3)', 'A sodden page (2 of 3)', 'A sodden page (3 of 3)'];
+/**
+ * The saved game with the three lorebook pages in its bags, loaded again; the
+ * third page's text made long enough to turn pages, by serving a changed
+ * content file (the real pages each fit on one).
+ */
+const withPages = async (page) => {
+  await page.route('**/src/generated/content.js', async (route) => {
+    const body = await (await route.fetch()).text();
+    const filler = "The scribe's hand runs on, line after line, about the valley and its elves. ".repeat(30);
+    await route.fulfill({ body: body.replace('A hundred years later the dragons came back', `${filler}\\n\\n${filler}\\n\\nA hundred years later the dragons came back`), contentType: 'text/javascript' });
+  });
+  await page.evaluate(() => {
+    const save = JSON.parse(localStorage.getItem('roll-for-fishing:save:1') ?? '{}');
+    save.bags = [...save.bags, { id: 'lorebook-page-1', count: 1 }, { id: 'lorebook-page-2', count: 1 }, { id: 'lorebook-page-3', count: 1 }];
+    localStorage.setItem('roll-for-fishing:save:1', JSON.stringify(save));
+  });
+  await page.reload();
+  await loadFrom(page, 1);
+  await page.waitForSelector('body[data-phase="idle"]', { timeout: 15000 });
+  if (await page.isVisible('#event[open]')) {
+    await page.waitForTimeout(450);
+    await page.click('#eventChoices button:last-child');
+    await page.waitForFunction(() => !document.querySelector('#event[open]'), null, { timeout: 2000 });
+  }
+  await closePane(page);
+  await page.click('#bag');
+  await page.click('#tab-stuff');
+};
+/** The open page's paragraphs, a space between. */
+const bookText = (page) => page.$$eval('#bookPage p', (ps) => ps.map((p) => p.textContent).join(' '));
+
+await check('reading: a page from the bags by right-click, in its own window (13.8)', DESKTOP, '?dev&seed=1', async (page) => {
+  await withPages(page);
+  // The tooltip no longer holds the text, and says how to read it.
+  await page.hover(bagSlot(PAGES[0]));
+  const tip = (await page.textContent('.tip')) ?? '';
+  report('reading: the tooltip holds no page text', tip.startsWith(PAGES[0]) && !tip.includes('Long ago'), tip);
+  const hint = await page.locator('.tip .tip-hint').allTextContents();
+  report('reading: the tooltip says "Right-click to read"', hint.join() === 'Right-click to read', hint.join());
+  await page.screenshot({ path: 'dist/verify/read-hint-desktop.png' });
+
+  await page.click(bagSlot(PAGES[0]), { button: 'right' });
+  await page.waitForSelector('#book[open]', { timeout: 2000 });
+  report('reading: a right-click opens the window', true);
+  report('reading: the item\'s name as its title', (await page.textContent('#bookTitle')) === PAGES[0], (await page.textContent('#bookTitle')) ?? '');
+  report('reading: the page\'s text on it', (await bookText(page)).startsWith('Long ago, before the lake'), await bookText(page));
+  report('reading: one page, no page turns', !(await page.isVisible('#bookFoot')));
+  report('reading: no tooltip left over it', !(await page.isVisible('.tip')));
+  report('reading: the item stays in the bags', (await page.locator(bagSlot(PAGES[0])).count()) === 1);
+  await page.screenshot({ path: 'dist/verify/read-dark.png' });
+  await page.click('#bookClose');
+  report('reading: the close button closes it', !(await page.isVisible('#book')));
+
+  // The light theme: the page stays parchment, the window follows the theme.
+  await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'light'));
+  await page.click(bagSlot(PAGES[1]), { button: 'right' });
+  await page.waitForSelector('#book[open]', { timeout: 2000 });
+  report('reading: the second page', (await bookText(page)).startsWith('The treasures drew dragons'), await bookText(page));
+  await page.screenshot({ path: 'dist/verify/read-light.png' });
+  await page.keyboard.press('Escape');
+  report('reading: Escape closes it', !(await page.isVisible('#book')));
+  await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'));
+
+  // A text longer than a page turns pages, as WoW's book does.
+  await page.click(bagSlot(PAGES[2]), { button: 'right' });
+  await page.waitForSelector('#book[open]', { timeout: 2000 });
+  report('reading: a long text has page turns', await page.isVisible('#bookFoot'));
+  report('reading: it opens on page 1', (await page.textContent('#bookNumber')) === 'Page 1' && (await page.isDisabled('#bookPrev')), (await page.textContent('#bookNumber')) ?? '');
+  const fits = await page.evaluate(() => {
+    const p = /** @type {HTMLElement} */ (document.getElementById('bookPage'));
+    return p.scrollHeight <= p.clientHeight + 1;
+  });
+  report('reading: the page holds what it shows', fits);
+  await page.screenshot({ path: 'dist/verify/read-pages.png' });
+  const first = await bookText(page);
+  const seen = [first];
+  for (let i = 0; i < 20 && !(await page.isDisabled('#bookNext')); i++) {
+    await page.click('#bookNext');
+    seen.push(await bookText(page));
+  }
+  report('reading: Next turns the page', seen.length > 1 && seen[1] !== first && (await page.textContent('#bookNumber')) === `Page ${seen.length}`, `${seen.length} pages`);
+  report('reading: the last page ends the text', seen.at(-1)?.trim().endsWith('A lake took its place.') ?? false, seen.at(-1)?.slice(-60));
+  const words = (s) => s.split(/\s+/).filter(Boolean).length;
+  report('reading: no word lost between pages', seen.reduce((n, s) => n + words(s), 0) === words("The scribe's hand runs on, line after line, about the valley and its elves. ".repeat(60)) + words('A hundred years later the dragons came back, breathing water, ice and steam, and a great storm with them. When they were done, the valley was gone. A lake took its place.'));
+  await page.click('#bookPrev');
+  report('reading: Prev turns back', (await bookText(page)) === seen.at(-2), (await page.textContent('#bookNumber')) ?? '');
+  await page.click('#bookClose');
+});
+
+await check('reading: a long press reads a page on a phone (13.8)', PHONE, '?dev&seed=1', async (page) => {
+  await withPages(page);
+  await page.tap(bagSlot(PAGES[0]));
+  const tip = (await page.textContent('.tip')) ?? '';
+  report('reading by touch: the tooltip holds no page text', tip.startsWith(PAGES[0]) && !tip.includes('Long ago'), tip);
+  const hint = await page.locator('.tip .tip-hint').allTextContents();
+  report('reading by touch: the tooltip says "Long press to read"', hint.join() === 'Long press to read', hint.join());
+  await page.screenshot({ path: 'dist/verify/read-hint-phone.png' });
+  await page.tap(bagSlot(PAGES[0]));
+
+  const cdp = await page.context().newCDPSession(page);
+  const touch = (type, p) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: p ? [{ x: p.x, y: p.y }] : [] });
+  const longPress = async (p) => {
+    await touch('touchStart', p);
+    await page.waitForTimeout(900);
+    await touch('touchEnd');
+    await page.waitForTimeout(100);
+  };
+  await longPress(await centre(page, bagSlot(PAGES[0])));
+  report('reading by touch: a long press opens the window', await page.isVisible('#book[open]'));
+  report('reading by touch: the page\'s text on it', (await bookText(page)).startsWith('Long ago, before the lake'), await bookText(page));
+  report('reading by touch: no tooltip left from the long press', !(await page.isVisible('.tip')));
+  const inside = await page.evaluate(() => {
+    const r = /** @type {Element} */ (document.getElementById('book')).getBoundingClientRect();
+    return r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight;
+  });
+  report('reading by touch: the window fits the screen', inside);
+  await page.screenshot({ path: 'dist/verify/read-phone-dark.png' });
+  await page.tap('#bookClose');
+  report('reading by touch: closed', !(await page.isVisible('#book')));
+
+  await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'light'));
+  await longPress(await centre(page, bagSlot(PAGES[2])));
+  report('reading by touch: a long text has page turns', await page.isVisible('#bookFoot'));
+  await page.tap('#bookNext');
+  report('reading by touch: a tap turns the page', (await page.textContent('#bookNumber')) === 'Page 2', (await page.textContent('#bookNumber')) ?? '');
+  await page.screenshot({ path: 'dist/verify/read-phone-light.png' });
+});
+
 // ---------- A slot's list, as WoW's flyout (T.3, D164) ----------
 
 /** An item in the open slot's list, by its name. */
