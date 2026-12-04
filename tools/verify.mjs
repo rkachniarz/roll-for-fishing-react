@@ -2219,6 +2219,57 @@ await check('minigames: helping the fish switches to fish-swim, and a fish left 
   report('minigames: and the scene is the water again', (await page.getAttribute('body', 'data-place')) === 'water');
 });
 
+await check('minigames: the water devil, fish-bombs over the spot: a fish thrown back, hearts lost, and lost (14.3)', PHONE, '?dev&seed=1', async (page, tap) => {
+  await openBench(page);
+  await page.selectOption('#dev-event', 'water-devil');
+  await page.click('#devBench >> text=Start');
+  await page.waitForSelector('#event[open]', { timeout: 2000 });
+  await page.waitForTimeout(450);
+  await page.click('#eventChoices button:has-text("Stand your ground")');
+  await page.waitForSelector('body[data-minigame="waiting"]', { timeout: 2000 });
+  if (await page.isVisible('#pane')) await page.click('#paneClose');
+  const painting = await page.getAttribute('#scene', 'data-painting');
+  report(
+    'fish-bombs: the event gives way to the game over the spot, its painting still showing, waiting for a tap',
+    !(await page.isVisible('#event')) && (await page.getAttribute('body', 'data-place')) === 'minigame' && (await page.isVisible('#minigameHint')) && Boolean(painting),
+    `painting ${painting}`,
+  );
+  report('fish-bombs: three hearts each', (await page.getAttribute('body', 'data-hearts')) === '3-3');
+  await tap();
+  await page.waitForSelector('body[data-minigame="playing"]', { timeout: 2000 });
+  report('fish-bombs: a tap starts it, and the hint goes', !(await page.isVisible('#minigameHint')));
+  // A tapper in the page, in step with its frames: the first fish to come low enough is tapped where it is.
+  await page.evaluate(() => {
+    const canvas = /** @type {HTMLCanvasElement} */ (document.getElementById('scene'));
+    const watch = () => {
+      if (Number(document.body.dataset.bombTosses ?? 0) > 0 || document.body.dataset.minigame !== 'playing') return;
+      const list = JSON.parse(document.body.dataset.bombFish ?? '[]');
+      const low = list.find((/** @type {{ x: number, y: number, y0: number, red: number }} */ f) => f.y0 > 205 && !f.red);
+      if (low) canvas.dispatchEvent(new PointerEvent('pointerdown', { clientX: low.x, clientY: low.y, button: 0, bubbles: true, pointerType: 'touch' }));
+      requestAnimationFrame(watch);
+    };
+    requestAnimationFrame(watch);
+  });
+  await page.waitForFunction(() => Number(document.body.dataset.bombTosses ?? 0) > 0, null, { timeout: 15000 });
+  const words = await page.evaluate(() => [...document.querySelectorAll('.floater')].map((f) => f.textContent));
+  report('fish-bombs: a tap on a fish low enough throws it back, the d20 needed floating up', words.some((w) => /^\d+\+/.test(w ?? '')), JSON.stringify(words));
+  await page.waitForTimeout(350);
+  await page.screenshot({ path: 'dist/verify/fish-bombs-toss.png' });
+  const said = await page.waitForFunction(() => [...document.querySelectorAll('.floater')].map((f) => f.textContent ?? '').find((w) => /^\d+ (Hit!|Missed)/.test(w)), null, { timeout: 3000 }).then((h) => h.jsonValue()).catch(() => null);
+  report('fish-bombs: then the number, and Hit! or Missed', Boolean(said), String(said));
+  // Left alone, the fish land: a heart at a time, the scene shaking, and in the end the game is lost.
+  await page.waitForFunction(() => /-2$/.test(document.body.dataset.hearts ?? ''), null, { timeout: 15000 });
+  report('fish-bombs: a fish landing costs one of the player\'s hearts', /^[23]-2$/.test((await page.getAttribute('body', 'data-hearts')) ?? ''));
+  await page.screenshot({ path: 'dist/verify/fish-bombs-heart.png' });
+  await page.waitForSelector('body[data-minigame="lost"]', { timeout: 30000 });
+  await page.waitForSelector('#event[open]', { timeout: 3000 });
+  report('fish-bombs: lost, the event goes on to its slide for a loss', ((await page.textContent('#eventText')) ?? '').includes('helps himself'));
+  report('fish-bombs: and the scene is the water again, unshaken', (await page.getAttribute('body', 'data-place')) === 'water' && !(await page.getAttribute('body', 'data-hearts')));
+  await page.waitForTimeout(450);
+  await page.click('#eventChoices button:has-text("Curse him")');
+  report('fish-bombs: Curse him closes it', !(await page.isVisible('#event')));
+});
+
 // The scene's modules, taken one by one in the page (the code review's batch B):
 // what a painting or a view paints is freed when it goes, every frame of it;
 // swimming fish sit on whole pixels, and change their look when told to.
@@ -2370,6 +2421,23 @@ if (!ONLY || 'art sheet'.includes(ONLY)) {
   report('art sheet: no page errors', errors.length === 0, errors.join(' | '));
   await context.close();
 }
+
+// The water devil's testbed (14.3): its scene starts on its button, and plays.
+await check('art sheet: the water devil testbed plays (14.3)', DESKTOP, null, async (page) => {
+  await page.goto(BASE + 'art.html');
+  await page.waitForSelector('body[data-ready="true"]', { timeout: 20000 });
+  await page.click('summary:has-text("The water devil")');
+  const section = 'details[data-section="the-water-devil-fish-bombs"]';
+  await page.click(`${section} button:has-text("Start the testbed")`);
+  await page.waitForSelector(`${section} canvas`, { timeout: 20000 });
+  const status = () => page.textContent(`${section} figcaption`);
+  report('art sheet: the testbed waits for a tap', ((await status()) ?? '').includes('Tap to start'), (await status()) ?? '');
+  await page.click(`${section} canvas`);
+  await page.waitForTimeout(2500);
+  report('art sheet: a tap starts it, and it plays', /\d+\.\d s played/.test((await status()) ?? ''), (await status()) ?? '');
+  report('art sheet: its sliders are there', (await page.locator(`${section} input[type="range"]`).count()) > 10);
+  await page.locator(section).screenshot({ path: 'dist/verify/art-fish-bombs.png' });
+});
 
 // The owner reads the art sheet on a phone too, away from the computer.
 if (!ONLY || 'art sheet on a phone'.includes(ONLY)) {

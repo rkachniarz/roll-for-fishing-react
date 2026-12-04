@@ -147,6 +147,7 @@ They are checked when the slide opens. If a condition shows nothing, the spaces 
 | `set: met-the-frog` / `clear: met-the-frog` | sets or clears a flag, for later events and quests (`clear:` stops a timer of the name too) |
 | `add: cat-trust 1` / `add: cat-trust -2` | a counter goes up or down; it starts at 0, and `clear:` sets it back |
 | `lose: fish` / `lose: 3 fish` | takes fish from the bucket, the least valuable first (lowest rarity, then smallest); the log says so |
+| `lose: 1d6 fish` / `lose: d6 fish roach` | as many as a die rolls (14.3): any die a `roll:` can name, `1d6` the same as `d6`, rolled from the `events` stream when the choice is taken; then as `lose: 3 fish` (the water devil's toll) |
 | `lose: 10 fish roach` | that many of a species, the smallest first |
 | `lose: set old-lorebook` | every piece of the set in the bags, handed in; the log says so |
 | `lose: rarest fish` / `lose: 2 rarest fish` | the rarest fish in the bucket, the biggest if there's a tie (the cat's theft) |
@@ -155,7 +156,7 @@ They are checked when the slide opens. If a condition shows nothing, the spaces 
 | `lose: fish epic tally bird-epic to bird-order` / `lose: elven-cogwheel tally bird-cogs to 3` | a hand-in toward an order (8.22): only as many as the counter still lacks of the number or other counter after `to`, as many as there are, and the counter goes up by as many as went; see below |
 | `gain: table goblin-gear` | one reward from a loot table, picked by weight (below); the log says so |
 | `roll: d20 + luck 14+ else run` | rolls a die: the choice goes to its arrow if the total reaches the target, else to the slide named (below) |
-| `play: fish-swim pumpkinseed else sank` | switches to a minigame: a win goes to the arrow, a loss to the slide named (below) |
+| `play: fish-swim pumpkinseed else sank` / `play: fish-bombs else lost` | switches to a minigame: a win goes to the arrow, a loss to the slide named (below) |
 | `pool: pumpkinseed biggest event swimmer-caught` | a fish of the species joins the pool here, met (it stays its days, as one let go); `biggest` at the most the species grows; with `event`, catching it starts that event, a `trigger: catch` one (14.2) |
 | `release: fish` | in a `trigger: catch` event: the fish caught goes from the bucket back to the water for good, not into the pool (14.2) |
 | `catch: pumpkinseed else got-away` | a catch roll at once: landed, the fish goes in the bucket and the choice to its arrow; else to the slide named (below) |
@@ -250,6 +251,12 @@ and a reload mid-game counts as a loss. One `play:`, `roll:` or `catch:` per cho
 - **`fish-swim [fish id]`**: a fish that can't swim, side on under the water. It sinks; a tap, a click or Space
   kicks it up. Get it through the gaps of eight obstacles coming from the right; touching one, or the bottom, loses.
   Pure skill: only where the gaps fall is rolled. The fish named is the one drawn (none named: no fish shows).
+- **`fish-bombs`** (14.3, D209): the water devil, drawn over the spot's painting. He stands on the water halfway
+  between the horizon and the bottom edge and lobs exploding fish at the player; a tap on a fish throws it back, on a
+  d20 that must reach 20, 19, 18 or 17 the lower the fish has come (none above his line). Red fish need a tap or two
+  first. Three hearts each: a fish landing costs one of the player's, a fish thrown back that hits costs one of his.
+  Skill and dice both: one seed is rolled when the choice is taken, and the whole game is drawn from it. Takes no
+  fish id.
 
 Another minigame is code work (`src/engine/minigames.js` and `src/scene/minigames.js`).
 
@@ -327,6 +334,11 @@ needs: no-timer junk-away
 - [junk: Not today | Next time, then] -> end
   timer: junk-away 4d10+10 days
 ```
+
+**A visitor who comes back a few times, then never** (the water devil, 14.3): the same, with a counter of the
+times and a flag for the end. The event needs `no-timer devil-away`, `count devil-losses 2-` and
+`no-flag devil-gone`; a loss's choice says `add: devil-losses 1` and `timer: devil-away d6+2 days`, a win's
+`set: devil-gone`. Lost a third time, the counter is at 3 and he is out of the draw for good.
 
 ## Places that come and go
 

@@ -767,9 +767,33 @@ export async function createScene(canvas, rand, look = {}) {
      * Which minigame shows over everything but the dice (14.1), or none.
      * @param {{ game: string, species: string | null } | null} game
      */
-    setMinigame: minigames.set,
+    setMinigame(game) {
+      minigames.set(game);
+      // No shake left over from fish-bombs.
+      if (!game) app.stage.position.set(0, 0);
+    },
     /** Draws a run of fish-swim where it is now (14.1). */
     drawSwim: minigames.drawSwim,
+    /**
+     * Draws a run of fish-bombs where it is now (14.3), shaking the whole
+     * scene by whole pixels when a fish explodes on the ground.
+     * @param {import('../engine/minigames.js').BombRun} run
+     */
+    drawBombs(run) {
+      const shake = minigames.drawBombs(run);
+      app.stage.position.set(shake.x, shake.y);
+    },
+    /**
+     * The spot's horizon row (D169): its painting's, or, with none showing
+     * (the sewers' has no horizon), the far band's line.
+     */
+    horizon() {
+      return paintingBack.visible && painting?.horizon !== undefined ? painting.horizon : FAR_LINE;
+    },
+    /** The visible scene's edges in the play area's pixels (D93): the strips either side included. */
+    edges() {
+      return { left: -offset, right: width - offset };
+    },
     /** What's at a point in the play area in the view: a building, or a fish. */
     viewHit: views.hit,
     /** Where a fish swimming in the view is now, in the play area's pixels. */

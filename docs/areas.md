@@ -468,6 +468,7 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 - D198 The Guild comes calling, and the sewers _(refined by D204)_
 - D202 The owner's answers on REVIEW.md, first batch _(refined by D205 and D208)_
 - D208 The owner's notes on REVIEW.md, 2026-12-04
+- D209 The water devil: fish-bombs, a minigame drawn on the scene
 
 ## The character, perks and items
 
@@ -630,6 +631,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 - D203 The owner's answers on REVIEW.md: the fish pass _(refined by D208)_
 - D204 The owner's answers on REVIEW.md: the town and its events _(refined by D208)_
 - D208 The owner's notes on REVIEW.md, 2026-12-04
+- D209 The water devil: fish-bombs, a minigame drawn on the scene
 
 ## Minigames
 
@@ -643,23 +645,28 @@ Small games an event switches to (`play:`, 14.1): what each rolls when it starts
 
 **Read also:**
 
+- `docs/sources.md`: The view, the sun and the moon (D166, D167, D169)
 - `docs/ui.md`: Sizes and the page's scale (D121, D10, D119)
 - `docs/ui.md`: Whole pixels (D10, R7.3)
 - `docs/ui.md`: Touch and pointer (D10, D119, D163, D164)
 
 **Traps** (each file's `Trap:` lines; the file has the detail):
 
-- `src/engine/minigames.js`: Nothing that decides a win may draw from Math.random or the scenery stream: the gaps are
+- `src/engine/minigames.js`: Nothing that decides a win may draw from Math.random or the scenery stream: the gaps and
 - `src/scene/minigames.js`: Positions are rounded every frame and sprites never scaled (R7.3, D10); the fish turns to
 
 **Decisions:**
 
 - D4 Seeded randomness, one stream per consumer
+- D5 The dice stay named functions:
 - D7 The engine is pure
 - D10 Phone and desktop are both first-class _(refined by D93 and D98)_
 - D53 The save holds the position of every random stream
+- D93 A wider scene on a phone
 - D105 Creative work never blocks development
 - D128 Jump In becomes the dive _(refined by D130, D139 and D202)_
+- D169 The sky is its own layer behind every painted spot that shows sky
+- D209 The water devil: fish-bombs, a minigame drawn on the scene
 
 ## People: faces and names
 

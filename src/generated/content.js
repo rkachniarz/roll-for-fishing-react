@@ -7290,6 +7290,17 @@ export const content = {
         "flavor"
       ]
     },
+    "arcana-of-fish-explosions": {
+      "id": "arcana-of-fish-explosions",
+      "placeholder": [
+        "flavor"
+      ],
+      "category": "stuff",
+      "name": "item.arcana-of-fish-explosions.name",
+      "flavor": "item.arcana-of-fish-explosions.flavor",
+      "rarity": "common",
+      "value": 3
+    },
     "ash-rod": {
       "id": "ash-rod",
       "category": "treasure",
@@ -9823,6 +9834,12 @@ export const content = {
             {
               "id": "goliath-tigerfish",
               "weight": 42
+            }
+          ],
+          "events": [
+            {
+              "id": "water-devil",
+              "weight": 1
             }
           ]
         },
@@ -20578,6 +20595,154 @@ export const content = {
       "face": "scholar",
       "placeholder": true
     },
+    "water-devil": {
+      "id": "water-devil",
+      "title": [
+        "event.water-devil.title"
+      ],
+      "once": false,
+      "trigger": "meter",
+      "needs": [
+        {
+          "kind": "no-flag",
+          "name": "devil-gone"
+        },
+        {
+          "kind": "count",
+          "name": "devil-losses",
+          "min": null,
+          "max": 2
+        },
+        {
+          "kind": "no-timer",
+          "name": "devil-away"
+        }
+      ],
+      "first": "start",
+      "slides": {
+        "start": {
+          "text": [
+            {
+              "needs": [
+                {
+                  "kind": "count",
+                  "name": "devil-losses",
+                  "min": 0,
+                  "max": 0
+                }
+              ],
+              "text": "event.water-devil.start.text.0",
+              "otherwise": "event.water-devil.start.text.0.else"
+            },
+            "event.water-devil.start.text.1",
+            {
+              "needs": [
+                {
+                  "kind": "count",
+                  "name": "devil-losses",
+                  "min": 0,
+                  "max": 0
+                }
+              ],
+              "text": "event.water-devil.start.text.2",
+              "otherwise": "event.water-devil.start.text.2.else"
+            }
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.water-devil.start.0"
+              ],
+              "to": "won",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "play",
+                  "game": "fish-bombs",
+                  "species": null,
+                  "else": "lost"
+                }
+              ]
+            }
+          ]
+        },
+        "won": {
+          "text": [
+            "event.water-devil.won.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.water-devil.won.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "item",
+                  "id": "arcana-of-fish-explosions",
+                  "add": 1
+                },
+                {
+                  "kind": "flag",
+                  "name": "devil-gone",
+                  "set": true
+                }
+              ]
+            }
+          ]
+        },
+        "lost": {
+          "text": [
+            "event.water-devil.lost.text.0",
+            {
+              "needs": [
+                {
+                  "kind": "count",
+                  "name": "devil-losses",
+                  "min": 2,
+                  "max": 2
+                }
+              ],
+              "text": "event.water-devil.lost.text.1",
+              "otherwise": "event.water-devil.lost.text.1.else"
+            }
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.water-devil.lost.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "fish",
+                  "which": "any",
+                  "species": null,
+                  "count": 1,
+                  "die": "d6"
+                },
+                {
+                  "kind": "count",
+                  "name": "devil-losses",
+                  "add": 1
+                },
+                {
+                  "kind": "timer",
+                  "name": "devil-away",
+                  "die": "d6",
+                  "add": 2,
+                  "unit": "days",
+                  "here": false
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "placeholder": true
+    },
     "welcome": {
       "id": "welcome",
       "title": [
@@ -21106,6 +21271,8 @@ export const strings = {
     "item.adjustable-line.flavor": "A sliding float and a string of shot: set it for the depth you want.",
     "item.alchemists-vial.name": "Alchemist's vial",
     "item.alchemists-vial.flavor": "A stoppered glass vial, empty, with a sigil scratched into the glass.",
+    "item.arcana-of-fish-explosions.name": "Arcana of Fish Explosions",
+    "item.arcana-of-fish-explosions.flavor": "A scorched little book of blue pages, every one about making fish go bang. The devil's own notes.",
     "item.ash-rod.name": "Ash rod",
     "item.ash-rod.flavor": "Springy. Forgiving, if not precise.",
     "item.back-cover-of-a-spellbook.name": "Back cover of a spellbook",
@@ -22531,6 +22698,19 @@ export const strings = {
     "event.the-scholar.start.1": "Not yet",
     "event.the-scholar.thanks.text": "\"At last. The valley, the dragons, the flood: it's all here.\" The scholar presses a purse of bait into your hands, gathers his notes and is gone before his candle goes out.",
     "event.the-scholar.thanks.0": "Farewell",
+    "event.water-devil.title": "A devil in the water",
+    "event.water-devil.start.text.0": "The water out here goes still and dark, and a blue head with two curled horns comes up out of it, grinning. He stands on the water as if it were a floor, and in his hand is a fish with a lit fuse in its mouth.",
+    "event.water-devil.start.text.0.else": "The blue devil is back, standing on the water, grinning wider than ever, a fizzing fish in each hand.",
+    "event.water-devil.start.text.1": "\n\n",
+    "event.water-devil.start.text.2": "\"Fisherman! Catch!\"",
+    "event.water-devil.start.text.2.else": "\"Missed me? I've missed you. Catch!\"",
+    "event.water-devil.start.0": "Stand your ground",
+    "event.water-devil.won.text": "The last fish sails back, straight into his grinning mouth. There's a muffled bang, a puff of blue smoke, and a great deal of steam, and when it clears there's nothing on the water but a scorched old book, bobbing.\n\nHe got a taste of his own medicine.",
+    "event.water-devil.won.0": "Fish out the book",
+    "event.water-devil.lost.text.0": "Your ears ring and your eyebrows smoke. The devil cackles, reaches into your bucket and helps himself.\n\n",
+    "event.water-devil.lost.text.1": "\"Good fish make good bombs! But I've had my fun with you.\" He sinks into the water, and somehow you know he won't be back.",
+    "event.water-devil.lost.text.1.else": "\"Good fish make good bombs! I'll be back, fisherman, and I'll bring more.\"",
+    "event.water-devil.lost.0": "Curse him",
     "event.welcome.title": "A familiar shore",
     "event.welcome.start.text": "Morning mist lies on the water. You know this shore, though you couldn't say from when. Your rod is in your hand and your boots are wet. Who were you, before you came here?",
     "event.welcome.start.0.0": "A fisher's ",
@@ -22833,6 +23013,19 @@ export const placeholderKeys = [
   "event.the-scholar.thanks.0",
   "event.the-scholar.thanks.text",
   "event.the-scholar.title",
+  "event.water-devil.lost.0",
+  "event.water-devil.lost.text.0",
+  "event.water-devil.lost.text.1",
+  "event.water-devil.lost.text.1.else",
+  "event.water-devil.start.0",
+  "event.water-devil.start.text.0",
+  "event.water-devil.start.text.0.else",
+  "event.water-devil.start.text.1",
+  "event.water-devil.start.text.2",
+  "event.water-devil.start.text.2.else",
+  "event.water-devil.title",
+  "event.water-devil.won.0",
+  "event.water-devil.won.text",
   "event.welcome.coast.0",
   "event.welcome.coast.text",
   "event.welcome.forgotten.0",
@@ -22878,6 +23071,7 @@ export const placeholderKeys = [
   "item.adjustable-line.flavor",
   "item.adjustable-line.name",
   "item.alchemists-vial.flavor",
+  "item.arcana-of-fish-explosions.flavor",
   "item.calming-draught.flavor",
   "item.calming-draught.name",
   "item.canadian-waterweed.flavor",

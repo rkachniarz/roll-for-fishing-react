@@ -108,7 +108,7 @@ export const PLACEHOLDERS = {
 /** Effect words (D84). `gain` and `lose` take an amount and what of. */
 export const EFFECTS = {
   gain: 'gain: [n] luck | xp | <item id> | table <table id>   (n defaults to 1; a table: one reward from a loot table, by weight, 8.17)',
-  lose: 'lose: [n] luck | <item id> | fish [fish id | rarity] | rarest fish | half fish | set <set id>   (fish from the bucket: the least valuable first, 7.8; half the bucket at random, 8.17; every piece of a set, 8.7); an item or fish with "tally <counter> to <n | counter>" after it: only as many as the counter still lacks, counted into it (8.22)',
+  lose: 'lose: [n] luck | <item id> | [n | die] fish [fish id | rarity] | rarest fish | half fish | set <set id>   (fish from the bucket: the least valuable first, 7.8, as many as a die rolls, 14.3; half the bucket at random, 8.17; every piece of a set, 8.7); an item or fish with "tally <counter> to <n | counter>" after it: only as many as the counter still lacks, counted into it (8.22)',
   set: 'set: <flag name>',
   clear: 'clear: <flag name>   (a counter or a timer too)',
   roll: 'roll: <die> [+ luck] [+ n] <target>+ else <slide id>: the choice goes to its arrow if the total reaches the target, else to that slide (8.17, D192)',
@@ -160,7 +160,7 @@ const INT = /^-?\d+$/;
  * @typedef {{ name: string, to: number | string }} Tally  A hand-in counted up to a number or another counter (8.22).
  * @typedef {{ kind: 'luck' | 'xp', add: number } | { kind: 'item', id: string, add: number, tally?: Tally }
  *   | { kind: 'flag', name: string, set: boolean } | { kind: 'count', name: string, add: number }
- *   | { kind: 'fish', which: 'any' | 'species' | 'rarest' | 'rarity' | 'half', species: string | null, rarity?: string, count: number, tally?: Tally }
+ *   | { kind: 'fish', which: 'any' | 'species' | 'rarest' | 'rarity' | 'half', species: string | null, rarity?: string, count: number, tally?: Tally, die?: string }
  *   | { kind: 'go', location: string, spot: string | null } | { kind: 'lock', set: boolean }
  *   | { kind: 'trade', what: 'junk', table: string }
  *   | { kind: 'learn', what: 'spot' | 'fish' | 'item', location: string, id: string }
@@ -464,7 +464,7 @@ function parseEffect(verb, words) {
     if (!INT.test(target) && !/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(target)) return wrong;
     const what = parseEffect(verb, args.slice(0, at).join(' '));
     if (typeof what === 'string') return what;
-    if (!(what.kind === 'item' || (what.kind === 'fish' && what.which !== 'rarest' && what.which !== 'half'))) return wrong;
+    if (!(what.kind === 'item' || (what.kind === 'fish' && what.which !== 'rarest' && what.which !== 'half' && !what.die))) return wrong;
     return { ...what, tally: { name, to: INT.test(target) ? Number(target) : target } };
   }
   if (verb === 'set' || verb === 'clear') {
@@ -480,6 +480,14 @@ function parseEffect(verb, words) {
   if (args[0] === 'half' && args[1] === 'fish') {
     if (verb === 'gain' || args.length !== 2) return '"half fish" can only be lost, with nothing after it: lose: half fish';
     return { kind: 'fish', which: 'half', species: null, count: 0 };
+  }
+  // A rolled count of fish (14.3): lose: 1d6 fish, the die from the choice's `events` stream.
+  const rolled = verb === 'lose' && args.length >= 2 && args[1] === 'fish' ? dieWord(args[0]) : null;
+  if (rolled) {
+    args.shift();
+    const what = parseEffect(verb, args.join(' '));
+    if (typeof what === 'string' || what.kind !== 'fish') return what;
+    return { ...what, die: rolled };
   }
   const amount = args.length >= 2 && INT.test(args[0]) ? Number(args.shift()) : 1;
   if (amount < 1) return `"${verb}" takes an amount above 0`;
@@ -503,6 +511,15 @@ function parseEffect(verb, words) {
   if (what === 'luck') return { kind: 'luck', add };
   if (what === 'xp') return verb === 'gain' ? { kind: 'xp', add } : "XP can't be lost";
   return { kind: 'item', id: what, add };
+}
+
+/**
+ * A die named as an amount (14.3): one of DIE_WORDS, `1d6` read as `d6`; null for anything else.
+ * @param {string} word
+ */
+function dieWord(word) {
+  const die = word.replace(/^1d/, 'd');
+  return DIE_WORDS.includes(die) ? die : null;
 }
 
 /**

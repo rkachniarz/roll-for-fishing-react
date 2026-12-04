@@ -14,7 +14,7 @@
 // The options go after a #, not a ?: the server sends art.html on to /art and
 // drops a ? on the way, but the browser keeps the #. A ? still works on /art.
 
-import { Rectangle } from 'pixi.js';
+import { Graphics, Rectangle } from 'pixi.js';
 import { SIZE, createScene } from './scene/scene.js';
 import { POND, POND_SUMMER, createPondScene, paintPond, pondSeason } from './scene/pond.js';
 import { REEDY, REEDY_AUTUMN, REEDY_SPRING, REEDY_WINTER, paintOpen, paintReedy, reedySeason } from './scene/reedy.js';
@@ -38,6 +38,8 @@ import { DEEP_BANDS, paintDeep } from './scene/deep.js';
 import { paintFace } from './scene/faces.js';
 import { CLOTHES, EYES, HAIR, PEOPLES, SKIN } from './engine/looks.js';
 import { personName, rollPerson, townsperson } from './engine/people.js';
+import { FISH_BOMBS, bombStart, bombStep, bombTap } from './engine/minigames.js';
+import { drawBombRun } from './scene/minigames.js';
 
 /** The sheet's options, from after the # or the ? (see above). */
 const options = new URLSearchParams(location.hash.slice(1) || location.search);
@@ -969,6 +971,106 @@ section(
     windPick.addEventListener('change', show);
     show();
     save.addEventListener('click', () => saveScene(scene.app, `open-${slug(caption.textContent ?? '')}-seed${seed}.png`));
+  },
+);
+
+// The water devil's game (14.3, D209), playable: the open water's painting,
+// the game drawn over it as in the game, and sliders for its numbers
+// (FISH_BOMBS), changed as it plays. Its live scene starts only on the button,
+// so opening every section doesn't take one more of the sheet's live scenes
+// (docs/art.md).
+section(
+  'The water devil (fish-bombs)',
+  'The second minigame (14.3, src/engine/minigames.js and src/scene/minigames.js), playable here on the open water: tap or click a fish to throw it back (a d20: 20 just under the devil’s line, then 19+, 18+, 17+ lower down; above his line it can’t be thrown back). Red fish count down a tap at a time first. The sliders change FISH_BOMBS as it plays; “New game” starts over with the next seed. When it feels right, “The numbers” are what to put back in FISH_BOMBS. Everything but the painting is a placeholder (CR-21). The scene starts on the button, to keep the sheet under its live scenes.',
+  async (body) => {
+    const startButton = /** @type {HTMLButtonElement} */ (el('button', { type: 'button', class: 'save' }, ['Start the testbed']));
+    body.append(el('p', {}, [startButton]));
+    startButton.addEventListener('click', async () => {
+      startButton.remove();
+      /** @param {string} name @param {keyof typeof FISH_BOMBS} key @param {number} min @param {number} max @param {number} step */
+      const slider = (name, key, min, max, step) => {
+        const input = /** @type {HTMLInputElement} */ (el('input', { type: 'range', min: String(min), max: String(max), step: String(step), value: String(FISH_BOMBS[key]) }));
+        const shown = el('span', { class: 'size' }, [String(FISH_BOMBS[key])]);
+        input.addEventListener('input', () => {
+          /** @type {any} */ (FISH_BOMBS)[key] = Number(input.value);
+          shown.textContent = input.value;
+          numbers.textContent = JSON.stringify(FISH_BOMBS);
+        });
+        return el('label', { class: 'control' }, [el('span', { class: 'name' }, [name]), input, shown]);
+      };
+      const numbers = el('code', { style: 'word-break: break-all' }, [JSON.stringify(FISH_BOMBS)]);
+      const controls = el('div', { class: 'controls' }, [
+        slider('Gravity', 'gravity', 80, 600, 2),
+        slider('Ramp', 'gravityRamp', 0, 10, 0.1),
+        slider('Ramp max', 'gravityMost', 0, 400, 2),
+        slider('Throw every', 'throwEvery', 0.5, 4, 0.05),
+        slider('Fastest', 'throwFastest', 0.3, 2, 0.05),
+        slider('In the air', 'airMost', 1, 8, 1),
+        slider('One more per', 'airEvery', 4, 60, 1),
+        slider('Rise least', 'riseLeast', 0, 120, 1),
+        slider('Top', 'top', 0, 120, 1),
+        slider('Tap margin', 'clickMargin', 0, 16, 1),
+        slider('Red after', 'redAfter', 0, 30, 1),
+        slider('Red chance', 'redChance', 0, 1, 0.01),
+        slider('Red most', 'redMost', 0, 1, 0.01),
+        slider('Bump up', 'bumpUp', 20, 300, 1),
+        slider('Bump side', 'bumpPush', 0, 150, 1),
+        slider('Fizzle', 'fizzle', 0, 1, 0.01),
+        slider('Pause', 'pause', 0.2, 3, 0.1),
+        slider('Move least', 'moveLeast', 0, 140, 1),
+      ]);
+      const canvas = /** @type {HTMLCanvasElement} */ (el('canvas'));
+      const status = el('span');
+      const again = /** @type {HTMLButtonElement} */ (el('button', { type: 'button', class: 'save' }, ['New game']));
+      body.append(controls, el('div', { class: 'row' }, [el('figure', {}, [canvas, el('figcaption', {}, [status, ' ', again])])]), el('p', { class: 'note' }, ['The numbers: ', numbers]));
+      const rand = createRng(deriveSeed(seed, 'scenery'));
+      const scene = await createPondScene(canvas, () => rand.next(), reedySeason('summer'), paintOpen);
+      const fit = Math.min(640, document.documentElement.clientWidth - 32);
+      scene.fit(fit, (fit * SIZE) / 320, 320);
+      scene.setWorld({ facing: facingOf('lake', 'open-water'), ...NOON, season: 'summer', weather: { ...CLEAR, wind: 1 } });
+      scenes.push(scene);
+      const width = scene.app.renderer.width;
+      const offset = Math.floor((width - SIZE) / 2);
+      const layer = new Graphics();
+      layer.x = offset;
+      scene.app.stage.addChild(layer);
+      // The open water's horizon (src/scene/reedy.js), as the game's scene.horizon() gives it.
+      const HORIZON = 110;
+      const walls = { left: -offset, right: width - offset };
+      let game = 0;
+      let run = bombStart(deriveSeed(seed, `fish-bombs-${game}`), HORIZON);
+      let last = 0;
+      let said = '';
+      again.addEventListener('click', () => {
+        game++;
+        run = bombStart(deriveSeed(seed, `fish-bombs-${game}`), HORIZON);
+        said = '';
+      });
+      canvas.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        const rect = canvas.getBoundingClientRect();
+        const point = { x: ((e.clientX - rect.left) / rect.width) * width - offset, y: ((e.clientY - rect.top) / rect.height) * SIZE };
+        run = bombTap(run, point);
+        const toss = run.fx.filter((f) => f.kind === 'toss').at(-1);
+        if (toss && run.clock - toss.at < 0.01) said = `${toss.need}+: rolled ${toss.value}, ${toss.hit ? 'hit!' : 'missed'}`;
+      });
+      /** @param {number} now */
+      const tick = (now) => {
+        if (!canvas.isConnected) return;
+        let left = last ? Math.min(0.1, (now - last) / 1000) : 0;
+        last = now;
+        while (left > 0 && !run.over) {
+          run = bombStep(run, Math.min(left, 1 / 120), walls);
+          left -= 1 / 120;
+        }
+        const shake = drawBombRun(layer, run, walls.left, walls.right);
+        scene.app.stage.position.set(shake.x, shake.y);
+        const state = run.over ? `${run.over === 'won' ? 'Won' : 'Lost'}: New game to play again` : run.started ? `${run.t.toFixed(1)} s played` : 'Tap to start';
+        status.textContent = `${state}. Hearts: devil ${run.hearts.devil}, you ${run.hearts.player}. ${said}`;
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
   },
 );
 

@@ -83,7 +83,7 @@ import { equip, fits, hookFish, isTiny, moveEquipped, moveInBags, quickEquip, un
 import { setupDrag } from './ui/drag.js';
 import { showError } from './ui/errors.js';
 import { arrive, choose, finishMinigame, openSlide } from './engine/events.js';
-import { swimKick, swimStart, swimStep } from './engine/minigames.js';
+import { bombStart, bombStep, bombTap, swimKick, swimStart, swimStep } from './engine/minigames.js';
 import { hotspotAt, hotspotsHere, insideHere, tapHotspot, tappable } from './engine/hotspots.js';
 import { hasPerk, owedLevels, settlePerks, takePerk } from './engine/perks.js';
 import { eventWords, sayEventText } from './ui/event-words.js';
@@ -716,7 +716,7 @@ function act(now, point) {
   if (!state) return;
   // A minigame takes every tap and key (14.1).
   if (state.minigame) {
-    kickMinigame();
+    kickMinigame(point);
     return;
   }
   // Any tap ends a look under the water (D139).
@@ -2131,6 +2131,11 @@ function finishDive() {
 /** The run of the minigame under way, as the page plays it; null before the first frame. */
 /** @type {import('./engine/minigames.js').SwimRun | null} */
 let swimRun = null;
+/** fish-bombs' run (14.3), the same way. */
+/** @type {import('./engine/minigames.js').BombRun | null} */
+let bombRun = null;
+/** The last of its effects the page has shown the floating words for. */
+let bombSeen = 0;
 /** The last frame's time (performance.now()), for the time gone by. */
 let swimAt = 0;
 /** When the end of a run stops showing and the event goes on: 0 until it's over. */
@@ -2140,9 +2145,19 @@ const MINIGAME_HOLD_MS = 900;
 /** The longest step the physics take at once, seconds: a slow frame is played in pieces, not skipped through. */
 const SWIM_STEP = 1 / 120;
 
-/** A tap, a click or Space: the fish kicks upwards, the first time starting the run. */
-function kickMinigame() {
-  if (!state?.minigame || minigameDoneAt) return;
+/**
+ * A tap, a click or Space: in fish-swim the fish kicks upwards; in fish-bombs
+ * a tap throws a fish back (a key only starts it). The first time starts the run.
+ * @param {{ x: number, y: number } | null} point  In the play area's pixels.
+ */
+function kickMinigame(point) {
+  const game = state?.minigame;
+  if (!game || minigameDoneAt) return;
+  if (game.game === 'fish-bombs') {
+    bombRun ??= bombStart(game.seed ?? 1, scene.horizon());
+    if (point || !bombRun.started) bombRun = bombTap(bombRun, point ?? { x: -999, y: -999 });
+    return;
+  }
   swimRun = swimKick(swimRun ?? swimStart());
 }
 
@@ -2154,6 +2169,10 @@ function kickMinigame() {
 function updateMinigame(now) {
   const game = state?.minigame;
   if (!game) return;
+  if (game.game === 'fish-bombs') {
+    updateBombs(now, game);
+    return;
+  }
   swimRun ??= swimStart();
   // A tab left in the background doesn't play on by itself: at most a tenth of a second a frame.
   let left = swimAt ? Math.min(0.1, (now - swimAt) / 1000) : 0;
@@ -2174,6 +2193,66 @@ function updateMinigame(now) {
 }
 
 /**
+ * fish-bombs, each frame (14.3): as fish-swim, and the toss-back rolls shown
+ * as they happen: the d20 needed floats up, then the die (with the show dice
+ * setting, D99) and the number with Hit! or Missed.
+ * @param {number} now
+ * @param {import('./engine/minigames.js').Minigame} game
+ */
+function updateBombs(now, game) {
+  bombRun ??= bombStart(game.seed ?? 1, scene.horizon());
+  let left = swimAt ? Math.min(0.1, (now - swimAt) / 1000) : 0;
+  swimAt = now;
+  const edges = scene.edges();
+  while (left > 0 && !bombRun.over) {
+    bombRun = bombStep(bombRun, Math.min(left, SWIM_STEP), edges);
+    left -= SWIM_STEP;
+  }
+  scene.drawBombs(bombRun);
+  for (const e of bombRun.fx) {
+    if (e.id <= bombSeen) continue;
+    bombSeen = e.id;
+    showBombFx(e);
+  }
+  const hint = $('minigameHint');
+  hint.hidden = bombRun.started;
+  hint.textContent = t(`minigame.${game.game}.hint`);
+  // How it's going, for tools/verify.mjs: the hearts, and where the fish coming in are on the page.
+  document.body.dataset.minigame = bombRun.over ?? (bombRun.started ? 'playing' : 'waiting');
+  document.body.dataset.hearts = `${bombRun.hearts.devil}-${bombRun.hearts.player}`;
+  document.body.dataset.bombFish = JSON.stringify(bombRun.fish.filter((f) => !f.back).map((f) => ({ ...scene.toClient(f), red: f.red, y0: f.y })));
+  if (!bombRun.over) return;
+  if (!minigameDoneAt) minigameDoneAt = now + MINIGAME_HOLD_MS;
+  else if (now >= minigameDoneAt) endMinigame(bombRun.over === 'won');
+}
+
+/**
+ * What a moment of fish-bombs says over the scene: a toss-back roll, a red
+ * fish armed, a bang. Only looks: the run has decided all of it (D4).
+ * @param {import('./engine/minigames.js').BombFx} e
+ */
+function showBombFx(e) {
+  const scale = scene.pixelScale();
+  if (e.kind === 'armed') floatText({ text: t('minigame.fish-bombs.armed'), tone: 'wild', at: scene.toClient(e), scale });
+  else if (e.kind === 'boom' || e.kind === 'splash') audio.play('splash');
+  if (e.kind !== 'toss') return;
+  document.body.dataset.bombTosses = String(Number(document.body.dataset.bombTosses ?? 0) + 1);
+  const at = scene.toClient(e);
+  floatText({ text: t('minigame.fish-bombs.need', { need: e.need ?? 20 }), tone: 'roll', at, scale });
+  const said = () => floatText({ text: t(e.hit ? 'minigame.fish-bombs.hit' : 'minigame.fish-bombs.missed', { value: e.value ?? 0 }), tone: e.hit ? 'ok' : 'bad', at, scale });
+  audio.play('dice');
+  if (!showDice(settings, reducedMotion.matches)) {
+    setTimeout(said, 350);
+    return;
+  }
+  // A small d20 over the scene, coming to rest on the roll beside where the fish was.
+  const x = Math.round(Math.min(256 - DIE_RADIUS - 2, Math.max(DIE_RADIUS + 2, e.x)));
+  const y = Math.round(Math.min(256 - DIE_RADIUS - 2, Math.max(DIE_RADIUS + 2, e.y - DIE_RADIUS - 6)));
+  scene.rollDiceAt([{ value: e.value ?? 1, kept: Boolean(e.hit), crit: e.value === 20 }], performance.now(), { x, y }, { x, y });
+  setTimeout(said, ROLL_MS);
+}
+
+/**
  * The minigame is over: the event goes on to its slide for a win or a loss.
  * @param {boolean} won
  */
@@ -2182,6 +2261,11 @@ function endMinigame(won) {
   const out = finishMinigame(state, won);
   state = out.state;
   swimRun = null;
+  bombRun = null;
+  bombSeen = 0;
+  scene.clearDice();
+  delete document.body.dataset.hearts;
+  delete document.body.dataset.bombFish;
   swimAt = 0;
   minigameDoneAt = 0;
   delete document.body.dataset.minigame;
@@ -2671,6 +2755,8 @@ function openTitle(view = 'main', imported) {
         save(state);
       }
       swimRun = null;
+      bombRun = null;
+      bombSeen = 0;
       // A barter window left open opens again (R18.2).
       pane = state.shop ? 'shop' : null;
       cast = /** @type {GameCast} */ ({ phase: 'idle' });

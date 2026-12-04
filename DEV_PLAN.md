@@ -293,9 +293,10 @@ fish-swim is. A new one: its name in `MINIGAMES`, what it rolls in `rollMinigame
 (`updateMinigame`, `kickMinigame`), its word in `docs/events.md`.
 
 Done: 14.1, the fish that can't swim, `play:` and `catch:` (D206); 14.2, the helped fish comes back, `pool:`,
-`trigger: catch` and `release:` (D207).
+`trigger: catch` and `release:` (D207); 14.3, the water devil, `play: fish-bombs` drawn over the spot, and
+`lose: 1d6 fish` (D209), with its testbed on the art sheet.
 
-- [ ] **14.3** The water devil: **fish-bombs**, a minigame **drawn on the scene** (the spot's painting still showing).
+- [x] **14.3** The water devil: **fish-bombs**, a minigame **drawn on the scene** (the spot's painting still showing).
   The owner made it first as a stand-alone page with Claude desktop (a canvas game, "Bomb Toss", 800×560); this is
   that spec converted. *The owner's answers (2026-12-04)* are folded in; where the spec and these differ, these win.
   - **The game.** A blue water devil (a placeholder in code: a blue square with horns, CR-21) stands on the water
@@ -402,6 +403,10 @@ and of water, the water that once stopped dragonfire. Items, spots and events; w
 **A treasure pass** (the owner, 2026-11-30): once the town is fuller, go through where every piece of gear comes
 from (treasure, vendors, rewards); the adjustable line stays in the common treasure until then.
 
+**The scrap dealer's trinket from the Arcana** (14.3): the Arcana of Fish Explosions, won from the water devil, is
+meant to be one of the ingredients the scrap dealer turns into a trinket, once crafting exists (8.3). What the
+trinket does, and what else goes into it, are the owner's to say.
+
 **Items** (`docs/ideas/items.md`): twenty picked from a hundred, among them the Lucky d20 bobber, the Fish-scale
 compass, Polarised spectacles, the Trophy plaque in the room, the Stopped pocket watch and the Last Bobber. Each
 needs a little engine work of its own; none is scheduled.
@@ -428,7 +433,12 @@ Loose ends, limits and things never seen working, found along the way (D182). No
 the owner or a place in a phase.
 
 - **Minigames (14.1):** a fish-swim run won has been played only in node (`test/minigames.test.js`); the browser
-  check loses one on purpose. A choice with `play:` and `go:` together has never been written: the move happens when
+  check loses one on purpose. **fish-bombs (14.3)** has been seen only in headless Chromium (`tools/verify.mjs`):
+  never in a real browser or on a real phone, so how it feels, whether the fish are big enough to tap, whether the
+  little d20 per throw is too noisy, and whether the shake reads are all unknown. A run won, and a red fish armed and
+  thrown, have been played only in node; the browser check throws one fish back (hit or miss) and loses the rest.
+  The devil's place is the painting's horizon halfway to the bottom: on the open water and the reedy shore that is
+  row 183; at the pond, the swamp and the sewers it has not been looked at. A choice with `play:` and `go:` together has never been written: the move happens when
   the choice is taken, and the arrival once the game is over. The helped pumpkinseed (14.2) starts its event only
   when caught on the line: grabbed in the Fighter's dive it goes in the bucket with no word.
 - **The dive's grey die (D208)** is checked by counting the grey die's colours anywhere in the screenshot, not on the
@@ -588,7 +598,13 @@ placeholder, it's added here.
   "Ragpicker" stand in for real titles), and their rolled names and looks, all marked placeholders.*
 - [ ] **CR-21** The minigames' art (14.1). *Placeholders:* fish-swim's obstacles, plain bars in `src/scene/minigames.js`
   (a brown root from the top, green reeds from the bottom, each with a dark edge), and its water, the dive's bands with no
-  shafts or weed; the hint "Tap to swim" in the dive timer's box.
+  shafts or weed; the hint "Tap to swim" in the dive timer's box. *From 14.3, fish-bombs, all drawn in code in
+  `src/scene/minigames.js`:* the water devil (a blue square with cream horns, yellow eyes and a grin, a line of foam at
+  his feet; white when hit); his fish in five sizes (a dark round blob with a tail, a fuse and a two-colour spark; a
+  red one with its counter in a 3×5 digit; white flicker while it fizzles); the hearts (7×6, red or dark); the rings
+  (gold on a fish, faint where a tap missed), the wall splash, the air burst and the explosion (rings of pixels and a
+  dithered disc); the shake (one or two whole pixels); the hint "Tap a fish to throw it back" and the floating words
+  ("19+", "17 Hit!", "17 Missed", "Armed!") in `src/strings.js`.
 
 ## Writing
 
@@ -603,7 +619,9 @@ placeholder, it's added here.
   retired (8.21). From 8.22: the bird's tally line and hand-in, the bog's three wins by class, and the stairs' line
   before the room is the player's (`inn-stairs`, retired in 13.20). From 8.20: the Guild's events (`guild-man`,
   `guild-man-back`, `guild-offer`, `guild-rats`, `sewer-ladder`), the night's line kept out of the sewers (`nightfall`), the Sewer ratfish (name, taste line, numbers), the Guild token (name, flavour), and the
-  sewers' names (`the City's sewers`, `the outflow`).*
+  sewers' names (`the City's sewers`, `the outflow`).* *From 14.3: the water devil's event (`water-devil`), all of
+  it, his first words and his return's, the win (he tastes his own medicine) and the loss, and the Arcana of Fish
+  Explosions' flavour.*
 - [ ] **CR-12** Names: the spots (placeholder names since D101), the "Greedy" and "Bent" marks on fish (D106), and the
   perks' names and texts (all Claude's). *From Phase 11: the Conservationist's and Look
   Underwater's descriptions, the Queasy debuff, the fight styles' journal and manoeuvre lines

@@ -54,7 +54,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 |---|---|
 | rogue-fisher | effects |
 
-## events (30)
+## events (31)
 
 | id | what is a placeholder |
 |---|---|
@@ -86,6 +86,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | the-inn | all of it |
 | the-marked-stone | all of it |
 | the-scholar | all of it |
+| water-devil | all of it |
 | welcome | all of it |
 | your-room | all of it |
 
@@ -229,12 +230,13 @@ their `CR-n` task in `DEV_PLAN.md`.
 | yellow-perch | stew |
 | zander | stew |
 
-## items (40)
+## items (41)
 
 | id | what is a placeholder |
 |---|---|
 | adjustable-line | name, flavor |
 | alchemists-vial | flavor |
+| arcana-of-fish-explosions | flavor |
 | calming-draught | all of it |
 | canadian-waterweed | flavor |
 | elven-cogwheel | all of it |

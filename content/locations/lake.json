@@ -742,6 +742,12 @@
           "id": "goliath-tigerfish",
           "weight": 42
         }
+      ],
+      "events": [
+        {
+          "id": "water-devil",
+          "weight": 1
+        }
       ]
     },
     {

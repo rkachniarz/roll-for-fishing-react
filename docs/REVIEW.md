@@ -27,6 +27,31 @@ Items with no note are left alone.
 
 Newest first.
 
+## The water devil: to try in the game and on the art sheet (14.3)
+
+Start it from the `?dev` bench (Events: `water-devil`), best at the open water; or play it on the art sheet
+(`art.html`, "The water devil (fish-bombs)"), where the sliders change the numbers as you play.
+
+- **The game's name, `fish-bombs`**, as `play: fish-bombs` writes it. Fine, or another?
+- **The numbers I had to guess** (`FISH_BOMBS` in `src/engine/minigames.js`; the spec didn't give them): a tap counts
+  6 px outside a fish; a throw goes no higher than 18 px from the top; it lands at least 12 px inside the walls; the
+  first throw 0.8 s after the first tap and after each heart lost; a bumped red fish goes up at 137 px/s and 55 px/s
+  sideways; a miss flies 18–34 px to his side and 12–28 px above his hands; he flashes white 0.3 s; he stands at
+  least 24 px inside the play area. The fish's five sizes are radii 2, 3, 4, 5 and 6 px.
+- **The spec's numbers scaled by 256/560** (gravity 238 rising to 412, the rise of 32 px, his move of 73 px), its
+  times kept. The drop from the devil to the bottom is only 73 px at the open water, so the fish fall fast and the
+  bands are 18 px each. Too fast, too easy, too hard?
+- **A d20 per throw:** each toss-back rolls the small d20 over the scene with the show dice setting on, as you
+  asked; with several fish it may be a lot of dice. Keep it, or the words only?
+- **The words on screen** (placeholders): the hint "Tap a fish to throw it back", "19+", "17 Hit!", "17 Missed" and
+  "Armed!".
+- **Where things are:** the devil's hearts along the top middle, yours along the bottom middle (fish land on them);
+  a key (Space) only starts the game, it can't throw.
+- **The event** (`content/events/water-devil.md`, all placeholder words): at the open water only, weight 1 in its
+  own draw (the spot had none). One choice, "Stand your ground": should there be a way to flee, and what would it
+  cost? Lost, he takes a d6 of fish, the least valuable first, and is away **d6 + 2 days**.
+- **The Arcana of Fish Explosions:** common stuff, value 3 (a guess), flavour mine.
+
 ## The first minigame: to try in the game (14.1)
 
 Start it from the `?dev` bench (Events: `fish-cant-swim`), at the reedy shore or anywhere.

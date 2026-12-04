@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schemas/item.schema.json",
+  "id": "arcana-of-fish-explosions",
+  "placeholder": [
+    "flavor"
+  ],
+  "category": "stuff",
+  "name": "Arcana of Fish Explosions",
+  "flavor": "A scorched little book of blue pages, every one about making fish go bang. The devil's own notes.",
+  "rarity": "common",
+  "value": 3
+}

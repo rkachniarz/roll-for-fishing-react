@@ -1133,6 +1133,23 @@ in batches on 2026-12-02. Listed in the order they landed; the owner's questions
   event, and warns of one nothing names. The new event `swimmer-caught` is a placeholder. Tests in
   `test/minigames.test.js`: the fish in the pool at the species' maximum, met; caught, the event opens and
   knows it; let go it leaves bucket and pool, kept it costs 1 Luck; another pumpkinseed starts nothing.
+- **14.3** The water devil, fish-bombs (2026-12-04, D209): the owner's stand-alone "Bomb Toss" page, converted with
+  the owner's answers. `src/engine/minigames.js` holds its rules as pure functions of the time gone by
+  (`bombStart`, `bombStep`, `bombTap`) and its numbers in one `@knob` object, `FISH_BOMBS`, the spec's distances
+  scaled by 256/560; `rollMinigame` rolls only a seed from the `minigames` stream and the run draws the rest from it
+  in order (the toss-back d20 with `roll20`), so no new stream and no new save version. `src/scene/minigames.js`
+  draws it over the spot's painting (`drawBombRun`, all placeholders, CR-21), and `src/scene/scene.js` gives the
+  painting's horizon, the visible edges and the shake. The page (`src/main.js`, `updateBombs`) shows each toss-back
+  roll as floating words and, with the show dice setting, a d20 over the scene. `lose: 1d6 fish` is a new rolled
+  count in `tools/event-text.mjs`, rolled in `applyEffect` from the `events` stream. The event `water-devil` and the
+  item `arcana-of-fish-explosions` are placeholders at the open water. The art sheet has a playable testbed with
+  sliders ("The water devil (fish-bombs)"). Measured in `test/minigames.test.js`: over 2000 seeds per band the
+  toss-back hits 5%, 10%, 15% and 20% of the time (within 2.5 points); a fish landing costs exactly one heart, bursts
+  the rest and moves the devil at least 73 px over 200 seeds; a red 2 takes two taps 0.12 s apart and a third throws
+  it, a tap within 0.12 s counting for nothing; with no taps the game is lost on the player's third heart, and a
+  player throwing back every fish once it is within 10 px of the ground beats the devil in some of thirty seeds. The
+  browser check (`fish-bombs` in `tools/verify.mjs`) taps a fish once it is low, sees "19+" and then the number with
+  Hit! or Missed float up, and loses the rest.
 
 ## The owner's notes on REVIEW.md (2026-12-04)
 

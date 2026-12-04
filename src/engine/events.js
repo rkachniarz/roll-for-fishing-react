@@ -741,7 +741,9 @@ function applyEffect(state, effect, dice) {
         state.flags[effect.tally.name] = counter(state, effect.tally.name) + taken.reduce((n, t) => n + t.count, 0);
         return taken.map(({ fish, count }) => ({ type: 'event-lost-fish', fish, count }));
       }
-      return takeFish(state, effect, dice.events).map(({ fish, count }) => ({ type: 'event-lost-fish', fish, count }));
+      // A rolled count (14.3): the die from the `events` stream, then as many as there are, up to it.
+      const count = effect.die ? EVENT_DICE[effect.die](dice.events) : effect.count;
+      return takeFish(state, { ...effect, count }, dice.events).map(({ fish, count }) => ({ type: 'event-lost-fish', fish, count }));
     }
     case 'go': {
       // Moved by an event (7.6): the surface features stay behind, as with travel.
