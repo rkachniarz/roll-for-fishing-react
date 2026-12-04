@@ -27,7 +27,7 @@
 // The indented lines under a choice are its requirements
 // (`needs:`) and effects (`gain:`, `lose:`, `set:`, `clear:`), one per line;
 // the words after them are the vocabulary below, and a new word is code work
-// (D42). This file only reads the text; tools/content.mjs checks that the
+// (D42). `play:` and `catch:` (14.1) fork a choice as `roll:` does. This file only reads the text; tools/content.mjs checks that the
 // classes, items and fish it names exist.
 //
 // Trap: This file owns the event vocabulary and `docs/events.md` is the author's guide: a new word
@@ -35,6 +35,8 @@
 // test checks the two agree).
 //  Events are `.md`, not JSON (D45, D84); their text is a list of parts, each its own string key
 //   (D88). The engine imports only typedefs from here.
+
+import { MINIGAMES } from '../src/engine/minigames.js';
 
 /** Requirement words, as `needs: <word> …` (D84). */
 export const NEEDS = {
@@ -124,16 +126,20 @@ export const EFFECTS = {
   sleep: 'sleep: the player sleeps until the next morning, and wakes rested (R17.4)',
   shop: "shop: <vendor id>: the vendor's barter window opens when the event ends (R18.2)",
   pick: 'pick: <name> <n>: one of 1 to n not picked before, at random: sets the flag <name>-<k> and the counter <name> to k; with all n picked, the counter goes to 0 (13.22)',
+  pool: 'pool: <fish id> [biggest] [event <event id>]: a fish of the species joins the pool here, met, as one let go; "biggest" at the most the species grows; with an event (trigger: catch), catching it starts that event (14.2)',
+  release: 'release: fish: the fish a "trigger: catch" event is about goes from the bucket, back to the water for good (14.2)',
+  play: 'play: <minigame> [fish id] else <slide id>: the event switches to the minigame; a win goes to the arrow, a loss to that slide (14.1)',
+  catch: "catch: <fish id> else <slide id>: a catch roll at once, d20 + Fishing Skill against the fish's d20 + difficulty; caught, it goes in the bucket and the choice to its arrow, else to that slide (14.1)",
 };
+
+/** The words that send a choice one of two ways (D192, 14.1): one per choice. */
+const FORKS = ['roll', 'play', 'catch'];
 
 /** Front matter `again:`: a visitor who comes back after so many casts or days (7.10). */
 const AGAIN = /^(\d+)\s+(casts?|days?)$/;
 
 export const TIMES = ['night', 'dawn', 'morning', 'noon', 'afternoon', 'sunset', 'evening'];
-export const TRIGGERS = ['meter', 'needs', 'item', 'arrive', 'tap'];
-
-/** What a silent event may do (13.19): the effect kinds a player wouldn't see happen. */
-const SILENT_EFFECTS = ['flag', 'count', 'timer'];
+export const TRIGGERS = ['meter', 'needs', 'item', 'arrive', 'tap', 'catch'];
 
 const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const INT = /^-?\d+$/;
@@ -163,7 +169,9 @@ const INT = /^-?\d+$/;
  *   | { kind: 'shop', id: string } | { kind: 'table', table: string }
  *   | { kind: 'roll', die: string, luck: boolean, add: number, target: number, else: string }
  *   | { kind: 'timer', name: string, die: string | null, add: number, unit: 'casts' | 'days' | 'half-year', here: boolean }
- *   | { kind: 'pick', name: string, of: number }} Effect
+ *   | { kind: 'pick', name: string, of: number }
+ *   | { kind: 'pool', species: string, biggest: boolean, event: string | null } | { kind: 'release' }
+ *   | { kind: 'play', game: string, species: string | null, else: string } | { kind: 'catch', species: string, else: string }} Effect
  * @typedef {string | { needs: Need[], text: string, otherwise?: string }} Part  Plain text, or text
  *   shown only when its needs are met, with what to show otherwise (D88).
  * @typedef {Part[]} Text
@@ -171,7 +179,7 @@ const INT = /^-?\d+$/;
  * @typedef {{ text: Text, choices: Choice[] }} Slide
  * @typedef {{ id: string, title: Text, once: boolean, trigger: string, needs: Need[],
  *   art?: string, face?: string, again?: { casts?: number, days?: number }, first: string, slides: Record<string, Slide>,
- *   placeholder?: boolean, retired?: boolean, silent?: boolean }} GameEventData
+ *   placeholder?: boolean, retired?: boolean }} GameEventData
  */
 
 /**
@@ -396,6 +404,25 @@ function parseEffect(verb, words) {
     }
     return { kind: 'roll', die: m[1], luck: mods.luck, add: mods.add, target: Number(m[3]), else: m[4] };
   }
+  if (verb === 'pool') {
+    // pool: pumpkinseed biggest event swimmer-caught (14.2)
+    const m = /^([a-z0-9-]+)(\s+biggest)?(?:\s+event\s+([a-z0-9-]+))?$/.exec(words.trim());
+    if (!m) return '"pool" takes a fish, maybe "biggest", maybe "event" and an event: pool: pumpkinseed biggest event swimmer-caught';
+    return { kind: 'pool', species: m[1], biggest: Boolean(m[2]), event: m[3] ?? null };
+  }
+  if (verb === 'release') return words.trim() === 'fish' ? { kind: 'release' } : '"release" takes "fish": release: fish';
+  if (verb === 'play') {
+    // play: fish-swim perch else sank (14.1)
+    const m = /^([a-z0-9-]+)(?:\s+([a-z0-9-]+))?\s+else\s+(\S+)$/.exec(words.trim());
+    if (!m || !MINIGAMES.includes(m[1]) || !ID.test(m[3])) return `"play" takes a minigame (${MINIGAMES.join(', ')}), maybe a fish, and the slide for a loss: play: fish-swim perch else sank`;
+    return { kind: 'play', game: m[1], species: m[2] ?? null, else: m[3] };
+  }
+  if (verb === 'catch') {
+    // catch: perch else got-away (14.1)
+    const m = /^([a-z0-9-]+)\s+else\s+(\S+)$/.exec(words.trim());
+    if (!m || !ID.test(m[2])) return '"catch" takes a fish and the slide for a miss: catch: perch else got-away';
+    return { kind: 'catch', species: m[1], else: m[2] };
+  }
   if (verb === 'timer') {
     // timer: guard d6+3 casts while here | timer: bird-away d6 days | timer: nap 5 casts (8.17)
     // timer: guild-call next half-year: a day of the next half of the year, at random (8.20)
@@ -525,7 +552,7 @@ export function parseEvent(text) {
       const need = parseNeed(m[2]);
       if (typeof need === 'string') fail(i, need);
       else eventNeeds.push(need);
-    } else if (!['id', 'title', 'once', 'trigger', 'art', 'face', 'again', 'placeholder', 'retired', 'silent'].includes(m[1])) fail(i, `no front matter key "${m[1]}"`);
+    } else if (!['id', 'title', 'once', 'trigger', 'art', 'face', 'again', 'placeholder', 'retired'].includes(m[1])) fail(i, `no front matter key "${m[1]}"`);
     else if (m[1] in front) fail(i, `"${m[1]}" twice (an event has one ${m[1]})`);
     else front[m[1]] = m[2];
   }
@@ -537,10 +564,6 @@ export function parseEvent(text) {
   if (front.once !== undefined && front.once !== 'true' && front.once !== 'false') fail(0, '"once" is true or false');
   if (front.placeholder !== undefined && front.placeholder !== 'true' && front.placeholder !== 'false') fail(0, '"placeholder" is true or false (D124)');
   if (front.retired !== undefined && front.retired !== 'true' && front.retired !== 'false') fail(0, '"retired" is true or false (D44)');
-  if (front.silent !== undefined && front.silent !== 'true' && front.silent !== 'false') fail(0, '"silent" is true or false (13.19)');
-  const silent = front.silent === 'true';
-  if (silent && front.trigger !== 'needs') fail(0, 'a silent event starts on its needs: "trigger: needs" (13.19)');
-  if (silent && (front.art !== undefined || front.face !== undefined)) fail(0, 'a silent event shows nothing: no "art" or "face" (13.19)');
   // A face in the portrait is someone's from content/people/ (D187); a picture is an icon (D142). One or the other.
   if (front.face !== undefined && !ID.test(front.face)) fail(0, '"face" is the id of someone in content/people/');
   if (front.face !== undefined && front.art !== undefined) fail(0, '"art" or "face": the portrait shows one picture');
@@ -632,11 +655,11 @@ export function parseEvent(text) {
       } else if (m[1] in EFFECTS) {
         const effect = parseEffect(m[1], m[2]);
         if (typeof effect === 'string') fail(i, effect);
-        else if (effect.kind === 'roll' && choice.effects.some((e) => e.kind === 'roll')) fail(i, 'one "roll" per choice');
+        else if (FORKS.includes(effect.kind) && choice.effects.some((e) => FORKS.includes(e.kind))) fail(i, `one of ${FORKS.map((w) => `"${w}"`).join(', ')} per choice`);
         else {
           choice.effects.push(effect);
-          // A miss goes to its own slide (D192).
-          if (effect.kind === 'roll') arrows.push({ to: effect.else, line: i });
+          // A miss or a loss goes to its own slide (D192, 14.1).
+          if (FORKS.includes(effect.kind)) arrows.push({ to: /** @type {{ else: string }} */ (effect).else, line: i });
         }
       } else fail(i, `no word "${m[1]}" (known: needs, ${Object.keys(EFFECTS).join(', ')})`);
       continue;
@@ -650,14 +673,6 @@ export function parseEvent(text) {
   endSlide();
 
   if (!first) errors.push('no slides (a slide starts with "## id")');
-  // A silent event (13.19, D204): one slide, and only what a player wouldn't see happen (flags, counters, timers).
-  if (silent) {
-    if (Object.keys(slides).length !== 1) errors.push('a silent event has one slide: nothing moves from slide to slide unseen');
-    for (const c of Object.values(slides).flatMap((sl) => sl.choices)) {
-      if (c.to !== 'end') errors.push('the choices of a silent event go "-> end"');
-      for (const e of c.effects) if (!SILENT_EFFECTS.includes(e.kind)) errors.push(`a silent event only sets, clears and counts flags and sets timers, not "${e.kind}"`);
-    }
-  }
   for (const a of arrows) if (a.to !== 'end' && !slides[a.to]) fail(a.line, `no slide "${a.to}"`);
   if (errors.length) return { event: null, errors };
 
@@ -681,8 +696,6 @@ export function parseEvent(text) {
   if (front.placeholder === 'true') event.placeholder = true;
   // Ids are permanent (D44): an event no longer used stays, and never opens.
   if (front.retired === 'true') event.retired = true;
-  // Never shown: its first open choice is taken unseen once it can start (13.19, D204).
-  if (silent) event.silent = true;
   if (again) event.again = again[2].startsWith('cast') ? { casts: Number(again[1]) } : { days: Number(again[1]) };
   return { event, errors };
 }

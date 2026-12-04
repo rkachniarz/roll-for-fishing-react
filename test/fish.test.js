@@ -7,7 +7,7 @@ import { createRng, deriveSeed } from '../src/rng.js';
 import { diceFor } from '../src/dice.js';
 import { applyValue, deriveValues } from '../src/engine/values.js';
 import { locationTable, pick, preferenceFactor, preferencesMet, weatherWords } from '../src/engine/tables.js';
-import { bendFish, fishNameKeys, fishRarity, rollFish, sameFish, sizeBands } from '../src/engine/fish.js';
+import { bendFish, fishNameKeys, fishRarity, rollFish, sameFish, sizeBands, unstackFish } from '../src/engine/fish.js';
 import { weatherAt } from '../src/engine/weather.js';
 import { content } from '../src/generated/content.js';
 import { t } from '../src/strings.js';
@@ -237,4 +237,19 @@ test('a green sun is only ever a cloudless, dry summer sun, and greens the scene
   assert.equal(isGreenSun({ season: 'summer', weather: { clouds: 0, precipitation: 0 } }), false);
   // At night the sun is down: no tint.
   assert.equal(greenLight({ time: at(34, 1), season: 'summer', weather: green }), 0);
+});
+
+test('a bucket slot gives its marked fish first, but letting go takes an unmarked one first (D203, D208)', () => {
+  const roach = { species: 'roach', size: 20, rarity: 'common', difficulty: 1, xp: 1 };
+  const slot = () => ({ fish: roach, count: 3, released: 2 });
+  // Any removal but letting go: the two marked, then the plain one.
+  const taken = slot();
+  assert.deepEqual([1, 2, 3].map(() => Boolean(unstackFish(taken).released)), [true, true, false]);
+  assert.deepEqual(taken, { fish: roach, count: 0 });
+  // Letting go: the plain one, then the marked ones, never counting more marked than the slot holds.
+  const going = slot();
+  assert.deepEqual([1, 2, 3].map(() => Boolean(unstackFish(going, { unmarked: true }).released)), [false, true, true]);
+  assert.deepEqual(going, { fish: roach, count: 0 });
+  // A slot with none marked gives plain fish either way.
+  assert.equal(unstackFish({ fish: roach, count: 1 }, { unmarked: true }).released, undefined);
 });

@@ -679,6 +679,21 @@ function checkEvents(all, errors, warnings, root) {
       }
     }
   }
+  // A fish an event puts in the pool, naming the event its catch starts (14.2).
+  for (const ev of Object.values(all.events)) {
+    for (const slide of Object.values(/** @type {any} */ (ev).slides ?? {})) {
+      for (const choice of /** @type {any} */ (slide).choices) {
+        for (const effect of choice.effects) {
+          if (effect.kind !== 'pool' || !effect.event) continue;
+          const where = `content/events/${/** @type {any} */ (ev).id}.md`;
+          const event = all.events[effect.event];
+          if (!event) errors.push(`${where}: no event "${effect.event}"`);
+          else if (event.trigger !== 'catch') errors.push(`${where}: event "${effect.event}" needs "trigger: catch" to be started by catching a fish`);
+          else started(effect.event, /** @type {any} */ (ev).id);
+        }
+      }
+    }
+  }
   for (const item of Object.values(all.items)) {
     if (!item.event) continue;
     const event = all.events[item.event];
@@ -835,9 +850,8 @@ function checkEvents(all, errors, warnings, root) {
     for (const need of event.needs) checkNeed(where, need);
     if (event.face && !all.people[event.face]) errors.push(`${where}: "face: ${event.face}", but there is no content/people/${event.face}.json`);
     if (event.trigger === 'needs' && event.needs.length === 0) errors.push(`${where}: "trigger: needs" with no needs would start at once`);
-    // A silent one (13.19) that comes back clears its own needs, as the Guild's man leaving does.
-    if (event.trigger === 'needs' && !event.once && !event.again && !event.silent) warnings.push(`${where}: "trigger: needs" with "once: false" starts again after every cast while its needs are met`);
-    if ((event.trigger === 'meter' || event.trigger === 'item' || event.trigger === 'tap') && !event.retired && !startedBy.has(event.id)) warnings.push(`${where}: nothing starts it`);
+    if (event.trigger === 'needs' && !event.once && !event.again && !event.retired) warnings.push(`${where}: "trigger: needs" with "once: false" starts again after every cast while its needs are met`);
+    if ((event.trigger === 'meter' || event.trigger === 'item' || event.trigger === 'tap' || event.trigger === 'catch') && !event.retired && !startedBy.has(event.id)) warnings.push(`${where}: nothing starts it`);
     if (event.trigger === 'arrive' && !event.needs.some((/** @type {any} */ n) => n.kind === 'location' || n.kind === 'spot')) {
       warnings.push(`${where}: "trigger: arrive" with no "needs: location" or "needs: spot" starts on arriving anywhere`);
     }
@@ -864,7 +878,11 @@ function checkEvents(all, errors, warnings, root) {
         reached.add(choice.to);
         for (const need of choice.needs) checkNeed(`${where} (${id})`, need);
         for (const effect of choice.effects) {
-          if (effect.kind === 'roll') reached.add(effect.else);
+          // A miss or a loss has its own slide (D192, 14.1).
+          if (effect.kind === 'roll' || effect.kind === 'play' || effect.kind === 'catch') reached.add(effect.else);
+          if (effect.kind === 'pool' && !all.fish[effect.species]) errors.push(`${where} (${id}): no fish "${effect.species}"`);
+          if (effect.kind === 'release' && event.trigger !== 'catch') errors.push(`${where} (${id}): "release: fish" lets go the fish a "trigger: catch" event is about; this one has none`);
+          if ((effect.kind === 'play' || effect.kind === 'catch') && effect.species && !all.fish[effect.species]) errors.push(`${where} (${id}): no fish "${effect.species}"`);
           if (effect.kind === 'table' && all.tables[effect.table]?.kind !== 'loot') errors.push(`${where} (${id}): no loot table "${effect.table}"`);
           if (effect.kind === 'item' && !all.items[effect.id]) errors.push(`${where} (${id}): no item "${effect.id}"`);
           if (effect.kind === 'fish' && effect.species && !all.fish[effect.species]) errors.push(`${where} (${id}): no fish "${effect.species}"`);

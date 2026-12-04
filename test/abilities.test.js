@@ -3,7 +3,7 @@
 // catch, "next cast" abilities as buffs, abilities that light up.
 
 import { test } from 'node:test';
-import { diveStrike, endDive } from '../src/engine/dive.js';
+import { diveRollWon, diveStrike, endDive } from '../src/engine/dive.js';
 import assert from 'node:assert/strict';
 import { content } from '../src/generated/content.js';
 import { newGame } from '../src/engine/state.js';
@@ -180,6 +180,14 @@ test('Jump In lights up when a fish gets away, dives after it among others, and 
     return;
   }
   assert.fail('no fish ever got away');
+});
+
+test("the dive's roll: whose die won, so the losing one greys (D208)", () => {
+  assert.equal(diveRollWon({ playerRoll: 12, playerTotal: 15, fishRoll: 9, required: 15 }), true, 'a tie goes to the player');
+  assert.equal(diveRollWon({ playerRoll: 12, playerTotal: 14, fishRoll: 9, required: 15 }), false);
+  assert.equal(diveRollWon({ playerRoll: 20, playerTotal: 21, fishRoll: 19, required: 30 }), true, 'a natural 20 lands it');
+  assert.equal(diveRollWon({ playerRoll: 20, playerTotal: 25, fishRoll: 20, required: 24 }), true, 'two 20s: the totals decide');
+  assert.equal(diveRollWon({ playerRoll: 20, playerTotal: 21, fishRoll: 20, required: 26 }), false);
 });
 
 test('a dive that stocks the pool keeps the pool stream where the stocking left it (D53, D139)', () => {

@@ -158,12 +158,13 @@ function takeFish(state, cost) {
  * One fish out of a bucket stack. Changes `state` in place.
  * @param {GameState} state
  * @param {number} index
+ * @param {{ unmarked?: boolean }} [options]  `unmarked`: one never let go first, for letting go (D208).
  * @returns {FishInstance | null}
  */
-function fromBucket(state, index) {
+function fromBucket(state, index, options) {
   const stack = state.bucket[index];
   if (!stack) return null;
-  const fish = unstackFish(stack);
+  const fish = unstackFish(stack, options);
   state.bucket = state.bucket.filter((b) => b.count > 0);
   return fish;
 }
@@ -180,7 +181,8 @@ export function letGo(state, index) {
   // In town there's no water to let it go into (R21.1).
   if (content.locations[state.location]?.town) return { state, events: [] };
   const next = structuredClone(state);
-  const fish = fromBucket(next, index);
+  // One never let go first, so it counts for the Conservationist while the slot has one (D208).
+  const fish = fromBucket(next, index, { unmarked: true });
   if (!fish) return { state, events: [] };
   const { champion, ...plain } = /** @type {FishInstance & { champion?: string }} */ (fish);
   // Marked as let go: it counts for the Conservationist only once, however often it comes back (D203).
@@ -434,14 +436,20 @@ export function tankMeals(state, given) {
 }
 
 /**
- * What feeding the tank would take now (D203, refines D152): a live bait from
- * the bags, the first there; else the smallest fish in the bucket that a
- * hunter in the tank could eat; else nothing, and Feed is refused.
+ * What feeding the tank would take now (D203, D208, refines D152): a live bait
+ * from the bags, the cheapest by its value (the first in the bags of those as
+ * cheap); else the smallest fish in the bucket that a hunter in the tank could
+ * eat; else nothing, and Feed is refused with a line.
  * @param {GameState} state
  * @returns {{ item: string } | { index: number } | null}  The bait, or the bucket stack.
  */
 export function tankFood(state) {
-  const bait = state.bags.find((b) => content.items[b.id]?.live);
+  /** @type {{ id: string } | undefined} */
+  let bait;
+  for (const b of state.bags) {
+    if (!content.items[b.id]?.live) continue;
+    if (!bait || (content.items[b.id].value ?? 0) < (content.items[bait.id].value ?? 0)) bait = b;
+  }
   if (bait) return { item: bait.id };
   const hunters = (state.aquarium ?? []).filter((f) => content.fish[f.species]?.predator);
   let best = -1;
@@ -453,7 +461,7 @@ export function tankFood(state) {
 }
 
 /**
- * Feeds the tank (D152, D203): a live bait from the bags, else the smallest
+ * Feeds the tank (D152, D203, D208): the cheapest live bait in the bags, else the smallest
  * bucket fish a hunter could eat, and the predators don't hunt for a few game
  * days. With neither, refused with a line saying what it needs.
  * @param {GameState} state

@@ -386,8 +386,14 @@ test('location and spot requirements, and an empty gain line', () => {
 
 test('the event meter: a d4 per cast, +1 for an empty hook, fires above 100 at the Lake', () => {
   const dice = diceFor(createRng(5));
-  // The reedy shore's own draws (the escaped prisoner, 8.18; the junk collector away, 8.12) out, to leave the Lake's frog.
-  const s = structuredClone({ ...game(), eventsSeen: { welcome: 1, 'escaped-prisoner': 1 }, timers: { 'junk-away': { time: 1e9 } } });
+  // The reedy shore's own draws (the escaped prisoner, 8.18; the junk collector away, 8.12; the fish that can't swim
+  // seen today, 14.1) out, to leave the Lake's frog.
+  const s = structuredClone({
+    ...game(),
+    eventsSeen: { welcome: 1, 'escaped-prisoner': 1, 'fish-cant-swim': 1 },
+    eventsLast: { 'fish-cant-swim': { cast: 0, time: game().time } },
+    timers: { 'junk-away': { time: 1e9 } },
+  });
   afterCast(s, dice, {});
   assert.ok(s.eventMeter >= 1 && s.eventMeter <= 4);
   const before = s.eventMeter;
@@ -774,7 +780,7 @@ y
   assert.match(bad('roll: d20 14 else end'), /"roll" takes a die/, 'the target says "or more"');
   assert.match(bad('roll: d20 - luck 14+ else end'), /"roll" takes a die/);
   assert.match(bad('roll: d20 14+ else nowhere'), /no slide "nowhere"/);
-  assert.match(bad('roll: d20 14+ else end\n  roll: d6 3+ else end'), /one "roll" per choice/);
+  assert.match(bad('roll: d20 14+ else end\n  roll: d6 3+ else end'), /one of "roll", "play", "catch" per choice/);
   assert.match(bad('timer: guard soon'), /"timer" takes a name/);
   assert.match(bad('timer: guard 0 casts'), /"timer" takes a name/);
   assert.match(bad('timer: guard d6 weeks'), /"timer" takes a name/);
@@ -1527,7 +1533,7 @@ test('the Guild ignored: gone after a d4 of days without a word, back a d6 of ni
   const gone = /** @type {number} */ (s.timers['guild-wait'].time);
   assert.ok(!spotIds({ ...s, time: night(Math.floor(gone / DAY) + 1) }).includes('thief'), 'gone once his wait is up');
 
-  // He leaves without a word (D204): no event shown, wherever the player is when it is noticed, and his return
+  // He leaves without a word (D204), the engine clearing his wait (D208): no event shown, wherever the player is when it is noticed, and his return
   // counted from when his wait ran out, not from then.
   const later = gone + 10 * DAY;
   /** @param {GameState} from @param {number} time */
@@ -1548,7 +1554,7 @@ test('the Guild ignored: gone after a d4 of days without a word, back a d6 of ni
   // And arriving at the square: no empty shade, only the man back if his nights are up.
   s = structuredClone({ ...s, time: night(Math.floor(comes / DAY) + 1) });
   assert.deepEqual(arrive(s), [{ type: 'event-started', event: 'guild-man-back' }]);
-  assert.equal(s.eventsLast?.['guild-man-gone']?.time, gone, 'settled as of the end of his wait');
+  assert.equal(s.eventsSeen['guild-man-gone'], undefined, 'no event: the engine cleared his wait (D208)');
   s = choose(s, 0).state;
   assert.match(slideText(tapHotspot(s, 'thief').state), /Will you come with me\?/, 'the same offer');
 
@@ -1562,18 +1568,38 @@ test('the Guild ignored: gone after a d4 of days without a word, back a d6 of ni
   assert.ok(call >= (half + 1) * 56 && call < (half + 2) * 56, String(call));
 });
 
-test('a silent event: only flags, counters and timers, one slide, started by its needs (13.19)', () => {
-  /** @param {string} front @param {string} body */
-  const file = (front, body) => `---\nid: test-quiet\ntitle: x\n${front}needs: flag a\n---\n\n## a\nx\n\n${body}`;
-  const ok = parseEvent(file('trigger: needs\nsilent: true\n', '- Done -> end\n  clear: a\n  add: b 1\n  timer: c 3 days\n'));
-  assert.deepEqual(ok.errors, []);
-  assert.equal(ok.event?.silent, true);
-  const bad = (/** @type {string} */ text) => parseEvent(text).errors.join(' | ');
-  assert.match(bad(file('silent: true\n', '- Done -> end\n  clear: a\n')), /trigger: needs/);
-  assert.match(bad(file('trigger: needs\nsilent: true\n', '- Done -> end\n  gain: 5 xp\n')), /not "xp"/);
-  assert.match(bad(file('trigger: needs\nsilent: true\n', '- On -> b\n\n## b\ny\n\n- Done -> end\n')), /one slide/);
-  assert.equal(content.events['guild-man-gone'].silent, true);
-  assert.equal(content.events['guild-man-leaves'].silent, true);
+test("no silent events (D208): the word is gone, the Guild's man's two retired, the engine clears his wait", () => {
+  const file = `---
+id: test-quiet
+title: x
+trigger: needs
+silent: true
+needs: flag a
+---
+
+## a
+x
+
+- Done -> end
+  clear: a
+`;
+  assert.match(parseEvent(file).errors.join(' | '), /no front matter key "silent"/);
+  for (const id of ['guild-man-gone', 'guild-man-leaves']) {
+    assert.equal(content.events[id].retired, true, `${id} retired (D44)`);
+    assert.equal(content.events[id].silent, undefined);
+  }
+  // A wait not yet run out, or none at all: nothing happens.
+  const base = /** @type {GameState} */ (structuredClone(game()));
+  const waiting = structuredClone({ ...base, timers: { 'guild-wait': { time: base.time + DAY } } });
+  arrive(waiting);
+  assert.deepEqual(waiting.timers, { 'guild-wait': { time: base.time + DAY } });
+  assert.deepEqual(waiting.streams, base.streams, 'no die drawn');
+  // Run out by casts rather than days (no such wait yet, but a timer can be): cleared, his call counted from now.
+  const casts = structuredClone({ ...base, timers: { 'guild-wait': { casts: base.book.casts } } });
+  arrive(casts);
+  assert.equal(casts.timers['guild-wait'], undefined);
+  const back = (/** @type {number} */ (casts.timers['guild-call'].time) - casts.time) / DAY;
+  assert.ok(back >= 1 && back <= 6, `a d6 of days: ${back}`);
 });
 
 test('the sewers: hidden, a ratfish found only there, and the white items townsfolk need (8.20)', () => {

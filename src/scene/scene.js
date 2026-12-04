@@ -27,6 +27,7 @@ import { createSky } from './sky.js';
 import { createSkyLayer, minutesOf } from './sky-layer.js';
 import { createDice } from './dice.js';
 import { createViews, drawHotspots } from './views.js';
+import { createMinigames } from './minigames.js';
 import { createShoal } from './swim.js';
 import { createRings } from './rings.js';
 import { paintPond, pondSeason } from './pond.js';
@@ -311,6 +312,8 @@ export async function createScene(canvas, rand, look = {}) {
 
   // The town, the room, the dive: in the water's place when there is one (R17.1, R20.3).
   const views = createViews(app.stage, rand);
+  // A minigame an event started (14.1), over the water and any view.
+  const minigames = createMinigames(app.stage, rand);
 
   // Dice, over everything: they're on the desk, not in the picture, so the
   // light of the hour doesn't tint them (D99).
@@ -334,6 +337,7 @@ export async function createScene(canvas, rand, look = {}) {
     // Dice already thrown keep their place in the play area, which has moved.
     dice.setSize(width, SIZE, offset - was);
     views.setSize(width, offset);
+    minigames.setSize(width, offset);
     paintWidth();
     paintSpot();
     showPainting();
@@ -759,6 +763,13 @@ export async function createScene(canvas, rand, look = {}) {
      * @param {import('./views.js').View | null} view
      */
     setView: views.set,
+    /**
+     * Which minigame shows over everything but the dice (14.1), or none.
+     * @param {{ game: string, species: string | null } | null} game
+     */
+    setMinigame: minigames.set,
+    /** Draws a run of fish-swim where it is now (14.1). */
+    drawSwim: minigames.drawSwim,
     /** What's at a point in the play area in the view: a building, or a fish. */
     viewHit: views.hit,
     /** Where a fish swimming in the view is now, in the play area's pixels. */

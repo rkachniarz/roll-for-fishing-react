@@ -59,6 +59,11 @@ export const AREAS = [
     files: ['src/engine/events.js', 'src/engine/hotspots.js', 'src/engine/chatter.js', 'content/chatter/', 'schemas/chatter.schema.json', 'tools/event-text.mjs', 'src/ui/event-words.js', 'src/ui/map.js', 'tools/map.py', 'content/events/', 'content/locations/', 'schemas/location.schema.json'],
   },
   {
+    name: 'Minigames',
+    about: "Small games an event switches to (`play:`, 14.1): what each rolls when it starts, its physics, and its view.",
+    files: ['src/engine/minigames.js', 'src/scene/minigames.js'],
+  },
+  {
     name: 'People: faces and names',
     about: "How people look and what they are called: the parts and colours of a face, portraits drawn from them, the peoples' names, the named townsfolk, strangers, the player's look.",
     files: ['src/engine/looks.js', 'src/engine/people.js', 'src/scene/faces.js', 'tools/face-template.mjs', 'tools/names.mjs', 'content/names/', 'content/people/', 'schemas/name-list.schema.json', 'schemas/person.schema.json'],

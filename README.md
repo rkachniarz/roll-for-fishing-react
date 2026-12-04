@@ -92,6 +92,7 @@ and the art sheet at `/art.html` there.
 | `src/engine/spawning.js` | The water's temperature, and who is spawning (D149) |
 | `src/engine/pool.js` | The fish under the surface at a spot (D139, D156, D157): stocking its pool, every pool's turn with each part of the day (leaving, predators, arrivals, spawners), the drift and the shoals, its room, which fish show as shadows and the one a cast lands on, the wizard's Look Underwater |
 | `src/engine/dive.js` | The Fighter's dive (R20.3, D128): the fish, their rolls, strikes, coming up |
+| `src/engine/minigames.js` | Minigames an event starts (14.1): what each rolls, the fish-swim's physics |
 | `src/engine/looks.js` | How a person looks (D187, D188): the parts of a face and their options per people, the skin, hair, eye and clothes colours, a look rolled part by part from a seed |
 | `src/engine/people.js` | Who someone is: a look with a name from their people's lists, the named townsfolk (`content/people/`), strangers, the player's look; `Name the Role` or `Name Surname` on screen |
 | `src/engine/time.js` | Game time: minutes per cast, days, seasons, part of the day |
@@ -112,6 +113,7 @@ and the art sheet at `/art.html` there.
 | `src/scene/fish-art.js` | Every fish drawn to swim, as code: side on and from the bank below the surface, its colours from its icon (D131) |
 | `src/scene/fish-shapes.js` | Each fish's shape for swimming: presets for kinds of body, and each fish's own fins, tail and pattern |
 | `src/scene/views.js` | What takes the water's place: the town, the room and its aquarium, the dive (placeholders, CR-5), the title screen's water (D134), Look Underwater (D139) |
+| `src/scene/minigames.js` | Minigames on the scene (14.1): fish-swim's water, obstacles and fish (placeholders, CR-21) |
 | `src/scene/logo.js` | The title's logo: ROLL with the d20 as its O, "for fishing" under it (D135, CR-18) |
 | `src/scene/deep.js` | Under the water, side on: the bands, the sand and the shafts of light, for the art sheet's tank and the title (D134) |
 | `src/scene/reedy.js` | The reedy shore's scene, painted as code from a sketch and a photo of dense reeds (D117); no sky of its own (D169); without its reeds, the open water, the default scene (`paintOpen`, D171) |

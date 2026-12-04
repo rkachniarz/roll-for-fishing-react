@@ -1015,6 +1015,8 @@ function resolveCast(state, cast) {
   events.push(...afterCast(next, dice.events, {
     // Two treasures to choose from start no item's event (no treasure has one yet).
     found: result === 'landed' && line.kind === 'item' && !line.alt && !line.stolen ? line.id : undefined,
+    // A fish that names an event (14.2): the fish the helped pumpkinseed became.
+    caught: result === 'caught' && line.kind === 'fish' ? line.fish : undefined,
     // A scare gives no empty hook's bonus to the meter (8.19): goblin gear mustn't hurry the events along.
     empty: result === 'landed' && line.kind === 'empty' && line.reason !== 'scared',
     fill: cast.meterFill ?? 100,
@@ -1174,7 +1176,8 @@ export function useAbility(state, id, extra = []) {
  */
 export function catchFish(state, fish, bucketSize) {
   // A class fish goes in without its class, a fish like its plain twins (D203); the book's tally counts it.
-  const { tries, wild, looks, since, stays, x, y, of, n, plain, champion, ...instance } = fish;
+  // The event a fish names (14.2) is the pool's to know, not the bucket's.
+  const { tries, wild, looks, since, stays, x, y, of, n, plain, champion, event, ...instance } = /** @type {any} */ (fish);
   // Caught either way: the book and the XP count it. A full bucket holds it
   // back until the player lets one go (D59).
   if (fishInBucket(state) >= bucketSize) state.pendingCatch = instance;
@@ -1239,7 +1242,8 @@ export function releaseFish(state, choice) {
   if (choice !== 'new') {
     const stack = next.bucket[choice];
     if (!stack) return { state, events: [] };
-    released = unstackFish(stack);
+    // One never let go first, so it counts for the Conservationist while the slot has one (D208).
+    released = unstackFish(stack, { unmarked: true });
     next.bucket = next.bucket.filter((b) => b.count > 0);
     addToBucket(next, caught);
   }

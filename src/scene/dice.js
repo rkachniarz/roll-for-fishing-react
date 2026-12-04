@@ -54,7 +54,7 @@ export const DICE_COLOURS = {
   fishShade: '#256d80',
   fishDark: '#1a4f5e',
   fishInk: '#eef7f4',
-  /** A die that didn't count (advantage, disadvantage): greyed once it lands. */
+  /** A die that didn't count (advantage, disadvantage), or lost the dive's roll (D208): greyed once it lands. */
   dimLight: '#c9c4ba',
   dimMid: '#aca69b',
   dimShade: '#8c867c',
@@ -94,7 +94,7 @@ const LIGHT = (() => {
  * @typedef {Object} DieThrow
  * @property {'d20' | 'd6'} shape  Which die (8.21): the d20 everywhere, the d6 for an event's roll.
  * @property {number} value   The number it lands on.
- * @property {boolean} kept   False for a die that didn't count.
+ * @property {boolean} kept   False for a die that didn't count, or lost the dive's roll (D208).
  * @property {boolean} crit   A natural 20 (D202): its number gold on the player's die, red on the fish's, once it lands.
  * @property {boolean} fish   The fish's die (6.8): teal, thrown from the top right.
  * @property {boolean} gold   The title's die (D134): its number in gold, outlined.

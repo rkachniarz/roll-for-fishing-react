@@ -2,13 +2,12 @@
 id: guild-man-leaves
 title: An empty shade
 trigger: needs
-silent: true
 once: false
+retired: true
 needs: timer-done guild-wait
 needs: count guild-trips 1+
-# The Guild's man ignored after the first trip down (8.20): he leaves without a word once guild-wait runs out (13.19,
-# D204), never shown, and is back on a random day of the half of the year after the one his wait ran out in, so at
-# most twice a year (guild-man-back.md).
+# Retired (D208): the Guild's man ignored after the first trip down left the shade here, a "silent" event (D204);
+# the engine now clears his wait itself (guildManLeaves in src/engine/events.js), as this did. Kept for its id (D44).
 ---
 
 ## start

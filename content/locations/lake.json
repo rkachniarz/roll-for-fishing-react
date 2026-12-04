@@ -203,6 +203,10 @@
         {
           "id": "junk-collector",
           "weight": 1
+        },
+        {
+          "id": "fish-cant-swim",
+          "weight": 1
         }
       ]
     },

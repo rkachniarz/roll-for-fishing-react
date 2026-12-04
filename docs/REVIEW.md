@@ -27,6 +27,27 @@ Items with no note are left alone.
 
 Newest first.
 
+## The first minigame: to try in the game (14.1)
+
+Start it from the `?dev` bench (Events: `fish-cant-swim`), at the reedy shore or anywhere.
+
+- **How fish-swim feels** (`FISH_SWIM` in `src/engine/minigames.js`, in `docs/knobs.md`): eight obstacles, a 70 px
+  gap, sinking at up to 170 px a second, a kick of 120 px a second, the obstacles coming at 52 px a second. Too hard,
+  too easy, too long?
+- **The event** (`content/events/fish-cant-swim.md`, a placeholder): a pumpkinseed at the reedy shore, in its own
+  draw beside the prisoner and the junk collector; back again 5 days after it last came. Helping it gives 1 Luck,
+  25 XP and the flag `helped-swimmer`; a loss gives nothing. Right fish, right place, right reward?
+- **Your line, edited:** "You there, fisherman! I never learnt to swim, and my supper's on the far side of those
+  reeds. Help a fish out?" Does it read right?
+- **The catch roll shows only your d20** in the pop-up, gold or red, as an event's roll does; the fish's d20 and both
+  totals are in the log, as the dive's are. Or should the fish's die be thrown too, as on the line?
+- **The helped fish's return** (14.2, `content/events/swimmer-caught.md`): titled "A familiar pumpkinseed", it
+  opens "The fish on your line looks up at you, and you know that face." before your line, edited: "Aw, man! You
+  taught me how to swim, and now you're going to catch me? Come on. Let me go." The choices: "Let it go" and "Keep
+  it". Letting it go gives nothing back but the Luck kept. Read right?
+- **Before the first tap nothing moves,** with "Tap to swim" over the water, so a phone player isn't caught out. A
+  run's end holds 0.9 s, the fish belly up if lost, before the event's next slide.
+
 ## The list of knobs: to look at in `docs/knobs.md`
 
 Claude's calls in 13.9 (D202). Delete a line once it looks right, or say what's off.
@@ -57,9 +78,10 @@ Claude's calls in 13.7 (D202). Delete a line once it looks right, or say what's 
 
 - **The dive's dice land where the fish was struck** and stay there while it swims on, rather than following it; a
   second strike clears the first's dice at once (`dist/verify/dive-dice.png`). Fine?
-- **The dive's dice no longer say caught or missed** (the old badges' green and red borders): both totals float up as
-  above water, and the log says. Grey the losing die instead?
 - **With "Show dice" off, the dive shows no dice,** only the log line. Fine?
+- **The dive's losing die is the roll's loser** (D208): a fish whose roll the player won but a full bucket let go
+  still greys the fish's die, not the player's. And above water the losing die doesn't grey, only one that didn't
+  count (advantage). Both fine?
 - **A natural 20's red on the fish's teal die is outlined dark,** as the gold is (`dist/verify/dice-natural-20.png`,
   the art sheet's "The desk's dice"). Does it read?
 - **What waits for the dice:** the bucket and the XP bar, and also the action bar (Jump In lights as they land), the
@@ -83,30 +105,20 @@ or say what's off. The art sheet shows them all (the open water's Weather and Wi
 Claude's guesses that no one has watched in play. Delete a line once it looks right, or say what's off. The aquarium,
 the dive and Look Underwater show most of them.
 
-- **Feeding the tank** (13.14, D203): the first live bait in the bags goes, whichever it is (a crayfish as soon as
-  worms); with none, the smallest bucket fish a hunter in the tank could eat, and only if there is such a hunter.
-  The Feed button is always pressable, and with nothing to feed the log says what it needs
-  (`dist/verify/aquarium-fed.png`). Should it rather take the cheapest bait first, or be greyed out?
 - **Hiding on the title screen** (13.14): its fish are species with no actual fish behind them, so there they hide
   by their species' middle lengths. Fine?
-- **"Any depth" sits below the adjustable line's drawn line,** not on it, as it isn't a depth
-  (`dist/verify/depth-picker.png`). Right place, or at the top?
-- **A bucket slot counts the fish in it you have let go before** (13.15, D203): twins with and without the mark
-  still share a slot, and whatever takes a fish out of it (letting go, a trade, the stew, Gut, the hook) takes a
-  marked one first. So letting go from a mixed slot counts nothing for the Conservationist until the marked ones
-  are gone. Fine, or should letting go take an unmarked one first?
 - **The marbled lungfish on the eel's numbers** (13.11, D203) is about 19 kg at 2 m, but a small one is light:
   0.4 kg at 60 cm, as an eel is slimmer. Fine?
 - **A fish you let go can be eaten under the water before Recall brings it back** (13.18, D203), and one that got
   away with Jump In lit can be gone before the dive (the ability then does nothing). Fine?
-- **A class fish already in an old save's bucket** keeps its class and stacks only with others of the same class;
-  only fish caught from now on go in plain (13.13, D203). Strip the class from old saves too?
-- **Bend Reality's log line names the fish as it was** ("You bend reality around [Medium Northern pike]. It grows to
-  95 cm."), so the new band shows only in its tooltip and the bucket. Name the new one instead?
+- **Bend Reality's line now reads** "You bend reality around [Large Northern pike]. It grows to 87 cm." (D208): it
+  can sound as if the pike was large before. Reword it, as "You bend reality: the pike becomes a [Large Northern
+  pike], 87 cm."?
+- **An event's `release: fish` still takes a marked fish first** (D208): Claude counted only letting go from the
+  bucket (and from a full bucket) as letting go; an event's release isn't counted for the Conservationist anyway. Fine?
 - **A predator's strike under the water:** its shadow swims to where the prey was, three rings and a little foam.
   Big enough to notice?
 - **The deep water shows few shadows,** since its fish swim low (bottom swimmers show 15% of the time).
-- **Landing on a shadow** takes luck: the patch is 16 by 6 pixels, a cast scatters 20. Too hard?
 - **Hiding** in the tank, the dive and the look: does it read as hiding, or as fish twitching?
 - **Shoals** turning together, and scattering when one of them is struck.
 - **Swimming:** the pike's lunge, and whether resting fish look alive or stuck.
@@ -121,10 +133,6 @@ the dive and Look Underwater show most of them.
 Claude's guesses and first goes in the town and its events, unchecked in play. Delete a line once it looks right, or
 say what's off.
 
-- **Event text in the log** (13.2, `dist/verify/event-log.png`, `event-log-light.png`): its colour is a pale gold
-  on the dark theme and a slate blue on the light (`--log-event` in `styles.css`), and the event's title goes in bold
-  above its first slide. The roll's line and what the choice gave keep the log's usual colours. Right colours, and
-  should the roll and the gains take the event's colour too?
 - **The junk collector with empty bags** (13.22, `content/events/junk-collector.md`): she peers into the bags and
   says "Nothing? Fish I don't want. Junk, fool. Bring me junk next time.", and the one choice reads "Next time,
   then". Do the line and the choice read right?
@@ -134,11 +142,9 @@ say what's off.
   the town.". Right place, and do the lines read right?
 - **The scholar's event kept its id** (13.12): `the-scholar` changed its trigger in place to a tap rather than being
   retired for a new one, since its slides and flag stayed the same. Fine?
-- **The Guild's man leaving unseen is a new event word,** `silent: true` (13.19, D204): an event never shown, whose
-  choice only sets flags, counters and timers. Fine as a general word, or should the engine have cleared his wait
-  itself?
-- **The hotspot word `otherwise`** (D197) is kept in the engine though nothing uses it since the stairs always lead
-  up (13.20). Keep it for later, or take it out?
+- **The Guild's man's leaving lives in the engine** (D208, `guildManLeaves` in `src/engine/events.js`): his flag
+  and timer names are written there, and the d6 of days before the first trip is a knob in the code
+  (`GUILD_BACK_DIE`), no longer in an event file. Fine there?
 - **Chatter's timing and size:** the first line 2.5 seconds after arriving, the others spread over the minute; the
   text six scene pixels tall, never under 10 CSS pixels (`dist/verify/chatter.png`).
 - **The sewers' placeholder painting** (`src/scene/sewers.js`): lamp-lit at any hour, dry in any weather. Does the

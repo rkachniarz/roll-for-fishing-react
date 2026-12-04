@@ -16,6 +16,7 @@
 // Trap: A fish goes into the bucket with `stackFish` and comes out with `unstackFish`, never by
 // `count++` or `count--` on a stack: a stack counts its fish let go once already (`released`,
 // D203), and a slot that loses track counts a fish for the Conservationist twice, or never.
+// Letting a fish go passes `{ unmarked: true }` (D208); every other removal takes a marked one first.
 //
 // Trap: The fish schema requires only id, name, size, difficulty and rarity, and the code falls
 // back quietly when `swim`, `fights`, `taste` or `lengthWeight` is missing: a new fish wants them
@@ -221,14 +222,17 @@ export function stackFish(bucket, fish) {
 
 /**
  * One fish out of a bucket stack, the ones let go before first (D203), so the stack never counts more of
- * them than it holds. Every way a fish leaves the bucket goes through here. Leaves an empty stack for the
- * caller to drop. Changes `stack` in place.
+ * them than it holds; but letting a fish go (`unmarked`) takes one never let go first (D208), so it counts
+ * for the Conservationist while the slot still has one. Every way a fish leaves the bucket goes through
+ * here. Leaves an empty stack for the caller to drop. Changes `stack` in place.
  * @param {BucketStack} stack
+ * @param {{ unmarked?: boolean }} [options]  `unmarked`: an unmarked fish first (letting go, D208).
  * @returns {FishInstance}  The fish, marked `released` if it was let go before.
  */
-export function unstackFish(stack) {
+export function unstackFish(stack, { unmarked = false } = {}) {
   stack.count--;
-  if (!stack.released) return stack.fish;
+  // After the count is down, as many left as are marked means an unmarked one was there to take.
+  if (!stack.released || (unmarked && stack.count >= stack.released)) return stack.fish;
   if (--stack.released === 0) delete stack.released;
   return { ...stack.fish, released: true };
 }

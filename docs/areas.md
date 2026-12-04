@@ -13,7 +13,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 
 **Files:** `content/rules/new-game.json`, `schemas/common.schema.json`, `schemas/game-values.schema.json`, `schemas/new-game.schema.json`, `src/dice.js`, `src/engine/schedule.js`, `src/engine/state.js`, `src/engine/values.js`, `src/rng.js`, `src/save.js`, `src/settings.js`.
 
-**Tests:** `test/abilities.test.js`, `test/audio.test.js`, `test/buffbar.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/clouds.test.js`, `test/content.test.js`, `test/dice.test.js`, `test/effects.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/moon.test.js`, `test/people.test.js`, `test/perks.test.js`, `test/rng.test.js`, `test/sky.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
+**Tests:** `test/abilities.test.js`, `test/audio.test.js`, `test/buffbar.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/clouds.test.js`, `test/content.test.js`, `test/dice.test.js`, `test/effects.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/people.test.js`, `test/perks.test.js`, `test/rng.test.js`, `test/sky.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
 
 **Requirements** (`docs/spec.md`): R1, R2.2, R2.3, R2.4, R3.1, R3.3, R3.4, R3.5, R3.6, R4.2, R5.1, R5.2, R5.3, R6.1, R6.6, R8.5, R8.6, R9.1, R10, R10.8, R11.1, R11.8, R12, R13.1, R14, R15.5, R17.3, R17.5, R17.6, R18.2, R19.1, R19.2, R19.4, R19.5, R20.3.
 
@@ -100,9 +100,9 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - D196 The owner's answers on 8.19 _(refined by D204)_
 - D200 The junk collector _(refined by D204)_
 - D201 Chatter that calls the player
-- D202 The owner's answers on REVIEW.md, first batch _(refined by D205)_
-- D203 The owner's answers on REVIEW.md: the fish pass
-- D204 The owner's answers on REVIEW.md: the town and its events
+- D202 The owner's answers on REVIEW.md, first batch _(refined by D205 and D208)_
+- D203 The owner's answers on REVIEW.md: the fish pass _(refined by D208)_
+- D204 The owner's answers on REVIEW.md: the town and its events _(refined by D208)_
 
 ## The cast, the bite and the catch
 
@@ -110,7 +110,7 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 
 **Files:** `content/fish/`, `content/features/`, `content/tables/`, `content/rules/depth.json`, `content/rules/fight-styles.json`, `content/rules/fish-preferences.json`, `content/rules/size-bands.json`, `content/rules/weight.json`, `schemas/depth.schema.json`, `schemas/feature.schema.json`, `schemas/fight-styles.schema.json`, `schemas/fish-preferences.schema.json`, `schemas/fish.schema.json`, `schemas/size-bands.schema.json`, `schemas/table.schema.json`, `schemas/weight.schema.json`, `src/engine/cast.js`, `src/engine/features.js`, `src/engine/fish.js`, `src/engine/game.js`, `src/engine/tables.js`.
 
-**Tests:** `test/abilities.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/docs.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/moon.test.js`, `test/perks.test.js`, `test/town.test.js`.
+**Tests:** `test/abilities.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/docs.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/perks.test.js`, `test/town.test.js`.
 
 **Requirements** (`docs/spec.md`): R1.5, R2, R2.3, R2.4, R3, R3.1, R3.2, R3.3, R3.4, R3.5, R3.6, R4.1, R4.2, R4.5, R5.1, R5.2, R8.10, R10.8, R11.4, R11.8, R12, R12.7, R14, R14.3, R15.2, R17.1, R19.1, R19.2, R19.3, R19.4, R19.5, R20.3, R21.1.
 
@@ -139,7 +139,7 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 - `src/engine/features.js`: A big fish is a pool fish marked `of` its feature's `born` (D156), brought in by `bringFeature` and taken out by `partFish` when the feature goes or the player travels; the pool's turns, its room and a random bite leave it alone.
 - `src/engine/features.js`: "Predator" means two things: a surface feature's predator prefers predator bait (D102); the tank and hiding use the fish's `predator` mark (D152).
 - `src/engine/fish.js`: A fish's weight is worked out, never stored (D146): `fishWeight` from its species' `lengthWeight` and its own `condition`, rolled from the `condition` stream wherever a fish is rolled. Two fish of a different condition still stack (D203): the slot keeps the first one's.
-- `src/engine/fish.js`: A fish goes into the bucket with `stackFish` and comes out with `unstackFish`, never by `count++` or `count--` on a stack: a stack counts its fish let go once already (`released`, D203), and a slot that loses track counts a fish for the Conservationist twice, or never.
+- `src/engine/fish.js`: A fish goes into the bucket with `stackFish` and comes out with `unstackFish`, never by `count++` or `count--` on a stack: a stack counts its fish let go once already (`released`, D203), and a slot that loses track counts a fish for the Conservationist twice, or never. Letting a fish go passes `{ unmarked: true }` (D208); every other removal takes a marked one first.
 - `src/engine/fish.js`: The fish schema requires only id, name, size, difficulty and rarity, and the code falls back quietly when `swim`, `fights`, `taste` or `lengthWeight` is missing: a new fish wants them all.
 - `src/engine/game.js`: Every item that comes to the player goes through `receive()` (D106).
 - `src/engine/game.js`: `strikeLine` may return a cast in phase `fight` instead of `done` (D141); the next strike, at or after `fightAt`, answers it.
@@ -207,8 +207,9 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 - D171 The open water is the default scene, for testing the sky in each spot's facing
 - D193 Goblin gear rolls as the line goes out _(refined by D195)_
 - D196 The owner's answers on 8.19 _(refined by D204)_
-- D202 The owner's answers on REVIEW.md, first batch _(refined by D205)_
-- D203 The owner's answers on REVIEW.md: the fish pass
+- D202 The owner's answers on REVIEW.md, first batch _(refined by D205 and D208)_
+- D203 The owner's answers on REVIEW.md: the fish pass _(refined by D208)_
+- D208 The owner's notes on REVIEW.md, 2026-12-04
 
 ## Life under the surface
 
@@ -216,7 +217,7 @@ A spot's pool of fish, its turns with the time, spawning, predators, shoals, cla
 
 **Files:** `content/rules/champions.json`, `content/rules/conservation.json`, `content/rules/plants.json`, `content/rules/pool.json`, `content/rules/spawning.json`, `content/rules/tank.json`, `schemas/champions.schema.json`, `schemas/conservation.schema.json`, `schemas/plants.schema.json`, `schemas/pool.schema.json`, `schemas/spawning.schema.json`, `schemas/tank.schema.json`, `src/engine/champions.js`, `src/engine/dive.js`, `src/engine/pool.js`, `src/engine/spawning.js`, `src/scene/deep.js`, `src/scene/fish-art.js`, `src/scene/fish-shapes.js`, `src/scene/swim.js`, `src/scene/views.js`.
 
-**Tests:** `test/abilities.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/fish-art.test.js`, `test/gear.test.js`, `test/moon.test.js`, `test/town.test.js`.
+**Tests:** `test/abilities.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/fish-art.test.js`, `test/gear.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/town.test.js`.
 
 **Requirements** (`docs/spec.md`): R3.6, R4.5, R7.3, R17.1, R17.5, R20.1, R20.3.
 
@@ -277,8 +278,9 @@ A spot's pool of fish, its turns with the time, spawning, predators, shoals, cla
 - D168 The moon counts for the fish, in all four ways the owner asked for
 - D194 Hotspots: point and click inside a view _(refined by D196)_
 - D199 Chatter
-- D202 The owner's answers on REVIEW.md, first batch _(refined by D205)_
-- D203 The owner's answers on REVIEW.md: the fish pass
+- D202 The owner's answers on REVIEW.md, first batch _(refined by D205 and D208)_
+- D203 The owner's answers on REVIEW.md: the fish pass _(refined by D208)_
+- D208 The owner's notes on REVIEW.md, 2026-12-04
 
 ## Time, weather and the water
 
@@ -330,7 +332,7 @@ The clock and the seasons, the weather hexflower, the wind, the water temperatur
 - D172 The stew's cooking and the inn's good morning are taken back; the stew's buff stands still in town and asleep instead
 - D176 The wind has a direction, on a hexflower like the weather's
 - D186 README.md's file map names every source file
-- D202 The owner's answers on REVIEW.md, first batch _(refined by D205)_
+- D202 The owner's answers on REVIEW.md, first batch _(refined by D205 and D208)_
 
 ## The sky, the light and the waves on screen
 
@@ -464,7 +466,8 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 - D188 The three peoples: how they look, what they are called, and the player's pick _(refined by D189)_
 - D196 The owner's answers on 8.19 _(refined by D204)_
 - D198 The Guild comes calling, and the sewers _(refined by D204)_
-- D202 The owner's answers on REVIEW.md, first batch _(refined by D205)_
+- D202 The owner's answers on REVIEW.md, first batch _(refined by D205 and D208)_
+- D208 The owner's notes on REVIEW.md, 2026-12-04
 
 ## The character, perks and items
 
@@ -534,7 +537,8 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 - D193 Goblin gear rolls as the line goes out _(refined by D195)_
 - D195 The owner's answers on 8.17's events and goblin gear _(refined by D196)_
 - D196 The owner's answers on 8.19 _(refined by D204)_
-- D203 The owner's answers on REVIEW.md: the fish pass
+- D203 The owner's answers on REVIEW.md: the fish pass _(refined by D208)_
+- D208 The owner's notes on REVIEW.md, 2026-12-04
 
 ## Places, events and the town
 
@@ -542,7 +546,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 
 **Files:** `content/chatter/`, `content/events/`, `content/locations/`, `schemas/chatter.schema.json`, `schemas/location.schema.json`, `src/engine/chatter.js`, `src/engine/events.js`, `src/engine/hotspots.js`, `src/ui/event-words.js`, `src/ui/map.js`, `tools/event-text.mjs`, `tools/map.py`.
 
-**Tests:** `test/chatter.test.js`, `test/docs.test.js`, `test/events.test.js`, `test/game.test.js`, `test/town.test.js`.
+**Tests:** `test/chatter.test.js`, `test/docs.test.js`, `test/events.test.js`, `test/game.test.js`, `test/minigames.test.js`, `test/town.test.js`.
 
 **Requirements** (`docs/spec.md`): R2.8, R3.1, R3.4, R4.2, R4.5, R6.7, R8.10, R10, R10.2, R10.7, R10.8, R11.1, R11.2, R11.8, R12, R14, R15.2, R17.1, R17.2, R17.3, R17.4, R17.6, R18.2, R19.1.
 
@@ -584,6 +588,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 - D51 Quests are events linked by flags
 - D53 The save holds the position of every random stream
 - D58 Spots stay, chosen on a map
+- D59 A full bucket makes the player release a fish _(refined by D60 and D139)_
 - D83 Equipment slots, and moving items by drag and right-click
 - D84 The event format and the event engine _(refined by D87, D88 and D89)_
 - D87 Events: once by default, and weather requirements
@@ -601,6 +606,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 - D124 Placeholders are marked where they live
 - D125 White items are the middle tier of a non-fish
 - D130 The owner's answers to the night's questions
+- D139 The fish under the surface, and Look Underwater _(refined by D153; partly replaced by D156)_
 - D142 Event pictures are icons, in a round portrait
 - D150 Plants and fish together
 - D152 Who eats whom _(refined by D157 and D203)_
@@ -616,12 +622,44 @@ Locations and spots, the map, events and their words, the town and its people, t
 - D194 Hotspots: point and click inside a view _(refined by D196)_
 - D195 The owner's answers on 8.17's events and goblin gear _(refined by D196)_
 - D196 The owner's answers on 8.19 _(refined by D204)_
+- D198 The Guild comes calling, and the sewers _(refined by D204)_
 - D199 Chatter
 - D200 The junk collector _(refined by D204)_
 - D201 Chatter that calls the player
-- D202 The owner's answers on REVIEW.md, first batch _(refined by D205)_
-- D203 The owner's answers on REVIEW.md: the fish pass
-- D204 The owner's answers on REVIEW.md: the town and its events
+- D202 The owner's answers on REVIEW.md, first batch _(refined by D205 and D208)_
+- D203 The owner's answers on REVIEW.md: the fish pass _(refined by D208)_
+- D204 The owner's answers on REVIEW.md: the town and its events _(refined by D208)_
+- D208 The owner's notes on REVIEW.md, 2026-12-04
+
+## Minigames
+
+Small games an event switches to (`play:`, 14.1): what each rolls when it starts, its physics, and its view.
+
+**Files:** `src/engine/minigames.js`, `src/scene/minigames.js`.
+
+**Tests:** `test/minigames.test.js`.
+
+**Requirements** (`docs/spec.md`): R7.3.
+
+**Read also:**
+
+- `docs/ui.md`: Sizes and the page's scale (D121, D10, D119)
+- `docs/ui.md`: Whole pixels (D10, R7.3)
+- `docs/ui.md`: Touch and pointer (D10, D119, D163, D164)
+
+**Traps** (each file's `Trap:` lines; the file has the detail):
+
+- `src/engine/minigames.js`: Nothing that decides a win may draw from Math.random or the scenery stream: the gaps are
+- `src/scene/minigames.js`: Positions are rounded every frame and sprites never scaled (R7.3, D10); the fish turns to
+
+**Decisions:**
+
+- D4 Seeded randomness, one stream per consumer
+- D7 The engine is pure
+- D10 Phone and desktop are both first-class _(refined by D93 and D98)_
+- D53 The save holds the position of every random stream
+- D105 Creative work never blocks development
+- D128 Jump In becomes the dive _(refined by D130, D139 and D202)_
 
 ## People: faces and names
 
@@ -807,9 +845,10 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D195 The owner's answers on 8.17's events and goblin gear _(refined by D196)_
 - D196 The owner's answers on 8.19 _(refined by D204)_
 - D199 Chatter
-- D202 The owner's answers on REVIEW.md, first batch _(refined by D205)_
-- D203 The owner's answers on REVIEW.md: the fish pass
-- D204 The owner's answers on REVIEW.md: the town and its events
+- D202 The owner's answers on REVIEW.md, first batch _(refined by D205 and D208)_
+- D203 The owner's answers on REVIEW.md: the fish pass _(refined by D208)_
+- D204 The owner's answers on REVIEW.md: the town and its events _(refined by D208)_
+- D208 The owner's notes on REVIEW.md, 2026-12-04
 
 ## Tools, checks and publishing
 
@@ -904,5 +943,6 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D194 Hotspots: point and click inside a view _(refined by D196)_
 - D199 Chatter
 - D201 Chatter that calls the player
-- D202 The owner's answers on REVIEW.md, first batch _(refined by D205)_
-- D203 The owner's answers on REVIEW.md: the fish pass
+- D202 The owner's answers on REVIEW.md, first batch _(refined by D205 and D208)_
+- D203 The owner's answers on REVIEW.md: the fish pass _(refined by D208)_
+- D208 The owner's notes on REVIEW.md, 2026-12-04

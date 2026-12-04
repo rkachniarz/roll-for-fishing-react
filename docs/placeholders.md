@@ -54,7 +54,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 |---|---|
 | rogue-fisher | effects |
 
-## events (28)
+## events (30)
 
 | id | what is a placeholder |
 |---|---|
@@ -63,6 +63,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | body-in-the-bog | all of it |
 | escaped-prisoner | all of it |
 | fence | all of it |
+| fish-cant-swim | all of it |
 | guild-man-back | all of it |
 | guild-man | all of it |
 | guild-offer | all of it |
@@ -80,6 +81,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | quest-bottle | all of it |
 | sewer-ladder | all of it |
 | swamp-ghost | all of it |
+| swimmer-caught | all of it |
 | the-bird | all of it |
 | the-inn | all of it |
 | the-marked-stone | all of it |

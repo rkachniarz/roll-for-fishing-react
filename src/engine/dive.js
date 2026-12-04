@@ -34,6 +34,16 @@ import { joinPool, tendPool } from './pool.js';
  */
 
 /**
+ * Whether the player's roll beats the fish's: a natural 20 lands it unless the
+ * fish's own d20 is a 20 too (D96). The roll's own outcome, so the losing die
+ * greys once the dice land (D208), even when a full bucket lets a won fish go.
+ * @param {{ fishRoll: number, required: number, playerRoll: number, playerTotal: number }} f
+ */
+export function diveRollWon(f) {
+  return (f.playerRoll === 20 && f.fishRoll !== 20) || f.playerTotal >= f.required;
+}
+
+/**
  * The dive begins: the fish that lit Jump In, taken out of the pool, and
  * `diveFish` - 1 others: the pool's own fish, picked at random (D139), and
  * fish from the spot's table if the pool hasn't enough. Changes `state` in
@@ -81,8 +91,7 @@ export function startDive(state, escapee, extra = []) {
       const playerRoll = d.roll20();
       const required = fishRoll + f.difficulty;
       const playerTotal = playerRoll + skill;
-      // A natural 20 lands it unless the fish's own d20 is a 20 too (D96).
-      const caught = (playerRoll === 20 && fishRoll !== 20) || playerTotal >= required;
+      const caught = diveRollWon({ fishRoll, required, playerRoll, playerTotal });
       return { fish: f, fishRoll, required, playerRoll, playerTotal, caught, struck: false, ...(i === 0 ? { escapee: true } : i < pooled ? { pooled: true } : {}) };
     }),
   };

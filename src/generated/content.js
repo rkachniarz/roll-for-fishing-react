@@ -9273,6 +9273,10 @@ export const content = {
             {
               "id": "junk-collector",
               "weight": 1
+            },
+            {
+              "id": "fish-cant-swim",
+              "weight": 1
             }
           ]
         },
@@ -17935,6 +17939,138 @@ export const content = {
       "placeholder": true,
       "retired": true
     },
+    "fish-cant-swim": {
+      "id": "fish-cant-swim",
+      "title": [
+        "event.fish-cant-swim.title"
+      ],
+      "once": false,
+      "trigger": "meter",
+      "needs": [],
+      "first": "start",
+      "slides": {
+        "start": {
+          "text": [
+            "event.fish-cant-swim.start.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.fish-cant-swim.start.0"
+              ],
+              "to": "made-it",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "play",
+                  "game": "fish-swim",
+                  "species": "pumpkinseed",
+                  "else": "sank"
+                }
+              ]
+            },
+            {
+              "text": [
+                "event.fish-cant-swim.start.1"
+              ],
+              "to": "landed",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "catch",
+                  "species": "pumpkinseed",
+                  "else": "got-away"
+                }
+              ]
+            }
+          ]
+        },
+        "made-it": {
+          "text": [
+            "event.fish-cant-swim.made-it.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.fish-cant-swim.made-it.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "luck",
+                  "add": 1
+                },
+                {
+                  "kind": "xp",
+                  "add": 25
+                },
+                {
+                  "kind": "flag",
+                  "name": "helped-swimmer",
+                  "set": true
+                },
+                {
+                  "kind": "pool",
+                  "species": "pumpkinseed",
+                  "biggest": true,
+                  "event": "swimmer-caught"
+                }
+              ]
+            }
+          ]
+        },
+        "sank": {
+          "text": [
+            "event.fish-cant-swim.sank.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.fish-cant-swim.sank.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        },
+        "landed": {
+          "text": [
+            "event.fish-cant-swim.landed.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.fish-cant-swim.landed.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        },
+        "got-away": {
+          "text": [
+            "event.fish-cant-swim.got-away.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.fish-cant-swim.got-away.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        }
+      },
+      "placeholder": true,
+      "again": {
+        "days": 5
+      }
+    },
     "frog": {
       "id": "frog",
       "title": [
@@ -18144,7 +18280,7 @@ export const content = {
           ]
         }
       },
-      "silent": true
+      "retired": true
     },
     "guild-man-leaves": {
       "id": "guild-man-leaves",
@@ -18197,7 +18333,7 @@ export const content = {
           ]
         }
       },
-      "silent": true
+      "retired": true
     },
     "guild-man": {
       "id": "guild-man",
@@ -19734,6 +19870,51 @@ export const content = {
                 {
                   "kind": "xp",
                   "add": 50
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "placeholder": true
+    },
+    "swimmer-caught": {
+      "id": "swimmer-caught",
+      "title": [
+        "event.swimmer-caught.title"
+      ],
+      "once": false,
+      "trigger": "catch",
+      "needs": [],
+      "first": "start",
+      "slides": {
+        "start": {
+          "text": [
+            "event.swimmer-caught.start.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.swimmer-caught.start.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "release"
+                }
+              ]
+            },
+            {
+              "text": [
+                "event.swimmer-caught.start.1"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "luck",
+                  "add": -1
                 }
               ]
             }
@@ -22151,6 +22332,18 @@ export const strings = {
     "event.fence.start.text.1": "A brass bird sits on one post, ticking.",
     "event.fence.start.text.1.else": "Nothing sits on it.",
     "event.fence.start.0": "Walk on",
+    "event.fish-cant-swim.title": "A fish that can't swim",
+    "event.fish-cant-swim.start.text": "A pumpkinseed flops about in the shallows between the reeds, fins going every which way and none of them helping.\n\n\"You there, fisherman! I never learnt to swim, and my supper's on the far side of those reeds. Help a fish out?\"",
+    "event.fish-cant-swim.start.0": "Help the fish",
+    "event.fish-cant-swim.start.1": "Try to catch it",
+    "event.fish-cant-swim.made-it.text": "The pumpkinseed shoots out past the last of the reeds and into a cloud of midge larvae, gulping. It eats and eats, and by the time it's done it's the biggest pumpkinseed you have ever seen.\n\n\"Much obliged, fisherman! I'll tell the others you're one of the good ones.\"",
+    "event.fish-cant-swim.made-it.0": "Enjoy your supper",
+    "event.fish-cant-swim.sank.text": "The pumpkinseed tangles in the reeds and sinks, sulking, to the bottom. It won't be reaching its supper today.",
+    "event.fish-cant-swim.sank.0": "Poor thing",
+    "event.fish-cant-swim.landed.text": "It flaps in your hands, more indignant than afraid, and into the bucket it goes.",
+    "event.fish-cant-swim.landed.0": "Back to fishing",
+    "event.fish-cant-swim.got-away.text": "It slips out of your grip and darts off between the reeds, swimming perfectly well, you can't help noticing.",
+    "event.fish-cant-swim.got-away.0": "The cheek of it",
     "event.frog.title": "A froggy encounter",
     "event.frog.start.text": "You see a frog in the shallow water, just outside your reach.",
     "event.frog.start.0": "Observe it closely",
@@ -22288,6 +22481,10 @@ export const strings = {
     "event.swamp-ghost.start.1": "Back away, slowly",
     "event.swamp-ghost.doll.text": "The ghost goes very still. A small, see-through hand closes on the doll, and the doll is gone, and so is the child. The frogs start up again. The swamp is only a swamp.",
     "event.swamp-ghost.doll.0": "Rest well",
+    "event.swimmer-caught.title": "A familiar pumpkinseed",
+    "event.swimmer-caught.start.text": "The fish on your line looks up at you, and you know that face.\n\n\"Aw, man! You taught me how to swim, and now you're going to catch me? Come on. Let me go.\"",
+    "event.swimmer-caught.start.0": "Let it go",
+    "event.swimmer-caught.start.1": "Keep it",
     "event.the-bird.title": "The mechanical bird",
     "event.the-bird.start.text.0": "The mechanical bird holds out a little canvas bag, stamped with a cog.",
     "event.the-bird.start.text.0.else": "The mechanical bird turns its head to you with a click. Its voice is a bird's, but flat, and ticking.",
@@ -22452,6 +22649,18 @@ export const placeholderKeys = [
   "event.fence.start.text.1",
   "event.fence.start.text.1.else",
   "event.fence.title",
+  "event.fish-cant-swim.got-away.0",
+  "event.fish-cant-swim.got-away.text",
+  "event.fish-cant-swim.landed.0",
+  "event.fish-cant-swim.landed.text",
+  "event.fish-cant-swim.made-it.0",
+  "event.fish-cant-swim.made-it.text",
+  "event.fish-cant-swim.sank.0",
+  "event.fish-cant-swim.sank.text",
+  "event.fish-cant-swim.start.0",
+  "event.fish-cant-swim.start.1",
+  "event.fish-cant-swim.start.text",
+  "event.fish-cant-swim.title",
   "event.guild-man-back.start.0",
   "event.guild-man-back.start.text.0",
   "event.guild-man-back.start.text.0.else",
@@ -22574,6 +22783,10 @@ export const placeholderKeys = [
   "event.swamp-ghost.start.1",
   "event.swamp-ghost.start.text",
   "event.swamp-ghost.title",
+  "event.swimmer-caught.start.0",
+  "event.swimmer-caught.start.1",
+  "event.swimmer-caught.start.text",
+  "event.swimmer-caught.title",
   "event.the-bird.away.0",
   "event.the-bird.away.text",
   "event.the-bird.bag.0",

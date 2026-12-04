@@ -1108,3 +1108,60 @@ in batches on 2026-12-02. Listed in the order they landed; the owner's questions
   all (92 from the rules, 56 from the code). `test/docs.test.js` fails while the list is behind or a knob has no
   description, and shows that a changed number changes the list. Not part of `npm run check`: `npm test` already
   fails while it is behind, as for `docs/areas.md`.
+
+## Phase 14: Minigames (2026-12-04)
+
+- **14.1** The fish that can't swim (2026-12-04, D206): the owner's idea of minigames started by events, settled in
+  four answers (pure skill, its own underwater view, a catch roll at once, a reload is a loss). New event words
+  `play:` and `catch:` in `tools/event-text.mjs`, forking a choice as `roll:` does; `choose` in
+  `src/engine/events.js` sets `state.minigame` and leaves the event open and hidden, `finishMinigame` goes on, and
+  `catchRoll` rolls the fish and both d20s from the choice's `events` stream. `src/engine/minigames.js` holds
+  fish-swim's knobs (`FISH_SWIM`), what it rolls (eight gaps, from the new `minigames` stream; save version 33) and
+  its physics; `src/scene/minigames.js` draws it over the scene, the fish's swimming art mirrored to face right, the
+  obstacles plain bars (CR-21). The page (`src/main.js`) plays it each frame in steps of at most 1/120 s, a tap, a
+  click or Space kicking; the end holds 0.9 s, then the event's next slide. The event (`fish-cant-swim`) is a
+  placeholder at the reedy shore. Measured in `test/minigames.test.js`: a fish left alone sinks to the bottom and
+  loses; one kicking whenever it is below the next gap's middle gets through all eight; kicking every frame holds it
+  under the surface into the first root. Over forty seeds the catch roll both lands the pumpkinseed and lets it go.
+  The browser check (`minigames` in `tools/verify.mjs`) helps the fish, taps once, and sees it lose.
+- **14.2** The helped fish comes back (2026-12-04, D207): the owner's follow-up, with two answers (it lives like any
+  met fish; the species' maximum size). New event words in `tools/event-text.mjs`: `pool:` (in `applyEffect`,
+  `src/engine/events.js`, a fish rolled in the top band at `size.max` and put in through `joinPool`, carrying
+  `event`), `release: fish` and `trigger: catch`; `castLine` passes the fish caught to `afterCast`, which opens the
+  event the fish names and keeps the fish on `state.event`, carried from slide to slide by `goOn`; `catchFish` drops
+  `event`, so the bucket's fish stacks as any other. The content check ties a `pool: … event` to a `trigger: catch`
+  event, and warns of one nothing names. The new event `swimmer-caught` is a placeholder. Tests in
+  `test/minigames.test.js`: the fish in the pool at the species' maximum, met; caught, the event opens and
+  knows it; let go it leaves bucket and pool, kept it costs 1 Luck; another pumpkinseed starts nothing.
+
+## The owner's notes on REVIEW.md (2026-12-04)
+
+Five `**Owner:**` notes taken in one pass (D208).
+
+- **The dive's losing die greys** (refines D202): `strikeInDive` in `src/main.js` throws the die whose roll lost as
+  not kept, so it greys as the dice land, as a die that didn't count does (`src/scene/dice.js`). Whose roll won is
+  `diveRollWon` in `src/engine/dive.js`, which the dive's start now uses too: the roll itself (a natural 20, else the
+  totals), so a fish won but let go by a full bucket still greys the fish's die. Unit test in
+  `test/abilities.test.js` (a tie goes to the player, a natural 20, two 20s); the browser check (`dive` in
+  `tools/verify.mjs`) counts the grey die's colours in `dist/verify/dive-dice.png`: 11072 grey pixels, the fish's
+  die grey after the player's 15 + 2 = 17 beat its 12.
+- **Feeding the tank takes the cheapest live bait first** (refines D203): `tankFood` in `src/engine/barter.js` picks
+  the live bait of lowest item `value`, the first in the bags of those as cheap; the small-fish bait (value 0) before
+  worms, maggots, crayfish, shrimp or a frog (value 1 each). The button and its log line are unchanged. Tested in
+  `test/town.test.js`; the aquarium's browser check still passes.
+- **Letting go takes an unmarked fish first** (refines D203): `unstackFish` in `src/engine/fish.js` takes
+  `{ unmarked: true }`, passed only by `letGo` (`src/engine/barter.js`) and `releaseFish` (`src/engine/game.js`);
+  every other removal still takes a marked one first. Tested in `test/fish.test.js` (a slot of three, two marked,
+  emptied both ways) and `test/town.test.js` (the Conservationist counts at once from a mixed slot).
+- **Bend Reality's log line names the new fish**: `describeEvent` in `src/main.js` names `e.fish`, not `e.from`. New
+  browser check (`Bend` in `tools/verify.mjs`): a medium pike bent, the line reads "You bend reality around [Large
+  Northern pike]. It grows to 87 cm".
+- **No `silent` event word** (drops D204's word): `guildManLeaves` in `src/engine/events.js` replaces `settleSilent`,
+  clearing `guild-wait` once it has run out, on arriving and after every cast, and setting `guild-call` as from when
+  the wait ran out (a d6 of days before the first trip, `GUILD_BACK_DIE`, a knob; a day of the next half of the year
+  after). `guild-man-gone` and `guild-man-leaves` are retired (D44); the word left `tools/event-text.mjs`,
+  `tools/content.mjs` (a retired `trigger: needs` event no longer warns) and `docs/events.md`. No new save version:
+  the same timers and counter drive it, and no save can be part-way through an event never opened. The Guild's
+  test in `test/events.test.js` passes unchanged but for one line (no event seen); a new test shows `silent:` is now
+  an unknown key, the two events retired, a wait not yet run out left alone with no die drawn, and one run out by
+  casts cleared with his call a d6 of days on.

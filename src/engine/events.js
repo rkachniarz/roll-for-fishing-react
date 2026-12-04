@@ -13,12 +13,13 @@
 //   arrive  the player arriving somewhere, a new game included (D89)
 //   tap     a hotspot in a view that names it being tapped (8.19, D194;
 //           src/engine/hotspots.js)
+//   catch   catching a fish that names the event: one an event's `pool:` put in
+//           the pool (14.2); the open event keeps the fish, for `release: fish`
 //
-// A `silent: true` event (13.19, D204) is never shown: once its needs are met,
-// checked on arriving anywhere and after every cast, its first open choice is
-// taken unseen (`settleSilent`), counted from when its last `timer-done` timer
-// ran out rather than from whenever the player next comes by. The Guild's man
-// leaving the shade is one.
+// The Guild's man leaves the shade unseen (D204, D208): no event, the engine
+// clears his wait itself once it runs out (`guildManLeaves`), checked on
+// arriving anywhere and after every cast, and sets his next coming as from when
+// the wait ran out rather than from whenever the player next comes by.
 //
 // The open event and its slide are in the state, so a reload comes back to
 // the same slide. A choice draws from the `events` stream when it rolls a die
@@ -49,13 +50,15 @@
 //   `travel` does (D152).
 //  A choice's `roll:` changes where it goes (D192): the slide after `else` is reached only through
 //   it, so code that follows a choice's arrow alone (`choice.to`) misses it; `choose` and the
-//   content check's `reached` look at both.
+//   content check's `reached` look at both. `catch:` and `play:` (14.1) fork the same way.
+//  A choice's `play:` (14.1) leaves the event open on its slide with `state.minigame` set: no
+//   slide shows (`openSlide` is null) until `finishMinigame` goes on, and no cast goes out.
 
 import { content } from '../generated/content.js';
 import { pick } from './tables.js';
 import { diceFrom, levelFor } from './state.js';
 import { clock, clockOf } from './time.js';
-import { RARITIES, unstackFish } from './fish.js';
+import { RARITIES, rollFish, sameFish, sizeBands, unstackFish } from './fish.js';
 import { learn, placeOpen, spotKnown } from './knowledge.js';
 import { hasPerk, levelUp } from './perks.js';
 import { vendorStatus } from './schedule.js';
@@ -65,6 +68,10 @@ import { TIME, minutesToMorning } from './time.js';
 import { seasons } from './weather.js';
 import { tankMeals } from './barter.js';
 import { partFish } from './features.js';
+import { applyValue } from './values.js';
+import { catchFish, fishInBucket, valuesFor } from './game.js';
+import { rollMinigame } from './minigames.js';
+import { joinPool } from './pool.js';
 
 /** @typedef {import('./state.js').GameState} GameState */
 /** @typedef {import('./game.js').GameEvent} GameEvent */
@@ -282,7 +289,8 @@ export function textNow(state, parts) {
  *   choices: { index: number, text: string[] }[] } | null}
  */
 export function openSlide(state) {
-  if (!state.event) return null;
+  // Hidden while a minigame it started is played (14.1).
+  if (!state.event || state.minigame) return null;
   const event = content.events[state.event.id];
   const slide = event?.slides[state.event.slide];
   if (!slide) return null;
@@ -438,9 +446,9 @@ function wayBack(state, hidden) {
  */
 export function arrive(state) {
   tendTimers(state);
-  // Whatever happened unseen meanwhile (13.19), from the `events` stream as a choice draws.
+  // The Guild's man gone meanwhile (D208), his next coming from the `events` stream as a choice draws.
   const { dice, commit } = diceFrom(state);
-  if (settleSilent(state, dice)) state.streams = commit();
+  if (guildManLeaves(state, dice)) state.streams = commit();
   if (state.event) return [];
   for (const event of Object.values(content.events)) {
     if (event.trigger === 'arrive' && canStart(state, event.id)) return [open(state, event.id)];
@@ -448,47 +456,42 @@ export function arrive(state) {
   return [];
 }
 
+/** The Guild's man's names (8.20, D198): his wait in the shade, his next coming, the trips down so far. */
+export const GUILD = { wait: 'guild-wait', call: 'guild-call', trips: 'guild-trips' };
 /**
- * The silent events that can start, each taken unseen (13.19, D204): its
- * first slide's first open choice, with the clock set back to when the last
- * of its `timer-done` timers ran out (if any did, by the game clock), so a
- * timer it sets counts from then, not from whenever this runs. It writes
- * nothing to the log. Changes `state` in place.
- * @param {GameState} state
- * @param {Record<string, Dice>} dice  At least the `events` stream, as a choice's.
- * @returns {boolean}  Whether any ran, so the caller knows to commit the dice.
+ * Ignored before the first trip down, the Guild's man is back this die of days
+ * after his wait ran out (D198); after it, on a day of the next half of the year. @knob
  */
-function settleSilent(state, dice) {
-  let ran = false;
-  for (const event of Object.values(content.events)) {
-    if (!event.silent || !canStart(state, event.id)) continue;
-    /** @type {Choice | undefined} */
-    const choice = event.slides[event.first].choices.find((/** @type {Choice} */ c) => choiceOpen(state, c));
-    if (!choice) continue;
-    const now = state.time;
-    state.time = dueAt(state, event.needs);
-    state.eventsSeen[event.id] = (state.eventsSeen[event.id] ?? 0) + 1;
-    state.eventsLast = { ...(state.eventsLast ?? {}), [event.id]: { cast: state.book.casts, time: state.time } };
-    for (const effect of choice.effects) applyEffect(state, effect, dice);
-    state.time = now;
-    ran = true;
-  }
-  return ran;
-}
+export const GUILD_BACK_DIE = 'd6';
 
 /**
- * When an event's needs came due (13.19): the moment the last of its
- * `timer-done` timers kept by the game clock ran out, or now if none is.
+ * The Guild's man leaves the shade unseen once his wait runs out (D204, D208):
+ * the engine clears `guild-wait` and sets `guild-call`, his next coming, with
+ * the clock set back to when the wait ran out, so it counts from then and not
+ * from whenever this runs. Before the first trip down he is back a d6 of days
+ * later; after it, on a day of the next half of the year. Nothing is shown and
+ * nothing written to the log. Was two `silent` events (D204), retired now.
+ * Changes `state` in place.
  * @param {GameState} state
- * @param {Need[]} needs
+ * @param {Record<string, Dice>} dice  At least the `events` stream, as a choice's.
+ * @returns {boolean}  Whether he left, so the caller knows to commit the dice.
  */
-function dueAt(state, needs) {
-  let at = -Infinity;
-  for (const need of needs) {
-    const timer = need.kind === 'timer-done' ? state.timers?.[need.name] : undefined;
-    if (timer?.time !== undefined) at = Math.max(at, timer.time);
-  }
-  return at === -Infinity ? state.time : Math.min(at, state.time);
+function guildManLeaves(state, dice) {
+  const wait = state.timers?.[GUILD.wait];
+  if (!wait || !timerDone(state, wait)) return false;
+  const now = state.time;
+  if (wait.time !== undefined) state.time = Math.min(wait.time, now);
+  const first = counter(state, GUILD.trips) === 0;
+  /** @type {Effect[]} */
+  const effects = [
+    { kind: 'flag', name: GUILD.wait, set: false },
+    first
+      ? { kind: 'timer', name: GUILD.call, die: GUILD_BACK_DIE, add: 0, unit: 'days', here: false }
+      : { kind: 'timer', name: GUILD.call, die: null, add: 0, unit: 'half-year', here: false },
+  ];
+  for (const effect of effects) applyEffect(state, effect, dice);
+  state.time = now;
+  return true;
 }
 
 /**
@@ -498,25 +501,34 @@ function dueAt(state, needs) {
  * caller owns).
  * @param {GameState} state
  * @param {Dice} dice  The `events` stream.
- * @param {{ found?: string, empty?: boolean, fill?: number }} cast  What the cast brought up,
- *   and how fast the meter fills, in percent (the eventMeterFill game value).
+ * @param {{ found?: string, caught?: import('./state.js').PoolFish, empty?: boolean, fill?: number }} cast  What
+ *   the cast brought up, an item or a fish caught, and how fast the meter fills, in percent (the eventMeterFill
+ *   game value).
  * @returns {GameEvent[]}
  */
-export function afterCast(state, dice, { found, empty = false, fill = 100 }) {
+export function afterCast(state, dice, { found, caught, empty = false, fill = 100 }) {
   state.eventMeter += Math.round(((dice.roll4() + (empty ? METER_EMPTY_BONUS : 0)) * fill) / 100);
   const meterFull = state.eventMeter > METER_FIRES;
   if (meterFull) state.eventMeter = 0;
   tendTimers(state);
-  settleSilent(state, /** @type {Record<string, Dice>} */ ({ events: dice }));
+  guildManLeaves(state, /** @type {Record<string, Dice>} */ ({ events: dice }));
   // A place that hid with the player in it (8.19).
   const hid = leaveHidden(state);
   if (state.event) return hid;
 
   const itemEvent = found ? content.items[found]?.event : null;
   if (itemEvent && canStart(state, itemEvent)) return [...hid, open(state, itemEvent)];
+  // A fish that names an event (14.2): the event keeps it, for `release: fish`.
+  const fishEvent = caught?.event;
+  if (fishEvent && content.events[fishEvent]?.trigger === 'catch' && canStart(state, fishEvent)) {
+    const started = open(state, fishEvent);
+    const { event, tries, wild, looks, since, stays, x, y, of, n, plain, champion, ...fish } = /** @type {any} */ (caught);
+    /** @type {NonNullable<GameState['event']>} */ (state.event).fish = fish;
+    return [...hid, started];
+  }
 
   for (const event of Object.values(content.events)) {
-    if (event.trigger === 'needs' && !event.silent && canStart(state, event.id)) return [...hid, open(state, event.id)];
+    if (event.trigger === 'needs' && canStart(state, event.id)) return [...hid, open(state, event.id)];
   }
 
   if (meterFull) {
@@ -549,30 +561,107 @@ export function choose(state, index) {
   const events = [];
   const { dice, commit } = diceFrom(next);
   let to = choice.to;
+  /** @type {import('./minigames.js').Minigame | null} */
+  let game = null;
   for (const effect of choice.effects) {
-    if (effect.kind !== 'roll') {
-      events.push(...applyEffect(next, effect, dice));
-      continue;
-    }
-    // A die for the outcome (D192): the arrow on a hit, its own slide on a miss.
-    const roll = rollChoice(next, effect, dice.events);
-    events.push(roll);
-    if (!roll.made) to = effect.else;
+    if (effect.kind === 'roll') {
+      // A die for the outcome (D192): the arrow on a hit, its own slide on a miss.
+      const roll = rollChoice(next, effect, dice.events);
+      events.push(roll);
+      if (!roll.made) to = effect.else;
+    } else if (effect.kind === 'catch') {
+      // A catch roll at once (14.1): the arrow if it's landed, its own slide if it gets away.
+      const out = catchRoll(next, effect.species, dice);
+      events.push(...out.events);
+      if (!out.caught) to = effect.else;
+    } else if (effect.kind === 'play') {
+      // A minigame (14.1): what it needs rolled now, from its own stream; the event waits on the result.
+      game = { game: effect.game, species: effect.species, ...rollMinigame(effect.game, dice.minigames), win: to, lose: effect.else, moved: false };
+    } else events.push(...applyEffect(next, effect, dice));
   }
   next.streams = commit();
   levelUp(next, levelBefore, events);
-  // A place the choice hid, with the player in it (8.19).
-  const hid = leaveHidden(next);
-  events.push(...hid);
+  const moved = choice.effects.some((e) => e.kind === 'go' || (e.kind === 'place' && !e.open));
+  if (game) {
+    // The event stays open on this slide, hidden, until the game is over (finishMinigame).
+    next.minigame = { ...game, moved };
+    events.push({ type: 'minigame-started', game: game.game });
+    return { state: next, events };
+  }
+  return { state: next, events: [...events, ...goOn(next, event.id, to, moved)] };
+}
 
-  next.event = to === 'end' ? null : { id: event.id, slide: to };
-  if (!next.event) {
-    events.push({ type: 'event-ended', event: event.id });
+/**
+ * After a choice, or a minigame it started: a place it hid with the player in
+ * it (8.19), then the next slide, or the end.
+ * @param {GameState} state  Changed in place.
+ * @param {string} id  The event's.
+ * @param {string} to  The next slide, or `end`.
+ * @param {boolean} moved  The choice moved the player, or closed the place they're at.
+ * @returns {GameEvent[]}
+ */
+function goOn(state, id, to, moved) {
+  const hid = leaveHidden(state);
+  /** @type {GameEvent[]} */
+  const events = [...hid];
+  // The fish a `trigger: catch` event is about stays with it from slide to slide (14.2).
+  state.event = to === 'end' ? null : { ...state.event, id, slide: to };
+  if (!state.event) {
+    events.push({ type: 'event-ended', event: id });
     // Moved by the event: arriving there happens now it's closed (R17.3), so
     // a place's greeting can start.
-    if (hid.length || choice.effects.some((e) => e.kind === 'go' || (e.kind === 'place' && !e.open))) events.push(...arrive(next));
+    if (hid.length || moved) events.push(...arrive(state));
   }
+  return events;
+}
+
+/**
+ * A minigame is over (14.1): the event goes on to the choice's arrow on a
+ * win, or the slide after its `else` on a loss. A reload mid-game is a loss
+ * (the page calls this with `won` false).
+ * @param {GameState} state
+ * @param {boolean} won
+ * @returns {{ state: GameState, events: GameEvent[] }}
+ */
+export function finishMinigame(state, won) {
+  if (!state.minigame || !state.event) return { state, events: [] };
+  const next = structuredClone(state);
+  const game = /** @type {import('./minigames.js').Minigame} */ (next.minigame);
+  next.minigame = null;
+  /** @type {GameEvent[]} */
+  const events = [{ type: 'minigame-ended', game: game.game, won }];
+  events.push(...goOn(next, /** @type {{ id: string }} */ (next.event).id, won ? game.win : game.lose, game.moved));
   return { state: next, events };
+}
+
+/**
+ * An event's catch roll (14.1): a fish of the species, rolled as one on the
+ * line would be, and the player's d20 and Fishing Skill against its d20 and
+ * difficulty; a natural 20 lands it unless the fish's own d20 is a 20 too
+ * (D96), as in the dive. Caught, it goes in the bucket (a full bucket holds
+ * it back for the player to choose, D59).
+ * @param {GameState} state  Changed in place.
+ * @param {string} species
+ * @param {Record<string, Dice>} dice  The choice's: the `events` stream for the fish and the d20s.
+ * @returns {{ caught: boolean, events: GameEvent[] }}
+ */
+function catchRoll(state, species, dice) {
+  const values = valuesFor(state);
+  const fish = rollFish(species, { fishSizeBand: values.flat.fishSizeBand, fishDifficulty: values.flat.fishDifficulty, fishXp: values.flat.fishXp }, dice.events, {
+    condition: dice.condition,
+  });
+  const skill = applyValue(values, 'fishingSkill', dice.effects).total;
+  const fishRoll = dice.events.roll20();
+  const player = dice.events.roll20();
+  const required = fishRoll + fish.difficulty;
+  const total = player + skill;
+  const roll = { player, total, fishRoll, required };
+  const bucketSize = values.flat.bucketSize;
+  const full = fishInBucket(state) >= bucketSize;
+  const caught = ((player === 20 && fishRoll !== 20) || total >= required) && !(full && state.pendingCatch);
+  if (!caught) return { caught, events: [{ type: 'event-catch', fish, caught, ...roll }] };
+  catchFish(state, fish, bucketSize);
+  return { caught, events: [{ type: 'event-catch', fish, caught, ...roll }, ...(state.pendingCatch ? [{ type: 'bucket-full' }] : [])] };
 }
 
 /**
@@ -683,6 +772,32 @@ function applyEffect(state, effect, dice) {
       if (k) state.flags[`${effect.name}-${k}`] = true;
       state.flags[effect.name] = k;
       return [];
+    }
+    case 'pool': {
+      // A fish of the species joins the pool here, met, as one let go (14.2): the biggest it grows, if it says
+      // so; naming an event its catch starts. From the `events` stream: no draw from the pool's own (D53).
+      const values = valuesFor(state).flat;
+      const top = sizeBands().length - 1;
+      const fish = rollFish(effect.species, { fishSizeBand: values.fishSizeBand, fishDifficulty: values.fishDifficulty, fishXp: values.fishXp }, dice.events, {
+        ...(effect.biggest ? { minBand: top } : {}),
+        condition: dice.condition,
+      });
+      joinPool(state, { ...fish, ...(effect.biggest ? { size: content.fish[effect.species].size.max } : {}), ...(effect.event ? { event: effect.event } : {}) });
+      return [];
+    }
+    case 'release': {
+      // The fish this event is about, back to the water for good (14.2): out of the bucket, or the one waiting
+      // for room in it; not into the pool.
+      const fish = state.event?.fish;
+      if (!fish) return [];
+      if (state.pendingCatch && sameFish(state.pendingCatch, fish)) state.pendingCatch = null;
+      else {
+        const stack = state.bucket.find((b) => sameFish(b.fish, fish));
+        if (!stack) return [];
+        unstackFish(stack);
+        state.bucket = state.bucket.filter((b) => b.count > 0);
+      }
+      return [{ type: 'event-released', fish }];
     }
     case 'buff':
       return giveBuff(state, effect.id);

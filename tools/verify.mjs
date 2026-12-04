@@ -537,6 +537,14 @@ await check("the dive's dice (D202)", PHONE, '?dev&seed=1&wait=600', async (page
   const line = /Underwater: d20 \d+, (\d+) against (\d+)/.exec(log);
   const floated = await page.locator('.floater').allTextContents();
   report("the dive's dice: then the log, and both totals float", line !== null && floated.includes(line[1]) && floated.includes(line[2]), `${floated} | ${log.slice(-120)}`);
+  // The losing die greys as they land (D208): its grey face in the screenshot, whole pixels so the colour is exact.
+  const shot = decodePng(await readFile('dist/verify/dive-dice.png'));
+  const greys = new Set(['c9c4ba', 'aca69b', '8c867c', '6a655d']);
+  let grey = 0;
+  for (let i = 0; i < shot.rgba.length; i += 4) {
+    if (greys.has([0, 1, 2].map((k) => shot.rgba[i + k].toString(16).padStart(2, '0')).join(''))) grey++;
+  }
+  report("the dive's dice: the losing die greys", grey > 20, `${grey} grey pixels`);
 });
 
 await check('perks: a badge, then a choice in the character pane', PHONE, '?dev&seed=1', async (page) => {
@@ -1333,6 +1341,26 @@ await check('the aquarium: Feed takes live bait, then the smallest fish a hunter
   await page.click('#feedTank');
   await page.waitForFunction(() => document.querySelector('#log')?.textContent?.includes('The hunters want live food'), null, { timeout: 2000 }).catch(() => {});
   report('the aquarium: nothing to feed, refused with what it needs', (await logText(page)).includes('The hunters want live food'));
+});
+
+await check("Bend Reality: the log names the fish as it is now (D208)", DESKTOP, '?seed=1', async (page) => {
+  // The saved game: a wizard at level 5 with Bend Reality, lit by a pike just caught and in the bucket.
+  await page.evaluate(() => {
+    const save = JSON.parse(localStorage.getItem('roll-for-fishing:save:1') ?? '{}');
+    const pike = { species: 'northern-pike', subname: -1, band: 2, size: 70, difficulty: 2, xp: 5, rarity: 'common' };
+    save.character = { ...save.character, classId: 'fishing-wizard', xp: 100, perks: { 1: 'summon-fish', 3: 'recall', 5: 'bend-reality' } };
+    save.bucket = [{ fish: pike, count: 1 }];
+    save.lit = { 'bend-reality': { fish: pike } };
+    save.cooldowns = {};
+    localStorage.setItem('roll-for-fishing:save:1', JSON.stringify(save));
+  });
+  await page.reload();
+  await loadFrom(page, 1);
+  await page.waitForSelector('body[data-phase="idle"]', { timeout: 15000 });
+  await page.click('#actions [data-ability="bend-reality"]');
+  await page.waitForFunction(() => /You bend reality around/.test(document.querySelector('#log')?.textContent ?? ''), null, { timeout: 2000 }).catch(() => {});
+  const line = /You bend reality around \[?([^\].]+)\]?\. It grows to (\d+) cm/.exec(await logText(page));
+  report('Bend Reality: the log names the new band, not the old', line !== null && line[1] === 'Large Northern pike', line?.[0] ?? (await logText(page)).slice(-160));
 });
 
 await check('chatter: the innkeeper says a line over their head, pale and outlined, not in the log (8.23)', DESKTOP, '?dev&seed=1', async (page) => {
@@ -2162,6 +2190,33 @@ await check('events: the junk collector, her face, her junk and a tale (8.12, 13
   await page.waitForTimeout(450);
   await page.click('text=Thank her');
   report('events: Thank her closes it', !(await page.isVisible('#event')));
+});
+
+await check('minigames: helping the fish switches to fish-swim, and a fish left to sink loses (14.1)', PHONE, '?dev&seed=1', async (page, tap) => {
+  await openBench(page);
+  await page.selectOption('#dev-event', 'fish-cant-swim');
+  await page.click('#devBench >> text=Start');
+  await page.waitForSelector('#event[open]', { timeout: 2000 });
+  await page.waitForTimeout(450);
+  await page.click('#eventChoices button:has-text("Help the fish")');
+  await page.waitForSelector('body[data-minigame="waiting"]', { timeout: 2000 });
+  if (await page.isVisible('#pane')) await page.click('#paneClose');
+  report('minigames: the event gives way to the game, waiting for a tap', !(await page.isVisible('#event')) && (await page.getAttribute('body', 'data-place')) === 'minigame' && (await page.isVisible('#minigameHint')));
+  await page.screenshot({ path: 'dist/verify/minigame-waiting.png' });
+  // One tap starts it; then the fish sinks to the bottom.
+  await tap();
+  await page.waitForSelector('body[data-minigame="playing"]', { timeout: 2000 });
+  report('minigames: a tap starts it, and the hint goes', !(await page.isVisible('#minigameHint')));
+  // Kept up a while, so the first reeds come into sight.
+  for (let i = 0; i < 6; i++) {
+    await page.waitForTimeout(220);
+    await tap();
+  }
+  await page.screenshot({ path: 'dist/verify/minigame-playing.png' });
+  await page.waitForSelector('body[data-minigame="lost"]', { timeout: 5000 });
+  await page.waitForSelector('#event[open]', { timeout: 3000 });
+  report('minigames: lost, the event goes on to its slide for a loss', ((await page.textContent('#eventText')) ?? '').includes('sinks, sulking'));
+  report('minigames: and the scene is the water again', (await page.getAttribute('body', 'data-place')) === 'water');
 });
 
 // The scene's modules, taken one by one in the page (the code review's batch B):

@@ -9,8 +9,8 @@ needs: time night
 needs: timer-done guild-call
 placeholder: true
 # The Guild's man back in the shade (8.20): a d6 of nights after he was ignored, before the first trip; after it, on a
-# random day of each half of the year, set by guild-man-gone.md, guild-offer.md or guild-man-leaves.md. He waits a d4
-# of nights again.
+# random day of each half of the year, set by guild-offer.md or, when he is ignored, by the engine (guildManLeaves in
+# src/engine/events.js, D208). He waits a d4 of nights again.
 ---
 
 ## start

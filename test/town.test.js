@@ -788,7 +788,7 @@ test('Conservationist: endangered fish let go give Luck twice, then a quarter of
   }
 });
 
-test('Conservationist: a fish let go counts once, however often it is caught and let go again (D203)', () => {
+test('Conservationist: a fish let go counts once, however often it is caught and let go again (D203, D208)', () => {
   const sturgeon = { ...fish('lake-sturgeon', 'epic'), xp: 9 };
   const w = game({ classId: 'fishing-wizard' });
   let s = /** @type {GameState} */ ({ ...w, character: { ...w.character, xp: content.rules.levels.xp[3], perks: { 1: 'summon-fish', 2: 'conservationist', 3: 'recall' } }, bucket: [{ fish: sturgeon, count: 1 }] });
@@ -815,8 +815,14 @@ test('Conservationist: a fish let go counts once, however often it is caught and
   const full = /** @type {GameState} */ ({ ...s, bucket: [{ fish: fish('roach', 'common'), count: 1 }], pendingCatch: marked });
   assert.equal(counted(releaseFish(full, 'new').state), 1);
   const swapped = releaseFish({ ...full, bucket: [{ fish: sturgeon, count: 2, released: 1 }], pendingCatch: fish('roach', 'common') }, 0).state;
-  assert.equal(counted(swapped), 1, 'the marked one of the slot went first');
-  assert.equal(counted(releaseFish({ ...swapped, pendingCatch: fish('roach', 'common') }, 0).state), 2, 'the other one counts');
+  assert.equal(counted(swapped), 2, 'the unmarked one of the slot went first (D208), and counts');
+  assert.deepEqual(swapped.bucket.find((b) => b.fish.species === 'lake-sturgeon'), { fish: sturgeon, count: 1, released: 1 }, 'the marked one stays');
+  assert.equal(counted(releaseFish({ ...swapped, pendingCatch: fish('roach', 'common') }, 0).state), 2, 'the marked one counts nothing');
+  // Let go from the bags' side too: the unmarked one first (D208).
+  const mixed = /** @type {GameState} */ ({ ...s, bucket: [{ fish: sturgeon, count: 2, released: 1 }] });
+  const first = letGo(mixed, 0);
+  assert.equal(counted(first.state), counted(mixed) + 1, 'counted at once, not after the marked one');
+  assert.deepEqual(first.state.bucket, [{ fish: sturgeon, count: 1, released: 1 }]);
 
   // A marked fish and its plain twin share a slot; let both go and one counts.
   const both = structuredClone({ ...s, bucket: [] });
@@ -1154,7 +1160,7 @@ test('who eats whom (D152): a predator eats a tank-mate well under its length, n
   assert.ok(out.state.tank.fedUntil > bagged.time);
 });
 
-test('feeding the tank (D203): a live bait first, else the smallest bucket fish a hunter could eat, else refused', () => {
+test('feeding the tank (D203, D208): the cheapest live bait first, else the smallest bucket fish a hunter could eat, else refused', () => {
   const pike = { ...fish('northern-pike', 'rare', 90) };
   const room = /** @type {GameState} */ ({ ...game(), location: 'town', spot: 'room', aquarium: [pike] });
   room.character = { ...room.character, xp: content.rules.levels.xp[2], perks: { 2: 'aquarium' } };
@@ -1186,6 +1192,14 @@ test('feeding the tank (D203): a live bait first, else the smallest bucket fish 
   assert.deepEqual(out.events, [{ type: 'tank-hungry' }]);
   // A tank with no hunter can't be fed a bucket fish, only live bait.
   assert.deepEqual(feedTank({ ...s, aquarium: [roach], bucket }).events, [{ type: 'tank-hungry' }]);
+  // The cheapest live bait goes first (D208), whatever its place in the bags; of baits as cheap, the first.
+  const value = (/** @type {string} */ id) => content.items[id].value ?? 0;
+  assert.ok(value('small-fish') < value('worms'), 'the small fish is the cheaper bait');
+  const bagsOf = (/** @type {{ id: string, count: number }[]} */ bags) => /** @type {GameState} */ ({ ...room, bags });
+  const worms = { id: 'worms', count: 1 };
+  const crayfish = { id: 'crayfish', count: 1 };
+  assert.deepEqual(feedTank(bagsOf([worms, { id: 'small-fish', count: 1 }, crayfish])).events, [{ type: 'tank-fed', item: 'small-fish' }]);
+  assert.deepEqual(feedTank(bagsOf([crayfish, worms])).events, [{ type: 'tank-fed', item: 'crayfish' }], 'as cheap: the first in the bags');
   // Nothing in the tank hides from being eaten: a tank-mate small enough is always prey.
   assert.ok(eats(pike, bleak) && eats(pike, roach));
 });

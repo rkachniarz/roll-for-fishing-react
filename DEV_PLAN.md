@@ -89,7 +89,7 @@ Building the requirements and the owner's ideas. Anything the creative track has
 **Done, in [docs/history.md](docs/history.md):** Phase 1, the feel trial; Phase 2, the engine core and the port;
 Phase 3, the core loop, playable on GitHub Pages; Phase 4, the art pipeline and the living scene; Phase 5, items
 and inventory; Phase 6, classes, levels, abilities and knowledge; Phase 7, events; Phase 10, the night, the town and
-the stew; Phase 12, the map, the sun and the moon, the sky and its clouds; Phase 13, the owner's answers on REVIEW.md; the testers' fixes, T.1–T.4. The done tasks of the phases below are there too.
+the stew; Phase 12, the map, the sun and the moon, the sky and its clouds; Phase 13, the owner's answers on REVIEW.md; Phase 14's first minigame (14.1); the testers' fixes, T.1–T.4. The done tasks of the phases below are there too.
 
 ## Phase 8: World and town
 
@@ -282,6 +282,19 @@ Done: 11.1–11.9, 11.11–11.14 (D138–D141, D146–D157).
   spot's bites); a new bed of plants rolled now and then; seasons that turn gradually instead of in a step. The
   mechanics exist and are knobs in `content/rules/`; the numbers wait for the simulations.
 
+## Phase 14: Minigames
+
+Small games an event can switch to, the player not knowing one is coming (the owner, 2026-12-04). The dive (D128)
+is the model: its own view, everything rolled when it starts, a reload ends it. The owner's shape: usually a meter
+event, a little flavour for what's going on, and a choice whose words don't say a game follows ("Help the fish").
+A minigame may be **drawn on the scene** (over the water, the spot still showing) **or be a new scene entirely**, as
+fish-swim is. A new one: its name in `MINIGAMES`, what it rolls in `rollMinigame` and its rules in
+`src/engine/minigames.js`, its drawing in `src/scene/minigames.js`, its frame and input in `src/main.js`
+(`updateMinigame`, `kickMinigame`), its word in `docs/events.md`.
+
+Done: 14.1, the fish that can't swim, `play:` and `catch:` (D206); 14.2, the helped fish comes back, `pool:`,
+`trigger: catch` and `release:` (D207).
+
 ## From our talks, not yet planned
 
 Ideas the owner and Claude have talked over, written down so they have a place, but not yet a task or an order. A
@@ -353,6 +366,12 @@ Not scheduled, and with less behind them than the above.
 Loose ends, limits and things never seen working, found along the way (D182). Not tasks yet; each wants a word from
 the owner or a place in a phase.
 
+- **Minigames (14.1):** a fish-swim run won has been played only in node (`test/minigames.test.js`); the browser
+  check loses one on purpose. A choice with `play:` and `go:` together has never been written: the move happens when
+  the choice is taken, and the arrival once the game is over. The helped pumpkinseed (14.2) starts its event only
+  when caught on the line: grabbed in the Fighter's dive it goes in the bucket with no word.
+- **The dive's grey die (D208)** is checked by counting the grey die's colours anywhere in the screenshot, not on the
+  die itself; the player's die greying (a strike lost) has only been seen in node, as `diveRollWon`'s tests.
 - **Never seen in a browser:** a fight manoeuvre's splash and its text over the bobber (no check reaches one, and
   the dev bench can't force one); the aquarium's warning on putting in a fish beside a predator (Feed is checked since 13.14); a predator's
   strike under the water; whether hiding, the shoals' turning and scatter, the pike's lunge and resting fish read
@@ -506,6 +525,9 @@ placeholder, it's added here.
   (`src/engine/looks.js`); the d20 on the creator's roll buttons (`ui/d20` in `src/scene/icons.js`). And the
   writing: the townsfolk's roles in `content/people/` (the scrap dealer's "Tinker" and the junk collector's
   "Ragpicker" stand in for real titles), and their rolled names and looks, all marked placeholders.*
+- [ ] **CR-21** The minigames' art (14.1). *Placeholders:* fish-swim's obstacles, plain bars in `src/scene/minigames.js`
+  (a brown root from the top, green reeds from the bottom, each with a dark edge), and its water, the dive's bands with no
+  shafts or weed; the hint "Tap to swim" in the dive timer's box.
 
 ## Writing
 

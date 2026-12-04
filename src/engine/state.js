@@ -23,7 +23,7 @@ import { windStart } from './wind.js';
 import { PLAYER_FIXED, playerLook } from './people.js';
 
 /** Bump with a migration below whenever the shape changes. */
-export const SAVE_VERSION = 32;
+export const SAVE_VERSION = 33;
 
 /**
  * One stream per consumer (D4): drawing more from one never shifts another.
@@ -35,13 +35,15 @@ export const SAVE_VERSION = 32;
  * taste: a raw fish sitting badly, and which fish a bowl of stew tastes of (D138) ·
  * pool: the fish a spot's pool is stocked with (D139) · fight: a fish's manoeuvre on the line (D141) ·
  * condition: how fat or thin each fish is, for its weight (D146) · tank: who eats whom in the aquarium (D152) ·
- * wind: which way the wind blows (D176) · gear: goblin gear's dice, rolled as the line goes out (D193).
+ * wind: which way the wind blows (D176) · gear: goblin gear's dice, rolled as the line goes out (D193) ·
+ * minigames: what a minigame rolls when an event starts it (14.1).
  */
-export const STREAMS = ['cast-timing', 'fishing', 'line', 'effects', 'weather', 'scatter', 'bait', 'features', 'events', 'abilities', 'champions', 'taste', 'pool', 'fight', 'condition', 'tank', 'wind', 'gear'];
+export const STREAMS = ['cast-timing', 'fishing', 'line', 'effects', 'weather', 'scatter', 'bait', 'features', 'events', 'abilities', 'champions', 'taste', 'pool', 'fight', 'condition', 'tank', 'wind', 'gear', 'minigames'];
 
 /**
  * @typedef {import('./fish.js').FishInstance & { tries?: number, wild?: boolean, looks?: number, since?: number,
- *   stays?: number, x?: number, y?: number, of?: number, n?: number, plain?: { difficulty: number, xp: number } }} PoolFish  A fish
+ *   stays?: number, x?: number, y?: number, of?: number, n?: number, plain?: { difficulty: number, xp: number },
+ *   event?: string }} PoolFish  A fish
  *   in a spot's pool (pool.js, D139, D156): one that got away or was released, with how many times it was met
  *   and `since` when (a game minute) and how many days it `stays` from then (1d4), or one the pool was stocked with, `wild` until the
  *   player meets it. `looks`: how many times the wizard has looked at it under the water. `x`, `y`: where it
@@ -111,7 +113,8 @@ export const STREAMS = ['cast-timing', 'fishing', 'line', 'effects', 'weather', 
  * @property {Record<string, string>} [quiet]  Chatter's calls quieted by a tap (8.25, D201): speaker -> the request
  *   it was making then (chatter.js, requestOf). Cosmetic; left out, none, so no save version.
  * @property {number} eventMeter  Fills with each cast; an event may start above 100 (events.js).
- * @property {{ id: string, slide: string } | null} event  The open event and its slide (D84).
+ * @property {{ id: string, slide: string, fish?: import('./fish.js').FishInstance } | null} event  The open event and its
+ *   slide (D84); a `trigger: catch` event's fish, the one caught (14.2).
  *   No cast goes out until it ends.
  * @property {Record<string, number>} eventsSeen  Event id -> how many times it has started.
  * @property {Record<string, { cast: number, time: number }>} eventsLast  Event id -> the cast count and
@@ -134,6 +137,8 @@ export const STREAMS = ['cast-timing', 'fishing', 'line', 'effects', 'weather', 
  * @property {import('./fish.js').FishInstance[]} stewPot  Fish put in the stew since the last bowl (R19.4).
  * @property {import('./fish.js').FishInstance[]} aquarium  Fish in the room's aquarium (R17.5).
  * @property {import('./dive.js').Dive | null} dive  The Fighter's dive under way (R20.3).
+ * @property {import('./minigames.js').Minigame | null} minigame  A minigame an event started (14.1), under way: the
+ *   event waits on its slide until it's over.
  * @property {{ day: number, fedUntil: number }} tank  The aquarium (D152): the game day its predators were last
  *   checked on, and the game minute a feeding lasts until.
  * @property {number} water  The water's temperature on the weather's scale (D149), following the air's.
@@ -233,6 +238,7 @@ export function newGame({ seed, character, month }) {
     stewPot: [],
     aquarium: [],
     dive: null,
+    minigame: null,
     tasted: {},
     lineDepth: null,
     water: weather.temperature,
@@ -282,6 +288,8 @@ export function levelFor(xp) {
  * @type {Record<number, (save: any) => any>}
  */
 const MIGRATIONS = {
+  // 32 -> 33 (14.1): minigames an event starts, with their own stream; none under way.
+  32: (save) => ({ ...save, minigame: null, streams: { ...save.streams, minigames: deriveSeed(save.seed, 'minigames') } }),
   // 31 -> 32 (13.22, D204): the junk collector's tales come at random, each told one a flag, junk-tale-1 to
   // junk-tale-10; before, they came in order, counted by junk-tales, so a save that has heard n has heard the first n.
   31: (save) => ({ ...save, flags: junkTales(save.flags ?? {}) }),

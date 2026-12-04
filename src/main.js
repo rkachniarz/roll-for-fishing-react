@@ -82,13 +82,14 @@ import { personName, playerLook, playerPicks, townsperson } from './engine/peopl
 import { equip, fits, hookFish, isTiny, moveEquipped, moveInBags, quickEquip, unequip, EQUIPMENT_SLOTS } from './engine/equipment.js';
 import { setupDrag } from './ui/drag.js';
 import { showError } from './ui/errors.js';
-import { arrive, choose, openSlide } from './engine/events.js';
+import { arrive, choose, finishMinigame, openSlide } from './engine/events.js';
+import { swimKick, swimStart, swimStep } from './engine/minigames.js';
 import { hotspotAt, hotspotsHere, insideHere, tapHotspot, tappable } from './engine/hotspots.js';
 import { hasPerk, owedLevels, settlePerks, takePerk } from './engine/perks.js';
 import { eventWords, sayEventText } from './ui/event-words.js';
 import { useItem } from './engine/buffs.js';
 import { addToStew, atAquarium, atStew, eatFish, eatStew, feedTank, fromAquarium, letGo, takeFromStew, tankDanger, toAquarium, trade } from './engine/barter.js';
-import { diveStrike, endDive } from './engine/dive.js';
+import { diveRollWon, diveStrike, endDive } from './engine/dive.js';
 import { conditionBuffs, indoors } from './engine/conditions.js';
 import { moonNow } from './engine/moon.js';
 import { showMenu } from './ui/menu.js';
@@ -607,7 +608,9 @@ function openEvent() {
           render();
         };
         // A choice that rolled (D192): the die rolls in the pop-up first, and the log tells it once it lands.
-        const roll = out.events.find((e) => e.type === 'event-roll');
+        // An event's catch roll (14.1) shows the player's d20 the same way.
+        const caught = out.events.find((e) => e.type === 'event-catch');
+        const roll = out.events.find((e) => e.type === 'event-roll') ?? (caught && { die: 'd20', result: caught.player, made: caught.caught });
         if (roll) showEventDie(roll, next);
         else next();
       });
@@ -711,6 +714,11 @@ function showEventDie(roll, done) {
  */
 function act(now, point) {
   if (!state) return;
+  // A minigame takes every tap and key (14.1).
+  if (state.minigame) {
+    kickMinigame();
+    return;
+  }
   // Any tap ends a look under the water (D139).
   if (looking) {
     looking = null;
@@ -979,6 +987,8 @@ scene.app.ticker.add((ticker) => {
     renderActions();
     // The dive's breath runs out (R20.3).
     if (state.dive) updateDive(now);
+    // A minigame an event started (14.1).
+    if (state.minigame) updateMinigame(now);
   }
   // A fish's manoeuvre looks like the wait and then the bite to the scene (D141).
   scene.update(cast.phase === 'fight' ? /** @type {any} */ ({ ...cast, phase: now >= cast.fightAt ? 'bite' : 'waiting' }) : cast, now);
@@ -1057,7 +1067,8 @@ function describeEvent(e) {
     case 'kept':
       return tParts('log.kept', { item: itemLink(e.item) });
     case 'bent':
-      return tParts('log.bent', { fish: fishLink(e.from), size: e.fish.size, xp: e.xp });
+      // The fish as it is now, its new band in its name (D208).
+      return tParts('log.bent', { fish: fishLink(e.fish), size: e.fish.size, xp: e.xp });
     case 'bait-saved':
       return tParts('log.bait-saved', { bait: itemLink(e.bait) });
     case 'bait-eaten':
@@ -1119,6 +1130,10 @@ function describeEvent(e) {
       return tParts(`log.${e.type}`, { fish: fishLink(e.fish) });
     case 'dive-started':
       return [t('log.dive-started', { seconds: e.seconds })];
+    case 'event-released':
+      return tParts('log.event-released', { fish: fishLink(e.fish) });
+    case 'event-catch':
+      return tParts(e.caught ? 'log.event-caught' : 'log.event-got-away', { fish: fishLink(e.fish), player: e.player, total: e.total, required: e.required });
     case 'dive-caught':
     case 'dive-escaped':
       return tParts(`log.${e.type}`, { fish: fishLink(e.fish), player: e.player, total: e.total, required: e.required });
@@ -1745,7 +1760,8 @@ function render() {
   }
   if (looking && (!state || looking.where !== poolKey(state))) looking = null;
   document.body.dataset.phase = cast.phase;
-  document.body.dataset.place = state && content.locations[state.location]?.town ? 'town' : state?.dive ? 'dive' : looking ? 'look' : 'water';
+  document.body.dataset.place = state?.minigame ? 'minigame' : state && content.locations[state.location]?.town ? 'town' : state?.dive ? 'dive' : looking ? 'look' : 'water';
+  scene.setMinigame(state?.minigame ? { game: state.minigame.game, species: state.minigame.species } : null);
   $('status').textContent = state && content.locations[state.location]?.town ? t('status.town') : t(pausing() ? 'status.pause' : `status.${cast.phase}`);
   // The title screen hides the button row and the log: only the water (D134).
   document.body.toggleAttribute('data-title', !state);
@@ -2019,8 +2035,9 @@ function visit(spot) {
 
 /**
  * Strikes at a fish in the dive: the desk's d20s are thrown to it (D99), the
- * player's to land under it and the fish's over it, as above water (D202); the
- * log, the bucket and the rest wait for them to land, as a cast's do.
+ * player's to land under it and the fish's over it, as above water (D202), the
+ * losing one greyed as they land (D208); the log, the bucket and the rest wait
+ * for them to land, as a cast's do.
  * @param {number} index  Into state.dive.fish.
  */
 function strikeInDive(index) {
@@ -2060,10 +2077,12 @@ function strikeInDive(index) {
   // Clear of the fish, and inside the play area.
   const y = (/** @type {number} */ v) => Math.round(Math.min(256 - DIE_RADIUS - 2, Math.max(DIE_RADIUS + 2, v)));
   const x = Math.round(Math.min(256 - DIE_RADIUS - 2, Math.max(DIE_RADIUS + 2, at.x)));
+  // The losing die greys as it lands (D208): `kept` is whose roll won, not whether the fish went in the bucket.
+  const won = diveRollWon(f);
   const thrown = scene.rollDiceAt(
     [
-      { value: f.playerRoll, kept: true, crit: f.playerRoll === 20 },
-      { value: f.fishRoll, kept: true, crit: f.fishRoll === 20, fish: true },
+      { value: f.playerRoll, kept: won, crit: f.playerRoll === 20 },
+      { value: f.fishRoll, kept: !won, crit: f.fishRoll === 20, fish: true },
     ],
     performance.now(),
     { x, y: y(at.y + at.h / 2 + DIE_RADIUS + 2) },
@@ -2105,6 +2124,72 @@ function finishDive() {
   logEvents(out.events);
   if (!castInProgress()) save(state);
   render();
+}
+
+// ---------- Minigames (14.1) ----------
+
+/** The run of the minigame under way, as the page plays it; null before the first frame. */
+/** @type {import('./engine/minigames.js').SwimRun | null} */
+let swimRun = null;
+/** The last frame's time (performance.now()), for the time gone by. */
+let swimAt = 0;
+/** When the end of a run stops showing and the event goes on: 0 until it's over. */
+let minigameDoneAt = 0;
+/** How long a run's end stays on screen, won or lost, before the event goes on. @knob */
+const MINIGAME_HOLD_MS = 900;
+/** The longest step the physics take at once, seconds: a slow frame is played in pieces, not skipped through. */
+const SWIM_STEP = 1 / 120;
+
+/** A tap, a click or Space: the fish kicks upwards, the first time starting the run. */
+function kickMinigame() {
+  if (!state?.minigame || minigameDoneAt) return;
+  swimRun = swimKick(swimRun ?? swimStart());
+}
+
+/**
+ * The minigame, each frame: the physics move on by the time gone by, the
+ * scene draws it, and once it's over the event goes on.
+ * @param {number} now
+ */
+function updateMinigame(now) {
+  const game = state?.minigame;
+  if (!game) return;
+  swimRun ??= swimStart();
+  // A tab left in the background doesn't play on by itself: at most a tenth of a second a frame.
+  let left = swimAt ? Math.min(0.1, (now - swimAt) / 1000) : 0;
+  swimAt = now;
+  while (left > 0 && !swimRun.over) {
+    swimRun = swimStep(swimRun, game.gaps, Math.min(left, SWIM_STEP));
+    left -= SWIM_STEP;
+  }
+  scene.drawSwim(swimRun, game.gaps, now);
+  const hint = $('minigameHint');
+  hint.hidden = swimRun.started;
+  hint.textContent = t(`minigame.${game.game}.hint`);
+  // How it's going, for tools/verify.mjs.
+  document.body.dataset.minigame = swimRun.over ?? (swimRun.started ? 'playing' : 'waiting');
+  if (!swimRun.over) return;
+  if (!minigameDoneAt) minigameDoneAt = now + MINIGAME_HOLD_MS;
+  else if (now >= minigameDoneAt) endMinigame(swimRun.over === 'won');
+}
+
+/**
+ * The minigame is over: the event goes on to its slide for a win or a loss.
+ * @param {boolean} won
+ */
+function endMinigame(won) {
+  if (!state?.minigame) return;
+  const out = finishMinigame(state, won);
+  state = out.state;
+  swimRun = null;
+  swimAt = 0;
+  minigameDoneAt = 0;
+  delete document.body.dataset.minigame;
+  $('minigameHint').hidden = true;
+  logEvents(out.events);
+  save(state);
+  render();
+  openEvent();
 }
 
 /**
@@ -2580,6 +2665,12 @@ function openTitle(view = 'main', imported) {
         state = endDive(state).state;
         save(state);
       }
+      // So is a minigame, and lost (14.1): the event goes on to its slide for a loss.
+      if (state.minigame) {
+        state = finishMinigame(state, false).state;
+        save(state);
+      }
+      swimRun = null;
       // A barter window left open opens again (R18.2).
       pane = state.shop ? 'shop' : null;
       cast = /** @type {GameCast} */ ({ phase: 'idle' });

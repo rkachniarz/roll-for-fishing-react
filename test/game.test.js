@@ -88,7 +88,7 @@ test('a new game: the Lake, the stick, a morning in year 1, every stream seeded'
   assert.equal(s.weather.season, c.season, "the weather is the start's season");
   assert.deepEqual(game(), s, 'the same seed, the same start');
   assert.equal(s.character.luck, 0, 'Luck starts at 0 (R6.7)');
-  assert.equal(Object.keys(s.streams).length, 18);
+  assert.equal(Object.keys(s.streams).length, 19);
   assert.deepEqual(s.features, []);
 });
 
@@ -361,9 +361,9 @@ function session(seed) {
       out = strikeAfter(state, cast, 300);
     }
     state = out.state;
-    // A full bucket: let the one just caught go (D59).
-    if (state.pendingCatch) state = releaseFish(state, 'new').state;
     state = endEvent(state);
+    // A full bucket: let the one just caught go (D59), on the line or by an event's catch roll (14.1).
+    if (state.pendingCatch) state = releaseFish(state, 'new').state;
     now = (out.cast.phase === 'done' ? out.cast.endedAt : now) + 1000;
     log.push(out.events.map((e) => e.type).join(','));
   }

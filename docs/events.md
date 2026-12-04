@@ -51,7 +51,6 @@ You lunge forward and get wet, and it's like it was never there.
 | `face` | a person's id | Someone's face in the portrait instead of a picture, with their name under the title (`Name the Role`, D188): a townsperson in `content/people/` (8.13, D187), as `face: innkeeper`. An event has `art` or `face`, not both. |
 | `placeholder` | `true` | Claude's stand-in, to be rewritten (D124): listed in `docs/placeholders.md`, marked with a ° under `?ph`. |
 | `retired` | `true` | No longer used: it never opens, but its id stays (D44). Never delete an event file. |
-| `silent` | `true` | Never shown (13.19, D204): with `trigger: needs`, its first open choice is taken unseen, see "Something that happens unseen" below. |
 
 A line in the front matter starting with `#` is a note to yourself; the game ignores it.
 
@@ -156,6 +155,10 @@ They are checked when the slide opens. If a condition shows nothing, the spaces 
 | `lose: fish epic tally bird-epic to bird-order` / `lose: elven-cogwheel tally bird-cogs to 3` | a hand-in toward an order (8.22): only as many as the counter still lacks of the number or other counter after `to`, as many as there are, and the counter goes up by as many as went; see below |
 | `gain: table goblin-gear` | one reward from a loot table, picked by weight (below); the log says so |
 | `roll: d20 + luck 14+ else run` | rolls a die: the choice goes to its arrow if the total reaches the target, else to the slide named (below) |
+| `play: fish-swim pumpkinseed else sank` | switches to a minigame: a win goes to the arrow, a loss to the slide named (below) |
+| `pool: pumpkinseed biggest event swimmer-caught` | a fish of the species joins the pool here, met (it stays its days, as one let go); `biggest` at the most the species grows; with `event`, catching it starts that event, a `trigger: catch` one (14.2) |
+| `release: fish` | in a `trigger: catch` event: the fish caught goes from the bucket back to the water for good, not into the pool (14.2) |
+| `catch: pumpkinseed else got-away` | a catch roll at once: landed, the fish goes in the bucket and the choice to its arrow; else to the slide named (below) |
 | `timer: bird-away d6 days` / `timer: guard d6+3 casts while here` / `timer: guild-call next half-year` | starts a timer, see below; `clear: bird-away` stops it |
 | `go: river` / `go: river upper-river` | moves the player there, to the first spot if none is named; the log says so |
 | `lock:` / `unlock:` | the player can't leave the location they're at (other spots there are fine) until an event says `unlock:`. The event should say why (R10.8) |
@@ -230,6 +233,39 @@ the choices were, rolls, and lands with its number gold if it was enough or red 
 the next slide opens, and the log tells the roll. A `d20` is the desk's d20, and a `d6` a drawn die with pips in the
 same style (8.21), lit up on a 6; any other die is a plain square with its number for now.
 
+## Minigames: `play:`
+
+A choice can switch the game to a minigame (14.1, D206), the player not knowing one is coming:
+
+```
+- Help the fish -> made-it
+  play: fish-swim pumpkinseed else sank
+```
+
+The pop-up goes, and the minigame takes the scene until it's over; then the event comes back at the arrow,
+`made-it`, on a win, or at the slide after `else`, `sank`, on a loss (or `end`). The choice's other effects happen
+whichever way it goes, so a reward for winning goes on the next slide's choices. No line goes out while it's played,
+and a reload mid-game counts as a loss. One `play:`, `roll:` or `catch:` per choice. The minigames:
+
+- **`fish-swim [fish id]`**: a fish that can't swim, side on under the water. It sinks; a tap, a click or Space
+  kicks it up. Get it through the gaps of eight obstacles coming from the right; touching one, or the bottom, loses.
+  Pure skill: only where the gaps fall is rolled. The fish named is the one drawn (none named: no fish shows).
+
+Another minigame is code work (`src/engine/minigames.js` and `src/scene/minigames.js`).
+
+## Catching a fish: `catch:`
+
+```
+- Try to catch it -> landed
+  catch: pumpkinseed else got-away
+```
+
+A catch roll there and then (14.1, D206), as on the line or in the dive: a fish of the species is rolled, its size
+and difficulty as a bite's, and the player's d20 plus Fishing Skill goes against the fish's d20 plus its difficulty;
+a natural 20 lands it unless the fish's own d20 is a 20 too. Landed, it goes in the bucket (a full one asks which to
+let go) and the choice goes to its arrow; if not, to the slide after `else`. The player's d20 rolls in the pop-up as
+a `roll:` does, and the log tells both dice.
+
 ## Timers: `timer:`
 
 A timer starts now and runs out after a number of casts or game days, fixed or rolled when it starts:
@@ -247,31 +283,10 @@ says `clear: bird-away`. Setting a timer again starts it over. Casts are only co
 waits while the player is in town, one in days doesn't. To have something happen when it runs out, give an event
 `trigger: needs` (checked after every cast) or `trigger: arrive` (checked on arriving) with `needs: timer-done`.
 
-**Something that happens unseen** (13.19, D204): the Guild's man leaves the shade without a word when his wait runs
-out, wherever the player is. A `silent: true` event with `trigger: needs` is never shown: once its `needs` are met,
-checked on arriving anywhere and after every cast, its first slide's first open choice is taken without a pop-up or
-a log line. Its clock is set back to when the last of its `timer-done` timers ran out, so a timer it sets counts from
-then, however long the player stayed away. It has one slide, its choices go `-> end`, and it may only `set:`,
-`clear:`, `add:` and `timer:`; its title and text are never read, so write what happens, for whoever reads the file:
-
-```
----
-id: guild-man-gone
-title: An empty shade
-trigger: needs
-silent: true
-once: false
-needs: timer-done guild-wait
-needs: count guild-trips 0
----
-
-## start
-Never shown: the man in the hood leaves the shade beside the inn's door.
-
-- He is gone -> end
-  clear: guild-wait
-  timer: guild-call d6 days
-```
+**Something that happens unseen** has no word of its own (D208, which dropped D204's `silent`): an event always shows.
+The one thing that happens unseen so far, the Guild's man leaving the shade when his wait (`guild-wait`) runs out,
+the engine does itself (`guildManLeaves` in `src/engine/events.js`), counting his next coming from when the wait ran
+out, however long the player stayed away.
 
 **Someone who comes only while the player stays** (the prisoner's guard): the choice says
 `timer: guard d6+3 casts while here`, and the guard's event is
@@ -423,7 +438,13 @@ save (`quiet`).
   with `"event": "doodad"` in both halves' item files.
 - **`trigger: needs`**: as soon as its `needs` are met, checked after every cast, anywhere. For hidden objectives:
   `needs: caught northern-pike 10` and the minor deity who loves pike turns up (D51). Leave `once` at its default: with
-  `once: false` it starts again after every cast. With `silent: true` it is never shown (above, under timers).
+  `once: false` it starts again after every cast.
+
+- **`trigger: catch`**: catching a fish that names it, one an event put in the pool with `pool: <fish> event <id>`
+  (14.2, D207): the pumpkinseed helped through the reeds (`fish-cant-swim`), caught again, starts
+  `swimmer-caught`. Its `needs` are checked too, with the fish in the bucket already; the event knows which fish it
+  was, so `release: fish` lets that one go. Give it `once: false` if more than one such fish can be about.
+  `npm run content` warns if no `pool:` names it. Only a fish on the line starts it, not one grabbed in the dive.
 
 One event is open at a time, and no cast goes out until it ends. A reload comes back to the same slide.
 
