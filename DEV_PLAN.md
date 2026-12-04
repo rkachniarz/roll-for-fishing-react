@@ -295,6 +295,67 @@ fish-swim is. A new one: its name in `MINIGAMES`, what it rolls in `rollMinigame
 Done: 14.1, the fish that can't swim, `play:` and `catch:` (D206); 14.2, the helped fish comes back, `pool:`,
 `trigger: catch` and `release:` (D207).
 
+- [ ] **14.3** The water devil: **fish-bombs**, a minigame **drawn on the scene** (the spot's painting still showing).
+  The owner made it first as a stand-alone page with Claude desktop (a canvas game, "Bomb Toss", 800×560); this is
+  that spec converted. *The owner's answers (2026-12-04)* are folded in; where the spec and these differ, these win.
+  - **The game.** A blue water devil (a placeholder in code: a blue square with horns, CR-21) stands on the water
+    **halfway between the bottom edge and the spot's horizon**, at a rolled x in the play area. He lobs **exploding
+    fish** at the player, who is the bottom edge. Each side has **3 hearts: the devil's at the top of the scene, the
+    player's at the bottom.** Whoever reaches 0 first loses. Clicking or tapping a fish throws it back.
+  - **Depth (R7.3: never scaled).** A fish swaps between **5 sizes drawn in code** (a dark blob fish with a sparking
+    fuse, CR-21) as it comes closer, and **each size is a toss-back band on a d20**: smallest, above the devil's line,
+    can't be thrown back; then, in four equal bands from the devil's line down to the bottom, **20 (5%), 19+ (10%),
+    18+ (15%), 17+ (20%)**. A fish thrown back shrinks again as it flies away.
+  - **The toss-back roll** is a plain d20, no stats, **shown**: "19+" floats up, then the number and "Hit!" or
+    "Missed". It follows the **show dice setting** (D99): with dice on, a small d20 rolls over the scene; with them
+    off, only the text. The owner may drop the die if it's too noisy. The roll is decided at the click.
+    - **Hit:** the fish arcs back (0.75–1.0 s, its own gravity) to the devil, explodes, the devil loses a heart and
+      flashes white.
+    - **Miss:** it arcs to a point to the devil's left or right and above him, and bursts harmlessly in the air a
+      moment later.
+    - A fish on its way back can't be clicked and never costs the player a heart.
+  - **Randomness (D4, D53).** Pure dice, never `Math.random`: `rollMinigame` rolls a **seed** from the `minigames`
+    stream when the choice is taken, and the page draws everything from it in order (landing points, arcs, the devil's
+    moves, red fish, the toss-back d20s). A reload mid-game is a loss, as for fish-swim (D206), so nothing can be
+    rerolled. The physics are plain functions of the time gone by (D7), so the tests can play a run.
+  - **The devil's throws** ramp with the time played `t` (seconds, pauses not counted), as the spec: gravity
+    `520 + min(380, 5t)`, a throw every `max(0.75, 2.1 − 0.025t) × 0.8–1.2` s, at most `min(4, 1 + floor(t/18))` fish
+    in the air. A throw starts at the devil, rises 70…(a spec margin) above him and falls to a rolled x.
+  - **Red fish:** a counter, 1 or 2 (even odds), drawn on it. None before 6 s, then a chance of
+    `min(0.40, 0.12 + 0.006t)`. A click takes 1 off and bumps it upwards on a new arc with a sideways push; after a bump
+    it ignores clicks for 0.12 s, so a double click counts once. At 0 it's a plain fish ("Armed!") and can be thrown back.
+  - **Forgiving clicks:** a click hits a fish within its radius + a margin of the fish **or of where it was over the
+    last ~100 ms**; of several, the closest. A gold ring on a hit, a faint ring where a miss landed.
+  - **Walls: the visible scene's edges** (the owner's pick), not the play area's: on a wide screen the scene is wider
+    (D93), so the game plays a little differently by device. A fish coming in bounces (sideways speed reversed, ×0.8, a
+    splash); one going back doesn't.
+  - **The ground:** a fish reaching the bottom **fizzles for 0.15 s**, still clickable at the full 17+; otherwise it
+    explodes, the scene shakes, and the player loses a heart.
+  - **A heart lost, either side:** every fish in the air bursts, and a pause of ~1.3 s: the devil fades out, moves at
+    least the spec's 160 (scaled) from where he was, and fades in. Input is ignored through the pause and once it's
+    over.
+  - **Start and end as fish-swim:** a hint ("Tap a fish to throw it back", a placeholder), nothing thrown until the
+    first tap, the event's win or loss slide straight after. No rules card, no Play again.
+  - **Tuning.** All numbers in one `@knob` object in `src/engine/minigames.js`. The spec's distances are scaled by
+    the play area's height over the spec's (256/560); its times kept. The devil-to-bottom drop is shorter here than in
+    the spec, so the feel will differ: **a testbed on the art sheet** (a playable section with sliders for gravity,
+    the throw rate, fish in the air, the click margin and so on) for the owner to tune by hand, then the numbers go
+    back into the knob object.
+  - **The event**, a placeholder (`placeholder: true`): a meter event at the lake's **open water**. The devil wins
+    or loses through a choice's `play: fish-bombs else …`.
+    - **Win:** the devil dies, tasting his own medicine. The player gets **[Arcana of Fish Explosions]**, a new item of
+      common (white) rarity, later one of the ingredients the scrap dealer turns into a trinket (not built now; a line
+      under "From our talks"). He never comes back.
+    - **Lose:** the devil takes **1d6 of the player's fish** to turn into fish bombs (a new rolled count,
+      `lose: 1d6 fish`, from the choice's `events` stream), and **comes back for revenge up to two more times**: after
+      a **rolled wait** (a timer, as the junk collector's, a placeholder 1d6 + 2 days) he is back in the open water's
+      meter draw, not guaranteed to be the next event. Each return is the game again; a win at any of them is the win
+      above. Lost three times, he is gone for good.
+  - **New words** in `docs/events.md`: `play: fish-bombs`, and the rolled count on `lose:` fish.
+  - Placeholders under CR-21 (the devil, the fish in 5 sizes, the red fish, the hearts, the hint, the effects) and
+    CR-n writing for the event; guesses in REVIEW.md (the game's name `fish-bombs`, the return wait, the scaled
+    numbers, the hint's words).
+
 ## From our talks, not yet planned
 
 Ideas the owner and Claude have talked over, written down so they have a place, but not yet a task or an order. A
