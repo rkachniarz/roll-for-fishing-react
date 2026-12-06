@@ -91,6 +91,7 @@ import { useItem } from './engine/buffs.js';
 import { addToStew, atAquarium, atStew, eatFish, eatStew, feedTank, fromAquarium, letGo, takeFromStew, tankDanger, toAquarium, trade } from './engine/barter.js';
 import { diveRollWon, diveStrike, endDive } from './engine/dive.js';
 import { conditionBuffs, indoors } from './engine/conditions.js';
+import { omenNow } from './engine/omens.js';
 import { moonNow } from './engine/moon.js';
 import { showMenu } from './ui/menu.js';
 
@@ -1110,6 +1111,8 @@ function describeEvent(e) {
       return e.item ? tParts('log.gutted', { fish: fishLink(e.fish), item: itemLink(e.item) }) : tParts('log.gutted-empty', { fish: fishLink(e.fish) });
     case 'weather':
       return [t('log.weather', { description: t(e.weather.description) })];
+    case 'omen':
+      return [t(e.omen === 'green' ? 'log.green-sun' : 'log.blood-moon')];
     case 'season':
       return [t('log.season', { season: t(content.weather[e.season].name), description: t(e.weather.description) })];
     case 'buff-ended':
@@ -1256,7 +1259,8 @@ function logEvents(events) {
     // A predator takes a fish (D157): seen on the water, never told.
     if (e.type === 'pool-strike') scene.swirl(e.at.x, e.at.y);
     const line = describeEvent(e);
-    if (line) log.add(line);
+    // The green sun's line in green, the blood moon's in red (D211).
+    if (line) log.add(line, e.type === 'omen' ? (e.omen === 'green' ? 'green-sun' : 'blood-moon') : undefined);
   }
 }
 
@@ -1831,7 +1835,9 @@ function render() {
   scene.setSpot(look);
   document.body.dataset.spotLook = JSON.stringify(look);
   // The wind's direction rides beside the weather's strength (D176).
-  const weather = { ...state.weather, windFrom: windFrom(state.wind), windKind: windKind(state.wind) };
+  // The green sun or the blood moon, when the dice brought one (D211), is the sky the art sheet sets by hand.
+  const sky = omenNow(state);
+  const weather = { ...state.weather, windFrom: windFrom(state.wind), windKind: windKind(state.wind), ...(sky ? { sky } : {}) };
   scene.setWorld({ hour: now.hour, minute: now.minute, season: now.season, sun: now.sun, weather, time: state.time, fullMoonAt: state.fullMoonAt });
   renderHud();
   // A perk to choose: the character button glows, as WoW's does for a talent

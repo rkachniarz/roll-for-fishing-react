@@ -142,6 +142,30 @@ Done: 14.1, the fish that can't swim, `play:` and `catch:` (D206); 14.2, the hel
 `src/engine/minigames.js`; the event and the item are placeholders (CR-10, CR-21).
 
 
+## Phase 15: The green sun and the blood moon in the game
+
+Both skies were on the art sheet only (D174, D175); this brings them into the game with what they do to the fishing.
+Done (D211): the rules in `content/rules/omens.json`, the rolls in `src/engine/omens.js`; what happened in
+`docs/history.md`.
+The owner's notes are in `docs/ideas.md` ("The green sun in the game", "The blood moon in the game"), the odds in
+`docs/sources.md`. **Later, not here:** the harvest, the dwarves' winter crafts, the Wildlands' war, the monsters'
+events, and plants growing beyond the catches; they wait for the systems they act on. The game does remember the
+year each came, so events can test it ("since the green sun, X happens at Y").
+
+- [x] **15.1 The green sun.** At sunrise on a summer day with clouds and rain at 0, a d20 with disadvantage: 17 or
+  more brings a green sun, at most once a year (about one year in 3). It lasts the whole day, sunrise to sunset
+  (the owner, 2026-12-06), and **the whole day has no cloud or rain: full sun all day** (the
+  owner, 2026-12-06), so the weather is held clear while it lasts. While it lasts, at a spot with plants: fish find
+  −10 (a placeholder), and everything caught that isn't a fish is one of the spot's plants; a spot without them is
+  as ever. Its line in the log, in green: "Nature calls for growth! The green sun rises!" Its look is D175's, set by the game instead of the art sheet's
+  Weather list. The rolls draw from their own stream (a new `SAVE_VERSION` and a migration, D53).
+- [x] **15.2 The blood moon.** At each autumn full moon a d20: a 20 brings a blood moon (about one year in 10). It
+  lasts **one night**, sunset to sunrise. While it lasts, the predators in every pool eat whenever there is prey,
+  until there is none, growing a size band a meal (as they now do any night, D212). Its line in the log, in red: "The
+  blood moon rises." Its look is D174's. A full moon whose full phase overlaps autumn at all counts, even one
+  peaking just outside it (the owner, 2026-12-06).
+
+
 ## From our talks, not yet planned
 
 Ideas the owner and Claude have talked over, written down so they have a place, but not yet a task or an order. A
@@ -163,12 +187,13 @@ line becomes a task once the owner picks it and answers its questions.
 the town's visitors, kingdoms and peoples that live beyond the town (Kolradia, Ferrstad, the Breadbasket, the
 Wildlands), simulated as the pools are, their doings reaching the town and the lake. Growing in `docs/ideas.md`.
 
-**The sky in the game.** Each is on the art sheet only so far:
+**The sky in the game.** The green sun and the blood moon came into the game in Phase 15 (D211); what's left:
 - **The special sky** (D173), the magic of the land: how the game brings it (a weather, an event, a place?), and how
   it looks by day.
-- **The blood moon** (D174): how often the game brings one, and whether it does anything beyond the look.
-- **The green sun** (D175): how the game brings one on a cloudless, dry summer day, and whether it does anything
-  beyond the look.
+- **What the blood moon and the green sun do beyond the fishing** (`docs/ideas.md`, "The blood moon in the game",
+  "The green sun in the game"): the harvest, the dwarves' winter crafts, the Wildlands' war, the monsters' events,
+  plants growing fast, and events that fire because one came (`omenThisYear` in `src/engine/omens.js` answers
+  "this year"; an event word for it is still to make). Each waits for the system it acts on.
 - **Clouds lit orange from below at dusk** (left for later in 12.5; the tints do for now).
 
 **A busier town** (`docs/ideas.md`, 2026-11-18 and 2026-11-19):

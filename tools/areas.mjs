@@ -36,7 +36,7 @@ export const AREAS = [
   {
     name: 'Time, weather and the water',
     about: 'The clock and the seasons, the weather hexflower, the wind, the water temperature, the cold, the sun and the moon as the engine knows them.',
-    files: ['src/engine/time.js', 'src/engine/weather.js', 'src/engine/hexmap.js', 'src/engine/passage.js', 'src/engine/conditions.js', 'src/engine/sky.js', 'src/engine/moon.js', 'src/engine/wind.js', 'content/weather/', 'content/rules/weather-scales.json', 'content/rules/cold.json', 'content/rules/moon.json', 'content/rules/wind.json', 'schemas/season.schema.json', 'schemas/weather-scales.schema.json', 'schemas/cold.schema.json', 'schemas/moon.schema.json', 'schemas/wind.schema.json'],
+    files: ['src/engine/time.js', 'src/engine/weather.js', 'src/engine/hexmap.js', 'src/engine/passage.js', 'src/engine/conditions.js', 'src/engine/sky.js', 'src/engine/moon.js', 'src/engine/omens.js', 'src/engine/wind.js', 'content/weather/', 'content/rules/weather-scales.json', 'content/rules/cold.json', 'content/rules/moon.json', 'content/rules/wind.json', 'content/rules/omens.json', 'schemas/season.schema.json', 'schemas/weather-scales.schema.json', 'schemas/cold.schema.json', 'schemas/moon.schema.json', 'schemas/wind.schema.json', 'schemas/omens.schema.json'],
   },
   {
     name: 'The sky, the light and the waves on screen',

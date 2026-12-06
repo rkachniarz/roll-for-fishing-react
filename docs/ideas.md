@@ -12,6 +12,33 @@ Item ideas, a hundred cut to twenty, are in [ideas/items.md](ideas/items.md).
 
 Newest first.
 
+## The blood moon in the game (2026-12-06)
+
+Loose notes from the owner on how the blood moon (D174, on the art sheet only so far) comes into the game:
+
+- **When:** only at a full moon in autumn, on a 20 on a d20, rolled once per full moon. How often that works out is
+  measured in `docs/sources.md` ("The blood moon and the green sun").
+- **The fish:** predator fish hunt constantly until there is no prey left.
+- **The dwarves** are greatly inspired: everything they craft the next winter is of the highest quality.
+- **The Wildlands** take it as a sign from the gods to prepare for war: sometimes between the clans, sometimes on the
+  forts, depending on what's going on there. Far enough away that chance decides which.
+- **Monsters** in the lake and nearby are agitated, with events during the blood moon and after it.
+
+## The green sun in the game (2026-12-06)
+
+Loose notes from the owner on how the green sun (D175, on the art sheet only so far) comes into the game:
+
+- **When:** at sunrise on a summer day with clouds and rain at 0, roll a d20 with disadvantage: 17 or more brings a
+  green sun (1 in 25; at first the owner said a 1/4 chance). It lasts the whole day, and once it has
+  come it can't come again that year. How often that works out, and at other chances, is measured in
+  `docs/sources.md` ("The blood moon and the green sun").
+- **Plants grow extremely fast** under it.
+- **The harvest:** a year with a green sun has an abundant harvest, whatever else happened that year.
+- **The fishing:** the chance of finding a fish is lower (plants overgrow the bottom), and everything caught that
+  isn't a fish is a plant.
+- **Events after it:** some events fire because a green sun happened: since it did, X happens when the player goes
+  to Y. Needs the game to remember that it came this year (a flag or a dated record events can test).
+
 ## Three events: the bird, the prisoner, the bog (2026-11-29)
 
 From the owner's voice notes, with their answers to Claude's questions the same day. **Built:** the engine work they

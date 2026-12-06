@@ -23,7 +23,7 @@ import { windStart } from './wind.js';
 import { PLAYER_FIXED, playerLook } from './people.js';
 
 /** Bump with a migration below whenever the shape changes. */
-export const SAVE_VERSION = 33;
+export const SAVE_VERSION = 34;
 
 /**
  * One stream per consumer (D4): drawing more from one never shifts another.
@@ -36,9 +36,10 @@ export const SAVE_VERSION = 33;
  * pool: the fish a spot's pool is stocked with (D139) · fight: a fish's manoeuvre on the line (D141) ·
  * condition: how fat or thin each fish is, for its weight (D146) · tank: who eats whom in the aquarium (D152) ·
  * wind: which way the wind blows (D176) · gear: goblin gear's dice, rolled as the line goes out (D193) ·
- * minigames: what a minigame rolls when an event starts it (14.1).
+ * minigames: what a minigame rolls when an event starts it (14.1) ·
+ * omens: the green sun and the blood moon (D211).
  */
-export const STREAMS = ['cast-timing', 'fishing', 'line', 'effects', 'weather', 'scatter', 'bait', 'features', 'events', 'abilities', 'champions', 'taste', 'pool', 'fight', 'condition', 'tank', 'wind', 'gear', 'minigames'];
+export const STREAMS = ['cast-timing', 'fishing', 'line', 'effects', 'weather', 'scatter', 'bait', 'features', 'events', 'abilities', 'champions', 'taste', 'pool', 'fight', 'condition', 'tank', 'wind', 'gear', 'minigames', 'omens'];
 
 /**
  * @typedef {import('./fish.js').FishInstance & { tries?: number, wild?: boolean, looks?: number, since?: number,
@@ -147,6 +148,7 @@ export const STREAMS = ['cast-timing', 'fishing', 'line', 'effects', 'weather', 
  *   (D148); it counts only while such a line is equipped.
  * @property {number} fullMoonAt  The game minute of the first full moon (D167), rolled once at a new game from
  *   its own stream, `moon`, which isn't kept; the moon's phase and place are worked out from it and the clock (sky.js).
+ * @property {import('./omens.js').Omens} omens  The green sun and the blood moon that came, last of each (D211).
  * @property {Record<string, true>} tasted  Species the player has eaten, raw or in a bowl, and so
  *   knows the taste of (D138).
  */
@@ -246,6 +248,7 @@ export function newGame({ seed, character, month }) {
     tank: { day: 0, fedUntil: 0 },
     fullMoonAt,
     firstWeekday,
+    omens: {},
   };
 }
 
@@ -288,6 +291,8 @@ export function levelFor(xp) {
  * @type {Record<number, (save: any) => any>}
  */
 const MIGRATIONS = {
+  // 33 -> 34 (D211): the green sun and the blood moon, with their own stream; none has come.
+  33: (save) => ({ ...save, omens: {}, streams: { ...save.streams, omens: deriveSeed(save.seed, 'omens') } }),
   // 32 -> 33 (14.1): minigames an event starts, with their own stream; none under way.
   32: (save) => ({ ...save, minigame: null, streams: { ...save.streams, minigames: deriveSeed(save.seed, 'minigames') } }),
   // 31 -> 32 (13.22, D204): the junk collector's tales come at random, each told one a flag, junk-tale-1 to

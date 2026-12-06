@@ -16505,6 +16505,31 @@ export const content = {
         "rod": "stick"
       }
     },
+    "omens": {
+      "id": "omens",
+      "placeholder": [
+        "greenSun.effects"
+      ],
+      "greenSun": {
+        "name": "rules.omens.greenSun.name",
+        "season": "summer",
+        "atLeast": 17,
+        "disadvantage": true,
+        "effects": [
+          {
+            "value": "fishFind",
+            "add": -10
+          }
+        ]
+      },
+      "bloodMoon": {
+        "name": "rules.omens.bloodMoon.name",
+        "season": "autumn",
+        "atLeast": 20,
+        "disadvantage": false,
+        "effects": []
+      }
+    },
     "plants": {
       "id": "plants",
       "placeholder": [
@@ -22425,6 +22450,8 @@ export const strings = {
     "rules.fish-preferences.moonWords.dark.name": "Dark night",
     "rules.moon.periods.major.name": "Moon feeding time",
     "rules.moon.periods.minor.name": "Moon stirring",
+    "rules.omens.greenSun.name": "Green sun",
+    "rules.omens.bloodMoon.name": "Blood moon",
     "rules.size-bands.bands.tiny.name": "Tiny",
     "rules.size-bands.bands.small.name": "Small",
     "rules.size-bands.bands.medium.name": "Medium",

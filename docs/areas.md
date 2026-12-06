@@ -13,7 +13,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 
 **Files:** `content/rules/new-game.json`, `schemas/common.schema.json`, `schemas/game-values.schema.json`, `schemas/new-game.schema.json`, `src/dice.js`, `src/engine/schedule.js`, `src/engine/state.js`, `src/engine/values.js`, `src/rng.js`, `src/save.js`, `src/settings.js`.
 
-**Tests:** `test/abilities.test.js`, `test/audio.test.js`, `test/buffbar.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/clouds.test.js`, `test/content.test.js`, `test/dice.test.js`, `test/effects.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/people.test.js`, `test/perks.test.js`, `test/rng.test.js`, `test/sky.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
+**Tests:** `test/abilities.test.js`, `test/audio.test.js`, `test/buffbar.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/clouds.test.js`, `test/content.test.js`, `test/dice.test.js`, `test/effects.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/omens.test.js`, `test/people.test.js`, `test/perks.test.js`, `test/rng.test.js`, `test/sky.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
 
 **Requirements** (`docs/spec.md`): R1, R2.2, R2.3, R2.4, R3.1, R3.3, R3.4, R3.5, R3.6, R4.2, R5.1, R5.2, R5.3, R6.1, R6.6, R8.5, R8.6, R9.1, R10, R10.8, R11.1, R11.8, R12, R13.1, R14, R15.5, R17.3, R17.5, R17.6, R18.2, R19.1, R19.2, R19.4, R19.5, R20.3.
 
@@ -107,6 +107,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - D202 The owner's answers on REVIEW.md, first batch _(refined by D205 and D208)_
 - D203 The owner's answers on REVIEW.md: the fish pass _(refined by D208)_
 - D204 The owner's answers on REVIEW.md: the town and its events _(refined by D208)_
+- D211 The green sun and the blood moon come into the game
 
 ## The cast, the bite and the catch
 
@@ -114,7 +115,7 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 
 **Files:** `content/fish/`, `content/features/`, `content/tables/`, `content/rules/depth.json`, `content/rules/fight-styles.json`, `content/rules/fish-preferences.json`, `content/rules/size-bands.json`, `content/rules/weight.json`, `schemas/depth.schema.json`, `schemas/feature.schema.json`, `schemas/fight-styles.schema.json`, `schemas/fish-preferences.schema.json`, `schemas/fish.schema.json`, `schemas/size-bands.schema.json`, `schemas/table.schema.json`, `schemas/weight.schema.json`, `src/engine/cast.js`, `src/engine/features.js`, `src/engine/fish.js`, `src/engine/game.js`, `src/engine/tables.js`.
 
-**Tests:** `test/abilities.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/docs.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/perks.test.js`, `test/town.test.js`.
+**Tests:** `test/abilities.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/docs.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/omens.test.js`, `test/perks.test.js`, `test/town.test.js`.
 
 **Requirements** (`docs/spec.md`): R1.5, R2, R2.3, R2.4, R3, R3.1, R3.2, R3.3, R3.4, R3.5, R3.6, R4.1, R4.2, R4.5, R5.1, R5.2, R8.10, R10.8, R11.4, R11.8, R12, R12.7, R14, R14.3, R15.2, R17.1, R19.1, R19.2, R19.3, R19.4, R19.5, R20.3, R21.1.
 
@@ -222,6 +223,8 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 - D207 The helped fish comes back
 - D208 The owner's notes on REVIEW.md, 2026-12-04
 - D210 Fixes from the code review of 2026-12-06
+- D211 The green sun and the blood moon come into the game
+- D212 A pool's predator grows a size band for every fish it eats, any night
 
 ## Life under the surface
 
@@ -229,7 +232,7 @@ A spot's pool of fish, its turns with the time, spawning, predators, shoals, cla
 
 **Files:** `content/rules/champions.json`, `content/rules/conservation.json`, `content/rules/plants.json`, `content/rules/pool.json`, `content/rules/spawning.json`, `content/rules/tank.json`, `schemas/champions.schema.json`, `schemas/conservation.schema.json`, `schemas/plants.schema.json`, `schemas/pool.schema.json`, `schemas/spawning.schema.json`, `schemas/tank.schema.json`, `src/engine/champions.js`, `src/engine/dive.js`, `src/engine/pool.js`, `src/engine/spawning.js`, `src/scene/deep.js`, `src/scene/fish-art.js`, `src/scene/fish-shapes.js`, `src/scene/swim.js`, `src/scene/views.js`.
 
-**Tests:** `test/abilities.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/fish-art.test.js`, `test/gear.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/town.test.js`.
+**Tests:** `test/abilities.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/fish-art.test.js`, `test/gear.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/omens.test.js`, `test/town.test.js`.
 
 **Requirements** (`docs/spec.md`): R3.6, R4.5, R7.3, R17.1, R17.5, R20.1, R20.3.
 
@@ -297,14 +300,16 @@ A spot's pool of fish, its turns with the time, spawning, predators, shoals, cla
 - D202 The owner's answers on REVIEW.md, first batch _(refined by D205 and D208)_
 - D203 The owner's answers on REVIEW.md: the fish pass _(refined by D208)_
 - D208 The owner's notes on REVIEW.md, 2026-12-04
+- D211 The green sun and the blood moon come into the game
+- D212 A pool's predator grows a size band for every fish it eats, any night
 
 ## Time, weather and the water
 
 The clock and the seasons, the weather hexflower, the wind, the water temperature, the cold, the sun and the moon as the engine knows them.
 
-**Files:** `content/weather/`, `content/rules/cold.json`, `content/rules/moon.json`, `content/rules/weather-scales.json`, `content/rules/wind.json`, `schemas/cold.schema.json`, `schemas/moon.schema.json`, `schemas/season.schema.json`, `schemas/weather-scales.schema.json`, `schemas/wind.schema.json`, `src/engine/conditions.js`, `src/engine/hexmap.js`, `src/engine/moon.js`, `src/engine/passage.js`, `src/engine/sky.js`, `src/engine/time.js`, `src/engine/weather.js`, `src/engine/wind.js`.
+**Files:** `content/weather/`, `content/rules/cold.json`, `content/rules/moon.json`, `content/rules/omens.json`, `content/rules/weather-scales.json`, `content/rules/wind.json`, `schemas/cold.schema.json`, `schemas/moon.schema.json`, `schemas/omens.schema.json`, `schemas/season.schema.json`, `schemas/weather-scales.schema.json`, `schemas/wind.schema.json`, `src/engine/conditions.js`, `src/engine/hexmap.js`, `src/engine/moon.js`, `src/engine/omens.js`, `src/engine/passage.js`, `src/engine/sky.js`, `src/engine/time.js`, `src/engine/weather.js`, `src/engine/wind.js`.
 
-**Tests:** `test/events.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/moon.test.js`, `test/sky.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
+**Tests:** `test/events.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/moon.test.js`, `test/omens.test.js`, `test/sky.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
 
 **Requirements** (`docs/spec.md`): R11.3, R11.4, R12.3, R16.4, R17.1, R17.2, R17.6, R19.2, R19.3, R19.5.
 
@@ -314,13 +319,16 @@ The clock and the seasons, the weather hexflower, the wind, the water temperatur
 - `docs/sources.md`: The view, the sun and the moon (D166, D167, D169)
 - `docs/sources.md`: The moon and the fish (D168)
 - `docs/sources.md`: Cloud references (D170, CR-2)
+- `docs/sources.md`: The blood moon and the green sun (D174, D175)
 - `docs/sources.md`: Sizes, difficulty and rarity (D101, D104)
 - `docs/sources.md`: Spawning (D149)
+- `docs/sources.md`: Plants (D150)
 
 **Traps** (each file's `Trap:` lines; the file has the detail):
 
 - `src/engine/conditions.js`: The cold and night fishing are never stored (D126): `valuesFor` works out the values, then the cold from their warmth, then the values again with it. A test that reads a raw value can meet a chilly morning; compare against the same moment instead.
 - `src/engine/moon.js`: A state without `fullMoonAt` (a fixture built by hand) has no moon at all; a test that compares values or counts shadows at night can drop it to leave the moon out.
+- `src/engine/omens.js`: The rolls happen in `stepTime` (passage.js) as a step crosses sunrise or sunset, from the `omens`
 - `src/engine/passage.js`: Time moves in half-hour steps through `stepTime`, for a cast and for `wait:` and `sleep:`; buffs with `until` end here. `stepTime` and `passTime` take the whole dice record, as the pools take their turns here.
 - `src/engine/sky.js`: The one thing stored is `state.fullMoonAt`, rolled once at a new game from the stream `moon`, which, like `start`, is drawn once and isn't in `STREAMS`.
 
@@ -338,6 +346,7 @@ The clock and the seasons, the weather hexflower, the wind, the water temperatur
 - D114 Champions: class fish _(refined by D203)_
 - D126 Cold, worked out, never stored _(refined by D130)_
 - D149 Spawning, by the water's temperature _(refined by D153 and D157)_
+- D150 Plants and fish together
 - D157 The simulation under the surface _(refined by D203)_
 - D160 The map, then the sun and moon, then clouds that follow the weather
 - D166 Each spot that shows sky has a compass facing, and every spot sees the same 60° of it
@@ -346,9 +355,12 @@ The clock and the seasons, the weather hexflower, the wind, the water temperatur
 - D169 The sky is its own layer behind every painted spot that shows sky
 - D170 Clouds follow the weather
 - D172 The stew's cooking and the inn's good morning are taken back; the stew's buff stands still in town and asleep instead
+- D174 The blood moon, on the art sheet only
+- D175 The green sun, on the art sheet only
 - D176 The wind has a direction, on a hexflower like the weather's
 - D186 README.md's file map names every source file
 - D202 The owner's answers on REVIEW.md, first batch _(refined by D205 and D208)_
+- D211 The green sun and the blood moon come into the game
 
 ## The sky, the light and the waves on screen
 
@@ -388,6 +400,7 @@ The sky layer, the sun and moon drawn, the clouds, the light of the hour, the wi
 - D176 The wind has a direction, on a hexflower like the weather's
 - D177 The wind works the water
 - D186 README.md's file map names every source file
+- D211 The green sun and the blood moon come into the game
 
 ## The scene and its paintings
 
@@ -913,6 +926,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D206 Minigames from events, and a catch roll from an event _(refined by D207, D209, D210)_
 - D208 The owner's notes on REVIEW.md, 2026-12-04
 - D210 Fixes from the code review of 2026-12-06
+- D211 The green sun and the blood moon come into the game
 
 ## Tools, checks and publishing
 

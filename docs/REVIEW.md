@@ -27,6 +27,16 @@ Items with no note are left alone.
 
 Newest first.
 
+## The green sun and the blood moon: Claude's calls (15.1, 15.2, D211)
+
+- **A treasure or a white find** that would have come under a green sun is a plant too, and there is no empty hook,
+  at a spot with plants.
+- **A blood moon is rolled at the first sunset of the full phase**, once per full moon, not every night of it.
+- **The blood moon's buff** on the bar names it, with no effects; the green sun's carries fish find −10.
+- **The omens' colours in the log** (`styles.css`): the green sun's #8fd14f in the dark theme and #2f7a12 in the
+  light, the blood moon's #e0503a and #a3160f. Read well on both, and apart from the bad news's red?
+- **The aquarium's predators don't grow** when they eat (D212 is the pools only). Should they?
+
 ## The water devil: to try in the game and on the art sheet (14.3)
 
 Start it from the `?dev` bench (Events: `water-devil`), best at the open water; or play it on the art sheet

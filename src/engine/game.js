@@ -47,6 +47,7 @@
 import { content } from '../generated/content.js';
 import { applyValue, deriveValues } from './values.js';
 import { listTable, locationTable, pick } from './tables.js';
+import { overgrown, plantsHere } from './omens.js';
 import { bendFish, fishWeight, rollFish, sameFish, stackFish, unstackFish } from './fish.js';
 import { featureAt, partFish, swimOff, updateFeatures, waterAt } from './features.js';
 import { TIMING, fightStrike, startCast, strike, tickCast } from './cast.js';
@@ -651,6 +652,11 @@ export function momentOf(state) {
 function rollLoot(state, values, lootDice, effectDice, feature = null, rolls = []) {
   const loc = content.locations[state.location];
   const where = { location: state.location, spot: state.spot };
+  // Under a green sun everything that isn't a fish is one of the spot's water plants (D211): the bottom is overgrown.
+  if (overgrown(state)) {
+    const plant = pick(listTable(plantsHere(state), 'stuff', { found: claimed(state) }), lootDice);
+    if (plant?.id) return { line: { kind: 'item', id: plant.id }, rolls };
+  }
   const treasureFind = applyValue(values, 'treasureFind', effectDice);
   const treasureRoll = lootDice.roll100();
   rolls.push({

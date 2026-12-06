@@ -17,6 +17,7 @@ import { changeSeason, stepWeather } from './weather.js';
 import { stepWater } from './spawning.js';
 import { stepWind, windStart } from './wind.js';
 import { partKey, stepPools } from './pool.js';
+import { omenNow, rollOmens } from './omens.js';
 import { content } from '../generated/content.js';
 
 /** @typedef {import('./state.js').GameState} GameState */
@@ -36,6 +37,7 @@ export function stepTime(state, dice, how = {}) {
   /** @type {GameEvent[]} */
   const events = [];
   const part = partKey(state);
+  const before = state.time;
   const time = advanceTime(state.time);
   // In town or asleep, a buff that holds (the stew's) ends as much later as the time that passes (D172).
   if (how.asleep || content.locations[state.location]?.town) {
@@ -46,6 +48,8 @@ export function stepTime(state, dice, how = {}) {
   if (time.newSeason) {
     state.weather = changeSeason(state.weather, time.newSeason, weatherDice);
     events.push({ type: 'season', season: time.newSeason, weather: state.weather });
+  } else if (omenNow(state) === 'green') {
+    // A green sun holds the day clear to sunset (D211): the weather doesn't move.
   } else {
     // Weather a Shaman called up from another season drifts on this
     // season's map, from the same cell (D114).
@@ -56,6 +60,8 @@ export function stepTime(state, dice, how = {}) {
       events.push({ type: 'weather', weather: state.weather });
     }
   }
+  // The green sun at sunrise, the blood moon at sunset (D211), after the weather moved.
+  events.push(...rollOmens(state, before, dice.omens));
   // The wind veers and backs on its own flower (D176).
   state.wind = stepWind(state.wind ?? windStart(), clock(state.time).season, dice.wind);
   // The water follows the air, a day behind (D149).

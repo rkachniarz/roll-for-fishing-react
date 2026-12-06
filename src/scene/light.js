@@ -40,7 +40,7 @@ export function warmth(h, sun) {
 
 /**
  * Whether a world shows a blood moon (D174): a weather with `sky: 'blood'`
- * (only the art sheet sets it) and a full moon. Any other phase is a moon
+ * (the art sheet sets it by hand, the game when the dice bring one, D211) and a full moon. Any other phase is a moon
  * like any other.
  * @param {{ time?: number, fullMoonAt?: number, weather: { sky?: string } }} world
  */
@@ -68,7 +68,7 @@ export function bloodLight(world) {
 
 /**
  * Whether a world shows a green sun (D175): a weather with `sky: 'green'`
- * (only the art sheet sets it) in summer, with no cloud and no rain at all.
+ * (the art sheet sets it by hand, the game when the dice bring one, D211) in summer, with no cloud and no rain at all.
  * Any other day the sun is the sun.
  * @param {{ season?: string, weather: { sky?: string, clouds?: number, precipitation?: number } }} world
  */

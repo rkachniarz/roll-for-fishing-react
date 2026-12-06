@@ -1215,3 +1215,23 @@ before it was fixed; the owner's calls on three are D210. Measured: 460 unit tes
   decisions, so `docs/areas.md` links them; D197, D206 and D207 cited in the code; README's file map and commands.
 - **Not changed, in Known gaps:** an event's `catch:` counts one-attempt buffs without spending them; the helped fish
   is lost without a word to a dive or a predator.
+
+## Phase 15: The green sun and the blood moon in the game (2026-12-06)
+
+- **15.1, 15.2** (D211): from the owner's loose notes (`docs/ideas.md`) and four answers (the green sun's day stays
+  clear, the blood moon lasts one night, fish find −10 as a placeholder, plants only as catches for now), then two
+  more (the green sun ends at sunset; a full moon whose full phase touches autumn counts). `src/engine/omens.js`
+  rolls at a step crossing sunrise (the green sun: summer, clouds and rain at 0, a d20 with disadvantage at 17 or
+  more, once a game year) or sunset (the blood moon: the first sunset of a full phase touching autumn, a 20), from a
+  new `omens` stream (save version 34), and keeps the last of each in `state.omens`. `stepTime` doesn't move the
+  weather under a green sun; `conditionBuffs` adds a buff for each (the green sun's with fish find −10);
+  `rollLoot` gives a water plant for anything not a fish under a green sun; a pool's predators, under a blood moon,
+  eat until there's no prey they can take; `src/main.js` sets `omenNow` as the weather's `sky`, so the scene draws
+  D174's and D175's looks. Before building, a simulation of the summer weather (`docs/sources.md`) gave the odds per
+  chance; after, 5,000 game years through `stepTime` gave a green sun in 33.5% of years and a blood moon in 10.7%.
+  Tests in `test/omens.test.js`.
+- **After, the same day** (D211, D212): the owner's log lines for both, the green sun's in its own green; the green sun
+  only overgrows spots with plants, giving their own plants at their weights (`plantsHere`), and leaves the others be;
+  and a pool's predator now grows a size band for each fish it eats, any night (`growFish`, Bend Reality's step
+  without the rarity). Measured in `test/omens.test.js`: under a blood moon a pike of 90 cm eats every roach under
+  half its length, growing a band for each; on an ordinary day, each meal is one band up, its rarity kept.

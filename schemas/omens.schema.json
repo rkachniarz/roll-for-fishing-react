@@ -1,0 +1,49 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "The green sun and the blood moon in the game (D211)",
+  "type": "object",
+  "definitions": {
+    "omen": {
+      "type": "object",
+      "properties": {
+        "name": { "$ref": "common.schema.json#/definitions/text" },
+        "season": {
+          "description": "The season it can come in: the green sun at a sunrise in it, the blood moon at a full moon whose full phase overlaps it at all.",
+          "$ref": "common.schema.json#/definitions/id"
+        },
+        "atLeast": {
+          "description": "What the d20 must show, or more, to bring it.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "disadvantage": {
+          "description": "Roll the d20 twice and keep the lower.",
+          "type": "boolean"
+        },
+        "effects": {
+          "description": "While it lasts, outdoors: a buff on the bar with these effects.",
+          "type": "array",
+          "items": { "$ref": "common.schema.json#/definitions/effect" }
+        }
+      },
+      "required": ["name", "season", "atLeast", "disadvantage", "effects"],
+      "additionalProperties": false
+    }
+  },
+  "properties": {
+    "$schema": { "type": "string" },
+    "placeholder": { "$ref": "common.schema.json#/definitions/placeholder" },
+    "id": { "const": "omens" },
+    "greenSun": {
+      "description": "The green sun (D175): rolled at sunrise on a day of its season with clouds and rain at 0, at most once a year; it lasts to sunset, the weather held clear, and everything caught that isn't a fish is a plant.",
+      "$ref": "#/definitions/omen"
+    },
+    "bloodMoon": {
+      "description": "The blood moon (D174): rolled once per full moon, at the first sunset in its full phase; it lasts that night, to sunrise, and every pool's predators eat whenever there is prey.",
+      "$ref": "#/definitions/omen"
+    }
+  },
+  "required": ["id", "greenSun", "bloodMoon"],
+  "additionalProperties": false
+}

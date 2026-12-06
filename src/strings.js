@@ -127,6 +127,9 @@ const UI_STRINGS = {
   'log.perk': 'You learn {perk}.',
   'log.perk-owed': 'You can choose a new perk.',
   'log.weather': '{description}',
+  // The green sun and the blood moon as they come (D211); the owner's words.
+  'log.green-sun': 'Nature calls for growth! The green sun rises!',
+  'log.blood-moon': 'The blood moon rises.',
   'log.season': 'It is now {season}. {description}',
   'log.buff-ended': '{buff} has worn off.',
   'log.bucket-full': 'Your bucket is full. Choose a fish to let go.',

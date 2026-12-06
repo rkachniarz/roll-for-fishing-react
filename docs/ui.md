@@ -49,6 +49,8 @@ variable, set in both blocks.
 | `--bad` | `#ff8f8f` | `#b3261e` | Downsides, a debuff's border, a cost short, a problem in the log. |
 | `--accent` | `#ffd36b` | `#8a4b0f` | Headings, the selected tab, event choices, flavour text, a lit ability, the perk badge, the primary button. WoW's gold. |
 | `--log-event` | `#e8d39a` | `#1f5a78` | An event's lines in the log (13.2, D202). |
+| `--log-green-sun` | `#8fd14f` | `#2f7a12` | The green sun's line in the log (D211). |
+| `--log-blood-moon` | `#e0503a` | `#a3160f` | The blood moon's line in the log (D211). |
 | `--frame` | `#8a1f2d` | `#7a2a1c` | The red frame round the button row, the action bar, the log and the panes, from the owner's sketch (D79). |
 | `--tile` | `#e9e6dc` | `#f7ecd4` | The ivory tile under an icon on a button, as the sketch draws them on white. |
 | `--log-bg` | black 25% | cream 75% | Behind the log. |

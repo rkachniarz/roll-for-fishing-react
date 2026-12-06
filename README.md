@@ -71,7 +71,7 @@ and the art sheet at `/art.html` there.
 | `src/engine/cast.js` | One cast: waiting, bite, strike, reaction grade, the d20 roll; a landed fish's fight (`fightStrike`, D141) |
 | `src/engine/values.js` | Game values and the effect vocabulary |
 | `src/engine/tables.js` | Weighted tables from a location's and spot's lists; what fish prefer (D101), who is spawning (D149), plants at a spot (D150) |
-| `src/engine/fish.js` | One fish: species, subname, size band, size, difficulty, rarity; condition and weight (`fishWeight`, D146) |
+| `src/engine/fish.js` | One fish: species, subname, size band, size, difficulty, rarity; condition and weight (`fishWeight`, D146); a band up (`growFish`, D212; `bendFish`, D106) |
 | `src/engine/state.js` | The game state: new game, saves and their migrations, the random streams |
 | `src/engine/game.js` | One cast from the game's side: the line, the strike, what it changes; buffs, abilities, travel, the line's depth (`setLineDepth`, D148) |
 | `src/engine/equipment.js` | The equipment slots; moving items between them and the bags |
@@ -99,6 +99,7 @@ and the art sheet at `/art.html` there.
 | `src/engine/time.js` | Game time: minutes per cast, days, seasons, part of the day |
 | `src/engine/sky.js` | Which way each spot looks (`look.facing`) and the shared 60° width of view; where a compass bearing falls in the picture (D166); the sun's and the moon's height and bearing, and the moon's 14-day phase (D167) |
 | `src/engine/moon.js` | The moon and the fish (D168): moon words, the moonlight at night, the anglers' moon tables (solunar periods) |
+| `src/engine/omens.js` | The green sun and the blood moon in the game (D211): their rolls at sunrise and sunset, which is on now, their buffs |
 | `src/engine/weather.js` | Weather drifting over each season's hex map (`hexmap.js`: the layout) |
 | `src/engine/wind.js` | The wind's direction (D176): a compass hexflower drifting like the weather (`content/rules/wind.json`) |
 | `src/scene/scene.js` | The PixiJS fishing view; whole-pixel scaling |

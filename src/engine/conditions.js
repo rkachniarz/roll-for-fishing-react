@@ -14,6 +14,7 @@
 import { content } from '../generated/content.js';
 import { clock } from './time.js';
 import { moonNow, periodRule } from './moon.js';
+import { omenBuffs } from './omens.js';
 
 /** @typedef {import('./state.js').GameState} GameState */
 /** @typedef {import('./values.js').Source} Source */
@@ -62,8 +63,8 @@ export function conditionSources(state, warmth) {
 
 /**
  * The cold and the night as buffs for the bar (R12.3): a debuff for the cold
- * at its level, a buff at night on the water, and one for a period of the
- * moon tables (D168). They have no duration.
+ * at its level, a buff at night on the water, one for a period of the
+ * moon tables (D168), and the green sun or the blood moon (D211). They have no duration.
  * @param {GameState} state
  * @param {number} warmth
  * @returns {(import('./state.js').Buff & { label: string[] })[]}
@@ -83,5 +84,7 @@ export function conditionBuffs(state, warmth) {
   }
   const period = periodRule(moonNow(state)?.period);
   if (period) out.push({ id: `moon-${period.id}`, source: 'moon', effects: period.effects, label: [period.name] });
+  // The green sun and the blood moon while they last (D211).
+  out.push(...omenBuffs(state));
   return out;
 }

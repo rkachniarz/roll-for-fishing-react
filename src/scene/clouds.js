@@ -30,7 +30,8 @@
 //   cached per session. Black (clouds 5) brings `dusk` through the night tint (`cloudDusk` in
 //   `src/scene/sky.js`). The special sky (D173) shows only for `sky: 'special'`, the blood moon
 //   (D174) for `sky: 'blood'` at a full moon (`isBloodMoon`), the green sun (D175) for `sky:
-//   'green'` in summer with clouds and rain at 0 (`isGreenSun`): only the art sheet sets them.
+//   'green'` in summer with clouds and rain at 0 (`isGreenSun`): the art sheet sets them by hand, the game
+//   when the dice bring one (D211, `src/engine/omens.js`).
 
 import { content } from '../generated/content.js';
 

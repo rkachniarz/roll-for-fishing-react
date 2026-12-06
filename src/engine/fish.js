@@ -140,13 +140,25 @@ function sizeIn(species, band, dice) {
  * @returns {FishInstance}
  */
 export function bendFish(fish, dice) {
+  const grown = growFish(fish, dice);
+  const i = RARITIES.indexOf(fish.rarity);
+  return { ...grown, rarity: RARITIES[Math.max(i, Math.min(i + 1, EPIC))] };
+}
+
+/**
+ * A fish one size band up, with a new size rolled in it, harder and worth more for the band, its rarity kept: a
+ * pool's predator after a meal (D212). A fish in the top band keeps its size.
+ * @template {FishInstance} F
+ * @param {F} fish
+ * @param {Dice} dice
+ * @returns {F}
+ */
+export function growFish(fish, dice) {
   const bands = sizeBands();
   const band = Math.min(fish.band + 1, bands.length - 1);
   const size = band === fish.band ? fish.size : sizeIn(fish.species, band, dice);
   const harder = bands[band].difficulty - bands[fish.band].difficulty;
-  const i = RARITIES.indexOf(fish.rarity);
-  const rarity = RARITIES[Math.max(i, Math.min(i + 1, EPIC))];
-  return { ...fish, band, size, difficulty: fish.difficulty + harder, xp: Math.max(fish.xp + harder, 1), rarity };
+  return { ...fish, band, size, difficulty: fish.difficulty + harder, xp: Math.max(fish.xp + harder, 1) };
 }
 
 /**

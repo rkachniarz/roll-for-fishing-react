@@ -48,13 +48,14 @@ import { content } from '../generated/content.js';
 import { clock } from './time.js';
 import { locationTable, pick, preferencesMet } from './tables.js';
 import { spawningIn } from './spawning.js';
-import { rollFish } from './fish.js';
+import { growFish, rollFish } from './fish.js';
 import { diceFrom } from './state.js';
 import { championsHere, poolKey } from './champions.js';
 import { learn } from './knowledge.js';
 import { momentOf } from './game.js';
 import { waterAt } from './features.js';
 import { moonNow, periodRule } from './moon.js';
+import { omenNow } from './omens.js';
 
 /** @typedef {import('./state.js').GameState} GameState */
 /** @typedef {import('./state.js').PoolFish} PoolFish */
@@ -269,16 +270,24 @@ function turn(state, key, dice) {
   // Any of the pool's own, a fish the player has met too (D203); not a big fish's or a school's.
   const period = periodRule(moonNow(state)?.period);
   const chance = Math.round((state.water ?? state.weather.temperature) * rules.eat * 10 * (period?.eat ?? 1));
-  for (const eater of pool.filter((f) => content.fish[f.species]?.predator)) {
-    if (!pool.includes(eater)) continue;
-    const prey = pool.filter((f) => f !== eater && f.of === undefined && f.size < eater.size * content.rules.tank.preyRatio);
-    if (!prey.length || dice.pool.getRandomNumber(1, 1000) > chance) continue;
-    const eaten = prey[dice.pool.getRandomNumber(0, prey.length - 1)];
-    pool = pool.filter((f) => f !== eaten);
-    if (eater.of !== undefined) continue;
-    if (shown.has(eater.n) && shown.has(eaten.n)) events.push({ type: 'pool-strike', at: { x: eaten.x, y: eaten.y }, from: { x: eater.x, y: eater.y } });
-    // It is where its prey was; a met fish just put back has no place yet (joinPool), and the eater keeps its own.
-    if (eaten.x !== undefined) pool = pool.map((f) => (f === eater ? { ...f, x: eaten.x, y: eaten.y } : f));
+  // Under a blood moon (D211) every predator eats, and goes on eating until there is nothing left it can take.
+  const frenzy = omenNow(state) === 'blood';
+  for (const first of pool.filter((f) => content.fish[f.species]?.predator)) {
+    let eater = first;
+    do {
+      if (!pool.includes(eater)) break;
+      const prey = pool.filter((f) => f !== eater && f.of === undefined && f.size < eater.size * content.rules.tank.preyRatio);
+      if (!prey.length || (!frenzy && dice.pool.getRandomNumber(1, 1000) > chance)) break;
+      const eaten = prey[dice.pool.getRandomNumber(0, prey.length - 1)];
+      pool = pool.filter((f) => f !== eaten);
+      if (eater.of !== undefined) continue;
+      if (shown.has(eater.n) && shown.has(eaten.n)) events.push({ type: 'pool-strike', at: { x: eaten.x, y: eaten.y }, from: { x: eater.x, y: eater.y } });
+      // It grows a size band for its meal (D212), and is where its prey was; a met fish just put back has no
+      // place yet (joinPool), and the eater keeps its own.
+      const fed = { ...growFish(eater, dice.pool), ...(eaten.x !== undefined ? { x: eaten.x, y: eaten.y } : {}) };
+      pool = pool.map((f) => (f === eater ? fed : f));
+      eater = fed;
+    } while (frenzy);
   }
 
   // Others come, drawn for the moment: 1d4 - 1 of them, up to the spot's number. A kind that is spawning comes

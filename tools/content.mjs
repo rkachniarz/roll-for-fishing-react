@@ -94,6 +94,8 @@ const TEXT = {
     ['classes', '@', 'spells', '@', 'name'],
     ['coldLevels', '@', 'name'],
     ['night', 'name'],
+    ['greenSun', 'name'],
+    ['bloodMoon', 'name'],
     ['styles', '@', 'name'],
     ['styles', '@', 'journal'],
     ['styles', '@', 'manoeuvre'],

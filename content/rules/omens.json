@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/omens.schema.json",
+  "id": "omens",
+  "placeholder": ["greenSun.effects"],
+  "greenSun": {
+    "name": "Green sun",
+    "season": "summer",
+    "atLeast": 17,
+    "disadvantage": true,
+    "effects": [{ "value": "fishFind", "add": -10 }]
+  },
+  "bloodMoon": {
+    "name": "Blood moon",
+    "season": "autumn",
+    "atLeast": 20,
+    "disadvantage": false,
+    "effects": []
+  }
+}

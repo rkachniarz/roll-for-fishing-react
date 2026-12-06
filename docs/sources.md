@@ -116,6 +116,32 @@ Wikimedia Commons, used for shapes only, never traced or shipped. A contact shee
   of the picture from about 27° up, so a high-sun rule would hide it). Five greens from #0a3a12 to #6abd3a, the
   dark middle a little off-centre like the blood moon's; the tint (#1f8a2a at 28%) comes in as the sun rises from
   2° under the horizon to 4° over.
+- **How often a green sun would come** (measured 2026-12-06, for the owner's rule in `docs/ideas.md`: a chance at
+  sunrise on a summer day with clouds and rain at 0, at most once a year). A simulation of 20,000 game years on the
+  real weather engine (`stepWeather` every half hour, `changeSeason` at the seasons' turn), checking the weather at
+  the first step after sunrise. Clouds and rain are both 0 in five of summer's 19 cells (4, 12, 13, 14, 15), and at
+  38% of summer sunrises, about 11 of the 28 days. Clear days come in runs, so the odds are a little under what
+  independent days would give. Years with a green sun, by the chance per clear sunrise:
+
+  | Chance | Years with one | About one year in | Median day of summer |
+  |---|---|---|---|
+  | 1/4 | 94% | 1.1 | 7 (half in the first week) |
+  | 1/10 | 66% | 1.5 | 11 |
+  | 1/20 | 41% | 2.4 | 13 |
+  | 1/25 (17+ on a d20 with disadvantage, the owner's pick) | 35% | 2.9 | 13 |
+  | 1/50 | 19% | 5.2 | 14 |
+  | 1/100 | 10% | 9.7 | 14 |
+
+  Not counted: a Shaman's called weather (D114) and anything else that sets the weather by hand.
+- **How often a blood moon would come** (worked out 2026-12-06, for the owner's rule in `docs/ideas.md`: a 20 on a
+  d20 at each autumn full moon). The moon's cycle is 14 days (`MOON.cycleDays`) and a season 28, so every autumn has
+  exactly two full moons, and a year (112 days, 8 cycles) puts them on the same days every year. Two rolls at 1 in 20:
+  1 − (19/20)² ≈ 9.75% of years, about one year in 10. A 19 or more instead would be 19%, about one year in 5. If a
+  full moon falls on autumn's first or last day, its named full phase (about a day either side) straddles the season's
+  edge; it counts (the owner), so a year can now and then have three rolls.
+- **Measured in the game** (2026-12-06, D211): 5,000 game years through `stepTime` gave a green sun in 33.5% of years
+  (the 1/25 estimate above said 35%) and a blood moon in 10.7% (9.75% worked out; the full moons straddling autumn's
+  edge add the rest).
 
 ## Icons and painted spots
 

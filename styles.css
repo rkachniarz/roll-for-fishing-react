@@ -26,6 +26,10 @@
   --accent: #ffd36b;
   /* An event's lines in the log (13.2, D202): a colour of their own, as Baldur's Gate's dialogue. */
   --log-event: #e8d39a;
+  /* The green sun's line in the log (D211): the sun's own bright yellow-green. */
+  --log-green-sun: #8fd14f;
+  /* The blood moon's line (D211): the moon's coppery red, bright enough to read on the dark. */
+  --log-blood-moon: #e0503a;
   /* The frames around the buttons and the log, after the owner's sketch. */
   --frame: #8a1f2d;
   /* The icons' own tiles: the sketch draws them on white. */
@@ -82,6 +86,8 @@
   --bad: #b3261e;
   --accent: #8a4b0f;
   --log-event: #1f5a78;
+  --log-green-sun: #2f7a12;
+  --log-blood-moon: #a3160f;
   --frame: #7a2a1c;
   --tile: #f7ecd4;
   --log-bg: rgb(246 232 203 / 0.75);
@@ -980,6 +986,15 @@ body {
 /* An event's title, text and choices (13.2, D202). */
 .log .event {
   color: var(--log-event);
+}
+
+/* The green sun and the blood moon rising (D211). */
+.log .green-sun {
+  color: var(--log-green-sun);
+}
+
+.log .blood-moon {
+  color: var(--log-blood-moon);
 }
 
 .log-frame .menu {

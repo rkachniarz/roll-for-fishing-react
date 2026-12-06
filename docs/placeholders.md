@@ -327,7 +327,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | look-underwater | description, cooldown |
 | sushi-enjoyer | description |
 
-## rules (10)
+## rules (11)
 
 | id | what is a placeholder |
 |---|---|
@@ -335,6 +335,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | depth | all of it |
 | fight-styles | all of it |
 | moon | all of it |
+| omens | greenSun.effects |
 | plants | factor |
 | pool | all of it |
 | sky | all of it |
