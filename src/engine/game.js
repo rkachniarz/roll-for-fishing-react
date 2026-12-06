@@ -320,8 +320,9 @@ export function castLine(state, now, { aim = null, bounds = null, landing = null
   // one use of it gone (R14).
   events.unshift({ type: 'cast', landing });
   // A class fish first (D114): cast by one, and it's on the line for certain.
-  const champion = championAt(championsHere(next), landing);
-  const hit = champion ? null : featureAt(next.features, landing);
+  // Everything scared off: nothing on the water is touched (D193), no feature used nor hit logged.
+  const champion = gear.scare ? null : championAt(championsHere(next), landing);
+  const hit = champion || gear.scare ? null : featureAt(next.features, landing);
   const feature = hit ? content.features[hit.id] : null;
   let lineValues = values;
   if (champion) {
@@ -334,9 +335,9 @@ export function castLine(state, now, { aim = null, bounds = null, landing = null
     events.push({ type: 'feature-hit', feature: feature.id });
   }
   // A cast that lands on a shadow is after that very fish (D156).
-  const aimed = champion || hit ? null : aimedAt(next, landing);
+  const aimed = champion || hit || gear.scare ? null : aimedAt(next, landing);
   if (aimed) events.push({ type: 'shadow-hit' });
-  // Everything scared off: nothing comes up, and nothing on the water is touched (D193).
+  // Scared off: nothing comes up (D193).
   let { line, rolls } = gear.scare ? { line: /** @type {Line} */ ({ kind: 'empty', reason: 'scared' }), rolls: /** @type {Roll[]} */ ([]) } : rollLine(next, lineValues, dice, feature, hit, champion, aimed);
   if (gear.snap && !gear.scare) {
     // A snapped line: a fish gets away on the strike whatever the roll; anything else is gone now.
@@ -604,6 +605,8 @@ export function travel(state, location, spot, { force = false } = {}) {
   if (state.locked && location !== state.locked && !force) return { state, events: [], error: 'locked' };
   // A choice the player owes is made where it came up (D59, D106).
   if (state.pendingCatch || state.pendingTreasure) return { state, events: [], error: 'choiceWaiting' };
+  // And an open event, its minigame too, is played out where it opened (D210).
+  if (state.event && !force) return { state, events: [], error: 'choiceWaiting' };
   // Only to a location on the map (8.2).
   if (!placeOpen(state, location) && !force) return { state, events: [], error: 'unknownPlace' };
   // Only to a spot the player knows of (R11.8); the bench goes anywhere.
@@ -990,8 +993,9 @@ function resolveCast(state, cast) {
     events.push({ type: 'gear-item', item: got.from, found: got.id, count: got.count });
   }
   for (const id of cast.gear?.buffs ?? []) events.push(...giveBuff(next, id));
-  // A piece that snapped the line rebuilds for a while, its own d20 resting (8.19, D196).
-  for (const id of cast.gear?.mend ?? []) events.push(...startRebuilding(next, id));
+  // A piece that snapped the line rebuilds for a while, its own d20 resting (8.19, D196); a splash
+  // missed never reached the strike, so nothing snapped and nothing rebuilds (D210).
+  if (result !== 'missed') for (const id of cast.gear?.mend ?? []) events.push(...startRebuilding(next, id));
   if (cast.gear?.meter) next.eventMeter = Math.max(0, next.eventMeter + cast.gear.meter);
 
   levelUp(next, levelBefore, events);
@@ -1015,7 +1019,7 @@ function resolveCast(state, cast) {
   events.push(...afterCast(next, dice.events, {
     // Two treasures to choose from start no item's event (no treasure has one yet).
     found: result === 'landed' && line.kind === 'item' && !line.alt && !line.stolen ? line.id : undefined,
-    // A fish that names an event (14.2): the fish the helped pumpkinseed became.
+    // A fish that names an event (14.2, D207): the fish the helped pumpkinseed became.
     caught: result === 'caught' && line.kind === 'fish' ? line.fish : undefined,
     // A scare gives no empty hook's bonus to the meter (8.19): goblin gear mustn't hurry the events along.
     empty: result === 'landed' && line.kind === 'empty' && line.reason !== 'scared',
@@ -1110,7 +1114,7 @@ export function useAbility(state, id, extra = []) {
       // The book holds the fish as it is now: a new record is this one, here
       // and now, where it was just caught. The only one of its kind is both.
       const entry = next.book.fish[bent.species];
-      // Its rarity as it is now too (8.22): one of the old rarity fewer, one of the new more.
+      // Its rarity as it is now too (8.22, D197): one of the old rarity fewer, one of the new more.
       const rarities = next.book.rarities ?? {};
       if (bent.rarity !== before.rarity && (rarities[before.rarity] ?? 0) > 0) {
         next.book.rarities = { ...rarities, [before.rarity]: rarities[before.rarity] - 1, [bent.rarity]: (rarities[bent.rarity] ?? 0) + 1 };
@@ -1176,7 +1180,7 @@ export function useAbility(state, id, extra = []) {
  */
 export function catchFish(state, fish, bucketSize) {
   // A class fish goes in without its class, a fish like its plain twins (D203); the book's tally counts it.
-  // The event a fish names (14.2) is the pool's to know, not the bucket's.
+  // The event a fish names (14.2, D207) is the pool's to know, not the bucket's.
   const { tries, wild, looks, since, stays, x, y, of, n, plain, champion, event, ...instance } = /** @type {any} */ (fish);
   // Caught either way: the book and the XP count it. A full bucket holds it
   // back until the player lets one go (D59).
@@ -1184,7 +1188,7 @@ export function catchFish(state, fish, bucketSize) {
   else addToBucket(state, instance);
 
   state.book.catches++;
-  // By rarity too (8.22): the bird's first coming waits for the first epic fish.
+  // By rarity too (8.22, D197): the bird's first coming waits for the first epic fish.
   state.book.rarities = { ...state.book.rarities, [fish.rarity]: (state.book.rarities?.[fish.rarity] ?? 0) + 1 };
   learn(state, state.location, 'fish', fish.species, 'found');
   const weight = fishWeight(fish);

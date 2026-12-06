@@ -2,8 +2,9 @@
 
 The owner's loose ideas for events, characters and the story, kept so they aren't lost. None of this is a requirement
 yet: an idea becomes one when it's built or decided (`docs/decisions.md`). The engine work they would need is in
-`DEV_PLAN.md`; each idea below names its tasks. Most of the engine work is built; still to do are 8.8, 8.9, the
-junk collector's own event (8.12), and the town ideas under DEV_PLAN.md's "From our talks".
+`DEV_PLAN.md`; each idea below names its tasks. Most of the engine work is built, and an idea that is built says so
+("Built:", with its task and decisions); still to do are 8.8, 8.9, and the town ideas under DEV_PLAN.md's "From our
+talks".
 
 **Not here:** anything decided or built (`docs/decisions.md`, `docs/spec.md`), engine tasks (`DEV_PLAN.md`).
 
@@ -13,13 +14,13 @@ Newest first.
 
 ## Three events: the bird, the prisoner, the bog (2026-11-29)
 
-From the owner's voice notes, with their answers to Claude's questions the same day. The engine work they need is
-8.17; the events themselves, as placeholders, are 8.18; their words, CR-10.
+From the owner's voice notes, with their answers to Claude's questions the same day. **Built:** the engine work they
+need as 8.17 (D192, D193), the events themselves, as placeholders, as 8.18 (D197); their words are CR-10. What is left
+open below is the bounty board and the penal colony.
 
 ### The mechanical bird (town, a delivery with a wait)
 
-A bird of brass and clockwork flutters into town and settles on a fence. While it waits, **the fence** is a place in
-town the player can go to; it is gone when the bird leaves. Its voice is a bird's, but ticking and flat:
+A bird of brass and clockwork flutters into town and settles on a fence, where the player can tap it. Its voice is a bird's, but ticking and flat:
 
 > "It has been established that a prospective customer has begun fishing in this lake. Kindly donate materials to
 > receive a sample of our merchandise."
@@ -42,6 +43,11 @@ town the player can go to; it is gone when the bird leaves. Its voice is a bird'
   are now doing business ("Valued customer…"). Each order asks for the same kinds of thing, but more of them, and
   brings better goblin gear back.
 
+**Built:** 8.18, 8.19, 8.22 (D193, D194, D196, D197). The bird sits on the street's fence as a hotspot, and the fence
+itself is silent scenery. It comes after the player's first epic fish; its tally counts up and one choice hands in what
+is still wanted; the orders are 3, 5, then 8 of each; ten placeholder pieces of goblin gear, four rods and six
+trinkets.
+
 ### The escaped prisoner (the reedy shore, a choice)
 
 A man crashes into the reeds, wild-eyed and in chains, and hisses: "You haven't seen anything." The player fishes on.
@@ -58,7 +64,10 @@ d6+3 casts later a guard comes along the shore, searching:
 
 If the player leaves the shore before the guard comes, the guard never asks, and nothing changes either way.
 
-**What starts it:** for now the reedy shore's ordinary event draw. Later it is tied both ways to the penal colony
+**Built:** 8.18 (D197), as placeholder events; the Guild path leads on to 8.20 below. **Still open:** the bounty board
+and what it holds.
+
+**What starts it:** the reedy shore's ordinary event draw. Later it is to be tied both ways to the penal colony
 arriving in town (soldiers bringing prisoners, "Simulating who comes to town", below): an escape can bring the
 soldiers, and the soldiers' arrival can bring an escape. That waits for the world sim. **Once per game.**
 
@@ -69,10 +78,11 @@ problem solved. Then they see the player.
 
 - **A Rogue** slips behind a tree until they have gone, and makes for town.
 - **A Wizard** teleports to town.
-- **A Fighter** stands their ground: a d20 plus Luck against 14. Making it, the men run. Missing it, the Fighter runs
-  for town and drops half their fish on the way: half the bucket, rounded up, picked at random.
+- **Anyone** may stand their ground: a d20 plus Luck against 14. Making it, the men run; how it reads depends on the
+  class. Missing it, the player runs for town and drops half their fish on the way: half the bucket, rounded up,
+  picked at random.
 
-**Once per game.**
+**Once per game.** **Built:** 8.18, 8.22 (D197).
 
 ### The Guild comes calling (the sewers)
 
@@ -83,18 +93,19 @@ services. Will you come with me?"
 - **Yes:** a burlap sack goes over the player's head, and they wake in the **City's sewers**, a new location. The
   Guild's quest: fish up 20 **Sewer Ratfish**, a fish found only there. "Deal with the rats for us. Anything else you
   pull out is yours to keep."
-- **Ignore him:** he waits a d4 of days, then is gone; some nights later he is back in the shade with the same offer.
+- **Ignore him:** he leaves without a word and is back in the shade some nights later with the same offer.
 
 The sewers hold far more of the white items the townsfolk need than any spot on the lake. **The only way in is with
 the Guild** (another night, another sack); a ladder leads back up to town. The Sewer Ratfish is common there and
 found nowhere else. For the 20, the Guild gives a **Guild item** of its own, once.
 
+**Built:** 8.20 (D198, D204, D208): after the first trip he comes at most twice a year, with a fresh order for 20
+ratfish and no further reward.
+
 ### Legendary fish (the owner, 2026-11-29)
 
 Not a rarer kind of epic: each legendary fish is one of a kind, with its own events or rules for catching it. Some
 give a perk when eaten, others are objectives. All of them are intelligent, like the class fish.
-
-**Still open:** the goblin pieces themselves.
 
 ## The world sim, group by group (2026-11-26)
 
@@ -236,13 +247,14 @@ After the research (2026-11-28):
 **Chatter (the owner, 2026-11-29):** text for people appearing above their heads in the scene: "A moment of your
 time." (the Guild's man), "I wish I had some dwarven mead." (the innkeeper), "CUSTOMER! APPROACH ME!" (the
 mechanical bird). A person can have lines that need flags; each shows about once a minute and stays a few seconds.
-The class fish speak too, above their aura. Planned as DEV_PLAN.md 8.23.
+The class fish speak too, above their aura. **Built:** 8.23, and 8.25 for the lines that call the player over (D199, D201).
 
 **Follow-ups, answered (2026-11-28):**
 
 - **Dialogue apart from events:** mood-led dialogue looks too complicated for the clean event and quest format, so
-  it is an investigation first (DEV_PLAN.md, 8.16), together with **chatter**: short lines above people (and perhaps
-  fish) that show a mood, an intent or a need.
+  it was an investigation first, written as `docs/dialogue.md` (8.16, with the owner's questions at its end), together
+  with **chatter**: short lines above people (and perhaps fish) that show a mood, an intent or a need; chatter is built
+  (above).
 - **An adjective flips only with a big event** in a person's life.
 - **The autumn gathering:** leaning towards a few villagers in town each day, to be settled by testing.
 - **The dwarves** turn up at the gathering and make it better if they have something to add, and trade with the
@@ -426,9 +438,8 @@ lot about the lake and the area. They welcome the player with:
 
 They are also the one person who knows the story (below).
 
-**Needs:** giving up every item of a kind at once, adding up their hidden value and picking the reward from a table
-(7.9); "useless" junk told apart from junk that has a use (an event, the Alchemist); a visitor who comes back from
-time to time, not every few casts (7.10). The rest is today's events.
+**Built:** 8.12 (D200, D204), on 7.9 (giving up all the junk for a reward from a table) and a rolled wait: she comes
+only at the swamp, the reedy shore and the pond, tells a tale about the lake each trade, and is away 4d10 + 10 days.
 
 ## The old cat
 

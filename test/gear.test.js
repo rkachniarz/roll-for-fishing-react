@@ -81,7 +81,9 @@ test('an extra signed die on every catch roll, named for the piece, from the gea
   const plain = structuredClone(state);
   delete content.items[ROD].rolled;
   const without = castLine(plain, 0);
-  assert.deepEqual(without.cast.line.kind === 'fish' && without.cast.line.fish, out.cast.line.kind === 'fish' && out.cast.line.fish);
+  // The kind as well as the fish, so two lines that aren't fish can't pass as the same by both being false.
+  const what = (/** @type {GameCast} */ c) => ({ kind: c.line.kind, fish: c.line.kind === 'fish' ? c.line.fish : null });
+  assert.deepEqual(what(without.cast), what(out.cast));
   for (const [label, at] of Object.entries(out.state.streams)) {
     if (label === 'gear') assert.notEqual(at, without.state.streams.gear);
     else assert.equal(at, without.state.streams[label], label);
@@ -149,6 +151,26 @@ test('everything scared off: the hook comes up empty, and the pool is untouched'
   assert.deepEqual(s.escaped, tended(state).escaped);
   const out = strikeAfter(s, cast, 300);
   assert.ok(out.events.some((e) => e.type === 'empty' && e.reason === 'scared'));
+});
+
+test('a scare touches nothing on the water: a glint it lands on is not used up, nor hit (D193, D210)', () => {
+  const state = geared({ d20: [{ on: EVERY_FACE, do: 'scare' }] });
+  state.features = [{ id: 'glint', x: 120, y: 120, uses: 1, born: 0 }];
+  const out = castLine(state, 0, { landing: { x: 120, y: 120 } });
+  assert.deepEqual(out.cast.line, { kind: 'empty', reason: 'scared' });
+  assert.equal(out.state.features[0]?.uses, 1, 'still there, unused');
+  assert.ok(!out.events.some((e) => e.type === 'feature-hit' || e.type === 'champion-hit' || e.type === 'shadow-hit'));
+});
+
+test('a snap on a splash missed: nothing snapped, so the piece does not rebuild and the bait stays (D195, D210)', () => {
+  const state = geared({ d20: [{ on: EVERY_FACE, do: 'snap' }] });
+  state.equipped.bait = { id: 'bread-crumbs', count: 3 };
+  const fish = castUntil(state, (c) => c.line.kind === 'fish');
+  const bitten = tick(fish.state, fish.cast, fish.cast.biteAt);
+  const missed = tick(bitten.state, bitten.cast, fish.cast.biteAt + 10_000);
+  assert.equal(missed.cast.phase === 'done' && missed.cast.outcome.result, 'missed');
+  assert.ok(!missed.state.buffs.some((b) => b.source === 'rebuilding'), 'no rebuilding');
+  assert.equal(missed.state.equipped.bait?.count, 3, 'the bait kept');
 });
 
 test('a snapped line: a fish gets away whatever the roll, with the bait; anything else is gone', () => {

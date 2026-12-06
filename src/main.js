@@ -556,7 +556,14 @@ function openEvent() {
   const dialog = /** @type {HTMLDialogElement} */ ($('event'));
   const slide = state ? openSlide(state) : null;
   if (!slide || !state?.event) {
-    eventLogged = null;
+    if (state?.minigame) {
+      // The event waits, hidden, while its minigame is played (14.1): its title stays logged, and nothing else
+      // is over the scene, as nothing is beside an event's dialog (D210).
+      pane = null;
+      bagOpen = false;
+      hideTip();
+      renderPane();
+    } else eventLogged = null;
     if (dialog.open) dialog.close();
     return;
   }
@@ -604,6 +611,8 @@ function openEvent() {
             if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
             // A choice that opened a barter window (R18.2).
             if (state.shop) pane = 'shop';
+            // A fish its catch roll held back for a full bucket (D59) is asked about now.
+            promptPlayer();
           }
           render();
         };
@@ -665,10 +674,15 @@ function showEventDie(roll, done) {
   box.setAttribute('aria-label', t(roll.made ? 'log.event-roll-made' : 'log.event-roll-missed', { die: roll.die, result: roll.result }));
   $('eventChoices').replaceChildren(box);
   const still = reducedMotion.matches;
+  /** Frees the drawn die's texture once it has shown (the code review): set below if it is drawn. */
+  let free = () => {};
   const land = () => {
     box.classList.add(roll.made ? 'made' : 'missed');
     if (natural) box.classList.add('natural');
-    window.setTimeout(done, EVENT_DIE_HOLD_MS);
+    window.setTimeout(() => {
+      free();
+      done();
+    }, EVENT_DIE_HOLD_MS);
   };
   if (!drawn) {
     const face = Object.assign(document.createElement('span'), { className: 'event-die-face', textContent: still ? String(roll.result) : '?' });
@@ -684,6 +698,7 @@ function showEventDie(roll, done) {
   // Cosmetic only (D4): the throw's path, the same for the same face.
   const dice = createDice(() => {}, mulberry32(roll.result * 7919));
   dice.setSize(EVENT_DIE.w, EVENT_DIE.h);
+  free = dice.destroy;
   const canvas = dice.canvas();
   // A whole number of device pixels per die pixel (D10), about two CSS pixels.
   const ratio = window.devicePixelRatio || 1;
@@ -757,7 +772,8 @@ function act(now, point) {
 canvas.addEventListener('pointerdown', (e) => {
   if (e.button !== 0) return;
   e.preventDefault();
-  if (closedByTap()) return;
+  // A minigame takes every tap (14.1); no pane is open to close during one (D210).
+  if (!state?.minigame && closedByTap()) return;
   act(e.timeStamp, scene.toScene(e.clientX, e.clientY));
 });
 
@@ -787,6 +803,8 @@ window.addEventListener('keydown', (e) => {
 
 const buffBar = createBuffBar($('buffBar'), (id) => {
   if (!state) return;
+  // The dice still rolling land now, so what is drawn next is the state acted on (R7.6, D202).
+  finishDice();
   state = cancelBuff(state, id);
   // Mid-cast, the resolved cast will save it (D74).
   if (!castInProgress()) save(state);
@@ -802,7 +820,10 @@ const actionBar = createActionBar($('actions'), useFromBar);
  * @param {string} id
  */
 function useFromBar(id) {
-  if (!state) return;
+  // Nothing from the bar while a minigame is played, as while an event's dialog is open (D210).
+  if (!state || state.minigame) return;
+  // The dice still rolling land now, so what is drawn next is the state acted on (R7.6, D202).
+  finishDice();
   // Its tooltip would cover what it does: the look, the depth window.
   hideTip();
   // Not an ability: the adjustable line's depth (D148).
@@ -1293,6 +1314,8 @@ for (const [id, icon] of Object.entries(BAR_ICONS)) {
   button.setAttribute('aria-label', t(`hud.${id}`));
   button.title = t(`hud.${id}`);
   button.addEventListener('click', (e) => {
+    // A minigame is played out first, as an event's dialog is answered (D210).
+    if (state?.minigame) return;
     if (id === 'bag') toggleBag();
     else togglePane(/** @type {Pane} */ (id));
     // A click shouldn't leave the keyboard on the button: Space casts (R16.3).
@@ -1541,6 +1564,8 @@ function renderBag() {
  */
 function travelTo(location, spot) {
   if (!state) return;
+  // The dice still rolling land now, so what is drawn next is the state acted on (R7.6, D202).
+  finishDice();
   if (lineOut()) {
     showError($('errors'), t('error.busyTravel'));
     return;
@@ -1587,6 +1612,8 @@ function hookFromBucket(index) {
  * @param {{ state: GameState, error?: string }} out
  */
 function changeItems(out) {
+  // The dice still rolling land now, so what is drawn next is the state acted on (R7.6, D202).
+  finishDice();
   if (out.error) showError($('errors'), t(`error.${out.error}`));
   if (out.state === state) return;
   state = out.state;
@@ -1792,7 +1819,7 @@ function render() {
   ]);
   scene.setPoolFish(poolShadows(state));
   // Chatter (8.23, D199): who can speak in this view; one new starts its clock, one gone takes its line along.
-  seeSpeakers(chatterClocks, looking || state.dive ? [] : speakersHere(state, viewHotspots), performance.now());
+  seeSpeakers(chatterClocks, looking || state.dive || state.minigame ? [] : speakersHere(state, viewHotspots), performance.now());
   chatterLayer.draw(chatterClocks);
   // The bobber slot is cosmetic: it only changes how the bobber looks (D83).
   const bobber = state.equipped.bobber;
@@ -2001,6 +2028,8 @@ function actInView(point) {
  */
 function tapSpot(id) {
   if (!state || state.event) return;
+  // The dice still rolling land now, so what is drawn next is the state acted on (R7.6, D202).
+  finishDice();
   const out = tapHotspot(state, id);
   if (out.go) {
     state = out.state;
@@ -2140,6 +2169,8 @@ let bombSeen = 0;
 let swimAt = 0;
 /** When the end of a run stops showing and the event goes on: 0 until it's over. */
 let minigameDoneAt = 0;
+/** Counts runs forgotten (resetMinigamePage): words timed to land later skip a run that's gone. */
+let minigameRun = 0;
 /** How long a run's end stays on screen, won or lost, before the event goes on. @knob */
 const MINIGAME_HOLD_MS = 900;
 /** The longest step the physics take at once, seconds: a slow frame is played in pieces, not skipped through. */
@@ -2239,7 +2270,8 @@ function showBombFx(e) {
   document.body.dataset.bombTosses = String(Number(document.body.dataset.bombTosses ?? 0) + 1);
   const at = scene.toClient(e);
   floatText({ text: t('minigame.fish-bombs.need', { need: e.need ?? 20 }), tone: 'roll', at, scale });
-  const said = () => floatText({ text: t(e.hit ? 'minigame.fish-bombs.hit' : 'minigame.fish-bombs.missed', { value: e.value ?? 0 }), tone: e.hit ? 'ok' : 'bad', at, scale });
+  const run = minigameRun;
+  const said = () => run === minigameRun && floatText({ text: t(e.hit ? 'minigame.fish-bombs.hit' : 'minigame.fish-bombs.missed', { value: e.value ?? 0 }), tone: e.hit ? 'ok' : 'bad', at, scale });
   audio.play('dice');
   if (!showDice(settings, reducedMotion.matches)) {
     setTimeout(said, 350);
@@ -2260,20 +2292,31 @@ function endMinigame(won) {
   if (!state?.minigame) return;
   const out = finishMinigame(state, won);
   state = out.state;
-  swimRun = null;
-  bombRun = null;
-  bombSeen = 0;
-  scene.clearDice();
-  delete document.body.dataset.hearts;
-  delete document.body.dataset.bombFish;
-  swimAt = 0;
-  minigameDoneAt = 0;
-  delete document.body.dataset.minigame;
-  $('minigameHint').hidden = true;
+  resetMinigamePage();
   logEvents(out.events);
   save(state);
   render();
-  openEvent();
+  promptPlayer();
+}
+
+/**
+ * Forgets the page's part of a minigame: the run, its hold at the end, the
+ * hint, its dice and words still to come. On its end, and on leaving the game
+ * for the title, a new game or a loaded one, so a run never carries into the
+ * next game (the code review, D210).
+ */
+function resetMinigamePage() {
+  swimRun = null;
+  bombRun = null;
+  bombSeen = 0;
+  swimAt = 0;
+  minigameDoneAt = 0;
+  minigameRun++;
+  scene.clearDice();
+  delete document.body.dataset.hearts;
+  delete document.body.dataset.bombFish;
+  delete document.body.dataset.minigame;
+  $('minigameHint').hidden = true;
 }
 
 /**
@@ -2647,6 +2690,7 @@ function openCreation(chosen) {
     save(state);
     log.clear();
     eventLogged = null;
+    resetMinigamePage();
     cast = /** @type {GameCast} */ ({ phase: 'idle' });
     dialog.close();
     dropCreationEntry();
@@ -2754,9 +2798,7 @@ function openTitle(view = 'main', imported) {
         state = finishMinigame(state, false).state;
         save(state);
       }
-      swimRun = null;
-      bombRun = null;
-      bombSeen = 0;
+      resetMinigamePage();
       // A barter window left open opens again (R18.2).
       pane = state.shop ? 'shop' : null;
       cast = /** @type {GameCast} */ ({ phase: 'idle' });
@@ -2876,6 +2918,8 @@ function toTitle() {
   dropDice();
   // Up from a dive: its timer would stay over the title.
   finishDive();
+  // A minigame's run, its hint and words still to come (D210): saved as it is, it's a loss on loading (D206).
+  resetMinigamePage();
   document.getElementById('depthPicker')?.remove();
   save(state);
   state = null;

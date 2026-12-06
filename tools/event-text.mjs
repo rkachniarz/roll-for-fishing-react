@@ -462,6 +462,8 @@ function parseEffect(verb, words) {
     const wrong = '"tally" takes a counter, "to" and a number or another counter, after an item or fish and no amount: lose: fish epic tally bird-epic to bird-order';
     if (!name || !ID.test(name) || to !== 'to' || !target || rest.length || INT.test(args[0])) return wrong;
     if (!INT.test(target) && !/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(target)) return wrong;
+    // An order of none is always full, so its choice would never show (the code review).
+    if (INT.test(target) && Number(target) < 1) return '"tally" counts up to at least 1: lose: fish epic tally bird-epic to 3';
     const what = parseEffect(verb, args.slice(0, at).join(' '));
     if (typeof what === 'string') return what;
     if (!(what.kind === 'item' || (what.kind === 'fish' && what.which !== 'rarest' && what.which !== 'half' && !what.die))) return wrong;

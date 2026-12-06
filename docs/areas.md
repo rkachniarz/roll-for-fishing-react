@@ -35,6 +35,10 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - `docs/ui.md`: Rarity (D49, D81)
 - `docs/ui.md`: Colours that ignore the theme (D81)
 - `docs/ui.md`: Type (D132, D121)
+- `docs/events.md`: Requirements: `needs:` (D195, D197, D200)
+- `docs/events.md`: Timers: `timer:` (D198, D200, D208)
+- `docs/events.md`: Places that come and go (D196)
+- `docs/events.md`: Chatter: lines over people's heads (D199, D201)
 
 **Decisions:**
 
@@ -96,7 +100,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - D187 Faces from parts, and town figures from a 3D stand-in fitted to the painting _(refined by D190, D191)_
 - D188 The three peoples: how they look, what they are called, and the player's pick _(refined by D189)_
 - D189 The creator, after the owner's first go on a phone
-- D193 Goblin gear rolls as the line goes out _(refined by D195)_
+- D193 Goblin gear rolls as the line goes out _(refined by D195, D210)_
 - D196 The owner's answers on 8.19 _(refined by D204)_
 - D200 The junk collector _(refined by D204)_
 - D201 Chatter that calls the player
@@ -132,6 +136,11 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 - `docs/sources.md`: Endangered fish (D140)
 - `docs/sources.md`: Taste (D138)
 - `docs/ui.md`: Rarity (D49, D81)
+- `docs/events.md`: Requirements: `needs:` (D195, D197, D200)
+- `docs/events.md`: Effects (D197, D207, D209)
+- `docs/events.md`: Timers: `timer:` (D198, D200, D208)
+- `docs/events.md`: Places that come and go (D196)
+- `docs/events.md`: What starts an event (D194, D207)
 
 **Traps** (each file's `Trap:` lines; the file has the detail):
 
@@ -205,11 +214,14 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 - D157 The simulation under the surface _(refined by D203)_
 - D168 The moon counts for the fish, in all four ways the owner asked for
 - D171 The open water is the default scene, for testing the sky in each spot's facing
-- D193 Goblin gear rolls as the line goes out _(refined by D195)_
+- D193 Goblin gear rolls as the line goes out _(refined by D195, D210)_
 - D196 The owner's answers on 8.19 _(refined by D204)_
+- D197 The owner's answers on 8.18 and 8.21 _(orders: 3, then 5, then 8 of each,)_
 - D202 The owner's answers on REVIEW.md, first batch _(refined by D205 and D208)_
 - D203 The owner's answers on REVIEW.md: the fish pass _(refined by D208)_
+- D207 The helped fish comes back
 - D208 The owner's notes on REVIEW.md, 2026-12-04
+- D210 Fixes from the code review of 2026-12-06
 
 ## Life under the surface
 
@@ -236,6 +248,10 @@ A spot's pool of fish, its turns with the time, spawning, predators, shoals, cla
 - `docs/sources.md`: Shoaling (D151, D154)
 - `docs/sources.md`: Who eats whom (D152, D155)
 - `docs/sources.md`: Endangered fish (D140)
+- `docs/events.md`: Timers: `timer:` (D198, D200, D208)
+- `docs/events.md`: Hotspots: things to tap in a view (D194)
+- `docs/events.md`: Chatter: lines over people's heads (D199, D201)
+- `docs/events.md`: What starts an event (D194, D207)
 
 **Traps** (each file's `Trap:` lines; the file has the detail):
 
@@ -403,6 +419,10 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 - `docs/ui.md`: Sizes and the page's scale (D121, D10, D119)
 - `docs/ui.md`: Whole pixels (D10, R7.3)
 - `docs/ui.md`: Touch and pointer (D10, D119, D163, D164)
+- `docs/events.md`: Effects (D197, D207, D209)
+- `docs/events.md`: Minigames: `play:` (D206, D209)
+- `docs/events.md`: Timers: `timer:` (D198, D200, D208)
+- `docs/events.md`: Places that come and go (D196)
 
 **Traps** (each file's `Trap:` lines; the file has the detail):
 
@@ -476,7 +496,7 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 
 **Files:** `content/classes/`, `content/perks/`, `content/buffs/`, `content/items/`, `content/sets/`, `content/vendors/`, `content/rules/levels.json`, `content/rules/names.json`, `content/rules/stew.json`, `schemas/buff.schema.json`, `schemas/class.schema.json`, `schemas/item.schema.json`, `schemas/levels.schema.json`, `schemas/names.schema.json`, `schemas/perk.schema.json`, `schemas/set.schema.json`, `schemas/stew.schema.json`, `schemas/vendor.schema.json`, `src/engine/abilities.js`, `src/engine/barter.js`, `src/engine/buffs.js`, `src/engine/character.js`, `src/engine/equipment.js`, `src/engine/gear.js`, `src/engine/knowledge.js`, `src/engine/perks.js`.
 
-**Tests:** `test/abilities.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/game.test.js`, `test/perks.test.js`, `test/town.test.js`.
+**Tests:** `test/abilities.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/game.test.js`, `test/minigames.test.js`, `test/perks.test.js`, `test/town.test.js`.
 
 **Requirements** (`docs/spec.md`): R1.5, R3.6, R4.4, R4.5, R4.6, R5.2, R5.3, R6.1, R6.3, R8.1, R8.2, R8.4, R8.5, R8.10, R10.2, R11.2, R11.8, R12, R12.7, R13.4, R17.5, R17.6, R18, R18.2, R18.3, R18.4, R18.5, R18.7, R18.8, R19.1, R19.4, R19.5, R21, R21.1.
 
@@ -489,6 +509,10 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 - `docs/sources.md`: Endangered fish (D140)
 - `docs/sources.md`: Taste (D138)
 - `docs/ui.md`: WoW's patterns, copied so far (D29)
+- `docs/events.md`: Requirements: `needs:` (D195, D197, D200)
+- `docs/events.md`: Rolling a die: `roll:` (D192, D195)
+- `docs/events.md`: Timers: `timer:` (D198, D200, D208)
+- `docs/events.md`: Places that come and go (D196)
 
 **Traps** (each file's `Trap:` lines; the file has the detail):
 
@@ -535,11 +559,12 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 - D152 Who eats whom _(refined by D157 and D203)_
 - D165 The stew cooks, and the inn says good morning _(taken back by D172)_
 - D172 The stew's cooking and the inn's good morning are taken back; the stew's buff stands still in town and asleep instead
-- D193 Goblin gear rolls as the line goes out _(refined by D195)_
-- D195 The owner's answers on 8.17's events and goblin gear _(refined by D196)_
+- D193 Goblin gear rolls as the line goes out _(refined by D195, D210)_
+- D195 The owner's answers on 8.17's events and goblin gear _(refined by D196, D210)_
 - D196 The owner's answers on 8.19 _(refined by D204)_
 - D203 The owner's answers on REVIEW.md: the fish pass _(refined by D208)_
 - D208 The owner's notes on REVIEW.md, 2026-12-04
+- D210 Fixes from the code review of 2026-12-06
 
 ## Places, events and the town
 
@@ -566,6 +591,16 @@ Locations and spots, the map, events and their words, the town and its people, t
 - `docs/ui.md`: Sizes and the page's scale (D121, D10, D119)
 - `docs/ui.md`: Whole pixels (D10, R7.3)
 - `docs/ui.md`: Touch and pointer (D10, D119, D163, D164)
+- `docs/events.md`: Requirements: `needs:` (D195, D197, D200)
+- `docs/events.md`: Effects (D197, D207, D209)
+- `docs/events.md`: Rolling a die: `roll:` (D192, D195)
+- `docs/events.md`: Minigames: `play:` (D206, D209)
+- `docs/events.md`: Catching a fish: `catch:` (D206)
+- `docs/events.md`: Timers: `timer:` (D198, D200, D208)
+- `docs/events.md`: Places that come and go (D196)
+- `docs/events.md`: Hotspots: things to tap in a view (D194)
+- `docs/events.md`: Chatter: lines over people's heads (D199, D201)
+- `docs/events.md`: What starts an event (D194, D207)
 
 **Traps** (each file's `Trap:` lines; the file has the detail):
 
@@ -611,6 +646,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 - D142 Event pictures are icons, in a round portrait
 - D150 Plants and fish together
 - D152 Who eats whom _(refined by D157 and D203)_
+- D153 Review 3's three fixes to the lake
 - D158 The swamp, painted
 - D161 The map is the owner's paper and outline, over the whole screen
 - D165 The stew cooks, and the inn says good morning _(taken back by D172)_
@@ -621,8 +657,9 @@ Locations and spots, the map, events and their words, the town and its people, t
 - D187 Faces from parts, and town figures from a 3D stand-in fitted to the painting _(refined by D190, D191)_
 - D192 An event's choice may roll a die _(refined by D195)_
 - D194 Hotspots: point and click inside a view _(refined by D196)_
-- D195 The owner's answers on 8.17's events and goblin gear _(refined by D196)_
+- D195 The owner's answers on 8.17's events and goblin gear _(refined by D196, D210)_
 - D196 The owner's answers on 8.19 _(refined by D204)_
+- D197 The owner's answers on 8.18 and 8.21 _(orders: 3, then 5, then 8 of each,)_
 - D198 The Guild comes calling, and the sewers _(refined by D204)_
 - D199 Chatter
 - D200 The junk collector _(refined by D204)_
@@ -630,8 +667,11 @@ Locations and spots, the map, events and their words, the town and its people, t
 - D202 The owner's answers on REVIEW.md, first batch _(refined by D205 and D208)_
 - D203 The owner's answers on REVIEW.md: the fish pass _(refined by D208)_
 - D204 The owner's answers on REVIEW.md: the town and its events _(refined by D208)_
+- D206 Minigames from events, and a catch roll from an event _(refined by D207, D209, D210)_
+- D207 The helped fish comes back
 - D208 The owner's notes on REVIEW.md, 2026-12-04
 - D209 The water devil: fish-bombs, a minigame drawn on the scene
+- D210 Fixes from the code review of 2026-12-06
 
 ## Minigames
 
@@ -649,6 +689,9 @@ Small games an event switches to (`play:`, 14.1): what each rolls when it starts
 - `docs/ui.md`: Sizes and the page's scale (D121, D10, D119)
 - `docs/ui.md`: Whole pixels (D10, R7.3)
 - `docs/ui.md`: Touch and pointer (D10, D119, D163, D164)
+- `docs/events.md`: Effects (D197, D207, D209)
+- `docs/events.md`: Minigames: `play:` (D206, D209)
+- `docs/events.md`: Catching a fish: `catch:` (D206)
 
 **Traps** (each file's `Trap:` lines; the file has the detail):
 
@@ -666,6 +709,7 @@ Small games an event switches to (`play:`, 14.1): what each rolls when it starts
 - D105 Creative work never blocks development
 - D128 Jump In becomes the dive _(refined by D130, D139 and D202)_
 - D169 The sky is its own layer behind every painted spot that shows sky
+- D206 Minigames from events, and a catch roll from an event _(refined by D207, D209, D210)_
 - D209 The water devil: fish-bombs, a minigame drawn on the scene
 
 ## People: faces and names
@@ -683,6 +727,8 @@ How people look and what they are called: the parts and colours of a face, portr
 - `docs/sources.md`: People's names (D187)
 - `docs/sources.md`: Faces (D187, D188)
 - `docs/ui.md`: WoW's patterns, copied so far (D29)
+- `docs/events.md`: Requirements: `needs:` (D195, D197, D200)
+- `docs/events.md`: Timers: `timer:` (D198, D200, D208)
 
 **Traps** (each file's `Trap:` lines; the file has the detail):
 
@@ -742,6 +788,15 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - `docs/ui.md`: Shapes: frames, borders, corners (D79)
 - `docs/ui.md`: Touch and pointer (D10, D119, D163, D164)
 - `docs/ui.md`: WoW's patterns, copied so far (D29)
+- `docs/events.md`: Requirements: `needs:` (D195, D197, D200)
+- `docs/events.md`: Rolling a die: `roll:` (D192, D195)
+- `docs/events.md`: Minigames: `play:` (D206, D209)
+- `docs/events.md`: Catching a fish: `catch:` (D206)
+- `docs/events.md`: Timers: `timer:` (D198, D200, D208)
+- `docs/events.md`: Places that come and go (D196)
+- `docs/events.md`: Hotspots: things to tap in a view (D194)
+- `docs/events.md`: Chatter: lines over people's heads (D199, D201)
+- `docs/events.md`: What starts an event (D194, D207)
 
 **Traps** (each file's `Trap:` lines; the file has the detail):
 
@@ -847,15 +902,17 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D188 The three peoples: how they look, what they are called, and the player's pick _(refined by D189)_
 - D189 The creator, after the owner's first go on a phone
 - D192 An event's choice may roll a die _(refined by D195)_
-- D193 Goblin gear rolls as the line goes out _(refined by D195)_
+- D193 Goblin gear rolls as the line goes out _(refined by D195, D210)_
 - D194 Hotspots: point and click inside a view _(refined by D196)_
-- D195 The owner's answers on 8.17's events and goblin gear _(refined by D196)_
+- D195 The owner's answers on 8.17's events and goblin gear _(refined by D196, D210)_
 - D196 The owner's answers on 8.19 _(refined by D204)_
 - D199 Chatter
 - D202 The owner's answers on REVIEW.md, first batch _(refined by D205 and D208)_
 - D203 The owner's answers on REVIEW.md: the fish pass _(refined by D208)_
 - D204 The owner's answers on REVIEW.md: the town and its events _(refined by D208)_
+- D206 Minigames from events, and a catch roll from an event _(refined by D207, D209, D210)_
 - D208 The owner's notes on REVIEW.md, 2026-12-04
+- D210 Fixes from the code review of 2026-12-06
 
 ## Tools, checks and publishing
 
@@ -865,7 +922,7 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 
 **Tests:** `test/content.test.js`, `test/docs.test.js`, `test/events.test.js`, `test/gear.test.js`, `test/sim.test.js`.
 
-**Requirements** (`docs/spec.md`): R8.5, R10.2, R16.4, R17, R17.3, R18, R19.1, R20.3, R21.1.
+**Requirements** (`docs/spec.md`): R8.5, R10.2, R16.4, R17, R17.3, R18, R18.4, R19.1, R20.3, R21.1.
 
 **Read also:**
 
@@ -885,6 +942,11 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - `docs/ui.md`: Type (D132, D121)
 - `docs/ui.md`: Sizes and the page's scale (D121, D10, D119)
 - `docs/ui.md`: Touch and pointer (D10, D119, D163, D164)
+- `docs/events.md`: Rolling a die: `roll:` (D192, D195)
+- `docs/events.md`: Timers: `timer:` (D198, D200, D208)
+- `docs/events.md`: Hotspots: things to tap in a view (D194)
+- `docs/events.md`: Chatter: lines over people's heads (D199, D201)
+- `docs/events.md`: What starts an event (D194, D207)
 
 **Traps** (each file's `Trap:` lines; the file has the detail):
 
@@ -946,10 +1008,11 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D188 The three peoples: how they look, what they are called, and the player's pick _(refined by D189)_
 - D189 The creator, after the owner's first go on a phone
 - D192 An event's choice may roll a die _(refined by D195)_
-- D193 Goblin gear rolls as the line goes out _(refined by D195)_
+- D193 Goblin gear rolls as the line goes out _(refined by D195, D210)_
 - D194 Hotspots: point and click inside a view _(refined by D196)_
 - D199 Chatter
 - D201 Chatter that calls the player
 - D202 The owner's answers on REVIEW.md, first batch _(refined by D205 and D208)_
 - D203 The owner's answers on REVIEW.md: the fish pass _(refined by D208)_
 - D208 The owner's notes on REVIEW.md, 2026-12-04
+- D210 Fixes from the code review of 2026-12-06

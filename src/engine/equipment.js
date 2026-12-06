@@ -186,7 +186,8 @@ export function isTiny(fish) {
  */
 export function hookFish(state, index) {
   const stack = state.bucket[index];
-  if (!stack) return { state };
+  // Not out from under an open event, which may yet take fish (D210).
+  if (!stack || state.event) return { state };
   if (!isTiny(stack.fish)) return { state, error: 'notTiny' };
   const next = structuredClone(state);
   const from = next.bucket[index];

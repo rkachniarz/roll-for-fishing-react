@@ -1177,6 +1177,7 @@ function diceCard(parent, caption, values) {
   ctx.fillRect(0, 0, big.width, big.height);
   ctx.imageSmoothingEnabled = false;
   ctx.drawImage(dice.canvas(), 0, 0, W * zoom, H * zoom);
+  dice.destroy();
   parent.append(el('figure', { class: 'dice' }, [big, el('figcaption', {}, [caption])]));
 }
 

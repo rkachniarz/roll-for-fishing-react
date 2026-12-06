@@ -25,6 +25,15 @@ import { DIRECTIONS, HEX_NEIGHBOURS, OPPOSITE } from '../src/engine/hexmap.js';
 import { PLACEHOLDERS, parseEvent, parseNeed } from './event-text.mjs';
 import { PEOPLES, fits } from '../src/engine/looks.js';
 
+/**
+ * Counters and timers the engine writes itself, which events may read: the
+ * Guild's man (`GUILD`, src/engine/events.js, D208), the Conservationist's
+ * count (`CONSERVED`, src/engine/barter.js), and the trades counted per vendor
+ * (`trades-<vendor>`, R18.4). Kept here, not imported, since those modules read
+ * the content this tool generates; test/minigames.test.js checks they agree.
+ */
+export const ENGINE_WRITES = { names: ['guild-wait', 'guild-call', 'guild-trips', 'endangered-released'], prefixes: ['trades-'] };
+
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 /** Each folder in content/, the schema its files follow, and its string key prefix. */
@@ -692,6 +701,35 @@ function checkEvents(all, errors, warnings, root) {
           else started(effect.event, /** @type {any} */ (ev).id);
         }
       }
+    }
+  }
+  // A counter or timer an event reads is written somewhere (the code review): by an event's `add:`, `pick:`,
+  // `tally` or `timer:`, or by the engine (ENGINE_WRITES); otherwise a typo reads as never set, and is always met.
+  {
+    const counters = new Set();
+    const timers = new Set();
+    /** @type {{ where: string, kind: 'counter' | 'timer', name: string }[]} */
+    const read = [];
+    /** @param {string} where @param {any} node */
+    const walk = (where, node) => {
+      if (Array.isArray(node)) return node.forEach((n) => walk(where, n));
+      if (!node || typeof node !== 'object') return;
+      if (node.kind === 'count' && 'add' in node) counters.add(node.name);
+      else if (node.kind === 'count') read.push({ where, kind: 'counter', name: node.name }, ...(node.than ? [{ where, kind: /** @type {const} */ ('counter'), name: node.than }] : []));
+      if (node.kind === 'pick') counters.add(node.name);
+      if (node.tally) {
+        counters.add(node.tally.name);
+        if (typeof node.tally.to === 'string') read.push({ where, kind: 'counter', name: node.tally.to });
+      }
+      if (node.kind === 'timer' && 'unit' in node) timers.add(node.name);
+      else if (node.kind === 'timer' || node.kind === 'timer-done' || node.kind === 'no-timer') read.push({ where, kind: 'timer', name: node.name });
+      for (const v of Object.values(node)) walk(where, v);
+    };
+    for (const ev of Object.values(all.events)) walk(`content/events/${/** @type {any} */ (ev).id}.md`, ev);
+    const engine = (/** @type {string} */ name) => ENGINE_WRITES.names.includes(name) || ENGINE_WRITES.prefixes.some((p) => name.startsWith(p));
+    for (const r of read) {
+      if (engine(r.name) || (r.kind === 'counter' ? counters : timers).has(r.name)) continue;
+      errors.push(`${r.where}: nothing sets the ${r.kind} "${r.name}"`);
     }
   }
   for (const item of Object.values(all.items)) {

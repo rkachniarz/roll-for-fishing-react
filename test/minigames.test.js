@@ -7,7 +7,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { parseEvent } from '../tools/event-text.mjs';
 import { afterCast, canStart, choose, finishMinigame, openSlide, startEvent } from '../src/engine/events.js';
-import { castLine, catchFish } from '../src/engine/game.js';
+import { castLine, catchFish, travel, useAbility } from '../src/engine/game.js';
+import { abilityStatus } from '../src/engine/abilities.js';
+import { letGo } from '../src/engine/barter.js';
+import { hookFish } from '../src/engine/equipment.js';
 import { poolKey } from '../src/engine/champions.js';
 import { content } from '../src/generated/content.js';
 import { createRng } from '../src/rng.js';
@@ -110,6 +113,22 @@ test('helping the fish: the event hides while the game is played, and goes on by
   assert.equal(finishMinigame(none, true).state, none, 'with none under way, nothing changes');
 });
 
+test("nothing else while an event's minigame is played: no ability, no travel, no fish out of the bucket (D210)", () => {
+  const s = startEvent(game(), 'fish-cant-swim');
+  const played = choose(s, 0).state;
+  const tiny = { species: 'pumpkinseed', subname: 0, band: 0, size: 1, difficulty: 0, xp: 1, rarity: 'common' };
+  const busy = { ...played, lit: { 'jump-in': { location: played.location, spot: played.spot, fish: tiny } }, bucket: [{ fish: tiny, count: 1 }] };
+  assert.equal(abilityStatus(busy, 'jump-in').usable, false, 'Jump In greyed while it is played');
+  assert.equal(useAbility(busy, 'jump-in').state, busy);
+  assert.equal(travel(busy, 'lake', 'open-water').error, 'choiceWaiting');
+  assert.equal(letGo(busy, 0).state, busy, 'no letting fish go to dodge a lose:');
+  assert.equal(hookFish(busy, 0).state, busy);
+  // Played out, all of it comes back.
+  const after = finishMinigame(busy, true).state;
+  assert.equal(choose(after, 0).state.event, null);
+  assert.notEqual(letGo(choose(after, 0).state, 0).state.bucket.length, 1);
+});
+
 test("trying to catch the fish: a catch roll at once, in the bucket or away (14.1)", () => {
   /** @type {Set<string>} */
   const slides = new Set();
@@ -185,6 +204,11 @@ test('helped, the fish eats its fill and joins the pool here at the biggest it g
   assert.equal(it.size, content.fish.pumpkinseed.size.max, "the species' maximum");
   assert.ok(!it.wild, 'met, so it stays its days like any fish let go');
   assert.equal(pool.filter((f) => f.event).length, 1, 'one fish');
+  // As the pool's own, none of the player's values: a buff to fish difficulty leaves it as it is (D153, D210).
+  const buffed = startEvent({ ...game(), buffs: [{ id: 'hard', source: 'test', effects: [{ value: 'fishDifficulty', add: 5 }], attempts: 1 }] }, 'fish-cant-swim');
+  const b = choose(finishMinigame(choose(buffed, 0).state, true).state, 0).state;
+  const same = (b.escaped[poolKey(b)] ?? []).find((f) => f.event === 'swimmer-caught');
+  assert.equal(same?.difficulty, it.difficulty);
 });
 
 test('caught, the helped fish asks to be let go: let go it is gone for good, kept it costs a point of Luck (14.2)', () => {
@@ -214,7 +238,7 @@ test('caught, the helped fish asks to be let go: let go it is gone for good, kep
   assert.deepEqual(afterCast(other, diceFor(createRng(1)), { caught: { ...fish, event: undefined } }), []);
 });
 
-test('pool: and release: read, and the content check ties a pooled fish to a catch event (14.2)', () => {
+test('pool: and release: read; swimmer-caught is a catch event (14.2; the content check in test/events.test.js)', () => {
   const read = (/** @type {string} */ line) => parseEvent(`---\nid: x\ntitle: x\n---\n\n## a\nx\n\n- x -> end\n  ${line}\n`);
   assert.deepEqual(read('pool: pumpkinseed biggest event swimmer-caught').event?.slides.a.choices[0].effects, [
     { kind: 'pool', species: 'pumpkinseed', biggest: true, event: 'swimmer-caught' },

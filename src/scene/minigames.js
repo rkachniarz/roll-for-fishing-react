@@ -1,5 +1,5 @@
 // @ts-check
-// Minigames on the scene (14.1): each is drawn over the water and any view
+// Minigames on the scene (14.1, D206, D209): each is drawn over the water and any view
 // while an event's `play:` is under way, taking the whole scene (fish-swim) or
 // drawn over the spot's painting (fish-bombs). The game's rules and its
 // physics are src/engine/minigames.js's; this only draws a run.

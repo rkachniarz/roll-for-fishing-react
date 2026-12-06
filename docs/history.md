@@ -1182,3 +1182,36 @@ Five `**Owner:**` notes taken in one pass (D208).
   test in `test/events.test.js` passes unchanged but for one line (no event seen); a new test shows `silent:` is now
   an unknown key, the two events retired, a wait not yet run out left alone with no die drawn, and one run out by
   casts cleared with his call a d6 of days on.
+
+## Review 4 (2026-12-06)
+
+A code and doc review of everything since the last code review was fixed (`dce2770`, 2026-11-23): Phases 13 and
+14.1–14.3. Four reviewers (engine; page and scene; tools, tests and content; docs), each finding checked in the code
+before it was fixed; the owner's calls on three are D210. Measured: 460 unit tests and every browser check pass.
+
+- **Minigames (D210):** nothing else could be done while one was played. Its event's dialog is closed, so the bar's
+  keys started abilities (a dive under the event), the map travelled, the bucket let fish go (dodging the water
+  devil's `lose: 1d6 fish`), and a tap on the scene closed a pane instead of kicking. The engine now refuses
+  abilities, travel and every way a fish leaves the bucket by hand while `state.event` is set, and the page closes the
+  panes and holds the bar and the buttons. Leaving for the title mid-game left the run behind: a new game picked it up
+  (fish-bombs with the old game's seed), and a leave during the hold at the end made every later minigame ignore taps.
+  `resetMinigamePage` in `src/main.js` forgets it on the end, the title, a new game and a load; a toss's words still
+  to come skip a run that is gone.
+- **Goblin gear (D210):** a scare used up a glint it landed on and logged the hit (against D193); a snap on a splash
+  missed started the piece rebuilding though nothing snapped (D195).
+- **`pool:` (D210):** the helped fish carried the player's values at the choice, counted again when hooked (D153).
+- **The page:** the event die's texture was never freed (`createDice` has a `destroy()`); a fish held back for a full
+  bucket by an event's catch roll waited with no dialog until some later action; the event's title was logged twice
+  around a minigame; chatter floated over one; actions taken while the dice rolled drew the state from before the
+  roll until they landed (they finish the dice first now).
+- **Content checks:** a counter or timer an event reads must be written by an event or the engine (`ENGINE_WRITES`
+  in `tools/content.mjs`), so `needs: count cat-trust fivee` or `no-timer devil-awy` no longer pass as never set;
+  `tally … to 0` is refused. The checks of 14.1–14.3 (a pooled fish's event, `release:` outside a catch event, a
+  minigame's fish, an event's face) had no test; one in `test/events.test.js` now breaks each. A gear test that could
+  pass on `false === false`, and the water devil's testbed check that passed on "0.0 s played", fixed.
+- **Docs:** DEV_PLAN.md's finished tasks (8.12, 8.16–8.25, 14.3) cut to one line each, several of them wrong since
+  D196–D208; "Where things stand" cut to the current state; built ideas in `docs/ideas.md` marked; content no longer
+  cites REVIEW.md, and `test/docs.test.js` now reads `content/**/*.md` for it; `docs/events.md`'s headings cite their
+  decisions, so `docs/areas.md` links them; D197, D206 and D207 cited in the code; README's file map and commands.
+- **Not changed, in Known gaps:** an event's `catch:` counts one-attempt buffs without spending them; the helped fish
+  is lost without a word to a dive or a predator.

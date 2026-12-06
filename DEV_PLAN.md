@@ -15,40 +15,17 @@ a plain generic sentence, a stand-in rule. A town of placeholder squares is bett
 listed under the creative task that will replace it, so nothing is forgotten; a placeholder that fits no task gets a
 new one.
 
-**Where things stand (2026-12-02):** Phases 1 to 7, 10, 12 and 13 are done, and so are the testers' fixes (T.1–T.4);
-Phases 8, 9 and 11 have a few tasks each still open, listed below. Since Phase 12: the open water as the
-default scene (D171), three skies on the art sheet only (the special sky, the blood moon, the green sun, D173–D175),
-the wind's direction (D176) and waves that follow it (D177); on 2026-11-23 the docs were put in order (D182–D185:
-`docs/sources.md`, the self-checking pointers, `docs/areas.md`, traps beside their code), and a code review of the whole codebase was fixed in four batches (history.md); then 8.13, faces and names from
-parts: the owner's name lists in `content/names/`, a look per person, the named townsfolk, portraits of placeholder
-shapes, the player's creator and face (D187, D188). On 2026-11-29, 8.17, all the engine the three new events
-need: event words (rolls, timers, losing half or by rarity, loot tables, places that come and go) and goblin gear that
-rolls as the line goes out (D193), ready for 8.18's placeholders; then 8.19, point and click: hotspots in the town's
-views (D194), the inn drawn inside with the innkeeper tapped to talk, the event die in the pop-up, and the owner's
-answers on 8.17 (D195); then 8.18, the mechanical bird, the escaped prisoner and the body in the bog as placeholder
-events, with the elven cogwheel and ten pieces of goblin gear; then 8.21, the owner's answers on 8.19 (D196): stairs
-in the inn, a silent fence, a drawn d6 for events, rebuilding that rests only the piece's d20, and a place that hides
-sending the player back where they came from; then 8.22, the owner's answers on 8.18 and 8.21 (D197): the bird
-after the first epic fish, its order counting up and handed in with one choice (a new word, `tally`), orders of 3,
-5 and 8, the bog's win by class, and the inn's stairs always there; then 8.20, the Guild comes calling (D198): a man in
-the shade outside the inn at night, a sack over the head, the City's sewers with a ladder back up, 20 Sewer Ratfish
-for a Guild token, and his returns at most twice a year (a new timer form, `next half-year`); then 8.23, chatter (D199): short lines
-floating over the bird, the Guild's man, the innkeeper and the class fish, once a minute each, from
-`content/chatter/`; on 2026-11-30, 8.12, the junk collector (D200): a ragpicker at the swamp, the reedy shore and
-the pond, grey junk for white stuff, a tale about the lake each trade, then away 4d10 + 10 days (a new word,
-`needs: no-timer`, and a new die, `4d10`); then two findings for the owner to answer, 8.16 (where dialogue should
-live, `docs/dialogue.md`) and 8.24 (whether the stack keeps up, `docs/tech-stack.md`); then 8.25, chatter that
-calls the player (D201): the bird's and the Guild's man's calls said first, quiet once the speaker is tapped until
-they want something new; then, on 2026-12-02, Phase 13, the owner's answers on REVIEW.md (D202–D204), 23 tasks: the event
-meter a d4 per cast; event text in the log; the first weekday rolled and hidden; plain, bent and class fish stacking
-together; the dice, with everything waiting for them, a gold and a red natural 20, and the dive's d20s; reading windows
-for the lorebook's pages (`src/ui/book.js`); `docs/knobs.md` (`npm run knobs`) and `docs/ui.md`, the UI style guide; the
-scholar as a guest at the inn; the aquarium's live food; the Guild's man leaving silently; the junk collector's tales
-at random; the verify server fix (Windows left node processes behind); and the owner's two bugs (the dive's square
-dice, the title's grey square). The owner's questions from it are in [docs/REVIEW.md](docs/REVIEW.md) and
-[docs/ui.md](docs/ui.md). Beyond them, the open tasks below and the
-ideas under [From our talks](#from-our-talks-not-yet-planned) are the owner's to pick from. Claude's guesses are on
-[docs/REVIEW.md](docs/REVIEW.md).
+**Where things stand:** Phases 1 to 7, 10, 12 and 13 are done, with the testers' fixes (T.1–T.4). Phase 14, minigames
+from events, has its first three tasks done: fish-swim, the helped fish coming back, and the water devil with
+fish-bombs (14.1–14.3, D206–D209). Open next: the rest of the town, supplies, companions, 3D figures and the peoples'
+differences (8.3, 8.8, 8.9, 8.14, 8.15), the dice's feel and the installable game (9.5, 9.6), the folklore events and
+balance by simulation (11.10, 11.15), the open question Q-40, and the creative track (`CR-n`). What is finished,
+task by task and with what was measured, is in [docs/history.md](docs/history.md).
+
+**The owner's questions** are in four places: [docs/REVIEW.md](docs/REVIEW.md) (Claude's guesses, for the owner to
+check), [docs/ui.md](docs/ui.md) (a finding on the UI's style), [docs/dialogue.md](docs/dialogue.md) (where dialogue
+should live, 8.16) and [docs/tech-stack.md](docs/tech-stack.md) (whether the stack keeps up, 8.24). Beyond them, the
+open tasks below and the ideas under [From our talks](#from-our-talks-not-yet-planned) are the owner's to pick from.
 
 ## Where things are
 
@@ -58,7 +35,7 @@ ideas under [From our talks](#from-our-talks-not-yet-planned) are the owner's to
 | `R1.1`… `§C.1`… | Vision, requirements, catalogues | [docs/spec.md](docs/spec.md) |
 | `PORTING-NOTES §n` | What carries over from the prototype, and its lessons | [docs/PORTING-NOTES.md](docs/PORTING-NOTES.md) |
 | `0.1`…, `T.n` | Finished phases and tasks, task by task | [docs/history.md](docs/history.md) |
-| `Q-n`, `8.x`–`13.x` | Open questions, development still to do | here |
+| `Q-n`, `8.x`, `9.x`, `11.x`, `14.x` | Open questions, development still to do | here |
 | `CR-n` | Creative work: art, writing, sound | here, [Creative work](#creative-work) |
 | | The owner's loose ideas: events, people, the story | [docs/ideas.md](docs/ideas.md), [docs/ideas/items.md](docs/ideas/items.md) |
 | | Questions about the town, many still open | [docs/town-questions.md](docs/town-questions.md) |
@@ -89,12 +66,24 @@ Building the requirements and the owner's ideas. Anything the creative track has
 **Done, in [docs/history.md](docs/history.md):** Phase 1, the feel trial; Phase 2, the engine core and the port;
 Phase 3, the core loop, playable on GitHub Pages; Phase 4, the art pipeline and the living scene; Phase 5, items
 and inventory; Phase 6, classes, levels, abilities and knowledge; Phase 7, events; Phase 10, the night, the town and
-the stew; Phase 12, the map, the sun and the moon, the sky and its clouds; Phase 13, the owner's answers on REVIEW.md; Phase 14's first minigame (14.1); the testers' fixes, T.1–T.4. The done tasks of the phases below are there too.
+the stew; Phase 12, the map, the sun and the moon, the sky and its clouds; Phase 13, the owner's answers on REVIEW.md; Phase 14's first three minigames (14.1–14.3); the testers' fixes, T.1–T.4. The done tasks of the phases below are there too.
 
 ## Phase 8: World and town
 
 Done: 8.2, 8.4–8.7, 8.13 (faces and names from parts, D187, D188); and **8.1**, the spots learned and travelled to (D101, D109), with the owner's map (D161) in place
-of the planned placeholder shapes; the town, the inn, barter, the stew and the Alchemist came with Phase 10 (D123).
+of the planned placeholder shapes; the town, the inn, barter, the stew and the Alchemist came with Phase 10 (D123). The rest, each in history.md:
+
+- [x] **8.12** The junk collector, a meter event at three spots with `needs: no-timer` and a rolled wait; her tales at random, and she only asks for junk when there is none (D200, D204).
+- [x] **8.16** Dialogue apart from events, a finding: [docs/dialogue.md](docs/dialogue.md), with the owner's questions at its end.
+- [x] **8.17** The engine the bird, the prisoner and the bog needed: `roll:`, timers, `lose:` by share and rarity, loot tables, places that come and go, gear that rolls (D192, D193).
+- [x] **8.18** The mechanical bird, the escaped prisoner and the body in the bog, with the elven cogwheel and ten pieces of goblin gear, all placeholders (D193).
+- [x] **8.19** Hotspots in a view, the inn drawn inside and the event die (D194, D195).
+- [x] **8.20** The Guild comes calling, and the sewers: a new timer form, hotspots at a fishing spot, a painting of the sewers (D198, D204, D208).
+- [x] **8.21** The owner's answers on 8.19: the inn's stairs, a silent fence, a drawn d6, a hidden place sends the player back where they came from (D196, D204).
+- [x] **8.22** The owner's answers on 8.18 and 8.21: the bird after the first epic fish, orders that count up and are handed in with `tally`, the bog's win by class (D197, D204).
+- [x] **8.23** Chatter, short lines floating over people and class fish (D199).
+- [x] **8.24** Will the tech stack keep up? A finding: [docs/tech-stack.md](docs/tech-stack.md), with the owner's questions at its end.
+- [x] **8.25** Chatter that calls the player, quiet once the speaker is tapped (D201).
 
 - [ ] **8.3** The rest of the town (R11.5, R10.4). Squares and triangles and plain lines until CR-5 and CR-13.
   - [ ] The scrap dealer (a codename, D180), who deals in equipment: unwanted gear traded for something they have,
@@ -102,18 +91,6 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
     they are found and what each recipe makes are questions for the owner before it starts.
   - [ ] The inn's upgrades (R10.4): how they come and what each level changes (town question 13).
   - [ ] Bought knowledge, R4.5's tip at the inn: what it costs and what it reveals (town question 14).
-- [x] **8.12** The junk collector (D180, `docs/ideas.md`): the crazy visitor who comes now and then and takes all
-  the grey items for white stuff, through `trade: junk` (7.9) and `again:` (7.10); the one person who knows the
-  story. A placeholder event until CR-13.
-  *The owner's answers (2026-11-29):*
-  - **Never in town, and no graphics:** she turns up only at the swamp, the reedy shore or the pond, as an event.
-  - **A rare, metered event:** once she has come, she can't come again (isn't back in the pool) until 4d10+10 days
-    have passed.
-  - **Each time the player agrees** (trades), she tells a new tidbit about the lake: a placeholder list of lake
-    lore, one new line each time, under CR-13.
-  *Built 2026-11-30 (D200, history.md): a meter event in the three spots' own lists, her face in the portrait; every
-  way out sets `timer: junk-away 4d10+10 days` and the event needs the new `needs: no-timer`; ten tales in order,
-  counted by `junk-tales`; her trade table gives the white stuff the vendors want.*
 - [ ] **8.8** Raid supply orders in town: 10, 25 or 40 of one fish over several hand-ins, the progress shown,
   consumables and gear as the reward (7.7 and 7.8 are built; town questions 26–29).
 - [ ] **8.9** Companions at the fishing spot: the cat, once it trusts the player (`docs/ideas.md`, town questions
@@ -128,139 +105,6 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
 - [ ] **8.15** The peoples in play (D188): what being a dwarf, a human or an orc changes for the player beyond looks,
   and `{race}` in events (`docs/events.md`), so an event can name the player's people or branch on it. Questions for
   the owner before it starts: which differences (stats, perks, prices, how townsfolk greet them), and how big.
-- [x] **8.16** Dialogue apart from events: an investigation first (the owner, 2026-11-28). The world sim's people
-  (`docs/ideas.md`, "The villagers") talk by mood, needs and personality, and the trading chains are guided by
-  dialogue; putting all that into the event and quest format (D84, `docs/events.md`), clean as it is now, looks
-  badly complicated. Find out what the event system can carry as it is and what it can't, and propose where dialogue
-  should live instead, at least in part. Also in scope: **chatter**, short lines shown above people (and perhaps
-  fish) that show a mood, an intent or a need. A written finding for the owner, no code, before anything is built.
-  *Chatter itself is built as 8.23 (the owner, 2026-11-29); the finding can build on it.* *Written 2026-11-30:
-  [docs/dialogue.md](docs/dialogue.md), with the owner's questions as multiple choice at its end.*
-- [x] **8.17** What the three new events need from the engine (`docs/ideas.md`, "Three events", 2026-11-29). Each
-  addition is new words in `docs/events.md` and `tools/event-text.mjs`:
-  - [x] **Rolls in choices:** a choice rolls a die from the `events` stream, with Luck added through `luckOf`, and
-    goes to one slide or another by the result (the bog's d20 + Luck against 14), D192.
-  - [x] **Timers:** a timer set with a rolled length (`d6 days`, a few casts), and a `needs:` that checks whether it
-    has run out (the bird's return; the guard coming). `again:` only counts from an event's last start.
-  - [x] **Losing a share:** `lose:` half the fish, rounded up, picked at random (the bog).
-  - [x] **Losing by kind:** `lose:` fish by rarity (3 epic fish), as offers' `costs` already can (the bird).
-  - [x] **A reward from a table:** an effect that picks a reward from a `content/tables/` file, apart from `trade:`
-    (the goblin bag).
-  - [x] **Places that come and go in town:** a place shown only while a flag is set (the bird's fence); the caravans
-    and soldiers will want it too.
-  - [x] **Gear that rolls** (D193): an item's `rolled` effects, from a new `gear` stream (save version 29) as the
-    line goes out: dice on any game value for the cast (an extra die on the catch roll, a shifting bonus; the signed
-    `±3`, `±5` and `+5/-5`, D5), and the piece's own d20 every cast, whose faces set off `stun`, `scare`, `snap`,
-    `item`, `buff` (the singed hat) or `meter`. Written in `schemas/item.schema.json`; 8.18 writes the pieces.
-  - [x] **A guard who only comes while the player stays:** the timer's `needs:` together with `needs: spot`, and the
-    timer cleared on leaving the spot.
-- [x] **8.18** The bird, the prisoner and the bog as placeholder events, once 8.17 is in, with the elven cogwheel (a
-  white item, uncommon, at the reedy shore) and six or more placeholder goblin poles and trinkets. The guards'
-  bounty board (`docs/ideas.md`) comes after as a task of its own; the sewers are 8.20. The bird sits on the fence
-  as a hotspot (8.19); its arrival is a short pop-up on the player's next arrival in town ("A mechanical bird sits on
-  the fence, ticking."), with no animation: it is simply there. The prisoner's tie to the penal colony waits for the
-  world sim. Placeholders listed under CR-10. *Built 2026-11-29 (history.md); the bird first came at level 4 (after the first epic fish since 8.22), the
-  bog waits for the town to be open (the flag `town-open`, set by nightfall).*
-- [x] **8.19** Point and click, the event die, and the owner's answers on 8.17 (D194, D195; history.md). *The owner's answers (2026-11-29):*
-  - **Hotspots:** old point-and-click style. Buildings still take the player places; each view (the town street, the
-    inn) can also hold clickable things, which are common: some always drawn (the fence on the street), some shown
-    only while their `needs:` are met (the bird on the fence), each starting its event when tapped. Content-driven,
-    placeholder shapes until CR-5.
-  - **The inn's inside is drawn,** placeholder shapes, with the innkeeper at the bar as a hotspot: tap them to talk.
-  - **The event die:** the player doesn't know a roll is coming. They pick a choice ("Confront them"), a die appears
-    in the pop-up and rolls, and lands gold for a success or red for a failure, with extra flair on a natural 20;
-    then the next slide. The log keeps the die and whether it was enough, never the total (Luck stays hidden).
-  - **`fish epic` means exactly epic,** not "or rarer" (legendary fish are another thing, `docs/ideas.md`).
-  - **A place that hides moves a player standing there** out to the location's first spot. Kept for later (caravans,
-    soldiers), though the fence no longer uses it.
-  - Timers in casts count only at the water; "while here" ends for good on leaving; the `loot` table kind: as built.
-  - **Goblin gear:** a log line only when its d20 sets something off (the swing shows in the roll's breakdown); a
-    scare gives no empty-hook bonus to the event meter; side effects skipped on an early reel-in, as built; stun and
-    the dice names as built; when two pieces go off together, bad beats good, as built.
-  - **A snap** loses the fish and the bait, and the piece's rolling stops while it mends: a debuff **"Rebuilding…"**,
-    "The Goblin Fishing Line is rebuilding" (the piece's name), for **6 casts**, during which that piece's `rolled`
-    effects don't happen.
-- [x] **8.20** The Guild comes calling, and the sewers (`docs/ideas.md`, "The Guild comes calling"), after 8.18. With
-  the Guild's trust (the reeds' pouch: the flag `guild-trust`, set by `the-marked-stone`), a thief stands in the shade outside the inn at night, a hotspot shown only
-  then; "Yes" puts a sack over the player's head and `go:`es to the sewers, a new hidden location reached only this
-  way, with a ladder back up to town. The Guild's quest: 20 Sewer Ratfish (a placeholder fish, common, sewers only),
-  rewarded once with a placeholder Guild item. Ignored, he leaves after a d4 of days and comes back some nights later
-  (Claude picks the wait). The sewers' items lean heavily to the white items townsfolk need. Placeholder art: a
-  rough version of the owner's reference, `docs/design/sewers/reference-sewers.jpg` (2026-11-29), with its layout:
-  a brick wall with pillars across the back, an arched outflow on the left pouring into the water, a dripping pipe,
-  a ladder up the middle under a lamp (the way out, as a hotspot), a cobbled ledge along the wall, and murky brown
-  water filling the lower half, where the line goes. Listed under CR-10 and CR-5.
-  *The owner's answers (2026-11-29):*
-  - **Ignored, he comes back after d6 nights** (on top of the d4 days he waits).
-  - **The sack takes an hour:** the player wakes in the sewers an hour later; the ladder comes up in the town square.
-  - **The Guild item does nothing yet:** a keepsake with a placeholder name, marked placeholder (CR-10).
-  - **After the first trip he comes rarely: at most twice a year** (a year is 112 days), once at a random time in
-    each half (56 days), drawn from the `events` stream, and waits d4 nights each time: "The rat problem has
-    returned." Each return is a fresh order for 20 Sewer Ratfish with no reward; the Guild item comes only the first
-    time. Going down again is the payoff: the sewers are where the white items are.
-  *Built 2026-11-29 (D198, history.md): a new timer form, `timer: <name> next half-year`, for the twice-a-year
-  returns; hotspots at a fishing spot (the ladder, the Guild's man), drawn over the sewers' own placeholder painting,
-  which is under a roof. Each "he comes" and "he's gone" is a short pop-up on arriving at the square; an unfinished
-  order carries over to the next trip.*
-- [x] **8.21** The owner's answers on 8.19 (2026-11-29; D196; history.md):
-  - The innkeeper's first greeting still opens on arrival, as built.
-  - **The inn's inside gets stairs** up to the room as a hotspot, beside the door to the square.
-  - **The fence is silent scenery:** no look of its own; only the bird on it does anything (drop `fence.md`'s look
-    by retiring the event, D44, or keep its id unused).
-  - The event die's timing and the natural 20's flair: fine for now (9.6).
-  - **A drawn d6 for events,** in the style of the desk's d20, borrowed from SuperRollies (`C:\Github\SuperRollies\src\d6.js`,
-    the owner's sibling project); other dice stay a plain square for now.
-  - **"Rebuilding…" stops only the piece's own d20** (its bangs); its signed die and shifting bonus keep working.
-  - **A place that hides boots the player to the previous location** (where they came from), or the town's default
-    spot if there is none, not to the location's first spot; the fence is no longer a place, so the log line names
-    no fence.
-- [x] **8.22** The owner's answers on 8.18 and 8.21 (2026-11-29; D197; history.md):
-  - **The bird first comes after the player's first epic fish** (it "detects a potential customer"), not at level 4,
-    on the next arrival at the square.
-  - **The tally counts up:** "2 of 3 epic fish".
-  - **One hand-in choice that gives everything still wanted,** worded so it can't sound like giving more than the
-    order needs ("Hand over what the bird still wants", or the like), taking only up to what is missing.
-  - **Later orders grow in bigger steps:** 3, then 5, then 8 of each (Claude picks how it goes on after 8, if at all).
-  - **The bog: "Stand your ground" isn't a fight,** and anyone may pick it; winning reads by class: a Fighter scares
-    them off, a Rogue shows them who's boss, a Wizard overwhelms them with intelligence and they run away babbling.
-    The bog waits for the town to open, as built.
-  - The d6's flair on a 6: as built.
-  - **The inn's stairs are always there;** tapped before the room is the player's, they say it isn't theirs yet.
-- [x] **8.23** Chatter (the owner, 2026-11-29; `docs/ideas.md`, "Chatter"): short lines floating above people and
-  class fish in the scene, apart from 8.16's dialogue question. *The owner's answers (2026-11-29):*
-  - **Content:** each speaker has a list of lines, each with optional `needs:` (flags and the rest, as events have);
-    only lines whose needs are met can be picked.
-  - **Speakers first:** the mechanical bird ("CUSTOMER! APPROACH ME!" while an order is open), the Guild's man
-    ("A moment of your time.", and a rat-problem line on his returns), the innkeeper ("I wish I had some dwarven
-    mead."), and the class fish (D114), the line floating above the fish and its aura in the water.
-  - **Lines:** the owner's three, plus two or three marked placeholder lines per speaker gated by existing flags,
-    listed under CR-13.
-  - **Timing:** each speaker has their own once-a-minute clock, started at staggered offsets on arrival so lines
-    rarely overlap (when they do, both show); a line stays about 6 seconds (the owner guessed 5–6).
-  - **Look:** floating text, no box, one pale colour for every speaker with a dark outline so it reads over the
-    scene; whole pixels. Not written to the log.
-  - Which line is picked is cosmetic: the `scenery` stream, not `events` (D4).
-  *Built 2026-11-29 (D199, history.md): one file per speaker in `content/chatter/`, named by a hotspot's or a class
-  fish's `chatter`; the lines are page elements over the scene, in the dice's ivory with a dark outline.*
-- [x] **8.25** Chatter that calls the player (the owner, 2026-11-30), after 8.23 (D199). Some chatter is a
-  notification: a person calling the player over. Tapping that person quiets the call; the rest of chatter is life
-  going on around the player. *The owner's answers (2026-11-30):*
-  - **Which lines:** the calls to come over, marked per line in `content/chatter/`: the bird's CUSTOMER, DELIVERY and
-    VALUED CUSTOMER, and the Guild's man's "A moment of your time." and "The rat problem has returned." Everything
-    else (ORDER IN PROGRESS, the sewer lines, the innkeeper, the class fish) is life.
-  - **Quiet until they want something new:** a tap on the speaker silences their call until the request changes
-    (the bird's next order, or its bag ready to collect; the Guild's man's next visit); then the call comes back.
-  - **Life goes on:** only the call stops; the speaker's other lines carry on.
-  - **Same look, always picked first:** a call has the same pale text and the same minute clock, but while one is
-    active and not quieted, it is the line that speaker says.
-  *Built 2026-11-30 (history.md): `"call": true` on those five lines; the request is the met calls and what their
-  needs read, so the Guild's man's calls also need `timer guild-wait`; the quiet is kept in the save (D201).*
-- [x] **8.24** Will the tech stack keep up? (the owner, 2026-11-29). An investigation, a written finding, no code:
-  taking `docs/ideas.md` into account (the world sim, dialogue, the town and its people, many more events and
-  items), will PixiJS for the scene, plain DOM for the UI, no framework and no build step to run it keep up? Where it
-  holds, where it strains (`src/main.js`'s size, the save's size, the content's count and load, the sim's cost,
-  test and verify times), measured where possible, with options ranked for the owner to choose from. *Written
-  2026-11-30: [docs/tech-stack.md](docs/tech-stack.md), with the owner's questions at its end.*
 
 ## Phase 9: Balance and finish
 
@@ -294,68 +138,9 @@ fish-swim is. A new one: its name in `MINIGAMES`, what it rolls in `rollMinigame
 
 Done: 14.1, the fish that can't swim, `play:` and `catch:` (D206); 14.2, the helped fish comes back, `pool:`,
 `trigger: catch` and `release:` (D207); 14.3, the water devil, `play: fish-bombs` drawn over the spot, and
-`lose: 1d6 fish` (D209), with its testbed on the art sheet.
+`lose: 1d6 fish` (D209), with its testbed on the art sheet. The numbers are the `@knob` object `FISH_BOMBS` in
+`src/engine/minigames.js`; the event and the item are placeholders (CR-10, CR-21).
 
-- [x] **14.3** The water devil: **fish-bombs**, a minigame **drawn on the scene** (the spot's painting still showing).
-  The owner made it first as a stand-alone page with Claude desktop (a canvas game, "Bomb Toss", 800×560); this is
-  that spec converted. *The owner's answers (2026-12-04)* are folded in; where the spec and these differ, these win.
-  - **The game.** A blue water devil (a placeholder in code: a blue square with horns, CR-21) stands on the water
-    **halfway between the bottom edge and the spot's horizon**, at a rolled x in the play area. He lobs **exploding
-    fish** at the player, who is the bottom edge. Each side has **3 hearts: the devil's at the top of the scene, the
-    player's at the bottom.** Whoever reaches 0 first loses. Clicking or tapping a fish throws it back.
-  - **Depth (R7.3: never scaled).** A fish swaps between **5 sizes drawn in code** (a dark blob fish with a sparking
-    fuse, CR-21) as it comes closer, and **each size is a toss-back band on a d20**: smallest, above the devil's line,
-    can't be thrown back; then, in four equal bands from the devil's line down to the bottom, **20 (5%), 19+ (10%),
-    18+ (15%), 17+ (20%)**. A fish thrown back shrinks again as it flies away.
-  - **The toss-back roll** is a plain d20, no stats, **shown**: "19+" floats up, then the number and "Hit!" or
-    "Missed". It follows the **show dice setting** (D99): with dice on, a small d20 rolls over the scene; with them
-    off, only the text. The owner may drop the die if it's too noisy. The roll is decided at the click.
-    - **Hit:** the fish arcs back (0.75–1.0 s, its own gravity) to the devil, explodes, the devil loses a heart and
-      flashes white.
-    - **Miss:** it arcs to a point to the devil's left or right and above him, and bursts harmlessly in the air a
-      moment later.
-    - A fish on its way back can't be clicked and never costs the player a heart.
-  - **Randomness (D4, D53).** Pure dice, never `Math.random`: `rollMinigame` rolls a **seed** from the `minigames`
-    stream when the choice is taken, and the page draws everything from it in order (landing points, arcs, the devil's
-    moves, red fish, the toss-back d20s). A reload mid-game is a loss, as for fish-swim (D206), so nothing can be
-    rerolled. The physics are plain functions of the time gone by (D7), so the tests can play a run.
-  - **The devil's throws** ramp with the time played `t` (seconds, pauses not counted), as the spec: gravity
-    `520 + min(380, 5t)`, a throw every `max(0.75, 2.1 − 0.025t) × 0.8–1.2` s, at most `min(4, 1 + floor(t/18))` fish
-    in the air. A throw starts at the devil, rises 70…(a spec margin) above him and falls to a rolled x.
-  - **Red fish:** a counter, 1 or 2 (even odds), drawn on it. None before 6 s, then a chance of
-    `min(0.40, 0.12 + 0.006t)`. A click takes 1 off and bumps it upwards on a new arc with a sideways push; after a bump
-    it ignores clicks for 0.12 s, so a double click counts once. At 0 it's a plain fish ("Armed!") and can be thrown back.
-  - **Forgiving clicks:** a click hits a fish within its radius + a margin of the fish **or of where it was over the
-    last ~100 ms**; of several, the closest. A gold ring on a hit, a faint ring where a miss landed.
-  - **Walls: the visible scene's edges** (the owner's pick), not the play area's: on a wide screen the scene is wider
-    (D93), so the game plays a little differently by device. A fish coming in bounces (sideways speed reversed, ×0.8, a
-    splash); one going back doesn't.
-  - **The ground:** a fish reaching the bottom **fizzles for 0.15 s**, still clickable at the full 17+; otherwise it
-    explodes, the scene shakes, and the player loses a heart.
-  - **A heart lost, either side:** every fish in the air bursts, and a pause of ~1.3 s: the devil fades out, moves at
-    least the spec's 160 (scaled) from where he was, and fades in. Input is ignored through the pause and once it's
-    over.
-  - **Start and end as fish-swim:** a hint ("Tap a fish to throw it back", a placeholder), nothing thrown until the
-    first tap, the event's win or loss slide straight after. No rules card, no Play again.
-  - **Tuning.** All numbers in one `@knob` object in `src/engine/minigames.js`. The spec's distances are scaled by
-    the play area's height over the spec's (256/560); its times kept. The devil-to-bottom drop is shorter here than in
-    the spec, so the feel will differ: **a testbed on the art sheet** (a playable section with sliders for gravity,
-    the throw rate, fish in the air, the click margin and so on) for the owner to tune by hand, then the numbers go
-    back into the knob object.
-  - **The event**, a placeholder (`placeholder: true`): a meter event at the lake's **open water**. The devil wins
-    or loses through a choice's `play: fish-bombs else …`.
-    - **Win:** the devil dies, tasting his own medicine. The player gets **[Arcana of Fish Explosions]**, a new item of
-      common (white) rarity, later one of the ingredients the scrap dealer turns into a trinket (not built now; a line
-      under "From our talks"). He never comes back.
-    - **Lose:** the devil takes **1d6 of the player's fish** to turn into fish bombs (a new rolled count,
-      `lose: 1d6 fish`, from the choice's `events` stream), and **comes back for revenge up to two more times**: after
-      a **rolled wait** (a timer, as the junk collector's, a placeholder 1d6 + 2 days) he is back in the open water's
-      meter draw, not guaranteed to be the next event. Each return is the game again; a win at any of them is the win
-      above. Lost three times, he is gone for good.
-  - **New words** in `docs/events.md`: `play: fish-bombs`, and the rolled count on `lose:` fish.
-  - Placeholders under CR-21 (the devil, the fish in 5 sizes, the red fish, the hearts, the hint, the effects) and
-    CR-n writing for the event; guesses in REVIEW.md (the game's name `fish-bombs`, the return wait, the scaled
-    numbers, the hint's words).
 
 ## From our talks, not yet planned
 
@@ -440,7 +225,10 @@ the owner or a place in a phase.
   The devil's place is the painting's horizon halfway to the bottom: on the open water and the reedy shore that is
   row 183; at the pond, the swamp and the sewers it has not been looked at. A choice with `play:` and `go:` together has never been written: the move happens when
   the choice is taken, and the arrival once the game is over. The helped pumpkinseed (14.2) starts its event only
-  when caught on the line: grabbed in the Fighter's dive it goes in the bucket with no word.
+  when caught on the line: grabbed in the Fighter's dive it goes in the bucket with no word, and a predator in the
+  pool may eat it (D203) before it is ever caught. An event's `catch:` roll counts the player's one-attempt buffs
+  (Battle Focus and the like, through `valuesFor`) without spending them, so the next cast has them too (the code
+  review of 2026-12-06, not changed).
 - **The dive's grey die (D208)** is checked by counting the grey die's colours anywhere in the screenshot, not on the
   die itself; the player's die greying (a strike lost) has only been seen in node, as `diveRollWon`'s tests.
 - **Never seen in a browser:** a fight manoeuvre's splash and its text over the bobber (no check reaches one, and
@@ -456,9 +244,8 @@ the owner or a place in a phase.
   sticky face over a scrolled parts list has only been seen in headless Chromium. The scrap dealer has a face but
   no event to show it in yet (8.3); the junk collector's shows in her pop-up (8.12). The player's people changes nothing in play
   until 8.15.
-- **The junk collector (8.12)** offers her trade whether or not the bags hold any junk (no event word asks for "any
-  junk"): with none, nothing goes, nothing comes, and she tells her next tale all the same. Her coming from the
-  meter at the three spots has been tested in node only; the browser check starts her from the bench.
+- **The junk collector (8.12):** her coming from the meter at the three spots has been tested in node only; the
+  browser check starts her from the bench.
 - **Uncredited icons:** the fish and item icons drawn from Commons photos (D97, D98) aren't in `assets/CREDITS.md`;
   their sources are only in the local, untracked `docs/design/refs/credits.csv`. Many are CC BY or CC BY-SA, so
   they want listing before the game is shared more widely.
@@ -621,7 +408,7 @@ placeholder, it's added here.
   `guild-man-back`, `guild-offer`, `guild-rats`, `sewer-ladder`), the night's line kept out of the sewers (`nightfall`), the Sewer ratfish (name, taste line, numbers), the Guild token (name, flavour), and the
   sewers' names (`the City's sewers`, `the outflow`).* *From 14.3: the water devil's event (`water-devil`), all of
   it, his first words and his return's, the win (he tastes his own medicine) and the loss, and the Arcana of Fish
-  Explosions' flavour.*
+  Explosions' flavour.* *From 14.1 and 14.2: the fish that can't swim's events (`fish-cant-swim` and `swimmer-caught`), all their text, the pumpkinseed's words and the helped fish's later plea; and the hint "Tap to swim" (`minigame.fish-swim.hint` in `src/strings.js`, `PLACEHOLDER_UI`).*
 - [ ] **CR-12** Names: the spots (placeholder names since D101), the "Greedy" and "Bent" marks on fish (D106), and the
   perks' names and texts (all Claude's). *From Phase 11: the Conservationist's and Look
   Underwater's descriptions, the Queasy debuff, the fight styles' journal and manoeuvre lines

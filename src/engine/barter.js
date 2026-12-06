@@ -74,7 +74,8 @@ export function costStatus(state, cost) {
  * @param {string} offerId
  */
 export function canTrade(state, vendorId, offerId) {
-  if (vendorStatus(state, vendorId) !== 'open') return false;
+  // Not under an open event, which may yet take fish (D210).
+  if (vendorStatus(state, vendorId) !== 'open' || state.event) return false;
   // Only where the vendor is (R18).
   const vendor = content.vendors?.[vendorId];
   if (vendor?.location && (state.location !== vendor.location || (vendor.spot && state.spot !== vendor.spot))) return false;
@@ -178,8 +179,9 @@ function fromBucket(state, index, options) {
  * @returns {{ state: GameState, events: GameEvent[] }}
  */
 export function letGo(state, index) {
-  // In town there's no water to let it go into (R21.1).
-  if (content.locations[state.location]?.town) return { state, events: [] };
+  // In town there's no water to let it go into (R21.1); nor out from under an
+  // open event, which may yet take fish (`lose:`, D210).
+  if (content.locations[state.location]?.town || state.event) return { state, events: [] };
   const next = structuredClone(state);
   // One never let go first, so it counts for the Conservationist while the slot has one (D208).
   const fish = fromBucket(next, index, { unmarked: true });
@@ -251,7 +253,7 @@ export function tasteFactor(species) {
  * @returns {{ state: GameState, events: GameEvent[] }}
  */
 export function eatFish(state, index) {
-  if (!hasPerk(state, 'sushi-enjoyer') || !state.bucket[index]) return { state, events: [] };
+  if (!hasPerk(state, 'sushi-enjoyer') || !state.bucket[index] || state.event) return { state, events: [] };
   const next = structuredClone(state);
   const fish = /** @type {FishInstance} */ (fromBucket(next, index));
   const rules = content.rules.stew;
@@ -286,7 +288,7 @@ export function eatFish(state, index) {
  * @returns {{ state: GameState, events: GameEvent[] }}
  */
 export function addToStew(state, index) {
-  if (!atStew(state) || !state.bucket[index]) return { state, events: [] };
+  if (!atStew(state) || !state.bucket[index] || state.event) return { state, events: [] };
   const next = structuredClone(state);
   const fish = /** @type {FishInstance} */ (fromBucket(next, index));
   next.stewPot = [...(next.stewPot ?? []), fish];
@@ -348,7 +350,7 @@ export function bowlOf(pot) {
  * @returns {{ state: GameState, events: GameEvent[] }}
  */
 export function eatStew(state) {
-  if (!atStew(state) || !state.stewPot?.length) return { state, events: [] };
+  if (!atStew(state) || !state.stewPot?.length || state.event) return { state, events: [] };
   const next = structuredClone(state);
   const bowl = bowlOf(next.stewPot);
   const rules = content.rules.stew;
@@ -468,7 +470,7 @@ export function tankFood(state) {
  * @returns {{ state: GameState, events: GameEvent[] }}
  */
 export function feedTank(state) {
-  if (!atAquarium(state)) return { state, events: [] };
+  if (!atAquarium(state) || state.event) return { state, events: [] };
   const food = tankFood(state);
   if (!food) return { state, events: [{ type: 'tank-hungry' }] };
   const next = structuredClone(state);
@@ -499,7 +501,7 @@ export function atAquarium(state) {
  * @returns {{ state: GameState, events: GameEvent[] }}
  */
 export function toAquarium(state, index) {
-  if (!atAquarium(state) || !state.bucket[index] || (state.aquarium ?? []).length >= content.rules.stew.aquarium) return { state, events: [] };
+  if (!atAquarium(state) || !state.bucket[index] || state.event || (state.aquarium ?? []).length >= content.rules.stew.aquarium) return { state, events: [] };
   const next = structuredClone(state);
   const fish = /** @type {FishInstance} */ (fromBucket(next, index));
   next.aquarium = [...(next.aquarium ?? []), fish];

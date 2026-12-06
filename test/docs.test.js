@@ -88,7 +88,8 @@ test('the docs that describe the present name files that exist', () => {
 
 test('no code or content keeps its reasons on docs/REVIEW.md (D182)', () => {
   const bad = sweep(
-    FILES.filter((f) => !f.endsWith('.md') && f !== 'test/docs.test.js'),
+    // Docs and the root's .md files may talk about REVIEW.md; events under content/ are content.
+    FILES.filter((f) => (!f.endsWith('.md') || f.startsWith('content/')) && f !== 'test/docs.test.js'),
     (line, at) => (/REVIEW\.md/.test(line) ? [at] : []),
   );
   assert.deepEqual(bad, [], 'REVIEW.md empties as items settle: put the reason beside the number or in docs/sources.md');

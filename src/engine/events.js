@@ -14,7 +14,7 @@
 //   tap     a hotspot in a view that names it being tapped (8.19, D194;
 //           src/engine/hotspots.js)
 //   catch   catching a fish that names the event: one an event's `pool:` put in
-//           the pool (14.2); the open event keeps the fish, for `release: fish`
+//           the pool (14.2, D207); the open event keeps the fish, for `release: fish`
 //
 // The Guild's man leaves the shade unseen (D204, D208): no event, the engine
 // clears his wait itself once it runs out (`guildManLeaves`), checked on
@@ -50,8 +50,8 @@
 //   `travel` does (D152).
 //  A choice's `roll:` changes where it goes (D192): the slide after `else` is reached only through
 //   it, so code that follows a choice's arrow alone (`choice.to`) misses it; `choose` and the
-//   content check's `reached` look at both. `catch:` and `play:` (14.1) fork the same way.
-//  A choice's `play:` (14.1) leaves the event open on its slide with `state.minigame` set: no
+//   content check's `reached` look at both. `catch:` and `play:` (14.1, D206) fork the same way.
+//  A choice's `play:` (14.1, D206) leaves the event open on its slide with `state.minigame` set: no
 //   slide shows (`openSlide` is null) until `finishMinigame` goes on, and no cast goes out.
 
 import { content } from '../generated/content.js';
@@ -136,7 +136,7 @@ export function meets(state, need) {
     case 'time':
       return clock(state.time).partOfDay === need.part;
     case 'caught':
-      // Of a rarity (8.22): the book's count of fish of exactly that rarity.
+      // Of a rarity (8.22, D197): the book's count of fish of exactly that rarity.
       if (need.rarity) return (state.book.rarities?.[need.rarity] ?? 0) >= need.count;
       return (state.book.fish[/** @type {string} */ (need.fish)]?.caught ?? 0) >= need.count;
     case 'weather': {
@@ -144,7 +144,7 @@ export function meets(state, need) {
       return (need.min === null || now >= need.min) && (need.max === null || now <= need.max);
     }
     case 'count': {
-      // Against another counter (8.22): how far the one is above the other.
+      // Against another counter (8.22, D197): how far the one is above the other.
       const now = counter(state, need.name) - (need.than ? counter(state, need.than) : 0);
       return (need.min === null || now >= need.min) && (need.max === null || now <= need.max);
     }
@@ -289,7 +289,7 @@ export function textNow(state, parts) {
  *   choices: { index: number, text: string[] }[] } | null}
  */
 export function openSlide(state) {
-  // Hidden while a minigame it started is played (14.1).
+  // Hidden while a minigame it started is played (14.1, D206).
   if (!state.event || state.minigame) return null;
   const event = content.events[state.event.id];
   const slide = event?.slides[state.event.slide];
@@ -310,7 +310,7 @@ export function openSlide(state) {
 
 /**
  * Can the player take this choice now? Its needs met, and, if it hands
- * things in by tally (8.22), at least one of its tallies would take
+ * things in by tally (8.22, D197), at least one of its tallies would take
  * something: a hand-in with nothing to hand in isn't offered.
  * @param {GameState} state
  * @param {Choice} choice
@@ -322,7 +322,7 @@ export function choiceOpen(state, choice) {
 }
 
 /**
- * How many a tally would hand in now (8.22): as many as the counter still
+ * How many a tally would hand in now (8.22, D197): as many as the counter still
  * lacks of its target, and as many as there are.
  * @param {GameState} state
  * @param {{ kind: 'item', id: string, tally: import('../../tools/event-text.mjs').Tally }
@@ -460,7 +460,7 @@ export function arrive(state) {
 export const GUILD = { wait: 'guild-wait', call: 'guild-call', trips: 'guild-trips' };
 /**
  * Ignored before the first trip down, the Guild's man is back this die of days
- * after his wait ran out (D198); after it, on a day of the next half of the year. @knob
+ * after his wait ran out (D198, D208); after it, on a day of the next half of the year. @knob
  */
 export const GUILD_BACK_DIE = 'd6';
 
@@ -518,7 +518,7 @@ export function afterCast(state, dice, { found, caught, empty = false, fill = 10
 
   const itemEvent = found ? content.items[found]?.event : null;
   if (itemEvent && canStart(state, itemEvent)) return [...hid, open(state, itemEvent)];
-  // A fish that names an event (14.2): the event keeps it, for `release: fish`.
+  // A fish that names an event (14.2, D207): the event keeps it, for `release: fish`.
   const fishEvent = caught?.event;
   if (fishEvent && content.events[fishEvent]?.trigger === 'catch' && canStart(state, fishEvent)) {
     const started = open(state, fishEvent);
@@ -570,12 +570,12 @@ export function choose(state, index) {
       events.push(roll);
       if (!roll.made) to = effect.else;
     } else if (effect.kind === 'catch') {
-      // A catch roll at once (14.1): the arrow if it's landed, its own slide if it gets away.
+      // A catch roll at once (14.1, D206): the arrow if it's landed, its own slide if it gets away.
       const out = catchRoll(next, effect.species, dice);
       events.push(...out.events);
       if (!out.caught) to = effect.else;
     } else if (effect.kind === 'play') {
-      // A minigame (14.1): what it needs rolled now, from its own stream; the event waits on the result.
+      // A minigame (14.1, D206): what it needs rolled now, from its own stream; the event waits on the result.
       game = { game: effect.game, species: effect.species, ...rollMinigame(effect.game, dice.minigames), win: to, lose: effect.else, moved: false };
     } else events.push(...applyEffect(next, effect, dice));
   }
@@ -604,7 +604,7 @@ function goOn(state, id, to, moved) {
   const hid = leaveHidden(state);
   /** @type {GameEvent[]} */
   const events = [...hid];
-  // The fish a `trigger: catch` event is about stays with it from slide to slide (14.2).
+  // The fish a `trigger: catch` event is about stays with it from slide to slide (14.2, D207).
   state.event = to === 'end' ? null : { ...state.event, id, slide: to };
   if (!state.event) {
     events.push({ type: 'event-ended', event: id });
@@ -616,7 +616,7 @@ function goOn(state, id, to, moved) {
 }
 
 /**
- * A minigame is over (14.1): the event goes on to the choice's arrow on a
+ * A minigame is over (14.1, D206): the event goes on to the choice's arrow on a
  * win, or the slide after its `else` on a loss. A reload mid-game is a loss
  * (the page calls this with `won` false).
  * @param {GameState} state
@@ -635,7 +635,7 @@ export function finishMinigame(state, won) {
 }
 
 /**
- * An event's catch roll (14.1): a fish of the species, rolled as one on the
+ * An event's catch roll (14.1, D206): a fish of the species, rolled as one on the
  * line would be, and the player's d20 and Fishing Skill against its d20 and
  * difficulty; a natural 20 lands it unless the fish's own d20 is a 20 too
  * (D96), as in the dive. Caught, it goes in the bucket (a full bucket holds
@@ -702,7 +702,7 @@ function applyEffect(state, effect, dice) {
         state.found[effect.id] = (state.found[effect.id] ?? 0) + effect.add;
         return [{ type: 'event-gained', item: effect.id, count: effect.add }];
       }
-      // A tally (8.22): only what the counter still lacks, counted into it.
+      // A tally (8.22, D197): only what the counter still lacks, counted into it.
       const lost = takeFromBags(state, effect.id, effect.tally ? tallyTakes(state, /** @type {any} */ (effect)) : -effect.add);
       if (effect.tally) state.flags[effect.tally.name] = counter(state, effect.tally.name) + lost;
       return lost > 0 ? [{ type: 'event-lost', item: effect.id, count: lost }] : [];
@@ -736,7 +736,7 @@ function applyEffect(state, effect, dice) {
       return [];
     case 'fish': {
       if (effect.tally) {
-        // A tally (8.22): only what the counter still lacks, counted into it.
+        // A tally (8.22, D197): only what the counter still lacks, counted into it.
         const taken = takeFish(state, { ...effect, count: tallyTakes(state, /** @type {any} */ (effect)) }, dice.events);
         state.flags[effect.tally.name] = counter(state, effect.tally.name) + taken.reduce((n, t) => n + t.count, 0);
         return taken.map(({ fish, count }) => ({ type: 'event-lost-fish', fish, count }));
@@ -776,11 +776,11 @@ function applyEffect(state, effect, dice) {
       return [];
     }
     case 'pool': {
-      // A fish of the species joins the pool here, met, as one let go (14.2): the biggest it grows, if it says
+      // A fish of the species joins the pool here, met, as one let go (14.2, D207): the biggest it grows, if it says
       // so; naming an event its catch starts. From the `events` stream: no draw from the pool's own (D53).
-      const values = valuesFor(state).flat;
+      // As the pool's own fish, none of the player's values (D153, D210): the cast that hooks it adds them.
       const top = sizeBands().length - 1;
-      const fish = rollFish(effect.species, { fishSizeBand: values.fishSizeBand, fishDifficulty: values.fishDifficulty, fishXp: values.fishXp }, dice.events, {
+      const fish = rollFish(effect.species, { fishSizeBand: 0, fishDifficulty: 0, fishXp: 0 }, dice.events, {
         ...(effect.biggest ? { minBand: top } : {}),
         condition: dice.condition,
       });
@@ -788,7 +788,7 @@ function applyEffect(state, effect, dice) {
       return [];
     }
     case 'release': {
-      // The fish this event is about, back to the water for good (14.2): out of the bucket, or the one waiting
+      // The fish this event is about, back to the water for good (14.2, D207): out of the bucket, or the one waiting
       // for room in it; not into the pool.
       const fish = state.event?.fish;
       if (!fish) return [];

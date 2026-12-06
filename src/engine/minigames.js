@@ -1,5 +1,5 @@
 // @ts-check
-// Minigames (14.1): small games an event switches to, the player not knowing
+// Minigames (14.1, D206; D209 for fish-bombs): small games an event switches to, the player not knowing
 // one is coming. A choice's `play:` (tools/event-text.mjs) starts one: what is
 // rolled for it is rolled then, from the `minigames` stream, and kept in
 // `state.minigame` (D4, D53); the page plays it in real time and hands the
@@ -8,13 +8,13 @@
 // the model: its own view, everything rolled when it starts, and a reload
 // mid-game ends it, here as a loss.
 //
-// The game itself is pure skill: the dice set where the gaps fall, the player's
-// hands do the rest. Its physics are plain functions of the time gone by, never
-// a clock (D7), so the tests play a whole run in a few lines.
+// Each game's physics are plain functions of the time gone by, never a clock
+// (D7), so the tests play a whole run in a few lines.
 //
 // fish-swim: a fish that can't swim, side on under the water. It sinks; a tap,
 // a click or Space kicks it up. Obstacles come from the right, each with a gap:
-// touch one, or the bottom, and it's lost; through all of them, it's won.
+// touch one, or the bottom, and it's lost; through all of them, it's won. Pure
+// skill: the dice set where the gaps fall, the player's hands do the rest.
 //
 // fish-bombs (14.3, D209): the water devil, drawn on the scene over the spot.
 // He stands on the water and lobs exploding fish at the player, the bottom

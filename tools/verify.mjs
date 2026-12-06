@@ -2202,6 +2202,16 @@ await check('minigames: helping the fish switches to fish-swim, and a fish left 
   await page.waitForSelector('body[data-minigame="waiting"]', { timeout: 2000 });
   if (await page.isVisible('#pane')) await page.click('#paneClose');
   report('minigames: the event gives way to the game, waiting for a tap', !(await page.isVisible('#event')) && (await page.getAttribute('body', 'data-place')) === 'minigame' && (await page.isVisible('#minigameHint')));
+  // Nothing else while it is played, as nothing is beside an event's dialog (D210): the bench's pane closed by
+  // itself, the map's button and the bar's keys do nothing.
+  const paneShut = !(await page.isVisible('#pane'));
+  await page.evaluate(() => document.getElementById('map')?.click());
+  await page.keyboard.press('1');
+  await page.waitForTimeout(200);
+  report(
+    'minigames: nothing else while it is played: no pane, no map, no ability (D210)',
+    paneShut && !(await page.isVisible('#pane')) && (await page.getAttribute('body', 'data-place')) === 'minigame',
+  );
   await page.screenshot({ path: 'dist/verify/minigame-waiting.png' });
   // One tap starts it; then the fish sinks to the bottom.
   await tap();
@@ -2433,8 +2443,11 @@ await check('art sheet: the water devil testbed plays (14.3)', DESKTOP, null, as
   const status = () => page.textContent(`${section} figcaption`);
   report('art sheet: the testbed waits for a tap', ((await status()) ?? '').includes('Tap to start'), (await status()) ?? '');
   await page.click(`${section} canvas`);
-  await page.waitForTimeout(2500);
-  report('art sheet: a tap starts it, and it plays', /\d+\.\d s played/.test((await status()) ?? ''), (await status()) ?? '');
+  // Played on: the clock past a second, waited for rather than slept on, so a run that never moves fails.
+  const played = await page
+    .waitForFunction((sel) => Number(/([\d.]+) s played/.exec(document.querySelector(sel)?.textContent ?? '')?.[1] ?? 0) >= 1, `${section} figcaption`, { timeout: 10000 })
+    .then(() => true, () => false);
+  report('art sheet: a tap starts it, and it plays', played, (await status()) ?? '');
   report('art sheet: its sliders are there', (await page.locator(`${section} input[type="range"]`).count()) > 10);
   await page.locator(section).screenshot({ path: 'dist/verify/art-fish-bombs.png' });
 });

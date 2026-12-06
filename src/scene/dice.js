@@ -397,5 +397,10 @@ export function createDice(addTo, rand) {
   /** The canvas the dice are drawn into, for a page element to show (the event die, 8.19); a new one after setSize. */
   const canvasOf = () => canvas;
 
-  return { roll, update, clear, setSize, canvas: canvasOf };
+  /** Frees its sprite and texture, for a layer made for one throw (the event die). */
+  function destroy() {
+    sprite.destroy();
+    texture.destroy(true);
+  }
+  return { roll, update, clear, setSize, canvas: canvasOf, destroy };
 }

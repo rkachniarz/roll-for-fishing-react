@@ -172,6 +172,55 @@ test('npm run content checks what an event names', async () => {
   }
 });
 
+test('npm run content checks what a minigame, a pooled fish, a face, a counter and a timer name (the code review)', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'rff-events-'));
+  try {
+    await cp(join(root, 'schemas'), join(dir, 'schemas'), { recursive: true });
+    await cp(join(root, 'content'), join(dir, 'content'), { recursive: true });
+    await writeFile(
+      join(dir, 'content/events/broken.md'),
+      [
+        '---', 'id: broken', 'title: Broken', 'face: nobody-at-all', '---', '## a', 'Text.',
+        '- One -> end', '  pool: roach event broken', '  release: fish',
+        '- Two -> end', '  pool: roach event no-such-event',
+        '- Three -> end', '  needs: count cat-trus 5+',
+        '- Four -> end', '  needs: count cat-trust fivee',
+        '- Five -> end', '  needs: no-timer devil-awy',
+        '- Six -> end', '  play: fish-swim no-such-fish else a',
+        '- Seven -> end', '  catch: no-such-fish else a',
+        '- Eight -> end', '  needs: count trades-alchemist 1+',
+        '',
+      ].join('\n'),
+    );
+    const built = await buildContent(dir);
+    const has = (/** @type {string} */ text) => built.errors.some((e) => e.includes(text));
+    assert.ok(has('broken.md: event "broken" needs "trigger: catch"'), 'a pooled fish names a catch event');
+    assert.ok(has('broken.md: no event "no-such-event"'));
+    assert.ok(has('broken.md (a): "release: fish" lets go the fish'), 'release: only in a catch event');
+    assert.ok(has('"face: nobody-at-all", but there is no content/people/nobody-at-all.json'));
+    assert.ok(has('broken.md: nothing sets the counter "cat-trus"'), 'a misspelt counter');
+    assert.ok(has('broken.md: nothing sets the counter "fivee"'), 'a word read as another counter');
+    assert.ok(has('broken.md: nothing sets the timer "devil-awy"'), 'a misspelt timer is never met by no-timer');
+    assert.ok(has('broken.md (a): no fish "no-such-fish"'), 'play: and catch: name a fish');
+    assert.ok(!has('"trades-alchemist"'), 'the engine counts trades itself');
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test("the counters and timers the content check lets the engine write are the engine's own", async () => {
+  const { ENGINE_WRITES } = await import('../tools/content.mjs');
+  const { GUILD } = await import('../src/engine/events.js');
+  const { CONSERVED } = await import('../src/engine/barter.js');
+  assert.deepEqual(ENGINE_WRITES.names, [...Object.values(GUILD), CONSERVED]);
+});
+
+test('a tally counts up to at least 1 (the code review)', () => {
+  const read = (/** @type {string} */ line) => parseEvent(`---\nid: x\ntitle: x\n---\n\n## a\nx\n\n- x -> end\n  ${line}\n`).errors.join(' ');
+  assert.match(read('lose: fish epic tally bird-epic to 0'), /at least 1/);
+  assert.equal(read('lose: fish epic tally bird-epic to 2'), '');
+});
+
 test("the frog's text is in the string table", () => {
   assert.deepEqual(content.events.frog.title, ['event.frog.title']);
   assert.equal(t(content.events.frog.title[0]), 'A froggy encounter');

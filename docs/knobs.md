@@ -277,7 +277,7 @@ the `?dev` bench can change (`src/engine/values.js`), the content itself (fish, 
 
 - `METER_FIRES` = `100`: The meter fires above this (the prototype's number, R10.2).
 - `METER_EMPTY_BONUS` = `1`: Added to the meter when the hook comes up empty (D202).
-- `GUILD_BACK_DIE` = `'d6'`: Ignored before the first trip down, the Guild's man is back this die of days after his wait ran out (D198); after it, on a day of the next half of the year.
+- `GUILD_BACK_DIE` = `'d6'`: Ignored before the first trip down, the Guild's man is back this die of days after his wait ran out (D198, D208); after it, on a day of the next half of the year.
 
 ## Minigames
 

@@ -10,7 +10,7 @@ placeholder: true
 # content/locations/lake.json. "Stand your ground" plays fish-bombs. Won, he is gone for good and the player has the
 # Arcana of Fish Explosions. Lost, he takes a d6 of the player's fish for his bombs and is away d6 + 2 days
 # (devil-away), then back in the open water's draw; lost three times (devil-losses), he is gone for good too. The
-# words, the wait and the reward are placeholders (REVIEW.md, CR-10).
+# words, the wait and the reward are placeholders, listed under CR-10 in DEV_PLAN.md.
 ---
 
 ## start

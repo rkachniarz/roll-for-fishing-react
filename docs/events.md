@@ -63,7 +63,7 @@ event. A `*` works as the bullet too. The lines indented under a choice are its 
 A choice whose requirements aren't met is **hidden**, so give every slide at least one choice without requirements,
 or a player could be stuck (`npm run content` warns about that).
 
-## Requirements: `needs:`
+## Requirements: `needs:` (D195, D197, D200)
 
 | Words | Met when |
 |---|---|
@@ -136,7 +136,7 @@ You stand on the sandy shore. [precipitation 3+: Your clothes are getting wet, b
 They are checked when the slide opens. If a condition shows nothing, the spaces around it are tidied, so
 `Hello. [wind 9+: It howls.] Bye.` reads "Hello. Bye." in calm weather.
 
-## Effects
+## Effects (D197, D207, D209)
 
 | Words | Does |
 |---|---|
@@ -212,7 +212,7 @@ quest piece, an Alchemist's ingredient, a set's piece, is `"category": "stuff"`,
 **A loot table** is a `content/tables/` file of kind `loot`: `rewards` as in a trade's table, each with a
 `weight` and a `count`, but no `min`. `gain: table` picks one by weight; a unique item already found is left out.
 
-## Rolling a die: `roll:`
+## Rolling a die: `roll:` (D192, D195)
 
 A choice can roll a die and go one way or the other by the result (D192):
 
@@ -234,7 +234,7 @@ the choices were, rolls, and lands with its number gold if it was enough or red 
 the next slide opens, and the log tells the roll. A `d20` is the desk's d20, and a `d6` a drawn die with pips in the
 same style (8.21), lit up on a 6; any other die is a plain square with its number for now.
 
-## Minigames: `play:`
+## Minigames: `play:` (D206, D209)
 
 A choice can switch the game to a minigame (14.1, D206), the player not knowing one is coming:
 
@@ -260,7 +260,7 @@ and a reload mid-game counts as a loss. One `play:`, `roll:` or `catch:` per cho
 
 Another minigame is code work (`src/engine/minigames.js` and `src/scene/minigames.js`).
 
-## Catching a fish: `catch:`
+## Catching a fish: `catch:` (D206)
 
 ```
 - Try to catch it -> landed
@@ -273,7 +273,7 @@ a natural 20 lands it unless the fish's own d20 is a 20 too. Landed, it goes in 
 let go) and the choice goes to its arrow; if not, to the slide after `else`. The player's d20 rolls in the pop-up as
 a `roll:` does, and the log tells both dice.
 
-## Timers: `timer:`
+## Timers: `timer:` (D198, D200, D208)
 
 A timer starts now and runs out after a number of casts or game days, fixed or rolled when it starts:
 
@@ -340,7 +340,7 @@ times and a flag for the end. The event needs `no-timer devil-away`, `count devi
 `no-flag devil-gone`; a loss's choice says `add: devil-losses 1` and `timer: devil-away d6+2 days`, a win's
 `set: devil-gone`. Lost a third time, the counter is at 3 and he is out of the draw for good.
 
-## Places that come and go
+## Places that come and go (D196)
 
 A spot in `content/locations/` can have `needs`, in the words above: `"needs": ["flag bird-waiting"]`. While they
 are not met the spot isn't there: not in the town view, not on the map, and nobody can go to it. A timer works too:
@@ -349,7 +349,7 @@ place they walked, travelled or were sent there from), or to the town's first sp
 (where a new game starts, before the town is open), with a line in the log (D196), after the choice or the cast
 that hid it; an event that wants them somewhere else says `go:`.
 
-## Hotspots: things to tap in a view
+## Hotspots: things to tap in a view (D194)
 
 Old point-and-click style (D194): a view can hold things to tap, besides the buildings that take the player places.
 They are written in `content/locations/`: a location's `"hotspots"` are on its street (a town's), and a spot with
@@ -384,7 +384,7 @@ bird on it does anything, 8.21). They are drawn in order, so
 a later one is drawn over an earlier one, and a tap takes the topmost: put what sits on something after it (the bird
 after the fence). On a desktop the pointer is a hand over one that can be tapped.
 
-## Chatter: lines over people's heads
+## Chatter: lines over people's heads (D199, D201)
 
 Short lines that float over a speaker in the scene now and then, apart from events (D199): no pop-up, no choices,
 never in the log. Each speaker's lines are a file in `content/chatter/`, named after its id, and a hotspot (above) or
@@ -426,7 +426,7 @@ bird's `flag bird-back` (its bag is ready) and `count bird-orders 1+` (the next 
 tapped can quiet a call, so a class fish's file has none (`npm run content` refuses them). The quiet is kept in the
 save (`quiet`).
 
-## What starts an event
+## What starts an event (D194, D207)
 
 - **`trigger: meter`** (the default): the event meter. Every cast adds a d4 to it (+1 when the hook comes up empty, D202),
   and above 100, about every 40 casts, it empties and picks an event from the location's `events` list, by weight,

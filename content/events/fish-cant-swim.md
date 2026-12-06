@@ -7,7 +7,7 @@ placeholder: true
 # it" is a catch roll there and then. The reedy shore's draw of the meter, in its own events list in
 # content/locations/lake.json. Helped, it eats its fill and joins the pool here at the biggest a pumpkinseed grows,
 # and catching it later starts swimmer-caught.md (14.2). The species, the reward and how often it comes back are
-# placeholders (REVIEW.md).
+# placeholders, listed under CR-10 in DEV_PLAN.md.
 ---
 
 ## start
