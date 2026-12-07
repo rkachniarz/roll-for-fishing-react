@@ -241,10 +241,12 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 - D216 Ever-Summoning makes Summon Fish last 3 casts _(refined by D217 and D223)_
 - D217 Look Underwater gives Skill against the fish it has shown; it is the Wizard's level-3 active _(refined by D224)_
 - D218 Jump In as first meant; the dive a level-5 upgrade; Overwhelm at level 7 _(refined by D219 and D225)_
+- D219 No XP for a fish caught again after being let go; the sim keeps every catch
 - D221 How 16.3 and 16.4 were built: the fixed total on a d3, fish a point easier with XP one over the difficulty
 - D222 How 16.5 and 16.7 were built: the Rogue's XP for white items, and Fence and Polish on white items
 - D223 How 16.8, 16.9 and 16.10 were built: perks off the old numbers, lighting after a full bucket, Summon Fish for 3 casts
 - D225 How 16.12 was built: Jump In waits in the save for its click; the dive is Deep Dive's
+- D226 How 16.13 was built: no XP for a fish caught again after being let go
 
 ## Life under the surface
 
@@ -969,7 +971,9 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D211 The green sun and the blood moon come into the game
 - D214 The Rogue's perks work on white items; treasure stays rare _(refined by D219 and D222)_
 - D218 Jump In as first meant; the dive a level-5 upgrade; Overwhelm at level 7 _(refined by D219 and D225)_
+- D219 No XP for a fish caught again after being let go; the sim keeps every catch
 - D225 How 16.12 was built: Jump In waits in the save for its click; the dive is Deep Dive's
+- D226 How 16.13 was built: no XP for a fish caught again after being let go
 
 ## Tools, checks and publishing
 

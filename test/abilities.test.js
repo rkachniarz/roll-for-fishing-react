@@ -7,7 +7,7 @@ import { diveRollWon, diveStrike, endDive, landJump } from '../src/engine/dive.j
 import assert from 'node:assert/strict';
 import { content } from '../src/generated/content.js';
 import { newGame } from '../src/engine/state.js';
-import { castLine, chooseFind, poolKey, releaseFish, strikeLine, tick, tickBuffs, travel, useAbility, valuesFor } from '../src/engine/game.js';
+import { castLine, catchFish, chooseFind, poolKey, releaseFish, strikeLine, tick, tickBuffs, travel, useAbility, valuesFor } from '../src/engine/game.js';
 import { abilityStatus, activePerks, cooldownFor } from '../src/engine/abilities.js';
 
 /** @typedef {import('../src/engine/state.js').GameState} GameState */
@@ -633,6 +633,68 @@ test('Jump In with a full bucket: the fish landed waits for the keep-or-release 
 
 /** @param {GameState} s */
 const fishCount = (s) => s.bucket.reduce((n, b) => n + b.count, 0);
+
+// ---------- XP only the first time a fish is caught (16.13, D219, D226) ----------
+
+test('catchFish: a fish let go before gives no XP, though the book counts it; one that got away gives its XP', () => {
+  const s = structuredClone(hero('fish-fighter', { 1: 'jump-in' }));
+  const roach = { species: 'roach', subname: -1, band: 2, size: 20, difficulty: 1, xp: 3, rarity: 'common' };
+  catchFish(s, { ...roach, tries: 0, released: true }, 16);
+  assert.equal(s.character.xp, XP[1], 'no XP');
+  assert.equal(s.book.catches, 1);
+  assert.equal(s.book.fish.roach.caught, 1);
+  assert.equal(s.bucket[0].released, 1, 'still marked in the bucket (D203)');
+  catchFish(s, { ...roach, tries: 2 }, 16);
+  assert.equal(s.character.xp, XP[1] + 3, 'got away, never let go: its XP');
+  assert.equal(s.book.catches, 2);
+});
+
+test('a fish let go and caught again on a cast gives no XP, and the log knows why; its twin gives its own (D226)', () => {
+  for (const twin of [false, true]) {
+    let s = hero('fish-fighter', { 1: 'jump-in' });
+    const roach = { species: 'roach', subname: -1, band: 2, size: 20, difficulty: 1, xp: 3, rarity: 'common', tries: 0, released: true, since: s.time };
+    s = structuredClone(s);
+    s.escaped[poolKey(s)] = [roach];
+    // Certain to bite, from the pool's met fish (only the roach), easy to land.
+    s.buffs.push({ id: 'test', source: 'test', effects: [{ value: 'biteCertain', add: 1 }, { value: 'fromPool', add: 1 }, { value: 'fishingSkill', add: 99 }, { value: 'twinChance', add: twin ? 100 : 0 }] });
+    let done = null;
+    for (let i = 0; i < 20 && !done; i++) {
+      const out = play(s, 100);
+      if (resultOf(out) === 'caught' && out.line.kind === 'fish' && out.line.fish.released) done = out;
+      else s = { ...out.state, missStreak: 0, event: null };
+    }
+    assert.ok(done, 'caught the roach again');
+    const caught = done.events.find((e) => e.type === 'caught');
+    assert.equal(caught?.fish.released, true, 'the log line can say why');
+    assert.equal(done.state.book.catches, s.book.catches + (twin ? 2 : 1), 'the book counts it');
+    const twinEvent = done.events.find((e) => e.type === 'twin');
+    assert.equal(Boolean(twinEvent), twin);
+    if (twinEvent) assert.equal(twinEvent.fish.released, undefined, 'a fish of its own');
+    const levelUps = done.events.filter((e) => e.type === 'level-up').length;
+    assert.equal(levelUps, 0);
+    assert.equal(done.state.character.xp - s.character.xp, twin ? roach.xp : 0);
+  }
+});
+
+test('Jump In lands a fish let go before with no XP; Bend Reality on it gives none either (D226)', () => {
+  const { state: s, escapee } = gotAway({ 1: 'jump-in' });
+  s.escaped[poolKey(s)] = s.escaped[poolKey(s)].map((f) => (f.species === escapee.species && f.size === escapee.size ? { ...f, released: true } : f));
+  const landed = landJump(useAbility(s, 'jump-in').state);
+  assert.equal(landed.events.find((e) => e.type === 'jump-caught')?.fish.released, true);
+  assert.equal(landed.state.character.xp, s.character.xp, 'no XP');
+  assert.equal(landed.state.book.catches, s.book.catches + 1);
+
+  const w = structuredClone(hero('fishing-wizard', { 1: 'summon-fish', 3: 'recall', 5: 'bend-reality' }));
+  const roach = { species: 'roach', subname: -1, band: 1, size: 12, difficulty: 1, xp: 2, rarity: 'common' };
+  w.bucket = [{ fish: roach, count: 1, released: 1 }];
+  w.lit = { 'bend-reality': { fish: { ...roach, released: true } } };
+  const bent = useAbility(w, 'bend-reality');
+  const e = bent.events.find((x) => x.type === 'bent');
+  assert.ok(e && e.fish.band > roach.band, 'it still grows');
+  assert.equal(e.xp, 0);
+  assert.equal(e.again, true, 'the log says why');
+  assert.equal(bent.state.character.xp, w.character.xp);
+});
 
 test('Jump In in the pause after a missed splash: no line goes out again under the dive', () => {
   let s = hero('fish-fighter', { 1: 'jump-in', 5: 'deep-dive' });

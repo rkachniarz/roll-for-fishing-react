@@ -29,6 +29,15 @@ Newest first.
 
 ## Starting stats and the classes: Claude's calls (Phase 16, D213)
 
+- **The log for a fish caught again after being let go** (16.13, D226; placeholders, CR-12): "You caught: Roach (20
+  cm). No XP: you let this one go before.", the XP left out of the line. The dive's and Jump In's catch lines add the
+  same sentence. Reads right?
+- **A twin of a fish let go gives its XP** (16.13, D226): the stew's identical twin is a fish of its own, never let
+  go. Fine?
+- **Bend Reality on a fish let go gives no XP either** (16.13, D226): the fish still grows, and the log says "You
+  bend reality around Roach. It grows to 25 cm. No XP: you let this one go before." Or should growing give the
+  difference?
+
 - **Jump In's target** (16.12, D225; placeholder, CR-22): each piece a trapezoid 15 pixels long and 5 deep, from
   black outside to red inside, 3 pixels clear of the fish; they fly in over 0.48 s, each setting off up to 0.16 s
   after the others, and overshoot by about a seventh of the way before snapping back (`TARGET_*` in

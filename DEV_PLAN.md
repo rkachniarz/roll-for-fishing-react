@@ -264,10 +264,15 @@ number here are in D213; `npm run sim -- stats=S,F,L` replays them. In the order
   *Built (D225): the fish waits in `state.jump` (save version 38) until the click lands it (`landJump`,
   `src/engine/dive.js`), a full bucket asking to keep or let go; a reload lands it. The level-5 passive is
   `deep-dive` (Deep Dive); the target is `src/scene/target.js`, up to 5 of the pool swimming by.*
-- [ ] **16.13 A fish gives XP only the first time it is caught** (D219). A fish let go (`released`, D203) swims back
+- [x] **16.13 A fish gives XP only the first time it is caught** (D219). A fish let go (`released`, D203) swims back
   into the pool and grows when it eats (D212); caught again it gave its full XP, more each time it grew. Now a fish
   that was let go gives no XP when caught again (`catchFish`, `src/engine/game.js`); the book still counts the
   catch. A fish that got away and is caught for the first time still gives its XP. The log says why there was none.
+  *Built (D226): `catchFish` adds no XP for a fish marked `released`, on every path (a cast, the dive, Jump In; an
+  event's catch rolls a new fish); a stew twin of one is a fish of its own and gives its XP; Bend Reality on one
+  gives none for the growth. The log leaves the XP out and says why (`log.caught-again`, `log.caughtWeight-again`,
+  `log.no-xp-released`, `log.bent-again`). The sim never lets a fish go (D219), so it never meets one: its numbers
+  are unchanged by this.*
 - [ ] **16.6 Measure it.** `npm run sim` for every class at its best and worst split, to history.md, against the
   numbers D219 measured with all of Phase 16 stood in (`node tools/sim-stand-in.mjs`, run from a checkout of 81c3211 since 16.1 changed the content it rescales, which reproduces them, to tell a
   bug in the build from a rough stand-in; delete it after; D213 and D214's were taken by a sim farming its pool), and with 16.8's perks; watch Overwhelm (advantage on
@@ -561,7 +566,9 @@ placeholder, it's added here.
   `log.polished`, `log.found-xp`, `log.item-xp`, `find.title`, `value.whiteItemXp` in `PLACEHOLDER_UI`).* *From 16.8
   and 16.10: Magpie Eye's and Ever-Summoning's descriptions.* *From 16.11: Look Underwater's description, which
   now names its bonus.* *From 16.12: Deep Dive's name and description, Ambidextrous Angling's description, and Jump
-  In's log lines (`log.jump-started`, `log.jump-caught`, `log.jump-ended` in `PLACEHOLDER_UI`).* *From Phase 11: the Conservationist's and Look
+  In's log lines (`log.jump-started`, `log.jump-caught`, `log.jump-ended` in `PLACEHOLDER_UI`).* *From 16.13: the log's words for a
+  fish caught again after being let go (`log.caught-again`, `log.caughtWeight-again`, `log.no-xp-released`,
+  `log.bent-again` in `PLACEHOLDER_UI`).* *From Phase 11: the Conservationist's and Look
   Underwater's descriptions, the Queasy debuff, the fight styles' journal and manoeuvre lines
   (`content/rules/fight-styles.json`), and six placeholder taste lines (`docs/placeholders.md` lists them).*
 - [ ] **CR-13** What the town's people say: the inn, the scrap dealer, the junk collector, the Alchemist, the raid

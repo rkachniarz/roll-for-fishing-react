@@ -91,7 +91,7 @@ out; the splash only reveals the result. *(D63)*
 - **R3.5** **The fish's resistance:** the fish's own d20 (with its own advantage or disadvantage) is added to its
   difficulty.
 - **R3.6** A fish that gets away can be met again later, marked as "seen before", and the catch record remembers how many
-  tries it took. A released fish (R8.3) joins the same pool; caught again, it counts as a new catch. *(D59, D60)*
+  tries it took. A released fish (R8.3) joins the same pool; caught again, it counts as a new catch for the book, but gives no XP (R6.2). *(D59, D60, D219)*
   The pool is what lives at the spot: stocked with 2d6+3 fish the first time it is looked at, topped up by the day,
   rolled anew each season and when it runs low; the wizard's Look Underwater shows it. *(D139)* A character with the
   Conservationist perk is paid for letting an endangered fish go: Luck, then XP. *(D140)*
@@ -137,7 +137,7 @@ The game has no end goal; collecting is the long-term pull. *(D23)*
   and +1 Treasure Find, R3.4, R19.1; Treasure Find and Stuff Find stay game values for items and perks). Stats are
   rolled at creation from a fixed total: 2 in the class's own stat and 2 points more, each to one of the three by a
   d3, with unlimited rerolls that change the character's shape, not its power (§C.1, D63, D213, D221). Class names follow the gender where they need to (Rogue Fisherman / Fisherwoman). *(D19, D20)*
-- **R6.2** Fish give XP; the Rogue also gets XP for each white item found, half its level rounded up (D214, D222); treasure and other items give none (every item's `xp` is 0, though an item may still set one). Levels follow the XP curve (§C.1).
+- **R6.2** Fish give XP, each only the first time it is caught: one let go and caught again gives none (D219, D226); the Rogue also gets XP for each white item found, half its level rounded up (D214, D222); treasure and other items give none (every item's `xp` is 0, though an item may still set one). Levels follow the XP curve (§C.1).
 - **R6.3** Levels bring perks (§C.2): level 1 gives the class's first active ability; levels 3 and 5 offer a choice
   between the class's passive and active (the Wizard's level 3 between two actives, Recall and Look Underwater, D217);
   levels 2, 4, 6 and 8 offer a choice of two universal perks; level 7 gives the Fighter a choice of two passives,

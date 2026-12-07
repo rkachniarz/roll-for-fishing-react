@@ -904,8 +904,10 @@ function resolveCast(state, cast) {
         // No room for both: the first waits for the player's choice, and the twin gets away (as in a dive, D59).
         if (next.pendingCatch) events.push({ type: 'twin-escaped', fish });
         else {
-          catchFish(next, fish, cast.bucketSize);
-          events.push({ type: 'twin', fish });
+          // A fish of its own, never let go even if its twin was: it gives its XP (D226).
+          const { released, ...twin } = fish;
+          catchFish(next, twin, cast.bucketSize);
+          events.push({ type: 'twin', fish: twin });
         }
       }
       if (line.carried) {
@@ -1174,8 +1176,10 @@ export function useAbility(state, id, extra = []) {
         if (heavier !== null && heavier > (entry.heaviest?.weight ?? -1)) entry.heaviest = { ...bookRecord(next, bent.size), weight: heavier };
         if (entry.caught === 1) entry.smallest = entry.largest;
       }
-      next.character.xp += bent.xp - before.xp;
-      events.push({ type: 'bent', from: before, fish: bent, xp: bent.xp - before.xp });
+      // A fish caught again after being let go gave no XP, and its growing gives none either (D226).
+      const grew = fish.released ? 0 : bent.xp - before.xp;
+      next.character.xp += grew;
+      events.push({ type: 'bent', from: before, fish: bent, xp: grew, ...(fish.released ? { again: true } : {}) });
       break;
     }
     case 'jump-in': {
@@ -1261,7 +1265,9 @@ export function catchFish(state, fish, bucketSize) {
     if (fish.size > entry.largest.size) entry.largest = record;
     entry.mostTries = Math.max(entry.mostTries, tries ?? 0);
   }
-  state.character.xp += fish.xp;
+  // XP only the first time it is caught (D219, D226): one let go before gives none, though the book counts it.
+  // The log tells the player why, from the fish's `released`.
+  if (!fish.released) state.character.xp += fish.xp;
 }
 
 /**

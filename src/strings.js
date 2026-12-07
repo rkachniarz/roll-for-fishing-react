@@ -114,6 +114,11 @@ const UI_STRINGS = {
   'log.caught': 'You caught: {fish} ({size} cm). +{xp} XP.',
   'log.caughtWeight': 'You caught: {fish} ({size} cm, {weight}). +{xp} XP.',
   'log.seenBefore': "You've seen this one before.",
+  // A fish let go before, caught again: no XP, and why (D219, D226).
+  'log.caught-again': 'You caught: {fish} ({size} cm).',
+  'log.caughtWeight-again': 'You caught: {fish} ({size} cm, {weight}).',
+  'log.no-xp-released': 'No XP: you let this one go before.',
+  'log.bent-again': 'You bend reality around {fish}. It grows to {size} cm.',
   'log.escaped': 'The {fish} got away!',
   'log.missed': 'Too slow: the {fish} got away.',
   'log.missedSomething': 'Too slow: whatever it was is gone.',
@@ -623,6 +628,10 @@ export const PLACEHOLDER_UI = new Set([
   'tip.gear-snap',
   'tip.gear-item',
   'tip.gear-meter',
+  'log.caught-again',
+  'log.caughtWeight-again',
+  'log.no-xp-released',
+  'log.bent-again',
 ]);
 
 const table = { ...strings.en, ...UI_STRINGS };
