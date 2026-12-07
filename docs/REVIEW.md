@@ -69,6 +69,19 @@ Newest first.
   however many casts away, turns out to be a white item worth keeping."; Gut "…there may be something inside."; the
   log's "Under the grime, it is something worth keeping." and "Two things come up: …", and the choice dialog's
   title "Two finds".
+- **Magpie Eye's text** (16.8, D223, placeholder, CR-12): "+1 Loot Find.", as Fish Sense's "+1 Fish Find." Fine?
+- **Battle Focus and Full Force kept their descriptions** (16.8, D223): neither named its cooldown, and the line
+  under them now says "every 13 casts" and "every 10 casts". Enough, or should the texts say more?
+- **A fish waiting in a full bucket** (16.9, D223) lights Gut or Bend Reality only once it is kept, whichever fish
+  was let go to make room; the log then says "Gut is ready!". A fish caught in the dive or an event into a full
+  bucket lights nothing, as with room in it. Fine?
+- **Ever-Summoning's 13 casts** (16.10, D223): the 3 summoned casts, then 10, so 3 certain bites in 13, as D216
+  says; plain Summon Fish's 10 count its own summoned cast (once in 10). Or 10 counting the third (3 in 12, what the
+  stand-in sim measured)?
+- **Ever-Summoning's text** (placeholder, CR-12): "Summon Fish lasts for your next 3 casts, and its cooldown starts
+  after the third." Reads right?
+- **Slow (the witch's spell) doubles only Summon Fish's 10 casts** with Ever-Summoning (16.10, D223), not the 3
+  summoned ones: 23 casts, not 26. Fine?
 
 ## The green sun and the blood moon: Claude's calls (15.1, 15.2, D211)
 

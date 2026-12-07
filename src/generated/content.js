@@ -14074,8 +14074,7 @@ export const content = {
       "name": "perk.battle-focus.name",
       "description": "perk.battle-focus.description",
       "cooldown": {
-        "casts": 10,
-        "minusLevel": true
+        "casts": 13
       }
     },
     "bend-reality": {
@@ -14124,7 +14123,10 @@ export const content = {
       "level": 5,
       "kind": "passive",
       "name": "perk.ever-summoning.name",
-      "description": "perk.ever-summoning.description"
+      "description": "perk.ever-summoning.description",
+      "placeholder": [
+        "description"
+      ]
     },
     "fence": {
       "id": "fence",
@@ -14170,8 +14172,7 @@ export const content = {
       "name": "perk.full-force.name",
       "description": "perk.full-force.description",
       "cooldown": {
-        "casts": 10,
-        "minusLevel": true
+        "casts": 10
       }
     },
     "greedy-fish": {
@@ -14250,9 +14251,12 @@ export const content = {
       "description": "perk.magpie-eye.description",
       "effects": [
         {
-          "value": "treasureFind",
-          "add": 5
+          "value": "lootFind",
+          "add": 1
         }
+      ],
+      "placeholder": [
+        "description"
       ]
     },
     "overwhelm": {
@@ -21769,7 +21773,7 @@ export const strings = {
     "perk.conservationist.name": "Conservationist",
     "perk.conservationist.description": "You can tell an endangered fish when you see one, and letting them go does you good.",
     "perk.ever-summoning.name": "Ever-Summoning",
-    "perk.ever-summoning.description": "Summon Fish works by itself, every other cast.",
+    "perk.ever-summoning.description": "Summon Fish lasts for your next 3 casts, and its cooldown starts after the third.",
     "perk.fence.name": "Fence",
     "perk.fence.description": "When you find a treasure, choose between two treasures; when you find a white item, between two white items. Gut is ready again after 3 casts.",
     "perk.fish-sense.name": "Fish Sense",
@@ -21787,7 +21791,7 @@ export const strings = {
     "perk.look-underwater.name": "Look Underwater",
     "perk.look-underwater.description": "Look under the water at the fish that are there. The first look at a fish shows its shadow, the second its colours, and from the third you know what it is.",
     "perk.magpie-eye.name": "Magpie Eye",
-    "perk.magpie-eye.description": "+5 Treasure Find.",
+    "perk.magpie-eye.description": "+1 Loot Find.",
     "perk.overwhelm.name": "Overwhelm",
     "perk.overwhelm.description": "You fish with advantage, and advantage stacks: every source of it adds a die, and the best one counts.",
     "perk.polish.name": "Polish",
@@ -23165,9 +23169,11 @@ export const placeholderKeys = [
   "perk.aquarium.description",
   "perk.aquarium.name",
   "perk.conservationist.description",
+  "perk.ever-summoning.description",
   "perk.fence.description",
   "perk.gut.description",
   "perk.look-underwater.description",
+  "perk.magpie-eye.description",
   "perk.polish.description",
   "perk.sushi-enjoyer.description",
   "person.alchemist.role",

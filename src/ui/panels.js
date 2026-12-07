@@ -139,9 +139,7 @@ export function playerPane(state, values, onTakePerk = () => {}) {
  */
 function perkCard(id, tag = 'div') {
   const p = content.perks[id];
-  const cooldown = p.cooldown?.casts
-    ? t(p.cooldown.minusLevel ? 'perk.cooldownMinusLevel' : 'perk.cooldown', { casts: p.cooldown.casts })
-    : '';
+  const cooldown = p.cooldown?.casts ? t('perk.cooldown', { casts: p.cooldown.casts }) : '';
   return el(tag, { className: `perk perk-${p.kind}` }, [
     el('span', { className: 'perk-name', textContent: t(p.name) }),
     el('span', { className: 'perk-kind', textContent: [t(`perk.${p.kind}`), cooldown].filter(Boolean).join(' · ') }),

@@ -612,7 +612,7 @@ await check('action bar: on the scene, a next-cast ability and its cooldown', PH
   await page.waitForSelector('body:not([data-dice])', { timeout: 3000 });
   const detail = (await page.textContent('#log .roll')) ?? '';
   const left = (await page.textContent('[data-ability="battle-focus"] .action-cd')) ?? '';
-  report('action bar: after an attempt, the cooldown shows the casts left', left === '6', left);
+  report('action bar: after an attempt, the cooldown shows the casts left', left === '12', left);
   report('action bar: the buff did its job', /Battle Focus/.test(detail) || !/d20/.test(detail), detail);
 });
 

@@ -18,7 +18,7 @@ new one.
 **Where things stand:** Phases 1 to 7, 10, 12 and 13 are done, with the testers' fixes (T.1–T.4). Phase 14, minigames
 from events, has its first three tasks done: fish-swim, the helped fish coming back, and the water devil with
 fish-bombs (14.1–14.3, D206–D209). Phase 15, the green sun and the blood moon, is in (D211, D212). Phase 16,
-starting stats and the three classes, is planned from the owner's first pass at the numbers (D213–D219), 16.1–16.5 and 16.7 built (D220–D222). Open next: the rest of the town, supplies, companions, 3D figures and the peoples'
+starting stats and the three classes, is planned from the owner's first pass at the numbers (D213–D219), 16.1–16.5 and 16.7–16.10 built (D220–D223). Open next: the rest of the town, supplies, companions, 3D figures and the peoples'
 differences (8.3, 8.8, 8.9, 8.14, 8.15), the dice's feel and the installable game (9.5, 9.6), the folklore events and
 balance by simulation (11.10, 11.15), the open question Q-40, and the creative track (`CR-n`). What is finished,
 task by task and with what was measured, is in [docs/history.md](docs/history.md).
@@ -214,22 +214,26 @@ number here are in D213; `npm run sim -- stats=S,F,L` replays them. In the order
   "junk or treasure", changes. The three descriptions are rewritten (CR-12); the event names and `polished` follow.
   *Built (D222): `pickTwo` draws Fence's second from the first's table; the values are `findChoice` and
   `junkToWhite`, the state's `pendingFind` (save version 37), `chooseFind`; `polished` keeps its name.*
-- [ ] **16.8 Perks from the old numbers** (D215). **Magpie Eye** becomes **+1 Loot Find** (it was +5 Treasure
+- [x] **16.8 Perks from the old numbers** (D215). **Magpie Eye** becomes **+1 Loot Find** (it was +5 Treasure
   Find, which doubled the treasure chance a pick, and is repeatable). **Fish Sense** becomes +1 Fish Find with 16.1,
   the same odds as now. **Battle Focus** keeps +level to Skill, on a **fixed 13-cast cooldown**; **Full Force** on a
   **fixed 10** (both were 10 − level, so from level 9 Battle Focus was a permanent +9 Skill). Nothing else uses
   `minusLevel`: it goes, with its string (`perk.cooldownMinusLevel`) and its schema field. The texts change with
-  the numbers (CR-12).
-- [ ] **16.9 Gut and Bend Reality after a full bucket** (D215). A fish caught with the bucket full waits for the
+  the numbers (CR-12). *Built (D223): Magpie Eye adds `lootFind`; the two Fighter actives' descriptions never named
+  a number, so only Magpie Eye's text changed.*
+- [x] **16.9 Gut and Bend Reality after a full bucket** (D215). A fish caught with the bucket full waits for the
   keep-or-release choice, and an ability it lights (`light` in `src/engine/game.js`, `LIGHTS`) is dropped because
   the choice is waiting. It lights once the choice is made, on the fish if it was kept. The sim's player **keeps
   every catch** (D219): its bucket is emptied whenever it fills, as a trip to town or the stew would, and nothing
   goes back to the pool (in `tools/sim.mjs`'s `settle`, in place of letting the new fish go). So Gut and Bend
   Reality are measured as a player would use them (a simulated Rogue used Gut about 6 times a game), and the sim no
-  longer farms its pool (D219).
-- [ ] **16.10 Ever-Summoning makes Summon Fish last 3 casts** (D216). The passive no longer summons by itself every
+  longer farms its pool (D219). *Built (D223): the ability stays in `state.lit` while the choice waits, and
+  `releaseFish` lights it or puts it out; no save change.*
+- [x] **16.10 Ever-Summoning makes Summon Fish last 3 casts** (D216). The passive no longer summons by itself every
   other cast (`summoned` in `castLine`, `src/engine/game.js`): with it, Summon Fish makes the **next 3 casts** bite
-  for certain, and its 10-cast cooldown starts **after the third**. Its text says so (CR-12).
+  for certain, and its 10-cast cooldown starts **after the third**. Its text says so (CR-12). *Built (D223): the
+  buff holds 3 attempts (`EVER_SUMMONED`) and the cooldown is 13 from the first, so 3 certain bites in 13 casts (the
+  stand-in sim's was 12); no save change.*
 - [ ] **16.11 Look Underwater: the better the Wizard knows a fish, the better it fights it** (D217). On the fishing
   roll against a fish from the pool, by that fish's looks (`lookStage`, `src/engine/pool.js`): its shadow **+1
   Fishing Skill**, its colours **+2**, its name **+3**, shown on the roll as its own line. Fish that never were in
@@ -547,7 +551,8 @@ placeholder, it's added here.
 - [ ] **CR-12** Names: the spots (placeholder names since D101), the "Greedy" and "Bent" marks on fish (D106), and the
   perks' names and texts (all Claude's). *From 16.5 and 16.7: Fence's, Polish's and Gut's descriptions, and the
   log's and dialog's words for two finds, Polish and the white item's XP (`log.found-choice`, `log.gutted-choice`,
-  `log.polished`, `log.found-xp`, `log.item-xp`, `find.title`, `value.whiteItemXp` in `PLACEHOLDER_UI`).* *From Phase 11: the Conservationist's and Look
+  `log.polished`, `log.found-xp`, `log.item-xp`, `find.title`, `value.whiteItemXp` in `PLACEHOLDER_UI`).* *From 16.8
+  and 16.10: Magpie Eye's and Ever-Summoning's descriptions.* *From Phase 11: the Conservationist's and Look
   Underwater's descriptions, the Queasy debuff, the fight styles' journal and manoeuvre lines
   (`content/rules/fight-styles.json`), and six placeholder taste lines (`docs/placeholders.md` lists them).*
 - [ ] **CR-13** What the town's people say: the inn, the scrap dealer, the junk collector, the Alchemist, the raid

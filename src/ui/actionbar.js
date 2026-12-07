@@ -49,13 +49,13 @@ function left(cd) {
  */
 export function abilityTip(s) {
   const p = content.perks[s.id];
-  const cd = p.cooldown?.casts ? t(p.cooldown.minusLevel ? 'perk.cooldownMinusLevel' : 'perk.cooldown', { casts: p.cooldown.casts }) : '';
+  const cd = p.cooldown?.casts ? t('perk.cooldown', { casts: p.cooldown.casts }) : '';
   /** @type {{ text: string, tone?: 'flavor' | 'good' | 'bad' }[]} */
   const lines = [{ text: [t('perk.active'), cd].filter(Boolean).join(' · '), tone: 'flavor' }, { text: t(p.description) }];
   if (!s.working) lines.push({ text: t('ability.notYet'), tone: 'bad' });
   else if (s.cooldown) lines.push({ text: t('ability.cooling', { left: left(s.cooldown) }), tone: 'bad' });
   else if (s.armed) lines.push({ text: t('ability.armed'), tone: 'good' });
-  else if (s.lit) lines.push({ text: t('ability.lit'), tone: 'good' });
+  else if (s.lit && !s.waiting) lines.push({ text: t('ability.lit'), tone: 'good' });
   return { title: t(p.name), lines };
 }
 

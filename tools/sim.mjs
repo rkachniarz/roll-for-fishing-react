@@ -9,14 +9,15 @@
 // The simulated player strikes `strike` ms after each splash (a range, drawn
 // from its own stream), takes the first perk on offer (or the one named with
 // perks=passive|active), uses every ability as soon as it can, takes the
-// last choice an event offers (staying out, never a trip to town), keeps the newer fish when the bucket is full
-// and the first of two treasures. Nothing here changes the game; it reads what
-// the engine does, so the numbers move when content or rules do.
+// last choice an event offers (staying out, never a trip to town), keeps every catch, its bucket emptied
+// whenever it fills as a trip to town or the stew would (D219), and the first of two finds. Nothing here
+// changes the game; it reads what the engine does, so the numbers move when content or rules do.
 
 import { pathToFileURL } from 'node:url';
 import { content } from '../src/generated/content.js';
 import { newGame, levelFor } from '../src/engine/state.js';
-import { castLine, chooseFind, releaseFish, strikeLine, tick, useAbility } from '../src/engine/game.js';
+import { castLine, chooseFind, strikeLine, tick, useAbility } from '../src/engine/game.js';
+import { stackFish } from '../src/engine/fish.js';
 import { activePerks, abilityStatus } from '../src/engine/abilities.js';
 import { offers, owedLevels, takePerk } from '../src/engine/perks.js';
 import { choose, openSlide } from '../src/engine/events.js';
@@ -145,7 +146,15 @@ function settle(state, options, tally) {
       const offer = offers(state, owedLevels(state)[0]);
       const want = options.perks === 'first' ? offer[0] : offer.find((id) => content.perks[id].kind === options.perks) ?? offer[0];
       state = takePerk(state, want);
-    } else if (state.pendingCatch) state = releaseFish(state, 'new').state;
+    } else if (state.pendingCatch) {
+      // Every catch kept (D219): the bucket emptied, as a trip to town or the stew would, nothing back in the
+      // pool, and the fish waiting goes in, still lighting Gut or Bend Reality (D215).
+      const kept = structuredClone(state);
+      kept.bucket = [];
+      stackFish(kept.bucket, /** @type {import('../src/engine/fish.js').FishInstance} */ (kept.pendingCatch));
+      kept.pendingCatch = null;
+      state = kept;
+    }
     else if (state.dive) {
       // The dive (R20.3): every fish struck at, as a quick player would.
       const struck = state.dive.fish.findIndex((f) => !f.struck);

@@ -16,7 +16,6 @@
 //   (`state.lit`) go dark when the next line goes out (`castLine`).
 
 import { content } from '../generated/content.js';
-import { levelFor } from './state.js';
 
 /** @typedef {import('./state.js').GameState} GameState */
 
@@ -39,9 +38,8 @@ export function activePerks(state) {
 }
 
 /**
- * An ability's full cooldown, as it would start now: some get shorter with
- * the character's level, never below one cast, and a perk taken can replace
- * it (Fence's for Gut, D106).
+ * An ability's full cooldown, as it would start now: a perk taken can replace
+ * it (Fence's for Gut, D106). None shortens with the level (D215).
  * @param {GameState} state
  * @param {string} id
  * @returns {{ casts?: number, ms?: number }}
@@ -51,7 +49,7 @@ export function cooldownFor(state, id) {
   const cd = replaced ?? content.perks[id].cooldown ?? {};
   /** @type {{ casts?: number, ms?: number }} */
   const out = {};
-  if (cd.casts) out.casts = Math.max(1, cd.casts - (cd.minusLevel ? levelFor(state.character.xp) : 0));
+  if (cd.casts) out.casts = cd.casts;
   if (cd.ms) out.ms = cd.ms;
   return out;
 }

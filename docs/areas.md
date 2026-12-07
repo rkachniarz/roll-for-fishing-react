@@ -235,8 +235,11 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 - D212 A pool's predator grows a size band for every fish it eats, any night _(refined by D219)_
 - D213 Starting stats: a fixed total, rolled; every point worth 5%; the classes as first meant _(refined by D214, D215, D219 and D220)_
 - D214 The Rogue's perks work on white items; treasure stays rare _(refined by D219 and D222)_
+- D215 Perks brought off the old numbers; Gut and Bend Reality after a full bucket _(refined by D219 and D223)_
+- D216 Ever-Summoning makes Summon Fish last 3 casts _(refined by D217 and D223)_
 - D221 How 16.3 and 16.4 were built: the fixed total on a d3, fish a point easier with XP one over the difficulty
 - D222 How 16.5 and 16.7 were built: the Rogue's XP for white items, and Fence and Polish on white items
+- D223 How 16.8, 16.9 and 16.10 were built: perks off the old numbers, lighting after a full bucket, Summon Fish for 3 casts
 
 ## Life under the surface
 
@@ -593,7 +596,9 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 - D208 The owner's notes on REVIEW.md, 2026-12-04
 - D210 Fixes from the code review of 2026-12-06
 - D213 Starting stats: a fixed total, rolled; every point worth 5%; the classes as first meant _(refined by D214, D215, D219 and D220)_
+- D215 Perks brought off the old numbers; Gut and Bend Reality after a full bucket _(refined by D219 and D223)_
 - D221 How 16.3 and 16.4 were built: the fixed total on a d3, fish a point easier with XP one over the difficulty
+- D223 How 16.8, 16.9 and 16.10 were built: perks off the old numbers, lighting after a full bucket, Summon Fish for 3 casts
 
 ## Places, events and the town
 
@@ -702,6 +707,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 - D209 The water devil: fish-bombs, a minigame drawn on the scene
 - D210 Fixes from the code review of 2026-12-06
 - D213 Starting stats: a fixed total, rolled; every point worth 5%; the classes as first meant _(refined by D214, D215, D219 and D220)_
+- D215 Perks brought off the old numbers; Gut and Bend Reality after a full bucket _(refined by D219 and D223)_
 
 ## Minigames
 
@@ -1050,4 +1056,5 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D210 Fixes from the code review of 2026-12-06
 - D213 Starting stats: a fixed total, rolled; every point worth 5%; the classes as first meant _(refined by D214, D215, D219 and D220)_
 - D214 The Rogue's perks work on white items; treasure stays rare _(refined by D219 and D222)_
+- D215 Perks brought off the old numbers; Gut and Bend Reality after a full bucket _(refined by D219 and D223)_
 - D219 No XP for a fish caught again after being let go; the sim keeps every catch

@@ -5,11 +5,14 @@
   "kind": "passive",
   "name": "Magpie Eye",
   "repeatable": true,
-  "description": "+5 Treasure Find.",
+  "description": "+1 Loot Find.",
   "effects": [
     {
-      "value": "treasureFind",
-      "add": 5
+      "value": "lootFind",
+      "add": 1
     }
+  ],
+  "placeholder": [
+    "description"
   ]
 }

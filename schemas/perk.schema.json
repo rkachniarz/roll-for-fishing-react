@@ -42,7 +42,7 @@
       }
     },
     "cooldown": {
-      "description": "An active perk's cooldown: casts that count (an attempt at a catch, D96), or real milliseconds while the game is open (D32). minusLevel takes the character's level off the count.",
+      "description": "An active perk's cooldown: casts that count (an attempt at a catch, D96), or real milliseconds while the game is open (D32).",
       "type": "object",
       "properties": {
         "casts": {
@@ -52,9 +52,6 @@
         "ms": {
           "type": "integer",
           "minimum": 1
-        },
-        "minusLevel": {
-          "type": "boolean"
         }
       },
       "additionalProperties": false
@@ -72,9 +69,6 @@
           "ms": {
             "type": "integer",
             "minimum": 1
-          },
-          "minusLevel": {
-            "type": "boolean"
           }
         },
         "additionalProperties": false

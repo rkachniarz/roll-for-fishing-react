@@ -7,7 +7,7 @@ import { diveRollWon, diveStrike, endDive } from '../src/engine/dive.js';
 import assert from 'node:assert/strict';
 import { content } from '../src/generated/content.js';
 import { newGame } from '../src/engine/state.js';
-import { castLine, chooseFind, poolKey, strikeLine, tick, tickBuffs, travel, useAbility, valuesFor } from '../src/engine/game.js';
+import { castLine, chooseFind, poolKey, releaseFish, strikeLine, tick, tickBuffs, travel, useAbility, valuesFor } from '../src/engine/game.js';
 import { abilityStatus, activePerks, cooldownFor } from '../src/engine/abilities.js';
 
 /** @typedef {import('../src/engine/state.js').GameState} GameState */
@@ -67,8 +67,8 @@ test('a "next cast" ability: a buff for the next attempt, then a cooldown that c
   assert.deepEqual(used.events[0], { type: 'ability', perk: 'battle-focus' });
   const buff = s.buffs.find((b) => b.source === 'battle-focus');
   assert.deepEqual(buff?.effects, [{ value: 'fishingSkill', add: 3 }], 'skill + level');
-  // 10 casts less level 3, counted from the next line out.
-  assert.deepEqual(s.cooldowns['battle-focus'], { casts: 7, pending: true });
+  // A fixed 13 casts (D215), counted from the next line out.
+  assert.deepEqual(s.cooldowns['battle-focus'], { casts: 13, pending: true });
   assert.equal(abilityStatus(s, 'battle-focus').usable, false);
   assert.equal(useAbility(s, 'battle-focus').state, s, 'not twice');
 
@@ -76,20 +76,20 @@ test('a "next cast" ability: a buff for the next attempt, then a cooldown that c
   let out = play(s, 'early');
   assert.equal(resultOf(out), 'too-early');
   assert.ok(out.state.buffs.some((b) => b.source === 'battle-focus'));
-  assert.deepEqual(out.state.cooldowns['battle-focus'], { casts: 7 });
+  assert.deepEqual(out.state.cooldowns['battle-focus'], { casts: 13 });
 
   // A strike in time is an attempt: the buff is used up, the cooldown counts one.
   out = play(out.state);
   assert.ok(['caught', 'escaped', 'landed'].includes(String(resultOf(out))));
   assert.ok(!out.state.buffs.some((b) => b.source === 'battle-focus'));
-  assert.deepEqual(out.state.cooldowns['battle-focus'], { casts: 6 });
+  assert.deepEqual(out.state.cooldowns['battle-focus'], { casts: 12 });
   if (out.line.kind === 'fish') assert.ok(out.line.player.mods.some((m) => m.label === 'battle-focus' && m.value === 3));
 
   // A missed splash isn't an attempt.
   for (let i = 0; i < 50; i++) {
     const missed = play(out.state, 'miss');
     if (resultOf(missed) !== 'missed') continue;
-    assert.deepEqual(missed.state.cooldowns['battle-focus'], { casts: 6 });
+    assert.deepEqual(missed.state.cooldowns['battle-focus'], { casts: 12 });
     break;
   }
 });
@@ -97,7 +97,7 @@ test('a "next cast" ability: a buff for the next attempt, then a cooldown that c
 test('a cooldown runs out, and the ability is usable again', () => {
   let s = hero('fish-fighter', { 1: 'jump-in', 3: 'battle-focus' });
   s = useAbility(s, 'battle-focus').state;
-  for (let i = 0; i < 7; i++) s = { ...play(s).state, missStreak: 0, event: null, pendingCatch: null };
+  for (let i = 0; i < 13; i++) s = { ...play(s).state, missStreak: 0, event: null, pendingCatch: null };
   assert.equal(s.cooldowns['battle-focus'], undefined);
   assert.equal(abilityStatus(s, 'battle-focus').usable, true);
 });
@@ -110,14 +110,14 @@ test('an ability used while the line is out waits for the next cast', () => {
   const struck = strikeLine(bitten.state, bitten.cast, out.cast.biteAt + 100);
   assert.ok(struck.state.buffs.some((b) => b.source === 'battle-focus'), 'still there after the cast it was used in');
   // Its cooldown waits with it: the cast it was used in doesn't count (Review 2).
-  assert.deepEqual(struck.state.cooldowns['battle-focus'], { casts: 7, pending: true });
+  assert.deepEqual(struck.state.cooldowns['battle-focus'], { casts: 13, pending: true });
   const next = castLine(struck.state, 0);
   if (next.cast.line.kind === 'fish') assert.ok(next.cast.line.player.mods.some((m) => m.label === 'battle-focus'));
   assert.ok(!next.state.buffs.some((b) => b.pending), 'counts from this cast');
-  assert.deepEqual(next.state.cooldowns['battle-focus'], { casts: 7 }, 'the cooldown too');
+  assert.deepEqual(next.state.cooldowns['battle-focus'], { casts: 13 }, 'the cooldown too');
   // So it comes back as many attempts after its buff as one used between casts.
   const bit = tick(next.state, next.cast, next.cast.biteAt);
-  assert.deepEqual(strikeLine(bit.state, bit.cast, next.cast.biteAt + 100).state.cooldowns['battle-focus'], { casts: 6 });
+  assert.deepEqual(strikeLine(bit.state, bit.cast, next.cast.biteAt + 100).state.cooldowns['battle-focus'], { casts: 12 });
 });
 
 test('Summon Fish makes a fish certain; Sleight of Hook rules one out', () => {
@@ -246,11 +246,23 @@ test('a cooldown can count real time, while the game is open', () => {
   assert.equal(s.cooldowns['jump-in'], undefined);
 });
 
-test('cooldowns that shorten with level never go below one cast', () => {
-  const s = hero('fish-fighter', { 1: 'jump-in', 3: 'battle-focus' });
+test('Battle Focus and Full Force keep their cooldowns at any level (D215)', () => {
+  const s = hero('fish-fighter', { 1: 'jump-in', 3: 'battle-focus', 5: 'full-force' });
   const high = { ...s, character: { ...s.character, xp: XP[XP.length - 1] } };
-  assert.equal(cooldownFor(high, 'battle-focus').casts, 1);
+  for (const state of [s, high]) {
+    assert.equal(cooldownFor(state, 'battle-focus').casts, 13);
+    assert.equal(cooldownFor(state, 'full-force').casts, 10);
+  }
   assert.equal(valuesFor(s).flat.naturalCatch, 20);
+});
+
+test('Magpie Eye is a point of Loot Find: +5 Stuff Find and +1 Treasure Find (D215)', () => {
+  const s = hero('rogue-fisher', { 1: 'gut' });
+  const magpie = hero('rogue-fisher', { 1: 'gut', 2: 'magpie-eye' });
+  const [before, after] = [valuesFor(s).flat, valuesFor(magpie).flat];
+  assert.equal(after.lootFind - before.lootFind, 1);
+  assert.equal(after.stuffFind - before.stuffFind, 5);
+  assert.equal(after.treasureFind - before.treasureFind, 1);
 });
 
 // ---------- The rest of the level 3 and 5 perks (D106) ----------
@@ -324,12 +336,62 @@ test('a Greedy fish brings what was caught on it into the bags', () => {
   assert.fail('never caught a Greedy fish');
 });
 
-test('Ever-Summoning: a fish for certain every other cast', () => {
+test('Ever-Summoning: nothing by itself; Summon Fish lasts 3 casts, its cooldown counting after the third (D216)', () => {
+  // Never a fish for certain without Summon Fish, on any cast.
+  let fishless = 0;
   for (let seed = 1; seed <= 30; seed++) {
     const s = hero('fishing-wizard', { 1: 'summon-fish', 3: 'recall', 5: 'ever-summoning' }, seed);
-    assert.equal(castLine({ ...s, book: { ...s.book, casts: 1 } }, 0).cast.line.kind, 'fish', `seed ${seed}`);
-    assert.equal(castLine({ ...s, book: { ...s.book, casts: 3 } }, 0).cast.line.kind, 'fish', `seed ${seed}`);
+    for (const casts of [1, 2, 3]) if (castLine({ ...s, book: { ...s.book, casts } }, 0).cast.line.kind !== 'fish') fishless++;
   }
+  assert.ok(fishless > 0, 'some casts bring up no fish');
+
+  const plain = useAbility(hero('fishing-wizard', { 1: 'summon-fish', 3: 'recall' }), 'summon-fish').state;
+  assert.equal(plain.buffs.find((b) => b.source === 'summon-fish')?.attempts, 1);
+  assert.deepEqual(plain.cooldowns['summon-fish'], { casts: 10, pending: true });
+
+  let s = useAbility(hero('fishing-wizard', { 1: 'summon-fish', 3: 'recall', 5: 'ever-summoning' }), 'summon-fish').state;
+  assert.equal(s.buffs.find((b) => b.source === 'summon-fish')?.attempts, 3);
+  // 3 summoned casts, then 10.
+  assert.deepEqual(s.cooldowns['summon-fish'], { casts: 13, pending: true });
+  for (let i = 1; i <= 13; i++) {
+    let out = play(s);
+    // A fish every time, while it lasts; an attempt each, so struck in time.
+    if (i <= 3) assert.equal(out.line.kind, 'fish', `summoned cast ${i}`);
+    s = { ...out.state, missStreak: 0, event: null, pendingCatch: null, pendingFind: null };
+    assert.equal(s.buffs.some((b) => b.source === 'summon-fish'), i < 3, `the buff after cast ${i}`);
+    assert.equal(s.cooldowns['summon-fish']?.casts, i < 13 ? 13 - i : undefined, `the cooldown after cast ${i}`);
+  }
+  assert.equal(abilityStatus(s, 'summon-fish').usable, true);
+});
+
+test('a catch into a full bucket lights Gut once it is kept, not if it is let go (D215)', () => {
+  const roach = { species: 'roach', subname: -1, band: 2, size: 20, difficulty: 1, xp: 1, rarity: 'common' };
+  for (let seed = 1; seed <= 60; seed++) {
+    const s = hero('rogue-fisher', { 1: 'gut' }, seed);
+    // A bucket full of roach.
+    const size = valuesFor(s).flat.bucketSize;
+    const full = { ...s, bucket: [{ fish: roach, count: size }] };
+    const out = play(full);
+    if (resultOf(out) !== 'caught' || !out.state.pendingCatch) continue;
+    assert.ok(!out.events.some((e) => e.type === 'lit'), 'not lit while the choice waits');
+    assert.equal(abilityStatus(out.state, 'gut').usable, false);
+    const waiting = { ...out.state, event: null };
+    const caught = /** @type {import('../src/engine/fish.js').FishInstance} */ (waiting.pendingCatch);
+
+    const kept = releaseFish(waiting, 0);
+    assert.ok(kept.events.some((e) => e.type === 'lit' && e.perk === 'gut'), 'lit once kept');
+    assert.equal(abilityStatus(kept.state, 'gut').usable, true);
+    const gutted = useAbility(kept.state, 'gut');
+    assert.deepEqual(gutted.events.find((e) => e.type === 'gutted')?.fish, kept.state.lit.gut.fish);
+    assert.equal(gutted.state.bucket.reduce((n, b) => n + b.count, 0), size - 1, 'the kept fish gutted');
+    assert.equal(kept.state.lit.gut.fish?.species, caught.species);
+
+    const letGo = releaseFish(waiting, 'new');
+    assert.ok(!letGo.events.some((e) => e.type === 'lit'));
+    assert.equal(letGo.state.lit.gut, undefined, 'dark once let go');
+    return;
+  }
+  assert.fail('never caught a fish into a full bucket');
 });
 
 test('Bend Reality lights up after a catch and makes the fish bigger and rarer', () => {

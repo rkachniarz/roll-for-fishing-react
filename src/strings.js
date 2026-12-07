@@ -200,7 +200,6 @@ const UI_STRINGS = {
   'perk.passive': 'Passive',
   'perk.active': 'Active',
   'perk.cooldown': 'every {casts} casts',
-  'perk.cooldownMinusLevel': 'every {casts} casts, less your level',
   'hud.perkOwed': 'A new perk to choose',
   'slot.rod': 'Rod',
   'slot.line': 'Line',

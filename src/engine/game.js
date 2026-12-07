@@ -83,6 +83,9 @@ export { poolKey };
 /** A second missed splash in a row reels the line in (D64). @knob */
 export const MISS_LIMIT = 2;
 
+/** With Ever-Summoning, Summon Fish makes this many casts bite for certain, its cooldown counting after the last (D216, D223). @knob */
+export const EVER_SUMMONED = 3;
+
 /**
  * @typedef {Object} Roll  A hidden or visible roll, for the record (R5.1).
  * @property {string} kind
@@ -272,8 +275,6 @@ export function castLine(state, now, { aim = null, bounds = null, landing = null
   }
   // The fish under the surface here, stocked or topped up if it's time (D139).
   state = tended(state);
-  // Ever-Summoning: Summon Fish by itself, every other cast (D106).
-  const summoned = hasPerk(state, 'ever-summoning') && (state.book.casts + 1) % 2 === 0;
   const checkpoint = structuredClone(state);
   checkpoint.buffs = checkpoint.buffs
     .map((b) => (b.casts !== undefined ? { ...b, casts: b.casts - 1 } : b))
@@ -294,7 +295,6 @@ export function castLine(state, now, { aim = null, bounds = null, landing = null
   const stunned = gear.stun && !gear.scare && !gear.snap;
   const lineExtra = [
     ...extra,
-    ...(summoned ? [{ label: 'ever-summoning', effects: [{ value: 'biteCertain', add: 1 }] }] : []),
     ...gear.sources,
     ...(stunned ? [{ label: 'gear', effects: [{ value: 'biteCertain', add: 1 }] }] : []),
   ];
@@ -920,7 +920,8 @@ function resolveCast(state, cast) {
         }
       }
       if (next.pendingCatch) events.push({ type: 'bucket-full' });
-      else light(next, 'caught', fish, events);
+      // With the bucket full it lights once the fish is kept (releaseFish, D215).
+      light(next, 'caught', fish, events);
       if (next.equipped.bait) {
         if (dice.bait.roll100() <= cast.bait.recovery) events.push({ type: 'bait-saved', bait: next.equipped.bait.id });
         else events.push({ type: 'bait-eaten', bait: useBait(next), fish });
@@ -1069,6 +1070,22 @@ function light(state, what, fish, events) {
     const { tries, champion, ...instance } = fish;
     state.lit[id] = { fish: instance };
     if (abilityStatus(state, id).usable) events.push({ type: 'lit', perk: id });
+    // Waiting only for the full bucket's choice: kept lit, and lit for the player once the fish is kept (D215).
+    else if (!(what === 'caught' && state.pendingCatch && abilityStatus({ ...state, pendingCatch: null }, id).usable)) delete state.lit[id];
+  }
+}
+
+/**
+ * The full bucket's choice made (D215): what the fish waiting lit, held back while the choice waited, is
+ * lit now if the fish was kept, and goes dark if it was let go. Changes `state` in place.
+ * @param {GameState} state
+ * @param {boolean} kept
+ * @param {GameEvent[]} events  Added to.
+ */
+function lightKept(state, kept, events) {
+  for (const [id, by] of Object.entries(LIGHTS)) {
+    if (by !== 'caught' || !state.lit[id]) continue;
+    if (kept && abilityStatus(state, id).usable) events.push({ type: 'lit', perk: id });
     else delete state.lit[id];
   }
 }
@@ -1105,7 +1122,10 @@ export function useAbility(state, id, extra = []) {
       ]);
       break;
     case 'summon-fish':
-      nextCast([{ value: 'biteCertain', add: 1 }]);
+      // With Ever-Summoning, the next 3 casts; its cooldown counts after the third (D216, D223).
+      if (hasPerk(next, 'ever-summoning')) {
+        next.buffs.push({ id, source: id, effects: [{ value: 'biteCertain', add: 1 }], attempts: EVER_SUMMONED, pending: true });
+      } else nextCast([{ value: 'biteCertain', add: 1 }]);
       break;
     case 'sleight-of-hook':
       nextCast([{ value: 'biteCertain', add: -1 }]);
@@ -1191,6 +1211,9 @@ export function useAbility(state, id, extra = []) {
   delete next.lit[id];
   // Slow makes it longer (D114).
   startCooldown(next, id, values.cooldownFactor);
+  // A buff for several casts (Summon Fish with Ever-Summoning): its cooldown counts after them, so they are added on (D216, D223).
+  const summons = next.buffs.find((b) => b.source === id && (b.attempts ?? 0) > 1);
+  if (summons?.attempts && next.cooldowns[id]?.casts) next.cooldowns[id].casts += summons.attempts;
   levelUp(next, levelBefore, events);
   return { state: next, events };
 }
@@ -1279,7 +1302,10 @@ export function releaseFish(state, choice) {
   // A class fish let go is an ordinary fish now (D114); marked as let go, it counts only once (D203).
   const { champion, ...plain } = released;
   joinPool(next, { ...plain, tries: 0, released: true });
-  return { state: next, events: [{ type: 'released', fish: released }, ...conserve(next, released)] };
+  /** @type {GameEvent[]} */
+  const events = [{ type: 'released', fish: released }, ...conserve(next, released)];
+  lightKept(next, choice !== 'new', events);
+  return { state: next, events };
 }
 
 /**

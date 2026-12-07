@@ -7,7 +7,6 @@
   "name": "Battle Focus",
   "description": "Add your level to your Fishing Skill for the next cast.",
   "cooldown": {
-    "casts": 10,
-    "minusLevel": true
+    "casts": 13
   }
 }

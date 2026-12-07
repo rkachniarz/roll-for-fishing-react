@@ -170,7 +170,7 @@ test('mistakes in perks, items and spots are caught (D96, D106, D110-D112, 4.2)'
   try {
     await cp(join(root, 'schemas'), join(dir, 'schemas'), { recursive: true });
     await cp(join(root, 'content'), join(dir, 'content'), { recursive: true });
-    await edit('content/perks/battle-focus.json', (p) => (p.cooldown = { minusLevel: true }));
+    await edit('content/perks/battle-focus.json', (p) => (p.cooldown = {}));
     await edit('content/perks/fence.json', (p) => (p.cooldowns = { gutt: { casts: 3 }, gut: {} }));
     await edit('content/items/mage-tower-map-1.json', (i) => (i.fragmentOf = 'mage-towr'));
     await edit('content/locations/river.json', (l) => (l.spots[0].water = { x0: 200, y0: 100, x1: 40, y1: 180 }));

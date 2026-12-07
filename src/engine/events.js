@@ -792,8 +792,11 @@ function applyEffect(state, effect, dice) {
       // for room in it; not into the pool.
       const fish = state.event?.fish;
       if (!fish) return [];
-      if (state.pendingCatch && sameFish(state.pendingCatch, fish)) state.pendingCatch = null;
-      else {
+      if (state.pendingCatch && sameFish(state.pendingCatch, fish)) {
+        state.pendingCatch = null;
+        // Not kept, so what it lit while the choice waited goes dark (D215).
+        for (const [id, lit] of Object.entries(state.lit)) if (lit.fish && sameFish(lit.fish, fish)) delete state.lit[id];
+      } else {
         const stack = state.bucket.find((b) => sameFish(b.fish, fish));
         if (!stack) return [];
         unstackFish(stack);
