@@ -11,7 +11,7 @@
     "b": 3.05,
     "from": "Odontesthes bonariensis"
   },
-  "difficulty": 0,
+  "difficulty": -1,
   "rarity": "uncommon",
   "swims": "surface",
   "predator": true,

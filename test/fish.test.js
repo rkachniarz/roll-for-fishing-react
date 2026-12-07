@@ -111,20 +111,21 @@ test('sizes are whole centimetres within the band, and bigger bands are harder',
   const d = dice(3);
   const bands = sizeBands();
   for (let i = 0; i < 500; i++) {
-    const f = rollFish('northern-pike', plain, d); // 40-130 cm, difficulty 1
+    const f = rollFish('northern-pike', plain, d); // 40-130 cm, difficulty 0
     assert.ok(Number.isInteger(f.size));
     const w = (130 - 40) / bands.length;
     assert.ok(f.size >= Math.round(40 + f.band * w) && f.size <= Math.round(40 + (f.band + 1) * w), `${f.size} in band ${f.band}`);
-    assert.equal(f.difficulty, 1 + bands[f.band].difficulty);
+    assert.equal(f.difficulty, bands[f.band].difficulty);
+    assert.equal(f.xp, Math.max(f.difficulty + 1, 1), 'worth one more than its difficulty (16.4)');
   }
 });
 
 test('fishSizeBand shifts the band, and the difficulty follows the shifted band', () => {
   const d = dice(4);
   for (let i = 0; i < 300; i++) {
-    const f = rollFish('zander', { ...plain, fishSizeBand: 2 }, d); // difficulty 1
+    const f = rollFish('zander', { ...plain, fishSizeBand: 2 }, d); // difficulty 0
     assert.ok(f.band >= 2, 'Tiny shifted twice is Medium at least');
-    assert.equal(f.difficulty, 1 + sizeBands()[f.band].difficulty);
+    assert.equal(f.difficulty, sizeBands()[f.band].difficulty);
   }
 });
 

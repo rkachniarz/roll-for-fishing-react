@@ -40,9 +40,14 @@ Newest first.
   charm, the fortune wheel and the pocket cannon now add 1 or 2. Or a flat +1?
 - **The stew's Fish Find lost its spread** (16.1): fish that gave +2, +3 or +6 all give +1 now, +9 and +12 give +2.
   Should some stew fish give more, or is the d20 too coarse for stew buffs?
-- **Until 16.3, the classes' Fish Find ranges are a fifth of the old** (Fighter 1, Wizard 1–2, Rogue 0–1) **and
-  their Loot Find is their old Treasure Find** (Rogue 5–10, so +25 to +50 Stuff Find, against the old flat +10).
-  Only between the two tasks; fine?
+- **The rolled points are a d3 each** (16.3, D221), every stat as likely: a class rolls its own stat to 4 one time
+  in 9, and puts both points elsewhere four times in 9. Or should the dice lean towards the class's own stat?
+- **A fish's XP is its difficulty + 1** (16.4, D221), so the lucky hook and the clovers, which make a fish easier,
+  still make it worth less, as before. Or should XP come from the species and band alone, whatever makes it easier?
+- **An old save's fish already in the pools** (and the class fish on the water) are made a point easier in the
+  migration, their XP kept, as new ones are; fish already caught keep their numbers. Fine?
+- **The sim's `stats=min`** (16.3) shares the rolled points over the two other stats (Fighter 2/1/1), `stats=max`
+  puts both on the class's own (4/0/0). Is 2/1/1 the "worst" character you want measured, or 2/2/0?
 - **The Rogue's class line** (`content/classes/rogue-fisher.json`): "Has an eye for anything that isn't a fish: the
   most Loot Find, for white items and the odd treasure." Reads right?
 - **The character pane shows Loot Find only**, not the Stuff Find and Treasure Find it adds up to. Show those too?

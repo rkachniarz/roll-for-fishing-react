@@ -12,7 +12,7 @@
     "b": 3.15,
     "from": "Coregonus artedi"
   },
-  "difficulty": 0,
+  "difficulty": -1,
   "rarity": "uncommon",
   "swims": "upper",
   "spawn": {

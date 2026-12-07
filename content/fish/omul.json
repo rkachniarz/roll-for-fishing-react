@@ -12,7 +12,7 @@
     "b": 3.27,
     "from": "Coregonus migratorius"
   },
-  "difficulty": 0,
+  "difficulty": -1,
   "rarity": "rare",
   "endangered": true,
   "swims": "upper",

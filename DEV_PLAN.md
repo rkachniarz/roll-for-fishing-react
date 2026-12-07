@@ -18,7 +18,7 @@ new one.
 **Where things stand:** Phases 1 to 7, 10, 12 and 13 are done, with the testers' fixes (T.1–T.4). Phase 14, minigames
 from events, has its first three tasks done: fish-swim, the helped fish coming back, and the water devil with
 fish-bombs (14.1–14.3, D206–D209). Phase 15, the green sun and the blood moon, is in (D211, D212). Phase 16,
-starting stats and the three classes, is planned from the owner's first pass at the numbers (D213–D219), its first two tasks built (16.1, 16.2, D220). Open next: the rest of the town, supplies, companions, 3D figures and the peoples'
+starting stats and the three classes, is planned from the owner's first pass at the numbers (D213–D219), its first four tasks built (16.1–16.4, D220, D221). Open next: the rest of the town, supplies, companions, 3D figures and the peoples'
 differences (8.3, 8.8, 8.9, 8.14, 8.15), the dice's feel and the installable game (9.5, 9.6), the folklore events and
 balance by simulation (11.10, 11.15), the open question Q-40, and the creative track (`CR-n`). What is finished,
 task by task and with what was measured, is in [docs/history.md](docs/history.md).
@@ -186,14 +186,18 @@ number here are in D213; `npm run sim -- stats=S,F,L` replays them. In the order
   are unique (R8.10), so a bonus to them only finds the same ones sooner. R6.1 and the class descriptions change
   with it. *Built (D220): `LOOT_FIND` in `src/engine/values.js`; save version 35 renames the stat and divides Fish
   Find; the classes' Loot Find ranges are their old Treasure Find's until 16.3.*
-- [ ] **16.3 A fixed total, rolled.** Each class starts with **2 in its own stat** (Fighter Skill, Wizard Fish Find,
+- [x] **16.3 A fixed total, rolled.** Each class starts with **2 in its own stat** (Fighter Skill, Wizard Fish Find,
   Rogue Loot Find) **and 2 more points**, each given to one of the three stats at random: a new die function in
   `src/dice.js` (D5). Rerolls stay unlimited (D63); they change the character's shape, not its power. The class
   files' `stats` ranges become the class's own stat and the rolled points. A save from before gets a new split from
   a stream derived in its migration (D53), so an old Wizard with Fish Find 10 isn't worth 50 points of bites.
-- [ ] **16.4 Fish one point easier, worth as much XP.** Every fish's difficulty −1, so a starting Skill of 0 loses
+  *Built (D221): a d3 a point (`roll3`); the class files hold `own`, `points` and `rolled`; save version 36 rolls the
+  split again from a one-off `restat` stream; the sim's `stats=max` is 4 in the own stat, `min` 2 with 1 and 1.*
+- [x] **16.4 Fish one point easier, worth as much XP.** Every fish's difficulty −1, so a starting Skill of 0 loses
   about half its fights and a Fighter about a quarter. A fish's XP is its difficulty today (`src/engine/fish.js`,
-  `xp = difficulty + fishXp`), so the two come apart here, and the XP stays where it was.
+  `xp = difficulty + fishXp`), so the two come apart here, and the XP stays where it was. *Built (D221): XP is the
+  difficulty + 1 (`XP_OVER_DIFFICULTY`) + `fishXp`; save version 36 makes the fish waiting in the pools a point
+  easier too.*
 - [ ] **16.5 The Rogue's XP for white items.** Built into the class from level 1, not a perk (D214): each white
   item the Rogue finds gives **XP equal to half its level, rounded up**, however it was found (a cast, Gut, Greedy Fish, Polish).
   A class effect, as the Rogue's showmanship is, with the class page saying so. Treasure and other items give no

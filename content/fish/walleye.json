@@ -12,7 +12,7 @@
     "b": 3.15,
     "from": "Sander vitreus"
   },
-  "difficulty": 0,
+  "difficulty": -1,
   "rarity": "uncommon",
   "swims": "lower",
   "predator": true,

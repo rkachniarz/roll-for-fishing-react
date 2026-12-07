@@ -3,8 +3,8 @@
 //
 //   npm run sim                    every class, 20 games of 500 casts
 //   npm run sim -- casts=2000 games=50 class=rogue-fisher strike=250..900
-//   npm run sim -- class=fish-fighter stats=min   every stat at the bottom of the class's range (or max);
-//                                                  stats=4,3,2 sets Skill, Fish Find, Loot Find
+//   npm run sim -- class=fish-fighter stats=max   every rolled point on the class's own stat (min: spread over
+//                                                  the other two); stats=4,3,2 sets Skill, Fish Find, Loot Find
 //
 // The simulated player strikes `strike` ms after each splash (a range, drawn
 // from its own stream), takes the first perk on offer (or the one named with
@@ -21,7 +21,7 @@ import { activePerks, abilityStatus } from '../src/engine/abilities.js';
 import { offers, owedLevels, takePerk } from '../src/engine/perks.js';
 import { choose, openSlide } from '../src/engine/events.js';
 import { diveStrike, endDive } from '../src/engine/dive.js';
-import { rollStats } from '../src/engine/character.js';
+import { STATS, rollStats } from '../src/engine/character.js';
 import { createRng, deriveSeed } from '../src/rng.js';
 import { diceFor } from '../src/dice.js';
 
@@ -34,8 +34,8 @@ import { diceFor } from '../src/dice.js';
  * @property {string[]} classes
  * @property {[number, number]} strike  The player's reaction, in ms after the splash.
  * @property {'first' | 'passive' | 'active'} perks
- * @property {'rolled' | 'min' | 'max' | number[]} stats  Rolled as a new game does, every stat at the end of its
- *   range, or [skill, fishFind, lootFind].
+ * @property {'rolled' | 'min' | 'max' | number[]} stats  Rolled as a new game does, the class's total at one end (`pinned`),
+ *   or [skill, fishFind, lootFind].
  * @property {(state: GameState, events: any[]) => GameState} [onEvents]  For scripts trying a rule before it is
  *   built: sees what each cast and ability brought, and may change the state that follows.
  * @property {(state: GameState) => import('../src/engine/values.js').Source[]} [extraFor]  For the same: sources
@@ -70,9 +70,21 @@ function playGame(classId, seed, options, tally) {
   const start = diceFor(createRng(deriveSeed(seed, 'sim-start')));
   const reaction = diceFor(createRng(deriveSeed(seed, 'sim-reaction')));
   /** @type {GameState} */
-  const ranges = content.classes[classId].stats;
-  /** @param {'min' | 'max'} end */
-  const pinned = (end) => ({ fishingSkill: ranges.fishingSkill[end], fishFind: ranges.fishFind[end], lootFind: ranges.lootFind[end] });
+  const { own, points, rolled } = content.classes[classId].stats;
+  /**
+   * The class's fixed total (D213) at one end: max, every rolled point on its own stat; min, its own stat only its
+   * points, the rolled ones shared out over the other two (an odd one to the first).
+   * @param {'min' | 'max'} end
+   */
+  const pinned = (end) => {
+    const stats = { fishingSkill: 0, fishFind: 0, lootFind: 0 };
+    stats[own] = points + (end === 'max' ? rolled : 0);
+    if (end === 'min') {
+      const others = STATS.filter((k) => k !== own);
+      for (let n = 0; n < rolled; n++) stats[others[n % 2]]++;
+    }
+    return stats;
+  };
   const given = options.stats;
   const stats = Array.isArray(given)
     ? { fishingSkill: given[0], fishFind: given[1], lootFind: given[2] }

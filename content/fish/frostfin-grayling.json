@@ -12,7 +12,7 @@
     "b": 3.09,
     "from": "Thymallus arcticus"
   },
-  "difficulty": 0,
+  "difficulty": -1,
   "rarity": "rare",
   "swims": "upper",
   "shoals": true,

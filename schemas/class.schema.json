@@ -1,24 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "A character class (R6.1, §C.1)",
-  "definitions": {
-    "range": {
-      "type": "object",
-      "properties": {
-        "min": {
-          "type": "integer"
-        },
-        "max": {
-          "type": "integer"
-        }
-      },
-      "required": [
-        "min",
-        "max"
-      ],
-      "additionalProperties": false
-    }
-  },
   "type": "object",
   "properties": {
     "$schema": {
@@ -65,23 +47,32 @@
       "additionalProperties": false
     },
     "stats": {
-      "description": "Each stat is rolled within its range at creation (R6.1).",
+      "description": "The starting stats (R6.1, D213): `points` in the class's own stat, and `rolled` points more, each given to one of the three stats by a d3 at creation (`roll3`, D221). Rerolled as often as the player likes; the total never changes.",
       "type": "object",
       "properties": {
-        "fishingSkill": {
-          "$ref": "#/definitions/range"
+        "own": {
+          "description": "The class's own stat: the Fighter's Fishing Skill, the Wizard's Fish Find, the Rogue's Loot Find.",
+          "enum": [
+            "fishingSkill",
+            "fishFind",
+            "lootFind"
+          ]
         },
-        "fishFind": {
-          "$ref": "#/definitions/range"
+        "points": {
+          "description": "How many points the class always starts with in its own stat.",
+          "type": "integer",
+          "minimum": 0
         },
-        "lootFind": {
-          "$ref": "#/definitions/range"
+        "rolled": {
+          "description": "How many more points are rolled, each to one of the three stats at random.",
+          "type": "integer",
+          "minimum": 0
         }
       },
       "required": [
-        "fishingSkill",
-        "fishFind",
-        "lootFind"
+        "own",
+        "points",
+        "rolled"
       ],
       "additionalProperties": false
     },

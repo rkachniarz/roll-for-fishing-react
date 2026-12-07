@@ -9,18 +9,9 @@
     "f": "Rogue Fisherwoman"
   },
   "stats": {
-    "fishingSkill": {
-      "min": 0,
-      "max": 5
-    },
-    "fishFind": {
-      "min": 0,
-      "max": 1
-    },
-    "lootFind": {
-      "min": 5,
-      "max": 10
-    }
+    "own": "lootFind",
+    "points": 2,
+    "rolled": 2
   },
   "effects": [
     {

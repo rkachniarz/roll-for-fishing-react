@@ -12,7 +12,7 @@
     "b": 3.13,
     "from": "Squalius cephalus"
   },
-  "difficulty": 0,
+  "difficulty": -1,
   "rarity": "common",
   "swims": "upper",
   "predator": true,

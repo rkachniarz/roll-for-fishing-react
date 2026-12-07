@@ -61,7 +61,7 @@ test('a champion comes up in place of a feature: a large fish from the spot, wor
       assert.ok(spot.fish.some((/** @type {{ id: string }} */ e) => e.id === c.fish.species) || content.locations.lake.fish.some((/** @type {{ id: string }} */ e) => e.id === c.fish.species), 'a fish of the spot');
       assert.ok(c.fish.band >= minBand, 'large or bigger');
       assert.equal(c.fish.champion, c.class);
-      assert.equal(c.fish.xp, Math.max(c.fish.difficulty, 1) * rules.xpFactor, 'twice the XP');
+      assert.equal(c.fish.xp, Math.max(c.fish.difficulty + 1, 1) * rules.xpFactor, 'twice the XP');
     }
   } finally {
     rules.chance = chance;

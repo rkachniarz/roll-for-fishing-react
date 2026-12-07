@@ -13,7 +13,7 @@
     "b": 3.05,
     "from": "Polypterus ornatipinnis"
   },
-  "difficulty": 0,
+  "difficulty": -1,
   "rarity": "rare",
   "swims": "bottom",
   "predator": true,

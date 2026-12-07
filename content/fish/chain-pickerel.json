@@ -12,7 +12,7 @@
     "b": 3.07,
     "from": "Esox niger"
   },
-  "difficulty": 0,
+  "difficulty": -1,
   "rarity": "epic",
   "swims": "lower",
   "predator": true,

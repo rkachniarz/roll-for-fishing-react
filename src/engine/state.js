@@ -21,9 +21,10 @@ import { firstFullMoon } from './sky.js';
 import { WATER } from './features.js';
 import { windStart } from './wind.js';
 import { PLAYER_FIXED, playerLook } from './people.js';
+import { rollStats } from './character.js';
 
 /** Bump with a migration below whenever the shape changes. */
-export const SAVE_VERSION = 35;
+export const SAVE_VERSION = 36;
 
 /**
  * One stream per consumer (D4): drawing more from one never shifts another.
@@ -299,12 +300,29 @@ function fifthStats({ treasureFind, ...stats }) {
   return { ...stats, fishFind: fifth(stats.fishFind ?? 0), lootFind: stats.lootFind ?? treasureFind ?? 0 };
 }
 
+/** A saved fish yet to be fought, one point easier and worth as much XP (16.4). @param {any} fish */
+const easier = (fish) => (typeof fish?.difficulty === 'number' ? { ...fish, difficulty: fish.difficulty - 1 } : fish);
+
 /**
  * Migrations from each older version to the next. A save from version n goes
  * through MIGRATIONS[n], MIGRATIONS[n + 1]… up to SAVE_VERSION.
  * @type {Record<number, (save: any) => any>}
  */
 const MIGRATIONS = {
+  // 35 -> 36 (16.3, 16.4, D221): the class's fixed total, rolled again from a stream of its own, used once and not
+  // kept (as the first full moon's is), so an old Wizard's Fish Find of 2 doesn't stay above what a new one can roll.
+  // And every fish one point easier, its XP kept: the fish already rolled and waiting (in the pools, the schools and
+  // big fish, the class fish) lose the point their species lost; those already caught keep what they were.
+  35: (save) => ({
+    ...save,
+    ...(save.character?.stats && content.classes[save.character.classId]
+      ? { character: { ...save.character, stats: rollStats(save.character.classId, diceFor(createRng(deriveSeed(save.seed, 'restat')))) } }
+      : {}),
+    escaped: Object.fromEntries(Object.entries(save.escaped ?? {}).map(([key, pool]) => [key, /** @type {any[]} */ (pool).map(easier)])),
+    champions: Object.fromEntries(
+      Object.entries(save.champions ?? {}).map(([key, list]) => [key, /** @type {any[]} */ (list).map((c) => (c.fish ? { ...c, fish: easier(c.fish) } : c))]),
+    ),
+  }),
   // 34 -> 35 (16.1, 16.2, D213): Fish Find on the d20, a fifth of what it was, so the stat and every Fish Find a
   // buff holds are divided by 5, rounded, a small one to at least ±1 (as the content was); Loot Find takes Treasure
   // Find's place as the third stat, its number kept, so treasure comes as often as before.

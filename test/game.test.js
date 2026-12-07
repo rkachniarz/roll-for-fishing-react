@@ -13,6 +13,7 @@ import { TIME, clock } from '../src/engine/time.js';
 import { WATER, bringFeature, fishOf } from '../src/engine/features.js';
 import { diceFrom } from '../src/engine/state.js';
 import { content } from '../src/generated/content.js';
+import { rollStats } from '../src/engine/character.js';
 import { MAP_SIZE } from '../src/generated/map-paper.js';
 
 /** @typedef {import('../src/engine/state.js').GameState} GameState */
@@ -514,6 +515,43 @@ test('a save from version 34 has its Fish Find a fifth and its Treasure Find as 
     [1, -2, 2, 'd2'],
     'a small one at least ±1; anything not Fish Find untouched; a die a d2',
   );
+});
+
+test("a save from version 35 rolls its class's fixed total again, and its waiting fish are one point easier, worth as much (16.3, 16.4, D221)", () => {
+  const s = game(13);
+  const pike = { species: 'northern-pike', subname: -1, band: 3, size: 100, difficulty: 4, xp: 4, rarity: 'rare' };
+  const old = {
+    ...s,
+    version: 35,
+    character: { ...s.character, classId: 'fishing-wizard', stats: { fishingSkill: 5, fishFind: 2, lootFind: 5 } },
+    escaped: { [POOL]: [pike] },
+    champions: { [POOL]: [{ class: 'witch', fish: { ...pike, champion: 'witch' }, x: 0, y: 0, born: 0 }] },
+  };
+  const migrated = deserialize(JSON.stringify(old));
+  const { fishingSkill, fishFind, lootFind } = migrated.character.stats;
+  assert.equal(fishingSkill + fishFind + lootFind, 4, 'the fixed total');
+  assert.ok(fishFind >= 2, "the Wizard's own stat");
+  assert.deepEqual(deserialize(JSON.stringify(old)).character.stats, migrated.character.stats, 'the same split every time');
+  assert.equal(migrated.escaped[POOL][0].difficulty, 3);
+  assert.equal(migrated.escaped[POOL][0].xp, 4);
+  assert.equal(migrated.champions[POOL][0].fish.difficulty, 3);
+  assert.equal(migrated.champions[POOL][0].fish.xp, 4);
+});
+
+test('each class starts with 2 in its own stat and 2 points rolled, a d3 each (16.3, D213, D221)', () => {
+  const own = { 'fish-fighter': 'fishingSkill', 'fishing-wizard': 'fishFind', 'rogue-fisher': 'lootFind' };
+  const dice = diceFor(createRng(7));
+  for (const [classId, stat] of Object.entries(own)) {
+    /** @type {Set<string>} */
+    const splits = new Set();
+    for (let i = 0; i < 300; i++) {
+      const stats = rollStats(classId, dice);
+      assert.equal(stats.fishingSkill + stats.fishFind + stats.lootFind, 4, classId);
+      assert.ok(stats[/** @type {'fishingSkill'} */ (stat)] >= 2, classId);
+      splits.add(`${stats.fishingSkill},${stats.fishFind},${stats.lootFind}`);
+    }
+    assert.equal(splits.size, 6, `${classId}: every split it can roll`);
+  }
 });
 
 test("a fish bites on d20 + Fish Find at or over the spot's threshold, 11 at every fishing place: even odds with none (R3.1, D213)", () => {

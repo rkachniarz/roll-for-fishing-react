@@ -113,6 +113,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - D204 The owner's answers on REVIEW.md: the town and its events _(refined by D208)_
 - D211 The green sun and the blood moon come into the game
 - D213 Starting stats: a fixed total, rolled; every point worth 5%; the classes as first meant _(refined by D214, D215, D219 and D220)_
+- D221 How 16.3 and 16.4 were built: the fixed total on a d3, fish a point easier with XP one over the difficulty
 
 ## The cast, the bite and the catch
 
@@ -231,6 +232,7 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 - D211 The green sun and the blood moon come into the game
 - D212 A pool's predator grows a size band for every fish it eats, any night _(refined by D219)_
 - D213 Starting stats: a fixed total, rolled; every point worth 5%; the classes as first meant _(refined by D214, D215, D219 and D220)_
+- D221 How 16.3 and 16.4 were built: the fixed total on a d3, fish a point easier with XP one over the difficulty
 
 ## Life under the surface
 
@@ -586,6 +588,8 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 - D203 The owner's answers on REVIEW.md: the fish pass _(refined by D208 and D219)_
 - D208 The owner's notes on REVIEW.md, 2026-12-04
 - D210 Fixes from the code review of 2026-12-06
+- D213 Starting stats: a fixed total, rolled; every point worth 5%; the classes as first meant _(refined by D214, D215, D219 and D220)_
+- D221 How 16.3 and 16.4 were built: the fixed total on a d3, fish a point easier with XP one over the difficulty
 
 ## Places, events and the town
 

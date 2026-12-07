@@ -9,17 +9,8 @@
     "f": "Fishing Wizard"
   },
   "stats": {
-    "fishingSkill": {
-      "min": 1,
-      "max": 5
-    },
-    "fishFind": {
-      "min": 1,
-      "max": 2
-    },
-    "lootFind": {
-      "min": 1,
-      "max": 5
-    }
+    "own": "fishFind",
+    "points": 2,
+    "rolled": 2
   }
 }

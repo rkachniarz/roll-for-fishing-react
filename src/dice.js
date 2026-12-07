@@ -68,6 +68,11 @@ export function diceFor(rng) {
     return getRandomNumber(1, 14);
   }
 
+  /** A d3, for which stat a starting character's rolled point goes to (D221): 1 Skill, 2 Fish Find, 3 Loot Find. */
+  function roll3() {
+    return getRandomNumber(1, 3);
+  }
+
   function roll12() {
     return getRandomNumber(1, 12);
   }
@@ -124,5 +129,5 @@ export function diceFor(rng) {
     return getRandomNumber(1, 2) === 1 ? 5 : -5;
   }
 
-  return { getRandomNumber, roll20, roll20Kept, roll100, roll14, roll12, roll6, roll4, roll2, roll8Reroll8, roll2d6, roll4d10, rollSigned6, rollSigned10, flipCoin5 };
+  return { getRandomNumber, roll20, roll20Kept, roll100, roll14, roll12, roll6, roll4, roll3, roll2, roll8Reroll8, roll2d6, roll4d10, rollSigned6, rollSigned10, flipCoin5 };
 }

@@ -18,7 +18,7 @@ export const content = {
         "b": 2.94,
         "from": "Arapaima gigas"
       },
-      "difficulty": 3,
+      "difficulty": 2,
       "rarity": "epic",
       "swims": "surface",
       "predator": true,
@@ -77,7 +77,7 @@ export const content = {
         "b": 3,
         "from": "Toxotes jaculatrix"
       },
-      "difficulty": -1,
+      "difficulty": -2,
       "rarity": "uncommon",
       "swims": "surface",
       "shoals": true,
@@ -134,7 +134,7 @@ export const content = {
         "b": 3.14,
         "from": "Leuciscus aspius"
       },
-      "difficulty": 1,
+      "difficulty": 0,
       "rarity": "rare",
       "swims": "upper",
       "predator": true,
@@ -196,7 +196,7 @@ export const content = {
         "b": 2.97,
         "from": "Barbus barbus"
       },
-      "difficulty": 1,
+      "difficulty": 0,
       "rarity": "uncommon",
       "swims": "bottom",
       "shoals": true,
@@ -259,7 +259,7 @@ export const content = {
         "b": 3,
         "from": "Lates calcarifer"
       },
-      "difficulty": 2,
+      "difficulty": 1,
       "rarity": "uncommon",
       "swims": "lower",
       "predator": true,
@@ -317,7 +317,7 @@ export const content = {
         "b": 3.06,
         "from": "Pomoxis nigromaculatus"
       },
-      "difficulty": -1,
+      "difficulty": -2,
       "rarity": "uncommon",
       "swims": "upper",
       "predator": true,
@@ -383,7 +383,7 @@ export const content = {
         "b": 3.1,
         "from": "Dallia pectoralis"
       },
-      "difficulty": -1,
+      "difficulty": -2,
       "rarity": "rare",
       "swims": "lower",
       "plants": [
@@ -443,7 +443,7 @@ export const content = {
         "b": 3.12,
         "from": "Alburnus alburnus"
       },
-      "difficulty": -2,
+      "difficulty": -3,
       "rarity": "common",
       "swims": "surface",
       "shoals": true,
@@ -501,7 +501,7 @@ export const content = {
         "b": 3.13,
         "from": "Lepomis macrochirus"
       },
-      "difficulty": -1,
+      "difficulty": -2,
       "rarity": "uncommon",
       "swims": "lower",
       "plants": [
@@ -564,7 +564,7 @@ export const content = {
         "b": 3.12,
         "from": "Amia calva"
       },
-      "difficulty": 1,
+      "difficulty": 0,
       "rarity": "rare",
       "swims": "lower",
       "predator": true,
@@ -626,7 +626,7 @@ export const content = {
         "b": 3.03,
         "from": "Salvelinus fontinalis"
       },
-      "difficulty": 0,
+      "difficulty": -1,
       "rarity": "uncommon",
       "swims": "upper",
       "spawn": {
@@ -683,7 +683,7 @@ export const content = {
         "b": 3.12,
         "from": "Ameiurus nebulosus"
       },
-      "difficulty": 0,
+      "difficulty": -1,
       "rarity": "uncommon",
       "swims": "bottom",
       "spawn": {
@@ -743,7 +743,7 @@ export const content = {
         "b": 3.03,
         "from": "Salmo trutta"
       },
-      "difficulty": 0,
+      "difficulty": -1,
       "rarity": "uncommon",
       "swims": "lower",
       "predator": true,
@@ -806,7 +806,7 @@ export const content = {
         "b": 3.06,
         "from": "Carcharhinus leucas"
       },
-      "difficulty": 3,
+      "difficulty": 2,
       "rarity": "epic",
       "swims": "upper",
       "predator": true,
@@ -863,7 +863,7 @@ export const content = {
         "b": 3.04,
         "from": "Lota lota"
       },
-      "difficulty": 1,
+      "difficulty": 0,
       "rarity": "common",
       "swims": "bottom",
       "predator": true,
@@ -928,7 +928,7 @@ export const content = {
         "b": 3.21,
         "from": "Mallotus villosus"
       },
-      "difficulty": -1,
+      "difficulty": -2,
       "rarity": "rare",
       "swims": "upper",
       "shoals": true,
@@ -985,7 +985,7 @@ export const content = {
         "b": 3.05,
         "from": "Esox reichertii"
       },
-      "difficulty": 1,
+      "difficulty": 0,
       "rarity": "epic",
       "swims": "lower",
       "predator": true,
@@ -1044,7 +1044,7 @@ export const content = {
         "b": 3.08,
         "from": "Perccottus glenii"
       },
-      "difficulty": -1,
+      "difficulty": -2,
       "rarity": "uncommon",
       "swims": "bottom",
       "predator": true,
@@ -1109,7 +1109,7 @@ export const content = {
         "b": 3.14,
         "from": "Umbra limi"
       },
-      "difficulty": -2,
+      "difficulty": -3,
       "rarity": "common",
       "swims": "lower",
       "plants": [
@@ -1166,7 +1166,7 @@ export const content = {
         "b": 3.07,
         "from": "Esox niger"
       },
-      "difficulty": 0,
+      "difficulty": -1,
       "rarity": "epic",
       "swims": "lower",
       "predator": true,
@@ -1226,7 +1226,7 @@ export const content = {
         "b": 3.13,
         "from": "Ictalurus punctatus"
       },
-      "difficulty": 1,
+      "difficulty": 0,
       "rarity": "uncommon",
       "swims": "bottom",
       "spawn": {
@@ -1285,7 +1285,7 @@ export const content = {
         "b": 3.13,
         "from": "Squalius cephalus"
       },
-      "difficulty": 0,
+      "difficulty": -1,
       "rarity": "common",
       "swims": "upper",
       "predator": true,
@@ -1342,7 +1342,7 @@ export const content = {
         "b": 3.15,
         "from": "Coregonus artedi"
       },
-      "difficulty": 0,
+      "difficulty": -1,
       "rarity": "uncommon",
       "swims": "upper",
       "spawn": {
@@ -1400,7 +1400,7 @@ export const content = {
         "b": 3.06,
         "from": "Chitala ornata"
       },
-      "difficulty": 1,
+      "difficulty": 0,
       "rarity": "epic",
       "swims": "lower",
       "predator": true,
@@ -1459,7 +1459,7 @@ export const content = {
         "b": 3.03,
         "from": "Latimeria chalumnae"
       },
-      "difficulty": 2,
+      "difficulty": 1,
       "rarity": "epic",
       "endangered": true,
       "swims": "bottom",
@@ -1511,7 +1511,7 @@ export const content = {
         "b": 3.14,
         "from": "Abramis brama"
       },
-      "difficulty": 0,
+      "difficulty": -1,
       "rarity": "common",
       "swims": "bottom",
       "shoals": true,
@@ -1576,7 +1576,7 @@ export const content = {
         "b": 2.95,
         "from": "Cyprinus carpio"
       },
-      "difficulty": 1,
+      "difficulty": 0,
       "rarity": "common",
       "endangered": true,
       "swims": "bottom",
@@ -1647,7 +1647,7 @@ export const content = {
         "b": 3.04,
         "from": "Carassius carassius"
       },
-      "difficulty": -1,
+      "difficulty": -2,
       "rarity": "common",
       "swims": "lower",
       "shoals": true,
@@ -1709,7 +1709,7 @@ export const content = {
         "b": 3.15,
         "from": "Leuciscus leuciscus"
       },
-      "difficulty": -1,
+      "difficulty": -2,
       "rarity": "common",
       "swims": "surface",
       "shoals": true,
@@ -1763,7 +1763,7 @@ export const content = {
         "b": 3.15,
         "from": "Myoxocephalus thompsonii"
       },
-      "difficulty": -1,
+      "difficulty": -2,
       "rarity": "uncommon",
       "swims": "bottom",
       "spawn": {
@@ -1818,7 +1818,7 @@ export const content = {
         "b": 3.03,
         "from": "Symphysodon aequifasciatus"
       },
-      "difficulty": -2,
+      "difficulty": -3,
       "rarity": "epic",
       "swims": "lower",
       "shoals": true,
@@ -1873,7 +1873,7 @@ export const content = {
         "b": 3.17,
         "from": "Anguilla anguilla"
       },
-      "difficulty": 3,
+      "difficulty": 2,
       "rarity": "epic",
       "swims": "bottom",
       "predator": true,
@@ -1931,7 +1931,7 @@ export const content = {
         "b": 2.99,
         "from": "Labidochromis caeruleus"
       },
-      "difficulty": -2,
+      "difficulty": -3,
       "rarity": "uncommon",
       "swims": "lower",
       "swim": {
@@ -1982,7 +1982,7 @@ export const content = {
         "b": 3.05,
         "from": "Carassius gibelio"
       },
-      "difficulty": -1,
+      "difficulty": -2,
       "rarity": "common",
       "swims": "bottom",
       "shoals": true,
@@ -2045,7 +2045,7 @@ export const content = {
         "b": 3.18,
         "from": "Anableps anableps"
       },
-      "difficulty": -1,
+      "difficulty": -2,
       "rarity": "rare",
       "swims": "surface",
       "shoals": true,
@@ -2101,7 +2101,7 @@ export const content = {
         "b": 2.99,
         "from": "Cyphotilapia frontosa"
       },
-      "difficulty": -1,
+      "difficulty": -2,
       "rarity": "rare",
       "swims": "bottom",
       "shoals": true,
@@ -2149,7 +2149,7 @@ export const content = {
         "b": 3.03,
         "from": "Salvelinus alpinus"
       },
-      "difficulty": 1,
+      "difficulty": 0,
       "rarity": "uncommon",
       "endangered": true,
       "swims": "lower",
@@ -2207,7 +2207,7 @@ export const content = {
         "b": 3.09,
         "from": "Thymallus arcticus"
       },
-      "difficulty": 0,
+      "difficulty": -1,
       "rarity": "rare",
       "swims": "upper",
       "shoals": true,
@@ -2264,7 +2264,7 @@ export const content = {
         "b": 3.28,
         "from": "Acipenser baerii"
       },
-      "difficulty": 2,
+      "difficulty": 1,
       "rarity": "epic",
       "swims": "bottom",
       "spawn": {
@@ -2326,7 +2326,7 @@ export const content = {
         "b": 3.06,
         "from": "Urogymnus polylepis"
       },
-      "difficulty": 3,
+      "difficulty": 2,
       "rarity": "rare",
       "endangered": true,
       "swims": "bottom",
@@ -2378,7 +2378,7 @@ export const content = {
         "b": 3.01,
         "from": "Osphronemus goramy"
       },
-      "difficulty": 0,
+      "difficulty": -1,
       "rarity": "uncommon",
       "swims": "upper",
       "plants": [
@@ -2441,7 +2441,7 @@ export const content = {
         "b": 3.09,
         "from": "Salminus brasiliensis"
       },
-      "difficulty": 1,
+      "difficulty": 0,
       "rarity": "epic",
       "endangered": true,
       "swims": "upper",
@@ -2502,7 +2502,7 @@ export const content = {
         "b": 3,
         "from": "Tor putitora"
       },
-      "difficulty": 2,
+      "difficulty": 1,
       "rarity": "epic",
       "endangered": true,
       "swims": "lower",
@@ -2564,7 +2564,7 @@ export const content = {
         "b": 3.07,
         "from": "Notemigonus crysoleucas"
       },
-      "difficulty": -1,
+      "difficulty": -2,
       "rarity": "uncommon",
       "swims": "upper",
       "plants": [
@@ -2624,7 +2624,7 @@ export const content = {
         "b": 3.02,
         "from": "Hydrocynus goliath"
       },
-      "difficulty": 2,
+      "difficulty": 1,
       "rarity": "epic",
       "swims": "upper",
       "predator": true,
@@ -2675,7 +2675,7 @@ export const content = {
         "b": 3.14,
         "from": "Comephorus baicalensis"
       },
-      "difficulty": -1,
+      "difficulty": -2,
       "rarity": "rare",
       "swims": "lower",
       "spawn": {
@@ -2729,7 +2729,7 @@ export const content = {
         "b": 3.02,
         "from": "Bagarius yarrelli"
       },
-      "difficulty": 2,
+      "difficulty": 1,
       "rarity": "uncommon",
       "swims": "bottom",
       "predator": true,
@@ -2782,7 +2782,7 @@ export const content = {
         "b": 3.09,
         "from": "Ctenopharyngodon idella"
       },
-      "difficulty": 2,
+      "difficulty": 1,
       "rarity": "epic",
       "endangered": true,
       "swims": "upper",
@@ -2843,7 +2843,7 @@ export const content = {
         "b": 3.05,
         "from": "Odontesthes bonariensis"
       },
-      "difficulty": 0,
+      "difficulty": -1,
       "rarity": "uncommon",
       "swims": "surface",
       "predator": true,
@@ -2905,7 +2905,7 @@ export const content = {
         "b": 3.07,
         "from": "Thymallus thymallus"
       },
-      "difficulty": 0,
+      "difficulty": -1,
       "rarity": "uncommon",
       "swims": "upper",
       "shoals": true,
@@ -2964,7 +2964,7 @@ export const content = {
         "b": 3.03,
         "from": "Salmo salar"
       },
-      "difficulty": 2,
+      "difficulty": 1,
       "rarity": "rare",
       "swims": "upper",
       "spawn": {
@@ -3022,7 +3022,7 @@ export const content = {
         "b": 3.12,
         "from": "Gobio gobio"
       },
-      "difficulty": -2,
+      "difficulty": -3,
       "rarity": "common",
       "swims": "bottom",
       "shoals": true,
@@ -3081,7 +3081,7 @@ export const content = {
         "b": 3.07,
         "from": "Beaufortia kweichowensis"
       },
-      "difficulty": -2,
+      "difficulty": -3,
       "rarity": "rare",
       "swims": "bottom",
       "swim": {
@@ -3133,7 +3133,7 @@ export const content = {
         "b": 3.01,
         "from": "Hucho hucho"
       },
-      "difficulty": 2,
+      "difficulty": 1,
       "rarity": "epic",
       "endangered": true,
       "swims": "lower",
@@ -3194,7 +3194,7 @@ export const content = {
         "b": 3.48,
         "from": "Chaenocephalus aceratus"
       },
-      "difficulty": 0,
+      "difficulty": -1,
       "rarity": "epic",
       "swims": "bottom",
       "predator": true,
@@ -3254,7 +3254,7 @@ export const content = {
         "b": 3.15,
         "from": "Leuciscus idus"
       },
-      "difficulty": 0,
+      "difficulty": -1,
       "rarity": "uncommon",
       "swims": "upper",
       "predator": true,
@@ -3315,7 +3315,7 @@ export const content = {
         "b": 3.03,
         "from": "Salmo trutta"
       },
-      "difficulty": 1,
+      "difficulty": 0,
       "rarity": "rare",
       "swims": "upper",
       "predator": true,
@@ -3376,7 +3376,7 @@ export const content = {
         "b": 3.19,
         "from": "Acipenser fulvescens"
       },
-      "difficulty": 3,
+      "difficulty": 2,
       "rarity": "epic",
       "endangered": true,
       "swims": "bottom",
@@ -3438,7 +3438,7 @@ export const content = {
         "b": 3.02,
         "from": "Salvelinus namaycush"
       },
-      "difficulty": 1,
+      "difficulty": 0,
       "rarity": "uncommon",
       "swims": "lower",
       "predator": true,
@@ -3496,7 +3496,7 @@ export const content = {
         "b": 3.23,
         "from": "Coregonus clupeaformis"
       },
-      "difficulty": 0,
+      "difficulty": -1,
       "rarity": "uncommon",
       "swims": "lower",
       "spawn": {
@@ -3553,7 +3553,7 @@ export const content = {
         "b": 3.03,
         "from": "Salmo salar"
       },
-      "difficulty": 1,
+      "difficulty": 0,
       "rarity": "epic",
       "swims": "upper",
       "spawn": {
@@ -3612,7 +3612,7 @@ export const content = {
         "b": 3.08,
         "from": "Micropterus salmoides"
       },
-      "difficulty": 0,
+      "difficulty": -1,
       "rarity": "rare",
       "swims": "lower",
       "predator": true,
@@ -3674,7 +3674,7 @@ export const content = {
         "b": 3.07,
         "from": "Brachymystax lenok"
       },
-      "difficulty": 0,
+      "difficulty": -1,
       "rarity": "rare",
       "swims": "upper",
       "spawn": {
@@ -3732,7 +3732,7 @@ export const content = {
         "b": 2.99,
         "from": "Cyclopterus lumpus"
       },
-      "difficulty": 0,
+      "difficulty": -1,
       "rarity": "rare",
       "swims": "bottom",
       "spawn": {
@@ -3788,7 +3788,7 @@ export const content = {
         "b": 3.13,
         "from": "Cottus gobio"
       },
-      "difficulty": -2,
+      "difficulty": -3,
       "rarity": "common",
       "swims": "bottom",
       "spawn": {
@@ -3841,7 +3841,7 @@ export const content = {
         "b": 3.17,
         "from": "Anguilla anguilla"
       },
-      "difficulty": 1,
+      "difficulty": 0,
       "rarity": "uncommon",
       "endangered": true,
       "swims": "bottom",
@@ -3904,7 +3904,7 @@ export const content = {
         "b": 3.12,
         "from": "Umbra krameri"
       },
-      "difficulty": -2,
+      "difficulty": -3,
       "rarity": "epic",
       "endangered": true,
       "swims": "lower",
@@ -3964,7 +3964,7 @@ export const content = {
         "b": 3.2,
         "from": "Coregonus lavaretus"
       },
-      "difficulty": 0,
+      "difficulty": -1,
       "rarity": "uncommon",
       "endangered": true,
       "swims": "upper",
@@ -4023,7 +4023,7 @@ export const content = {
         "b": 2.96,
         "from": "Lutjanus argentimaculatus"
       },
-      "difficulty": 1,
+      "difficulty": 0,
       "rarity": "epic",
       "swims": "lower",
       "predator": true,
@@ -4077,7 +4077,7 @@ export const content = {
         "b": 3.17,
         "from": "Anguilla anguilla"
       },
-      "difficulty": 2,
+      "difficulty": 1,
       "rarity": "epic",
       "swims": "bottom",
       "spawn": {
@@ -4133,7 +4133,7 @@ export const content = {
         "b": 3.14,
         "from": "Phoxinus phoxinus"
       },
-      "difficulty": -2,
+      "difficulty": -3,
       "rarity": "common",
       "swims": "upper",
       "shoals": true,
@@ -4192,7 +4192,7 @@ export const content = {
         "b": 3,
         "from": "Periophthalmus barbarus"
       },
-      "difficulty": -1,
+      "difficulty": -2,
       "rarity": "uncommon",
       "swims": "surface",
       "swim": {
@@ -4242,7 +4242,7 @@ export const content = {
         "b": 3.08,
         "from": "Esox masquinongy"
       },
-      "difficulty": 2,
+      "difficulty": 1,
       "rarity": "epic",
       "endangered": true,
       "swims": "upper",
@@ -4307,7 +4307,7 @@ export const content = {
         "b": 3.12,
         "from": "Chondrostoma nasus"
       },
-      "difficulty": 0,
+      "difficulty": -1,
       "rarity": "uncommon",
       "swims": "bottom",
       "shoals": true,
@@ -4365,7 +4365,7 @@ export const content = {
         "b": 3.08,
         "from": "Esox lucius"
       },
-      "difficulty": 1,
+      "difficulty": 0,
       "rarity": "rare",
       "swims": "lower",
       "predator": true,
@@ -4431,7 +4431,7 @@ export const content = {
         "b": 3.01,
         "from": "Channa argus"
       },
-      "difficulty": 1,
+      "difficulty": 0,
       "rarity": "rare",
       "swims": "surface",
       "predator": true,
@@ -4489,7 +4489,7 @@ export const content = {
         "b": 3.27,
         "from": "Coregonus migratorius"
       },
-      "difficulty": 0,
+      "difficulty": -1,
       "rarity": "rare",
       "endangered": true,
       "swims": "upper",
@@ -4552,7 +4552,7 @@ export const content = {
         "b": 3.05,
         "from": "Polypterus ornatipinnis"
       },
-      "difficulty": 0,
+      "difficulty": -1,
       "rarity": "rare",
       "swims": "bottom",
       "predator": true,
@@ -4610,7 +4610,7 @@ export const content = {
         "b": 3.02,
         "from": "Astronotus ocellatus"
       },
-      "difficulty": -1,
+      "difficulty": -2,
       "rarity": "rare",
       "swims": "lower",
       "predator": true,
@@ -4667,7 +4667,7 @@ export const content = {
         "b": 3,
         "from": "Piaractus brachypomus"
       },
-      "difficulty": 1,
+      "difficulty": 0,
       "rarity": "epic",
       "swims": "surface",
       "spawn": {
@@ -4728,7 +4728,7 @@ export const content = {
         "b": 3.2,
         "from": "Hydrolycus scomberoides"
       },
-      "difficulty": 1,
+      "difficulty": 0,
       "rarity": "epic",
       "swims": "upper",
       "predator": true,
@@ -4787,7 +4787,7 @@ export const content = {
         "b": 3.07,
         "from": "Cichla ocellaris"
       },
-      "difficulty": 0,
+      "difficulty": -1,
       "rarity": "rare",
       "swims": "lower",
       "predator": true,
@@ -4840,7 +4840,7 @@ export const content = {
         "b": 3.11,
         "from": "Perca fluviatilis"
       },
-      "difficulty": 0,
+      "difficulty": -1,
       "rarity": "common",
       "swims": "lower",
       "predator": true,
@@ -4900,7 +4900,7 @@ export const content = {
         "b": 3.16,
         "from": "Boreogadus saida"
       },
-      "difficulty": -1,
+      "difficulty": -2,
       "rarity": "rare",
       "swims": "upper",
       "spawn": {
@@ -4959,7 +4959,7 @@ export const content = {
         "b": 3.11,
         "from": "Lepomis gibbosus"
       },
-      "difficulty": -1,
+      "difficulty": -2,
       "rarity": "uncommon",
       "swims": "lower",
       "plants": [
@@ -5019,7 +5019,7 @@ export const content = {
         "b": 3.03,
         "from": "Oncorhynchus mykiss"
       },
-      "difficulty": 1,
+      "difficulty": 0,
       "rarity": "uncommon",
       "swims": "upper",
       "spawn": {
@@ -5077,7 +5077,7 @@ export const content = {
         "b": 3.16,
         "from": "Pygocentrus nattereri"
       },
-      "difficulty": -1,
+      "difficulty": -2,
       "rarity": "rare",
       "swims": "lower",
       "predator": true,
@@ -5139,7 +5139,7 @@ export const content = {
         "b": 3.07,
         "from": "Phractocephalus hemioliopterus"
       },
-      "difficulty": 2,
+      "difficulty": 1,
       "rarity": "uncommon",
       "swims": "bottom",
       "predator": true,
@@ -5195,7 +5195,7 @@ export const content = {
         "b": 3.16,
         "from": "Rutilus rutilus"
       },
-      "difficulty": -1,
+      "difficulty": -2,
       "rarity": "common",
       "swims": "upper",
       "shoals": true,
@@ -5254,7 +5254,7 @@ export const content = {
         "b": 3.09,
         "from": "Ambloplites rupestris"
       },
-      "difficulty": -1,
+      "difficulty": -2,
       "rarity": "uncommon",
       "swims": "lower",
       "predator": true,
@@ -5314,7 +5314,7 @@ export const content = {
         "b": 3.16,
         "from": "Scardinius erythrophthalmus"
       },
-      "difficulty": -1,
+      "difficulty": -2,
       "rarity": "common",
       "swims": "surface",
       "shoals": true,
@@ -5376,7 +5376,7 @@ export const content = {
         "b": 3,
         "from": "Gymnocephalus cernua"
       },
-      "difficulty": -1,
+      "difficulty": -2,
       "rarity": "common",
       "swims": "bottom",
       "shoals": true,
@@ -5438,7 +5438,7 @@ export const content = {
         "b": 3.14,
         "from": "Sander canadensis"
       },
-      "difficulty": 0,
+      "difficulty": -1,
       "rarity": "rare",
       "swims": "bottom",
       "predator": true,
@@ -5496,7 +5496,7 @@ export const content = {
         "b": 3.03,
         "from": "Petromyzon marinus"
       },
-      "difficulty": 1,
+      "difficulty": 0,
       "rarity": "rare",
       "swims": "bottom",
       "spawn": {
@@ -5552,7 +5552,7 @@ export const content = {
         "b": 3.12,
         "from": "Ameiurus nebulosus"
       },
-      "difficulty": -1,
+      "difficulty": -2,
       "rarity": "common",
       "swims": "bottom",
       "shoals": true,
@@ -5608,7 +5608,7 @@ export const content = {
         "b": 3.1,
         "from": "Osteoglossum bicirrhosum"
       },
-      "difficulty": 1,
+      "difficulty": 0,
       "rarity": "epic",
       "swims": "surface",
       "swim": {
@@ -5658,7 +5658,7 @@ export const content = {
         "b": 3.15,
         "from": "Blicca bjoerkna"
       },
-      "difficulty": -1,
+      "difficulty": -2,
       "rarity": "common",
       "swims": "lower",
       "shoals": true,
@@ -5719,7 +5719,7 @@ export const content = {
         "b": 3.1,
         "from": "Hypophthalmichthys molitrix"
       },
-      "difficulty": 1,
+      "difficulty": 0,
       "rarity": "rare",
       "swims": "upper",
       "shoals": true,
@@ -5777,7 +5777,7 @@ export const content = {
         "b": 3.04,
         "from": "Micropterus dolomieu"
       },
-      "difficulty": 0,
+      "difficulty": -1,
       "rarity": "uncommon",
       "swims": "lower",
       "predator": true,
@@ -5836,7 +5836,7 @@ export const content = {
         "b": 3.18,
         "from": "Osmerus eperlanus"
       },
-      "difficulty": -1,
+      "difficulty": -2,
       "rarity": "common",
       "swims": "upper",
       "shoals": true,
@@ -5895,7 +5895,7 @@ export const content = {
         "b": 3.15,
         "from": "Liparis liparis"
       },
-      "difficulty": -1,
+      "difficulty": -2,
       "rarity": "rare",
       "swims": "bottom",
       "spawn": {
@@ -5949,7 +5949,7 @@ export const content = {
         "b": 2.99,
         "from": "Schizothorax richardsonii"
       },
-      "difficulty": -1,
+      "difficulty": -2,
       "rarity": "epic",
       "swims": "bottom",
       "spawn": {
@@ -6009,7 +6009,7 @@ export const content = {
         "b": 3.28,
         "from": "Acipenser ruthenus"
       },
-      "difficulty": 1,
+      "difficulty": 0,
       "rarity": "rare",
       "swims": "bottom",
       "spawn": {
@@ -6069,7 +6069,7 @@ export const content = {
         "b": 2.96,
         "from": "Barbatula barbatula"
       },
-      "difficulty": -2,
+      "difficulty": -3,
       "rarity": "common",
       "swims": "bottom",
       "plants": [
@@ -6128,7 +6128,7 @@ export const content = {
         "b": 3.08,
         "from": "Gadus morhua"
       },
-      "difficulty": 2,
+      "difficulty": 1,
       "rarity": "epic",
       "swims": "lower",
       "predator": true,
@@ -6195,7 +6195,7 @@ export const content = {
         "b": 2.99,
         "from": "Silurus glanis"
       },
-      "difficulty": 3,
+      "difficulty": 2,
       "rarity": "epic",
       "swims": "bottom",
       "predator": true,
@@ -6257,7 +6257,7 @@ export const content = {
         "b": 3.11,
         "from": "Perca fluviatilis"
       },
-      "difficulty": 2,
+      "difficulty": 1,
       "rarity": "epic",
       "swims": "lower",
       "predator": true,
@@ -6320,7 +6320,7 @@ export const content = {
         "b": 3.06,
         "from": "Carcharhinus leucas"
       },
-      "difficulty": 3,
+      "difficulty": 2,
       "rarity": "epic",
       "swims": "bottom",
       "predator": true,
@@ -6382,7 +6382,7 @@ export const content = {
         "b": 2.99,
         "from": "Oreochromis niloticus"
       },
-      "difficulty": 0,
+      "difficulty": -1,
       "rarity": "uncommon",
       "swims": "lower",
       "spawn": {
@@ -6443,7 +6443,7 @@ export const content = {
         "b": 3.04,
         "from": "Hucho taimen"
       },
-      "difficulty": 2,
+      "difficulty": 1,
       "rarity": "epic",
       "endangered": true,
       "swims": "lower",
@@ -6503,7 +6503,7 @@ export const content = {
         "b": 3.02,
         "from": "Tinca tinca"
       },
-      "difficulty": 0,
+      "difficulty": -1,
       "rarity": "uncommon",
       "swims": "bottom",
       "plants": [
@@ -6565,7 +6565,7 @@ export const content = {
         "b": 3.07,
         "from": "Pseudoplatystoma fasciatum"
       },
-      "difficulty": 1,
+      "difficulty": 0,
       "rarity": "rare",
       "swims": "bottom",
       "predator": true,
@@ -6616,7 +6616,7 @@ export const content = {
         "b": 3.1,
         "from": "Hoplias malabaricus"
       },
-      "difficulty": 0,
+      "difficulty": -1,
       "rarity": "epic",
       "swims": "lower",
       "predator": true,
@@ -6677,7 +6677,7 @@ export const content = {
         "b": 3.21,
         "from": "Coregonus albula"
       },
-      "difficulty": -1,
+      "difficulty": -2,
       "rarity": "common",
       "swims": "upper",
       "shoals": true,
@@ -6739,7 +6739,7 @@ export const content = {
         "b": 3.15,
         "from": "Sander vitreus"
       },
-      "difficulty": 0,
+      "difficulty": -1,
       "rarity": "uncommon",
       "swims": "lower",
       "predator": true,
@@ -6801,7 +6801,7 @@ export const content = {
         "b": 3.1,
         "from": "Misgurnus fossilis"
       },
-      "difficulty": -1,
+      "difficulty": -2,
       "rarity": "uncommon",
       "swims": "bottom",
       "spawn": {
@@ -6859,7 +6859,7 @@ export const content = {
         "b": 2.99,
         "from": "Silurus glanis"
       },
-      "difficulty": 3,
+      "difficulty": 2,
       "rarity": "rare",
       "swims": "bottom",
       "predator": true,
@@ -6924,7 +6924,7 @@ export const content = {
         "b": 3,
         "from": "Catostomus commersonii"
       },
-      "difficulty": 0,
+      "difficulty": -1,
       "rarity": "common",
       "swims": "bottom",
       "shoals": true,
@@ -6981,7 +6981,7 @@ export const content = {
         "b": 3.06,
         "from": "Odontesthes hatcheri"
       },
-      "difficulty": -1,
+      "difficulty": -2,
       "rarity": "uncommon",
       "swims": "surface",
       "spawn": {
@@ -7037,7 +7037,7 @@ export const content = {
         "b": 3.01,
         "from": "Percichthys trucha"
       },
-      "difficulty": -1,
+      "difficulty": -2,
       "rarity": "rare",
       "endangered": true,
       "swims": "lower",
@@ -7097,7 +7097,7 @@ export const content = {
         "b": 3.19,
         "from": "Anarhichas lupus"
       },
-      "difficulty": 2,
+      "difficulty": 1,
       "rarity": "epic",
       "swims": "bottom",
       "predator": true,
@@ -7154,7 +7154,7 @@ export const content = {
         "b": 3.05,
         "from": "Perca flavescens"
       },
-      "difficulty": -1,
+      "difficulty": -2,
       "rarity": "common",
       "swims": "lower",
       "predator": true,
@@ -7213,7 +7213,7 @@ export const content = {
         "b": 3.12,
         "from": "Sander lucioperca"
       },
-      "difficulty": 1,
+      "difficulty": 0,
       "rarity": "uncommon",
       "swims": "lower",
       "predator": true,
@@ -12850,18 +12850,9 @@ export const content = {
         "f": "class.fish-fighter.name.f"
       },
       "stats": {
-        "fishingSkill": {
-          "min": 2,
-          "max": 7
-        },
-        "fishFind": {
-          "min": 1,
-          "max": 1
-        },
-        "lootFind": {
-          "min": 0,
-          "max": 5
-        }
+        "own": "fishingSkill",
+        "points": 2,
+        "rolled": 2
       }
     },
     "fishing-wizard": {
@@ -12874,18 +12865,9 @@ export const content = {
         "f": "class.fishing-wizard.name.f"
       },
       "stats": {
-        "fishingSkill": {
-          "min": 1,
-          "max": 5
-        },
-        "fishFind": {
-          "min": 1,
-          "max": 2
-        },
-        "lootFind": {
-          "min": 1,
-          "max": 5
-        }
+        "own": "fishFind",
+        "points": 2,
+        "rolled": 2
       }
     },
     "rogue-fisher": {
@@ -12898,18 +12880,9 @@ export const content = {
         "f": "class.rogue-fisher.name.f"
       },
       "stats": {
-        "fishingSkill": {
-          "min": 0,
-          "max": 5
-        },
-        "fishFind": {
-          "min": 0,
-          "max": 1
-        },
-        "lootFind": {
-          "min": 5,
-          "max": 10
-        }
+        "own": "lootFind",
+        "points": 2,
+        "rolled": 2
       },
       "effects": [
         {

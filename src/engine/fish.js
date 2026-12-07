@@ -4,7 +4,7 @@
 //
 //   species (weighted, weather-adjusted) -> subname -> size band (shifted by
 //   fishSizeBand, clamped) -> size in whole cm within the band's slice of the
-//   species' range -> difficulty -> XP and rarity.
+//   species' range -> difficulty -> XP (one more than the difficulty, D221) and rarity.
 //
 // Fixed on port: difficulty uses the band after the shift, so a bigger fish is
 // harder; Medium has a name; plain relative weights replace the rescaling.
@@ -32,6 +32,14 @@ import { pick } from './tables.js';
 /** WoW's tiers, lowest first (D49). */
 export const RARITIES = ['poor', 'common', 'uncommon', 'rare', 'epic', 'legendary'];
 const EPIC = RARITIES.indexOf('epic');
+
+/**
+ * What a fish is worth in XP over its difficulty (16.4, D221): every fish was made one point easier and kept its
+ * XP, so a fish's XP is its difficulty, this, and the game values on it (`fishXp`). A value that makes a fish
+ * easier (`fishDifficulty`) still makes it worth less, as before.
+ * @knob
+ */
+export const XP_OVER_DIFFICULTY = 1;
 
 /**
  * @typedef {Object} FishInstance
@@ -87,7 +95,7 @@ export function rollFish(species, values, dice, { minBand = 0, condition } = {})
     band,
     size,
     difficulty,
-    xp: Math.max(difficulty + values.fishXp, 1),
+    xp: Math.max(difficulty + XP_OVER_DIFFICULTY + values.fishXp, 1),
     rarity: fishRarity(s.rarity, bands[band].rarity),
     ...(condition ? { condition: rollCondition(condition) } : {}),
   };

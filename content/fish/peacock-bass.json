@@ -13,7 +13,7 @@
     "b": 3.07,
     "from": "Cichla ocellaris"
   },
-  "difficulty": 0,
+  "difficulty": -1,
   "rarity": "rare",
   "swims": "lower",
   "predator": true,

@@ -12,7 +12,7 @@
     "b": 3.1,
     "from": "Hoplias malabaricus"
   },
-  "difficulty": 0,
+  "difficulty": -1,
   "rarity": "epic",
   "swims": "lower",
   "predator": true,

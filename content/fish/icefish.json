@@ -13,7 +13,7 @@
     "b": 3.48,
     "from": "Chaenocephalus aceratus"
   },
-  "difficulty": 0,
+  "difficulty": -1,
   "rarity": "epic",
   "swims": "bottom",
   "predator": true,

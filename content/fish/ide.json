@@ -12,7 +12,7 @@
     "b": 3.15,
     "from": "Leuciscus idus"
   },
-  "difficulty": 0,
+  "difficulty": -1,
   "rarity": "uncommon",
   "swims": "upper",
   "predator": true,

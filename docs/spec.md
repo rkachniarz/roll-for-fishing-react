@@ -83,7 +83,8 @@ out; the splash only reveals the result. *(D63)*
   the weather, the season and the bait suit it (§C.4, D101); then by depth (D137, D148), spawning (D149) and plants
   (D150).
 - **R3.3** **Size:** a size band (Tiny, Small, Medium, Large, Gigantic, Humongous), then a size in centimetres within that
-  band's slice of the species' range. Bigger bands are harder to land.
+  band's slice of the species' range. Bigger bands are harder to land. A fish is worth its difficulty + 1 in XP
+  (D221): fish were made a point easier and kept their XP (D213).
 - **R3.4** **Something else:** when no fish is found, a roll on the location's non-fish table: nothing, trash, a quest item,
   a collectible, or treasure. Treasure Find and Stuff Find (base plus modifiers, both fed by Loot Find, R6.1) raise the
   better outcomes. *(D20; now treasure, then stuff, then junk, R19.1, D125, D213)*
@@ -134,7 +135,8 @@ The game has no end goal; collecting is the long-term pull. *(D23)*
 - **R6.1** The player has a name (with a generator), a gender (M/F), a class, and three stats, each point worth 5%:
   Fishing Skill (added to the d20), Fish Find (added to the bite's d20, R3.1) and Loot Find (each point +5 Stuff Find
   and +1 Treasure Find, R3.4, R19.1; Treasure Find and Stuff Find stay game values for items and perks). Stats are
-  rolled within the class's ranges at creation, with unlimited rerolls (§C.1, D63, D213). Class names follow the gender where they need to (Rogue Fisherman / Fisherwoman). *(D19, D20)*
+  rolled at creation from a fixed total: 2 in the class's own stat and 2 points more, each to one of the three by a
+  d3, with unlimited rerolls that change the character's shape, not its power (§C.1, D63, D213, D221). Class names follow the gender where they need to (Rogue Fisherman / Fisherwoman). *(D19, D20)*
 - **R6.2** Fish and treasure give XP; levels follow the XP curve (§C.1).
 - **R6.3** Levels bring perks (§C.2): level 1 gives the class's first active ability; levels 3 and 5 offer a choice
   between the class's passive and active; levels 2, 4, 6 and 8 offer a choice of two universal perks; level 7 gives
@@ -440,14 +442,15 @@ Once a catalogue's data is in `content/`, its section here points there instead 
 
 ### §C.1 Classes and levels
 
-| Class (prototype name) | Fishing Skill | Loot Find | Fish Find |
+| Class (prototype name) | Its own stat | Points in it | Points rolled |
 |---|---|---|---|
-| Warrior (Fish Fighter) | 2–7 | 0–5 | 1 |
-| Mage (Fishing Wizard) | 1–5 | 1–5 | 1–2 |
-| Rogue (Rogue Fisherman) | 0–5 | 5–10 | 0–1 |
+| Warrior (Fish Fighter) | Fishing Skill | 2 | 2 |
+| Mage (Fishing Wizard) | Fish Find | 2 | 2 |
+| Rogue (Rogue Fisherman) | Loot Find | 2 | 2 |
 
-Fish Find is the prototype's divided by 5, for the d20 (D213), and Loot Find keeps the prototype's Treasure Find; 16.3
-replaces these ranges with a fixed total.
+Each rolled point goes to Fishing Skill, Fish Find or Loot Find by a d3, so every character starts with 4 points, at
+least 2 in its own stat (D213, D221). The prototype rolled each stat within a range per class (Fighter Skill 2–7,
+Wizard Fish Find 5–10 on the d100, Rogue Treasure Find 5–10); rerolling until they were high paid off.
 
 XP to reach each level: 0, 10, 25, 50, 100, 250, 500, 1000, 2000, 5000 (level 9). The prototype names are the class
 names, with Rogue Fisherwoman for a female Rogue. *(D19)*
