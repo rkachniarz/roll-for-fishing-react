@@ -18,7 +18,7 @@
           "id": "darkness",
           "name": "Darkness",
           "effects": [
-            { "value": "fishFind", "add": -10 },
+            { "value": "fishFind", "add": -2 },
             { "value": "treasureFind", "add": -10 }
           ]
         },

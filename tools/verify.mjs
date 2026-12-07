@@ -694,9 +694,15 @@ await check('junk is landed without a roll', PHONE, '?seed=4&wait=600', async (p
   const tip = (await page.textContent('.tip')) ?? '';
   report('junk: a tap on the link shows its tooltip', junk !== '' && tip.startsWith(junk), tip);
   await page.click('#bag');
-  await page.click('#tab-junk');
-  const slots = await page.locator('#bagBody .slot:not(.empty)').evaluateAll((els) => els.map((e) => e.getAttribute('aria-label')));
-  report('junk: in the bag, under Junk', slots.includes(junk), slots.join(', '));
+  // Junk, or a white find (Loot Find makes them likelier, D213): under its own tab either way.
+  /** @type {string[]} */
+  let slots = [];
+  for (const tab of ['junk', 'stuff']) {
+    await page.click(`#tab-${tab}`);
+    slots = /** @type {string[]} */ (await page.locator('#bagBody .slot:not(.empty)').evaluateAll((els) => els.map((e) => e.getAttribute('aria-label'))));
+    if (slots.some((l) => l?.startsWith(junk))) break;
+  }
+  report('junk: in the bag, under Junk or Stuff', slots.some((l) => l?.startsWith(junk)), slots.join(', '));
   await page.screenshot({ path: 'dist/verify/bag.png' });
   await page.click('#player');
   const rod = await page.getAttribute('[data-slot="rod"]', 'aria-label');
@@ -1064,7 +1070,7 @@ await check('the buff bar', DESKTOP, '?dev&seed=3', async (page) => {
   // The 90 s debuff rounds to 2m, or to 1m once a slow run has ticked it below 90 s.
   report('buff bar: casts and time in the corner', /^3 2m [12]m$/.test(corners.join(' ')), corners.join(' '));
   await page.hover('.buffs .buff >> nth=0');
-  report('buff bar: hovering describes it', /\+20 Fish Find/.test((await page.textContent('.buff-tip')) ?? ''));
+  report('buff bar: hovering describes it', /\+4 Fish Find/.test((await page.textContent('.buff-tip')) ?? ''));
   await page.screenshot({ path: 'dist/verify/buff-bar.png' });
   await page.click('.debuffs .buff', { button: 'right' });
   report("buff bar: a debuff can't be cancelled", (await page.locator('.debuffs .buff').count()) === 1);

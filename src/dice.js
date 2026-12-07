@@ -72,6 +72,11 @@ export function diceFor(rng) {
     return getRandomNumber(1, 12);
   }
 
+  /** A d2, 1 or 2: goblin gear's rolled Fish Find, a d6 before Fish Find went onto the d20 (D213). */
+  function roll2() {
+    return getRandomNumber(1, 2);
+  }
+
   function roll6() {
     return getRandomNumber(1, 6);
   }
@@ -119,5 +124,5 @@ export function diceFor(rng) {
     return getRandomNumber(1, 2) === 1 ? 5 : -5;
   }
 
-  return { getRandomNumber, roll20, roll20Kept, roll100, roll14, roll12, roll6, roll4, roll8Reroll8, roll2d6, roll4d10, rollSigned6, rollSigned10, flipCoin5 };
+  return { getRandomNumber, roll20, roll20Kept, roll100, roll14, roll12, roll6, roll4, roll2, roll8Reroll8, roll2d6, roll4d10, rollSigned6, rollSigned10, flipCoin5 };
 }

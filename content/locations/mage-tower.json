@@ -5,7 +5,7 @@
   "name": "The Mage Tower pools",
   "hidden": true,
   "fragments": 3,
-  "biteThreshold": 50,
+  "biteThreshold": 11,
   "treasureThreshold": 5,
   "stuffThreshold": 20,
   "featureChance": 12,

@@ -11,11 +11,11 @@
   "effects": [
     {
       "value": "bottomFishFind",
-      "add": 10
+      "add": 2
     },
     {
       "value": "otherFishFind",
-      "add": -10
+      "add": -2
     }
   ],
   "placeholder": [

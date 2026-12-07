@@ -23,7 +23,7 @@ const KEY = 'lake/reedy-shore';
 
 /** A game whose welcome is behind it, at a game minute, clear unless told otherwise. */
 function game({ time = 0, seed = 1, clouds = 0, precipitation = 0, fullMoonAt = 0 } = {}) {
-  const s = newGame({ seed, character: { name: 'Testek', gender: 'f', classId: 'rogue', stats: { fishingSkill: 3, fishFind: 5, treasureFind: 7 }, luck: 0, xp: 0 } });
+  const s = newGame({ seed, character: { name: 'Testek', gender: 'f', classId: 'rogue', stats: { fishingSkill: 3, fishFind: 5, lootFind: 7 }, luck: 0, xp: 0 } });
   return { ...s, time, fullMoonAt, weather: { ...s.weather, clouds, precipitation }, eventsSeen: { welcome: 1 } };
 }
 
@@ -95,11 +95,11 @@ test('a green sun holds the weather clear to sunset: the weather does not move (
   assert.equal(moved, 0);
 });
 
-test("under a green sun, where plants grow: fish find −10, and everything caught that isn't a fish is one of the spot's plants (D211)", () => {
+test("under a green sun, where plants grow: fish find −2, and everything caught that isn't a fish is one of the spot's plants (D211)", () => {
   const s = game({ time: SEASON + 4 * DAY + 12 * 60 });
   const green = { ...s, omens: { green: { from: 0, to: 1e9 } } };
   const plain = valuesFor(/** @type {GameState} */ (s)).flat.fishFind;
-  assert.equal(valuesFor(/** @type {GameState} */ (green)).flat.fishFind, plain - 10);
+  assert.equal(valuesFor(/** @type {GameState} */ (green)).flat.fishFind, plain - 2);
   assert.ok(conditionBuffs(/** @type {GameState} */ (green), 0).some((b) => b.id === 'green-sun'));
   assert.deepEqual(omenBuffs(/** @type {GameState} */ (s)), []);
   // The open water grows no plants: the green sun changes nothing there.

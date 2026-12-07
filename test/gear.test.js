@@ -29,7 +29,7 @@ const EVERY_FACE = Array.from({ length: 20 }, (_, i) => i + 1);
 function geared(rolled, { seed = 1, slot = 'rod' } = {}) {
   const id = slot === 'rod' ? ROD : TRINKET;
   content.items[id] = { id, category: 'treasure', name: 'Test goblin gear', rarity: 'rare', value: 0, slot, devOnly: true, rolled };
-  const state = newGame({ seed, character: { name: 'Testek', gender: 'f', classId: 'rogue', stats: { fishingSkill: 3, fishFind: 5, treasureFind: 7 }, luck: 0, xp: 0 } });
+  const state = newGame({ seed, character: { name: 'Testek', gender: 'f', classId: 'rogue', stats: { fishingSkill: 3, fishFind: 5, lootFind: 7 }, luck: 0, xp: 0 } });
   if (slot === 'rod') state.equipped.rod = { id, count: 1 };
   else state.equipped.trinket1 = { id, count: 1 };
   return state;
@@ -305,7 +305,7 @@ test('a reload mid-cast rolls the gear the same (D53, D63)', () => {
 });
 
 test('a version 28 save gets the gear stream, derived from its seed', () => {
-  const state = newGame({ seed: 7, character: { name: 'T', gender: 'f', classId: 'rogue', stats: { fishingSkill: 3, fishFind: 5, treasureFind: 7 }, luck: 0, xp: 0 } });
+  const state = newGame({ seed: 7, character: { name: 'T', gender: 'f', classId: 'rogue', stats: { fishingSkill: 3, fishFind: 5, lootFind: 7 }, luck: 0, xp: 0 } });
   const { gear, ...streams } = state.streams;
   const migrated = deserialize(JSON.stringify({ ...state, version: 28, streams }));
   assert.equal(migrated.version, SAVE_VERSION);

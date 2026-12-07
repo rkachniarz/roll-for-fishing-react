@@ -38,7 +38,7 @@ import { deriveSeed } from '../src/rng.js';
 
 /** A new game at the reedy shore, its welcome behind it (R17.3). */
 const game = (seed = 1) => ({
-  ...newGame({ seed, character: { name: 'Testek', gender: 'f', classId: 'fish-fighter', stats: { fishingSkill: 3, fishFind: 5, treasureFind: 7 }, luck: 0, xp: 0 } }),
+  ...newGame({ seed, character: { name: 'Testek', gender: 'f', classId: 'fish-fighter', stats: { fishingSkill: 3, fishFind: 5, lootFind: 7 }, luck: 0, xp: 0 } }),
   eventsSeen: { welcome: 1 },
 });
 

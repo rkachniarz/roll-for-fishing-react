@@ -18,7 +18,7 @@ const STEP = 30;
 
 /** A game whose welcome is behind it, at a game minute, its moon full at `fullMoonAt`. */
 function game({ time = 10 * 60, seed = 1, fullMoonAt = 0, clouds = 0 } = {}) {
-  const s = newGame({ seed, character: { name: 'Testek', gender: 'f', classId: 'fish-fighter', stats: { fishingSkill: 3, fishFind: 5, treasureFind: 0 }, luck: 0, xp: 0 } });
+  const s = newGame({ seed, character: { name: 'Testek', gender: 'f', classId: 'fish-fighter', stats: { fishingSkill: 3, fishFind: 5, lootFind: 0 }, luck: 0, xp: 0 } });
   return { ...s, time, fullMoonAt, weather: { ...s.weather, clouds }, eventsSeen: { welcome: 1 } };
 }
 

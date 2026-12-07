@@ -6,6 +6,7 @@
       "enum": [
         "fishingSkill",
         "fishFind",
+        "lootFind",
         "treasureFind",
         "stuffFind",
         "bottomFishFind",
@@ -60,6 +61,7 @@
     },
     "die": {
       "enum": [
+        "d2",
         "d6",
         "2d6",
         "d20",

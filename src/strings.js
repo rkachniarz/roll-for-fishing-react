@@ -13,6 +13,7 @@ const UI_STRINGS = {
   // ---- Game values (R6.6) ----
   'value.fishingSkill': 'Fishing Skill',
   'value.fishFind': 'Fish Find',
+  'value.lootFind': 'Loot Find',
   'value.treasureFind': 'Treasure Find',
   'value.stuffFind': 'Stuff Find',
   'value.bottomFishFind': 'Bottom Fish Find',

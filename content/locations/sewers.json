@@ -4,7 +4,7 @@
   "placeholder": true,
   "name": "The City's sewers",
   "hidden": true,
-  "biteThreshold": 50,
+  "biteThreshold": 11,
   "treasureThreshold": 3,
   "stuffThreshold": 60,
   "fish": [],

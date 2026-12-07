@@ -14,10 +14,10 @@
       "max": 5
     },
     "fishFind": {
-      "min": 5,
-      "max": 10
+      "min": 1,
+      "max": 2
     },
-    "treasureFind": {
+    "lootFind": {
       "min": 1,
       "max": 5
     }

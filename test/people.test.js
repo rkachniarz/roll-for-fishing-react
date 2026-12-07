@@ -120,7 +120,7 @@ test('strangers are mostly human (D188)', () => {
 });
 
 test("the player's look: rolled from the seed for a new game, saved, and given to an old save (D188)", () => {
-  const character = { name: 'Testek', gender: /** @type {'f'} */ ('f'), classId: 'rogue-fisher', stats: { fishingSkill: 1, fishFind: 1, treasureFind: 1 }, luck: 0, xp: 0, perks: {} };
+  const character = { name: 'Testek', gender: /** @type {'f'} */ ('f'), classId: 'rogue-fisher', stats: { fishingSkill: 1, fishFind: 1, lootFind: 1 }, luck: 0, xp: 0, perks: {} };
   const state = newGame({ seed: 9, character });
   assert.deepEqual(state.character.look, playerLook(9, 'f'));
   const picked = { ...playerLook(9, 'f', 'dwarf'), hair: 'bun' };
@@ -135,7 +135,7 @@ test('the player starts bareheaded, and a save made with a hat loses it (D189)',
   for (const seed of SEEDS.slice(0, 60)) assert.equal(playerLook(seed, seed % 2 ? 'f' : 'm').hat, 'none', `seed ${seed}`);
   assert.equal(playerPicks('hat'), false);
   assert.ok(playerPicks('hair'));
-  const character = { name: 'Testek', gender: /** @type {'m'} */ ('m'), classId: 'rogue-fisher', stats: { fishingSkill: 1, fishFind: 1, treasureFind: 1 }, luck: 0, xp: 0, perks: {} };
+  const character = { name: 'Testek', gender: /** @type {'m'} */ ('m'), classId: 'rogue-fisher', stats: { fishingSkill: 1, fishFind: 1, lootFind: 1 }, luck: 0, xp: 0, perks: {} };
   const hatted = { ...playerLook(9, 'm'), hat: 'helm' };
   const state = newGame({ seed: 9, character: { ...character, look: hatted } });
   const back = deserialize(JSON.stringify({ ...state, version: 26 }));

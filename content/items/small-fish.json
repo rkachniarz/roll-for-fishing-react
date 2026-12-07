@@ -12,7 +12,7 @@
   "effects": [
     {
       "value": "fishFind",
-      "add": 10
+      "add": 2
     }
   ]
 }

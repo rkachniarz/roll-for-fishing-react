@@ -194,7 +194,7 @@ test('the full moon rides high in winter and low in summer', () => {
   assert.ok(summer < 18, `summer full moon ${summer}`);
 });
 
-const character = /** @type {const} */ ({ name: 'Testek', gender: 'f', classId: 'rogue', stats: { fishingSkill: 3, fishFind: 5, treasureFind: 7 } });
+const character = /** @type {const} */ ({ name: 'Testek', gender: 'f', classId: 'rogue', stats: { fishingSkill: 3, fishFind: 5, lootFind: 7 } });
 const game = (/** @type {number} */ seed) => newGame({ seed, character: { ...character, luck: 0, xp: 0 } });
 
 test('a new game rolls its first full moon for one of the next 14 nights, the same for the same seed', () => {

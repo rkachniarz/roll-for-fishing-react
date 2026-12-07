@@ -2637,7 +2637,7 @@ function openCreation(chosen) {
   };
   showPage();
 
-  const statKeys = /** @type {const} */ (['fishingSkill', 'fishFind', 'treasureFind']);
+  const statKeys = /** @type {const} */ (['fishingSkill', 'fishFind', 'lootFind']);
   function draw() {
     radios($('createGender'), 'gender', [{ value: 'm', label: t('create.gender.m') }, { value: 'f', label: t('create.gender.f') }], gender, (v) => {
       gender = /** @type {'m' | 'f'} */ (v);

@@ -5,11 +5,11 @@
   "kind": "passive",
   "name": "Fish Sense",
   "repeatable": true,
-  "description": "+5 Fish Find.",
+  "description": "+1 Fish Find.",
   "effects": [
     {
       "value": "fishFind",
-      "add": 5
+      "add": 1
     }
   ]
 }

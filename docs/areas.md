@@ -40,6 +40,10 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - `docs/events.md`: Places that come and go (D196)
 - `docs/events.md`: Chatter: lines over people's heads (D199, D201)
 
+**Traps** (each file's `Trap:` lines; the file has the detail):
+
+- `src/engine/values.js`: Loot Find is a stat that feeds two others (D213): `deriveValues` adds it to Stuff Find and Treasure Find by `LOOT_FIND`, so the loot rolls read those two, never `lootFind`.
+
 **Decisions:**
 
 - D4 Seeded randomness, one stream per consumer
@@ -108,6 +112,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - D203 The owner's answers on REVIEW.md: the fish pass _(refined by D208 and D219)_
 - D204 The owner's answers on REVIEW.md: the town and its events _(refined by D208)_
 - D211 The green sun and the blood moon come into the game
+- D213 Starting stats: a fixed total, rolled; every point worth 5%; the classes as first meant _(refined by D214, D215, D219 and D220)_
 
 ## The cast, the bite and the catch
 
@@ -154,7 +159,7 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 - `src/engine/game.js`: Every item that comes to the player goes through `receive()` (D106).
 - `src/engine/game.js`: `strikeLine` may return a cast in phase `fight` instead of `done` (D141); the next strike, at or after `fightAt`, answers it.
 - `src/engine/game.js`: `timingFrom` must carry `fightMs`: it isn't a game value, and without it a manoeuvre never runs out (D141).
-- `src/engine/game.js`: Fish Find by depth (D137, D148) is one d100, checked once per depth's bonus; with no bonus the checks are one and nothing more is drawn (a test checks).
+- `src/engine/game.js`: Fish Find by depth (D137, D148) is one d20, checked once per depth's bonus; with no bonus the checks are one and nothing more is drawn (a test checks).
 - `src/engine/game.js`: A non-fish rolls twice (D125): treasure, then stuff against `stuffThreshold` with Stuff Find, then junk. White things live in the `stuff` lists, never in junk's.
 - `src/engine/game.js`: The fish that bites is mostly a pool fish (D157), taken out of the pool onto the line (`take` in `rollLine`) and put back if it gets away: strip `plain` and its pool fields (`n`, `x`, `y`, `since`, `stays`, `of`) before it reaches the bucket, as `catchFish` does.
 - `src/engine/game.js`: The aquarium's meals happen on coming into the room (D152), in `travel`, from the `tank` stream, never while the player watches; an event's `go:` into the room runs them too (`src/engine/events.js`).
@@ -225,6 +230,7 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 - D210 Fixes from the code review of 2026-12-06
 - D211 The green sun and the blood moon come into the game
 - D212 A pool's predator grows a size band for every fish it eats, any night _(refined by D219)_
+- D213 Starting stats: a fixed total, rolled; every point worth 5%; the classes as first meant _(refined by D214, D215, D219 and D220)_
 
 ## Life under the surface
 
@@ -511,13 +517,14 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 
 **Tests:** `test/abilities.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/game.test.js`, `test/minigames.test.js`, `test/perks.test.js`, `test/town.test.js`.
 
-**Requirements** (`docs/spec.md`): R1.5, R3.6, R4.4, R4.5, R4.6, R5.2, R5.3, R6.1, R6.3, R8.1, R8.2, R8.4, R8.5, R8.10, R10.2, R11.2, R11.8, R12, R12.7, R13.4, R17.5, R17.6, R18, R18.2, R18.3, R18.4, R18.5, R18.7, R18.8, R19.1, R19.4, R19.5, R21, R21.1.
+**Requirements** (`docs/spec.md`): R1.5, R3.6, R4.4, R4.5, R4.6, R5.2, R5.3, R6.1, R6.3, R8.1, R8.2, R8.4, R8.5, R8.10, R10.2, R11.2, R11.8, R12, R12.7, R13.4, R17.5, R17.6, R18, R18.2, R18.3, R18.4, R18.5, R18.7, R18.8, R19.4, R19.5, R21, R21.1.
 
 **Read also:**
 
 - `docs/sources.md`: Fish and item icons (D97, D98, D104)
 - `docs/sources.md`: The species behind the made-up names (D104, D136)
 - `docs/sources.md`: Sizes, difficulty and rarity (D101, D104)
+- `docs/sources.md`: Fight styles (D141)
 - `docs/sources.md`: Who eats whom (D152, D155)
 - `docs/sources.md`: Endangered fish (D140)
 - `docs/sources.md`: Taste (D138)
@@ -568,6 +575,7 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 - D138 Taste
 - D139 The fish under the surface, and Look Underwater _(refined by D153 and D217; partly replaced by D156)_
 - D140 Endangered fish and the Conservationist _(refined by D203)_
+- D141 How fish fight on the line
 - D148 Set your depth, with an adjustable line _(refined by D203)_
 - D152 Who eats whom _(refined by D157 and D203)_
 - D165 The stew cooks, and the inn says good morning _(taken back by D172)_
@@ -685,6 +693,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 - D208 The owner's notes on REVIEW.md, 2026-12-04
 - D209 The water devil: fish-bombs, a minigame drawn on the scene
 - D210 Fixes from the code review of 2026-12-06
+- D213 Starting stats: a fixed total, rolled; every point worth 5%; the classes as first meant _(refined by D214, D215, D219 and D220)_
 
 ## Minigames
 
@@ -1030,5 +1039,5 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D203 The owner's answers on REVIEW.md: the fish pass _(refined by D208 and D219)_
 - D208 The owner's notes on REVIEW.md, 2026-12-04
 - D210 Fixes from the code review of 2026-12-06
-- D213 Starting stats: a fixed total, rolled; every point worth 5%; the classes as first meant _(refined by D214, D215 and D219)_
+- D213 Starting stats: a fixed total, rolled; every point worth 5%; the classes as first meant _(refined by D214, D215, D219 and D220)_
 - D219 No XP for a fish caught again after being let go; the sim keeps every catch

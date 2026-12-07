@@ -12,7 +12,7 @@ const character = {
   name: 'Testek',
   gender: /** @type {const} */ ('f'),
   classId: 'rogue',
-  stats: { fishingSkill: 3, fishFind: 5, treasureFind: 7 },
+  stats: { fishingSkill: 3, fishFind: 5, lootFind: 7 },
   luck: 0,
   xp: 0,
 };

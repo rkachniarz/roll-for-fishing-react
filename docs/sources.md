@@ -624,7 +624,7 @@ load, so the Crusader Kings and Sims facts rest on guides and forums.
 - **A released fish rejoins the pool with `tries: 0`** (`letGo` in `src/engine/barter.js`): the catch record's
   "most tries" (R3.6) counts escapes, not releases.
 - **A Tiny fish forgets its kind on the hook** ("You put Tiny Roach on the hook", later "has eaten Small fish") and,
-  taken off, goes to the bags, not the bucket. Its +10 Fish Find is the placeholder bait value; its real pull is
+  taken off, goes to the bags, not the bucket. Its +2 Fish Find is the placeholder bait value; its real pull is
   the predators that like small-fish bait (D101).
 - **Goblin gear's numbers** (8.18, `content/items/goblin-*.json`): Claude's, not tested in play. The fixed effects
   are kept to the size of the rods and trinkets they sit beside (+1 or +2 Fishing Skill on the rare and epic pieces,

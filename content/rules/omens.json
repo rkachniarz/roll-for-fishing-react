@@ -7,7 +7,7 @@
     "season": "summer",
     "atLeast": 17,
     "disadvantage": true,
-    "effects": [{ "value": "fishFind", "add": -10 }]
+    "effects": [{ "value": "fishFind", "add": -2 }]
   },
   "bloodMoon": {
     "name": "Blood moon",

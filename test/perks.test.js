@@ -21,7 +21,7 @@ const XP = content.rules.levels.xp;
 function character(classId, level, seed = 1) {
   return newGame({
     seed,
-    character: { name: 'Testek', gender: 'f', classId, stats: { fishingSkill: 3, fishFind: 5, treasureFind: 7 }, luck: 0, xp: XP[level], perks: {} },
+    character: { name: 'Testek', gender: 'f', classId, stats: { fishingSkill: 3, fishFind: 5, lootFind: 7 }, luck: 0, xp: XP[level], perks: {} },
   });
 }
 

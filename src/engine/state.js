@@ -23,7 +23,7 @@ import { windStart } from './wind.js';
 import { PLAYER_FIXED, playerLook } from './people.js';
 
 /** Bump with a migration below whenever the shape changes. */
-export const SAVE_VERSION = 34;
+export const SAVE_VERSION = 35;
 
 /**
  * One stream per consumer (D4): drawing more from one never shifts another.
@@ -74,7 +74,7 @@ export const STREAMS = ['cast-timing', 'fishing', 'line', 'effects', 'weather', 
  * @property {number} seed
  * @property {Record<string, number>} streams  Each stream's state (D53).
  * @property {{ name: string, gender: 'm' | 'f', classId: string,
- *   stats: { fishingSkill: number, fishFind: number, treasureFind: number },
+ *   stats: { fishingSkill: number, fishFind: number, lootFind: number },
  *   luck: number, xp: number, perks: Record<number, string>, look: import('./looks.js').Look }} character  `perks`:
  *   level -> the perk taken for it (perks.js, D96). `look`: how they look, picked in the creator (8.13, D187); their
  *   people is the look's (D188).
@@ -285,12 +285,34 @@ export function levelFor(xp) {
 
 // ---------- Saving ----------
 
+/** A Fish Find from the d100 onto the d20 (D213): a fifth, rounded, a small one to at least ±1. @param {number} n */
+const fifth = (n) => (n === 0 ? 0 : Math.sign(n) * Math.max(1, Math.round(Math.abs(n) / 5)));
+
+/** The game values that were Fish Find on the d100 (D137, D148). */
+const FISH_FIND = new Set(['fishFind', 'bottomFishFind', 'otherFishFind', 'surfaceFishFind', 'upperFishFind', 'lowerFishFind']);
+
+/** A saved buff's effect, its Fish Find a fifth (a die on it a d2, as goblin gear's d6 became). @param {any} e */
+const fifthEffect = (e) => (!FISH_FIND.has(e.value) ? e : { ...e, add: typeof e.add === 'number' ? fifth(e.add) : 'd2' });
+
+/** A saved character's stats (16.1, 16.2): Fish Find a fifth, Treasure Find renamed Loot Find. @param {any} stats */
+function fifthStats({ treasureFind, ...stats }) {
+  return { ...stats, fishFind: fifth(stats.fishFind ?? 0), lootFind: stats.lootFind ?? treasureFind ?? 0 };
+}
+
 /**
  * Migrations from each older version to the next. A save from version n goes
  * through MIGRATIONS[n], MIGRATIONS[n + 1]… up to SAVE_VERSION.
  * @type {Record<number, (save: any) => any>}
  */
 const MIGRATIONS = {
+  // 34 -> 35 (16.1, 16.2, D213): Fish Find on the d20, a fifth of what it was, so the stat and every Fish Find a
+  // buff holds are divided by 5, rounded, a small one to at least ±1 (as the content was); Loot Find takes Treasure
+  // Find's place as the third stat, its number kept, so treasure comes as often as before.
+  34: (save) => ({
+    ...save,
+    ...(save.character?.stats ? { character: { ...save.character, stats: fifthStats(save.character.stats) } } : {}),
+    buffs: (save.buffs ?? []).map((/** @type {any} */ b) => ({ ...b, effects: (b.effects ?? []).map(fifthEffect) })),
+  }),
   // 33 -> 34 (D211): the green sun and the blood moon, with their own stream; none has come.
   33: (save) => ({ ...save, omens: {}, streams: { ...save.streams, omens: deriveSeed(save.seed, 'omens') } }),
   // 32 -> 33 (14.1): minigames an event starts, with their own stream; none under way.

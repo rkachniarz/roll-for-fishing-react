@@ -13,7 +13,7 @@ import { WAVE_LEVELS, waveLevel, windOnWater } from '../src/scene/waves.js';
 import { content } from '../src/generated/content.js';
 
 const dice = (seed = 1) => diceFor(createRng(deriveSeed(seed, 'wind')));
-const character = { name: 'Test', gender: /** @type {'m'} */ ('m'), classId: 'rogue-fisher', stats: { fishingSkill: 0, fishFind: 0, treasureFind: 0 }, luck: 0, xp: 0, perks: {} };
+const character = { name: 'Test', gender: /** @type {'m'} */ ('m'), classId: 'rogue-fisher', stats: { fishingSkill: 0, fishFind: 0, lootFind: 0 }, luck: 0, xp: 0, perks: {} };
 
 /** @param {number} a @param {number} b  The angle between two bearings, 0 to 180. */
 const apart = (a, b) => Math.abs((((a - b) % 360) + 540) % 360 - 180);

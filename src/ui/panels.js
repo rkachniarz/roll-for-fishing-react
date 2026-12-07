@@ -102,7 +102,7 @@ export function playerPane(state, values, onTakePerk = () => {}) {
   const portrait = el('div', { className: 'event-art', id: 'playerFace' }, [paintFace(c.look)]);
   const fill = el('div', { className: 'xp-fill' });
   fill.style.width = next === undefined ? '100%' : `${(100 * (c.xp - curve[level])) / (next - curve[level])}%`;
-  const statKeys = ['fishingSkill', 'fishFind', 'treasureFind'];
+  const statKeys = ['fishingSkill', 'fishFind', 'lootFind'];
   const column = (/** @type {string[]} */ keys) => el('div', { className: 'doll-column' }, keys.map((k) => equipSlot(state, k)));
   const left = ['hat', ...EQUIPMENT_SLOTS.filter((s) => s.kind === 'trinket').map((s) => s.key)];
   const right = EQUIPMENT_SLOTS.map((s) => s.key).filter((k) => !left.includes(k));

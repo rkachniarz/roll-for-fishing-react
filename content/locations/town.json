@@ -6,7 +6,7 @@
   "map": { "x": 19, "y": 120 },
   "town": true,
   "hidden": true,
-  "biteThreshold": 200,
+  "biteThreshold": 40,
   "treasureThreshold": 0,
   "fish": [],
   "treasure": [],

@@ -23,7 +23,7 @@
 // Trap: `timingFrom` must carry `fightMs`: it isn't a game value, and without it a manoeuvre never
 // runs out (D141).
 //
-// Trap: Fish Find by depth (D137, D148) is one d100, checked once per depth's bonus; with no bonus
+// Trap: Fish Find by depth (D137, D148) is one d20, checked once per depth's bonus; with no bonus
 // the checks are one and nothing more is drawn (a test checks).
 //  `state.lineDepth` stays set when the line comes off; it counts only through `lineAdjustable` and
 //   `depthSources`.
@@ -419,10 +419,10 @@ function rollLine(state, values, dice, feature = null, hit = null, champion = nu
   /** @param {string} name */
   const value = (name) => applyValue(values, name, dice.effects);
 
-  // Does a fish bite? d100 + Fish Find against the location's threshold (R3.1).
+  // Does a fish bite? d20 + Fish Find against the location's threshold (R3.1), 5% a point (D213).
   const fishFind = value('fishFind');
-  const biteRoll = dice.line.roll100();
-  rolls.push({ kind: 'bite', die: 'd100', result: biteRoll, mods: fishFind.mods, total: biteRoll + fishFind.total, visible: false });
+  const biteRoll = dice.line.roll20();
+  rolls.push({ kind: 'bite', die: 'd20', result: biteRoll, mods: fishFind.mods, total: biteRoll + fishFind.total, visible: false });
 
   // Abilities can make a fish certain, or rule one out (D96).
   const certain = values.flat.biteCertain;

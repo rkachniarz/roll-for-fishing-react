@@ -302,10 +302,10 @@ export function createBench(root, { getState, setState, overrides, extraSources,
   const addBuff = (/** @type {'casts' | 'ms' | 'debuff'} */ kind) =>
     edit((s) => {
       buffCount++;
-      const buff = { id: `test-buff-${buffCount}`, source: 'dev', effects: [{ value: 'fishFind', add: 20 }] };
+      const buff = { id: `test-buff-${buffCount}`, source: 'dev', effects: [{ value: 'fishFind', add: 4 }] };
       if (kind === 'casts') s.buffs.push({ ...buff, casts: 3 });
       else if (kind === 'ms') s.buffs.push({ ...buff, ms: 120_000 });
-      else s.buffs.push({ ...buff, id: `test-debuff-${buffCount}`, effects: [{ value: 'fishFind', add: -10 }], ms: 90_000, debuff: true });
+      else s.buffs.push({ ...buff, id: `test-debuff-${buffCount}`, effects: [{ value: 'fishFind', add: -2 }], ms: 90_000, debuff: true });
       return s;
     });
 
@@ -427,7 +427,7 @@ export function createBench(root, { getState, setState, overrides, extraSources,
 
       if (document.activeElement !== xpInput) xpInput.value = String(s.character.xp);
       if (document.activeElement !== luckInput) luckInput.value = String(s.character.luck);
-      statsLine.textContent = `Level ${levelFor(s.character.xp)}. Stats: skill ${s.character.stats.fishingSkill}, fish find ${s.character.stats.fishFind}, treasure find ${s.character.stats.treasureFind}. Casts ${s.book.casts}, catches ${s.book.catches}. ` +
+      statsLine.textContent = `Level ${levelFor(s.character.xp)}. Stats: skill ${s.character.stats.fishingSkill}, fish find ${s.character.stats.fishFind}, loot find ${s.character.stats.lootFind}. Casts ${s.book.casts}, catches ${s.book.catches}. ` +
         `Perks: ${Object.entries(s.character.perks).map(([l, id]) => `L${l} ${id}`).join(', ') || '-'}; owed levels: ${owedLevels(s).join(', ') || '-'}.`;
 
       const fish = s.bucket.reduce((n, b) => n + b.count, 0);

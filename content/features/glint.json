@@ -10,7 +10,7 @@
   "effects": [
     {
       "value": "fishFind",
-      "add": -100
+      "add": -20
     },
     {
       "value": "treasureFind",

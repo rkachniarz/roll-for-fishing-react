@@ -15,6 +15,10 @@
 // find items with an upside and no downside (R8.5), and tooltips will use it to
 // colour an effect green or red (R8.6). Adding a value here is code work; using
 // one in content isn't (D42).
+//
+// Trap: Loot Find is a stat that feeds two others (D213): `deriveValues` adds it to Stuff Find and
+// Treasure Find by `LOOT_FIND`, so the loot rolls read those two, never `lootFind`.
+//  Only its flat total is carried over: a die on Loot Find would count for nothing.
 
 /** @typedef {'higher' | 'lower' | 'neither'} Better */
 /** @typedef {'ms' | '%'} Unit  How a tooltip shows an amount (R8.6): ms as seconds, % as a percentage. */
@@ -29,10 +33,12 @@ export const GAME_VALUES = {
   // ---- The rolls (fed mostly by the character, D35) ----
   /** Added to the fishing d20 (R6.1). */
   fishingSkill: { better: 'higher' },
-  /** Raises the chance that a fish bites rather than anything else (R3.1). */
+  /** Raises the chance that a fish bites rather than anything else (R3.1): added to the bite's d20, 5% a point (D213). */
   fishFind: { better: 'higher' },
-  /** Raises the chance of treasure over junk (R3.4). */
-  treasureFind: { better: 'higher' },
+  /** The third stat (R6.1, D213): each point adds to Stuff Find and Treasure Find, by `LOOT_FIND`. */
+  lootFind: { better: 'higher' },
+  /** Raises the chance of treasure over junk (R3.4), 1% a point; fed by Loot Find and by items and perks. */
+  treasureFind: { better: 'higher', base: 0 },
   /** Raises the chance of stuff, the white things used for something, over junk (R19.1, D125). */
   stuffFind: { better: 'higher', base: 0 },
   /** Fish Find for bottom fish only (a fish's `swims`, D137): the bite roll checked again for them. */
@@ -143,14 +149,22 @@ export const GAME_VALUES = {
 };
 
 /**
+ * What a point of Loot Find adds to each value it feeds (D213): +5 Stuff Find (5% more white items) and +1 Treasure
+ * Find (1% more treasure), each a d100 roll. Added after every source, so an item or perk adding Loot Find counts too.
+ * @knob
+ */
+export const LOOT_FIND = { stuffFind: 5, treasureFind: 1 };
+
+/**
  * The dice an effect may name, each mapped onto its named function in
  * src/dice.js (D5). A new die here needs that function first. The signed
  * ones are goblin gear's (8.17, D193): half their faces plus and half minus,
  * no 0, so they average to nothing: ±3 a signed d6, ±5 a signed d10, +5/-5 a
  * coin.
- * @type {Record<string, 'roll6' | 'roll2d6' | 'roll20' | 'roll100' | 'rollSigned6' | 'rollSigned10' | 'flipCoin5'>}
+ * @type {Record<string, 'roll2' | 'roll6' | 'roll2d6' | 'roll20' | 'roll100' | 'rollSigned6' | 'rollSigned10' | 'flipCoin5'>}
  */
 export const EFFECT_DICE = {
+  d2: 'roll2',
   d6: 'roll6',
   '2d6': 'roll2d6',
   d20: 'roll20',
@@ -213,6 +227,14 @@ export function deriveValues(stats, sources) {
         out.flat[effect.value] += effect.add;
         out.parts[effect.value].push({ label: source.label, value: effect.add });
       }
+    }
+  }
+  // Loot Find feeds Stuff Find and Treasure Find (D213), its flat total only.
+  const loot = out.flat.lootFind;
+  if (loot) {
+    for (const [name, per] of Object.entries(LOOT_FIND)) {
+      out.flat[name] += loot * per;
+      out.parts[name].push({ label: 'lootFind', value: loot * per });
     }
   }
   return out;

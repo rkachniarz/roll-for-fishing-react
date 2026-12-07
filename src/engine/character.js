@@ -28,13 +28,13 @@ export function generateName(dice) {
  * Each stat within the class's range.
  * @param {string} classId
  * @param {Dice} dice
- * @returns {{ fishingSkill: number, fishFind: number, treasureFind: number }}
+ * @returns {{ fishingSkill: number, fishFind: number, lootFind: number }}
  */
 export function rollStats(classId, dice) {
   const { stats } = content.classes[classId];
   /** @param {{ min: number, max: number }} r */
   const roll = (r) => dice.getRandomNumber(r.min, r.max);
-  return { fishingSkill: roll(stats.fishingSkill), fishFind: roll(stats.fishFind), treasureFind: roll(stats.treasureFind) };
+  return { fishingSkill: roll(stats.fishingSkill), fishFind: roll(stats.fishFind), lootFind: roll(stats.lootFind) };
 }
 
 /**

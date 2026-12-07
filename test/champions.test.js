@@ -19,7 +19,7 @@ const AT = { x: 120, y: 100 };
 
 /** @param {number} skill  The fishing skill: high lands every fish, low none. */
 function game(skill = 3, seed = 1) {
-  return newGame({ seed, character: { name: 'Testek', gender: 'f', classId: 'rogue-fisher', stats: { fishingSkill: skill, fishFind: 5, treasureFind: 7 }, luck: 0, xp: 0, perks: {} } });
+  return newGame({ seed, character: { name: 'Testek', gender: 'f', classId: 'rogue-fisher', stats: { fishingSkill: skill, fishFind: 5, lootFind: 7 }, luck: 0, xp: 0, perks: {} } });
 }
 
 /**
@@ -123,7 +123,7 @@ test('let go, a champion is an ordinary fish in the pool', () => {
 
 test('its effects are on casts at its own spot only', () => {
   const state = withChampion(game(), 'witch', { spell: 'darkness', spellLeft: 15 });
-  assert.equal(valuesFor(state).flat.fishFind, valuesFor(game()).flat.fishFind - 10);
+  assert.equal(valuesFor(state).flat.fishFind, valuesFor(game()).flat.fishFind - 2);
   assert.equal(valuesFor(state).flat.treasureFind, valuesFor(game()).flat.treasureFind - 10);
   const away = travel(state, 'lake', 'swamp', { force: true }).state;
   assert.equal(valuesFor(away).flat.fishFind, valuesFor(game()).flat.fishFind, 'not at another spot');
@@ -168,7 +168,8 @@ test("a knight gives the fish's roll advantage half the time; a cleric adds to e
 });
 
 test('a rogue steals what comes up and gives it back when caught; it slips away after every cast', () => {
-  let state = withChampion(game(60), 'rogue', { stolen: [], x: 230, y: 20 });
+  let state = withChampion(game(60, 3), 'rogue', { stolen: [], x: 230, y: 20 });
+  // Seed 3: one whose cast at the rogue isn't a natural 1, which loses any fish whatever the Skill.
   let stolen = null;
   for (let i = 0; i < 500 && !stolen; i++) {
     const out = castLine(state, 0, { landing: { x: 60, y: 160 } });

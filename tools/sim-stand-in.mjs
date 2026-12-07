@@ -1,6 +1,8 @@
 // Phase 16's rules stood in on the engine as it was before them (D213-D219), without changing the game: the numbers
 // D219 records came from here. For 16.6, to tell a bug in the build from a rough stand-in; delete it once Phase 16
-// is built and measured.
+// is built and measured. It stands in on the engine before 16.1 (commit 81c3211): from 16.1 on, the content's Fish
+// Find is already on the d20 and the third stat is Loot Find, so run it from a checkout of that commit
+// (`git worktree add ../rff-before 81c3211`) to reproduce D219.
 //
 //   node tools/sim-stand-in.mjs                  every class at every split it can roll, weighted by the odds
 //   node tools/sim-stand-in.mjs run <class> S F L [first|active]   one split, as a JSON line

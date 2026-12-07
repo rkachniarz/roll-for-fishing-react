@@ -31,7 +31,7 @@
       "name": "Freezing",
       "effects": [
         { "value": "fishingSkill", "add": -4 },
-        { "value": "fishFind", "add": -10 },
+        { "value": "fishFind", "add": -2 },
         { "value": "reactionFast", "add": -150 },
         { "value": "reactionOk", "add": -200 }
       ]

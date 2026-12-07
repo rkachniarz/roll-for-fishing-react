@@ -35,7 +35,7 @@ export function remaining(buff) {
 }
 
 /**
- * What a buff does, from its effects (R8.6): "+20 Fish Find". A class fish's
+ * What a buff does, from its effects (R8.6): "+4 Fish Find". A class fish's
  * debuff (D114) starts with its `label`: string keys, "Witch: Darkness". A
  * buff about an item says so in its `text` (8.19): "Rebuilding…: The Goblin
  * Fishing Line is rebuilding".

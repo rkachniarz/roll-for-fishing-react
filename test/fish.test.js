@@ -19,7 +19,7 @@ const plain = { fishSizeBand: 0, fishDifficulty: 0, fishXp: 0 };
 
 test('a value is its base plus every effect on it, worked out fresh', () => {
   const laser = content.items['fishing-pole-laser-sight'];
-  const v = deriveValues({ fishingSkill: 3, fishFind: 5, treasureFind: 2 }, [{ label: laser.id, effects: laser.effects }]);
+  const v = deriveValues({ fishingSkill: 3, fishFind: 5, lootFind: 2 }, [{ label: laser.id, effects: laser.effects }]);
   assert.equal(v.flat.fishingSkill, 5);
   assert.equal(v.flat.treasureFind, 0);
   assert.equal(v.flat.strikeLimit, 3000, 'untouched values keep their base');
@@ -27,7 +27,7 @@ test('a value is its base plus every effect on it, worked out fresh', () => {
 });
 
 test('a die on a value is rolled each time it applies, and shows in the breakdown', () => {
-  const v = deriveValues({ fishingSkill: 2, fishFind: 0, treasureFind: 0 }, [{ label: 'charm', effects: [{ value: 'fishingSkill', add: 'd6' }] }]);
+  const v = deriveValues({ fishingSkill: 2, fishFind: 0, lootFind: 0 }, [{ label: 'charm', effects: [{ value: 'fishingSkill', add: 'd6' }] }]);
   const d = dice(7, 'effects');
   const totals = new Set();
   for (let i = 0; i < 200; i++) {

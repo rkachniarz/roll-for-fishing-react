@@ -29,7 +29,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 /** @param {string} classId */
 /** A new game whose welcome is behind it (R17.3), so arriving at the Lake starts nothing. */
 const game = (classId = 'fish-fighter', seed = 1) => ({
-  ...newGame({ seed, character: { name: 'Testek', gender: 'f', classId, stats: { fishingSkill: 3, fishFind: 5, treasureFind: 7 }, luck: 0, xp: 0 } }),
+  ...newGame({ seed, character: { name: 'Testek', gender: 'f', classId, stats: { fishingSkill: 3, fishFind: 5, lootFind: 7 }, luck: 0, xp: 0 } }),
   eventsSeen: { welcome: 1 },
 });
 

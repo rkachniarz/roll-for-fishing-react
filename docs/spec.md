@@ -76,16 +76,17 @@ decides. *(D29)*
 The rolls behind a cast, in order. All are seeded (R9.1) and, at first, hidden (R5). They are made when the line goes
 out; the splash only reveals the result. *(D63)*
 
-- **R3.1** **Bite or not:** whether a fish takes the bait at all. Fish Find (base plus modifiers) raises the chance. With no
-  bite, the cast still resolves, via the non-fish table (R3.4). *(D20)*
+- **R3.1** **Bite or not:** whether a fish takes the bait at all: a d20 plus Fish Find (base plus modifiers) against the
+  location's threshold, 11 for even odds, each point 5% more. With no bite, the cast still resolves, via the non-fish
+  table (R3.4). *(D20, D213)*
 - **R3.2** **Which fish:** a weighted pick from the location and spot tables, each fish likelier when the time of day,
   the weather, the season and the bait suit it (§C.4, D101); then by depth (D137, D148), spawning (D149) and plants
   (D150).
 - **R3.3** **Size:** a size band (Tiny, Small, Medium, Large, Gigantic, Humongous), then a size in centimetres within that
   band's slice of the species' range. Bigger bands are harder to land.
 - **R3.4** **Something else:** when no fish is found, a roll on the location's non-fish table: nothing, trash, a quest item,
-  a collectible, or treasure. Treasure Find (base plus modifiers) raises the better outcomes. *(D20; now treasure, then
-  stuff, then junk, R19.1, D125)*
+  a collectible, or treasure. Treasure Find and Stuff Find (base plus modifiers, both fed by Loot Find, R6.1) raise the
+  better outcomes. *(D20; now treasure, then stuff, then junk, R19.1, D125, D213)*
 - **R3.5** **The fish's resistance:** the fish's own d20 (with its own advantage or disadvantage) is added to its
   difficulty.
 - **R3.6** A fish that gets away can be met again later, marked as "seen before", and the catch record remembers how many
@@ -130,9 +131,10 @@ The game has no end goal; collecting is the long-term pull. *(D23)*
 
 ### R6: Character
 
-- **R6.1** The player has a name (with a generator), a gender (M/F), a class, and three stats: Fishing Skill (added to
-  the d20), Fish Find (R3.1) and Treasure Find (R3.4). Stats are rolled within the class's ranges at creation, with
-  unlimited rerolls (§C.1, D63). Class names follow the gender where they need to (Rogue Fisherman / Fisherwoman). *(D19, D20)*
+- **R6.1** The player has a name (with a generator), a gender (M/F), a class, and three stats, each point worth 5%:
+  Fishing Skill (added to the d20), Fish Find (added to the bite's d20, R3.1) and Loot Find (each point +5 Stuff Find
+  and +1 Treasure Find, R3.4, R19.1; Treasure Find and Stuff Find stay game values for items and perks). Stats are
+  rolled within the class's ranges at creation, with unlimited rerolls (§C.1, D63, D213). Class names follow the gender where they need to (Rogue Fisherman / Fisherwoman). *(D19, D20)*
 - **R6.2** Fish and treasure give XP; levels follow the XP curve (§C.1).
 - **R6.3** Levels bring perks (§C.2): level 1 gives the class's first active ability; levels 3 and 5 offer a choice
   between the class's passive and active; levels 2, 4, 6 and 8 offer a choice of two universal perks; level 7 gives
@@ -399,7 +401,7 @@ From the owner's brainstorm of 2026-11-14 (`docs/brainstorm-2026-11-14.md`, D123
 ### R19: Cold, night and the stew
 
 - **R19.1** **White items** (stuff, D112) are the common non-fish: a non-fish is junk (gray), stuff (white) or
-  treasure (green and up). A second roll after the treasure roll decides stuff (D125), with **Stuff Find** as a game value; the Rogue has the most.
+  treasure (green and up). A second roll after the treasure roll decides stuff (D125), with **Stuff Find** as a game value, fed by Loot Find (R6.1); the Rogue has the most.
   Each spot has its own list of stuff; stuff is always findable, whether or not the player knows its use.
 - **R19.2** **Cold** has three levels, each a debuff worse than the last, worked out from the temperature, the time
   of day and the player's **warmth**, a game value. At first a night out is cold even in summer, and the inn is the
@@ -438,11 +440,14 @@ Once a catalogue's data is in `content/`, its section here points there instead 
 
 ### §C.1 Classes and levels
 
-| Class (prototype name) | Fishing Skill | Treasure Find | Fish Find |
+| Class (prototype name) | Fishing Skill | Loot Find | Fish Find |
 |---|---|---|---|
-| Warrior (Fish Fighter) | 2–7 | 0–5 | 1–5 |
-| Mage (Fishing Wizard) | 1–5 | 1–5 | 5–10 |
-| Rogue (Rogue Fisherman) | 0–5 | 5–10 | 0–5 |
+| Warrior (Fish Fighter) | 2–7 | 0–5 | 1 |
+| Mage (Fishing Wizard) | 1–5 | 1–5 | 1–2 |
+| Rogue (Rogue Fisherman) | 0–5 | 5–10 | 0–1 |
+
+Fish Find is the prototype's divided by 5, for the d20 (D213), and Loot Find keeps the prototype's Treasure Find; 16.3
+replaces these ranges with a fixed total.
 
 XP to reach each level: 0, 10, 25, 50, 100, 250, 500, 1000, 2000, 5000 (level 9). The prototype names are the class
 names, with Rogue Fisherwoman for a female Rogue. *(D19)*
@@ -501,9 +506,9 @@ level 6 moved to 5, level 9 and later wait; cooldowns count attempts at a catch.
 | Mega Mass Fish Chum | Fish size band +2 | −5 Treasure Find (Claude's; bigger fish are harder too, PORTING-NOTES §1.3) |
 | Fishing pole laser sight | +2 Fishing Skill | −2 Treasure Find (promised in text, missing in data) |
 | Heavy bait | +5 Fishing Skill | Disadvantage on the fishing roll |
-| Industrial-strength gelatin | Fish roll with disadvantage | −10 Fish Find |
+| Industrial-strength gelatin | Fish roll with disadvantage | −2 Fish Find (−10 on the old d100, D213) |
 | Four-leaf underwater clover | Advantage on the fishing roll | +3 fish difficulty |
-| Fish and where to find them (compendium) | +30 Fish Find, and what each fish needs shows (R5.2) | Fish give 1 less XP |
+| Fish and where to find them (compendium) | +6 Fish Find (+30 on the old d100, D213), and what each fish needs shows (R5.2) | Fish give 1 less XP |
 | Eight-leaf underwater clover | "Strong" advantage | +5 fish difficulty (and advantage doesn't stack yet: §C.2 Warrior L6) |
 
 ### §C.4 The Lake and the River

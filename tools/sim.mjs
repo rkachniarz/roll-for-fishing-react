@@ -4,7 +4,7 @@
 //   npm run sim                    every class, 20 games of 500 casts
 //   npm run sim -- casts=2000 games=50 class=rogue-fisher strike=250..900
 //   npm run sim -- class=fish-fighter stats=min   every stat at the bottom of the class's range (or max);
-//                                                  stats=4,3,2 sets Skill, Fish Find, Treasure Find
+//                                                  stats=4,3,2 sets Skill, Fish Find, Loot Find
 //
 // The simulated player strikes `strike` ms after each splash (a range, drawn
 // from its own stream), takes the first perk on offer (or the one named with
@@ -35,7 +35,7 @@ import { diceFor } from '../src/dice.js';
  * @property {[number, number]} strike  The player's reaction, in ms after the splash.
  * @property {'first' | 'passive' | 'active'} perks
  * @property {'rolled' | 'min' | 'max' | number[]} stats  Rolled as a new game does, every stat at the end of its
- *   range, or [skill, fishFind, treasureFind].
+ *   range, or [skill, fishFind, lootFind].
  * @property {(state: GameState, events: any[]) => GameState} [onEvents]  For scripts trying a rule before it is
  *   built: sees what each cast and ability brought, and may change the state that follows.
  * @property {(state: GameState) => import('../src/engine/values.js').Source[]} [extraFor]  For the same: sources
@@ -72,10 +72,10 @@ function playGame(classId, seed, options, tally) {
   /** @type {GameState} */
   const ranges = content.classes[classId].stats;
   /** @param {'min' | 'max'} end */
-  const pinned = (end) => ({ fishingSkill: ranges.fishingSkill[end], fishFind: ranges.fishFind[end], treasureFind: ranges.treasureFind[end] });
+  const pinned = (end) => ({ fishingSkill: ranges.fishingSkill[end], fishFind: ranges.fishFind[end], lootFind: ranges.lootFind[end] });
   const given = options.stats;
   const stats = Array.isArray(given)
-    ? { fishingSkill: given[0], fishFind: given[1], treasureFind: given[2] }
+    ? { fishingSkill: given[0], fishFind: given[1], lootFind: given[2] }
     : given === 'rolled' ? rollStats(classId, start) : pinned(given);
   let state = newGame({ seed, character: { name: 'Sim', gender: 'f', classId, stats, luck: 0, xp: 0 } });
   let now = 0;
@@ -237,7 +237,7 @@ function parseArgs(argv) {
     } else if (k === 'perks' && (v === 'first' || v === 'passive' || v === 'active')) o.perks = v;
     else if (k === 'stats' && (v === 'rolled' || v === 'min' || v === 'max')) o.stats = v;
     else if (k === 'stats' && /^-?\d+,-?\d+,-?\d+$/.test(v)) o.stats = v.split(',').map(Number);
-    else throw new Error(`unknown option "${arg}" (casts=, games=, class=, strike=a..b, perks=first|passive|active, stats=rolled|min|max|S,F,T)`);
+    else throw new Error(`unknown option "${arg}" (casts=, games=, class=, strike=a..b, perks=first|passive|active, stats=rolled|min|max|S,F,L)`);
   }
   return o;
 }

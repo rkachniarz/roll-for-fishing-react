@@ -10,7 +10,7 @@
       "id": "major",
       "name": "Moon feeding time",
       "hours": 1,
-      "effects": [{ "value": "fishFind", "add": 10 }],
+      "effects": [{ "value": "fishFind", "add": 2 }],
       "eat": 2,
       "arrive": 1
     },
@@ -18,7 +18,7 @@
       "id": "minor",
       "name": "Moon stirring",
       "hours": 0.5,
-      "effects": [{ "value": "fishFind", "add": 5 }],
+      "effects": [{ "value": "fishFind", "add": 1 }],
       "eat": 1.5,
       "arrive": 0
     }

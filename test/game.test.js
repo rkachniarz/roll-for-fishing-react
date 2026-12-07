@@ -22,7 +22,7 @@ const character = /** @type {const} */ ({
   name: 'Testek',
   gender: 'f',
   classId: 'rogue',
-  stats: { fishingSkill: 3, fishFind: 5, treasureFind: 7 },
+  stats: { fishingSkill: 3, fishFind: 5, lootFind: 7 },
 });
 const game = (seed = 1) => newGame({ seed, character: { ...character, luck: 0, xp: 0 } });
 /** Where a new game starts: its escaped-fish pool (D59, D101). */
@@ -497,6 +497,40 @@ test('a save from version 1 gains surface features and their stream', () => {
   assert.equal(migrated.version, SAVE_VERSION);
   assert.deepEqual(migrated.features, []);
   assert.equal(migrated.streams.features, game(13).streams.features);
+});
+
+test('a save from version 34 has its Fish Find a fifth and its Treasure Find as Loot Find (16.1, 16.2, D213)', () => {
+  const s = game(13);
+  const old = {
+    ...s,
+    version: 34,
+    character: { ...s.character, stats: { fishingSkill: 3, fishFind: 10, treasureFind: 7 } },
+    buffs: [{ id: 'stew', source: 'stew', ms: 1000, effects: [{ value: 'fishFind', add: 3 }, { value: 'bottomFishFind', add: -12 }, { value: 'warmth', add: 2 }, { value: 'fishFind', add: 'd6' }] }],
+  };
+  const migrated = deserialize(JSON.stringify(old));
+  assert.deepEqual(migrated.character.stats, { fishingSkill: 3, fishFind: 2, lootFind: 7 });
+  assert.deepEqual(
+    migrated.buffs[0].effects.map((/** @type {any} */ e) => e.add),
+    [1, -2, 2, 'd2'],
+    'a small one at least ±1; anything not Fish Find untouched; a die a d2',
+  );
+});
+
+test("a fish bites on d20 + Fish Find at or over the spot's threshold, 11 at every fishing place: even odds with none (R3.1, D213)", () => {
+  for (const loc of Object.values(content.locations)) if (loc.id !== 'town') assert.equal(loc.biteThreshold, 11, loc.id);
+  let s = game(5);
+  s = { ...s, character: { ...s.character, stats: { ...s.character.stats, fishFind: 0 } } };
+  let bites = 0;
+  const casts = 2000;
+  for (let i = 0; i < casts; i++) {
+    const out = castLine(s, 0);
+    const bite = /** @type {any} */ (out.cast.rolls.find((r) => r.kind === 'bite'));
+    assert.equal(bite.die, 'd20');
+    assert.ok(bite.result >= 1 && bite.result <= 20);
+    if (bite.total >= 11) bites++;
+    s = { ...out.state, missStreak: 0, features: [], champions: {} };
+  }
+  assert.ok(Math.abs(bites / casts - 0.5) < 0.05, `${bites} of ${casts}`);
 });
 
 test('a save from version 22 moves what lies on the default water down to its eye-level rows (D171)', () => {

@@ -74,19 +74,19 @@
         "fishFind": {
           "$ref": "#/definitions/range"
         },
-        "treasureFind": {
+        "lootFind": {
           "$ref": "#/definitions/range"
         }
       },
       "required": [
         "fishingSkill",
         "fishFind",
-        "treasureFind"
+        "lootFind"
       ],
       "additionalProperties": false
     },
     "effects": {
-      "description": "What the class always brings, as game values: the Rogue's Stuff Find (R19.1).",
+      "description": "What the class always brings, as game values: the Rogue's showmanship (D141).",
       "type": "array",
       "items": {
         "$ref": "common.schema.json#/definitions/effect"

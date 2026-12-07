@@ -6,7 +6,7 @@
   "effects": [
     {
       "value": "fishFind",
-      "add": 5
+      "add": 1
     },
     {
       "value": "biteDelayMax",

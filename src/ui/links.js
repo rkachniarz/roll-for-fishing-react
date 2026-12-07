@@ -226,7 +226,7 @@ function slotButton(thing, count, tip, shown) {
 }
 
 /**
- * Effects as one line of text: "+5 Fish Find, +1 Warmth" (R8.6).
+ * Effects as one line of text: "+1 Fish Find, +1 Warmth" (R8.6).
  * @param {import('../engine/values.js').Effect[]} effects
  */
 export function effectsText(effects) {

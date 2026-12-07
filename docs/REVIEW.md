@@ -36,6 +36,16 @@ Newest first.
 - **Fish one point easier, not two** (16.4): at −1 a starting Skill of 0 loses about half its fights (51–55%) and
   a Fighter about a quarter (25–28%); at −2 they were 39–43% and 19%.
 - **An old save's character gets a new split** in the migration (16.3) rather than having its old numbers scaled down.
+- **Goblin gear's rolled Fish Find is a d2** (16.1, D220), a new die, in place of a d6 a fifth as big: the ticking
+  charm, the fortune wheel and the pocket cannon now add 1 or 2. Or a flat +1?
+- **The stew's Fish Find lost its spread** (16.1): fish that gave +2, +3 or +6 all give +1 now, +9 and +12 give +2.
+  Should some stew fish give more, or is the d20 too coarse for stew buffs?
+- **Until 16.3, the classes' Fish Find ranges are a fifth of the old** (Fighter 1, Wizard 1–2, Rogue 0–1) **and
+  their Loot Find is their old Treasure Find** (Rogue 5–10, so +25 to +50 Stuff Find, against the old flat +10).
+  Only between the two tasks; fine?
+- **The Rogue's class line** (`content/classes/rogue-fisher.json`): "Has an eye for anything that isn't a fish: the
+  most Loot Find, for white items and the odd treasure." Reads right?
+- **The character pane shows Loot Find only**, not the Stuff Find and Treasure Find it adds up to. Show those too?
 
 ## The green sun and the blood moon: Claude's calls (15.1, 15.2, D211)
 

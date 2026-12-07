@@ -463,7 +463,7 @@ export const content = {
       "stew": [
         {
           "value": "fishFind",
-          "add": 3
+          "add": 1
         }
       ],
       "taste": "plain",
@@ -645,7 +645,7 @@ export const content = {
       "stew": [
         {
           "value": "fishFind",
-          "add": 6
+          "add": 1
         }
       ],
       "taste": "delicacy",
@@ -1305,7 +1305,7 @@ export const content = {
       "stew": [
         {
           "value": "fishFind",
-          "add": 3
+          "add": 1
         }
       ],
       "taste": "poor",
@@ -1671,7 +1671,7 @@ export const content = {
       "stew": [
         {
           "value": "fishFind",
-          "add": 3
+          "add": 1
         }
       ],
       "taste": "plain",
@@ -1729,7 +1729,7 @@ export const content = {
       "stew": [
         {
           "value": "fishFind",
-          "add": 3
+          "add": 1
         }
       ],
       "taste": "poor",
@@ -2006,7 +2006,7 @@ export const content = {
       "stew": [
         {
           "value": "fishFind",
-          "add": 3
+          "add": 1
         }
       ],
       "taste": "plain",
@@ -2169,7 +2169,7 @@ export const content = {
       "stew": [
         {
           "value": "fishFind",
-          "add": 6
+          "add": 1
         }
       ],
       "taste": "delicacy",
@@ -2586,7 +2586,7 @@ export const content = {
       "stew": [
         {
           "value": "fishFind",
-          "add": 6
+          "add": 1
         }
       ],
       "taste": "poor",
@@ -2806,7 +2806,7 @@ export const content = {
       "stew": [
         {
           "value": "fishFind",
-          "add": 12
+          "add": 2
         }
       ],
       "taste": "good",
@@ -3042,7 +3042,7 @@ export const content = {
       "stew": [
         {
           "value": "fishFind",
-          "add": 3
+          "add": 1
         }
       ],
       "taste": "good",
@@ -3927,7 +3927,7 @@ export const content = {
       "stew": [
         {
           "value": "fishFind",
-          "add": 12
+          "add": 2
         }
       ],
       "taste": "poor",
@@ -4153,7 +4153,7 @@ export const content = {
       "stew": [
         {
           "value": "fishFind",
-          "add": 3
+          "add": 1
         }
       ],
       "taste": "plain",
@@ -4327,7 +4327,7 @@ export const content = {
       "stew": [
         {
           "value": "fishFind",
-          "add": 6
+          "add": 1
         }
       ],
       "taste": "poor",
@@ -4864,7 +4864,7 @@ export const content = {
       "stew": [
         {
           "value": "fishFind",
-          "add": 3
+          "add": 1
         }
       ],
       "taste": "good",
@@ -4981,7 +4981,7 @@ export const content = {
       "stew": [
         {
           "value": "fishFind",
-          "add": 6
+          "add": 1
         }
       ],
       "taste": "good",
@@ -5219,7 +5219,7 @@ export const content = {
       "stew": [
         {
           "value": "fishFind",
-          "add": 3
+          "add": 1
         }
       ],
       "taste": "poor",
@@ -5277,7 +5277,7 @@ export const content = {
       "stew": [
         {
           "value": "fishFind",
-          "add": 6
+          "add": 1
         }
       ],
       "taste": "plain",
@@ -5338,7 +5338,7 @@ export const content = {
       "stew": [
         {
           "value": "fishFind",
-          "add": 3
+          "add": 1
         }
       ],
       "taste": "poor",
@@ -5572,7 +5572,7 @@ export const content = {
       "stew": [
         {
           "value": "fishFind",
-          "add": 2
+          "add": 1
         }
       ],
       "taste": "plain",
@@ -5681,7 +5681,7 @@ export const content = {
       "stew": [
         {
           "value": "fishFind",
-          "add": 3
+          "add": 1
         }
       ],
       "taste": "poor",
@@ -5740,7 +5740,7 @@ export const content = {
       "stew": [
         {
           "value": "fishFind",
-          "add": 9
+          "add": 2
         }
       ],
       "taste": "plain",
@@ -5798,7 +5798,7 @@ export const content = {
       "stew": [
         {
           "value": "fishFind",
-          "add": 6
+          "add": 1
         }
       ],
       "taste": "good",
@@ -6526,7 +6526,7 @@ export const content = {
       "stew": [
         {
           "value": "fishFind",
-          "add": 6
+          "add": 1
         }
       ],
       "taste": "good",
@@ -7058,7 +7058,7 @@ export const content = {
       "stew": [
         {
           "value": "fishFind",
-          "add": 9
+          "add": 2
         }
       ],
       "taste": "good",
@@ -7178,7 +7178,7 @@ export const content = {
       "stew": [
         {
           "value": "fishFind",
-          "add": 3
+          "add": 1
         }
       ],
       "taste": "good",
@@ -7415,7 +7415,7 @@ export const content = {
       "effects": [
         {
           "value": "fishFind",
-          "add": 10
+          "add": 2
         },
         {
           "value": "fishSizeBand",
@@ -7504,7 +7504,7 @@ export const content = {
       "effects": [
         {
           "value": "fishFind",
-          "add": 10
+          "add": 2
         }
       ],
       "devOnly": true
@@ -7602,7 +7602,7 @@ export const content = {
       "effects": [
         {
           "value": "fishFind",
-          "add": 30
+          "add": 6
         },
         {
           "value": "fishXp",
@@ -7645,7 +7645,7 @@ export const content = {
       "effects": [
         {
           "value": "fishFind",
-          "add": 10
+          "add": 2
         }
       ],
       "devOnly": true
@@ -7783,7 +7783,7 @@ export const content = {
         "effects": [
           {
             "value": "fishFind",
-            "add": "d6"
+            "add": "d2"
           },
           {
             "value": "treasureFind",
@@ -7902,7 +7902,7 @@ export const content = {
         "effects": [
           {
             "value": "fishFind",
-            "add": "d6"
+            "add": "d2"
           },
           {
             "value": "stuffFind",
@@ -8021,7 +8021,7 @@ export const content = {
         "effects": [
           {
             "value": "fishFind",
-            "add": "d6"
+            "add": "d2"
           }
         ],
         "d20": [
@@ -8120,11 +8120,11 @@ export const content = {
       "effects": [
         {
           "value": "bottomFishFind",
-          "add": 10
+          "add": 2
         },
         {
           "value": "otherFishFind",
-          "add": -10
+          "add": -2
         }
       ],
       "placeholder": [
@@ -8217,7 +8217,7 @@ export const content = {
         },
         {
           "value": "fishFind",
-          "add": -10
+          "add": -2
         }
       ]
     },
@@ -8277,7 +8277,7 @@ export const content = {
       "effects": [
         {
           "value": "fishFind",
-          "add": 10
+          "add": 2
         }
       ],
       "devOnly": true
@@ -8389,7 +8389,7 @@ export const content = {
       "effects": [
         {
           "value": "fishFind",
-          "add": 10
+          "add": 2
         }
       ],
       "devOnly": true
@@ -8410,7 +8410,7 @@ export const content = {
         },
         {
           "value": "fishFind",
-          "add": -3
+          "add": -1
         }
       ]
     },
@@ -8499,7 +8499,7 @@ export const content = {
       "effects": [
         {
           "value": "fishFind",
-          "add": 10
+          "add": 2
         }
       ],
       "devOnly": true
@@ -8706,7 +8706,7 @@ export const content = {
       "effects": [
         {
           "value": "fishFind",
-          "add": 10
+          "add": 2
         }
       ],
       "devOnly": true
@@ -8760,7 +8760,7 @@ export const content = {
       "effects": [
         {
           "value": "fishFind",
-          "add": 10
+          "add": 2
         }
       ]
     },
@@ -8811,7 +8811,7 @@ export const content = {
       "effects": [
         {
           "value": "fishFind",
-          "add": 10
+          "add": 2
         }
       ],
       "devOnly": true
@@ -8876,7 +8876,7 @@ export const content = {
       "effects": [
         {
           "value": "fishFind",
-          "add": 10
+          "add": 2
         }
       ],
       "devOnly": true
@@ -9026,7 +9026,7 @@ export const content = {
         },
         {
           "value": "fishFind",
-          "add": -3
+          "add": -1
         }
       ]
     },
@@ -9070,7 +9070,7 @@ export const content = {
       "effects": [
         {
           "value": "fishFind",
-          "add": 10
+          "add": 2
         }
       ],
       "devOnly": true
@@ -9080,7 +9080,7 @@ export const content = {
     "lake": {
       "id": "lake",
       "name": "location.lake.name",
-      "biteThreshold": 50,
+      "biteThreshold": 11,
       "treasureThreshold": 5,
       "stuffThreshold": 20,
       "featureChance": 12,
@@ -9961,7 +9961,7 @@ export const content = {
       "name": "location.mage-tower.name",
       "hidden": true,
       "fragments": 3,
-      "biteThreshold": 50,
+      "biteThreshold": 11,
       "treasureThreshold": 5,
       "stuffThreshold": 20,
       "featureChance": 12,
@@ -10053,7 +10053,7 @@ export const content = {
       "id": "river",
       "name": "location.river.name",
       "hidden": true,
-      "biteThreshold": 50,
+      "biteThreshold": 11,
       "treasureThreshold": 5,
       "stuffThreshold": 20,
       "featureChance": 12,
@@ -10550,7 +10550,7 @@ export const content = {
       "placeholder": true,
       "name": "location.sewers.name",
       "hidden": true,
-      "biteThreshold": 50,
+      "biteThreshold": 11,
       "treasureThreshold": 3,
       "stuffThreshold": 60,
       "fish": [],
@@ -10655,7 +10655,7 @@ export const content = {
       },
       "town": true,
       "hidden": true,
-      "biteThreshold": 200,
+      "biteThreshold": 40,
       "treasureThreshold": 0,
       "fish": [],
       "treasure": [],
@@ -12856,9 +12856,9 @@ export const content = {
         },
         "fishFind": {
           "min": 1,
-          "max": 5
+          "max": 1
         },
-        "treasureFind": {
+        "lootFind": {
           "min": 0,
           "max": 5
         }
@@ -12879,10 +12879,10 @@ export const content = {
           "max": 5
         },
         "fishFind": {
-          "min": 5,
-          "max": 10
+          "min": 1,
+          "max": 2
         },
-        "treasureFind": {
+        "lootFind": {
           "min": 1,
           "max": 5
         }
@@ -12904,18 +12904,14 @@ export const content = {
         },
         "fishFind": {
           "min": 0,
-          "max": 5
+          "max": 1
         },
-        "treasureFind": {
+        "lootFind": {
           "min": 5,
           "max": 10
         }
       },
       "effects": [
-        {
-          "value": "stuffFind",
-          "add": 10
-        },
         {
           "value": "manoeuvreBonus",
           "add": 2
@@ -12939,7 +12935,7 @@ export const content = {
       "effects": [
         {
           "value": "fishFind",
-          "add": 100
+          "add": 20
         }
       ],
       "fish": [
@@ -12962,7 +12958,7 @@ export const content = {
       "effects": [
         {
           "value": "fishFind",
-          "add": 100
+          "add": 20
         }
       ],
       "fish": [
@@ -12985,7 +12981,7 @@ export const content = {
       "effects": [
         {
           "value": "fishFind",
-          "add": 100
+          "add": 20
         }
       ],
       "fish": [
@@ -13008,7 +13004,7 @@ export const content = {
       "effects": [
         {
           "value": "fishFind",
-          "add": 100
+          "add": 20
         }
       ],
       "fish": [
@@ -13034,7 +13030,7 @@ export const content = {
       "effects": [
         {
           "value": "fishFind",
-          "add": 100
+          "add": 20
         }
       ],
       "fish": [
@@ -13057,7 +13053,7 @@ export const content = {
       "effects": [
         {
           "value": "fishFind",
-          "add": 100
+          "add": 20
         }
       ],
       "fish": [
@@ -13080,7 +13076,7 @@ export const content = {
       "effects": [
         {
           "value": "fishFind",
-          "add": 100
+          "add": 20
         }
       ],
       "fish": [
@@ -13103,7 +13099,7 @@ export const content = {
       "effects": [
         {
           "value": "fishFind",
-          "add": 100
+          "add": 20
         }
       ],
       "fish": [
@@ -13126,7 +13122,7 @@ export const content = {
       "effects": [
         {
           "value": "fishFind",
-          "add": 100
+          "add": 20
         }
       ],
       "fish": [
@@ -13152,7 +13148,7 @@ export const content = {
       "effects": [
         {
           "value": "fishFind",
-          "add": 100
+          "add": 20
         }
       ],
       "fish": [
@@ -13175,7 +13171,7 @@ export const content = {
       "effects": [
         {
           "value": "fishFind",
-          "add": 100
+          "add": 20
         }
       ],
       "fish": [
@@ -13198,7 +13194,7 @@ export const content = {
       "effects": [
         {
           "value": "fishFind",
-          "add": 100
+          "add": 20
         }
       ],
       "fish": [
@@ -13221,7 +13217,7 @@ export const content = {
       "effects": [
         {
           "value": "fishFind",
-          "add": 100
+          "add": 20
         }
       ],
       "fish": [
@@ -13247,7 +13243,7 @@ export const content = {
       "effects": [
         {
           "value": "fishFind",
-          "add": 100
+          "add": 20
         }
       ],
       "fish": [
@@ -13270,7 +13266,7 @@ export const content = {
       "effects": [
         {
           "value": "fishFind",
-          "add": 100
+          "add": 20
         }
       ],
       "fish": [
@@ -13293,7 +13289,7 @@ export const content = {
       "effects": [
         {
           "value": "fishFind",
-          "add": 100
+          "add": 20
         }
       ],
       "fish": [
@@ -13316,7 +13312,7 @@ export const content = {
       "effects": [
         {
           "value": "fishFind",
-          "add": 100
+          "add": 20
         }
       ],
       "fish": [
@@ -13339,7 +13335,7 @@ export const content = {
       "effects": [
         {
           "value": "fishFind",
-          "add": 100
+          "add": 20
         }
       ],
       "fish": [
@@ -13362,7 +13358,7 @@ export const content = {
       "effects": [
         {
           "value": "fishFind",
-          "add": 100
+          "add": 20
         }
       ],
       "fish": [
@@ -13385,7 +13381,7 @@ export const content = {
       "effects": [
         {
           "value": "fishFind",
-          "add": 100
+          "add": 20
         }
       ],
       "fish": [
@@ -13408,7 +13404,7 @@ export const content = {
       "effects": [
         {
           "value": "fishFind",
-          "add": 100
+          "add": 20
         }
       ],
       "fish": [
@@ -13431,7 +13427,7 @@ export const content = {
       "effects": [
         {
           "value": "fishFind",
-          "add": 100
+          "add": 20
         }
       ],
       "fish": [
@@ -13457,7 +13453,7 @@ export const content = {
       "effects": [
         {
           "value": "fishFind",
-          "add": 100
+          "add": 20
         }
       ],
       "fish": [
@@ -13480,7 +13476,7 @@ export const content = {
       "effects": [
         {
           "value": "fishFind",
-          "add": 100
+          "add": 20
         }
       ],
       "fish": [
@@ -13503,7 +13499,7 @@ export const content = {
       "effects": [
         {
           "value": "fishFind",
-          "add": 100
+          "add": 20
         }
       ],
       "fish": [
@@ -13529,7 +13525,7 @@ export const content = {
       "effects": [
         {
           "value": "fishFind",
-          "add": 100
+          "add": 20
         }
       ],
       "fish": [
@@ -13552,7 +13548,7 @@ export const content = {
       "effects": [
         {
           "value": "fishFind",
-          "add": 100
+          "add": 20
         }
       ],
       "fish": [
@@ -13575,7 +13571,7 @@ export const content = {
       "effects": [
         {
           "value": "fishFind",
-          "add": 100
+          "add": 20
         }
       ],
       "fish": [
@@ -13598,7 +13594,7 @@ export const content = {
       "effects": [
         {
           "value": "fishFind",
-          "add": 100
+          "add": 20
         }
       ],
       "fish": [
@@ -13621,7 +13617,7 @@ export const content = {
       "effects": [
         {
           "value": "fishFind",
-          "add": 100
+          "add": 20
         }
       ],
       "fish": [
@@ -13644,7 +13640,7 @@ export const content = {
       "effects": [
         {
           "value": "fishFind",
-          "add": 100
+          "add": 20
         }
       ],
       "fish": [
@@ -13829,7 +13825,7 @@ export const content = {
       "effects": [
         {
           "value": "fishFind",
-          "add": -100
+          "add": -20
         },
         {
           "value": "treasureFind",
@@ -14182,7 +14178,7 @@ export const content = {
       "effects": [
         {
           "value": "fishFind",
-          "add": 5
+          "add": 1
         }
       ]
     },
@@ -14408,7 +14404,7 @@ export const content = {
         },
         {
           "value": "fishFind",
-          "add": 5
+          "add": 1
         },
         {
           "value": "treasureFind",
@@ -14536,7 +14532,7 @@ export const content = {
       "effects": [
         {
           "value": "fishFind",
-          "add": 5
+          "add": 1
         },
         {
           "value": "biteDelayMax",
@@ -15963,7 +15959,7 @@ export const content = {
               "effects": [
                 {
                   "value": "fishFind",
-                  "add": -10
+                  "add": -2
                 },
                 {
                   "value": "treasureFind",
@@ -16144,7 +16140,7 @@ export const content = {
             },
             {
               "value": "fishFind",
-              "add": -10
+              "add": -2
             },
             {
               "value": "reactionFast",
@@ -16183,8 +16179,8 @@ export const content = {
     "depth": {
       "id": "depth",
       "placeholder": true,
-      "chosen": 10,
-      "others": -10,
+      "chosen": 2,
+      "others": -2,
       "bottomNonFish": 5
     },
     "fight-styles": {
@@ -16425,7 +16421,7 @@ export const content = {
           "effects": [
             {
               "value": "fishFind",
-              "add": 10
+              "add": 2
             }
           ],
           "eat": 2,
@@ -16438,7 +16434,7 @@ export const content = {
           "effects": [
             {
               "value": "fishFind",
-              "add": 5
+              "add": 1
             }
           ],
           "eat": 1.5,
@@ -16518,7 +16514,7 @@ export const content = {
         "effects": [
           {
             "value": "fishFind",
-            "add": -10
+            "add": -2
           }
         ]
       },
@@ -21718,7 +21714,7 @@ export const strings = {
     "class.fishing-wizard.description": "Knows where the fish are: the most Fish Find, so more of them bite.",
     "class.rogue-fisher.name.m": "Rogue Fisherman",
     "class.rogue-fisher.name.f": "Rogue Fisherwoman",
-    "class.rogue-fisher.description": "Has an eye for anything that glints: the most Treasure Find.",
+    "class.rogue-fisher.description": "Has an eye for anything that isn't a fish: the most Loot Find, for white items and the odd treasure.",
     "feature.big-asp.name": "a big asp just under the surface",
     "feature.big-black-crappie.name": "a big black crappie just under the surface",
     "feature.big-bowfin.name": "a big bowfin just under the surface",
@@ -21791,7 +21787,7 @@ export const strings = {
     "perk.fence.name": "Fence",
     "perk.fence.description": "When you find treasure, choose between two. Gut is ready again after 3 casts.",
     "perk.fish-sense.name": "Fish Sense",
-    "perk.fish-sense.description": "+5 Fish Find.",
+    "perk.fish-sense.description": "+1 Fish Find.",
     "perk.full-force.name": "Full Force",
     "perk.full-force.description": "For the next cast, your Fish Find and your Fishing Skill are added together, for both rolls.",
     "perk.greedy-fish.name": "Greedy Fish",

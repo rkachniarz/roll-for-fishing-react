@@ -30,7 +30,7 @@ const DAY = 24 * 60;
 
 /** A game whose welcome is behind it, at a given day (0 is a Monday) and hour. */
 function game({ day = 0, hour = 10, seed = 1, classId = 'fish-fighter' } = {}) {
-  const s = newGame({ seed, character: { name: 'Testek', gender: 'f', classId, stats: { fishingSkill: 3, fishFind: 5, treasureFind: 0 }, luck: 0, xp: 0 } });
+  const s = newGame({ seed, character: { name: 'Testek', gender: 'f', classId, stats: { fishingSkill: 3, fishFind: 5, lootFind: 0 }, luck: 0, xp: 0 } });
   // A Monday first day, whatever the seed rolled (D202), so day 0 is a Monday.
   return { ...s, time: day * DAY + hour * 60, eventsSeen: { welcome: 1 }, firstWeekday: 0 };
 }
@@ -53,7 +53,7 @@ test('the clock has a weekday, and the first day is a Monday (R17.6)', () => {
 test('a new game rolls its first weekday, a d8 rerolled on 8, from its own stream (D202)', () => {
   const firsts = new Map();
   for (let seed = 1; seed <= 700; seed++) {
-    const s = newGame({ seed, character: { name: 'Testek', gender: 'f', classId: 'fish-fighter', stats: { fishingSkill: 3, fishFind: 5, treasureFind: 0 }, luck: 0, xp: 0 } });
+    const s = newGame({ seed, character: { name: 'Testek', gender: 'f', classId: 'fish-fighter', stats: { fishingSkill: 3, fishFind: 5, lootFind: 0 }, luck: 0, xp: 0 } });
     const w = /** @type {number} */ (s.firstWeekday);
     assert.ok(Number.isInteger(w) && w >= 0 && w <= 6, String(w));
     assert.equal(clockOf(s).weekday, (Math.floor(s.time / DAY) + w) % 7, 'the clock adds it');
@@ -1262,10 +1262,18 @@ test('every fish FishBase calls a fish-eater is a predator; the small fish are n
   for (const id of ['roach', 'common-bream', 'tench', 'bleak']) assert.ok(!content.fish[id].predator, id);
 });
 
-test('white things come up as their own tier, more for a rogue (R19.1)', () => {
-  /** @param {string} classId */
-  const count = (classId) => {
+test('white things come up as their own tier, more with Loot Find: +5 Stuff Find and +1 Treasure Find a point (R19.1, D213)', () => {
+  const rogue0 = game({ classId: 'rogue-fisher' });
+  const looted = { ...rogue0, character: { ...rogue0.character, stats: { ...rogue0.character.stats, lootFind: 2 } } };
+  const plain = valuesFor(rogue0);
+  const more = valuesFor(looted);
+  assert.equal(more.flat.stuffFind, plain.flat.stuffFind + 10);
+  assert.equal(more.flat.treasureFind, plain.flat.treasureFind + 2);
+  assert.ok(more.parts.stuffFind.some((p) => p.label === 'lootFind' && p.value === 10), 'in the breakdown');
+  /** @param {string} classId @param {number} [lootFind] */
+  const count = (classId, lootFind = 0) => {
     let s = { ...game({ classId, seed: 7 }), location: 'lake', spot: 'still-water' };
+    s = { ...s, character: { ...s.character, stats: { ...s.character.stats, lootFind } } };
     let stuff = 0;
     for (let i = 0; i < 400; i++) {
       const out = castLine(s, 0, { extra: [{ label: 'test', effects: [{ value: 'biteCertain', add: -1 }] }] });
@@ -1275,7 +1283,7 @@ test('white things come up as their own tier, more for a rogue (R19.1)', () => {
     return stuff;
   };
   const fighter = count('fish-fighter');
-  const rogue = count('rogue-fisher');
+  const rogue = count('rogue-fisher', 4);
   assert.ok(fighter > 40 && fighter < 120, `fighter ${fighter} of 400`);
   assert.ok(rogue > fighter, `rogue ${rogue}`);
 });

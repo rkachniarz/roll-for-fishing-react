@@ -18,7 +18,7 @@ new one.
 **Where things stand:** Phases 1 to 7, 10, 12 and 13 are done, with the testers' fixes (T.1–T.4). Phase 14, minigames
 from events, has its first three tasks done: fish-swim, the helped fish coming back, and the water devil with
 fish-bombs (14.1–14.3, D206–D209). Phase 15, the green sun and the blood moon, is in (D211, D212). Phase 16,
-starting stats and the three classes, is planned from the owner's first pass at the numbers (D213–D219). Open next: the rest of the town, supplies, companions, 3D figures and the peoples'
+starting stats and the three classes, is planned from the owner's first pass at the numbers (D213–D219), its first two tasks built (16.1, 16.2, D220). Open next: the rest of the town, supplies, companions, 3D figures and the peoples'
 differences (8.3, 8.8, 8.9, 8.14, 8.15), the dice's feel and the installable game (9.5, 9.6), the folklore events and
 balance by simulation (11.10, 11.15), the open question Q-40, and the creative track (`CR-n`). What is finished,
 task by task and with what was measured, is in [docs/history.md](docs/history.md).
@@ -175,16 +175,17 @@ easily, the Wizard gets more bites, the Rogue finds more of what isn't a fish** 
 progress) and levels slower for it, catching up through the alchemist's buffs. The measurements behind every
 number here are in D213; `npm run sim -- stats=S,F,L` replays them. In the order to do them:
 
-- [ ] **16.1 Every stat point is worth 5%.** Fish Find moves to Fishing Skill's scale: the bite becomes **d20 + Fish
+- [x] **16.1 Every stat point is worth 5%.** Fish Find moves to Fishing Skill's scale: the bite becomes **d20 + Fish
   Find ≥ 11** (50% at 0, as now) in place of d100 + Fish Find ≥ 50, and the depth bonuses with it (D137, D148).
   Every Fish Find bonus in `content/` is divided by 5 and rounded, a small one to at least ±1 (most +3 to +12 become
   +1 or +2; the green sun's −10 becomes −2); `biteCertain` stays as it is. The locations' `biteThreshold` becomes
-  a d20 number.
-- [ ] **16.2 Loot Find in place of Treasure Find as the third stat.** A point of Loot Find gives +5 Stuff Find and +1
+  a d20 number. *Built (D220): goblin gear's d6 of Fish Find a d2; the classes' Fish Find ranges a fifth until 16.3.*
+- [x] **16.2 Loot Find in place of Treasure Find as the third stat.** A point of Loot Find gives +5 Stuff Find and +1
   Treasure Find; Treasure Find and Stuff Find stay as game values for items and perks to add to. The Rogue's
   placeholder +10 Stuff Find (`content/classes/rogue-fisher.json`) goes. Treasure stays rare: the spot's treasures
   are unique (R8.10), so a bonus to them only finds the same ones sooner. R6.1 and the class descriptions change
-  with it.
+  with it. *Built (D220): `LOOT_FIND` in `src/engine/values.js`; save version 35 renames the stat and divides Fish
+  Find; the classes' Loot Find ranges are their old Treasure Find's until 16.3.*
 - [ ] **16.3 A fixed total, rolled.** Each class starts with **2 in its own stat** (Fighter Skill, Wizard Fish Find,
   Rogue Loot Find) **and 2 more points**, each given to one of the three stats at random: a new die function in
   `src/dice.js` (D5). Rerolls stay unlimited (D63); they change the character's shape, not its power. The class
@@ -249,7 +250,7 @@ number here are in D213; `npm run sim -- stats=S,F,L` replays them. In the order
   that was let go gives no XP when caught again (`catchFish`, `src/engine/game.js`); the book still counts the
   catch. A fish that got away and is caught for the first time still gives its XP. The log says why there was none.
 - [ ] **16.6 Measure it.** `npm run sim` for every class at its best and worst split, to history.md, against the
-  numbers D219 measured with all of Phase 16 stood in (`node tools/sim-stand-in.mjs`, which reproduces them, to tell a
+  numbers D219 measured with all of Phase 16 stood in (`node tools/sim-stand-in.mjs`, run from a checkout of 81c3211 since 16.1 changed the content it rescales, which reproduces them, to tell a
   bug in the build from a rough stand-in; delete it after; D213 and D214's were taken by a sim farming its pool), and with 16.8's perks; watch Overwhelm (advantage on
   every roll, the Fighter's level-5 passive), which the sim always takes and which carries much of the Fighter's lead,
   and the Wizard's bites once Ever-Summoning is 16.10's (they were 75–83% with the old one). The sim also takes whichever universal perk is drawn

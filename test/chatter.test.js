@@ -20,7 +20,7 @@ const DAY = 24 * 60;
 
 /** A game past its welcome, at an hour of the first day. */
 function game(hour = 10) {
-  const s = newGame({ seed: 1, character: { name: 'Testek', gender: 'f', classId: 'fish-fighter', stats: { fishingSkill: 3, fishFind: 5, treasureFind: 0 }, luck: 0, xp: 0 } });
+  const s = newGame({ seed: 1, character: { name: 'Testek', gender: 'f', classId: 'fish-fighter', stats: { fishingSkill: 3, fishFind: 5, lootFind: 0 }, luck: 0, xp: 0 } });
   return { ...s, time: hour * 60, eventsSeen: { welcome: 1 } };
 }
 

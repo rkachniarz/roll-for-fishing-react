@@ -4,7 +4,7 @@
 //
 //   The green sun: at sunrise on a summer day with clouds and rain at 0, a d20 (with disadvantage): 17 or
 //   more brings it, at most once a game year. It lasts to sunset; the weather holds while it lasts, so the
-//   day stays clear (passage.js). At a spot with water plants (D150) a buff (fish find −10), and everything
+//   day stays clear (passage.js). At a spot with water plants (D150) a buff (fish find −2), and everything
 //   caught that isn't a fish is one of the spot's own plants (game.js); a spot without plants is as ever.
 //   Each says so in the log as it comes.
 //   The blood moon: once per full moon whose full phase overlaps autumn at all, at the first sunset in that

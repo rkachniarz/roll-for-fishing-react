@@ -2,7 +2,7 @@
   "$schema": "../../schemas/location.schema.json",
   "id": "lake",
   "name": "The Lake",
-  "biteThreshold": 50,
+  "biteThreshold": 11,
   "treasureThreshold": 5,
   "stuffThreshold": 20,
   "featureChance": 12,
