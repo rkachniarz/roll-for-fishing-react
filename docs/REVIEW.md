@@ -27,6 +27,16 @@ Items with no note are left alone.
 
 Newest first.
 
+## Starting stats and the classes: Claude's calls (Phase 16, D213)
+
+- **The bite on a d20** (16.1): d20 + Fish Find ≥ 11 rather than keeping the d100 and counting each point as 5. The
+  same odds a point; the d20 matches the fishing roll, but the bite loses the d100's fine steps. Fine?
+- **Content's Fish Find bonuses divided by 5,** a small one rounded to at least ±1: a +3 becomes +1, worth more than
+  before (5% against 3%).
+- **Fish one point easier, not two** (16.4): at −1 a starting Skill of 0 loses about half its fights (51–55%) and
+  a Fighter about a quarter (25–28%); at −2 they were 39–43% and 19%.
+- **An old save's character gets a new split** in the migration (16.3) rather than having its old numbers scaled down.
+
 ## The green sun and the blood moon: Claude's calls (15.1, 15.2, D211)
 
 - **A treasure or a white find** that would have come under a green sun is a plant too, and there is no empty hook,

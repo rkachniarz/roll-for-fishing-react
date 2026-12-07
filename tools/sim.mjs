@@ -3,6 +3,8 @@
 //
 //   npm run sim                    every class, 20 games of 500 casts
 //   npm run sim -- casts=2000 games=50 class=rogue-fisher strike=250..900
+//   npm run sim -- class=fish-fighter stats=min   every stat at the bottom of the class's range (or max);
+//                                                  stats=4,3,2 sets Skill, Fish Find, Treasure Find
 //
 // The simulated player strikes `strike` ms after each splash (a range, drawn
 // from its own stream), takes the first perk on offer (or the one named with
@@ -32,6 +34,12 @@ import { diceFor } from '../src/dice.js';
  * @property {string[]} classes
  * @property {[number, number]} strike  The player's reaction, in ms after the splash.
  * @property {'first' | 'passive' | 'active'} perks
+ * @property {'rolled' | 'min' | 'max' | number[]} stats  Rolled as a new game does, every stat at the end of its
+ *   range, or [skill, fishFind, treasureFind].
+ * @property {(state: GameState, events: any[]) => GameState} [onEvents]  For scripts trying a rule before it is
+ *   built: sees what each cast and ability brought, and may change the state that follows.
+ * @property {(state: GameState) => import('../src/engine/values.js').Source[]} [extraFor]  For the same: sources
+ *   added to each cast as it goes out, as the ?dev bench's are.
  */
 
 /**
@@ -61,7 +69,14 @@ function playGame(classId, seed, options, tally) {
   const start = diceFor(createRng(deriveSeed(seed, 'sim-start')));
   const reaction = diceFor(createRng(deriveSeed(seed, 'sim-reaction')));
   /** @type {GameState} */
-  let state = newGame({ seed, character: { name: 'Sim', gender: 'f', classId, stats: rollStats(classId, start), luck: 0, xp: 0 } });
+  const ranges = content.classes[classId].stats;
+  /** @param {'min' | 'max'} end */
+  const pinned = (end) => ({ fishingSkill: ranges.fishingSkill[end], fishFind: ranges.fishFind[end], treasureFind: ranges.treasureFind[end] });
+  const given = options.stats;
+  const stats = Array.isArray(given)
+    ? { fishingSkill: given[0], fishFind: given[1], treasureFind: given[2] }
+    : given === 'rolled' ? rollStats(classId, start) : pinned(given);
+  let state = newGame({ seed, character: { name: 'Sim', gender: 'f', classId, stats, luck: 0, xp: 0 } });
   let now = 0;
   let level = 0;
   // Levels from anything: casts, abilities, events.
@@ -76,7 +91,7 @@ function playGame(classId, seed, options, tally) {
   for (let n = 0; n < options.casts; n++) {
     state = settle(state, options, tally);
     noteLevels(n);
-    const out = castLine(state, now);
+    const out = castLine(state, now, { extra: options.extraFor ? options.extraFor(state) : [] });
     if (out.cast.phase === 'idle') {
       if (process.env.SIM_DEBUG) console.error(classId, seed, n, JSON.stringify(out.events), state.event, Boolean(state.pendingCatch), state.equipped.rod);
       break;
@@ -94,7 +109,7 @@ function playGame(classId, seed, options, tally) {
     tallyCast(done, tally);
     // The meter empties when it fires; a cast that adds to it otherwise leaves it above 0.
     if (state.eventMeter > 0 && done.state.eventMeter === 0) tally.meter++;
-    state = done.state;
+    state = options.onEvents ? options.onEvents(done.state, done.events) : done.state;
     noteLevels(n + 1);
     tally.casts++;
     now += 20000;
@@ -131,7 +146,7 @@ function settle(state, options, tally) {
       const used = id ? useAbility(state, id) : null;
       if (!used || used.state === state) break;
       tally.abilities++;
-      state = used.state;
+      state = options.onEvents ? options.onEvents(used.state, used.events) : used.state;
     }
   }
   return state;
@@ -166,7 +181,7 @@ function tallyCast(done, tally) {
  */
 export function simulate(given = {}) {
   /** @type {Options} */
-  const options = { casts: 500, games: 20, classes: Object.keys(content.classes), strike: [250, 900], perks: 'first', ...given };
+  const options = { casts: 500, games: 20, classes: Object.keys(content.classes), strike: [250, 900], perks: 'first', stats: 'rolled', ...given };
   /** @type {Record<string, Tally>} */
   const out = {};
   for (const classId of options.classes) {
@@ -187,13 +202,15 @@ const pct = (n, of) => (of ? `${((100 * n) / of).toFixed(1)}%` : '-');
  * @param {Options} options
  */
 export function report(results, options) {
-  const lines = [`${options.games} games of ${options.casts} casts per class; strike ${options.strike[0]}-${options.strike[1]} ms after the splash; perks: ${options.perks}.`, ''];
+  const lines = [`${options.games} games of ${options.casts} casts per class; strike ${options.strike[0]}-${options.strike[1]} ms after the splash; perks: ${options.perks}; stats: ${options.stats}.`, ''];
   for (const [classId, t] of Object.entries(results)) {
     const casts = t.casts || 1;
     lines.push(`## ${classId}`);
     lines.push(`  outcomes   ${Object.entries(t.results).sort(([, a], [, b]) => b - a).map(([k, v]) => `${k} ${pct(v, casts)}`).join(', ')}`);
     lines.push(`  brought up ${Object.entries(t.found).sort(([, a], [, b]) => b - a).map(([k, v]) => `${k} ${pct(v, casts)}`).join(', ')}`);
     lines.push(`  fish       ${['poor', 'common', 'uncommon', 'rare', 'epic', 'legendary'].filter((r) => t.rarity[r]).map((r) => `${r} ${pct(t.rarity[r], t.found.fish ?? 0)}`).join(', ')}${t.rift ? `; rift ${pct(t.rift, t.found.fish ?? 0)}` : ''}`);
+    const fought = (t.results.caught ?? 0) + (t.results.escaped ?? 0);
+    lines.push(`  fights     ${fought} rolled against a fish; lost ${pct(t.results.escaped ?? 0, fought)}`);
     lines.push(`  XP         ${(t.xp / casts).toFixed(2)} per cast`);
     const levels = t.levelGames.map((g, l) => (g ? `L${l} ${Math.round(t.levelAt[l] / g)} (${g}/${options.games})` : '')).filter(Boolean);
     lines.push(`  levels     ${levels.join(', ') || 'none reached'}   (mean casts to reach; games that did)`);
@@ -215,13 +232,15 @@ function parseArgs(argv) {
       const [a, b] = v.split('..').map(Number);
       o.strike = [a, b ?? a];
     } else if (k === 'perks' && (v === 'first' || v === 'passive' || v === 'active')) o.perks = v;
-    else throw new Error(`unknown option "${arg}" (casts=, games=, class=, strike=a..b, perks=first|passive|active)`);
+    else if (k === 'stats' && (v === 'rolled' || v === 'min' || v === 'max')) o.stats = v;
+    else if (k === 'stats' && /^-?\d+,-?\d+,-?\d+$/.test(v)) o.stats = v.split(',').map(Number);
+    else throw new Error(`unknown option "${arg}" (casts=, games=, class=, strike=a..b, perks=first|passive|active, stats=rolled|min|max|S,F,T)`);
   }
   return o;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const given = parseArgs(process.argv.slice(2));
-  const options = /** @type {Options} */ ({ casts: 500, games: 20, classes: Object.keys(content.classes), strike: [250, 900], perks: 'first', ...given });
+  const options = /** @type {Options} */ ({ casts: 500, games: 20, classes: Object.keys(content.classes), strike: [250, 900], perks: 'first', stats: 'rolled', ...given });
   console.log(report(simulate(options), options));
 }

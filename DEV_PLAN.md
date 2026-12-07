@@ -17,7 +17,8 @@ new one.
 
 **Where things stand:** Phases 1 to 7, 10, 12 and 13 are done, with the testers' fixes (T.1–T.4). Phase 14, minigames
 from events, has its first three tasks done: fish-swim, the helped fish coming back, and the water devil with
-fish-bombs (14.1–14.3, D206–D209). Open next: the rest of the town, supplies, companions, 3D figures and the peoples'
+fish-bombs (14.1–14.3, D206–D209). Phase 15, the green sun and the blood moon, is in (D211, D212). Phase 16,
+starting stats and the three classes, is planned from the owner's first pass at the numbers (D213–D219). Open next: the rest of the town, supplies, companions, 3D figures and the peoples'
 differences (8.3, 8.8, 8.9, 8.14, 8.15), the dice's feel and the installable game (9.5, 9.6), the folklore events and
 balance by simulation (11.10, 11.15), the open question Q-40, and the creative track (`CR-n`). What is finished,
 task by task and with what was measured, is in [docs/history.md](docs/history.md).
@@ -35,7 +36,7 @@ open tasks below and the ideas under [From our talks](#from-our-talks-not-yet-pl
 | `R1.1`… `§C.1`… | Vision, requirements, catalogues | [docs/spec.md](docs/spec.md) |
 | `PORTING-NOTES §n` | What carries over from the prototype, and its lessons | [docs/PORTING-NOTES.md](docs/PORTING-NOTES.md) |
 | `0.1`…, `T.n` | Finished phases and tasks, task by task | [docs/history.md](docs/history.md) |
-| `Q-n`, `8.x`, `9.x`, `11.x`, `14.x` | Open questions, development still to do | here |
+| `Q-n`, `8.x`, `9.x`, `11.x`, `14.x`, `16.x` | Open questions, development still to do | here |
 | `CR-n` | Creative work: art, writing, sound | here, [Creative work](#creative-work) |
 | | The owner's loose ideas: events, people, the story | [docs/ideas.md](docs/ideas.md), [docs/ideas/items.md](docs/ideas/items.md) |
 | | Questions about the town, many still open | [docs/town-questions.md](docs/town-questions.md) |
@@ -165,11 +166,104 @@ year each came, so events can test it ("since the green sun, X happens at Y").
   blood moon rises." Its look is D174's. A full moon whose full phase overlaps autumn at all counts, even one
   peaking just outside it (the owner, 2026-12-06).
 
+## Phase 16: Starting stats and the three classes
+
+The owner's first pass at the fishing numbers (2026-12-07, D213). Rolling a character had no guard on the totals,
+so rerolling until the numbers were high paid off, and the gap between the lowest and highest rolls was too wide to
+leave room for levels, buffs and items. The classes stay as the owner meant them: **the Fighter lands fish more
+easily, the Wizard gets more bites, the Rogue finds more of what isn't a fish** (white items, ingredients, quest
+progress) and levels slower for it, catching up through the alchemist's buffs. The measurements behind every
+number here are in D213; `npm run sim -- stats=S,F,L` replays them. In the order to do them:
+
+- [ ] **16.1 Every stat point is worth 5%.** Fish Find moves to Fishing Skill's scale: the bite becomes **d20 + Fish
+  Find ≥ 11** (50% at 0, as now) in place of d100 + Fish Find ≥ 50, and the depth bonuses with it (D137, D148).
+  Every Fish Find bonus in `content/` is divided by 5 and rounded, a small one to at least ±1 (most +3 to +12 become
+  +1 or +2; the green sun's −10 becomes −2); `biteCertain` stays as it is. The locations' `biteThreshold` becomes
+  a d20 number.
+- [ ] **16.2 Loot Find in place of Treasure Find as the third stat.** A point of Loot Find gives +5 Stuff Find and +1
+  Treasure Find; Treasure Find and Stuff Find stay as game values for items and perks to add to. The Rogue's
+  placeholder +10 Stuff Find (`content/classes/rogue-fisher.json`) goes. Treasure stays rare: the spot's treasures
+  are unique (R8.10), so a bonus to them only finds the same ones sooner. R6.1 and the class descriptions change
+  with it.
+- [ ] **16.3 A fixed total, rolled.** Each class starts with **2 in its own stat** (Fighter Skill, Wizard Fish Find,
+  Rogue Loot Find) **and 2 more points**, each given to one of the three stats at random: a new die function in
+  `src/dice.js` (D5). Rerolls stay unlimited (D63); they change the character's shape, not its power. The class
+  files' `stats` ranges become the class's own stat and the rolled points. A save from before gets a new split from
+  a stream derived in its migration (D53), so an old Wizard with Fish Find 10 isn't worth 50 points of bites.
+- [ ] **16.4 Fish one point easier, worth as much XP.** Every fish's difficulty −1, so a starting Skill of 0 loses
+  about half its fights and a Fighter about a quarter. A fish's XP is its difficulty today (`src/engine/fish.js`,
+  `xp = difficulty + fishXp`), so the two come apart here, and the XP stays where it was.
+- [ ] **16.5 The Rogue's XP for white items.** Built into the class from level 1, not a perk (D214): each white
+  item the Rogue finds gives **XP equal to half its level, rounded up**, however it was found (a cast, Gut, Greedy Fish, Polish).
+  A class effect, as the Rogue's showmanship is, with the class page saying so. Treasure and other items give no
+  XP (every `xp` in `content/items/` is 0, though R6.2 says treasure gives XP: R6.2 is brought in line here).
+- [ ] **16.7 The Rogue's perks turn to white items** (D214). Treasure, the gear fished up, stays rare; the Rogue's
+  perks work on everything that isn't junk. **Fence:** a white find offers two white items to choose from, as a
+  treasure offers two treasures; never a treasure beside a white one (`pickTreasure`'s `alt` in
+  `src/engine/game.js`, and the stuff branch of `rollLoot`). **Polish:** the next junk becomes a white item from the
+  spot's list instead of treasure (`junkToTreasure`); treasure comes only from the ordinary treasure roll, as on any
+  cast. **Gut** already rolls the swallowed find as a cast without a fish, white items included; only its text,
+  "junk or treasure", changes. The three descriptions are rewritten (CR-12); the event names and `polished` follow.
+- [ ] **16.8 Perks from the old numbers** (D215). **Magpie Eye** becomes **+1 Loot Find** (it was +5 Treasure
+  Find, which doubled the treasure chance a pick, and is repeatable). **Fish Sense** becomes +1 Fish Find with 16.1,
+  the same odds as now. **Battle Focus** keeps +level to Skill, on a **fixed 13-cast cooldown**; **Full Force** on a
+  **fixed 10** (both were 10 − level, so from level 9 Battle Focus was a permanent +9 Skill). Nothing else uses
+  `minusLevel`: it goes, with its string (`perk.cooldownMinusLevel`) and its schema field. The texts change with
+  the numbers (CR-12).
+- [ ] **16.9 Gut and Bend Reality after a full bucket** (D215). A fish caught with the bucket full waits for the
+  keep-or-release choice, and an ability it lights (`light` in `src/engine/game.js`, `LIGHTS`) is dropped because
+  the choice is waiting. It lights once the choice is made, on the fish if it was kept. The sim's player **keeps
+  every catch** (D219): its bucket is emptied whenever it fills, as a trip to town or the stew would, and nothing
+  goes back to the pool (in `tools/sim.mjs`'s `settle`, in place of letting the new fish go). So Gut and Bend
+  Reality are measured as a player would use them (a simulated Rogue used Gut about 6 times a game), and the sim no
+  longer farms its pool (D219).
+- [ ] **16.10 Ever-Summoning makes Summon Fish last 3 casts** (D216). The passive no longer summons by itself every
+  other cast (`summoned` in `castLine`, `src/engine/game.js`): with it, Summon Fish makes the **next 3 casts** bite
+  for certain, and its 10-cast cooldown starts **after the third**. Its text says so (CR-12).
+- [ ] **16.11 Look Underwater: the better the Wizard knows a fish, the better it fights it** (D217). On the fishing
+  roll against a fish from the pool, by that fish's looks (`lookStage`, `src/engine/pool.js`): its shadow **+1
+  Fishing Skill**, its colours **+2**, its name **+3**, shown on the roll as its own line. Fish that never were in
+  the pool (passers-by from the spot's table, rift fish) get nothing; a fish keeps its looks when it gets away (Recall
+  brings it back known) and when it grows from eating (D212). A **class fish** looked at gives the full +3: the
+  state remembers that it was looked at, as a pool fish's `looks` do. **The Wizard's level 3 becomes Recall or Look
+  Underwater**, two actives. **Rift Fishing** loses its level and so joins the universal perks a Wizard is offered
+  (D139), and a Wizard's **level 4 always offers it**, beside one perk drawn as usual (`offers`, `src/engine/perks.js`);
+  one not taken can still be drawn at 6 and 8. A saved Wizard keeps the perks it has. The text, a placeholder, says the bonus (CR-12).
+- [ ] **16.12 Jump In as first meant; the dive at level 5** (D218). **Jump In** (Fighter, level 1, lit when a fish
+  gets away): the fish that got away goes into the bucket, no roll, as its text has always said; its cooldown stays
+  10 casts. **What the player sees** (the owner, 2026-12-07): the scene goes under the water as for the dive, the
+  spot's pool swimming; four red indicator pieces, in the manner of Half-Life's damage indicators, fly in from the
+  four screen edges, overshoot a touch and snap into a cross around the fish that got away, a comedy "target
+  acquired", and stay locked on it as it swims. One click inside the cross puts it in the bucket and brings the
+  player back to the shore. No timer, no dice, nothing told about the fish; the other fish swim but can't be
+  clicked. The pieces are drawn in code until CR-22.
+  **The dive** (R20.3, D128), which Jump In has been since D128, becomes what a new **level-5 Fighter
+  passive** does to it: with it, Jump In takes the Fighter under the water as today. Its name and text are
+  placeholders (CR-12). Level 5 offers it or Full Force. **Overwhelm** moves to **level 7**, opposite **Ambidextrous
+  Angling** (the owner's name): equipping a second pole, which does nothing yet (marked placeholder; the second pole
+  is under From our talks). R6.3 says level 7 gives nothing yet: it does now, for the Fighter. A saved Fighter keeps
+  its perks; one that took Overwhelm at level 5 isn't offered it again at 7 (`offers` skips a held class perk, as
+  it skips held universal ones).
+- [ ] **16.13 A fish gives XP only the first time it is caught** (D219). A fish let go (`released`, D203) swims back
+  into the pool and grows when it eats (D212); caught again it gave its full XP, more each time it grew. Now a fish
+  that was let go gives no XP when caught again (`catchFish`, `src/engine/game.js`); the book still counts the
+  catch. A fish that got away and is caught for the first time still gives its XP. The log says why there was none.
+- [ ] **16.6 Measure it.** `npm run sim` for every class at its best and worst split, to history.md, against the
+  numbers D219 measured with all of Phase 16 stood in (D213 and D214's were taken by a sim farming its pool), and with 16.8's perks; watch Overwhelm (advantage on
+  every roll, the Fighter's level-5 passive), which the sim always takes and which carries much of the Fighter's lead,
+  and the Wizard's bites once Ever-Summoning is 16.10's (they were 75–83% with the old one). The sim also takes whichever universal perk is drawn
+  first, and three do nothing in it (Aquarium, Conservationist, Sushi Enjoyer); at the Fighter's level 7 "first" takes
+  Ambidextrous Angling (two passives, sorted by id), which does nothing yet, so run `perks=` both ways there; the levelling speed between classes is the number to watch, with the Rogue allowed to be slower.
+
 
 ## From our talks, not yet planned
 
 Ideas the owner and Claude have talked over, written down so they have a place, but not yet a task or an order. A
 line becomes a task once the owner picks it and answers its questions.
+
+**A second pole** (the owner's napkin notes, 2026-12-07): the Fighter's level-7 perk Ambidextrous Angling (16.12,
+D218) lets it equip a second pole. What two poles do (two lines out at once? a second rod's bonuses? which roll
+uses which?) is still the owner's to say; the perk does nothing until then.
 
 **Progression** (the owner, 2026-11-22):
 - **Places opened by events and items, not by noticing.** The finished game has no "you noticed a spot" (`learnAfter`,
@@ -417,6 +511,11 @@ placeholder, it's added here.
   (gold on a fish, faint where a tap missed), the wall splash, the air burst and the explosion (rings of pixels and a
   dithered disc); the shake (one or two whole pixels); the hint "Tap a fish to throw it back" and the floating words
   ("19+", "17 Hit!", "17 Missed", "Armed!") in `src/strings.js`.
+
+- [ ] **CR-22** Jump In's target indicators (16.12, D218). The owner's reference: four red pieces, each a trapezoid
+  glowing red at its inner edge and fading to black, one for each side (top, bottom, left, right), as Half-Life's
+  damage indicators; the picture is `docs/design/refs/jump-in-target.webp` (local only). *Placeholder:* the four
+  pieces drawn in code from that description.
 
 ## Writing
 

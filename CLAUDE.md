@@ -99,7 +99,7 @@ npm run face-template   # art/face-template.pdf to print and art/face-template-6
 npm run photo-icon <photo> name=icon-fish-<id>   # a first-draft 32×32 icon from a photo; follow the photo-to-icon skill
 npm run cutout <photo> [flip=Name]   # cut the subject out of a busy photo, onto magenta (first: npm run cutout setup)
 npm run commons search <slug> "<query>"   # Wikimedia Commons pictures on a contact sheet; then commons fetch <slug> <n> name=<Name>
-npm run sim [casts=500 games=20 class=rogue-fisher strike=250..900 perks=first|passive|active]   # balance: seeded games per class (9.1)
+npm run sim [casts=500 games=20 class=rogue-fisher strike=250..900 perks=first|passive|active stats=min|max|S,F,T]   # balance: seeded games per class (9.1)
 npm run planks [pine|oak]   # the light theme's tabletop tile, from docs/design/refs/, into styles.css (D143)
 npm run obsidian            # the dark theme's obsidian tile, drawn as code, into styles.css (D145)
 npm run map                 # the map's paper and outline, from docs/design/map/, into src/generated/map-paper.js (D161)

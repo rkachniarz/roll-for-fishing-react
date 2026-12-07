@@ -68,11 +68,11 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - D84 The event format and the event engine _(refined by D87, D88 and D89)_
 - D85 The owner's first review _(refined by D156)_
 - D95 Both dice on an advantage roll
-- D96 How classes, perks and abilities work _(refined by D106, D113 and D128; partly replaced by D120)_
+- D96 How classes, perks and abilities work _(refined by D106, D113, D128, D215 and D218; partly replaced by D120)_
 - D99 Dice rolled over the scene _(refined by D202)_
 - D101 Fish and spots from the owner's spawn table; fish prefer a time, a weather, a season and a bait _(refined by D102 and D103)_
 - D104 Rift fish: the reverse of the grounded list _(refined by D106)_
-- D106 The last level 3 and 5 perks _(refined by D202)_
+- D106 The last level 3 and 5 perks _(refined by D202, D214, D215, D216 and D217)_
 - D107 The number a fish needed shows from level 1
 - D114 Champions: class fish _(refined by D203)_
 - D123 The night, the town and the stew _(refined by D130)_
@@ -82,7 +82,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - D132 Alegreya Sans by default, Pixelify Sans as a setting
 - D137 Fish Find by depth
 - D138 Taste
-- D139 The fish under the surface, and Look Underwater _(refined by D153; partly replaced by D156)_
+- D139 The fish under the surface, and Look Underwater _(refined by D153 and D217; partly replaced by D156)_
 - D141 How fish fight on the line
 - D144 Background: plain or pattern
 - D146 Weight from length _(refined by D203)_
@@ -105,7 +105,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - D200 The junk collector _(refined by D204)_
 - D201 Chatter that calls the player
 - D202 The owner's answers on REVIEW.md, first batch _(refined by D205 and D208)_
-- D203 The owner's answers on REVIEW.md: the fish pass _(refined by D208)_
+- D203 The owner's answers on REVIEW.md: the fish pass _(refined by D208 and D219)_
 - D204 The owner's answers on REVIEW.md: the town and its events _(refined by D208)_
 - D211 The green sun and the blood moon come into the game
 
@@ -179,7 +179,7 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 - D57 The bucket holds 16 fish by default _(refined by D59)_
 - D59 A full bucket makes the player release a fish _(refined by D60 and D139)_
 - D62 Surface features are never hidden
-- D63 Calls for Phase 2 _(refined by D73)_
+- D63 Calls for Phase 2 _(refined by D73 and D213)_
 - D64 Every cast ends in a splash, and missing it costs time, not a recast
 - D73 Rarity by size band, corrected
 - D75 No more treasure means junk, not an empty hook
@@ -187,20 +187,20 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 - D84 The event format and the event engine _(refined by D87, D88 and D89)_
 - D85 The owner's first review _(refined by D156)_
 - D95 Both dice on an advantage roll
-- D96 How classes, perks and abilities work _(refined by D106, D113 and D128; partly replaced by D120)_
+- D96 How classes, perks and abilities work _(refined by D106, D113, D128, D215 and D218; partly replaced by D120)_
 - D101 Fish and spots from the owner's spawn table; fish prefer a time, a weather, a season and a bait _(refined by D102 and D103)_
 - D102 Schools and big fish per spot _(refined by D154, D155 and D156)_
 - D104 Rift fish: the reverse of the grounded list _(refined by D106)_
-- D106 The last level 3 and 5 perks _(refined by D202)_
+- D106 The last level 3 and 5 perks _(refined by D202, D214, D215, D216 and D217)_
 - D107 The number a fish needed shows from level 1
 - D114 Champions: class fish _(refined by D203)_
 - D125 White items are the middle tier of a non-fish
-- D128 Jump In becomes the dive _(refined by D130, D139 and D202)_
+- D128 Jump In becomes the dive _(refined by D130, D139, D202 and D218)_
 - D131 Every fish drawn to swim
 - D136 Fish keep to their depth
 - D137 Fish Find by depth
 - D138 Taste
-- D139 The fish under the surface, and Look Underwater _(refined by D153; partly replaced by D156)_
+- D139 The fish under the surface, and Look Underwater _(refined by D153 and D217; partly replaced by D156)_
 - D140 Endangered fish and the Conservationist _(refined by D203)_
 - D141 How fish fight on the line
 - D146 Weight from length _(refined by D203)_
@@ -219,12 +219,12 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 - D196 The owner's answers on 8.19 _(refined by D204)_
 - D197 The owner's answers on 8.18 and 8.21 _(orders: 3, then 5, then 8 of each,)_
 - D202 The owner's answers on REVIEW.md, first batch _(refined by D205 and D208)_
-- D203 The owner's answers on REVIEW.md: the fish pass _(refined by D208)_
+- D203 The owner's answers on REVIEW.md: the fish pass _(refined by D208 and D219)_
 - D207 The helped fish comes back
 - D208 The owner's notes on REVIEW.md, 2026-12-04
 - D210 Fixes from the code review of 2026-12-06
 - D211 The green sun and the blood moon come into the game
-- D212 A pool's predator grows a size band for every fish it eats, any night
+- D212 A pool's predator grows a size band for every fish it eats, any night _(refined by D219)_
 
 ## Life under the surface
 
@@ -271,18 +271,18 @@ A spot's pool of fish, its turns with the time, spawning, predators, shoals, cla
 - D7 The engine is pure
 - D53 The save holds the position of every random stream
 - D59 A full bucket makes the player release a fish _(refined by D60 and D139)_
-- D63 Calls for Phase 2 _(refined by D73)_
+- D63 Calls for Phase 2 _(refined by D73 and D213)_
 - D85 The owner's first review _(refined by D156)_
-- D96 How classes, perks and abilities work _(refined by D106, D113 and D128; partly replaced by D120)_
+- D96 How classes, perks and abilities work _(refined by D106, D113, D128, D215 and D218; partly replaced by D120)_
 - D98 Icons are 32×32; fish lie tilted
 - D105 Creative work never blocks development
 - D114 Champions: class fish _(refined by D203)_
-- D128 Jump In becomes the dive _(refined by D130, D139 and D202)_
+- D128 Jump In becomes the dive _(refined by D130, D139, D202 and D218)_
 - D129 Fish that swim _(partly replaced by D131)_
 - D131 Every fish drawn to swim
 - D134 The title screen is under the water
 - D136 Fish keep to their depth
-- D139 The fish under the surface, and Look Underwater _(refined by D153; partly replaced by D156)_
+- D139 The fish under the surface, and Look Underwater _(refined by D153 and D217; partly replaced by D156)_
 - D140 Endangered fish and the Conservationist _(refined by D203)_
 - D146 Weight from length _(refined by D203)_
 - D147 How each fish swims
@@ -298,10 +298,10 @@ A spot's pool of fish, its turns with the time, spawning, predators, shoals, cla
 - D194 Hotspots: point and click inside a view _(refined by D196)_
 - D199 Chatter
 - D202 The owner's answers on REVIEW.md, first batch _(refined by D205 and D208)_
-- D203 The owner's answers on REVIEW.md: the fish pass _(refined by D208)_
+- D203 The owner's answers on REVIEW.md: the fish pass _(refined by D208 and D219)_
 - D208 The owner's notes on REVIEW.md, 2026-12-04
 - D211 The green sun and the blood moon come into the game
-- D212 A pool's predator grows a size band for every fish it eats, any night
+- D212 A pool's predator grows a size band for every fish it eats, any night _(refined by D219)_
 
 ## Time, weather and the water
 
@@ -454,7 +454,7 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 - D9 Pixel art, 2D with perspective; placeholder art is generated _(refined by D90 and D178)_
 - D10 Phone and desktop are both first-class _(refined by D93 and D98)_
 - D49 Rarity uses WoW's tiers and colours
-- D63 Calls for Phase 2 _(refined by D73)_
+- D63 Calls for Phase 2 _(refined by D73 and D213)_
 - D64 Every cast ends in a splash, and missing it costs time, not a recast
 - D71 Panels over the scene, and fishing with them open
 - D83 Equipment slots, and moving items by drag and right-click
@@ -472,12 +472,12 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 - D116 The pond is still water, not the reedy shore _(refined by D117)_
 - D117 The reedy shore painted
 - D118 The reedy shore in all four seasons; the original scene off the art sheet
-- D128 Jump In becomes the dive _(refined by D130, D139 and D202)_
+- D128 Jump In becomes the dive _(refined by D130, D139, D202 and D218)_
 - D131 Every fish drawn to swim
 - D132 Alegreya Sans by default, Pixelify Sans as a setting
 - D134 The title screen is under the water
 - D135 The title's logo and a bare title screen
-- D139 The fish under the surface, and Look Underwater _(refined by D153; partly replaced by D156)_
+- D139 The fish under the surface, and Look Underwater _(refined by D153 and D217; partly replaced by D156)_
 - D142 Event pictures are icons, in a round portrait
 - D149 Spawning, by the water's temperature _(refined by D153 and D157)_
 - D151 Shoaling _(refined by D154)_
@@ -548,16 +548,16 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 - D57 The bucket holds 16 fish by default _(refined by D59)_
 - D58 Spots stay, chosen on a map
 - D59 A full bucket makes the player release a fish _(refined by D60 and D139)_
-- D63 Calls for Phase 2 _(refined by D73)_
+- D63 Calls for Phase 2 _(refined by D73 and D213)_
 - D65 Item categories, and unique items _(refined by D112)_
 - D83 Equipment slots, and moving items by drag and right-click
 - D84 The event format and the event engine _(refined by D87, D88 and D89)_
 - D85 The owner's first review _(refined by D156)_
 - D86 No money: a barter system
-- D96 How classes, perks and abilities work _(refined by D106, D113 and D128; partly replaced by D120)_
+- D96 How classes, perks and abilities work _(refined by D106, D113, D128, D215 and D218; partly replaced by D120)_
 - D101 Fish and spots from the owner's spawn table; fish prefer a time, a weather, a season and a bait _(refined by D102 and D103)_
 - D104 Rift fish: the reverse of the grounded list _(refined by D106)_
-- D106 The last level 3 and 5 perks _(refined by D202)_
+- D106 The last level 3 and 5 perks _(refined by D202, D214, D215, D216 and D217)_
 - D107 The number a fish needed shows from level 1
 - D112 Junk and stuff
 - D113 A cooldown counts from the next line out
@@ -566,7 +566,7 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 - D124 Placeholders are marked where they live
 - D127 The stew's bowl _(refined by D138 and D165)_
 - D138 Taste
-- D139 The fish under the surface, and Look Underwater _(refined by D153; partly replaced by D156)_
+- D139 The fish under the surface, and Look Underwater _(refined by D153 and D217; partly replaced by D156)_
 - D140 Endangered fish and the Conservationist _(refined by D203)_
 - D148 Set your depth, with an adjustable line _(refined by D203)_
 - D152 Who eats whom _(refined by D157 and D203)_
@@ -575,7 +575,7 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 - D193 Goblin gear rolls as the line goes out _(refined by D195, D210)_
 - D195 The owner's answers on 8.17's events and goblin gear _(refined by D196, D210)_
 - D196 The owner's answers on 8.19 _(refined by D204)_
-- D203 The owner's answers on REVIEW.md: the fish pass _(refined by D208)_
+- D203 The owner's answers on REVIEW.md: the fish pass _(refined by D208 and D219)_
 - D208 The owner's notes on REVIEW.md, 2026-12-04
 - D210 Fixes from the code review of 2026-12-06
 
@@ -643,7 +643,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 - D87 Events: once by default, and weather requirements
 - D88 Placeholders and conditional text in events
 - D89 Events on arriving somewhere
-- D96 How classes, perks and abilities work _(refined by D106, D113 and D128; partly replaced by D120)_
+- D96 How classes, perks and abilities work _(refined by D106, D113, D128, D215 and D218; partly replaced by D120)_
 - D102 Schools and big fish per spot _(refined by D154, D155 and D156)_
 - D104 Rift fish: the reverse of the grounded list _(refined by D106)_
 - D105 Creative work never blocks development
@@ -655,7 +655,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 - D124 Placeholders are marked where they live
 - D125 White items are the middle tier of a non-fish
 - D130 The owner's answers to the night's questions
-- D139 The fish under the surface, and Look Underwater _(refined by D153; partly replaced by D156)_
+- D139 The fish under the surface, and Look Underwater _(refined by D153 and D217; partly replaced by D156)_
 - D142 Event pictures are icons, in a round portrait
 - D150 Plants and fish together
 - D152 Who eats whom _(refined by D157 and D203)_
@@ -678,7 +678,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 - D200 The junk collector _(refined by D204)_
 - D201 Chatter that calls the player
 - D202 The owner's answers on REVIEW.md, first batch _(refined by D205 and D208)_
-- D203 The owner's answers on REVIEW.md: the fish pass _(refined by D208)_
+- D203 The owner's answers on REVIEW.md: the fish pass _(refined by D208 and D219)_
 - D204 The owner's answers on REVIEW.md: the town and its events _(refined by D208)_
 - D206 Minigames from events, and a catch roll from an event _(refined by D207, D209, D210)_
 - D207 The helped fish comes back
@@ -720,7 +720,7 @@ Small games an event switches to (`play:`, 14.1): what each rolls when it starts
 - D53 The save holds the position of every random stream
 - D93 A wider scene on a phone
 - D105 Creative work never blocks development
-- D128 Jump In becomes the dive _(refined by D130, D139 and D202)_
+- D128 Jump In becomes the dive _(refined by D130, D139, D202 and D218)_
 - D169 The sky is its own layer behind every painted spot that shows sky
 - D206 Minigames from events, and a catch roll from an event _(refined by D207, D209, D210)_
 - D209 The water devil: fish-bombs, a minigame drawn on the scene
@@ -849,7 +849,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D50 The bucket holds fish, the bags hold everything else _(refined by D57)_
 - D57 The bucket holds 16 fish by default _(refined by D59)_
 - D59 A full bucket makes the player release a fish _(refined by D60 and D139)_
-- D63 Calls for Phase 2 _(refined by D73)_
+- D63 Calls for Phase 2 _(refined by D73 and D213)_
 - D64 Every cast ends in a splash, and missing it costs time, not a recast
 - D69 No reeling-in animations _(refined by D70)_
 - D70 A catch is presented by its icon flying to the bag _(refined by D99)_
@@ -868,11 +868,11 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D91 GitHub Pages, now
 - D93 A wider scene on a phone
 - D94 Second notes from the phone
-- D96 How classes, perks and abilities work _(refined by D106, D113 and D128; partly replaced by D120)_
+- D96 How classes, perks and abilities work _(refined by D106, D113, D128, D215 and D218; partly replaced by D120)_
 - D98 Icons are 32×32; fish lie tilted
 - D99 Dice rolled over the scene _(refined by D202)_
 - D101 Fish and spots from the owner's spawn table; fish prefer a time, a weather, a season and a bait _(refined by D102 and D103)_
-- D106 The last level 3 and 5 perks _(refined by D202)_
+- D106 The last level 3 and 5 perks _(refined by D202, D214, D215, D216 and D217)_
 - D107 The number a fish needed shows from level 1
 - D111 Item sets and readable pages _(refined by D202 and D203)_
 - D112 Junk and stuff
@@ -888,7 +888,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D134 The title screen is under the water
 - D135 The title's logo and a bare title screen
 - D138 Taste
-- D139 The fish under the surface, and Look Underwater _(refined by D153; partly replaced by D156)_
+- D139 The fish under the surface, and Look Underwater _(refined by D153 and D217; partly replaced by D156)_
 - D140 Endangered fish and the Conservationist _(refined by D203)_
 - D141 How fish fight on the line
 - D142 Event pictures are icons, in a round portrait
@@ -921,7 +921,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D196 The owner's answers on 8.19 _(refined by D204)_
 - D199 Chatter
 - D202 The owner's answers on REVIEW.md, first batch _(refined by D205 and D208)_
-- D203 The owner's answers on REVIEW.md: the fish pass _(refined by D208)_
+- D203 The owner's answers on REVIEW.md: the fish pass _(refined by D208 and D219)_
 - D204 The owner's answers on REVIEW.md: the town and its events _(refined by D208)_
 - D206 Minigames from events, and a catch roll from an event _(refined by D207, D209, D210)_
 - D208 The owner's notes on REVIEW.md, 2026-12-04
@@ -983,12 +983,12 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D88 Placeholders and conditional text in events
 - D93 A wider scene on a phone
 - D94 Second notes from the phone
-- D96 How classes, perks and abilities work _(refined by D106, D113 and D128; partly replaced by D120)_
+- D96 How classes, perks and abilities work _(refined by D106, D113, D128, D215 and D218; partly replaced by D120)_
 - D99 Dice rolled over the scene _(refined by D202)_
 - D101 Fish and spots from the owner's spawn table; fish prefer a time, a weather, a season and a bait _(refined by D102 and D103)_
 - D102 Schools and big fish per spot _(refined by D154, D155 and D156)_
 - D104 Rift fish: the reverse of the grounded list _(refined by D106)_
-- D106 The last level 3 and 5 perks _(refined by D202)_
+- D106 The last level 3 and 5 perks _(refined by D202, D214, D215, D216 and D217)_
 - D112 Junk and stuff
 - D114 Champions: class fish _(refined by D203)_
 - D117 The reedy shore painted
@@ -996,11 +996,11 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D120 The action bar is drawn on the scene, bottom left
 - D124 Placeholders are marked where they live
 - D125 White items are the middle tier of a non-fish
-- D128 Jump In becomes the dive _(refined by D130, D139 and D202)_
+- D128 Jump In becomes the dive _(refined by D130, D139, D202 and D218)_
 - D130 The owner's answers to the night's questions
 - D132 Alegreya Sans by default, Pixelify Sans as a setting
 - D138 Taste
-- D139 The fish under the surface, and Look Underwater _(refined by D153; partly replaced by D156)_
+- D139 The fish under the surface, and Look Underwater _(refined by D153 and D217; partly replaced by D156)_
 - D141 How fish fight on the line
 - D142 Event pictures are icons, in a round portrait
 - D144 Background: plain or pattern
@@ -1027,6 +1027,6 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D199 Chatter
 - D201 Chatter that calls the player
 - D202 The owner's answers on REVIEW.md, first batch _(refined by D205 and D208)_
-- D203 The owner's answers on REVIEW.md: the fish pass _(refined by D208)_
+- D203 The owner's answers on REVIEW.md: the fish pass _(refined by D208 and D219)_
 - D208 The owner's notes on REVIEW.md, 2026-12-04
 - D210 Fixes from the code review of 2026-12-06
