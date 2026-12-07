@@ -25,7 +25,7 @@ function character(classId, level, seed = 1) {
   });
 }
 
-test('every class has one perk at level 1 and a passive and an active at 3 and 5; the Wizard two actives at 3', () => {
+test('every class has one perk at level 1 and a passive and an active at 3 and 5; the Wizard two actives at 3; the Fighter two passives at 7', () => {
   for (const c of Object.values(content.classes)) {
     const s = character(c.id, 8);
     assert.equal(offers(s, 1).length, 1, c.id);
@@ -35,9 +35,21 @@ test('every class has one perk at level 1 and a passive and an active at 3 and 5
       const want = c.id === 'fishing-wizard' && level === 3 ? ['active', 'active'] : ['passive', 'active'];
       assert.deepEqual(kinds, want, `${c.id} level ${level}`);
     }
-    assert.deepEqual(offers(s, 7), [], 'level 7 gives nothing');
+    // Level 7 gives something only to the Fighter, two passives (D218).
+    assert.deepEqual(offers(s, 7), c.id === 'fish-fighter' ? ['ambidextrous-angling', 'overwhelm'] : [], `${c.id} level 7`);
   }
   assert.deepEqual(offers(character('fishing-wizard', 8), 3), ['look-underwater', 'recall']);
+  assert.deepEqual(offers(character('fish-fighter', 8), 5), ['deep-dive', 'full-force']);
+});
+
+test('a saved Fighter that took Overwhelm at level 5 keeps it, and level 7 gives Ambidextrous Angling alone (D218)', () => {
+  const old = character('fish-fighter', 7);
+  const kept = { ...old, character: { ...old.character, perks: { 1: 'jump-in', 2: 'steady-hands', 3: 'heavy-hand', 4: 'magpie-eye', 5: 'overwhelm', 6: 'fish-sense' } } };
+  assert.deepEqual(offers(kept, 7), ['ambidextrous-angling'], 'Overwhelm held already');
+  const settled = settlePerks(kept);
+  assert.deepEqual(settled.taken, ['ambidextrous-angling'], 'given without a choice');
+  assert.equal(settled.state.character.perks[5], 'overwhelm');
+  assert.equal(valuesFor(settled.state).flat.playerVantage, 1, 'and Overwhelm still works');
 });
 
 test("a Wizard's level 4 always offers Rift Fishing, beside one drawn as usual; not taken, it may come again (D217)", () => {
@@ -117,8 +129,8 @@ test("a level-0 character is owed nothing", () => {
 });
 
 test('passive perks change the game values; actives add nothing', () => {
-  let s = character('fish-fighter', 5);
-  s = { ...s, character: { ...s.character, perks: { 1: 'jump-in', 3: 'heavy-hand', 5: 'overwhelm' } } };
+  let s = character('fish-fighter', 7);
+  s = { ...s, character: { ...s.character, perks: { 1: 'jump-in', 3: 'heavy-hand', 7: 'overwhelm' } } };
   const v = valuesFor(s).flat;
   assert.equal(v.naturalCatch, 19);
   assert.equal(v.playerVantage, 1);

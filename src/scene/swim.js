@@ -464,7 +464,7 @@ export function createShoal(parent, rand) {
     /** @param {number} i */
     at(i) {
       const s = swimmers[i];
-      return s ? { x: Math.round(s.x), y: Math.round(s.y), h: s.sprite.texture.height } : null;
+      return s ? { x: Math.round(s.x), y: Math.round(s.y), w: s.sprite.texture.width, h: s.sprite.texture.height } : null;
     },
     clear() {
       for (const s of swimmers) s.sprite.destroy();

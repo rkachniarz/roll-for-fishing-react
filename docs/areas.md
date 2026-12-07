@@ -114,8 +114,10 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - D211 The green sun and the blood moon come into the game
 - D213 Starting stats: a fixed total, rolled; every point worth 5%; the classes as first meant _(refined by D214, D215, D219 and D220)_
 - D214 The Rogue's perks work on white items; treasure stays rare _(refined by D219 and D222)_
+- D218 Jump In as first meant; the dive a level-5 upgrade; Overwhelm at level 7 _(refined by D219 and D225)_
 - D221 How 16.3 and 16.4 were built: the fixed total on a d3, fish a point easier with XP one over the difficulty
 - D222 How 16.5 and 16.7 were built: the Rogue's XP for white items, and Fence and Polish on white items
+- D225 How 16.12 was built: Jump In waits in the save for its click; the dive is Deep Dive's
 
 ## The cast, the bite and the catch
 
@@ -203,7 +205,7 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 - D107 The number a fish needed shows from level 1
 - D114 Champions: class fish _(refined by D203)_
 - D125 White items are the middle tier of a non-fish
-- D128 Jump In becomes the dive _(refined by D130, D139, D202 and D218)_
+- D128 Jump In becomes the dive _(refined by D130, D139, D202, D218 and D225)_
 - D131 Every fish drawn to swim
 - D136 Fish keep to their depth
 - D137 Fish Find by depth
@@ -238,15 +240,17 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 - D215 Perks brought off the old numbers; Gut and Bend Reality after a full bucket _(refined by D219 and D223)_
 - D216 Ever-Summoning makes Summon Fish last 3 casts _(refined by D217 and D223)_
 - D217 Look Underwater gives Skill against the fish it has shown; it is the Wizard's level-3 active _(refined by D224)_
+- D218 Jump In as first meant; the dive a level-5 upgrade; Overwhelm at level 7 _(refined by D219 and D225)_
 - D221 How 16.3 and 16.4 were built: the fixed total on a d3, fish a point easier with XP one over the difficulty
 - D222 How 16.5 and 16.7 were built: the Rogue's XP for white items, and Fence and Polish on white items
 - D223 How 16.8, 16.9 and 16.10 were built: perks off the old numbers, lighting after a full bucket, Summon Fish for 3 casts
+- D225 How 16.12 was built: Jump In waits in the save for its click; the dive is Deep Dive's
 
 ## Life under the surface
 
-A spot's pool of fish, its turns with the time, spawning, predators, shoals, class fish, the dive and the tank, and fish drawn swimming.
+A spot's pool of fish, its turns with the time, spawning, predators, shoals, class fish, the dive, Jump In's target and the tank, and fish drawn swimming.
 
-**Files:** `content/rules/champions.json`, `content/rules/conservation.json`, `content/rules/plants.json`, `content/rules/pool.json`, `content/rules/spawning.json`, `content/rules/tank.json`, `schemas/champions.schema.json`, `schemas/conservation.schema.json`, `schemas/plants.schema.json`, `schemas/pool.schema.json`, `schemas/spawning.schema.json`, `schemas/tank.schema.json`, `src/engine/champions.js`, `src/engine/dive.js`, `src/engine/pool.js`, `src/engine/spawning.js`, `src/scene/deep.js`, `src/scene/fish-art.js`, `src/scene/fish-shapes.js`, `src/scene/swim.js`, `src/scene/views.js`.
+**Files:** `content/rules/champions.json`, `content/rules/conservation.json`, `content/rules/plants.json`, `content/rules/pool.json`, `content/rules/spawning.json`, `content/rules/tank.json`, `schemas/champions.schema.json`, `schemas/conservation.schema.json`, `schemas/plants.schema.json`, `schemas/pool.schema.json`, `schemas/spawning.schema.json`, `schemas/tank.schema.json`, `src/engine/champions.js`, `src/engine/dive.js`, `src/engine/pool.js`, `src/engine/spawning.js`, `src/scene/deep.js`, `src/scene/fish-art.js`, `src/scene/fish-shapes.js`, `src/scene/swim.js`, `src/scene/target.js`, `src/scene/views.js`.
 
 **Tests:** `test/abilities.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/fish-art.test.js`, `test/gear.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/omens.test.js`, `test/town.test.js`.
 
@@ -267,6 +271,9 @@ A spot's pool of fish, its turns with the time, spawning, predators, shoals, cla
 - `docs/sources.md`: Shoaling (D151, D154)
 - `docs/sources.md`: Who eats whom (D152, D155)
 - `docs/sources.md`: Endangered fish (D140)
+- `docs/ui.md`: Sizes and the page's scale (D121, D10, D119)
+- `docs/ui.md`: Whole pixels (D10, R7.3)
+- `docs/ui.md`: Touch and pointer (D10, D119, D163, D164)
 - `docs/events.md`: Timers: `timer:` (D198, D200, D208)
 - `docs/events.md`: Hotspots: things to tap in a view (D194)
 - `docs/events.md`: Chatter: lines over people's heads (D199, D201)
@@ -280,11 +287,13 @@ A spot's pool of fish, its turns with the time, spawning, predators, shoals, cla
 - `src/engine/spawning.js`: Whether the water is warming is the water against its own slow average (`state.waterSlow`, D153), never the air against the water: that flips with every change of weather.
 - `src/scene/fish-art.js`: A new fish needs a shape in `src/scene/fish-shapes.js` (a test checks); a fish with none falls back to its icon turned level (D129).
 - `src/scene/swim.js`: Shoaling, swim styles and hiding (D147, D151, D152) are looks only, on scenery randomness: the dive's scatter changes what a tap hits, never the rolls.
+- `src/scene/target.js`: Positions are rounded every frame and nothing is scaled (R7.3, D10): the four pieces are one
 
 **Decisions:**
 
 - D4 Seeded randomness, one stream per consumer
 - D7 The engine is pure
+- D10 Phone and desktop are both first-class _(refined by D93 and D98)_
 - D53 The save holds the position of every random stream
 - D59 A full bucket makes the player release a fish _(refined by D60 and D139)_
 - D63 Calls for Phase 2 _(refined by D73, D213 and D222)_
@@ -293,7 +302,7 @@ A spot's pool of fish, its turns with the time, spawning, predators, shoals, cla
 - D98 Icons are 32×32; fish lie tilted
 - D105 Creative work never blocks development
 - D114 Champions: class fish _(refined by D203)_
-- D128 Jump In becomes the dive _(refined by D130, D139, D202 and D218)_
+- D128 Jump In becomes the dive _(refined by D130, D139, D202, D218 and D225)_
 - D129 Fish that swim _(partly replaced by D131)_
 - D131 Every fish drawn to swim
 - D134 The title screen is under the water
@@ -319,7 +328,9 @@ A spot's pool of fish, its turns with the time, spawning, predators, shoals, cla
 - D211 The green sun and the blood moon come into the game
 - D212 A pool's predator grows a size band for every fish it eats, any night _(refined by D219)_
 - D217 Look Underwater gives Skill against the fish it has shown; it is the Wizard's level-3 active _(refined by D224)_
+- D218 Jump In as first meant; the dive a level-5 upgrade; Overwhelm at level 7 _(refined by D219 and D225)_
 - D224 How 16.11 was built: Look Underwater's Skill on the roll, Recall or Look Underwater at level 3, Rift Fishing for certain at level 4
+- D225 How 16.12 was built: Jump In waits in the save for its click; the dive is Deep Dive's
 
 ## Time, weather and the water
 
@@ -490,7 +501,7 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 - D116 The pond is still water, not the reedy shore _(refined by D117)_
 - D117 The reedy shore painted
 - D118 The reedy shore in all four seasons; the original scene off the art sheet
-- D128 Jump In becomes the dive _(refined by D130, D139, D202 and D218)_
+- D128 Jump In becomes the dive _(refined by D130, D139, D202, D218 and D225)_
 - D131 Every fish drawn to swim
 - D132 Alegreya Sans by default, Pixelify Sans as a setting
 - D134 The title screen is under the water
@@ -520,6 +531,7 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 - D202 The owner's answers on REVIEW.md, first batch _(refined by D205 and D208)_
 - D208 The owner's notes on REVIEW.md, 2026-12-04
 - D209 The water devil: fish-bombs, a minigame drawn on the scene
+- D218 Jump In as first meant; the dive a level-5 upgrade; Overwhelm at level 7 _(refined by D219 and D225)_
 
 ## The character, perks and items
 
@@ -748,7 +760,7 @@ Small games an event switches to (`play:`, 14.1): what each rolls when it starts
 - D53 The save holds the position of every random stream
 - D93 A wider scene on a phone
 - D105 Creative work never blocks development
-- D128 Jump In becomes the dive _(refined by D130, D139, D202 and D218)_
+- D128 Jump In becomes the dive _(refined by D130, D139, D202, D218 and D225)_
 - D169 The sky is its own layer behind every painted spot that shows sky
 - D206 Minigames from events, and a catch roll from an event _(refined by D207, D209, D210)_
 - D209 The water devil: fish-bombs, a minigame drawn on the scene
@@ -956,6 +968,8 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D210 Fixes from the code review of 2026-12-06
 - D211 The green sun and the blood moon come into the game
 - D214 The Rogue's perks work on white items; treasure stays rare _(refined by D219 and D222)_
+- D218 Jump In as first meant; the dive a level-5 upgrade; Overwhelm at level 7 _(refined by D219 and D225)_
+- D225 How 16.12 was built: Jump In waits in the save for its click; the dive is Deep Dive's
 
 ## Tools, checks and publishing
 
@@ -1025,7 +1039,6 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D120 The action bar is drawn on the scene, bottom left
 - D124 Placeholders are marked where they live
 - D125 White items are the middle tier of a non-fish
-- D128 Jump In becomes the dive _(refined by D130, D139, D202 and D218)_
 - D130 The owner's answers to the night's questions
 - D132 Alegreya Sans by default, Pixelify Sans as a setting
 - D138 Taste
@@ -1063,4 +1076,5 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D214 The Rogue's perks work on white items; treasure stays rare _(refined by D219 and D222)_
 - D215 Perks brought off the old numbers; Gut and Bend Reality after a full bucket _(refined by D219 and D223)_
 - D217 Look Underwater gives Skill against the fish it has shown; it is the Wizard's level-3 active _(refined by D224)_
+- D218 Jump In as first meant; the dive a level-5 upgrade; Overwhelm at level 7 _(refined by D219 and D225)_
 - D219 No XP for a fish caught again after being let go; the sim keeps every catch

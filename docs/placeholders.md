@@ -318,12 +318,14 @@ their `CR-n` task in `DEV_PLAN.md`.
 | scholar | all of it |
 | scrap-dealer | all of it |
 
-## perks (9)
+## perks (11)
 
 | id | what is a placeholder |
 |---|---|
+| ambidextrous-angling | description |
 | aquarium | name, description |
 | conservationist | description |
+| deep-dive | name, description |
 | ever-summoning | description |
 | fence | description |
 | gut | description |

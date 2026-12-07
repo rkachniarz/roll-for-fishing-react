@@ -24,7 +24,7 @@ import { PLAYER_FIXED, playerLook } from './people.js';
 import { rollStats } from './character.js';
 
 /** Bump with a migration below whenever the shape changes. */
-export const SAVE_VERSION = 37;
+export const SAVE_VERSION = 38;
 
 /**
  * One stream per consumer (D4): drawing more from one never shifts another.
@@ -138,7 +138,9 @@ export const STREAMS = ['cast-timing', 'fishing', 'line', 'effects', 'weather', 
  * @property {string | null} shop  The vendor whose barter window is open (R18.2), or the stew's.
  * @property {import('./fish.js').FishInstance[]} stewPot  Fish put in the stew since the last bowl (R19.4).
  * @property {import('./fish.js').FishInstance[]} aquarium  Fish in the room's aquarium (R17.5).
- * @property {import('./dive.js').Dive | null} dive  The Fighter's dive under way (R20.3).
+ * @property {import('./dive.js').Dive | null} dive  The Fighter's dive under way (R20.3), with Deep Dive (D218).
+ * @property {import('./dive.js').Jump | null} jump  Jump In under way without it (D218, D225): the fish that got
+ *   away, out of the pool, waiting for the click that lands it.
  * @property {import('./minigames.js').Minigame | null} minigame  A minigame an event started (14.1), under way: the
  *   event waits on its slide until it's over.
  * @property {{ day: number, fedUntil: number }} tank  The aquarium (D152): the game day its predators were last
@@ -241,6 +243,7 @@ export function newGame({ seed, character, month }) {
     stewPot: [],
     aquarium: [],
     dive: null,
+    jump: null,
     minigame: null,
     tasted: {},
     lineDepth: null,
@@ -309,6 +312,8 @@ const easier = (fish) => (typeof fish?.difficulty === 'number' ? { ...fish, diff
  * @type {Record<number, (save: any) => any>}
  */
 const MIGRATIONS = {
+  // 37 -> 38 (16.12, D218, D225): Jump In lands the fish that got away with a click under the water; none under way.
+  37: (save) => ({ ...save, jump: null }),
   // 36 -> 37 (16.7, D214, D222): Fence and Polish work on white items. The two finds waiting for a choice keep
   // their place under a new name, and a Polish waiting for junk keeps its buff under the value's new name.
   36: (save) => {

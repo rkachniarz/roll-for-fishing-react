@@ -18,7 +18,7 @@ new one.
 **Where things stand:** Phases 1 to 7, 10, 12 and 13 are done, with the testers' fixes (T.1–T.4). Phase 14, minigames
 from events, has its first three tasks done: fish-swim, the helped fish coming back, and the water devil with
 fish-bombs (14.1–14.3, D206–D209). Phase 15, the green sun and the blood moon, is in (D211, D212). Phase 16,
-starting stats and the three classes, is planned from the owner's first pass at the numbers (D213–D219), 16.1–16.5 and 16.7–16.11 built (D220–D224). Open next: the rest of the town, supplies, companions, 3D figures and the peoples'
+starting stats and the three classes, is planned from the owner's first pass at the numbers (D213–D219), 16.1–16.5 and 16.7–16.12 built (D220–D225). Open next: the rest of the town, supplies, companions, 3D figures and the peoples'
 differences (8.3, 8.8, 8.9, 8.14, 8.15), the dice's feel and the installable game (9.5, 9.6), the folklore events and
 balance by simulation (11.10, 11.15), the open question Q-40, and the creative track (`CR-n`). What is finished,
 task by task and with what was measured, is in [docs/history.md](docs/history.md).
@@ -246,7 +246,7 @@ number here are in D213; `npm run sim -- stats=S,F,L` replays them. In the order
   *Built (D224): `lookSkill` in the pool's rules, a `look-underwater` term on the roll; a class fish's record is
   marked `looked` (no save version); Rift Fishing's `offeredAt: 4`; `offers` no longer offers a class perk held,
   which 16.12 needs for Overwhelm; the sim reports fights against a fish looked at.*
-- [ ] **16.12 Jump In as first meant; the dive at level 5** (D218). **Jump In** (Fighter, level 1, lit when a fish
+- [x] **16.12 Jump In as first meant; the dive at level 5** (D218). **Jump In** (Fighter, level 1, lit when a fish
   gets away): the fish that got away goes into the bucket, no roll, as its text has always said; its cooldown stays
   10 casts. **What the player sees** (the owner, 2026-12-07): the scene goes under the water as for the dive, the
   spot's pool swimming; four red indicator pieces, in the manner of Half-Life's damage indicators, fly in from the
@@ -261,6 +261,9 @@ number here are in D213; `npm run sim -- stats=S,F,L` replays them. In the order
   is under From our talks). R6.3 says level 7 gives nothing yet: it does now, for the Fighter. A saved Fighter keeps
   its perks; one that took Overwhelm at level 5 isn't offered it again at 7 (`offers` skips a held class perk, as
   it skips held universal ones).
+  *Built (D225): the fish waits in `state.jump` (save version 38) until the click lands it (`landJump`,
+  `src/engine/dive.js`), a full bucket asking to keep or let go; a reload lands it. The level-5 passive is
+  `deep-dive` (Deep Dive); the target is `src/scene/target.js`, up to 5 of the pool swimming by.*
 - [ ] **16.13 A fish gives XP only the first time it is caught** (D219). A fish let go (`released`, D203) swims back
   into the pool and grows when it eats (D212); caught again it gave its full XP, more each time it grew. Now a fish
   that was let go gives no XP when caught again (`catchFish`, `src/engine/game.js`); the book still counts the
@@ -532,8 +535,9 @@ placeholder, it's added here.
 
 - [ ] **CR-22** Jump In's target indicators (16.12, D218). The owner's reference: four red pieces, each a trapezoid
   glowing red at its inner edge and fading to black, one for each side (top, bottom, left, right), as Half-Life's
-  damage indicators; the picture is `docs/design/refs/jump-in-target.webp` (local only). *Placeholder:* the four
-  pieces drawn in code from that description.
+  damage indicators; the picture is `docs/design/refs/jump-in-target.webp` (local only). *Placeholder (16.12, D225):*
+  the four pieces drawn in code from that description (`WEDGE` and `SHADES` in `src/scene/target.js`), a trapezoid
+  15×5 in five shades from black to red; how they fly in (`TARGET_*`).
 
 ## Writing
 
@@ -556,7 +560,8 @@ placeholder, it's added here.
   log's and dialog's words for two finds, Polish and the white item's XP (`log.found-choice`, `log.gutted-choice`,
   `log.polished`, `log.found-xp`, `log.item-xp`, `find.title`, `value.whiteItemXp` in `PLACEHOLDER_UI`).* *From 16.8
   and 16.10: Magpie Eye's and Ever-Summoning's descriptions.* *From 16.11: Look Underwater's description, which
-  now names its bonus.* *From Phase 11: the Conservationist's and Look
+  now names its bonus.* *From 16.12: Deep Dive's name and description, Ambidextrous Angling's description, and Jump
+  In's log lines (`log.jump-started`, `log.jump-caught`, `log.jump-ended` in `PLACEHOLDER_UI`).* *From Phase 11: the Conservationist's and Look
   Underwater's descriptions, the Queasy debuff, the fight styles' journal and manoeuvre lines
   (`content/rules/fight-styles.json`), and six placeholder taste lines (`docs/placeholders.md` lists them).*
 - [ ] **CR-13** What the town's people say: the inn, the scrap dealer, the junk collector, the Alchemist, the raid

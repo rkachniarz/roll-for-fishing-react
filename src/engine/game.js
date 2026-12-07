@@ -64,7 +64,7 @@ import { clock } from './time.js';
 import { learn, noticeSpots, openByFragments, placeOpen, spotKnown } from './knowledge.js';
 import { stepTime } from './passage.js';
 import { conditionSources } from './conditions.js';
-import { startDive } from './dive.js';
+import { DEEP_DIVE, startDive } from './dive.js';
 import { aimedAt, driftPool, joinPool, lookSkill, lookUnderwater, tended } from './pool.js';
 import { waterNow } from './spawning.js';
 import { moonNow } from './moon.js';
@@ -261,8 +261,8 @@ export function castLine(state, now, { aim = null, bounds = null, landing = null
   if (state.pendingFind) {
     return { state, cast: /** @type {GameCast} */ ({ phase: 'idle' }), checkpoint: state, events: [{ type: 'find-choice' }] };
   }
-  // Nor under the water: the dive has the scene (R20.3), and a recast after a missed splash waits too.
-  if (state.dive) return { state, cast: /** @type {GameCast} */ ({ phase: 'idle' }), checkpoint: state, events: [] };
+  // Nor under the water: the dive or Jump In has the scene (R20.3, D218), and a recast after a missed splash waits too.
+  if (state.dive || state.jump) return { state, cast: /** @type {GameCast} */ ({ phase: 'idle' }), checkpoint: state, events: [] };
   // Nor while an event is open (D84).
   if (state.event) return { state, cast: /** @type {GameCast} */ ({ phase: 'idle' }), checkpoint: state, events: [] };
   // No water in town (R17.1).
@@ -1179,7 +1179,8 @@ export function useAbility(state, id, extra = []) {
       break;
     }
     case 'jump-in': {
-      // After the fish that just got away, under the water: the dive (R20.3, D128).
+      // After the fish that just got away, out of the pool: with Deep Dive, the dive (R20.3, D128, D218); without
+      // it, the fish is landed with no roll once the player clicks the target on it (landJump, D225).
       const fish = next.lit[id]?.fish;
       const key = poolKey(next);
       const pool = next.escaped[key] ?? [];
@@ -1187,7 +1188,11 @@ export function useAbility(state, id, extra = []) {
       if (i < 0) return { state, events: [] };
       const escapee = pool[i];
       next.escaped[key] = pool.filter((_, j) => j !== i);
-      events.push(...startDive(next, escapee, extra));
+      if (hasPerk(next, DEEP_DIVE)) events.push(...startDive(next, escapee, extra));
+      else {
+        next.jump = { fish: escapee };
+        events.push({ type: 'jump-started' });
+      }
       break;
     }
     case 'gut': {

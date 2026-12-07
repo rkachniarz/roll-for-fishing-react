@@ -21,7 +21,7 @@ import { stackFish } from '../src/engine/fish.js';
 import { activePerks, abilityStatus } from '../src/engine/abilities.js';
 import { offers, owedLevels, takePerk } from '../src/engine/perks.js';
 import { choose, openSlide } from '../src/engine/events.js';
-import { diveStrike, endDive } from '../src/engine/dive.js';
+import { diveStrike, endDive, landJump } from '../src/engine/dive.js';
 import { STATS, rollStats } from '../src/engine/character.js';
 import { createRng, deriveSeed } from '../src/rng.js';
 import { diceFor } from '../src/dice.js';
@@ -156,6 +156,10 @@ function settle(state, options, tally) {
       stackFish(kept.bucket, /** @type {import('../src/engine/fish.js').FishInstance} */ (kept.pendingCatch));
       kept.pendingCatch = null;
       state = kept;
+    }
+    else if (state.jump) {
+      // Jump In without Deep Dive (D218): the target clicked at once.
+      state = landJump(state).state;
     }
     else if (state.dive) {
       // The dive (R20.3): every fish struck at, as a quick player would.

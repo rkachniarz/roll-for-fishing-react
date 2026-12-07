@@ -80,7 +80,7 @@ export function speakersHere(state, hotspots) {
   for (const h of hotspots) {
     if (h.chatter && content.chatter[h.chatter]) out.push({ key: `${where}/hotspot/${h.id}`, chatter: h.chatter, x: h.x + h.w / 2, y: h.y - 2 });
   }
-  if (!content.locations[state.location]?.town && !state.dive) {
+  if (!content.locations[state.location]?.town && !state.dive && !state.jump) {
     for (const c of championsHere(state)) {
       const id = championClass(c.class)?.chatter;
       // Above the aura's ring, which is 13 pixels across on either side and 5 up and down.

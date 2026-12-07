@@ -30,8 +30,8 @@ export const AREAS = [
   },
   {
     name: 'Life under the surface',
-    about: "A spot's pool of fish, its turns with the time, spawning, predators, shoals, class fish, the dive and the tank, and fish drawn swimming.",
-    files: ['src/engine/pool.js', 'src/engine/spawning.js', 'src/engine/champions.js', 'src/engine/dive.js', 'src/scene/swim.js', 'src/scene/fish-art.js', 'src/scene/fish-shapes.js', 'src/scene/deep.js', 'src/scene/views.js', 'content/rules/pool.json', 'content/rules/spawning.json', 'content/rules/tank.json', 'content/rules/plants.json', 'content/rules/champions.json', 'content/rules/conservation.json', 'schemas/pool.schema.json', 'schemas/spawning.schema.json', 'schemas/tank.schema.json', 'schemas/plants.schema.json', 'schemas/champions.schema.json', 'schemas/conservation.schema.json'],
+    about: "A spot's pool of fish, its turns with the time, spawning, predators, shoals, class fish, the dive, Jump In's target and the tank, and fish drawn swimming.",
+    files: ['src/engine/pool.js', 'src/engine/spawning.js', 'src/engine/champions.js', 'src/engine/dive.js', 'src/scene/swim.js', 'src/scene/fish-art.js', 'src/scene/fish-shapes.js', 'src/scene/deep.js', 'src/scene/views.js', 'src/scene/target.js', 'content/rules/pool.json', 'content/rules/spawning.json', 'content/rules/tank.json', 'content/rules/plants.json', 'content/rules/champions.json', 'content/rules/conservation.json', 'schemas/pool.schema.json', 'schemas/spawning.schema.json', 'schemas/tank.schema.json', 'schemas/plants.schema.json', 'schemas/champions.schema.json', 'schemas/conservation.schema.json'],
   },
   {
     name: 'Time, weather and the water',

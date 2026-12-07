@@ -503,7 +503,8 @@ await check('everything waits for the dice (D202)', DESKTOP, '?dev&seed=1&wait=6
 });
 
 await check("the dive's dice (D202)", PHONE, '?dev&seed=1&wait=600', async (page, tap) => {
-  await warriorAtLevel3(page);
+  // The dive is Deep Dive's, at level 5 (D218).
+  await warriorAtLevel5(page);
   await openBench(page);
   for (const [name, value] of [['fishFind', '100'], ['fishDifficulty', '99']]) {
     await page.fill(`#dev-${name}`, value);
@@ -570,6 +571,21 @@ await check('perks: a badge, then a choice in the character pane', PHONE, '?dev&
   report('perks: the log says what was learnt', /You learn Jump In..*You learn Heavy Hand./s.test(log), log);
   await page.screenshot({ path: 'dist/verify/perks-taken.png' });
 });
+
+/** From the bench: a warrior at level 5, with Battle Focus at 3 and Deep Dive at 5, so Jump In dives (D218). */
+async function warriorAtLevel5(page) {
+  await openBench(page);
+  await page.selectOption('#dev-class', 'fish-fighter');
+  await page.fill('#dev-xp', '250');
+  await page.press('#dev-xp', 'Enter');
+  await closePane(page);
+  await page.click('#player');
+  for (const pick of ['nth=0', '[data-perk="battle-focus"]', 'nth=0', '[data-perk="deep-dive"]']) {
+    await page.click(pick.startsWith('nth') ? `#perkChoice .perk >> ${pick}` : `#perkChoice ${pick}`);
+    await page.click('#learnPerk');
+  }
+  await closePane(page);
+}
 
 /** From the bench: a warrior at level 3, with Battle Focus as the level-3 pick. */
 async function warriorAtLevel3(page) {
@@ -661,16 +677,42 @@ await check('action bar: Jump In lights up when a fish gets away', PHONE, '?dev&
   report('action bar: Jump In glows', await page.locator('[data-ability="jump-in"].lit').isVisible());
   await page.screenshot({ path: 'dist/verify/action-lit.png' });
   const bucket = await page.getAttribute('#bucket', 'aria-label');
+  // How many fish the bucket holds before (a natural 20 may have landed one).
+  const inBucket = async () => {
+    await page.click('#bucket');
+    const n = Number(/(\d+) of \d+/.exec((await page.textContent('#paneBody')) ?? '')?.[1] ?? -1);
+    await closePane(page);
+    return n;
+  };
+  const held = await inBucket();
   await page.keyboard.press('1');
   const log = await logText(page);
-  // Jump In is the dive now (D128): under the water, with a time limit.
-  // The timer shows with the next frame.
-  const timer = await page.waitForSelector('#diveTimer', { state: 'visible', timeout: 1000 }).then(() => true, () => false);
-  report('action bar: key 1 uses it, and the Fighter dives', /You use Jump In\.You dive in after it!/.test(log) && timer, log.slice(-160));
-  await page.waitForTimeout(400);
-  await page.screenshot({ path: 'dist/verify/dive.png' });
+  // Jump In as first meant (D218): under the water, the target flying in onto the fish that got away.
+  report('action bar: key 1 uses it, and the Fighter jumps in', /You use Jump In\.You jump in after it!/.test(log), log.slice(-160));
+  await page.waitForSelector('body[data-place="jump"]', { timeout: 1000 });
+  report('jump in: no dive, no timer', await page.isHidden('#diveTimer'));
+  await page.waitForTimeout(120);
+  await page.screenshot({ path: 'dist/verify/jump-in-flying.png' });
+  await page.waitForSelector('body[data-jump-locked]', { timeout: 2000 });
+  await page.screenshot({ path: 'dist/verify/jump-in.png' });
   report('action bar: then it cools down', (await page.textContent('[data-ability="jump-in"] .action-cd')) === '10');
   report('action bar: no longer lit', (await page.locator('[data-ability="jump-in"].lit').count()) === 0, bucket ?? '');
+  // A tap away from the cross does nothing: the other fish can't be taken.
+  const box = await page.locator('#scene').boundingBox();
+  const fish = JSON.parse((await page.getAttribute('body', 'data-jump')) ?? 'null');
+  const away = { x: fish.x < box.x + box.width / 2 ? box.x + box.width - 6 : box.x + 6, y: box.y + 6 };
+  await page.touchscreen.tap(away.x, away.y);
+  await page.waitForTimeout(100);
+  report('jump in: a tap away from the cross does nothing', (await page.getAttribute('body', 'data-place')) === 'jump');
+  // The fish swims on: tapped where it is now, inside the cross.
+  const at = JSON.parse((await page.getAttribute('body', 'data-jump')) ?? 'null');
+  await page.touchscreen.tap(at.x, at.y);
+  await page.waitForSelector('body[data-place="water"]', { timeout: 1000 });
+  const landed = await logText(page);
+  report('jump in: one tap in the cross lands it, no roll, back on the shore', /into submission. Into the bucket it goes./.test(landed) && !/Underwater/.test(landed), landed.slice(-160));
+  await page.screenshot({ path: 'dist/verify/jump-in-landed.png' });
+  const now = await inBucket();
+  report('jump in: the fish is in the bucket', held >= 0 && now === held + 1, `${held} -> ${now}`);
 });
 
 await check('junk is landed without a roll', PHONE, '?seed=4&wait=600', async (page, tap) => {
@@ -2385,6 +2427,7 @@ await check('scene: paintings and views free every frame; fish on whole pixels (
         ['look', { kind: 'look', fish: [], plants: ['hornwort', 'marimo'] }],
         ['swamp', { kind: 'look', fish: [], plants: ['hornwort'], under: 'swamp' }],
         ['dive', { kind: 'dive', fish: [] }],
+        ['jump', { kind: 'jump', fish: [] }],
       ]) {
         const start = made.length;
         views.set(view);

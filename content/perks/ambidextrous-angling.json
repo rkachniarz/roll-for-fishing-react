@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schemas/perk.schema.json",
+  "id": "ambidextrous-angling",
+  "class": "fish-fighter",
+  "level": 7,
+  "kind": "passive",
+  "name": "Ambidextrous Angling",
+  "description": "You can equip a second pole. It does nothing yet.",
+  "placeholder": [
+    "description"
+  ]
+}

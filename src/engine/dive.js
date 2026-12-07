@@ -5,6 +5,12 @@
 // the fish's d20 and difficulty. Everything is rolled when the dive starts,
 // from the `abilities` stream, so a reload can't reroll it (D63); a strike
 // only shows what was rolled. The time limit is the page's, in real seconds.
+//
+// The dive is what Deep Dive, the Fighter's level-5 passive, makes of Jump In
+// (D218). Without it, Jump In is as first meant: the fish that got away is
+// landed with no roll. The page shows it under the water, a target locked on
+// it, and the click on the target lands it (`landJump`); until then it waits
+// in `state.jump`, out of the pool (D225).
 
 import { applyValue } from './values.js';
 import { locationTable, pick } from './tables.js';
@@ -31,7 +37,12 @@ import { joinPool, tendPool } from './pool.js';
  * @property {boolean} [pooled]  One of the spot's pool (D139): back there if it isn't caught.
  *
  * @typedef {{ seconds: number, fish: DiveFish[] }} Dive
+ *
+ * @typedef {{ fish: FishInstance }} Jump  Jump In without Deep Dive (D218): the fish that got away, to be landed.
  */
+
+/** The perk that makes Jump In the dive (D218). */
+export const DEEP_DIVE = 'deep-dive';
 
 /**
  * Whether the player's roll beats the fish's: a natural 20 lands it unless the
@@ -151,4 +162,33 @@ export function endDive(state) {
   const caught = next.dive?.fish.filter((f) => f.struck && f.caught).length ?? 0;
   next.dive = null;
   return { state: next, events: [{ type: 'dive-ended', caught }] };
+}
+
+/**
+ * Jump In lands its fish (D218): the click on the target under the water. No
+ * roll: it goes in the bucket, or, the bucket full, waits for the player to
+ * keep it or let one go (D59), as any catch does; and back to the shore.
+ * @param {GameState} state
+ * @returns {{ state: GameState, events: GameEvent[] }}  The same state if no Jump In is under way.
+ */
+export function landJump(state) {
+  if (!state.jump) return { state, events: [] };
+  const next = structuredClone(state);
+  const levelBefore = levelFor(next.character.xp);
+  const { fish } = /** @type {Jump} */ (next.jump);
+  next.jump = null;
+  /** @type {GameEvent[]} */
+  const events = [];
+  // Nothing else catches while it is under way (castLine waits, abilityStatus waits on a choice), so no catch is
+  // waiting already; should one be, this fish goes back to the pool rather than take its place.
+  if (next.pendingCatch) {
+    joinPool(next, fish);
+    events.push({ type: 'jump-ended' });
+  } else {
+    catchFish(next, fish, valuesFor(next).flat.bucketSize);
+    events.push({ type: 'jump-caught', fish });
+    if (next.pendingCatch) events.push({ type: 'bucket-full' });
+  }
+  levelUp(next, levelBefore, events);
+  return { state: next, events };
 }

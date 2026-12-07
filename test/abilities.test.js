@@ -3,7 +3,7 @@
 // catch, "next cast" abilities as buffs, abilities that light up.
 
 import { test } from 'node:test';
-import { diveRollWon, diveStrike, endDive } from '../src/engine/dive.js';
+import { diveRollWon, diveStrike, endDive, landJump } from '../src/engine/dive.js';
 import assert from 'node:assert/strict';
 import { content } from '../src/generated/content.js';
 import { newGame } from '../src/engine/state.js';
@@ -138,8 +138,8 @@ test('Recall brings back a fish that got away', () => {
   assert.equal(cast.line.kind === 'fish' && cast.line.fish.species, 'northern-pike');
 });
 
-test('Jump In lights up when a fish gets away, dives after it among others, and goes dark with the next cast', () => {
-  let s = hero('fish-fighter', { 1: 'jump-in' });
+test('Jump In lights up when a fish gets away; with Deep Dive it dives after it among others, and goes dark with the next cast', () => {
+  let s = hero('fish-fighter', { 1: 'jump-in', 5: 'deep-dive' });
   // Strike late and badly until a fish gets away.
   for (let i = 0; i < 300; i++) {
     const out = play(s, 2500);
@@ -191,7 +191,7 @@ test("the dive's roll: whose die won, so the losing one greys (D208)", () => {
 });
 
 test('a dive that stocks the pool keeps the pool stream where the stocking left it (D53, D139)', () => {
-  const s = hero('fish-fighter', { 1: 'jump-in' });
+  const s = hero('fish-fighter', { 1: 'jump-in', 5: 'deep-dive' });
   const escapee = { species: 'roach', subname: -1, band: 2, size: 20, difficulty: 1, xp: 1, rarity: 'common' };
   // A spot whose pool nobody has looked at yet.
   const fresh = { ...structuredClone(s), escaped: {}, pools: {}, lit: { 'jump-in': { fish: escapee } } };
@@ -569,8 +569,73 @@ test("the fish's roll shows from level 1, or with something that reveals it (R5.
   assert.equal(bite?.visible, false, 'the bite roll stays hidden');
 });
 
+/**
+ * A Fighter whose fish just got away, Jump In lit on it, the fish in the pool.
+ * @param {Record<number, string>} perks
+ */
+function gotAway(perks) {
+  const s = hero('fish-fighter', perks);
+  const escapee = { species: 'roach', subname: -1, band: 2, size: 20, difficulty: 1, xp: 3, rarity: 'common' };
+  const fresh = { ...structuredClone(s), lit: { 'jump-in': { fish: escapee } } };
+  fresh.escaped[poolKey(fresh)] = [...(fresh.escaped[poolKey(fresh)] ?? []), { ...escapee, tries: 2 }];
+  return { state: fresh, escapee };
+}
+
+test('Jump In without Deep Dive: the fish that got away waits under the water, then is landed with no roll (D218)', () => {
+  const { state: s, escapee } = gotAway({ 1: 'jump-in' });
+  const pool = s.escaped[poolKey(s)].length;
+  const used = useAbility(s, 'jump-in');
+  assert.ok(used.events.some((e) => e.type === 'jump-started'));
+  assert.equal(used.state.dive, null, 'no dive');
+  assert.equal(used.state.jump?.fish.species, escapee.species);
+  assert.equal(used.state.escaped[poolKey(s)].length, pool - 1, 'out of the pool');
+  assert.deepEqual(used.state.streams, s.streams, 'no dice');
+  assert.deepEqual(used.state.cooldowns['jump-in'], { casts: 10, pending: true });
+  assert.equal(used.state.lit['jump-in'], undefined);
+  // No line goes out while it waits.
+  const cast = castLine(used.state, 0);
+  assert.equal(cast.state, used.state);
+  assert.equal(cast.cast.phase, 'idle');
+  const landed = landJump(used.state);
+  assert.equal(landed.state.jump, null, 'back on the shore');
+  assert.ok(landed.events.some((e) => e.type === 'jump-caught' && e.fish.species === escapee.species));
+  assert.equal(fishCount(landed.state), fishCount(s) + 1);
+  assert.equal(landed.state.character.xp, s.character.xp + escapee.xp);
+  assert.equal(landed.state.book.catches, s.book.catches + 1);
+  assert.equal(landed.state.book.fish.roach.mostTries, 2, 'its tries count for the book');
+  assert.equal(landed.state.escaped[poolKey(s)].length, pool - 1);
+  assert.equal(landJump(landed.state).state, landed.state, 'nothing to land twice');
+});
+
+test('Jump In with a full bucket: the fish landed waits for the keep-or-release choice (D59, D218)', () => {
+  const { state: s, escapee } = gotAway({ 1: 'jump-in' });
+  const size = valuesFor(s).flat.bucketSize;
+  const other = { species: 'perch', subname: -1, band: 2, size: 18, difficulty: 1, xp: 2, rarity: 'common' };
+  s.bucket = [{ fish: other, count: size }];
+  const landed = landJump(useAbility(s, 'jump-in').state);
+  assert.ok(landed.events.some((e) => e.type === 'bucket-full'));
+  assert.equal(landed.state.pendingCatch?.species, escapee.species);
+  assert.equal(/** @type {any} */ (landed.state.pendingCatch).tries, undefined, 'as it goes in the bucket');
+  assert.equal(fishCount(landed.state), size, 'the bucket as it was');
+  assert.equal(abilityStatus(landed.state, 'battle-focus').waiting, true, 'the choice comes first');
+  // Let go: back in the pool, marked as let go (D203).
+  const pool = landed.state.escaped[poolKey(s)].length;
+  const let_go = releaseFish(landed.state, 'new').state;
+  assert.equal(let_go.pendingCatch, null);
+  assert.equal(let_go.escaped[poolKey(s)].length, pool + 1);
+  assert.ok(let_go.escaped[poolKey(s)].some((f) => f.species === escapee.species && f.released));
+  // Kept: one from the bucket goes instead.
+  const kept = releaseFish(landed.state, 0).state;
+  assert.equal(kept.pendingCatch, null);
+  assert.ok(kept.bucket.some((b) => b.fish.species === escapee.species));
+  assert.equal(fishCount(kept), size);
+});
+
+/** @param {GameState} s */
+const fishCount = (s) => s.bucket.reduce((n, b) => n + b.count, 0);
+
 test('Jump In in the pause after a missed splash: no line goes out again under the dive', () => {
-  let s = hero('fish-fighter', { 1: 'jump-in' });
+  let s = hero('fish-fighter', { 1: 'jump-in', 5: 'deep-dive' });
   for (let i = 0; i < 300; i++) {
     const out = castLine(s, 0);
     if (out.cast.line.kind !== 'fish') {

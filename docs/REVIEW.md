@@ -29,6 +29,24 @@ Newest first.
 
 ## Starting stats and the classes: Claude's calls (Phase 16, D213)
 
+- **Jump In's target** (16.12, D225; placeholder, CR-22): each piece a trapezoid 15 pixels long and 5 deep, from
+  black outside to red inside, 3 pixels clear of the fish; they fly in over 0.48 s, each setting off up to 0.16 s
+  after the others, and overshoot by about a seventh of the way before snapping back (`TARGET_*` in
+  `src/scene/target.js`). Look right in `dist/verify/jump-in.png`? Bigger, slower, more bounce?
+- **A click counts only once every piece has arrived** (16.12): a click while they still fly does nothing. Or should
+  an early click land it too?
+- **Up to 5 of the pool's fish swim by** in Jump In's view (`JUMP_SWIMMERS`), the dive showing 3. Fine?
+- **A reload while Jump In waits lands the fish** (D225), as the click would have; the dive's reload puts its fish
+  back in the pool instead. Fine?
+- **Jump In's log lines** (`PLACEHOLDER_UI`): "You jump in after it!" and "You beat [fish] into submission. Into the
+  bucket it goes.", after the perk's own text. Reads right?
+- **Deep Dive** (placeholder, CR-12), the level-5 passive's name, and its text: "Jump In takes you under the water
+  for a few seconds, among the fish there: strike at each, and every one you beat goes in your bucket."
+- **Ambidextrous Angling's text** (placeholder): "You can equip a second pole. It does nothing yet." No second pole
+  slot comes with it yet. Fine until the second pole is decided?
+- **A saved Fighter that took Overwhelm at level 5** is given Ambidextrous Angling at 7 without a choice, being the
+  only perk left there. Fine, or should it be offered something in its place?
+
 - **Look Underwater's Skill goes with the fish, not the perk** (16.11, D224): a fish's looks give the Skill to
   whoever fishes it, with no check that Look Underwater is held. Only a Wizard with it can look, so today it is the
   same either way. Or should the Skill need the perk held, in case something else ever shows a fish?

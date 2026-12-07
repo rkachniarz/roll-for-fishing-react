@@ -3,7 +3,8 @@
 // places drawn as squares and triangles (a placeholder until CR-5), with its
 // hotspots (D194); a place's inside, the inn's, with its own; the
 // player's room with the aquarium; and under the water, for the Fighter's
-// dive; and the title screen's water, after the art sheet's tank. Each covers
+// dive and for Jump In, with its target on the fish that got away (D218,
+// src/scene/target.js); and the title screen's water, after the art sheet's tank. Each covers
 // the whole width, under the dice. Placeholder art (D105), all but the title's
 // and the water under a painted spot (D159): a spot with its own picture under
 // the water (UNDER) shows it for a look under the water and for the dive.
@@ -16,6 +17,7 @@ import { createDice } from './dice.js';
 import { paintLogo } from './logo.js';
 import { textureOf } from './swamp.js';
 import { SILT_DRIFT, paintSwampUnder, underFloor } from './swamp-under.js';
+import { createTarget, cross } from './target.js';
 
 /**
  * @typedef {{ id: string, x: number, w: number, h: number, colour: string, roof: string }} Building
@@ -26,6 +28,8 @@ import { SILT_DRIFT, paintSwampUnder, underFloor } from './swamp-under.js';
  *   | { kind: 'inside', hotspots: ViewHotspot[], night?: boolean }
  *   | { kind: 'room', tank: { key: string, species: string, size?: number }[] | null }
  *   | { kind: 'dive', fish: { key: string, species: string, size?: number }[], under?: string }
+ *   | { kind: 'jump', fish: { key: string, species: string, size?: number }[], under?: string }  Jump In (D218): the
+ *     first fish is the one that got away, the target locked on it.
  *   | { kind: 'look', fish: { key: string, species: string, size?: number, look: 'own' | 'shadow' }[], plants: string[], under?: string }
  *   | { kind: 'title', fish: { key: string, species: string }[] }} View
  */
@@ -214,6 +218,8 @@ export function createViews(parent, rand) {
   const shoal = createShoal(play, rand);
   const front = new Graphics();
   play.addChild(front);
+  // Jump In's target, over the fish and what's in front of them.
+  const target = createTarget(play, rand);
   // The inside of the eye around a look under the water (D139), over everything.
   const eye = new Graphics();
   root.addChild(eye);
@@ -264,8 +270,8 @@ export function createViews(parent, rand) {
       return;
     }
     // Under a painted spot's water, its own picture (D159), for a look and the dive alike.
-    const under = (view.kind === 'look' || view.kind === 'dive') && view.under ? UNDER[view.under] : undefined;
-    if (under && (view.kind === 'look' || view.kind === 'dive')) {
+    const under = (view.kind === 'look' || view.kind === 'dive' || view.kind === 'jump') && view.under ? UNDER[view.under] : undefined;
+    if (under && (view.kind === 'look' || view.kind === 'dive' || view.kind === 'jump')) {
       paintUnder(under, view.kind === 'look' ? view.plants : []);
       if (view.kind === 'look') paintEye();
       return;
@@ -488,9 +494,12 @@ export function createViews(parent, rand) {
       if (k !== key) {
         key = k;
         paint();
+        // A new Jump In: the pieces fly in from the edges, as they do only once.
+        if (view?.kind === 'jump') target.start(performance.now());
+        else target.stop();
       }
       if (view?.kind === 'room' && view.tank) shoal.set(view.tank, TANK);
-      else if (view?.kind === 'dive') shoal.set(view.fish, DEEP);
+      else if (view?.kind === 'dive' || view?.kind === 'jump') shoal.set(view.fish, DEEP);
       else if (view?.kind === 'title' || view?.kind === 'look') shoal.set(view.fish, TITLE_WATER);
       else shoal.set([], DEEP);
     },
@@ -526,7 +535,8 @@ export function createViews(parent, rand) {
           }
         }
       }
-      if (view.kind === 'dive' || view.kind === 'look' || view.kind === 'title' || (view.kind === 'room' && view.tank)) {
+      if (view.kind === 'jump') target.update(now, shoal.at(0), { left: -offset, right: width - offset, top: 0, bottom: SIZE });
+      if (view.kind === 'dive' || view.kind === 'jump' || view.kind === 'look' || view.kind === 'title' || (view.kind === 'room' && view.tank)) {
         if (!bubbles.length) bubbles = Array.from({ length: 6 }, () => ({ x: TANK.x0 + rand() * (TANK.x1 - TANK.x0), y: TANK.y1, speed: 8 + rand() * 8 }));
         const top = view.kind === 'room' ? TANK.y0 : 0;
         // By the time gone, not by the frame: the same on a fast screen.
@@ -534,15 +544,16 @@ export function createViews(parent, rand) {
         bubbledAt = now;
         for (const b of bubbles) {
           b.y -= b.speed * dt;
-          if (b.y < top) b.y = view.kind === 'dive' ? 230 : view.kind === 'title' || view.kind === 'look' ? SIZE - SAND : TANK.y1;
+          if (b.y < top) b.y = view.kind === 'dive' || view.kind === 'jump' ? 230 : view.kind === 'title' || view.kind === 'look' ? SIZE - SAND : TANK.y1;
           bubbleLayer.rect(Math.round(b.x), Math.round(b.y), 1, 1).fill({ color: '#e8fbff', alpha: 0.7 });
         }
       }
     },
     /**
-     * What's at a point in the play area: a building, or a fish in the dive.
+     * What's at a point in the play area: a building, a fish in the dive, or Jump In's target once it has locked on
+     * (D218): inside the cross, the fish or not; the other fish can't be clicked.
      * @param {{ x: number, y: number }} p
-     * @returns {{ kind: 'building', id: string } | { kind: 'fish', index: number } | null}
+     * @returns {{ kind: 'building', id: string } | { kind: 'fish', index: number } | { kind: 'target' } | null}
      */
     hit(p) {
       if (!view) return null;
@@ -551,6 +562,12 @@ export function createViews(parent, rand) {
           if (p.x >= b.x - 6 && p.x <= b.x + b.w + 6 && p.y >= GROUND - b.h - b.w * 0.45 && p.y <= GROUND) return { kind: 'building', id: b.id };
         }
         return null;
+      }
+      if (view.kind === 'jump') {
+        const at = shoal.at(0);
+        if (!at || !target.locked()) return null;
+        const b = cross(at);
+        return p.x >= b.x0 && p.x <= b.x1 && p.y >= b.y0 && p.y <= b.y1 ? { kind: 'target' } : null;
       }
       if (view.kind === 'dive') {
         const i = shoal.hit(p);
@@ -562,6 +579,8 @@ export function createViews(parent, rand) {
     fishAt: (/** @type {number} */ i) => shoal.at(i),
     /** @param {number} i  A strike at a fish in the view: its shoal scatters (D151). */
     scatter: (/** @type {number} */ i) => shoal.scatter(i, performance.now()),
+    /** Jump In's target has locked on (D218). */
+    targetLocked: () => view?.kind === 'jump' && target.locked(),
     active: () => Boolean(view),
   };
 }

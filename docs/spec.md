@@ -140,7 +140,8 @@ The game has no end goal; collecting is the long-term pull. *(D23)*
 - **R6.2** Fish give XP; the Rogue also gets XP for each white item found, half its level rounded up (D214, D222); treasure and other items give none (every item's `xp` is 0, though an item may still set one). Levels follow the XP curve (§C.1).
 - **R6.3** Levels bring perks (§C.2): level 1 gives the class's first active ability; levels 3 and 5 offer a choice
   between the class's passive and active (the Wizard's level 3 between two actives, Recall and Look Underwater, D217);
-  levels 2, 4, 6 and 8 offer a choice of two universal perks; level 7 gives nothing yet. Passive perks are bonuses;
+  levels 2, 4, 6 and 8 offer a choice of two universal perks; level 7 gives the Fighter a choice of two passives,
+  Overwhelm and Ambidextrous Angling (D218), and the other classes nothing yet. Passive perks are bonuses;
   active abilities have cooldowns counted in attempts at a catch. A class perk with no level (Rift Fishing) is offered
   among the universals (D139), and one may be offered for certain at a universal level, beside one perk drawn (Rift
   Fishing at the Wizard's level 4, D217). A class perk held is not offered again. *(D96)*
@@ -422,12 +423,18 @@ From the owner's brainstorm of 2026-11-14 (`docs/brainstorm-2026-11-14.md`, D123
 - **R20.1** Fish can be shown swimming, in a way pleasant to watch and like fish: gliding, a beat of the tail, turns.
   Seen from the side, drawn as code from their shapes, with their icons' colours (D131). Never scaled (R7.3).
 - **R20.2** They swim in the aquarium, just under the surface (schools and big fish), and under the water in the
-  Fighter's dive; also on the title screen (D134), in Look Underwater and as the pool's shadows (D139).
-- **R20.3** **The dive** (the Fighter's Jump In): the scene goes under the water for a few seconds; a few fish swim by,
-  the one that got away among them. Each can be clicked for its own roll: the desk's d20s (D99), the player's landing
-  under the fish and the fish's over it, as above water (D202), and the log says whether it's caught. A fish can be
-  struck once. Time up, the dive ends.
-- **R20.4** The pointer is a fish hook over water that can be fished, and over a fish in the dive.
+  Fighter's dive and Jump In; also on the title screen (D134), in Look Underwater and as the pool's shadows (D139).
+- **R20.3** **The dive** (the Fighter's Jump In with Deep Dive, the level-5 passive, D218): the scene goes under the
+  water for a few seconds; a few fish swim by, the one that got away among them. Each can be clicked for its own
+  roll: the desk's d20s (D99), the player's landing under the fish and the fish's over it, as above water (D202), and
+  the log says whether it's caught. A fish can be struck once. Time up, the dive ends.
+- **R20.4** The pointer is a fish hook over water that can be fished, over a fish in the dive, and over Jump In's
+  target.
+- **R20.5** **Jump In** without Deep Dive (D218): the fish that got away goes into the bucket, no roll. The scene goes
+  under the water, the spot's pool swimming; four red indicator pieces, as Half-Life's damage indicators, fly in from
+  the screen's edges, overshoot a touch and snap into a cross around the fish that got away, locked on it as it
+  swims. One click inside the cross lands it and brings the player back to the shore; no timer, nothing told about
+  the fish, the other fish can't be clicked. A full bucket asks to keep or let go, as any catch.
 
 ### R21: A fish's options
 

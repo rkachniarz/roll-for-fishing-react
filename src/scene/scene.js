@@ -794,8 +794,10 @@ export async function createScene(canvas, rand, look = {}) {
     edges() {
       return { left: -offset, right: width - offset };
     },
-    /** What's at a point in the play area in the view: a building, or a fish. */
+    /** What's at a point in the play area in the view: a building, a fish, or Jump In's target (D218). */
     viewHit: views.hit,
+    /** Jump In's target has locked on the fish that got away (D218). */
+    viewTargetLocked: views.targetLocked,
     /** Where a fish swimming in the view is now, in the play area's pixels. */
     viewFishAt: views.fishAt,
     /** A strike at a fish in the view: the rest of its shoal scatter (D151). */

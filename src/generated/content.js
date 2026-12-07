@@ -14055,6 +14055,17 @@ export const content = {
     }
   },
   "perks": {
+    "ambidextrous-angling": {
+      "id": "ambidextrous-angling",
+      "class": "fish-fighter",
+      "level": 7,
+      "kind": "passive",
+      "name": "perk.ambidextrous-angling.name",
+      "description": "perk.ambidextrous-angling.description",
+      "placeholder": [
+        "description"
+      ]
+    },
     "aquarium": {
       "id": "aquarium",
       "placeholder": [
@@ -14116,6 +14127,18 @@ export const content = {
       "kind": "passive",
       "name": "perk.conservationist.name",
       "description": "perk.conservationist.description"
+    },
+    "deep-dive": {
+      "id": "deep-dive",
+      "class": "fish-fighter",
+      "level": 5,
+      "kind": "passive",
+      "name": "perk.deep-dive.name",
+      "description": "perk.deep-dive.description",
+      "placeholder": [
+        "name",
+        "description"
+      ]
     },
     "ever-summoning": {
       "id": "ever-summoning",
@@ -14263,7 +14286,7 @@ export const content = {
     "overwhelm": {
       "id": "overwhelm",
       "class": "fish-fighter",
-      "level": 5,
+      "level": 7,
       "kind": "passive",
       "name": "perk.overwhelm.name",
       "description": "perk.overwhelm.description",
@@ -21768,6 +21791,8 @@ export const strings = {
     "feature.vendace-school.name": "a school of vendace",
     "feature.white-sucker-school.name": "a school of white sucker",
     "feature.yellow-perch-school.name": "a school of yellow perch",
+    "perk.ambidextrous-angling.name": "Ambidextrous Angling",
+    "perk.ambidextrous-angling.description": "You can equip a second pole. It does nothing yet.",
     "perk.aquarium.name": "Aquarium",
     "perk.aquarium.description": "An aquarium in your room at the inn. Put fish from your bucket in it, and watch them swim.",
     "perk.battle-focus.name": "Battle Focus",
@@ -21778,6 +21803,8 @@ export const strings = {
     "perk.bigger-bucket.description": "Your bucket holds 4 more fish.",
     "perk.conservationist.name": "Conservationist",
     "perk.conservationist.description": "You can tell an endangered fish when you see one, and letting them go does you good.",
+    "perk.deep-dive.name": "Deep Dive",
+    "perk.deep-dive.description": "Jump In takes you under the water for a few seconds, among the fish there: strike at each, and every one you beat goes in your bucket.",
     "perk.ever-summoning.name": "Ever-Summoning",
     "perk.ever-summoning.description": "Summon Fish lasts for your next 3 casts, and its cooldown starts after the third.",
     "perk.fence.name": "Fence",
@@ -23172,9 +23199,12 @@ export const placeholderKeys = [
   "location.town.spots.inn.name",
   "location.town.spots.room.name",
   "location.town.spots.square.name",
+  "perk.ambidextrous-angling.description",
   "perk.aquarium.description",
   "perk.aquarium.name",
   "perk.conservationist.description",
+  "perk.deep-dive.description",
+  "perk.deep-dive.name",
   "perk.ever-summoning.description",
   "perk.fence.description",
   "perk.gut.description",

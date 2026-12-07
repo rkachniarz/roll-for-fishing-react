@@ -89,7 +89,7 @@ import { hasPerk, owedLevels, settlePerks, takePerk } from './engine/perks.js';
 import { eventWords, sayEventText } from './ui/event-words.js';
 import { useItem } from './engine/buffs.js';
 import { addToStew, atAquarium, atStew, eatFish, eatStew, feedTank, fromAquarium, letGo, takeFromStew, tankDanger, toAquarium, trade } from './engine/barter.js';
-import { diveRollWon, diveStrike, endDive } from './engine/dive.js';
+import { diveRollWon, diveStrike, endDive, landJump } from './engine/dive.js';
 import { conditionBuffs, indoors } from './engine/conditions.js';
 import { omenNow } from './engine/omens.js';
 import { moonNow } from './engine/moon.js';
@@ -741,8 +741,8 @@ function act(now, point) {
     render();
     return;
   }
-  // Under the water, a fish is struck at; in town, a place is gone to (R20.3, R17.1).
-  if (state.dive || content.locations[state.location]?.town) {
+  // Under the water, a fish is struck at, or Jump In's target clicked; in town, a place is gone to (R20.3, D218, R17.1).
+  if (state.dive || state.jump || content.locations[state.location]?.town) {
     if (point) actInView(point);
     return;
   }
@@ -1009,6 +1009,8 @@ scene.app.ticker.add((ticker) => {
     renderActions();
     // The dive's breath runs out (R20.3).
     if (state.dive) updateDive(now);
+    // Jump In's target, for tools/verify.mjs (D218).
+    if (state.jump) updateJump();
     // A minigame an event started (14.1).
     if (state.minigame) updateMinigame(now);
   }
@@ -1163,6 +1165,8 @@ function describeEvent(e) {
       return tParts(`log.${e.type}`, { fish: fishLink(e.fish) });
     case 'dive-started':
       return [t('log.dive-started', { seconds: e.seconds })];
+    case 'jump-caught':
+      return tParts('log.jump-caught', { fish: fishLink(e.fish) });
     case 'event-released':
       return tParts('log.event-released', { fish: fishLink(e.fish) });
     case 'event-catch':
@@ -1173,6 +1177,8 @@ function describeEvent(e) {
     case 'slept':
     case 'time-slip':
     case 'dive-ended':
+    case 'jump-started':
+    case 'jump-ended':
       return [t(`log.${e.type}`)];
     case 'feature-appeared':
     case 'feature-hit':
@@ -1583,7 +1589,7 @@ function travelTo(location, spot) {
     showError($('errors'), t('error.busyTravel'));
     return;
   }
-  if (state.dive) {
+  if (state.dive || state.jump) {
     showError($('errors'), t('error.busyDive'));
     return;
   }
@@ -1794,13 +1800,13 @@ document.addEventListener(
 function render() {
   // The fish under the surface here, stocked or topped up if it's time (D139):
   // between casts, so the save mid-cast stays the checkpoint (D74).
-  if (state && !lineOut() && !state.dive && poolDue(state)) {
+  if (state && !lineOut() && !state.dive && !state.jump && poolDue(state)) {
     state = tended(state);
     save(state);
   }
   if (looking && (!state || looking.where !== poolKey(state))) looking = null;
   document.body.dataset.phase = cast.phase;
-  document.body.dataset.place = state?.minigame ? 'minigame' : state && content.locations[state.location]?.town ? 'town' : state?.dive ? 'dive' : looking ? 'look' : 'water';
+  document.body.dataset.place = state?.minigame ? 'minigame' : state && content.locations[state.location]?.town ? 'town' : state?.dive ? 'dive' : state?.jump ? 'jump' : looking ? 'look' : 'water';
   scene.setMinigame(state?.minigame ? { game: state.minigame.game, species: state.minigame.species } : null);
   $('status').textContent = state && content.locations[state.location]?.town ? t('status.town') : t(pausing() ? 'status.pause' : `status.${cast.phase}`);
   // The title screen hides the button row and the log: only the water (D134).
@@ -1824,7 +1830,7 @@ function render() {
   viewHotspots = [];
   scene.setView(viewFor(state));
   // A fishing spot's own hotspots, over its painting (8.20); the town's views draw their own.
-  scene.setHotspots(!content.locations[state.location]?.town && !state.dive && !looking ? hotspotsHere(state).map(viewHotspot) : []);
+  scene.setHotspots(!content.locations[state.location]?.town && !state.dive && !state.jump && !looking ? hotspotsHere(state).map(viewHotspot) : []);
   scene.setFeatures([
     ...state.features.map((f) => ({ ...f, kind: content.features[f.id].kind, species: content.features[f.id].fish?.[0]?.id })),
     // Class fish (D114): a big fish with its class's aura.
@@ -1832,7 +1838,7 @@ function render() {
   ]);
   scene.setPoolFish(poolShadows(state));
   // Chatter (8.23, D199): who can speak in this view; one new starts its clock, one gone takes its line along.
-  seeSpeakers(chatterClocks, looking || state.dive || state.minigame ? [] : speakersHere(state, viewHotspots), performance.now());
+  seeSpeakers(chatterClocks, looking || state.dive || state.jump || state.minigame ? [] : speakersHere(state, viewHotspots), performance.now());
   chatterLayer.draw(chatterClocks);
   // The bobber slot is cosmetic: it only changes how the bobber looks (D83).
   const bobber = state.equipped.bobber;
@@ -1887,6 +1893,9 @@ const BUILDINGS = {
   alchemist: { x: 152, w: 60, h: 52, colour: '#7a6a9a', roof: '#3e3560' },
 };
 
+/** How many of the spot's pool swim by the fish Jump In is after (D218): the rest stay out of sight. @knob */
+const JUMP_SWIMMERS = 5;
+
 /** The dive's fish on screen, by their place among the swimmers: index into state.dive.fish. */
 /** @type {number[]} */
 let diveMap = [];
@@ -1932,7 +1941,7 @@ function viewFor(s) {
   // Which painted spot's picture under the water shows (D159), for tools/verify.mjs.
   document.body.dataset.under = '';
   document.body.dataset.hotspots = '{}';
-  if (looking && !s.dive) {
+  if (looking && !s.dive && !s.jump) {
     // Only the weed that grows at this spot (the owner, D139): the plants in its own lists.
     const loc = content.locations[s.location];
     const spot = loc.spots?.find((/** @type {{ id: string }} */ x) => x.id === s.spot);
@@ -1954,6 +1963,20 @@ function viewFor(s) {
     const spot = content.locations[s.location]?.spots?.find((/** @type {{ id: string }} */ x) => x.id === s.spot);
     document.body.dataset.under = spot?.look?.painting ?? '';
     return { kind: 'dive', fish, under: spot?.look?.painting };
+  }
+  if (s.jump) {
+    // Jump In (D218): the fish that got away first, the target's, and the spot's pool swimming by it.
+    const spot = content.locations[s.location]?.spots?.find((/** @type {{ id: string }} */ x) => x.id === s.spot);
+    document.body.dataset.under = spot?.look?.painting ?? '';
+    const pool = (s.escaped[poolKey(s)] ?? []).slice(0, JUMP_SWIMMERS);
+    return {
+      kind: 'jump',
+      fish: [
+        { key: 'jump-escapee', species: s.jump.fish.species, size: s.jump.fish.size },
+        ...pool.map((f, i) => ({ key: `jump-${f.n ?? `i${i}`}`, species: f.species, size: f.size })),
+      ],
+      under: spot?.look?.painting,
+    };
   }
   if (!content.locations[s.location]?.town) {
     // A fishing spot's own hotspots (8.20, the sewers' ladder): drawn by the scene over its painting.
@@ -2028,6 +2051,10 @@ function actInView(point) {
   const hit = scene.viewHit(point);
   if (state.dive) {
     if (hit?.kind === 'fish') strikeInDive(diveMap[hit.index]);
+    return;
+  }
+  if (state.jump) {
+    if (hit?.kind === 'target') landFromJump();
     return;
   }
   const spot = hotspotAt(state, point);
@@ -2168,6 +2195,31 @@ function finishDive() {
   logEvents(out.events);
   if (!castInProgress()) save(state);
   render();
+}
+
+/**
+ * Jump In, each frame (D218): where the target is on the page and whether it has locked on, for tools/verify.mjs
+ * to click it.
+ */
+function updateJump() {
+  const at = scene.viewFishAt(0);
+  document.body.dataset.jump = at ? JSON.stringify(scene.toClient(at)) : '';
+  document.body.toggleAttribute('data-jump-locked', scene.viewTargetLocked());
+}
+
+/** Jump In's target clicked (D218): the fish in the bucket, or waiting on a full one, and back to the shore. */
+function landFromJump() {
+  if (!state?.jump) return;
+  const out = landJump(state);
+  if (out.state === state) return;
+  state = out.state;
+  delete document.body.dataset.jump;
+  document.body.removeAttribute('data-jump-locked');
+  logEvents(out.events);
+  audio.play('catch');
+  if (!castInProgress()) save(state);
+  render();
+  promptPlayer();
 }
 
 // ---------- Minigames (14.1) ----------
@@ -2501,6 +2553,7 @@ canvas.addEventListener('pointermove', (e) => {
   const p = scene.toScene(e.clientX, e.clientY);
   let cursor = 'default';
   if (state.dive) cursor = scene.viewHit(p)?.kind === 'fish' ? hookCursor : 'default';
+  else if (state.jump) cursor = scene.viewHit(p)?.kind === 'target' ? hookCursor : 'default';
   else if (content.locations[state.location]?.town) cursor = hotspotAt(state, p) || scene.viewHit(p) ? 'pointer' : 'default';
   else if (hotspotAt(state, p)) cursor = 'pointer';
   else {
@@ -2806,6 +2859,11 @@ function openTitle(view = 'main', imported) {
       // A dive under way when the game was left is over: up for air (R20.3).
       if (state.dive) {
         state = endDive(state).state;
+        save(state);
+      }
+      // Jump In under way: its fish is landed, as the click would have (D225); no roll was to come.
+      if (state.jump) {
+        state = landJump(state).state;
         save(state);
       }
       // So is a minigame, and lost (14.1): the event goes on to its slide for a loss.

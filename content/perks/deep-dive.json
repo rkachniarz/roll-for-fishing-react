@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/perk.schema.json",
+  "id": "deep-dive",
+  "class": "fish-fighter",
+  "level": 5,
+  "kind": "passive",
+  "name": "Deep Dive",
+  "description": "Jump In takes you under the water for a few seconds, among the fish there: strike at each, and every one you beat goes in your bucket.",
+  "placeholder": [
+    "name",
+    "description"
+  ]
+}
