@@ -140,6 +140,7 @@ and the art sheet at `/art.html` there.
 | `editor.html`, `tools/editor/editor.js` | The content editor (7.5): opens `content/` in Chrome or Edge, a form per file from its schema; not published |
 | `tools/names.mjs` | `npm run names`: the owner's name lists (`docs/names/*.csv`, local only) into `content/names/`, then `npm run content` |
 | `tools/sim.mjs` | `npm run sim`: seeded games played headless per class, for balance (9.1) |
+| `tools/sim-stand-in.mjs` | Phase 16's rules stood in on the engine before them, every class and split (D219); goes once 16.6 has measured the build |
 | `tools/areas.mjs` | `npm run areas`: the areas of the game and their files, kept by hand, and `docs/areas.md` written from them (D184) |
 | `tools/knobs.mjs` | `npm run knobs`: `docs/knobs.md`, every key of `content/rules/` and every constant marked `@knob` in `src/`, with its value, by area (D202) |
 | `tools/prompts.mjs` | `npm run prompts`: the owner's prompts per Claude Code session, added to `docs/prompts.json` |

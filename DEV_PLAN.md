@@ -249,7 +249,8 @@ number here are in D213; `npm run sim -- stats=S,F,L` replays them. In the order
   that was let go gives no XP when caught again (`catchFish`, `src/engine/game.js`); the book still counts the
   catch. A fish that got away and is caught for the first time still gives its XP. The log says why there was none.
 - [ ] **16.6 Measure it.** `npm run sim` for every class at its best and worst split, to history.md, against the
-  numbers D219 measured with all of Phase 16 stood in (D213 and D214's were taken by a sim farming its pool), and with 16.8's perks; watch Overwhelm (advantage on
+  numbers D219 measured with all of Phase 16 stood in (`node tools/sim-stand-in.mjs`, which reproduces them, to tell a
+  bug in the build from a rough stand-in; delete it after; D213 and D214's were taken by a sim farming its pool), and with 16.8's perks; watch Overwhelm (advantage on
   every roll, the Fighter's level-5 passive), which the sim always takes and which carries much of the Fighter's lead,
   and the Wizard's bites once Ever-Summoning is 16.10's (they were 75–83% with the old one). The sim also takes whichever universal perk is drawn
   first, and three do nothing in it (Aquarium, Conservationist, Sushi Enjoyer); at the Fighter's level 7 "first" takes

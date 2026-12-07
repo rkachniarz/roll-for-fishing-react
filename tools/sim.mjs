@@ -56,6 +56,7 @@ import { diceFor } from '../src/dice.js';
  * @property {number} abilities  Abilities used.
  * @property {number} events  Events started.
  * @property {number} meter  Times the event meter emptied (R10.2, D202), whether or not an event was left to start.
+ * @property {Record<string, number>} perks  How many games ended holding each perk.
  */
 
 /**
@@ -115,6 +116,7 @@ function playGame(classId, seed, options, tally) {
     now += 20000;
   }
   tally.xp += state.character.xp;
+  for (const id of Object.values(state.character.perks)) tally.perks[id] = (tally.perks[id] ?? 0) + 1;
 }
 
 /**
@@ -186,7 +188,7 @@ export function simulate(given = {}) {
   const out = {};
   for (const classId of options.classes) {
     /** @type {Tally} */
-    const tally = { casts: 0, results: {}, found: {}, rarity: {}, rift: 0, xp: 0, levelAt: [], levelGames: [], abilities: 0, events: 0, meter: 0 };
+    const tally = { casts: 0, results: {}, found: {}, rarity: {}, rift: 0, xp: 0, levelAt: [], levelGames: [], abilities: 0, events: 0, meter: 0, perks: {} };
     for (let g = 0; g < options.games; g++) playGame(classId, 1000 + g, options, tally);
     out[classId] = tally;
   }
@@ -215,6 +217,7 @@ export function report(results, options) {
     const levels = t.levelGames.map((g, l) => (g ? `L${l} ${Math.round(t.levelAt[l] / g)} (${g}/${options.games})` : '')).filter(Boolean);
     lines.push(`  levels     ${levels.join(', ') || 'none reached'}   (mean casts to reach; games that did)`);
     lines.push(`  abilities  ${(t.abilities / (options.games || 1)).toFixed(1)} used per game; events ${(t.events / (options.games || 1)).toFixed(1)} per game (${(t.events / casts).toFixed(3)} per cast); the meter fired ${(t.meter / (options.games || 1)).toFixed(1)} times per game`);
+    lines.push(`  perks held ${Object.entries(t.perks).sort(([, a], [, b]) => b - a).map(([id, n]) => `${id} ${n}/${options.games}`).join(', ')}`);
     lines.push('');
   }
   return lines.join('\n');

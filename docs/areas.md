@@ -932,7 +932,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 
 The content build and editor, the browser checks, the balance sim, the single-file build, the prompt count, the docs and their checks.
 
-**Files:** `tools/editor/`, `editor.html`, `tools/areas.mjs`, `tools/build-artifact.mjs`, `tools/content.mjs`, `tools/knobs.mjs`, `tools/prompts.mjs`, `tools/sim.mjs`, `tools/verify.mjs`.
+**Files:** `tools/editor/`, `editor.html`, `tools/areas.mjs`, `tools/build-artifact.mjs`, `tools/content.mjs`, `tools/knobs.mjs`, `tools/prompts.mjs`, `tools/sim-stand-in.mjs`, `tools/sim.mjs`, `tools/verify.mjs`.
 
 **Tests:** `test/content.test.js`, `test/docs.test.js`, `test/events.test.js`, `test/gear.test.js`, `test/sim.test.js`.
 
@@ -1030,3 +1030,5 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D203 The owner's answers on REVIEW.md: the fish pass _(refined by D208 and D219)_
 - D208 The owner's notes on REVIEW.md, 2026-12-04
 - D210 Fixes from the code review of 2026-12-06
+- D213 Starting stats: a fixed total, rolled; every point worth 5%; the classes as first meant _(refined by D214, D215 and D219)_
+- D219 No XP for a fish caught again after being let go; the sim keeps every catch
