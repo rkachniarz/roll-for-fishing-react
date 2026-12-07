@@ -174,7 +174,7 @@ test('a rogue steals what comes up and gives it back when caught; it slips away 
   for (let i = 0; i < 500 && !stolen; i++) {
     const out = castLine(state, 0, { landing: { x: 60, y: 160 } });
     const done = strikeOn(out.state, out.cast);
-    state = { ...done.state, missStreak: 0, bucket: [], pendingCatch: null, pendingTreasure: null, event: null };
+    state = { ...done.state, missStreak: 0, bucket: [], pendingCatch: null, pendingFind: null, event: null };
     stolen = done.events.find((e) => e.type === 'champion-stole');
     if (stolen) {
       assert.ok(!done.state.bags.some((b) => b.id === stolen.item), 'not in the bags');
@@ -238,9 +238,9 @@ test('what a rogue holds is not found again, and it snatches one of a Fence pair
 
   // With Fence and Polish, everything that comes up stolen.
   state = withChampion(game(60), 'rogue', { stolen: [], x: 230, y: 20 });
-  state = { ...state, buffs: [{ id: 'polish', source: 'polish', effects: [{ value: 'junkToTreasure', add: 1 }] }] };
+  state = { ...state, buffs: [{ id: 'polish', source: 'polish', effects: [{ value: 'junkToWhite', add: 1 }] }] };
   /** @type {import('../src/engine/values.js').Source[]} */
-  const thief = [{ label: 'test', effects: [{ value: 'fishFind', add: -200 }, { value: 'stealChance', add: 200 }, { value: 'treasureChoice', add: 1 }] }];
+  const thief = [{ label: 'test', effects: [{ value: 'fishFind', add: -200 }, { value: 'stealChance', add: 200 }, { value: 'findChoice', add: 1 }] }];
   let pair = false;
   let polished = false;
   for (let i = 0; i < 300 && !(pair && polished); i++) {
@@ -251,7 +251,7 @@ test('what a rogue holds is not found again, and it snatches one of a Fence pair
     if (stole && line.kind === 'item') {
       const before = championsHere(state)[0].stolen?.length ?? 0;
       assert.equal(championsHere(done.state)[0].stolen?.length, before + 1, 'one item stolen');
-      assert.equal(done.state.pendingTreasure, null);
+      assert.equal(done.state.pendingFind, null);
       if (line.alt) pair = true;
       if (line.polished) {
         polished = true;
@@ -259,7 +259,7 @@ test('what a rogue holds is not found again, and it snatches one of a Fence pair
       }
     }
     state = { ...done.state, missStreak: 0, bucket: [], pendingCatch: null, event: null };
-    if (!state.buffs.some((b) => b.source === 'polish')) state = { ...state, buffs: [...state.buffs, { id: 'polish', source: 'polish', effects: [{ value: 'junkToTreasure', add: 1 }] }] };
+    if (!state.buffs.some((b) => b.source === 'polish')) state = { ...state, buffs: [...state.buffs, { id: 'polish', source: 'polish', effects: [{ value: 'junkToWhite', add: 1 }] }] };
   }
   assert.ok(pair, 'a Fence pair came up');
   assert.ok(polished, 'a polished find came up');

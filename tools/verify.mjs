@@ -1235,7 +1235,7 @@ await check('a full bucket', PHONE, '?dev&seed=1&wait=600', async (page, tap) =>
 
 await check('two treasures (Fence)', PHONE, '?dev&seed=1&wait=600', async (page, tap) => {
   await openBench(page);
-  for (const [name, value] of [['biteCertain', '-1'], ['treasureFind', '1000'], ['treasureChoice', '1']]) {
+  for (const [name, value] of [['biteCertain', '-1'], ['treasureFind', '1000'], ['findChoice', '1']]) {
     await page.fill(`#dev-${name}`, value);
     await page.press(`#dev-${name}`, 'Enter');
   }
@@ -1247,11 +1247,26 @@ await check('two treasures (Fence)', PHONE, '?dev&seed=1&wait=600', async (page,
   await page.screenshot({ path: 'dist/verify/two-treasures.png' });
   const title = await page.textContent('#releaseTitle');
   const options = await page.locator('#releaseList button').count();
-  report('two treasures: a dialog with both to choose from', title === 'Two treasures' && options === 2, `${title}, ${options} options`);
+  report('two treasures: a dialog with both to choose from', title === 'Two finds' && options === 2, `${title}, ${options} options`);
   await page.waitForTimeout(450);
   await page.click('#releaseList button >> nth=1');
   report('two treasures: the choice closes it', !(await page.isVisible('#release')));
   report('two treasures: the log says which was kept', /You keep .*\. The other sinks back/.test(await logText(page)));
+});
+
+await check("a white item's XP in the log (the Rogue's, D214)", PHONE, '?dev&seed=1&wait=600', async (page, tap) => {
+  await openBench(page);
+  for (const [name, value] of [['biteCertain', '-1'], ['treasureFind', '-1000'], ['stuffFind', '1000'], ['whiteItemXp', '50']]) {
+    await page.fill(`#dev-${name}`, value);
+    await page.press(`#dev-${name}`, 'Enter');
+  }
+  await closePane(page);
+  await tap();
+  await page.waitForSelector('body[data-phase="bite"]', { timeout: 3000 });
+  await tap();
+  await page.waitForTimeout(300);
+  const log = await logText(page);
+  report('white item XP: the find says what it gave', /You caught: [^.]*\. \+\d+ XP\./.test(log), log.slice(-200));
 });
 
 await check('the town: the inn, the innkeeper, the room (R17)', DESKTOP, '?dev&seed=1', async (page) => {

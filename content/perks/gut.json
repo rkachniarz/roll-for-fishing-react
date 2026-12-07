@@ -5,8 +5,11 @@
   "level": 1,
   "kind": "active",
   "name": "Gut",
-  "description": "Right after a catch: gut the fish and see what it swallowed. The fish is gone; there may be junk or treasure inside.",
+  "description": "Right after a catch: gut the fish and see what it swallowed. The fish is gone; there may be something inside.",
   "cooldown": {
     "casts": 10
-  }
+  },
+  "placeholder": [
+    "description"
+  ]
 }

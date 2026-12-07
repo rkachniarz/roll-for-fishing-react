@@ -24,7 +24,7 @@ import { PLAYER_FIXED, playerLook } from './people.js';
 import { rollStats } from './character.js';
 
 /** Bump with a migration below whenever the shape changes. */
-export const SAVE_VERSION = 36;
+export const SAVE_VERSION = 37;
 
 /**
  * One stream per consumer (D4): drawing more from one never shifts another.
@@ -106,8 +106,8 @@ export const STREAMS = ['cast-timing', 'fishing', 'line', 'effects', 'weather', 
  * @property {import('./fish.js').FishInstance | null} [pendingCatch]  A fish landed with
  *   the bucket full, waiting for the player to choose one to let go (D59). No
  *   cast goes out until then.
- * @property {[string, string] | null} pendingTreasure  Two treasures that came up at once (Fence,
- *   D106), waiting for the player to keep one. No cast goes out until then.
+ * @property {[string, string] | null} pendingFind  Two treasures or two white items that came up at once
+ *   (Fence, D106, D214), waiting for the player to keep one. No cast goes out until then.
  * @property {{ casts: number, catches: number, fish: Record<string, BookEntry>, champions?: Record<string, number>, rarities?: Record<string, number> }} book  The
  *   accomplishments book (R4.2); `champions`: class -> how many caught (D114); `rarities`: rarity -> how many
  *   caught (8.22, `needs: caught epic 1`).
@@ -222,7 +222,7 @@ export function newGame({ seed, character, month }) {
     features: [],
     champions: {},
     pendingCatch: null,
-    pendingTreasure: null,
+    pendingFind: null,
     book: { casts: 0, catches: 0, fish: {}, champions: {}, rarities: {} },
     flags: {},
     eventMeter: 0,
@@ -309,6 +309,19 @@ const easier = (fish) => (typeof fish?.difficulty === 'number' ? { ...fish, diff
  * @type {Record<number, (save: any) => any>}
  */
 const MIGRATIONS = {
+  // 36 -> 37 (16.7, D214, D222): Fence and Polish work on white items. The two finds waiting for a choice keep
+  // their place under a new name, and a Polish waiting for junk keeps its buff under the value's new name.
+  36: (save) => {
+    const { pendingTreasure, ...rest } = save;
+    const renamed = /** @type {Record<string, string>} */ ({ junkToTreasure: 'junkToWhite', treasureChoice: 'findChoice' });
+    return {
+      ...rest,
+      pendingFind: pendingTreasure ?? null,
+      buffs: (save.buffs ?? []).map((/** @type {any} */ b) =>
+        b.effects ? { ...b, effects: b.effects.map((/** @type {any} */ e) => (renamed[e.value] ? { ...e, value: renamed[e.value] } : e)) } : b,
+      ),
+    };
+  },
   // 35 -> 36 (16.3, 16.4, D221): the class's fixed total, rolled again from a stream of its own, used once and not
   // kept (as the first full moon's is), so an old Wizard's Fish Find of 2 doesn't stay above what a new one can roll.
   // And every fish one point easier, its XP kept: the fish already rolled and waiting (in the pools, the schools and

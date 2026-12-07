@@ -13,8 +13,10 @@
 //
 // Trap: Every item that comes to the player goes through `receive()` (D106).
 //  Perks that change what comes up work through game values (`riftChance`, `greedyChance`,
-//   `treasureChoice`, `junkToTreasure`), read in `rollLine` / `rollLoot`. Fence's choice of two
-//   waits in `state.pendingTreasure`, and Polish's buff is spent by the junk it turned.
+//   `findChoice`, `junkToWhite`), read in `rollLine` / `rollLoot`. Fence's choice of two
+//   waits in `state.pendingFind`, and Polish's buff is spent by the junk it turned.
+//  An item found goes into the bags through `takeItem`, which gives the Rogue's XP for a white
+//   one (`whiteItemXp`, D214): a new way of finding an item must go through it too, or the XP is lost.
 //
 // Trap: `strikeLine` may return a cast in phase `fight` instead of `done` (D141); the next strike,
 // at or after `fightAt`, answers it.
@@ -92,7 +94,8 @@ export const MISS_LIMIT = 2;
  * @property {boolean} visible
  *
  * @typedef {{ kind: 'item', id: string, alt?: string, polished?: boolean, stolen?: boolean }} ItemLine  An item;
- *   `alt`: a second treasure to choose from (Fence), `polished`: junk that Polish made treasure (D106),
+ *   `alt`: a second of the same kind to choose from (Fence, D214), `polished`: junk that Polish made a white item
+ *   (D106, D214),
  *   `stolen`: a Rogue takes it as it comes up (D114).
  *
  * @typedef {{ kind: 'fish', fish: PoolFish, required: number, fishNatural?: number, seenBefore: boolean, fromPool: boolean,
@@ -251,9 +254,9 @@ export function castLine(state, now, { aim = null, bounds = null, landing = null
   if (state.pendingCatch) {
     return { state, cast: /** @type {GameCast} */ ({ phase: 'idle' }), checkpoint: state, events: [{ type: 'bucket-full' }] };
   }
-  // Nor while two treasures wait for the player to keep one (Fence, D106).
-  if (state.pendingTreasure) {
-    return { state, cast: /** @type {GameCast} */ ({ phase: 'idle' }), checkpoint: state, events: [{ type: 'treasure-choice' }] };
+  // Nor while two finds wait for the player to keep one (Fence, D106).
+  if (state.pendingFind) {
+    return { state, cast: /** @type {GameCast} */ ({ phase: 'idle' }), checkpoint: state, events: [{ type: 'find-choice' }] };
   }
   // Nor under the water: the dive has the scene (R20.3), and a recast after a missed splash waits too.
   if (state.dive) return { state, cast: /** @type {GameCast} */ ({ phase: 'idle' }), checkpoint: state, events: [] };
@@ -605,7 +608,7 @@ export function travel(state, location, spot, { force = false } = {}) {
   if (state.location === location && state.spot === spot) return { state, events: [] };
   if (state.locked && location !== state.locked && !force) return { state, events: [], error: 'locked' };
   // A choice the player owes is made where it came up (D59, D106).
-  if (state.pendingCatch || state.pendingTreasure) return { state, events: [], error: 'choiceWaiting' };
+  if (state.pendingCatch || state.pendingFind) return { state, events: [], error: 'choiceWaiting' };
   // And an open event, its minigame too, is played out where it opened (D210).
   if (state.event && !force) return { state, events: [], error: 'choiceWaiting' };
   // Only to a location on the map (8.2).
@@ -654,8 +657,8 @@ function rollLoot(state, values, lootDice, effectDice, feature = null, rolls = [
   const where = { location: state.location, spot: state.spot };
   // Under a green sun everything that isn't a fish is one of the spot's water plants (D211): the bottom is overgrown.
   if (overgrown(state)) {
-    const plant = pick(listTable(plantsHere(state), 'stuff', { found: claimed(state) }), lootDice);
-    if (plant?.id) return { line: { kind: 'item', id: plant.id }, rolls };
+    const plant = pickTwo(listTable(plantsHere(state), 'stuff', { found: claimed(state) }), values, lootDice);
+    if (plant) return { line: plant, rolls };
   }
   const treasureFind = applyValue(values, 'treasureFind', effectDice);
   const treasureRoll = lootDice.roll100();
@@ -684,17 +687,19 @@ function rollLoot(state, values, lootDice, effectDice, feature = null, rolls = [
       visible: false,
     });
     if (!feature?.junk && stuffRoll - stuffFind.total <= (loc.stuffThreshold ?? 0)) {
-      const stuff = pick(locationTable(where, 'stuff', { found: claimed(state) }), lootDice);
-      if (stuff?.id) return { line: { kind: 'item', id: stuff.id }, rolls };
+      // With Fence, two to choose from (D214).
+      const stuff = pickTwo(locationTable(where, 'stuff', { found: claimed(state) }), values, lootDice);
+      if (stuff) return { line: stuff, rolls };
       // Nothing left to find here: junk instead.
     }
   }
   const junkTable = feature?.junk ? listTable(feature.junk, 'junk', { found: claimed(state) }) : locationTable(where, 'junk', { found: claimed(state) });
   const junk = pick(junkTable, lootDice);
-  if (junk?.id && values.flat.junkToTreasure > 0) {
-    // Polish: the junk turns out to be treasure, if any is left here (D106).
-    const treasure = pickTreasure(state, values, lootDice);
-    if (treasure) return { line: { ...treasure, polished: true }, rolls };
+  if (junk?.id && values.flat.junkToWhite > 0) {
+    // Polish: the junk turns out to be a white item from the spot's list, if any is left here (D106, D214).
+    // Treasure comes only from the treasure roll above.
+    const white = pickTwo(locationTable(where, 'stuff', { found: claimed(state) }), values, lootDice);
+    if (white) return { line: { ...white, polished: true }, rolls };
   }
   return { line: junk?.id ? { kind: 'item', id: junk.id } : { kind: 'empty', reason: 'nothing' }, rolls };
 }
@@ -722,11 +727,23 @@ function claimed(state) {
  * @returns {ItemLine | null}  Null when every unique treasure here is found.
  */
 function pickTreasure(state, values, dice) {
-  const table = locationTable({ location: state.location, spot: state.spot }, 'treasure', { found: claimed(state) });
-  const treasure = pick(table, dice);
-  if (!treasure?.id) return null;
-  const alt = values.flat.treasureChoice > 0 ? pick(table.filter((e) => e.id !== treasure.id), dice) : null;
-  return { kind: 'item', id: treasure.id, ...(alt?.id ? { alt: alt.id } : {}) };
+  return pickTwo(locationTable({ location: state.location, spot: state.spot }, 'treasure', { found: claimed(state) }), values, dice);
+}
+
+/**
+ * One item from a table, and with Fence a second, different one from the same
+ * table to choose from, if there is one: two treasures, or two white items,
+ * never one of each (D106, D214).
+ * @param {{ id?: string }[]} table
+ * @param {Values} values
+ * @param {Dice} dice
+ * @returns {ItemLine | null}  Null when the table has nothing left.
+ */
+function pickTwo(table, values, dice) {
+  const first = pick(table, dice);
+  if (!first?.id) return null;
+  const alt = values.flat.findChoice > 0 ? pick(table.filter((e) => e.id !== first.id), dice) : null;
+  return { kind: 'item', id: first.id, ...(alt?.id ? { alt: alt.id } : {}) };
 }
 
 /**
@@ -888,8 +905,8 @@ function resolveCast(state, cast) {
         }
       }
       if (line.carried) {
-        receive(next, line.carried);
-        events.push({ type: 'greedy', item: line.carried.id, alt: line.carried.alt });
+        const xp = receive(next, line.carried);
+        events.push({ type: 'greedy', item: line.carried.id, alt: line.carried.alt, ...(xp ? { xp } : {}) });
         if (line.carried.polished) events.push({ type: 'polished' });
       }
       if (champion) {
@@ -898,8 +915,8 @@ function resolveCast(state, cast) {
         next.book.champions = { ...next.book.champions, [champion.class]: (next.book.champions?.[champion.class] ?? 0) + 1 };
         events.push({ type: 'champion-caught', fish });
         for (const id of champion.stolen ?? []) {
-          takeItem(next, id);
-          events.push({ type: 'champion-recovered', item: id });
+          const xp = takeItem(next, id);
+          events.push({ type: 'champion-recovered', item: id, ...(xp ? { xp } : {}) });
         }
       }
       if (next.pendingCatch) events.push({ type: 'bucket-full' });
@@ -963,8 +980,8 @@ function resolveCast(state, cast) {
       if (line.polished) next.buffs = next.buffs.filter((b) => b.source !== 'polish');
       events.push({ type: 'champion-stole', fish: rogue.fish, item: line.id });
     } else if (line.kind === 'item') {
-      receive(next, line);
-      events.push({ type: 'found', item: line.id, alt: line.alt });
+      const xp = receive(next, line);
+      events.push({ type: 'found', item: line.id, alt: line.alt, ...(xp ? { xp } : {}) });
       if (line.polished) events.push({ type: 'polished' });
     } else {
       events.push({ type: 'empty', reason: line.reason });
@@ -995,8 +1012,9 @@ function resolveCast(state, cast) {
   // What goblin gear did comes with the line (D193): not for a line pulled out before a bite, above, so
   // casting and pulling out can't farm it.
   for (const got of cast.gear?.items ?? []) {
-    for (let i = 0; i < got.count; i++) takeItem(next, got.id);
-    events.push({ type: 'gear-item', item: got.from, found: got.id, count: got.count });
+    let xp = 0;
+    for (let i = 0; i < got.count; i++) xp += takeItem(next, got.id);
+    events.push({ type: 'gear-item', item: got.from, found: got.id, count: got.count, ...(xp ? { xp } : {}) });
   }
   for (const id of cast.gear?.buffs ?? []) events.push(...giveBuff(next, id));
   // A piece that snapped the line rebuilds for a while, its own d20 resting (8.19, D196); a splash
@@ -1104,7 +1122,7 @@ export function useAbility(state, id, extra = []) {
     }
     case 'polish':
       // Until junk comes up, however many casts that takes (D106).
-      next.buffs.push({ id, source: id, effects: [{ value: 'junkToTreasure', add: 1 }] });
+      next.buffs.push({ id, source: id, effects: [{ value: 'junkToWhite', add: 1 }] });
       break;
     case 'bend-reality': {
       // The fish that was just caught, bigger and rarer, back into the bucket (D106).
@@ -1161,8 +1179,8 @@ export function useAbility(state, id, extra = []) {
       const { line } = rollLoot(next, valuesFor(next, extra), dice.abilities, dice.abilities);
       next.streams = commit();
       if (line.kind === 'item') {
-        receive(next, line);
-        events.push({ type: 'gutted', fish, item: line.id, alt: line.alt });
+        const xp = receive(next, line);
+        events.push({ type: 'gutted', fish, item: line.id, alt: line.alt, ...(xp ? { xp } : {}) });
         if (line.polished) events.push({ type: 'polished' });
       } else events.push({ type: 'gutted', fish });
       break;
@@ -1265,45 +1283,65 @@ export function releaseFish(state, choice) {
 }
 
 /**
- * An item comes to the player: into the bags, or, with a second treasure to
+ * An item comes to the player: into the bags, or, with a second of its kind to
  * choose from (Fence), waiting for the player to keep one. Polish is used up
  * by the junk it turned (D106). Changes `state` in place.
  * @param {GameState} state
  * @param {ItemLine} line
+ * @returns {number}  The XP it gave (see takeItem); none while the choice waits.
  */
 function receive(state, line) {
   if (line.polished) state.buffs = state.buffs.filter((b) => b.source !== 'polish');
-  if (line.alt) state.pendingTreasure = [line.id, line.alt];
-  else takeItem(state, line.id);
+  if (line.alt) {
+    state.pendingFind = [line.id, line.alt];
+    return 0;
+  }
+  return takeItem(state, line.id);
 }
 
 /**
  * Into the bags, counted as found, with its XP. Changes `state` in place.
  * @param {GameState} state
  * @param {string} id
+ * @returns {number}  The XP a white item gave the Rogue (D214), for the log; an item's own `xp` isn't counted in it.
  */
 function takeItem(state, id) {
+  const white = whiteXp(state, id);
   learn(state, state.location, 'item', id, 'found');
   addToBags(state, id);
   state.found[id] = (state.found[id] ?? 0) + 1;
-  state.character.xp += content.items[id].xp ?? 0;
+  state.character.xp += (content.items[id].xp ?? 0) + white;
+  return white;
 }
 
 /**
- * The player keeps one of two treasures (Fence, D106). The other goes back
+ * The Rogue's XP for a white item found, however it came (D214): `whiteItemXp`
+ * percent of the character's level as it is when found (at least 1), rounded up. Other items give none.
+ * @param {GameState} state
+ * @param {string} id
+ */
+export function whiteXp(state, id) {
+  if (content.items[id]?.category !== 'stuff') return 0;
+  const share = valuesFor(state).flat.whiteItemXp ?? 0;
+  // A new character is level 0 until its first 10 XP: it counts as level 1 here, so the first find gives 1 (D222).
+  return share > 0 ? Math.ceil((Math.max(levelFor(state.character.xp), 1) * share) / 100) : 0;
+}
+
+/**
+ * The player keeps one of two finds (Fence, D106, D214). The other goes back
  * into the water, not found, so a unique one can come up again.
  * @param {GameState} state
  * @param {string} id
  * @returns {{ state: GameState, events: GameEvent[] }}  The same state if `id` isn't on offer.
  */
-export function chooseTreasure(state, id) {
-  if (!state.pendingTreasure?.includes(id)) return { state, events: [] };
+export function chooseFind(state, id) {
+  if (!state.pendingFind?.includes(id)) return { state, events: [] };
   const next = structuredClone(state);
   const levelBefore = levelFor(next.character.xp);
-  next.pendingTreasure = null;
-  takeItem(next, id);
+  next.pendingFind = null;
+  const xp = takeItem(next, id);
   /** @type {GameEvent[]} */
-  const events = [{ type: 'kept', item: id }];
+  const events = [{ type: 'kept', item: id, ...(xp ? { xp } : {}) }];
   levelUp(next, levelBefore, events);
   return { state: next, events };
 }

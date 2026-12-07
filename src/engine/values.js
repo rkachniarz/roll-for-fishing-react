@@ -77,10 +77,10 @@ export const GAME_VALUES = {
   nonFishChance: { better: 'neither', base: 0, unit: '%' },
   /** The chance, in percent, that a fish is Greedy: something caught on it, junk or treasure (Greedy Fish, D106). */
   greedyChance: { better: 'higher', base: 0, unit: '%' },
-  /** Above 0: treasure comes up two at a time, and the player keeps one (Fence, D106). */
-  treasureChoice: { better: 'higher', base: 0 },
-  /** Above 0: junk that comes up is treasure instead (Polish, D106). */
-  junkToTreasure: { better: 'higher', base: 0 },
+  /** Above 0: a treasure or a white item comes up two of a kind at a time, and the player keeps one (Fence, D106, D214). */
+  findChoice: { better: 'higher', base: 0 },
+  /** Above 0: junk that comes up is a white item from the spot's list instead (Polish, D106, D214). */
+  junkToWhite: { better: 'higher', base: 0 },
   /** Above 0: the fish's own roll shows, so the log can say the number it needed (R5.2, D107). */
   revealResistance: { better: 'higher', base: 0 },
   /** Above 0: the bite roll shows (R5.2, D107). */
@@ -103,6 +103,8 @@ export const GAME_VALUES = {
   fishSizeBand: { better: 'higher', base: 0 },
   /** Added to the XP a fish gives. */
   fishXp: { better: 'higher', base: 0 },
+  /** XP for each white item found, in percent of the character's level, rounded up (the Rogue's, D214, D222). */
+  whiteItemXp: { better: 'higher', base: 0, unit: '%' },
 
   // ---- The cast (fed mostly by the rod, D35) ----
   /** How far from the aimed point the bobber may land, in scene pixels (D34). */

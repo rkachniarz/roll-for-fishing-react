@@ -5,10 +5,10 @@
   "level": 5,
   "kind": "passive",
   "name": "Fence",
-  "description": "When you find treasure, choose between two. Gut is ready again after 3 casts.",
+  "description": "When you find a treasure, choose between two treasures; when you find a white item, between two white items. Gut is ready again after 3 casts.",
   "effects": [
     {
-      "value": "treasureChoice",
+      "value": "findChoice",
       "add": 1
     }
   ],
@@ -16,5 +16,8 @@
     "gut": {
       "casts": 3
     }
-  }
+  },
+  "placeholder": [
+    "description"
+  ]
 }

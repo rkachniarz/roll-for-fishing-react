@@ -76,7 +76,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - D99 Dice rolled over the scene _(refined by D202)_
 - D101 Fish and spots from the owner's spawn table; fish prefer a time, a weather, a season and a bait _(refined by D102 and D103)_
 - D104 Rift fish: the reverse of the grounded list _(refined by D106)_
-- D106 The last level 3 and 5 perks _(refined by D202, D214, D215, D216 and D217)_
+- D106 The last level 3 and 5 perks _(refined by D202, D214, D215, D216, D217 and D222)_
 - D107 The number a fish needed shows from level 1
 - D114 Champions: class fish _(refined by D203)_
 - D123 The night, the town and the stew _(refined by D130)_
@@ -113,7 +113,9 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - D204 The owner's answers on REVIEW.md: the town and its events _(refined by D208)_
 - D211 The green sun and the blood moon come into the game
 - D213 Starting stats: a fixed total, rolled; every point worth 5%; the classes as first meant _(refined by D214, D215, D219 and D220)_
+- D214 The Rogue's perks work on white items; treasure stays rare _(refined by D219 and D222)_
 - D221 How 16.3 and 16.4 were built: the fixed total on a d3, fish a point easier with XP one over the difficulty
+- D222 How 16.5 and 16.7 were built: the Rogue's XP for white items, and Fence and Polish on white items
 
 ## The cast, the bite and the catch
 
@@ -185,7 +187,7 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 - D57 The bucket holds 16 fish by default _(refined by D59)_
 - D59 A full bucket makes the player release a fish _(refined by D60 and D139)_
 - D62 Surface features are never hidden
-- D63 Calls for Phase 2 _(refined by D73 and D213)_
+- D63 Calls for Phase 2 _(refined by D73, D213 and D222)_
 - D64 Every cast ends in a splash, and missing it costs time, not a recast
 - D73 Rarity by size band, corrected
 - D75 No more treasure means junk, not an empty hook
@@ -197,7 +199,7 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 - D101 Fish and spots from the owner's spawn table; fish prefer a time, a weather, a season and a bait _(refined by D102 and D103)_
 - D102 Schools and big fish per spot _(refined by D154, D155 and D156)_
 - D104 Rift fish: the reverse of the grounded list _(refined by D106)_
-- D106 The last level 3 and 5 perks _(refined by D202, D214, D215, D216 and D217)_
+- D106 The last level 3 and 5 perks _(refined by D202, D214, D215, D216, D217 and D222)_
 - D107 The number a fish needed shows from level 1
 - D114 Champions: class fish _(refined by D203)_
 - D125 White items are the middle tier of a non-fish
@@ -232,7 +234,9 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 - D211 The green sun and the blood moon come into the game
 - D212 A pool's predator grows a size band for every fish it eats, any night _(refined by D219)_
 - D213 Starting stats: a fixed total, rolled; every point worth 5%; the classes as first meant _(refined by D214, D215, D219 and D220)_
+- D214 The Rogue's perks work on white items; treasure stays rare _(refined by D219 and D222)_
 - D221 How 16.3 and 16.4 were built: the fixed total on a d3, fish a point easier with XP one over the difficulty
+- D222 How 16.5 and 16.7 were built: the Rogue's XP for white items, and Fence and Polish on white items
 
 ## Life under the surface
 
@@ -279,7 +283,7 @@ A spot's pool of fish, its turns with the time, spawning, predators, shoals, cla
 - D7 The engine is pure
 - D53 The save holds the position of every random stream
 - D59 A full bucket makes the player release a fish _(refined by D60 and D139)_
-- D63 Calls for Phase 2 _(refined by D73 and D213)_
+- D63 Calls for Phase 2 _(refined by D73, D213 and D222)_
 - D85 The owner's first review _(refined by D156)_
 - D96 How classes, perks and abilities work _(refined by D106, D113, D128, D215 and D218; partly replaced by D120)_
 - D98 Icons are 32×32; fish lie tilted
@@ -462,7 +466,7 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 - D9 Pixel art, 2D with perspective; placeholder art is generated _(refined by D90 and D178)_
 - D10 Phone and desktop are both first-class _(refined by D93 and D98)_
 - D49 Rarity uses WoW's tiers and colours
-- D63 Calls for Phase 2 _(refined by D73 and D213)_
+- D63 Calls for Phase 2 _(refined by D73, D213 and D222)_
 - D64 Every cast ends in a splash, and missing it costs time, not a recast
 - D71 Panels over the scene, and fishing with them open
 - D83 Equipment slots, and moving items by drag and right-click
@@ -557,7 +561,7 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 - D57 The bucket holds 16 fish by default _(refined by D59)_
 - D58 Spots stay, chosen on a map
 - D59 A full bucket makes the player release a fish _(refined by D60 and D139)_
-- D63 Calls for Phase 2 _(refined by D73 and D213)_
+- D63 Calls for Phase 2 _(refined by D73, D213 and D222)_
 - D65 Item categories, and unique items _(refined by D112)_
 - D83 Equipment slots, and moving items by drag and right-click
 - D84 The event format and the event engine _(refined by D87, D88 and D89)_
@@ -566,7 +570,7 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 - D96 How classes, perks and abilities work _(refined by D106, D113, D128, D215 and D218; partly replaced by D120)_
 - D101 Fish and spots from the owner's spawn table; fish prefer a time, a weather, a season and a bait _(refined by D102 and D103)_
 - D104 Rift fish: the reverse of the grounded list _(refined by D106)_
-- D106 The last level 3 and 5 perks _(refined by D202, D214, D215, D216 and D217)_
+- D106 The last level 3 and 5 perks _(refined by D202, D214, D215, D216, D217 and D222)_
 - D107 The number a fish needed shows from level 1
 - D112 Junk and stuff
 - D113 A cooldown counts from the next line out
@@ -862,7 +866,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D50 The bucket holds fish, the bags hold everything else _(refined by D57)_
 - D57 The bucket holds 16 fish by default _(refined by D59)_
 - D59 A full bucket makes the player release a fish _(refined by D60 and D139)_
-- D63 Calls for Phase 2 _(refined by D73 and D213)_
+- D63 Calls for Phase 2 _(refined by D73, D213 and D222)_
 - D64 Every cast ends in a splash, and missing it costs time, not a recast
 - D69 No reeling-in animations _(refined by D70)_
 - D70 A catch is presented by its icon flying to the bag _(refined by D99)_
@@ -885,7 +889,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D98 Icons are 32×32; fish lie tilted
 - D99 Dice rolled over the scene _(refined by D202)_
 - D101 Fish and spots from the owner's spawn table; fish prefer a time, a weather, a season and a bait _(refined by D102 and D103)_
-- D106 The last level 3 and 5 perks _(refined by D202, D214, D215, D216 and D217)_
+- D106 The last level 3 and 5 perks _(refined by D202, D214, D215, D216, D217 and D222)_
 - D107 The number a fish needed shows from level 1
 - D111 Item sets and readable pages _(refined by D202 and D203)_
 - D112 Junk and stuff
@@ -940,6 +944,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D208 The owner's notes on REVIEW.md, 2026-12-04
 - D210 Fixes from the code review of 2026-12-06
 - D211 The green sun and the blood moon come into the game
+- D214 The Rogue's perks work on white items; treasure stays rare _(refined by D219 and D222)_
 
 ## Tools, checks and publishing
 
@@ -1001,7 +1006,7 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D101 Fish and spots from the owner's spawn table; fish prefer a time, a weather, a season and a bait _(refined by D102 and D103)_
 - D102 Schools and big fish per spot _(refined by D154, D155 and D156)_
 - D104 Rift fish: the reverse of the grounded list _(refined by D106)_
-- D106 The last level 3 and 5 perks _(refined by D202, D214, D215, D216 and D217)_
+- D106 The last level 3 and 5 perks _(refined by D202, D214, D215, D216, D217 and D222)_
 - D112 Junk and stuff
 - D114 Champions: class fish _(refined by D203)_
 - D117 The reedy shore painted
@@ -1044,4 +1049,5 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D208 The owner's notes on REVIEW.md, 2026-12-04
 - D210 Fixes from the code review of 2026-12-06
 - D213 Starting stats: a fixed total, rolled; every point worth 5%; the classes as first meant _(refined by D214, D215, D219 and D220)_
+- D214 The Rogue's perks work on white items; treasure stays rare _(refined by D219 and D222)_
 - D219 No XP for a fish caught again after being let go; the sim keeps every catch

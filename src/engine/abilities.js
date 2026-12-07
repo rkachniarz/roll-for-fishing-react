@@ -71,7 +71,7 @@ export function abilityStatus(state, id) {
   // A choice the player owes comes first, as it does for a cast (D59, D106):
   // Gut or Jump In would otherwise overwrite the treasures or fish waiting.
   // An open event, its minigame too, is answered first (D210): a dive would start under it.
-  const waiting = Boolean(state.pendingCatch || state.pendingTreasure || state.event);
+  const waiting = Boolean(state.pendingCatch || state.pendingFind || state.event);
   return { id, cooldown, needsLight, lit, armed, working, waiting, usable: working && !cooldown && (!needsLight || lit) && !armed && !waiting };
 }
 

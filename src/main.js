@@ -45,7 +45,7 @@ import { diceFor } from './dice.js';
 import { content } from './generated/content.js';
 import { t, tParts } from './strings.js';
 import { newGame, levelFor } from './engine/state.js';
-import { DEPTHS, MISS_LIMIT, cancelBuff, castLine, chooseTreasure, lineAdjustable, releaseFish, setLineDepth, strikeLine, tick, tickBuffs, travel, useAbility, valuesFor } from './engine/game.js';
+import { DEPTHS, MISS_LIMIT, cancelBuff, castLine, chooseFind, lineAdjustable, releaseFish, setLineDepth, strikeLine, tick, tickBuffs, travel, useAbility, valuesFor } from './engine/game.js';
 import { abilityStatus, activePerks } from './engine/abilities.js';
 import { createActionBar } from './ui/actionbar.js';
 import { className, classes, generateName, rollStats } from './engine/character.js';
@@ -460,37 +460,37 @@ function dropDice() {
   scene.clearDice();
 }
 
-/** Whatever waits for the player: a full bucket first, then two treasures, then an open event. */
+/** Whatever waits for the player: a full bucket first, then two finds, then an open event. */
 function promptPlayer() {
   // While the dice roll, the show asks again when they go (D99).
   if (diceShow) return;
   if (state?.pendingCatch) openRelease();
-  else if (state?.pendingTreasure) openTreasure();
+  else if (state?.pendingFind) openFind();
   else if (state?.event) openEvent();
 }
 
-// ---------- Two treasures: keep one (Fence, D106) ----------
+// ---------- Two finds: keep one (Fence, D106, D214) ----------
 
-/** The full bucket's dialog, with the two treasures as its choices. */
-function openTreasure() {
+/** The full bucket's dialog, with the two treasures or two white items as its choices. */
+function openFind() {
   const dialog = /** @type {HTMLDialogElement} */ ($('release'));
-  if (dialog.open || !state?.pendingTreasure) return;
+  if (dialog.open || !state?.pendingFind) return;
   // The choices as they stand now; a click acts on the state as it is then,
   // since buffs and cooldowns run on while the dialog is open.
   const s = state;
   // As with the bucket: the tap that ended the cast mustn't also choose.
   const openedAt = performance.now();
-  $('releaseTitle').textContent = t('treasure.title');
-  $('releaseText').textContent = t('treasure.text');
+  $('releaseTitle').textContent = t('find.title');
+  $('releaseText').textContent = t('find.text');
   $('releaseList').replaceChildren(
-    ...s.pendingTreasure.map((id) => {
+    ...s.pendingFind.map((id) => {
       const b = document.createElement('button');
       b.type = 'button';
       b.textContent = t(content.items[id].name);
       b.style.color = rarityColour(content.items[id].rarity);
       b.addEventListener('click', () => {
-        if (performance.now() - openedAt < 400 || !state?.pendingTreasure) return;
-        const out = chooseTreasure(state, id);
+        if (performance.now() - openedAt < 400 || !state?.pendingFind) return;
+        const out = chooseFind(state, id);
         state = out.state;
         logEvents(out.events);
         save(state);
@@ -1044,6 +1044,13 @@ const fishLink = (fish) => link({ kind: 'fish', fish }, logFishName(fish));
 const itemLink = (id) => link({ kind: 'item', id });
 
 /**
+ * A log line with the XP a white item gave the Rogue after it (D214), if any.
+ * @param {(string | Node)[]} parts
+ * @param {number | undefined} xp
+ */
+const withXp = (parts, xp) => (xp ? [...parts, ' ' + t('log.item-xp', { xp })] : parts);
+
+/**
  * The log line for an event, or null for none.
  * @param {GameEvent} e
  * @returns {(string | Node)[] | null}
@@ -1078,16 +1085,18 @@ function describeEvent(e) {
       return null;
     case 'gear-item': {
       const parts = tParts('log.gear-found', { item: itemLink(e.found) });
-      return e.count > 1 ? [...parts, ` ×${e.count}`] : parts;
+      return withXp(e.count > 1 ? [...parts, ` ×${e.count}`] : parts, e.xp);
     }
     case 'missed':
       return e.fish ? tParts('log.missed', { fish: fishLink(e.fish) }) : [t('log.missedSomething')];
     case 'found':
-      return e.alt ? tParts('log.found-choice', { item: itemLink(e.item), alt: itemLink(e.alt) }) : tParts('log.found', { item: itemLink(e.item) });
+      // A white item's XP for the Rogue (D214), as a fish's is shown.
+      if (e.alt) return tParts('log.found-choice', { item: itemLink(e.item), alt: itemLink(e.alt) });
+      return e.xp ? tParts('log.found-xp', { item: itemLink(e.item), xp: e.xp }) : tParts('log.found', { item: itemLink(e.item) });
     case 'greedy':
-      return e.alt ? tParts('log.greedy-choice', { item: itemLink(e.item), alt: itemLink(e.alt) }) : tParts('log.greedy', { item: itemLink(e.item) });
+      return withXp(e.alt ? tParts('log.greedy-choice', { item: itemLink(e.item), alt: itemLink(e.alt) }) : tParts('log.greedy', { item: itemLink(e.item) }), e.xp);
     case 'kept':
-      return tParts('log.kept', { item: itemLink(e.item) });
+      return withXp(tParts('log.kept', { item: itemLink(e.item) }), e.xp);
     case 'bent':
       // The fish as it is now, its new band in its name (D208).
       return tParts('log.bent', { fish: fishLink(e.fish), size: e.fish.size, xp: e.xp });
@@ -1108,7 +1117,7 @@ function describeEvent(e) {
       return [t('log.lit', { ability: t(content.perks[e.perk].name) })];
     case 'gutted':
       if (e.alt) return tParts('log.gutted-choice', { fish: fishLink(e.fish), item: itemLink(e.item), alt: itemLink(e.alt) });
-      return e.item ? tParts('log.gutted', { fish: fishLink(e.fish), item: itemLink(e.item) }) : tParts('log.gutted-empty', { fish: fishLink(e.fish) });
+      return e.item ? withXp(tParts('log.gutted', { fish: fishLink(e.fish), item: itemLink(e.item) }), e.xp) : tParts('log.gutted-empty', { fish: fishLink(e.fish) });
     case 'weather':
       return [t('log.weather', { description: t(e.weather.description) })];
     case 'omen':
@@ -1200,7 +1209,7 @@ function describeEvent(e) {
     case 'champion-stole':
       return tParts('log.champion-stole', { fish: fishLink(e.fish), item: itemLink(e.item) });
     case 'champion-recovered':
-      return tParts('log.champion-recovered', { item: itemLink(e.item) });
+      return withXp(tParts('log.champion-recovered', { item: itemLink(e.item) }), e.xp);
     case 'event-gained':
     case 'event-lost': {
       const parts = tParts(`log.${e.type}`, { item: itemLink(e.item) });

@@ -12888,6 +12888,10 @@ export const content = {
         {
           "value": "manoeuvreBonus",
           "add": 2
+        },
+        {
+          "value": "whiteItemXp",
+          "add": 50
         }
       ],
       "placeholder": [
@@ -14131,7 +14135,7 @@ export const content = {
       "description": "perk.fence.description",
       "effects": [
         {
-          "value": "treasureChoice",
+          "value": "findChoice",
           "add": 1
         }
       ],
@@ -14139,7 +14143,10 @@ export const content = {
         "gut": {
           "casts": 3
         }
-      }
+      },
+      "placeholder": [
+        "description"
+      ]
     },
     "fish-sense": {
       "id": "fish-sense",
@@ -14190,7 +14197,10 @@ export const content = {
       "description": "perk.gut.description",
       "cooldown": {
         "casts": 10
-      }
+      },
+      "placeholder": [
+        "description"
+      ]
     },
     "heavy-hand": {
       "id": "heavy-hand",
@@ -14272,7 +14282,10 @@ export const content = {
       "description": "perk.polish.description",
       "cooldown": {
         "casts": 10
-      }
+      },
+      "placeholder": [
+        "description"
+      ]
     },
     "recall": {
       "id": "recall",
@@ -21687,7 +21700,7 @@ export const strings = {
     "class.fishing-wizard.description": "Knows where the fish are: the most Fish Find, so more of them bite.",
     "class.rogue-fisher.name.m": "Rogue Fisherman",
     "class.rogue-fisher.name.f": "Rogue Fisherwoman",
-    "class.rogue-fisher.description": "Has an eye for anything that isn't a fish: the most Loot Find, for white items and the odd treasure.",
+    "class.rogue-fisher.description": "Has an eye for anything that isn't a fish: the most Loot Find, for white items and the odd treasure. Every white item found gives XP, half the Rogue's level, rounded up.",
     "feature.big-asp.name": "a big asp just under the surface",
     "feature.big-black-crappie.name": "a big black crappie just under the surface",
     "feature.big-bowfin.name": "a big bowfin just under the surface",
@@ -21758,7 +21771,7 @@ export const strings = {
     "perk.ever-summoning.name": "Ever-Summoning",
     "perk.ever-summoning.description": "Summon Fish works by itself, every other cast.",
     "perk.fence.name": "Fence",
-    "perk.fence.description": "When you find treasure, choose between two. Gut is ready again after 3 casts.",
+    "perk.fence.description": "When you find a treasure, choose between two treasures; when you find a white item, between two white items. Gut is ready again after 3 casts.",
     "perk.fish-sense.name": "Fish Sense",
     "perk.fish-sense.description": "+1 Fish Find.",
     "perk.full-force.name": "Full Force",
@@ -21766,7 +21779,7 @@ export const strings = {
     "perk.greedy-fish.name": "Greedy Fish",
     "perk.greedy-fish.description": "Now and then, you hook a Greedy fish, which has something shiny on it.",
     "perk.gut.name": "Gut",
-    "perk.gut.description": "Right after a catch: gut the fish and see what it swallowed. The fish is gone; there may be junk or treasure inside.",
+    "perk.gut.description": "Right after a catch: gut the fish and see what it swallowed. The fish is gone; there may be something inside.",
     "perk.heavy-hand.name": "Heavy Hand",
     "perk.heavy-hand.description": "A natural 19 lands the fish, as a natural 20 does.",
     "perk.jump-in.name": "Jump In",
@@ -21778,7 +21791,7 @@ export const strings = {
     "perk.overwhelm.name": "Overwhelm",
     "perk.overwhelm.description": "You fish with advantage, and advantage stacks: every source of it adds a die, and the best one counts.",
     "perk.polish.name": "Polish",
-    "perk.polish.description": "The next junk you find, however many casts away, turns out to be treasure.",
+    "perk.polish.description": "The next junk you find, however many casts away, turns out to be a white item worth keeping.",
     "perk.recall.name": "Recall",
     "perk.recall.description": "Your next fish is one that got away here before.",
     "perk.rift-fishing.name": "Rift Fishing",
@@ -23152,7 +23165,10 @@ export const placeholderKeys = [
   "perk.aquarium.description",
   "perk.aquarium.name",
   "perk.conservationist.description",
+  "perk.fence.description",
+  "perk.gut.description",
   "perk.look-underwater.description",
+  "perk.polish.description",
   "perk.sushi-enjoyer.description",
   "person.alchemist.role",
   "person.innkeeper.role",

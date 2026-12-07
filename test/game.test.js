@@ -538,6 +538,21 @@ test("a save from version 35 rolls its class's fixed total again, and its waitin
   assert.equal(migrated.champions[POOL][0].fish.xp, 4);
 });
 
+test("a save from version 36 keeps Fence's two finds and a waiting Polish under their new names (16.7, D222)", () => {
+  const s = game(13);
+  const { pendingFind, ...rest } = s;
+  const old = {
+    ...rest,
+    version: 36,
+    pendingTreasure: ['iron-key', 'bent-fork'],
+    buffs: [{ id: 'polish', source: 'polish', effects: [{ value: 'junkToTreasure', add: 1 }] }],
+  };
+  const migrated = deserialize(JSON.stringify(old));
+  assert.deepEqual(migrated.pendingFind, ['iron-key', 'bent-fork']);
+  assert.equal(/** @type {any} */ (migrated).pendingTreasure, undefined);
+  assert.deepEqual(migrated.buffs[0].effects, [{ value: 'junkToWhite', add: 1 }]);
+});
+
 test('each class starts with 2 in its own stat and 2 points rolled, a d3 each (16.3, D213, D221)', () => {
   const own = { 'fish-fighter': 'fishingSkill', 'fishing-wizard': 'fishFind', 'rogue-fisher': 'lootFind' };
   const dice = diceFor(createRng(7));

@@ -7,7 +7,7 @@ import { diveRollWon, diveStrike, endDive } from '../src/engine/dive.js';
 import assert from 'node:assert/strict';
 import { content } from '../src/generated/content.js';
 import { newGame } from '../src/engine/state.js';
-import { castLine, chooseTreasure, poolKey, strikeLine, tick, tickBuffs, travel, useAbility, valuesFor } from '../src/engine/game.js';
+import { castLine, chooseFind, poolKey, strikeLine, tick, tickBuffs, travel, useAbility, valuesFor } from '../src/engine/game.js';
 import { abilityStatus, activePerks, cooldownFor } from '../src/engine/abilities.js';
 
 /** @typedef {import('../src/engine/state.js').GameState} GameState */
@@ -256,6 +256,8 @@ test('cooldowns that shorten with level never go below one cast', () => {
 // ---------- The rest of the level 3 and 5 perks (D106) ----------
 
 const TREASURES = new Set(content.tables['common-treasure'].entries.map((/** @type {{ id: string }} */ e) => e.id));
+/** @param {string} id */
+const isWhite = (id) => content.items[id]?.category === 'stuff';
 /**
  * @param {string} value
  * @param {number} add
@@ -371,21 +373,37 @@ test('Fence: two treasures to choose from, no cast until one is kept; Gut ready 
   const done = strikeLine(bitten.state, bitten.cast, out.cast.biteAt + 100);
   assert.equal(resultOf(done), 'landed');
   s = { ...done.state, event: null };
-  assert.deepEqual(s.pendingTreasure, [line.id, line.alt]);
-  assert.deepEqual(castLine(s, 0).events, [{ type: 'treasure-choice' }]);
-  const kept = chooseTreasure(s, line.alt);
-  assert.equal(kept.state.pendingTreasure, null);
+  assert.deepEqual(s.pendingFind, [line.id, line.alt]);
+  assert.deepEqual(castLine(s, 0).events, [{ type: 'find-choice' }]);
+  const kept = chooseFind(s, line.alt);
+  assert.equal(kept.state.pendingFind, null);
   assert.ok(kept.state.bags.some((b) => b.id === line.alt));
   assert.ok(!kept.state.bags.some((b) => b.id === line.id), 'the other goes back');
-  assert.equal(chooseTreasure(kept.state, 'anything').state, kept.state);
+  assert.equal(chooseFind(kept.state, 'anything').state, kept.state);
 });
 
-test('no ability while a full bucket or two treasures wait for a choice (D59, D106)', () => {
+test('Fence: a white find offers two white items, never a treasure beside a white one (D214)', () => {
+  // No treasure, every find a white one.
+  const whiteOnly = [NO_FISH, boost('treasureFind', -1000), boost('stuffFind', 1000)];
+  let pairs = 0;
+  for (let seed = 1; seed <= 20; seed++) {
+    const line = castLine(hero('rogue-fisher', { 1: 'gut', 3: 'greedy-fish', 5: 'fence' }, seed), 0, { extra: whiteOnly }).cast.line;
+    if (line.kind !== 'item') continue;
+    assert.ok(isWhite(line.id), `${line.id} is white`);
+    if (!line.alt) continue;
+    assert.notEqual(line.alt, line.id);
+    assert.ok(isWhite(line.alt), `${line.alt} is white beside it`);
+    pairs++;
+  }
+  assert.ok(pairs > 0, 'a pair of white items came up');
+});
+
+test('no ability while a full bucket or two finds wait for a choice (D59, D106)', () => {
   const fish = { species: 'roach', subname: -1, band: 2, size: 20, difficulty: 1, xp: 1, rarity: 'common' };
   const base = hero('rogue-fisher', { 1: 'gut', 3: 'greedy-fish', 5: 'fence' });
   const lit = { ...base, bucket: [{ fish, count: 1 }], lit: { gut: { fish } } };
   assert.equal(abilityStatus(lit, 'gut').usable, true);
-  for (const waiting of [{ pendingTreasure: /** @type {[string, string]} */ (['iron-key', 'bent-fork']) }, { pendingCatch: fish }]) {
+  for (const waiting of [{ pendingFind: /** @type {[string, string]} */ (['iron-key', 'bent-fork']) }, { pendingCatch: fish }]) {
     const s = { ...lit, ...waiting };
     assert.equal(abilityStatus(s, 'gut').usable, false);
     assert.equal(abilityStatus(s, 'gut').waiting, true);
@@ -404,7 +422,53 @@ test('travelling puts out a lit ability (D96)', () => {
   assert.deepEqual(moved.state.lit, {});
 });
 
-test('Polish: the next junk is treasure, however many casts away', () => {
+test("the Rogue's XP for white items: half its level, rounded up, however found; none for other classes or items (D214)", () => {
+  const whiteOnly = [NO_FISH, boost('treasureFind', -1000), boost('stuffFind', 1000)];
+  /** @param {GameState} s @param {any[]} extra */
+  const land = (s, extra) => {
+    const out = castLine(s, 0, { extra });
+    const bitten = tick(out.state, out.cast, out.cast.biteAt);
+    return { ...strikeLine(bitten.state, bitten.cast, out.cast.biteAt + 100), line: out.cast.line };
+  };
+  for (const [perks, xp] of /** @type {[Record<number, string>, number][]} */ ([[{ 1: 'gut' }, 1], [{ 1: 'gut', 3: 'greedy-fish' }, 2], [{ 1: 'gut', 3: 'greedy-fish', 4: 'magpie-eye' }, 2]])) {
+    const s = hero('rogue-fisher', perks);
+    const done = land(s, whiteOnly);
+    if (done.line.kind !== 'item') return assert.fail('a white item');
+    assert.ok(isWhite(done.line.id));
+    assert.equal(done.state.character.xp - s.character.xp, xp, `level ${Object.keys(perks).length}`);
+    assert.equal(done.events.find((e) => e.type === 'found')?.xp, xp, 'the log says so');
+  }
+  // A new Rogue, level 0, counts as level 1.
+  const fresh = hero('rogue-fisher', { 1: 'gut' });
+  const level0 = { ...fresh, character: { ...fresh.character, xp: 0 } };
+  assert.equal(land(level0, whiteOnly).state.character.xp, 1);
+  // Another class finds the same and gains nothing.
+  const fighter = hero('fish-fighter', { 1: 'jump-in' });
+  const plain = land(fighter, whiteOnly);
+  assert.equal(plain.line.kind, 'item');
+  assert.equal(plain.state.character.xp, fighter.character.xp);
+  assert.equal(plain.events.find((e) => e.type === 'found')?.xp, undefined);
+  // Treasure gives the Rogue no XP.
+  const rogue = hero('rogue-fisher', { 1: 'gut' });
+  const treasure = land(rogue, [NO_FISH, boost('treasureFind', 1000)]);
+  if (treasure.line.kind !== 'item') return assert.fail('a treasure');
+  assert.ok(TREASURES.has(treasure.line.id));
+  assert.equal(treasure.state.character.xp, rogue.character.xp);
+  // With Fence, the XP comes with the one kept.
+  for (let seed = 1; seed <= 20; seed++) {
+    const s = hero('rogue-fisher', { 1: 'gut', 3: 'greedy-fish', 5: 'fence' }, seed);
+    const done = land(s, whiteOnly);
+    if (done.line.kind !== 'item' || !done.line.alt) continue;
+    assert.equal(done.state.character.xp, s.character.xp, 'nothing until one is kept');
+    const kept = chooseFind({ ...done.state, event: null }, done.line.alt);
+    assert.equal(kept.state.character.xp - s.character.xp, 3, 'level 5: 3 XP');
+    assert.equal(kept.events.find((e) => e.type === 'kept')?.xp, 3);
+    return;
+  }
+  assert.fail('never two white items');
+});
+
+test('Polish: the next junk is a white item from the spot, however many casts away (D214)', () => {
   let s = useAbility(hero('rogue-fisher', { 1: 'gut', 3: 'sleight-of-hook', 5: 'polish' }), 'polish').state;
   assert.ok(s.buffs.some((b) => b.source === 'polish'));
   assert.deepEqual(s.cooldowns.polish, { casts: 10, pending: true });
@@ -423,7 +487,7 @@ test('Polish: the next junk is treasure, however many casts away', () => {
       assert.ok(s.buffs.some((b) => b.source === 'polish'), 'an empty hook is no junk');
       continue;
     }
-    assert.ok(line.polished && TREASURES.has(line.id));
+    assert.ok(line.polished && isWhite(line.id), `${line.id} is white`);
     assert.ok(done.events.some((e) => e.type === 'polished'));
     assert.ok(!s.buffs.some((b) => b.source === 'polish'), 'used up');
     return;

@@ -16,7 +16,7 @@
 import { pathToFileURL } from 'node:url';
 import { content } from '../src/generated/content.js';
 import { newGame, levelFor } from '../src/engine/state.js';
-import { castLine, chooseTreasure, releaseFish, strikeLine, tick, useAbility } from '../src/engine/game.js';
+import { castLine, chooseFind, releaseFish, strikeLine, tick, useAbility } from '../src/engine/game.js';
 import { activePerks, abilityStatus } from '../src/engine/abilities.js';
 import { offers, owedLevels, takePerk } from '../src/engine/perks.js';
 import { choose, openSlide } from '../src/engine/events.js';
@@ -51,6 +51,7 @@ import { diceFor } from '../src/dice.js';
  * @property {Record<string, number>} rarity  Of the fish caught.
  * @property {number} rift  Rift fish caught.
  * @property {number} xp  From everything: casts, abilities, events.
+ * @property {number} whiteXp  Of that, the Rogue's XP for white items found (D214).
  * @property {number[]} levelAt  Casts to reach each level, summed over the games that got there.
  * @property {number[]} levelGames  How many games reached each level.
  * @property {number} abilities  Abilities used.
@@ -150,7 +151,11 @@ function settle(state, options, tally) {
       const struck = state.dive.fish.findIndex((f) => !f.struck);
       state = struck >= 0 && !state.pendingCatch ? diveStrike(state, struck).state : endDive(state).state;
     }
-    else if (state.pendingTreasure) state = chooseTreasure(state, state.pendingTreasure[0]).state;
+    else if (state.pendingFind) {
+      const kept = chooseFind(state, state.pendingFind[0]);
+      tallyWhiteXp(kept.events, tally);
+      state = kept.state;
+    }
     else if (state.event) {
       const slide = openSlide(state);
       state = slide?.choices.length ? choose(state, /** @type {any} */ (slide.choices.at(-1)).index).state : { ...state, event: null };
@@ -160,6 +165,7 @@ function settle(state, options, tally) {
       const used = id ? useAbility(state, id) : null;
       if (!used || used.state === state) break;
       tally.abilities++;
+      tallyWhiteXp(used.events, tally);
       state = options.onEvents ? options.onEvents(used.state, used.events) : used.state;
     }
   }
@@ -186,6 +192,19 @@ function tallyCast(done, tally) {
     if (e.type === 'empty') tally.found.empty = (tally.found.empty ?? 0) + 1;
     if (e.type === 'event-started') tally.events++;
   }
+  tallyWhiteXp(done.events, tally);
+}
+
+/** The events of an item found (`takeItem` in src/engine/game.js). */
+const FINDS = new Set(['found', 'greedy', 'gutted', 'kept', 'gear-item', 'champion-recovered']);
+
+/**
+ * The XP white items gave (D214): each event of an item found carries it as `xp`.
+ * @param {any[]} events
+ * @param {Tally} tally
+ */
+function tallyWhiteXp(events, tally) {
+  for (const e of events) if (FINDS.has(e.type)) tally.whiteXp += e.xp ?? 0;
 }
 
 /**
@@ -200,7 +219,7 @@ export function simulate(given = {}) {
   const out = {};
   for (const classId of options.classes) {
     /** @type {Tally} */
-    const tally = { casts: 0, results: {}, found: {}, rarity: {}, rift: 0, xp: 0, levelAt: [], levelGames: [], abilities: 0, events: 0, meter: 0, perks: {} };
+    const tally = { casts: 0, results: {}, found: {}, rarity: {}, rift: 0, xp: 0, whiteXp: 0, levelAt: [], levelGames: [], abilities: 0, events: 0, meter: 0, perks: {} };
     for (let g = 0; g < options.games; g++) playGame(classId, 1000 + g, options, tally);
     out[classId] = tally;
   }
@@ -225,7 +244,7 @@ export function report(results, options) {
     lines.push(`  fish       ${['poor', 'common', 'uncommon', 'rare', 'epic', 'legendary'].filter((r) => t.rarity[r]).map((r) => `${r} ${pct(t.rarity[r], t.found.fish ?? 0)}`).join(', ')}${t.rift ? `; rift ${pct(t.rift, t.found.fish ?? 0)}` : ''}`);
     const fought = (t.results.caught ?? 0) + (t.results.escaped ?? 0);
     lines.push(`  fights     ${fought} rolled against a fish; lost ${pct(t.results.escaped ?? 0, fought)}`);
-    lines.push(`  XP         ${(t.xp / casts).toFixed(2)} per cast`);
+    lines.push(`  XP         ${(t.xp / casts).toFixed(2)} per cast${t.whiteXp ? `, of it ${(t.whiteXp / casts).toFixed(2)} from white items` : ''}`);
     const levels = t.levelGames.map((g, l) => (g ? `L${l} ${Math.round(t.levelAt[l] / g)} (${g}/${options.games})` : '')).filter(Boolean);
     lines.push(`  levels     ${levels.join(', ') || 'none reached'}   (mean casts to reach; games that did)`);
     lines.push(`  abilities  ${(t.abilities / (options.games || 1)).toFixed(1)} used per game; events ${(t.events / (options.games || 1)).toFixed(1)} per game (${(t.events / casts).toFixed(3)} per cast); the meter fired ${(t.meter / (options.games || 1)).toFixed(1)} times per game`);

@@ -18,7 +18,7 @@ new one.
 **Where things stand:** Phases 1 to 7, 10, 12 and 13 are done, with the testers' fixes (T.1–T.4). Phase 14, minigames
 from events, has its first three tasks done: fish-swim, the helped fish coming back, and the water devil with
 fish-bombs (14.1–14.3, D206–D209). Phase 15, the green sun and the blood moon, is in (D211, D212). Phase 16,
-starting stats and the three classes, is planned from the owner's first pass at the numbers (D213–D219), its first four tasks built (16.1–16.4, D220, D221). Open next: the rest of the town, supplies, companions, 3D figures and the peoples'
+starting stats and the three classes, is planned from the owner's first pass at the numbers (D213–D219), 16.1–16.5 and 16.7 built (D220–D222). Open next: the rest of the town, supplies, companions, 3D figures and the peoples'
 differences (8.3, 8.8, 8.9, 8.14, 8.15), the dice's feel and the installable game (9.5, 9.6), the folklore events and
 balance by simulation (11.10, 11.15), the open question Q-40, and the creative track (`CR-n`). What is finished,
 task by task and with what was measured, is in [docs/history.md](docs/history.md).
@@ -198,17 +198,22 @@ number here are in D213; `npm run sim -- stats=S,F,L` replays them. In the order
   `xp = difficulty + fishXp`), so the two come apart here, and the XP stays where it was. *Built (D221): XP is the
   difficulty + 1 (`XP_OVER_DIFFICULTY`) + `fishXp`; save version 36 makes the fish waiting in the pools a point
   easier too.*
-- [ ] **16.5 The Rogue's XP for white items.** Built into the class from level 1, not a perk (D214): each white
+- [x] **16.5 The Rogue's XP for white items.** Built into the class from level 1, not a perk (D214): each white
   item the Rogue finds gives **XP equal to half its level, rounded up**, however it was found (a cast, Gut, Greedy Fish, Polish).
   A class effect, as the Rogue's showmanship is, with the class page saying so. Treasure and other items give no
   XP (every `xp` in `content/items/` is 0, though R6.2 says treasure gives XP: R6.2 is brought in line here).
-- [ ] **16.7 The Rogue's perks turn to white items** (D214). Treasure, the gear fished up, stays rare; the Rogue's
+  *Built (D222): `whiteItemXp`, a game value in percent of the level (the Rogue's class file adds 50), given in
+  `takeItem` for every item found, a new character counted as level 1; the log adds "+N XP." to the find; the sim
+  reports how much of the XP came from white items.*
+- [x] **16.7 The Rogue's perks turn to white items** (D214). Treasure, the gear fished up, stays rare; the Rogue's
   perks work on everything that isn't junk. **Fence:** a white find offers two white items to choose from, as a
   treasure offers two treasures; never a treasure beside a white one (`pickTreasure`'s `alt` in
   `src/engine/game.js`, and the stuff branch of `rollLoot`). **Polish:** the next junk becomes a white item from the
   spot's list instead of treasure (`junkToTreasure`); treasure comes only from the ordinary treasure roll, as on any
   cast. **Gut** already rolls the swallowed find as a cast without a fish, white items included; only its text,
   "junk or treasure", changes. The three descriptions are rewritten (CR-12); the event names and `polished` follow.
+  *Built (D222): `pickTwo` draws Fence's second from the first's table; the values are `findChoice` and
+  `junkToWhite`, the state's `pendingFind` (save version 37), `chooseFind`; `polished` keeps its name.*
 - [ ] **16.8 Perks from the old numbers** (D215). **Magpie Eye** becomes **+1 Loot Find** (it was +5 Treasure
   Find, which doubled the treasure chance a pick, and is repeatable). **Fish Sense** becomes +1 Fish Find with 16.1,
   the same odds as now. **Battle Focus** keeps +level to Skill, on a **fixed 13-cast cooldown**; **Full Force** on a
@@ -540,7 +545,9 @@ placeholder, it's added here.
   it, his first words and his return's, the win (he tastes his own medicine) and the loss, and the Arcana of Fish
   Explosions' flavour.* *From 14.1 and 14.2: the fish that can't swim's events (`fish-cant-swim` and `swimmer-caught`), all their text, the pumpkinseed's words and the helped fish's later plea; and the hint "Tap to swim" (`minigame.fish-swim.hint` in `src/strings.js`, `PLACEHOLDER_UI`).*
 - [ ] **CR-12** Names: the spots (placeholder names since D101), the "Greedy" and "Bent" marks on fish (D106), and the
-  perks' names and texts (all Claude's). *From Phase 11: the Conservationist's and Look
+  perks' names and texts (all Claude's). *From 16.5 and 16.7: Fence's, Polish's and Gut's descriptions, and the
+  log's and dialog's words for two finds, Polish and the white item's XP (`log.found-choice`, `log.gutted-choice`,
+  `log.polished`, `log.found-xp`, `log.item-xp`, `find.title`, `value.whiteItemXp` in `PLACEHOLDER_UI`).* *From Phase 11: the Conservationist's and Look
   Underwater's descriptions, the Queasy debuff, the fight styles' journal and manoeuvre lines
   (`content/rules/fight-styles.json`), and six placeholder taste lines (`docs/placeholders.md` lists them).*
 - [ ] **CR-13** What the town's people say: the inn, the scrap dealer, the junk collector, the Alchemist, the raid

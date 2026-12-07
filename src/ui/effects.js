@@ -50,7 +50,7 @@ export function effectLine(effect) {
   }
   if (effect.value === 'fromPool' && typeof effect.add === 'number' && effect.add > 0) return { text: t('effect.fromPool') };
   // Values that are either on or off read as a sentence.
-  const onOff = ['calmFish', 'vantageStacks', 'riftDoubled', 'treasureChoice', 'junkToTreasure', 'revealResistance', 'revealBite', 'revealTreasure', 'revealCompletion'];
+  const onOff = ['calmFish', 'vantageStacks', 'riftDoubled', 'findChoice', 'junkToWhite', 'revealResistance', 'revealBite', 'revealTreasure', 'revealCompletion'];
   if (onOff.includes(effect.value) && typeof effect.add === 'number' && effect.add > 0) return { text: t(`effect.${effect.value}`), tone };
   if (effect.value === 'naturalCatch' && typeof effect.add === 'number') {
     return { text: t('effect.naturalCatch', { from: (meta.base ?? 20) + effect.add }), tone };

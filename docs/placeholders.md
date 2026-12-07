@@ -318,13 +318,16 @@ their `CR-n` task in `DEV_PLAN.md`.
 | scholar | all of it |
 | scrap-dealer | all of it |
 
-## perks (4)
+## perks (7)
 
 | id | what is a placeholder |
 |---|---|
 | aquarium | name, description |
 | conservationist | description |
+| fence | description |
+| gut | description |
 | look-underwater | description, cooldown |
+| polish | description |
 | sushi-enjoyer | description |
 
 ## rules (11)

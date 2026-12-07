@@ -51,6 +51,24 @@ Newest first.
 - **The Rogue's class line** (`content/classes/rogue-fisher.json`): "Has an eye for anything that isn't a fish: the
   most Loot Find, for white items and the odd treasure." Reads right?
 - **The character pane shows Loot Find only**, not the Stuff Find and Treasure Find it adds up to. Show those too?
+- **The Rogue's white-item XP counts a new character as level 1** (16.5, D222): at level 0 (under 10 XP) half the
+  level rounded up would be 0. Fine, or should a level-0 Rogue get nothing?
+- **What counts as a white item found** (16.5, D222): anything that goes into the bags from the water, goblin gear's
+  finds and a class fish's stolen goods won back included; items from events, trades and vendors give no XP. Right
+  line?
+- **The XP shows after the find's line** as a fish's does: "You caught: Alchemist's vial. +1 XP." (`log.found-xp`,
+  `log.item-xp`, placeholders). Or a line of its own?
+- **The Rogue's class line** now ends "Every white item found gives XP, half the Rogue's level, rounded up." Reads
+  right?
+- **Fence under a green sun** (16.7, D222) offers two water plants, as everything found then is a plant: they are
+  white items. Fine?
+- **Polish with every white item here found** leaves the junk as junk and keeps waiting (16.7, D222). Or should it
+  fall back to treasure, or be spent anyway?
+- **The perks' new texts** (placeholders, CR-12): Fence "When you find a treasure, choose between two treasures; when
+  you find a white item, between two white items. Gut is ready again after 3 casts."; Polish "The next junk you find,
+  however many casts away, turns out to be a white item worth keeping."; Gut "…there may be something inside."; the
+  log's "Under the grime, it is something worth keeping." and "Two things come up: …", and the choice dialog's
+  title "Two finds".
 
 ## The green sun and the blood moon: Claude's calls (15.1, 15.2, D211)
 

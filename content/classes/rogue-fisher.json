@@ -3,7 +3,7 @@
   "id": "rogue-fisher",
   "role": "rogue",
   "order": 2,
-  "description": "Has an eye for anything that isn't a fish: the most Loot Find, for white items and the odd treasure.",
+  "description": "Has an eye for anything that isn't a fish: the most Loot Find, for white items and the odd treasure. Every white item found gives XP, half the Rogue's level, rounded up.",
   "name": {
     "m": "Rogue Fisherman",
     "f": "Rogue Fisherwoman"
@@ -17,6 +17,10 @@
     {
       "value": "manoeuvreBonus",
       "add": 2
+    },
+    {
+      "value": "whiteItemXp",
+      "add": 50
     }
   ],
   "placeholder": [
