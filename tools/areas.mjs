@@ -76,7 +76,7 @@ export const AREAS = [
   {
     name: 'Tools, checks and publishing',
     about: 'The content build and editor, the browser checks, the balance sim, the single-file build, the prompt count, the docs and their checks.',
-    files: ['tools/content.mjs', 'tools/editor/', 'editor.html', 'tools/verify.mjs', 'tools/sim.mjs', 'tools/sim-stand-in.mjs', 'tools/build-artifact.mjs', 'tools/prompts.mjs', 'tools/areas.mjs', 'tools/knobs.mjs'],
+    files: ['tools/content.mjs', 'tools/editor/', 'editor.html', 'tools/verify.mjs', 'tools/sim.mjs', 'tools/build-artifact.mjs', 'tools/prompts.mjs', 'tools/areas.mjs', 'tools/knobs.mjs'],
   },
 ];
 

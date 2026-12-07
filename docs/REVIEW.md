@@ -29,6 +29,15 @@ Newest first.
 
 ## Starting stats and the classes: Claude's calls (Phase 16, D213)
 
+- **The classes' levelling, measured on the build** (16.6, numbers in `docs/history.md`): the Rogue reaches level 5
+  as soon as the Fighter (about 290–300 casts) and level 7 in more games, its white items about half its XP; the
+  Wizard is the slowest (about 320 casts to level 5) and loses the most fights (56–60%). D213 allowed the Rogue to be
+  slower. Leave it, or slow the Rogue (its white-item XP at a third of the level?) or speed the Wizard? Nothing was
+  retuned.
+- **Overwhelm comes late** (16.6): at level 7, about 1,050 casts in, so most of a 1,000-cast game never sees it; once
+  taken it cuts the Fighter's lost fights by about 10 points. And Deep Dive beats Full Force at level 5 by about 0.12
+  XP a cast. Fine as they are?
+
 - **The log for a fish caught again after being let go** (16.13, D226; placeholders, CR-12): "You caught: Roach (20
   cm). No XP: you let this one go before.", the XP left out of the line. The dive's and Jump In's catch lines add the
   same sentence. Reads right?

@@ -979,7 +979,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 
 The content build and editor, the browser checks, the balance sim, the single-file build, the prompt count, the docs and their checks.
 
-**Files:** `tools/editor/`, `editor.html`, `tools/areas.mjs`, `tools/build-artifact.mjs`, `tools/content.mjs`, `tools/knobs.mjs`, `tools/prompts.mjs`, `tools/sim-stand-in.mjs`, `tools/sim.mjs`, `tools/verify.mjs`.
+**Files:** `tools/editor/`, `editor.html`, `tools/areas.mjs`, `tools/build-artifact.mjs`, `tools/content.mjs`, `tools/knobs.mjs`, `tools/prompts.mjs`, `tools/sim.mjs`, `tools/verify.mjs`.
 
 **Tests:** `test/content.test.js`, `test/docs.test.js`, `test/events.test.js`, `test/gear.test.js`, `test/sim.test.js`.
 

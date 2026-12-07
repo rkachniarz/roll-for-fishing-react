@@ -79,7 +79,7 @@ and the art sheet at `/art.html` there.
 | `src/engine/events.js` | Events: requirements, choices and their effects, the event meter and other triggers |
 | `src/engine/hotspots.js` | Hotspots: the things to tap in a town's views, which show for a state and what a tap does (D194) |
 | `src/engine/chatter.js` | Chatter (D199): who speaks in a view, which lines their needs allow, each speaker's once-a-minute clock; calls said first and quieted by a tap (D201) |
-| `src/engine/character.js` | Character creation: names, classes, stat rolls |
+| `src/engine/character.js` | Character creation: names, classes, the stats (Fishing Skill, Fish Find, Loot Find: a class's own 2 and 2 points by a d3 each, D221) |
 | `src/engine/perks.js` | Perks: what each level offers, what is owed and taken, passive perks' effects |
 | `src/engine/knowledge.js` | What the player knows of each place: spots noticed, its list, completion, hidden places opened (D109, D110) |
 | `src/engine/abilities.js` | Active abilities: the action bar's contents, cooldowns, which are lit |
@@ -141,7 +141,6 @@ and the art sheet at `/art.html` there.
 | `editor.html`, `tools/editor/editor.js` | The content editor (7.5): opens `content/` in Chrome or Edge, a form per file from its schema; not published |
 | `tools/names.mjs` | `npm run names`: the owner's name lists (`docs/names/*.csv`, local only) into `content/names/`, then `npm run content` |
 | `tools/sim.mjs` | `npm run sim`: seeded games played headless per class, for balance (9.1) |
-| `tools/sim-stand-in.mjs` | Phase 16's rules stood in on the engine before them, every class and split (D219); goes once 16.6 has measured the build |
 | `tools/areas.mjs` | `npm run areas`: the areas of the game and their files, kept by hand, and `docs/areas.md` written from them (D184) |
 | `tools/knobs.mjs` | `npm run knobs`: `docs/knobs.md`, every key of `content/rules/` and every constant marked `@knob` in `src/`, with its value, by area (D202) |
 | `tools/prompts.mjs` | `npm run prompts`: the owner's prompts per Claude Code session, added to `docs/prompts.json` |

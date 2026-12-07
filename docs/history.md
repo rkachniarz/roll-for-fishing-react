@@ -1235,3 +1235,94 @@ before it was fixed; the owner's calls on three are D210. Measured: 460 unit tes
   and a pool's predator now grows a size band for each fish it eats, any night (`growFish`, Bend Reality's step
   without the rarity). Measured in `test/omens.test.js`: under a blood moon a pike of 90 cm eats every roach under
   half its length, growing a band for each; on an ordinary day, each meal is one band up, its rarity kept.
+
+## Phase 16: Starting stats and the three classes (2026-12-07)
+
+The owner's first pass at the fishing numbers (D213): rolling a character had no guard on the totals, so rerolling
+paid off, and the gap between the lowest and highest rolls left no room for levels, buffs and items. The classes
+stayed as the owner meant them: the Fighter lands fish more easily, the Wizard gets more bites, the Rogue finds more
+of what isn't a fish and may level slower for it. The measurements that shaped the numbers are in D213, D214, D218
+and D219 (the last with all of the phase stood in on the engine before it); what the build measured is under 16.6.
+
+- **16.1** Every stat point worth 5% (D220): the bite became `roll20` + Fish Find against the location's
+  `biteThreshold` (11 at every fishing place, 40 in town), in place of d100 + Fish Find ≥ 50, the depth bonuses with
+  it. Every Fish Find in `content/` divided by 5 and rounded, a small one to at least ±1 (the green sun's −10 became
+  −2, the big fish's ±100 ±20); goblin gear's d6 of Fish Find a d2 (`roll2`, a new die). Save version 35.
+- **16.2** Loot Find in place of Treasure Find as the third stat (D220): a game value of its own, which
+  `deriveValues` turns into +5 Stuff Find and +1 Treasure Find a point (`LOOT_FIND`, `src/engine/values.js`); Treasure
+  Find and Stuff Find stay for items and perks. The Rogue's placeholder +10 Stuff Find went; R6.1 and the class
+  descriptions changed with it. Save version 35 renames the stat and divides Fish Find.
+- **16.3** A fixed total, rolled (D221): each class has 2 in its own stat (Fighter Skill, Wizard Fish Find, Rogue
+  Loot Find) and 2 points, each given by a d3 (`roll3`); the class files hold `own`, `points` and `rolled`. Rerolls
+  stay unlimited. Save version 36 rolls an old character's split again from a one-off `restat` stream. The sim's
+  `stats=max` is 4 in the own stat, `min` 2 with 1 and 1.
+- **16.4** Fish one point easier, worth as much XP (D221): every fish's difficulty −1 in `content/fish/`, and a
+  fish's XP is its difficulty + 1 (`XP_OVER_DIFFICULTY`, `src/engine/fish.js`) + `fishXp`. Save version 36 makes the
+  fish waiting in the pools a point easier too, their XP kept.
+- **16.5** The Rogue's XP for white items (D214, D222): `whiteItemXp`, a game value in percent of the level (the
+  Rogue's class file adds 50), given in `takeItem` for every white item found (a cast, Gut, Greedy Fish, Polish,
+  Fence's pick, goblin gear, a class fish's stolen goods), a new character counted as level 1; the log adds
+  "+N XP." to the find. R6.2 brought in line: items give no XP but these.
+- **16.7** The Rogue's perks turned to white items (D214, D222): **Fence** offers two of the same kind (`pickTwo`
+  draws the second from the first's table; `findChoice`, `pendingFind` in save version 37, `chooseFind`);
+  **Polish** turns the next junk into a white item (`junkToWhite`); **Gut**'s text only. Their descriptions are
+  placeholders (CR-12).
+- **16.8** Perks off the old numbers (D215, D223): Magpie Eye +1 Loot Find; Fish Sense +1 Fish Find with 16.1;
+  Battle Focus a fixed 13-cast cooldown and Full Force 10, `minusLevel` gone from the schema, `cooldownFor` and the
+  strings.
+- **16.9** Gut and Bend Reality after a full bucket (D215, D223): an ability a catch lights stays in `state.lit`
+  while the keep-or-release choice waits, and `releaseFish` lights it if the fish was kept. The sim keeps every
+  catch (D219): its bucket is emptied whenever it fills, nothing goes back to the pool.
+- **16.10** Ever-Summoning makes Summon Fish last 3 casts (D216, D223): the buff holds 3 attempts
+  (`EVER_SUMMONED`), its cooldown 13 from the first, so 3 certain bites in 13 casts; it no longer summons by itself.
+- **16.11** Look Underwater adds Skill by a fish's looks (D217, D224): +1, +2, +3 for its shadow, colours and name
+  (`lookSkill` in `content/rules/pool.json`), a `look-underwater` term on the roll, for every fish the line takes
+  from the pool; a class fish looked at is marked `looked` and gives +3. The Wizard's level 3 is Recall or Look
+  Underwater; Rift Fishing has `offeredAt: 4`, so level 4 always offers it beside one drawn perk; `offers` no longer
+  offers a class perk already held.
+- **16.12** Jump In as first meant; the dive at level 5; Overwhelm at 7 (D218, D225): Jump In holds the fish that
+  got away in `state.jump` (save version 38) until a click inside the target lands it (`landJump`,
+  `src/engine/dive.js`), a reload landing it too. The target is `src/scene/target.js`: four red pieces after
+  Half-Life's damage indicators fly in and lock on the fish, up to 5 of the pool swimming by (placeholders, CR-22).
+  The dive is now what the level-5 passive **Deep Dive** (placeholder name) makes of Jump In, opposite Full Force;
+  Overwhelm moved to level 7, opposite **Ambidextrous Angling**, a second pole that does nothing yet.
+- **16.13** A fish gives XP only the first time it is caught (D219, D226): `catchFish` adds no XP for a fish marked
+  `released`, on every path; the book still counts it, a stew twin is a fish of its own, Bend Reality on one gives
+  no XP for the growth, and the log says why (placeholders, CR-12).
+- **16.6** Measured (2026-12-07), `npm run sim` on the build, 50 games of 1,000 casts a run, the sim keeping every
+  catch, taking the first perk offered unless named; against D219's stand-in rerun at the same splits (from a
+  checkout of 81c3211, `tools/sim-stand-in.mjs run`, deleted after).
+
+  | Class, split | Bites | Fights lost | XP a cast | Casts to level 5 | Games at level 7 | Stand-in: lost, XP, L5, L7 |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | Fighter 4/0/0 (max) | 49% | 44.5% | 0.98 | 295 | 18/50 | 43.3%, 1.03, 272, 23/50 |
+  | Fighter 2/1/1 (min) | 55% | 53.2% | 0.94 | 301 | 11/50 | 51.3%, 0.98, 277, 16/50 |
+  | Wizard 0/4/0 (max) | 75% | 60.1% | 0.84 | 318 | 6/50 | 58.1%, 0.89, 301, 11/50 |
+  | Wizard 1/2/1 (min) | 67% | 55.8% | 0.82 | 324 | 3/50 | 53.9%, 0.88, 304, 8/50 |
+  | Rogue 0/0/4 (max) | 50% | 61.2% | 1.08 | 296 | 35/50 | 59.6%, 1.11, 284, 39/50 |
+  | Rogue 1/1/2 (min) | 55% | 57.8% | 1.02 | 291 | 26/50 | 56.5%, 1.06, 282, 32/50 |
+
+  Rolled stats: Fighter 0.95 XP a cast, level 5 in 301; Wizard 0.84, 320; Rogue 1.04, 292. **No bug found:** every
+  number is within the stand-in's spread over the splits (D219: Fighter 0.90–1.06, Wizard 0.79–0.94, Rogue
+  1.01–1.11), and the build runs a little behind it everywhere: 0.03–0.06 XP a cast, 1–2 points more fights lost,
+  9–24 casts more to level 5. How much of that is chance: the same run's first and second 50 games (seeds 1000–1049
+  and 1050–1099) differ by up to 0.05 XP a cast, 2 points of fights lost and 8 casts to level 5. Beyond it, the
+  differences the stand-in was known to have: Ever-Summoning's 13 casts against its 12 (D223), its Jump In giving the
+  fish's XP while leaving the fish in the pool to be caught again, and its Look Underwater a guess (+1.7 Skill on the
+  casts it covered; the build gives +2.2 on the 53–54% of the Wizard's fights against a fish looked at).
+  **The Wizard's bites** with 16.10's Ever-Summoning: 67–75% (the old one gave 75–83%), Summon Fish and its passive
+  used about 164 times a game; it still loses the most fights (56–60%), a fifth of its fish being rift fish, which
+  Look Underwater never saw. **Levelling speed:** the Rogue is not slower: it reaches level 5 as soon as the Fighter
+  (291–296 casts against 295–301) and level 7 in more games (26–35 of 50 against 11–18), its white items worth
+  0.42–0.58 XP a cast (white items on 11–16% of its casts); the Wizard is the slowest (318–324 casts, 3–6 games of 50
+  at level 7). **The Fighter's levels 5 and 7, both ways:** at level 5, Deep Dive (taken by `first`) against Full
+  Force (`prefer=full-force`): 0.98 and 0.94 XP a cast against 0.86 and 0.83, level 7 in 18 and 11 games against 5
+  and 4. At level 7 the sim's `first` takes Ambidextrous Angling, which does nothing; the sim gained `prefer=` to take
+  a named perk whenever offered (`tools/sim.mjs`, tested in `test/sim.test.js`). Over 30 games of 2,500 casts
+  Overwhelm, taken at level 7 (1,028 casts at the best split, 1,071 at the worst), cut the fights lost over the whole
+  game from 45.0% to 34.9% and from 53.8% to 44.3%, XP a cast from 1.02 to 1.11 and 0.98 to 1.09, level 8 in 1,880
+  casts against 1,993 (1,924 against 2,090). With both actives (`perks=active`: Battle Focus, Full Force) 0.87 and
+  0.84, with Overwhelm 0.97 and 0.95. Over 1,000 casts Overwhelm barely shows (0.98 against 0.99): only a third of
+  the Fighters reach level 7 by then. **Perks that do nothing in the sim:** Aquarium, Conservationist and Sushi
+  Enjoyer (held by 10–23 of 50 games each) and Ambidextrous Angling, so the sim's levels run a little behind a player
+  who takes something that works. Not in it, as before: quests, the stew, the alchemist, other spots, releasing fish.

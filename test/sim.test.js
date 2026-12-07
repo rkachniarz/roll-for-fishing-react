@@ -17,3 +17,12 @@ test('the simulation plays every class, the same way twice', () => {
   assert.deepEqual(simulate(options), a);
   assert.match(report(a, { games: 2, casts: 60, classes: Object.keys(a), strike: [250, 900], perks: 'first' }), /## rogue-fisher/);
 });
+
+test('prefer= takes a named perk whenever it is offered', () => {
+  // Overwhelm sits at the Fighter's level 7 beside Ambidextrous Angling, which "first" takes (D218).
+  const options = { games: 1, casts: 1500, classes: ['fish-fighter'], stats: /** @type {'max'} */ ('max') };
+  const plain = simulate(options)['fish-fighter'];
+  const preferred = simulate({ ...options, prefer: ['overwhelm'] })['fish-fighter'];
+  assert.ok(!plain.perks.overwhelm && plain.perks['ambidextrous-angling'], 'level 7 reached, first perk taken');
+  assert.equal(preferred.perks.overwhelm, 1);
+});

@@ -5,10 +5,11 @@
 //   npm run sim -- casts=2000 games=50 class=rogue-fisher strike=250..900
 //   npm run sim -- class=fish-fighter stats=max   every rolled point on the class's own stat (min: spread over
 //                                                  the other two); stats=4,3,2 sets Skill, Fish Find, Loot Find
+//   npm run sim -- class=fish-fighter prefer=overwhelm   these perks whenever offered, before perks= picks
 //
 // The simulated player strikes `strike` ms after each splash (a range, drawn
 // from its own stream), takes the first perk on offer (or the one named with
-// perks=passive|active), uses every ability as soon as it can, takes the
+// perks=passive|active, or one named in prefer=), uses every ability as soon as it can, takes the
 // last choice an event offers (staying out, never a trip to town), keeps every catch, its bucket emptied
 // whenever it fills as a trip to town or the stew would (D219), and the first of two finds. Nothing here
 // changes the game; it reads what the engine does, so the numbers move when content or rules do.
@@ -35,6 +36,8 @@ import { diceFor } from '../src/dice.js';
  * @property {string[]} classes
  * @property {[number, number]} strike  The player's reaction, in ms after the splash.
  * @property {'first' | 'passive' | 'active'} perks
+ * @property {string[]} prefer  Perk ids taken whenever offered, before `perks` picks: the Fighter's Overwhelm sits
+ *   at level 7 beside Ambidextrous Angling, which sorts first and does nothing yet, so `first` never takes it.
  * @property {'rolled' | 'min' | 'max' | number[]} stats  Rolled as a new game does, the class's total at one end (`pinned`),
  *   or [skill, fishFind, lootFind].
  * @property {(state: GameState, events: any[]) => GameState} [onEvents]  For scripts trying a rule before it is
@@ -146,7 +149,8 @@ function settle(state, options, tally) {
   for (let guard = 0; guard < 50; guard++) {
     if (owedLevels(state).length) {
       const offer = offers(state, owedLevels(state)[0]);
-      const want = options.perks === 'first' ? offer[0] : offer.find((id) => content.perks[id].kind === options.perks) ?? offer[0];
+      const want = offer.find((id) => options.prefer.includes(id))
+        ?? (options.perks === 'first' ? offer[0] : offer.find((id) => content.perks[id].kind === options.perks) ?? offer[0]);
       state = takePerk(state, want);
     } else if (state.pendingCatch) {
       // Every catch kept (D219): the bucket emptied, as a trip to town or the stew would, nothing back in the
@@ -236,7 +240,7 @@ function tallyWhiteXp(events, tally) {
  */
 export function simulate(given = {}) {
   /** @type {Options} */
-  const options = { casts: 500, games: 20, classes: Object.keys(content.classes), strike: [250, 900], perks: 'first', stats: 'rolled', ...given };
+  const options = { casts: 500, games: 20, classes: Object.keys(content.classes), strike: [250, 900], perks: 'first', prefer: [], stats: 'rolled', ...given };
   /** @type {Record<string, Tally>} */
   const out = {};
   for (const classId of options.classes) {
@@ -257,7 +261,7 @@ const pct = (n, of) => (of ? `${((100 * n) / of).toFixed(1)}%` : '-');
  * @param {Options} options
  */
 export function report(results, options) {
-  const lines = [`${options.games} games of ${options.casts} casts per class; strike ${options.strike[0]}-${options.strike[1]} ms after the splash; perks: ${options.perks}; stats: ${options.stats}.`, ''];
+  const lines = [`${options.games} games of ${options.casts} casts per class; strike ${options.strike[0]}-${options.strike[1]} ms after the splash; perks: ${options.perks}${options.prefer?.length ? ` (preferring ${options.prefer.join(', ')})` : ''}; stats: ${options.stats}.`, ''];
   for (const [classId, t] of Object.entries(results)) {
     const casts = t.casts || 1;
     lines.push(`## ${classId}`);
@@ -289,15 +293,16 @@ function parseArgs(argv) {
       const [a, b] = v.split('..').map(Number);
       o.strike = [a, b ?? a];
     } else if (k === 'perks' && (v === 'first' || v === 'passive' || v === 'active')) o.perks = v;
+    else if (k === 'prefer' && v.split(',').every((id) => content.perks[id])) o.prefer = v.split(',');
     else if (k === 'stats' && (v === 'rolled' || v === 'min' || v === 'max')) o.stats = v;
     else if (k === 'stats' && /^-?\d+,-?\d+,-?\d+$/.test(v)) o.stats = v.split(',').map(Number);
-    else throw new Error(`unknown option "${arg}" (casts=, games=, class=, strike=a..b, perks=first|passive|active, stats=rolled|min|max|S,F,L)`);
+    else throw new Error(`unknown option "${arg}" (casts=, games=, class=, strike=a..b, perks=first|passive|active, prefer=perk,perk, stats=rolled|min|max|S,F,L)`);
   }
   return o;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const given = parseArgs(process.argv.slice(2));
-  const options = /** @type {Options} */ ({ casts: 500, games: 20, classes: Object.keys(content.classes), strike: [250, 900], perks: 'first', stats: 'rolled', ...given });
+  const options = /** @type {Options} */ ({ casts: 500, games: 20, classes: Object.keys(content.classes), strike: [250, 900], perks: 'first', prefer: [], stats: 'rolled', ...given });
   console.log(report(simulate(options), options));
 }
