@@ -18,7 +18,7 @@ new one.
 **Where things stand:** Phases 1 to 7, 10, 12 and 13 are done, with the testers' fixes (T.1–T.4). Phase 14, minigames
 from events, has its first three tasks done: fish-swim, the helped fish coming back, and the water devil with
 fish-bombs (14.1–14.3, D206–D209). Phase 15, the green sun and the blood moon, is in (D211, D212). Phase 16,
-starting stats and the three classes, is planned from the owner's first pass at the numbers (D213–D219), 16.1–16.5 and 16.7–16.10 built (D220–D223). Open next: the rest of the town, supplies, companions, 3D figures and the peoples'
+starting stats and the three classes, is planned from the owner's first pass at the numbers (D213–D219), 16.1–16.5 and 16.7–16.11 built (D220–D224). Open next: the rest of the town, supplies, companions, 3D figures and the peoples'
 differences (8.3, 8.8, 8.9, 8.14, 8.15), the dice's feel and the installable game (9.5, 9.6), the folklore events and
 balance by simulation (11.10, 11.15), the open question Q-40, and the creative track (`CR-n`). What is finished,
 task by task and with what was measured, is in [docs/history.md](docs/history.md).
@@ -234,7 +234,7 @@ number here are in D213; `npm run sim -- stats=S,F,L` replays them. In the order
   for certain, and its 10-cast cooldown starts **after the third**. Its text says so (CR-12). *Built (D223): the
   buff holds 3 attempts (`EVER_SUMMONED`) and the cooldown is 13 from the first, so 3 certain bites in 13 casts (the
   stand-in sim's was 12); no save change.*
-- [ ] **16.11 Look Underwater: the better the Wizard knows a fish, the better it fights it** (D217). On the fishing
+- [x] **16.11 Look Underwater: the better the Wizard knows a fish, the better it fights it** (D217). On the fishing
   roll against a fish from the pool, by that fish's looks (`lookStage`, `src/engine/pool.js`): its shadow **+1
   Fishing Skill**, its colours **+2**, its name **+3**, shown on the roll as its own line. Fish that never were in
   the pool (passers-by from the spot's table, rift fish) get nothing; a fish keeps its looks when it gets away (Recall
@@ -243,6 +243,9 @@ number here are in D213; `npm run sim -- stats=S,F,L` replays them. In the order
   Underwater**, two actives. **Rift Fishing** loses its level and so joins the universal perks a Wizard is offered
   (D139), and a Wizard's **level 4 always offers it**, beside one perk drawn as usual (`offers`, `src/engine/perks.js`);
   one not taken can still be drawn at 6 and 8. A saved Wizard keeps the perks it has. The text, a placeholder, says the bonus (CR-12).
+  *Built (D224): `lookSkill` in the pool's rules, a `look-underwater` term on the roll; a class fish's record is
+  marked `looked` (no save version); Rift Fishing's `offeredAt: 4`; `offers` no longer offers a class perk held,
+  which 16.12 needs for Overwhelm; the sim reports fights against a fish looked at.*
 - [ ] **16.12 Jump In as first meant; the dive at level 5** (D218). **Jump In** (Fighter, level 1, lit when a fish
   gets away): the fish that got away goes into the bucket, no roll, as its text has always said; its cooldown stays
   10 casts. **What the player sees** (the owner, 2026-12-07): the scene goes under the water as for the dive, the
@@ -552,7 +555,8 @@ placeholder, it's added here.
   perks' names and texts (all Claude's). *From 16.5 and 16.7: Fence's, Polish's and Gut's descriptions, and the
   log's and dialog's words for two finds, Polish and the white item's XP (`log.found-choice`, `log.gutted-choice`,
   `log.polished`, `log.found-xp`, `log.item-xp`, `find.title`, `value.whiteItemXp` in `PLACEHOLDER_UI`).* *From 16.8
-  and 16.10: Magpie Eye's and Ever-Summoning's descriptions.* *From Phase 11: the Conservationist's and Look
+  and 16.10: Magpie Eye's and Ever-Summoning's descriptions.* *From 16.11: Look Underwater's description, which
+  now names its bonus.* *From Phase 11: the Conservationist's and Look
   Underwater's descriptions, the Queasy debuff, the fight styles' journal and manoeuvre lines
   (`content/rules/fight-styles.json`), and six placeholder taste lines (`docs/placeholders.md` lists them).*
 - [ ] **CR-13** What the town's people say: the inn, the scrap dealer, the junk collector, the Alchemist, the raid

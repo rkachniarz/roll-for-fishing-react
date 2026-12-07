@@ -448,6 +448,15 @@ export function lookStage(looks) {
 }
 
 /**
+ * Fishing Skill on the roll against a fish by how often it has been looked at
+ * (D217): none if never, then by its stage (`lookSkill` in the pool's rules).
+ * @param {number} looks
+ */
+export function lookSkill(looks) {
+  return looks > 0 ? content.rules.pool.lookSkill[lookStage(looks)] : 0;
+}
+
+/**
  * The wizard's Look Underwater (D139): every fish in the pool here has been
  * looked at once more; one looked at often enough is known to be here (R4.5).
  * Changes `state` in place.
@@ -461,7 +470,10 @@ export function lookUnderwater(state) {
   const pool = (state.escaped[key] ?? []).map((f) => ({ ...f, looks: (f.looks ?? 0) + 1 }));
   state.escaped = { ...state.escaped, [key]: pool };
   for (const f of pool) if (lookStage(f.looks) === 'named') learn(state, state.location, 'fish', f.species, 'heard');
-  // A class fish holding the spot is under there too, and known for what it is (D114, D156).
-  const champions = championsHere(state).map((c) => ({ species: c.fish.species, size: c.fish.size, looks: content.rules.pool.nameAt }));
+  // A class fish holding the spot is under there too, and known for what it is (D114, D156); it
+  // remembers it was looked at, for the Skill against it (D217).
+  const here = championsHere(state);
+  if (here.length) state.champions = { ...state.champions, [key]: here.map((c) => ({ ...c, looked: true })) };
+  const champions = here.map((c) => ({ species: c.fish.species, size: c.fish.size, looks: content.rules.pool.nameAt }));
   return [{ type: 'looked', fish: [...pool.map((f) => ({ species: f.species, size: f.size, looks: f.looks })), ...champions] }];
 }

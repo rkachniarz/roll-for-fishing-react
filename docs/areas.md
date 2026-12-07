@@ -72,7 +72,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - D84 The event format and the event engine _(refined by D87, D88 and D89)_
 - D85 The owner's first review _(refined by D156)_
 - D95 Both dice on an advantage roll
-- D96 How classes, perks and abilities work _(refined by D106, D113, D128, D215 and D218; partly replaced by D120)_
+- D96 How classes, perks and abilities work _(refined by D106, D113, D128, D215, D218 and D224; partly replaced by D120)_
 - D99 Dice rolled over the scene _(refined by D202)_
 - D101 Fish and spots from the owner's spawn table; fish prefer a time, a weather, a season and a bait _(refined by D102 and D103)_
 - D104 Rift fish: the reverse of the grounded list _(refined by D106)_
@@ -86,7 +86,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - D132 Alegreya Sans by default, Pixelify Sans as a setting
 - D137 Fish Find by depth
 - D138 Taste
-- D139 The fish under the surface, and Look Underwater _(refined by D153 and D217; partly replaced by D156)_
+- D139 The fish under the surface, and Look Underwater _(refined by D153, D217 and D224; partly replaced by D156)_
 - D141 How fish fight on the line
 - D144 Background: plain or pattern
 - D146 Weight from length _(refined by D203)_
@@ -195,7 +195,7 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 - D84 The event format and the event engine _(refined by D87, D88 and D89)_
 - D85 The owner's first review _(refined by D156)_
 - D95 Both dice on an advantage roll
-- D96 How classes, perks and abilities work _(refined by D106, D113, D128, D215 and D218; partly replaced by D120)_
+- D96 How classes, perks and abilities work _(refined by D106, D113, D128, D215, D218 and D224; partly replaced by D120)_
 - D101 Fish and spots from the owner's spawn table; fish prefer a time, a weather, a season and a bait _(refined by D102 and D103)_
 - D102 Schools and big fish per spot _(refined by D154, D155 and D156)_
 - D104 Rift fish: the reverse of the grounded list _(refined by D106)_
@@ -208,7 +208,7 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 - D136 Fish keep to their depth
 - D137 Fish Find by depth
 - D138 Taste
-- D139 The fish under the surface, and Look Underwater _(refined by D153 and D217; partly replaced by D156)_
+- D139 The fish under the surface, and Look Underwater _(refined by D153, D217 and D224; partly replaced by D156)_
 - D140 Endangered fish and the Conservationist _(refined by D203)_
 - D141 How fish fight on the line
 - D146 Weight from length _(refined by D203)_
@@ -237,6 +237,7 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 - D214 The Rogue's perks work on white items; treasure stays rare _(refined by D219 and D222)_
 - D215 Perks brought off the old numbers; Gut and Bend Reality after a full bucket _(refined by D219 and D223)_
 - D216 Ever-Summoning makes Summon Fish last 3 casts _(refined by D217 and D223)_
+- D217 Look Underwater gives Skill against the fish it has shown; it is the Wizard's level-3 active _(refined by D224)_
 - D221 How 16.3 and 16.4 were built: the fixed total on a d3, fish a point easier with XP one over the difficulty
 - D222 How 16.5 and 16.7 were built: the Rogue's XP for white items, and Fence and Polish on white items
 - D223 How 16.8, 16.9 and 16.10 were built: perks off the old numbers, lighting after a full bucket, Summon Fish for 3 casts
@@ -288,7 +289,7 @@ A spot's pool of fish, its turns with the time, spawning, predators, shoals, cla
 - D59 A full bucket makes the player release a fish _(refined by D60 and D139)_
 - D63 Calls for Phase 2 _(refined by D73, D213 and D222)_
 - D85 The owner's first review _(refined by D156)_
-- D96 How classes, perks and abilities work _(refined by D106, D113, D128, D215 and D218; partly replaced by D120)_
+- D96 How classes, perks and abilities work _(refined by D106, D113, D128, D215, D218 and D224; partly replaced by D120)_
 - D98 Icons are 32×32; fish lie tilted
 - D105 Creative work never blocks development
 - D114 Champions: class fish _(refined by D203)_
@@ -297,7 +298,7 @@ A spot's pool of fish, its turns with the time, spawning, predators, shoals, cla
 - D131 Every fish drawn to swim
 - D134 The title screen is under the water
 - D136 Fish keep to their depth
-- D139 The fish under the surface, and Look Underwater _(refined by D153 and D217; partly replaced by D156)_
+- D139 The fish under the surface, and Look Underwater _(refined by D153, D217 and D224; partly replaced by D156)_
 - D140 Endangered fish and the Conservationist _(refined by D203)_
 - D146 Weight from length _(refined by D203)_
 - D147 How each fish swims
@@ -317,6 +318,8 @@ A spot's pool of fish, its turns with the time, spawning, predators, shoals, cla
 - D208 The owner's notes on REVIEW.md, 2026-12-04
 - D211 The green sun and the blood moon come into the game
 - D212 A pool's predator grows a size band for every fish it eats, any night _(refined by D219)_
+- D217 Look Underwater gives Skill against the fish it has shown; it is the Wizard's level-3 active _(refined by D224)_
+- D224 How 16.11 was built: Look Underwater's Skill on the roll, Recall or Look Underwater at level 3, Rift Fishing for certain at level 4
 
 ## Time, weather and the water
 
@@ -492,7 +495,7 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 - D132 Alegreya Sans by default, Pixelify Sans as a setting
 - D134 The title screen is under the water
 - D135 The title's logo and a bare title screen
-- D139 The fish under the surface, and Look Underwater _(refined by D153 and D217; partly replaced by D156)_
+- D139 The fish under the surface, and Look Underwater _(refined by D153, D217 and D224; partly replaced by D156)_
 - D142 Event pictures are icons, in a round portrait
 - D149 Spawning, by the water's temperature _(refined by D153 and D157)_
 - D151 Shoaling _(refined by D154)_
@@ -570,7 +573,7 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 - D84 The event format and the event engine _(refined by D87, D88 and D89)_
 - D85 The owner's first review _(refined by D156)_
 - D86 No money: a barter system
-- D96 How classes, perks and abilities work _(refined by D106, D113, D128, D215 and D218; partly replaced by D120)_
+- D96 How classes, perks and abilities work _(refined by D106, D113, D128, D215, D218 and D224; partly replaced by D120)_
 - D101 Fish and spots from the owner's spawn table; fish prefer a time, a weather, a season and a bait _(refined by D102 and D103)_
 - D104 Rift fish: the reverse of the grounded list _(refined by D106)_
 - D106 The last level 3 and 5 perks _(refined by D202, D214, D215, D216, D217 and D222)_
@@ -582,7 +585,7 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 - D124 Placeholders are marked where they live
 - D127 The stew's bowl _(refined by D138 and D165)_
 - D138 Taste
-- D139 The fish under the surface, and Look Underwater _(refined by D153 and D217; partly replaced by D156)_
+- D139 The fish under the surface, and Look Underwater _(refined by D153, D217 and D224; partly replaced by D156)_
 - D140 Endangered fish and the Conservationist _(refined by D203)_
 - D141 How fish fight on the line
 - D148 Set your depth, with an adjustable line _(refined by D203)_
@@ -597,8 +600,10 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 - D210 Fixes from the code review of 2026-12-06
 - D213 Starting stats: a fixed total, rolled; every point worth 5%; the classes as first meant _(refined by D214, D215, D219 and D220)_
 - D215 Perks brought off the old numbers; Gut and Bend Reality after a full bucket _(refined by D219 and D223)_
+- D217 Look Underwater gives Skill against the fish it has shown; it is the Wizard's level-3 active _(refined by D224)_
 - D221 How 16.3 and 16.4 were built: the fixed total on a d3, fish a point easier with XP one over the difficulty
 - D223 How 16.8, 16.9 and 16.10 were built: perks off the old numbers, lighting after a full bucket, Summon Fish for 3 casts
+- D224 How 16.11 was built: Look Underwater's Skill on the roll, Recall or Look Underwater at level 3, Rift Fishing for certain at level 4
 
 ## Places, events and the town
 
@@ -664,7 +669,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 - D87 Events: once by default, and weather requirements
 - D88 Placeholders and conditional text in events
 - D89 Events on arriving somewhere
-- D96 How classes, perks and abilities work _(refined by D106, D113, D128, D215 and D218; partly replaced by D120)_
+- D96 How classes, perks and abilities work _(refined by D106, D113, D128, D215, D218 and D224; partly replaced by D120)_
 - D102 Schools and big fish per spot _(refined by D154, D155 and D156)_
 - D104 Rift fish: the reverse of the grounded list _(refined by D106)_
 - D105 Creative work never blocks development
@@ -676,7 +681,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 - D124 Placeholders are marked where they live
 - D125 White items are the middle tier of a non-fish
 - D130 The owner's answers to the night's questions
-- D139 The fish under the surface, and Look Underwater _(refined by D153 and D217; partly replaced by D156)_
+- D139 The fish under the surface, and Look Underwater _(refined by D153, D217 and D224; partly replaced by D156)_
 - D142 Event pictures are icons, in a round portrait
 - D150 Plants and fish together
 - D152 Who eats whom _(refined by D157 and D203)_
@@ -891,7 +896,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D91 GitHub Pages, now
 - D93 A wider scene on a phone
 - D94 Second notes from the phone
-- D96 How classes, perks and abilities work _(refined by D106, D113, D128, D215 and D218; partly replaced by D120)_
+- D96 How classes, perks and abilities work _(refined by D106, D113, D128, D215, D218 and D224; partly replaced by D120)_
 - D98 Icons are 32×32; fish lie tilted
 - D99 Dice rolled over the scene _(refined by D202)_
 - D101 Fish and spots from the owner's spawn table; fish prefer a time, a weather, a season and a bait _(refined by D102 and D103)_
@@ -911,7 +916,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D134 The title screen is under the water
 - D135 The title's logo and a bare title screen
 - D138 Taste
-- D139 The fish under the surface, and Look Underwater _(refined by D153 and D217; partly replaced by D156)_
+- D139 The fish under the surface, and Look Underwater _(refined by D153, D217 and D224; partly replaced by D156)_
 - D140 Endangered fish and the Conservationist _(refined by D203)_
 - D141 How fish fight on the line
 - D142 Event pictures are icons, in a round portrait
@@ -1007,7 +1012,7 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D88 Placeholders and conditional text in events
 - D93 A wider scene on a phone
 - D94 Second notes from the phone
-- D96 How classes, perks and abilities work _(refined by D106, D113, D128, D215 and D218; partly replaced by D120)_
+- D96 How classes, perks and abilities work _(refined by D106, D113, D128, D215, D218 and D224; partly replaced by D120)_
 - D99 Dice rolled over the scene _(refined by D202)_
 - D101 Fish and spots from the owner's spawn table; fish prefer a time, a weather, a season and a bait _(refined by D102 and D103)_
 - D102 Schools and big fish per spot _(refined by D154, D155 and D156)_
@@ -1024,7 +1029,7 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D130 The owner's answers to the night's questions
 - D132 Alegreya Sans by default, Pixelify Sans as a setting
 - D138 Taste
-- D139 The fish under the surface, and Look Underwater _(refined by D153 and D217; partly replaced by D156)_
+- D139 The fish under the surface, and Look Underwater _(refined by D153, D217 and D224; partly replaced by D156)_
 - D141 How fish fight on the line
 - D142 Event pictures are icons, in a round portrait
 - D144 Background: plain or pattern
@@ -1057,4 +1062,5 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D213 Starting stats: a fixed total, rolled; every point worth 5%; the classes as first meant _(refined by D214, D215, D219 and D220)_
 - D214 The Rogue's perks work on white items; treasure stays rare _(refined by D219 and D222)_
 - D215 Perks brought off the old numbers; Gut and Bend Reality after a full bucket _(refined by D219 and D223)_
+- D217 Look Underwater gives Skill against the fish it has shown; it is the Wizard's level-3 active _(refined by D224)_
 - D219 No XP for a fish caught again after being let go; the sim keeps every catch

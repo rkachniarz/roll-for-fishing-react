@@ -7,7 +7,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { content } from '../src/generated/content.js';
 import { deserialize, diceFrom, newGame, serialize } from '../src/engine/state.js';
-import { castLine, catchFish, lineAdjustable, poolKey, releaseFish, setLineDepth, travel, useAbility, valuesFor } from '../src/engine/game.js';
+import { castLine, catchFish, lineAdjustable, poolKey, releaseFish, setLineDepth, tick, travel, useAbility, valuesFor } from '../src/engine/game.js';
+import { growFish } from '../src/engine/fish.js';
 import { lookStage, poolDue, tended } from '../src/engine/pool.js';
 import { spawningIn, stepWater } from '../src/engine/spawning.js';
 import { hasPlants, preferenceFactor } from '../src/engine/tables.js';
@@ -714,7 +715,7 @@ test('a save from before the pool turned over: schools gone from the water, met 
   assert.ok(next.escaped[key].every((f) => f.x !== undefined), 'every fish finds a place');
 });
 
-test('Look Underwater: a shadow, then colours, then its name; offered to the wizard on the universal levels (D139)', () => {
+test('Look Underwater: a shadow, then colours, then its name (D139); Rift Fishing on the universal levels, for the wizard (D217)', () => {
   const wizard = /** @type {GameState} */ ({ ...game({ classId: 'fishing-wizard' }) });
   wizard.character = { ...wizard.character, xp: content.rules.levels.xp[2], perks: { 1: 'summon-fish', 2: 'look-underwater' } };
   assert.equal(lookStage(1), 'shadow');
@@ -740,18 +741,90 @@ test('Look Underwater: a shadow, then colours, then its name; offered to the wiz
   const town = /** @type {GameState} */ ({ ...wizard, location: 'town', spot: 'inn' });
   assert.equal(useAbility(town, 'look-underwater').state, town, 'no water to look into');
 
-  // On the universal levels, for the wizard alone.
+  // A wizard's class perk with no level is drawn on the universal levels, for the wizard alone.
   /** @param {string} classId */
   const offered = (classId) => {
     let n = 0;
     for (let seed = 1; seed <= 60; seed++) {
       const g = game({ classId, seed });
-      if (offers({ ...g, character: { ...g.character, xp: content.rules.levels.xp[2], perks: { 1: 'x' } } }, 2).includes('look-underwater')) n++;
+      if (offers({ ...g, character: { ...g.character, xp: content.rules.levels.xp[2], perks: { 1: 'x' } } }, 2).includes('rift-fishing')) n++;
     }
     return n;
   };
   assert.ok(offered('fishing-wizard') > 0);
   assert.equal(offered('fish-fighter'), 0);
+});
+
+test('Look Underwater: the better the fish is known, the more Skill against it; a passer-by gets none (D217)', () => {
+  const key = 'lake/reedy-shore';
+  const start = tended(game({ classId: 'fishing-wizard', seed: 3 }));
+  /** @param {any} cast */
+  const known = (cast) => cast.line.player.mods.find((/** @type {{ label: string }} */ m) => m.label === 'look-underwater')?.value ?? 0;
+  /** @param {number} looks  Every fish in the pool looked at this often. */
+  const withLooks = (looks) => ({ ...start, escaped: { ...start.escaped, [key]: start.escaped[key].map((f) => ({ ...f, looks })) } });
+  for (const [looks, want] of [[0, 0], [1, 1], [2, 2], [3, 3], [5, 3]]) {
+    let s = withLooks(looks);
+    let pooled = 0;
+    let passing = 0;
+    for (let i = 0; i < 200 && (!pooled || !passing); i++) {
+      const out = castLine(s, 0);
+      if (out.cast.line.kind === 'fish') {
+        if (out.cast.line.fromPool) {
+          pooled++;
+          assert.equal(known(out.cast), want, `looks ${looks}`);
+        } else if (!out.cast.line.rift) {
+          passing++;
+          assert.equal(known(out.cast), 0, 'a passer-by from the table was never looked at');
+        }
+      }
+      s = { ...withLooks(looks), streams: out.state.streams };
+    }
+    assert.ok(pooled > 0 && passing > 0, `both kinds came up at looks ${looks}`);
+  }
+
+  // A fish that gets away keeps its looks, and fights as well known when it comes back.
+  let s = withLooks(2);
+  let out = castLine(s, 0);
+  for (let i = 0; i < 200 && !(out.cast.line.kind === 'fish' && out.cast.line.fromPool); i++) out = castLine({ ...s, streams: out.state.streams }, 0);
+  assert.ok(out.cast.line.kind === 'fish');
+  const missed = tick(out.state, out.cast, out.cast.biteAt + out.cast.timing.lateMs);
+  const met = missed.state.escaped[key].filter((f) => !f.wild);
+  assert.equal(met.length, 1);
+  assert.equal(met[0].looks, 2, 'kept when it got away');
+  assert.notEqual(met[0].n, undefined);
+  // Recall brings it back, known.
+  const caster = { ...missed.state, missStreak: 0, character: { ...missed.state.character, xp: content.rules.levels.xp[3], perks: { 1: 'summon-fish', 3: 'recall' } } };
+  const recalled = useAbility(caster, 'recall').state;
+  let back = castLine(recalled, 0);
+  for (let i = 0; i < 50 && back.cast.line.kind !== 'fish'; i++) back = castLine({ ...recalled, streams: back.state.streams }, 0);
+  assert.ok(back.cast.line.kind === 'fish' && back.cast.line.fish.n === met[0].n, 'the same fish');
+  assert.equal(known(back.cast), 2);
+
+  // And when it grows from eating (D212).
+  assert.equal(growFish({ ...met[0], looks: 3 }, diceFor(createRng(1))).looks, 3);
+});
+
+test('Look Underwater: a class fish looked at gives the full Skill, remembered in the state (D217)', () => {
+  const key = 'lake/reedy-shore';
+  const AT = { x: 120, y: 100 };
+  const base = tended(game({ classId: 'fishing-wizard', seed: 5 }));
+  const wizard = { ...base, character: { ...base.character, xp: content.rules.levels.xp[3], perks: { 1: 'summon-fish', 3: 'look-underwater' } } };
+  const fish = { ...wizard.escaped[key][0], champion: 'cleric' };
+  delete fish.wild;
+  delete fish.looks;
+  const champion = { class: 'cleric', fish, ...AT, born: -1 };
+  const s = { ...wizard, champions: { ...wizard.champions, [key]: [champion] } };
+  /** @param {any} cast */
+  const known = (cast) => cast.line.player.mods.find((/** @type {{ label: string }} */ m) => m.label === 'look-underwater')?.value ?? 0;
+  const before = castLine(s, 0, { landing: AT });
+  assert.equal(before.cast.line.kind === 'fish' && before.cast.line.fish.champion, 'cleric');
+  assert.equal(known(before.cast), 0, 'not looked at yet');
+  const looked = useAbility(s, 'look-underwater').state;
+  assert.equal(looked.champions[key][0].looked, true);
+  const roundTrip = deserialize(serialize(looked));
+  assert.equal(roundTrip.champions[key][0].looked, true, 'saved');
+  const after = castLine(looked, 0, { landing: AT });
+  assert.equal(known(after.cast), content.rules.pool.lookSkill.named);
 });
 
 test('Conservationist: endangered fish let go give Luck twice, then a quarter of their XP (D140)', () => {

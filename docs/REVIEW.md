@@ -29,6 +29,20 @@ Newest first.
 
 ## Starting stats and the classes: Claude's calls (Phase 16, D213)
 
+- **Look Underwater's Skill goes with the fish, not the perk** (16.11, D224): a fish's looks give the Skill to
+  whoever fishes it, with no check that Look Underwater is held. Only a Wizard with it can look, so today it is the
+  same either way. Or should the Skill need the perk held, in case something else ever shows a fish?
+- **Look Underwater's text** (placeholder, CR-12): "…The better you know a fish, the better you fight it: +1 Fishing
+  Skill against one you have seen as a shadow, +2 in its colours, +3 once you know what it is." Reads right?
+- **The roll shows it as "+ 3 Look Underwater"** (16.11), the perk's name as the term, as an item's or perk's
+  bonus shows. Or a word of its own ("known")?
+- **Rift Fishing can be drawn at level 2 too** (16.11, D224), as every class perk with no level is, before level 4
+  offers it for certain. Or keep it out of the draw before level 4?
+- **The dive gives no Look Underwater Skill** (16.11, D224): it isn't the fishing roll, and only a Fighter dives.
+  Fine?
+- **A saved Wizard that took Look Underwater at a universal level** is offered only Recall at level 3, given
+  without a choice; one that took Rift Fishing at level 3 gets two drawn perks at level 4. Fine?
+
 - **The bite on a d20** (16.1): d20 + Fish Find ≥ 11 rather than keeping the d100 and counting each point as 5. The
   same odds a point; the d20 matches the fishing roll, but the bite loses the d100's fine steps. Fine?
 - **Content's Fish Find bonuses divided by 5,** a small one rounded to at least ±1: a +3 becomes +1, worth more than

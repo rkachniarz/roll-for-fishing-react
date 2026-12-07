@@ -42,26 +42,31 @@ export function hasPerk(state, id) {
  * class's perks for it (one at level 1, a passive and an active later); a
  * universal level, two universal perks drawn from a stream keyed by the
  * level, so a reload offers the same two (D96). A class perk with no level
- * of its own is among the universal ones for its class (D139).
+ * of its own is among the universal ones for its class (D139); one with an
+ * `offeredAt` level is always offered there, first, beside one drawn as
+ * usual (Rift Fishing at the Wizard's level 4, D217). A class perk already
+ * held isn't offered again: a Wizard that took Look Underwater at a universal
+ * level before it had a level of its own is offered only Recall at level 3.
  * @param {GameState} state
  * @param {number} level
  * @returns {string[]}
  */
 export function offers(state, level) {
+  const held = new Set(Object.values(state.character.perks));
   if (content.rules.levels.universal.includes(level)) {
-    const held = new Set(Object.values(state.character.perks));
-    const pool = Object.values(content.perks)
-      .filter((p) => (p.class === 'any' || (p.class === state.character.classId && p.level === undefined)) && !p.retired && (p.repeatable || !held.has(p.id)))
-      .map((p) => p.id)
-      .sort();
+    const open = Object.values(content.perks).filter(
+      (p) => (p.class === 'any' || (p.class === state.character.classId && p.level === undefined)) && !p.retired && (p.repeatable || !held.has(p.id)),
+    );
+    const sure = open.filter((p) => p.class !== 'any' && p.offeredAt === level).map((p) => p.id).sort();
+    const pool = open.map((p) => p.id).filter((id) => !sure.includes(id)).sort();
     const dice = diceFor(createRng(deriveSeed(state.seed, `perks-${level}`)));
     /** @type {string[]} */
-    const picked = [];
+    const picked = sure.slice(0, UNIVERSAL_CHOICES);
     while (picked.length < UNIVERSAL_CHOICES && pool.length > 0) picked.push(pool.splice(dice.getRandomNumber(0, pool.length - 1), 1)[0]);
     return picked;
   }
   return Object.values(content.perks)
-    .filter((p) => p.class === state.character.classId && p.level === level && !p.retired)
+    .filter((p) => p.class === state.character.classId && p.level === level && !p.retired && !held.has(p.id))
     .sort((a, b) => (a.kind === b.kind ? a.id.localeCompare(b.id) : a.kind === 'passive' ? -1 : 1))
     .map((p) => p.id);
 }

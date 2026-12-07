@@ -14235,6 +14235,7 @@ export const content = {
         "cooldown"
       ],
       "class": "fishing-wizard",
+      "level": 3,
       "kind": "active",
       "name": "perk.look-underwater.name",
       "description": "perk.look-underwater.description",
@@ -14305,7 +14306,7 @@ export const content = {
     "rift-fishing": {
       "id": "rift-fishing",
       "class": "fishing-wizard",
-      "level": 3,
+      "offeredAt": 4,
       "kind": "passive",
       "name": "perk.rift-fishing.name",
       "description": "perk.rift-fishing.description",
@@ -16554,6 +16555,11 @@ export const content = {
       },
       "colourAt": 2,
       "nameAt": 3,
+      "lookSkill": {
+        "shadow": 1,
+        "colour": 2,
+        "named": 3
+      },
       "shadows": 12,
       "show": {
         "surface": 100,
@@ -21789,7 +21795,7 @@ export const strings = {
     "perk.jump-in.name": "Jump In",
     "perk.jump-in.description": "When a fish gets away, jump in after it and beat it into submission. It goes in your bucket.",
     "perk.look-underwater.name": "Look Underwater",
-    "perk.look-underwater.description": "Look under the water at the fish that are there. The first look at a fish shows its shadow, the second its colours, and from the third you know what it is.",
+    "perk.look-underwater.description": "Look under the water at the fish that are there. The first look at a fish shows its shadow, the second its colours, and from the third you know what it is. The better you know a fish, the better you fight it: +1 Fishing Skill against one you have seen as a shadow, +2 in its colours, +3 once you know what it is.",
     "perk.magpie-eye.name": "Magpie Eye",
     "perk.magpie-eye.description": "+1 Loot Find.",
     "perk.overwhelm.name": "Overwhelm",

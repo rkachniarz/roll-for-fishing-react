@@ -65,7 +65,7 @@ import { learn, noticeSpots, openByFragments, placeOpen, spotKnown } from './kno
 import { stepTime } from './passage.js';
 import { conditionSources } from './conditions.js';
 import { startDive } from './dive.js';
-import { aimedAt, driftPool, joinPool, lookUnderwater, tended } from './pool.js';
+import { aimedAt, driftPool, joinPool, lookSkill, lookUnderwater, tended } from './pool.js';
 import { waterNow } from './spawning.js';
 import { moonNow } from './moon.js';
 import { conserve, tankMeals } from './barter.js';
@@ -564,6 +564,10 @@ function rollLine(state, values, dice, feature = null, hit = null, champion = nu
       const playerMods = skill.mods.map((m) => (m.label === 'stat' ? { ...m, label: 'skill' } : m));
       // The Rogue shows off on a fish that makes its move (D141).
       if (fight?.manoeuvre && values.flat.manoeuvreBonus) playerMods.push({ label: 'showmanship', value: values.flat.manoeuvreBonus });
+      // The better the wizard knows the fish, the better it fights it (D217): a pool fish by its looks, a
+      // class fish looked at as one named. A passer-by or a rift fish was never under the eye.
+      const known = champion ? (champion.looked ? content.rules.pool.lookSkill.named : 0) : fromPool ? lookSkill(fish.looks ?? 0) : 0;
+      if (known) playerMods.push({ label: 'look-underwater', value: known });
       return {
         line: {
           kind: 'fish',

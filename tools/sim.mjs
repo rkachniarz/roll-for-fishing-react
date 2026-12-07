@@ -53,6 +53,8 @@ import { diceFor } from '../src/dice.js';
  * @property {number} rift  Rift fish caught.
  * @property {number} xp  From everything: casts, abilities, events.
  * @property {number} whiteXp  Of that, the Rogue's XP for white items found (D214).
+ * @property {{ fights: number, skill: number }} known  Fights against a fish Look Underwater has shown, and the
+ *   Skill it gave on them, summed (D217).
  * @property {number[]} levelAt  Casts to reach each level, summed over the games that got there.
  * @property {number[]} levelGames  How many games reached each level.
  * @property {number} abilities  Abilities used.
@@ -202,6 +204,13 @@ function tallyCast(done, tally) {
     if (e.type === 'event-started') tally.events++;
   }
   tallyWhiteXp(done.events, tally);
+  // Look Underwater's Skill on the roll (D217), on a fish the roll was made against.
+  const line = done.cast.line;
+  const known = line?.kind === 'fish' && (result === 'caught' || result === 'escaped') ? line.player.mods.find((/** @type {{ label: string }} */ m) => m.label === 'look-underwater') : null;
+  if (known) {
+    tally.known.fights++;
+    tally.known.skill += known.value;
+  }
 }
 
 /** The events of an item found (`takeItem` in src/engine/game.js). */
@@ -228,7 +237,7 @@ export function simulate(given = {}) {
   const out = {};
   for (const classId of options.classes) {
     /** @type {Tally} */
-    const tally = { casts: 0, results: {}, found: {}, rarity: {}, rift: 0, xp: 0, whiteXp: 0, levelAt: [], levelGames: [], abilities: 0, events: 0, meter: 0, perks: {} };
+    const tally = { casts: 0, results: {}, found: {}, rarity: {}, rift: 0, xp: 0, whiteXp: 0, known: { fights: 0, skill: 0 }, levelAt: [], levelGames: [], abilities: 0, events: 0, meter: 0, perks: {} };
     for (let g = 0; g < options.games; g++) playGame(classId, 1000 + g, options, tally);
     out[classId] = tally;
   }
@@ -252,7 +261,8 @@ export function report(results, options) {
     lines.push(`  brought up ${Object.entries(t.found).sort(([, a], [, b]) => b - a).map(([k, v]) => `${k} ${pct(v, casts)}`).join(', ')}`);
     lines.push(`  fish       ${['poor', 'common', 'uncommon', 'rare', 'epic', 'legendary'].filter((r) => t.rarity[r]).map((r) => `${r} ${pct(t.rarity[r], t.found.fish ?? 0)}`).join(', ')}${t.rift ? `; rift ${pct(t.rift, t.found.fish ?? 0)}` : ''}`);
     const fought = (t.results.caught ?? 0) + (t.results.escaped ?? 0);
-    lines.push(`  fights     ${fought} rolled against a fish; lost ${pct(t.results.escaped ?? 0, fought)}`);
+    const known = t.known.fights ? `; ${pct(t.known.fights, fought)} against a fish looked at, +${(t.known.skill / t.known.fights).toFixed(1)} Skill on those` : '';
+    lines.push(`  fights     ${fought} rolled against a fish; lost ${pct(t.results.escaped ?? 0, fought)}${known}`);
     lines.push(`  XP         ${(t.xp / casts).toFixed(2)} per cast${t.whiteXp ? `, of it ${(t.whiteXp / casts).toFixed(2)} from white items` : ''}`);
     const levels = t.levelGames.map((g, l) => (g ? `L${l} ${Math.round(t.levelAt[l] / g)} (${g}/${options.games})` : '')).filter(Boolean);
     lines.push(`  levels     ${levels.join(', ') || 'none reached'}   (mean casts to reach; games that did)`);

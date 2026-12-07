@@ -1639,7 +1639,7 @@ await check('look underwater: the wizard sees the pool (D139)', DESKTOP, '?seed=
     const save = JSON.parse(localStorage.getItem('roll-for-fishing:save:1') ?? '{}');
     save.character.classId = 'fishing-wizard';
     save.character.xp = 10;
-    save.character.perks = { 1: 'summon-fish', 2: 'look-underwater' };
+    save.character.perks = { 1: 'summon-fish', 3: 'look-underwater' };
     localStorage.setItem('roll-for-fishing:save:1', JSON.stringify(save));
   });
   await page.reload();
@@ -1664,13 +1664,53 @@ await check('look underwater: the wizard sees the pool (D139)', DESKTOP, '?seed=
   await page.screenshot({ path: 'dist/verify/pool-shadows.png' });
 });
 
+await check('look underwater: a fish known by name adds +3 on the roll (D217)', PHONE, '?dev&seed=1&wait=600', async (page, tap) => {
+  // A wizard with Look Underwater, loaded once so the pool is stocked, then every fish in it met and named.
+  await page.evaluate(() => {
+    const save = JSON.parse(localStorage.getItem('roll-for-fishing:save:1') ?? '{}');
+    save.character.classId = 'fishing-wizard';
+    save.character.xp = 10;
+    save.character.perks = { 1: 'summon-fish', 3: 'look-underwater' };
+    localStorage.setItem('roll-for-fishing:save:1', JSON.stringify(save));
+  });
+  await page.reload();
+  await loadFrom(page, 1);
+  await page.waitForSelector('body[data-phase="idle"]', { timeout: 15000 });
+  await page.evaluate(() => {
+    const save = JSON.parse(localStorage.getItem('roll-for-fishing:save:1') ?? '{}');
+    const key = `${save.location}/${save.spot}`;
+    save.escaped[key] = (save.escaped[key] ?? []).map((/** @type {any} */ f) => {
+      const { wild, ...met } = f;
+      return { ...met, looks: 3 };
+    });
+    localStorage.setItem('roll-for-fishing:save:1', JSON.stringify(save));
+  });
+  await page.reload();
+  await loadFrom(page, 1);
+  await page.waitForSelector('body[data-phase="idle"]', { timeout: 15000 });
+  // A bite for certain, from the pool (Recall's value).
+  await openBench(page);
+  for (const [name, value] of [['fishFind', '100'], ['fromPool', '1']]) {
+    await page.fill(`#dev-${name}`, value);
+    await page.press(`#dev-${name}`, 'Enter');
+  }
+  await closePane(page);
+  await tap();
+  await page.waitForSelector('body[data-phase="bite"]', { timeout: 3000 });
+  await tap();
+  await page.waitForSelector('body[data-phase="done"]', { timeout: 2000 });
+  await page.waitForSelector('body:not([data-dice])', { timeout: 3000 });
+  const detail = (await page.textContent('#log .roll')) ?? '';
+  report('look underwater: the roll shows +3 Look Underwater', detail.includes('+ 3 Look Underwater'), detail);
+});
+
 await check('look underwater at the swamp: its own picture (D159)', DESKTOP, '?seed=1', async (page) => {
   // A wizard with Look Underwater, saved at the swamp, and loaded again.
   await page.evaluate(() => {
     const save = JSON.parse(localStorage.getItem('roll-for-fishing:save:1') ?? '{}');
     save.character.classId = 'fishing-wizard';
     save.character.xp = 10;
-    save.character.perks = { 1: 'summon-fish', 2: 'look-underwater' };
+    save.character.perks = { 1: 'summon-fish', 3: 'look-underwater' };
     save.location = 'lake';
     save.spot = 'swamp';
     localStorage.setItem('roll-for-fishing:save:1', JSON.stringify(save));

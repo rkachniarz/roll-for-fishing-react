@@ -27,6 +27,30 @@
       "type": "integer",
       "minimum": 1
     },
+    "lookSkill": {
+      "description": "Fishing Skill on the roll against a pool fish looked at, by how well it is known: its shadow, its colours, its name (D217). A class fish looked at counts as named.",
+      "type": "object",
+      "properties": {
+        "shadow": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "colour": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "named": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "shadow",
+        "colour",
+        "named"
+      ],
+      "additionalProperties": false
+    },
     "shadows": {
       "description": "How many of the pool's fish show as shadows under the surface, at most.",
       "type": "integer",
@@ -168,6 +192,7 @@
     "school",
     "colourAt",
     "nameAt",
+    "lookSkill",
     "shadows",
     "show",
     "dim",

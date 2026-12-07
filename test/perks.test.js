@@ -25,16 +25,51 @@ function character(classId, level, seed = 1) {
   });
 }
 
-test('every class has one perk at level 1 and a passive and an active at 3 and 5', () => {
+test('every class has one perk at level 1 and a passive and an active at 3 and 5; the Wizard two actives at 3', () => {
   for (const c of Object.values(content.classes)) {
     const s = character(c.id, 8);
     assert.equal(offers(s, 1).length, 1, c.id);
     for (const level of [3, 5]) {
       const kinds = offers(s, level).map((id) => content.perks[id].kind);
-      assert.deepEqual(kinds, ['passive', 'active'], `${c.id} level ${level}`);
+      // Recall or Look Underwater (D217).
+      const want = c.id === 'fishing-wizard' && level === 3 ? ['active', 'active'] : ['passive', 'active'];
+      assert.deepEqual(kinds, want, `${c.id} level ${level}`);
     }
     assert.deepEqual(offers(s, 7), [], 'level 7 gives nothing');
   }
+  assert.deepEqual(offers(character('fishing-wizard', 8), 3), ['look-underwater', 'recall']);
+});
+
+test("a Wizard's level 4 always offers Rift Fishing, beside one drawn as usual; not taken, it may come again (D217)", () => {
+  let again = 0;
+  for (let seed = 1; seed <= 60; seed++) {
+    const s = character('fishing-wizard', 8, seed);
+    const choice = offers(s, 4);
+    assert.equal(choice.length, 2);
+    assert.equal(choice[0], 'rift-fishing', `seed ${seed}`);
+    assert.notEqual(choice[1], 'rift-fishing');
+    // Taken, it is never offered again; passed over, it can be drawn at 6 and 8.
+    const took = { ...s, character: { ...s.character, perks: { 4: 'rift-fishing' } } };
+    for (const level of [6, 8]) assert.ok(!offers(took, level).includes('rift-fishing'));
+    const passed = { ...s, character: { ...s.character, perks: { 4: choice[1] } } };
+    if ([6, 8].some((level) => offers(passed, level).includes('rift-fishing'))) again++;
+  }
+  assert.ok(again > 0, 'drawn again at 6 or 8 now and then');
+  // Only the wizard's.
+  for (const classId of ['fish-fighter', 'rogue-fisher']) assert.ok(!offers(character(classId, 8), 4).includes('rift-fishing'));
+});
+
+test('a saved Wizard keeps its perks; a class perk it holds is not offered again (D217)', () => {
+  // Took Look Underwater at level 2, when it had no level, and Rift Fishing at 3.
+  const old = character('fishing-wizard', 4);
+  const kept = { ...old, character: { ...old.character, perks: { 1: 'summon-fish', 2: 'look-underwater', 3: 'rift-fishing' } } };
+  assert.deepEqual(owedLevels(kept), [4]);
+  assert.ok(!offers(kept, 4).includes('rift-fishing'), 'held already');
+  assert.equal(offers(kept, 4).length, 2);
+  // Not yet at level 3: Recall alone, given without a choice.
+  const before = { ...old, character: { ...old.character, xp: XP[3], perks: { 1: 'summon-fish', 2: 'look-underwater' } } };
+  assert.deepEqual(offers(before, 3), ['recall']);
+  assert.deepEqual(settlePerks(before).taken, ['recall']);
 });
 
 test('universal levels offer two universal perks, the same two after a reload', () => {

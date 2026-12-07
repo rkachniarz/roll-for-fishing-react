@@ -19,6 +19,11 @@
   },
   "colourAt": 2,
   "nameAt": 3,
+  "lookSkill": {
+    "shadow": 1,
+    "colour": 2,
+    "named": 3
+  },
   "shadows": 12,
   "show": {
     "surface": 100,

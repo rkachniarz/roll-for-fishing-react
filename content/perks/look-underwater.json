@@ -6,9 +6,10 @@
     "cooldown"
   ],
   "class": "fishing-wizard",
+  "level": 3,
   "kind": "active",
   "name": "Look Underwater",
-  "description": "Look under the water at the fish that are there. The first look at a fish shows its shadow, the second its colours, and from the third you know what it is.",
+  "description": "Look under the water at the fish that are there. The first look at a fish shows its shadow, the second its colours, and from the third you know what it is. The better you know a fish, the better you fight it: +1 Fishing Skill against one you have seen as a shadow, +2 in its colours, +3 once you know what it is.",
   "cooldown": {
     "casts": 10
   }

@@ -21,6 +21,11 @@
       "type": "integer",
       "minimum": 1
     },
+    "offeredAt": {
+      "description": "For a class perk with no level: a universal level that always offers it to its class, beside the perks drawn as usual, while it isn't held (Rift Fishing at the Wizard's level 4, D217).",
+      "type": "integer",
+      "minimum": 1
+    },
     "kind": {
       "enum": [
         "passive",

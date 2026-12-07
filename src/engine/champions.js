@@ -46,6 +46,7 @@ import { weatherAt } from './weather.js';
  * @property {number} [spellLeft]  Casts until the witch casts another.
  * @property {number} [weatherLeft]  Casts until the shaman calls up the weather again.
  * @property {string[]} [stolen]  What a rogue has stolen, item ids: the player's when it's caught.
+ * @property {boolean} [looked]  Seen with Look Underwater: known, for the Skill against it (D217).
  */
 
 /** The rules. */

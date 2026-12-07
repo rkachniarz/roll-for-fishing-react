@@ -139,9 +139,11 @@ The game has no end goal; collecting is the long-term pull. *(D23)*
   d3, with unlimited rerolls that change the character's shape, not its power (§C.1, D63, D213, D221). Class names follow the gender where they need to (Rogue Fisherman / Fisherwoman). *(D19, D20)*
 - **R6.2** Fish give XP; the Rogue also gets XP for each white item found, half its level rounded up (D214, D222); treasure and other items give none (every item's `xp` is 0, though an item may still set one). Levels follow the XP curve (§C.1).
 - **R6.3** Levels bring perks (§C.2): level 1 gives the class's first active ability; levels 3 and 5 offer a choice
-  between the class's passive and active; levels 2, 4, 6 and 8 offer a choice of two universal perks; level 7 gives
-  nothing yet. Passive perks are bonuses; active abilities have cooldowns counted in attempts at a catch. A class perk with no level
-  (Look Underwater) is offered among the universals (D139). *(D96)*
+  between the class's passive and active (the Wizard's level 3 between two actives, Recall and Look Underwater, D217);
+  levels 2, 4, 6 and 8 offer a choice of two universal perks; level 7 gives nothing yet. Passive perks are bonuses;
+  active abilities have cooldowns counted in attempts at a catch. A class perk with no level (Rift Fishing) is offered
+  among the universals (D139), and one may be offered for certain at a universal level, beside one perk drawn (Rift
+  Fishing at the Wizard's level 4, D217). A class perk held is not offered again. *(D96)*
 - **R6.4** Abilities feel like the class: the Warrior overpowers fish, the Rogue goes after everything that isn't a fish (D214), the Mage bends the
   odds.
 - **R6.5** *Dropped (D181).* Was: button and flavour texts vary by class. Events and dialogue vary by class
@@ -479,6 +481,9 @@ level 6 moved to 5, level 9 and later wait; cooldowns count attempts at a catch.
 - L6 active: bend reality to make a caught fish bigger and special.
 - L9 passive: fish find 100%; treasure only rarely; choose between two fish when you catch one.
 - L9 active: choose 5 of 10 fish and catch them all immediately.
+- *(As built, D217: level 3 offers Recall or Look Underwater, which shows the pool's fish and gives +1, +2 or +3
+  Fishing Skill against a fish by how well it is known; Rift Fishing is offered on the universal levels, for certain
+  at level 4.)*
 
 **Rogue**
 - L1 active: gut a caught fish to look for junk or treasure. Cooldown 10.
