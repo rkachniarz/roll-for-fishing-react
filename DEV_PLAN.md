@@ -200,7 +200,7 @@ line becomes a task once the owner picks it and answers its questions.
 
 **Laptop mode for the browser checks** (the owner, 2026-12-09): `npm run verify` on the owner's laptop (weaker than
 the main PC), run after 8.30 on top of D230, failed 12 checks, all of them waiting on time rather than on what the
-game does. The same checks pass on the main PC. A laptop mode should give these more time, or wait for what they
+game does (my reading of the failures; not yet rerun on the main PC). A laptop mode should give these more time, or wait for what they
 are watching instead of a fixed delay:
 - `strike after the splash: "Fast strike!" floats over the bobber`: got "Slow strike" (the strike's timing slips).
 - `dice: the roll waits for them to land`, `dice: the total floats up over the die`, `dice: then the catch flies`.
