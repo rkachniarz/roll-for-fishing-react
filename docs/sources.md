@@ -185,6 +185,11 @@ Wikimedia Commons, used for shapes only, never traced or shipped. A contact shee
 - **The stingray** (`rayGrid` in `src/scene/fish-art.js`) is from the owner's two photos of other rays, for shape
   only. Guessed: the span (1.1 of the disc's length), the wings' ripple, the camera angles; the whip tail is 0.8 of
   the disc.
+- **Seen from above (D230):** each preset's `above.width` (half the body's width along it) and `above.pectoral` (how
+  far the pectoral fins spread) are Claude's guesses from what such fish look like from above, made for the
+  fish-race prototype and not checked against photos: a pike's flat bill, a catfish's and a sculpin's broad heads, a
+  bream's thin back. The tail from above shows 0.45 of its spread (`TAIL_FROM_ABOVE`), also a guess. Fairly sure of
+  the order (wide heads wider than slim fish), not of any one number.
 
 ### The painted spots (D115-D118, D158, D159)
 

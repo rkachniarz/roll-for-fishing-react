@@ -155,6 +155,10 @@ Every fish that swims is drawn as code (D131): `src/scene/fish-art.js` paints it
 icon. A new fish needs a shape there; `test/fish-art.test.js` checks. To draw over one, `npm run sprite export
 swim-<fish id>`. The art sheet's "Fish that swim" shows them all.
 
+The same model draws every fish from above, in 16 directions, and from behind (D230): the preset's `above.width`
+says how wide the body is along it. Not used in the game yet; made for the fish-race minigame. Export one with
+`npm run sprite export above-<fish id>` or `behind-<fish id>`.
+
 ## Painting a spot from photos
 
 The pond trial (`src/scene/pond.js`, now still water's scene, D115, D116) is painted as code from the owner's photos,

@@ -27,6 +27,15 @@ Items with no note are left alone.
 
 Newest first.
 
+## Fish from above and from behind: to look at on the art sheet (D230)
+
+- **How wide each kind of body is from above** is Claude's guess, per preset (`above` in
+  `src/scene/fish-shapes.js`). On the art sheet, "Fish that swim", the last rows: does each fish look right from
+  above (the pike's flat bill, the catfish's broad head, the bream thin)? A fish that's wrong can get its own `above`.
+- **From behind,** the pectoral and pelvic fins lie out flat to the sides, the dorsal stands up, the anal fin hangs
+  down, and the tail swings across; the eyes and barbels show only where the head is wider than the body behind it.
+  The tail sweeps a lot from behind on its beat; say if it should swing less.
+
 ## The innkeeper's watershield: Claude's calls (8.29, D229)
 
 - **Your line, edited:** "There you are. You've been yourself for a few days now, so I may as well ask again. Would

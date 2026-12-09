@@ -308,8 +308,8 @@ export async function sprites() {
   for (const [name, rows] of Object.entries(icons.ICONS)) {
     all.set(`icon-${name.replace('/', '-')}`, { rows, keys: icons.iconKeys(name) });
   }
-  // The fish drawn to swim (D131): side on, and below the surface close in,
-  // each colour given a letter of its own.
+  // The fish drawn to swim (D131): side on, below the surface close in, from
+  // above and from behind, each colour given a letter of its own.
   const { content } = await import('../src/generated/content.js');
   const art = await import('../src/scene/fish-art.js');
   for (const id of Object.keys(content.fish)) {
@@ -317,6 +317,13 @@ export async function sprites() {
     if (!f) continue;
     all.set(`swim-${id}`, keyed(f.side[0]));
     all.set(`below-${id}`, keyed(f.near[0]));
+    // From above heading left, and from behind (D230); a ray has neither.
+    // One frame each, cropped alone: drawing all eight would slow the tests.
+    const s = art.shapeOf(id);
+    if (s && !s.disc) {
+      all.set(`above-${id}`, keyed(art.crop([art.aboveGrid(s, 0, 8)])[0]));
+      all.set(`behind-${id}`, keyed(art.crop([art.behindGrid(s, 0)])[0]));
+    }
   }
   return all;
 }

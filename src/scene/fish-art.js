@@ -1,6 +1,7 @@
 // @ts-check
 // Fish drawn to swim (R20.1, CR-17, D131): every fish's own side view and its
-// view from the bank below the surface, painted as code from a shape and the
+// view from the bank below the surface (and, drawn only when asked, from above
+// in 16 directions and from behind, D230), painted as code from a shape and the
 // colours of its icon. The carp trial (D129's successor, the owner's pick) was
 // the pattern: a body from its outline, shaded from the back to the belly, a
 // pattern on the flank, fins with rays, and a swim in which the rear of the
@@ -147,7 +148,7 @@ export function turnGrid(grid, angle) {
  * Grids cropped alike to what any of them has.
  * @param {string[][][]} grids  The same size.
  */
-function crop(grids) {
+export function crop(grids) {
   let x0 = Infinity;
   let x1 = -1;
   let y0 = Infinity;
@@ -271,6 +272,13 @@ export function iconColours(name) {
  * @property {number} [wide]  Seen from above: how wide for how deep.
  * @property {boolean} [disc]  A ray: from above, a disc.
  * @property {boolean} [plain]  No band of darker rim along the back.
+ * @property {Above} [above]  Seen from above and from behind (D230): on every preset; a fish's own is merged over it.
+ */
+
+/**
+ * @typedef {Object} Above  The body seen from above (aboveGrid, behindGrid).
+ * @property {[number, number][]} [width]  Half the body's width over the centre line, in body lengths, along the body (0 the snout, 1 the tail's root).
+ * @property {number} [pectoral]  How far the pectoral fins spread from above, a share of their length.
  */
 
 /**
@@ -303,7 +311,7 @@ export function shapeOf(species) {
   const own = SHAPES[species] ?? (icon !== 'default/fish' ? SHAPES[icon] : undefined);
   if (!own) return null;
   const preset = PRESETS[own.preset ?? 'carp'] ?? {};
-  const shape = { ...DEFAULTS, ...preset, ...own };
+  const shape = { ...DEFAULTS, ...preset, ...own, above: { ...preset.above, ...own.above } };
   const max = content.fish[species]?.size?.max ?? 40;
   const len = own.len ?? Math.round(Math.max(18, Math.min(62, 14 + 9.5 * Math.log2(max / 10))));
   const colours = { ...iconColours(icon), ...(preset.colours ?? {}), ...(own.colours ?? {}) };
@@ -732,6 +740,335 @@ export function belowGrid(s, k, distance, own = false) {
   }
   pectoral(-1);
   return g;
+}
+
+// ---------- From above and from behind (D230) ----------
+
+/** Directions a fish seen from above is drawn in, a sixteenth of a turn apart. */
+export const DIRECTIONS = 16;
+/** The tail from above: a fan seen nearly edge on shows this share of its spread. A guess (the fish-race prototype's). @knob */
+export const TAIL_FROM_ABOVE = 0.45;
+
+/**
+ * What the top and back views share: the body's measures, the swim's bend
+ * (belowGrid's, so the beat is the same) and the fish's named colours.
+ * @param {NonNullable<ReturnType<typeof shapeOf>>} s
+ * @param {number} k  The frame.
+ */
+function bodyOf(s, k) {
+  const c = s.colours;
+  const T = s.tailLen;
+  const Lb = s.len / (1 + T);
+  const phase = (2 * Math.PI * k) / SWIM_FRAMES;
+  const eel = s.swim === 'eel';
+  const above = /** @type {Required<Above>} */ ({ width: PRESETS.carp.above?.width, pectoral: 1, ...s.above });
+  return {
+    c,
+    T,
+    Lb,
+    phase,
+    pectoralSpread: above.pectoral,
+    /** The centre line's swing across, at x pixels from the snout. @param {number} x */
+    bend: (x) => {
+      const u = x / Lb;
+      if (eel) return 2.4 * (Lb / 36) * Math.min(1, u + 0.2) * Math.sin(phase - u * 2 * Math.PI);
+      const along = Math.max(0, (u - 0.39) / 0.61);
+      return 2.6 * (Lb / 36) * along ** 1.7 * Math.sin(phase - along * 2.2);
+    },
+    /** Half the width, from `above`. @param {number} x */
+    w: (x) => curve(above.width, x / Lb) * Lb,
+    /** The back over the centre line, and the belly under it. @param {number} x */
+    top: (x) => curve(/** @type {[number, number][]} */ (s.top), x / Lb) * s.deep * Lb,
+    /** @param {number} x */
+    bottom: (x) => curve(/** @type {[number, number][]} */ (s.bottom), x / Lb) * s.deep * Lb,
+    /** A colour's name ('belly') or a hex, or `or`. @param {string | undefined} name @param {string} or */
+    named: (name, or) => (!name ? or : name.startsWith('#') ? name : /** @type {any} */ (c)[name] ?? or),
+    /** The tail's swing, its root's place across, its length and its lobes' reach. */
+    turn: 0.75 * Math.sin(phase - 2.6),
+    TL: T * Lb,
+    S: s.tailSpread * Lb,
+  };
+}
+
+/**
+ * Every point of a fish seen from above, frame k: x along from the snout, z
+ * across, a layer (higher shows over lower) and its colour. Mostly back: the
+ * middle a little lighter than the icon's back band, a dark rim at the edges,
+ * the fish's own patterns on top; the pectoral and pelvic fins lie flat under
+ * it, swept back, paddling; the tail is the side view's fan, foreshortened.
+ * @param {NonNullable<ReturnType<typeof shapeOf>>} s
+ * @param {number} k
+ * @param {number} step  Body pixels between points.
+ * @param {(x: number, z: number, layer: number, colour: string) => void} emit
+ */
+function aboveModel(s, k, step, emit) {
+  const { c, Lb, phase, bend, w, named, turn, TL, S, pectoralSpread } = bodyOf(s, k);
+  const darker = mix(c.back, '#000000', 0.35);
+  const centre = mix(c.back, c.upper, 0.35);
+  const side = mix(c.upper, c.back, 0.4);
+  const fan = (/** @type {number} */ at, /** @type {number} */ len, /** @type {number} */ sweep, /** @type {string} */ colour) => {
+    const x0 = at * Lb;
+    const L = len * Lb * pectoralSpread;
+    for (const sd of [1, -1]) {
+      for (let r = 0; r <= L; r += step / 2) {
+        for (let a = -0.22; a <= 0.22; a += 0.06) {
+          const th = sweep + a * (1 - r / (L + 1));
+          emit(x0 + r * Math.cos(th), sd * (w(x0) * 0.8 + r * Math.sin(th)) + bend(x0), 0, colour);
+        }
+      }
+    }
+  };
+  if (s.pectoral) fan(s.pectoral.at, Math.max(s.pectoral.len, 0.08) * 1.1, 0.55 + 0.2 * Math.sin(phase * 2), named(s.pectoral.colour, c.fin));
+  if (s.pelvic) fan(s.pelvic.at, s.pelvic.len * 0.9, 0.45, named(s.pelvic.colour, c.fin));
+  // The tail: the side view's fan and swing, seen nearly edge on.
+  const root = bend(Lb);
+  for (let u = 0; u <= TL; u += step / 2) {
+    const t = u / TL;
+    const reach = s.tail === 'point' || s.tail === 'whip' ? w(Lb) * (1 - t) + 0.3 : (0.06 * Lb + (S - 0.06 * Lb) * t ** 0.8) * TAIL_FROM_ABOVE;
+    const notch = s.tail === 'fork' || s.tail === 'lunate' ? (t > 0.5 ? (t - 0.5) * S * 0.9 * TAIL_FROM_ABOVE : -1) : -1;
+    for (let v = -reach; v <= reach; v += step / 2) {
+      if (Math.abs(v) < notch) continue;
+      emit(Lb + u * Math.cos(turn) - v * Math.sin(turn), root + u * Math.sin(turn) + v * Math.cos(turn), 0, c.fin);
+    }
+  }
+  // The body, with what of its patterns shows on the back.
+  const patterns = (s.pattern ?? []).filter((p) => (p.v0 ?? 0) < 0.4 && p.kind !== 'scales' && p.kind !== 'stripe');
+  for (let x = 0; x <= Lb + 0.5; x += step) {
+    const hw = w(x);
+    const u = x / Lb;
+    for (let z = -hw; z <= hw; z += step / 2) {
+      const e = Math.abs(z) / Math.max(hw, 0.01);
+      let colour = e < 0.55 ? centre : e < 0.86 ? side : c.back;
+      let layer = 1;
+      for (const p of patterns) {
+        if (u < (p.from ?? 0.12) || u > (p.to ?? 0.95) || e > 0.9) continue;
+        const pc = named(p.colour, darker);
+        let on = false;
+        if (p.kind === 'bars') {
+          const span = (p.to ?? 0.95) - (p.from ?? 0.12);
+          const at = ((u - (p.from ?? 0.12)) / span) * (p.n ?? 6);
+          on = at - Math.floor(at) < 0.3;
+          if (on) colour = mix(pc, centre, 0.35);
+        } else if (p.kind === 'scutes') {
+          on = e < 0.2 && Math.floor(x / 2) % 2 === 0;
+          if (on) colour = pc;
+        } else {
+          const cell = p.kind === 'blotches' ? 3 : p.size === 2 ? 2 : 1.4;
+          on = hash(Math.floor(x / cell), Math.floor((z + 40) / cell) + (p.kind === 'speckle' ? 7 : 0)) < ((p.n ?? 15) / 100) * (p.kind === 'blotches' ? 0.9 : 0.7);
+          if (on) colour = pc;
+        }
+        if (on) layer = 2;
+      }
+      emit(x, z + bend(x), layer, colour);
+    }
+  }
+  // The dorsal fins, a thin ridge down the back.
+  for (const d of s.dorsal ?? []) {
+    if (d.shape === 'adipose') continue;
+    for (let x = d.from * Lb; x <= d.to * Lb; x += step / 2) emit(x, bend(x), 3, named(d.colour, mix(darker, centre, 0.5)));
+  }
+  // The eyes, on the top of the head.
+  const ex = (s.eye?.at ?? 0.1) * Lb;
+  for (const sd of [1, -1]) emit(ex, sd * w(ex) * 0.62 + bend(ex), 4, '#141414');
+  // Barbels: short ones by the mouth, a catfish's long ones swept back.
+  if (s.barbels) {
+    const L = s.barbels.len * 0.8;
+    const back = s.barbels.len > 4;
+    const bc = mix(c.belly, c.back, 0.45);
+    for (const sd of [1, -1]) {
+      for (let r = 0; r <= L; r += step / 2) {
+        const a = back ? 1.25 - (r / L) * 0.7 : 1.2;
+        emit(0.03 * Lb + r * Math.cos(a) * (back ? 1 : -0.4), sd * (w(0.03 * Lb) + r * Math.sin(a)), 3, bc);
+      }
+    }
+  }
+}
+
+/**
+ * One frame of a fish seen from above, heading one of DIRECTIONS ways: 0 is
+ * to the right, counting clockwise, so 8 is to the left as the side and bank
+ * views face. Turned about a point a little behind the head. Each direction
+ * is a drawing of its own, not a turned picture (R7.3). Not for a ray (`disc`),
+ * which has its own model (rayGrid). Uncropped: crop a set together.
+ * @param {NonNullable<ReturnType<typeof shapeOf>>} s
+ * @param {number} k  The frame.
+ * @param {number} dir  0 to DIRECTIONS - 1.
+ */
+export function aboveGrid(s, k, dir) {
+  const R = Math.ceil(s.len) + 2;
+  const N = 2 * R + 1;
+  /** @type {string[][]} */
+  const g = Array.from({ length: N }, () => Array(N).fill(''));
+  const layers = Array.from({ length: N }, () => Array(N).fill(-1));
+  const a = (dir / DIRECTIONS) * 2 * Math.PI;
+  const ca = Math.cos(a);
+  const sa = Math.sin(a);
+  const pivot = (s.len / (1 + s.tailLen)) * 0.55;
+  aboveModel(s, k, 0.5, (x, z, layer, colour) => {
+    const fwd = pivot - x;
+    const X = Math.floor(fwd * ca - z * sa + 0.5) + R;
+    const Y = Math.floor(fwd * sa + z * ca + 0.5) + R;
+    if (X < 0 || X >= N || Y < 0 || Y >= N || layer < layers[Y][X]) return;
+    layers[Y][X] = layer;
+    g[Y][X] = colour;
+  });
+  return g;
+}
+
+/**
+ * Every point of a fish seen from behind, frame k: x along from the snout
+ * (the nearer the tail, the nearer the eye), z across, h up, and its colour.
+ * Each slice of the body is an ellipse as tall as the side view's outline and
+ * as wide as `above.width`: one body for all three views. The tail is the
+ * side view's fan, seen face on as it swings; the dorsal fins stand up, the
+ * anal fins hang down, the pectorals and pelvics lie out to the sides.
+ * @param {NonNullable<ReturnType<typeof shapeOf>>} s
+ * @param {number} k
+ * @param {number} step
+ * @param {(x: number, z: number, h: number, colour: string) => void} emit
+ */
+function behindModel(s, k, step, emit) {
+  const { c, Lb, phase, bend, w, top, bottom, named, turn, TL, S, pectoralSpread } = bodyOf(s, k);
+  const rim = mix(c.back, '#000000', 0.22);
+  const darker = /** @type {Record<string, string>} */ ({ [c.belly]: c.lower, [c.lower]: c.flank, [c.flank]: c.upper, [c.upper]: c.back, [c.back]: rim });
+  for (let x = 0; x <= Lb; x += step) {
+    const up = top(x);
+    const down = bottom(x);
+    const mid = (up - down) / 2;
+    const hd = (up + down) / 2;
+    const hw = w(x);
+    const u = x / Lb;
+    // Half a pixel apart is enough: only the nearest point of each pixel shows.
+    for (let z = -hw; z <= hw; z += step) {
+      for (let h = -hd; h <= hd; h += step) {
+        if ((z / hw) ** 2 + (h / hd) ** 2 > 1) continue;
+        // As the side view shades it: 0 on the back, 1 at the belly.
+        const v = 1 - (h + hd) / (2 * hd);
+        let pc = v < 0.32 ? c.back : v < 0.5 ? c.upper : v < 0.66 ? c.flank : v < 0.8 ? c.lower : c.belly;
+        for (const p of s.pattern ?? []) {
+          if (u < (p.from ?? s.gill + 0.02) || u > (p.to ?? 0.96) || v < (p.v0 ?? 0.12) || v > (p.v1 ?? 0.84)) continue;
+          const px = Math.round(x);
+          const py = Math.round(h * 2);
+          let on = false;
+          switch (p.kind) {
+            case 'bars': {
+              const from = p.from ?? s.gill + 0.02;
+              const at = ((u - from) / ((p.to ?? 0.96) - from)) * (p.n ?? 6);
+              on = at - Math.floor(at) < 0.45;
+              break;
+            }
+            case 'stripe':
+              on = true;
+              break;
+            case 'scales':
+              on = false;
+              break;
+            case 'scutes':
+              on = px % 3 === 0;
+              break;
+            case 'blotches':
+              on = hash(Math.floor(px / 3), Math.floor((py + z) / 3)) < (p.n ?? 30) / 100;
+              break;
+            default:
+              on = hash(px, Math.round(py + z)) < (p.n ?? 15) / 100;
+          }
+          if (on) pc = named(p.colour, darker[pc] ?? rim);
+        }
+        emit(x, z + bend(x), mid + h, pc);
+      }
+    }
+  }
+  // The eyes and barbels, hidden behind the body unless the head is the widest part.
+  const ex = (s.eye?.at ?? 0.1) * Lb;
+  for (const sd of [1, -1]) emit(ex, sd * w(ex) * 0.95 + bend(ex), top(ex) - (top(ex) + bottom(ex)) * (s.eye?.v ?? 0.38), '#141414');
+  if (s.barbels) {
+    const L = s.barbels.len * 0.8;
+    const bc = mix(c.belly, c.back, 0.45);
+    for (const sd of [1, -1]) for (let r = 0; r <= L; r += step / 2) emit(0.03 * Lb + r * 0.6, sd * (w(0.03 * Lb) + r * 0.8), -bottom(0.03 * Lb) * 0.5 - r * 0.3, bc);
+  }
+  // The fins lying out to the sides: the pectorals paddling, the pelvics under them.
+  const flat = (/** @type {{ at: number, len: number, colour?: string }} */ f, /** @type {number} */ len, /** @type {number} */ low, /** @type {number} */ paddle) => {
+    const x0 = f.at * Lb;
+    const L = len * Lb * pectoralSpread;
+    for (const sd of [1, -1]) for (let r = 0; r <= L; r += step / 2) for (let t = -0.5; t <= 0.5; t += 0.25) emit(x0 + 1, sd * (w(x0) * 0.8 + r) + bend(x0), -bottom(x0) * low + t - r * paddle, named(f.colour, c.fin));
+  };
+  if (s.pectoral) flat(s.pectoral, Math.max(s.pectoral.len, 0.08), 0.3, 0.2 * Math.sin(phase * 2));
+  if (s.pelvic) flat(s.pelvic, s.pelvic.len * 0.7, 0.85, 0.35);
+  // The fins on the back and the belly, edge on.
+  for (const [fins, sign] of /** @type {const} */ ([[s.dorsal ?? [], 1], [s.anal ?? [], -1]])) {
+    for (const f of fins) {
+      if (f.shape === 'adipose') continue;
+      for (let x = f.from * Lb; x <= f.to * Lb; x += step) {
+        const t = (x / Lb - f.from) / (f.to - f.from);
+        const fh = finHeight(f.shape, t, Math.round(x)) * f.h * Lb;
+        const base = sign > 0 ? top(x) : -bottom(x);
+        for (let h = 0; h <= fh; h += step / 2) emit(x, bend(x), base + sign * h, named(f.colour, c.fin));
+      }
+    }
+  }
+  // The tail, face on, swinging: the lower lobe in its own colour where it has one.
+  const root = bend(Lb);
+  const mid = (top(Lb) - bottom(Lb)) / 2;
+  for (let u = 0; u <= TL; u += step / 2) {
+    const t = u / TL;
+    const reach = s.tail === 'point' || s.tail === 'whip' ? ((top(Lb) + bottom(Lb)) / 2) * (1 - t) + 0.3 : 0.06 * Lb + (S - 0.06 * Lb) * t ** 0.8;
+    const notch = s.tail === 'fork' || s.tail === 'lunate' ? (t > 0.5 ? (t - 0.5) * S * 0.9 : -1) : -1;
+    for (let v = -reach; v <= reach; v += step / 2) {
+      if (Math.abs(v) < notch) continue;
+      emit(Lb + u * Math.cos(turn), root + u * Math.sin(turn), mid + v, v < 0 && s.tailColour && t > 0.4 ? named(s.tailColour, c.fin) : c.fin);
+    }
+  }
+}
+
+/**
+ * One frame of a fish seen from behind, as if following it: the nearest
+ * point shows. The centre line at the tail's root is the grid's middle row.
+ * Not for a ray (`disc`). Uncropped: crop a set together.
+ * @param {NonNullable<ReturnType<typeof shapeOf>>} s
+ * @param {number} k  The frame.
+ */
+export function behindGrid(s, k) {
+  const R = Math.ceil(s.len) + 2;
+  const N = 2 * R + 1;
+  /** @type {string[][]} */
+  const g = Array.from({ length: N }, () => Array(N).fill(''));
+  const near = Array.from({ length: N }, () => Array(N).fill(-Infinity));
+  behindModel(s, k, 0.5, (x, z, h, colour) => {
+    const X = Math.floor(z + 0.5) + R;
+    const Y = Math.floor(-h + 0.5) + R;
+    if (X < 0 || X >= N || Y < 0 || Y >= N || x < near[Y][X]) return;
+    near[Y][X] = x;
+    g[Y][X] = colour;
+  });
+  return g;
+}
+
+/** Each fish's views from above and behind, drawn once and kept. */
+const viewCache = new Map();
+
+/**
+ * A species' frames from above heading `dir`, and from behind, each set
+ * cropped alike; or null for a fish with no shape, or a ray.
+ * @param {string} species
+ * @param {number} dir  0 to DIRECTIONS - 1; 8 heads left.
+ */
+export function aboveFrames(species, dir) {
+  const key = `above:${species}:${dir}`;
+  if (!viewCache.has(key)) {
+    const s = shapeOf(species);
+    viewCache.set(key, s && !s.disc ? crop(Array.from({ length: SWIM_FRAMES }, (_, k) => aboveGrid(s, k, dir))) : null);
+  }
+  return /** @type {string[][][] | null} */ (viewCache.get(key));
+}
+
+/** @param {string} species */
+export function behindFrames(species) {
+  const key = `behind:${species}`;
+  if (!viewCache.has(key)) {
+    const s = shapeOf(species);
+    viewCache.set(key, s && !s.disc ? crop(Array.from({ length: SWIM_FRAMES }, (_, k) => behindGrid(s, k))) : null);
+  }
+  return /** @type {string[][][] | null} */ (viewCache.get(key));
 }
 
 // ---------- A ray ----------

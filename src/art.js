@@ -29,7 +29,7 @@ import { SWAMP_UNDER, swampUnderStill } from './scene/swamp-under.js';
 import { BOBBER, BOBBER_DIPPED, BOBBER_FAR, PALETTE, SPLASH, WAVES, bobberKeys, paintGrid } from './scene/sprites.js';
 import { ICONS, KEYS as ICON_KEYS, OWN_KEYS, paintIcon } from './scene/icons.js';
 import { TRIALS } from './art-trials.js';
-import { SWIM_FRAMES, fishFrames, paint } from './scene/fish-art.js';
+import { DIRECTIONS, SWIM_FRAMES, aboveFrames, aboveGrid, behindFrames, behindGrid, crop, fishFrames, paint, shapeOf } from './scene/fish-art.js';
 import { content } from './generated/content.js';
 import { t } from './strings.js';
 import { createRng, deriveSeed, mulberry32 } from './rng.js';
@@ -404,8 +404,64 @@ section(
       if (!f) continue;
       spriteCard(below, `below-${id}`, paint(f.near[0]), PALETTE.waterNear);
     }
+    swim.append(el('h3', {}, ['From above and from behind (D230), heading left, on the dive\'s water']));
+    const views = el('div', { class: 'row' });
+    swim.append(views);
+    viewsCard(views, ['roach', 'northern-pike', 'perch', 'wels-catfish', 'mainland-eel', 'sterlet']);
+    const above = el('div', { class: 'row sprites' });
+    swim.append(above);
+    // One frame each, as the sprite export has it: all eight would keep the sheet waiting.
+    for (const [i, id] of ids.entries()) {
+      const s = shapeOf(id);
+      if (!s || s.disc) continue;
+      spriteCard(above, `above-${id}`, paint(crop([aboveGrid(s, 0, 8)])[0]), DEEP_BANDS[2]);
+      spriteCard(above, `behind-${id}`, paint(crop([behindGrid(s, 0)])[0]), DEEP_BANDS[2]);
+      if (i % 4 === 3) await new Promise((r) => setTimeout(r));
+    }
   },
 );
+
+/**
+ * Live: each fish seen from above, turning through every direction as it
+ * swims, beside its view from behind beating its tail. A plain 2D canvas.
+ * @param {HTMLElement} parent
+ * @param {string[]} species
+ */
+function viewsCard(parent, species) {
+  const fish = species.filter((id) => content.fish[id] && behindFrames(id));
+  const CELL = 72;
+  const W = CELL * 2;
+  const H = CELL * fish.length;
+  const zoom = Math.max(2, Math.min(3, Math.floor((document.documentElement.clientWidth - 40) / W)));
+  const canvas = /** @type {HTMLCanvasElement} */ (el('canvas', { style: `width:${W * zoom}px;height:${H * zoom}px` }));
+  canvas.width = W;
+  canvas.height = H;
+  parent.append(el('figure', { class: 'tank' }, [canvas, el('figcaption', {}, [`${fish.map((id) => t(`fish.${id}.name`)).join(', ')}: from above, turning through all ${DIRECTIONS} directions; from behind`])]));
+  const ctx = /** @type {CanvasRenderingContext2D} */ (canvas.getContext('2d'));
+  // Each direction drawn when it first comes round, so the card shows at once.
+  const looks = fish.map((id) => ({
+    /** @type {HTMLCanvasElement[][]} */
+    above: [],
+    behind: /** @type {string[][][]} */ (behindFrames(id)).map((g) => paint(g)),
+    id,
+  }));
+  /** @param {number} now */
+  function draw(now) {
+    ctx.fillStyle = DEEP_BANDS[2];
+    ctx.fillRect(0, 0, W, H);
+    const frame = Math.floor(now / 125) % SWIM_FRAMES;
+    const dir = Math.floor(now / 700) % DIRECTIONS;
+    looks.forEach((l, i) => {
+      l.above[dir] ??= /** @type {string[][][]} */ (aboveFrames(l.id, dir)).map((g) => paint(g));
+      const a = l.above[dir][frame];
+      const b = l.behind[frame];
+      ctx.drawImage(a, Math.round(CELL / 2 - a.width / 2), Math.round(i * CELL + CELL / 2 - a.height / 2));
+      ctx.drawImage(b, Math.round(CELL * 1.5 - b.width / 2), Math.round(i * CELL + CELL / 2 - b.height / 2));
+    });
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+}
 
 // ---------- A trial: a whole scene painted from a photo ----------
 

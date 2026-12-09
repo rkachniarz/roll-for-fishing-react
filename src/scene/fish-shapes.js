@@ -3,6 +3,12 @@
 // its kind of body, and what this fish does differently. Its colours come from
 // its icon. Heights and places are in body lengths (0 the snout, 1 the tail's
 // root): `top` is the back over the centre line, `bottom` the belly under it.
+// `above` is the body seen from above (aboveGrid, behindGrid; D230): `width`
+// is half its width along it, in body lengths, and `pectoral` how far the
+// pectoral fins spread from above, a share of their length. It belongs to a
+// kind of body, so only the presets have it (a pike's flat bill, a catfish's
+// broad head, a bream's thin back); a fish may still give its own to
+// override, but none does. Guesses from what such fish look like from above.
 // Drawn from what each fish is known by, with the owner's photos and the
 // Commons pictures behind the icons in mind; the owner marks them up (docs/art.md).
 
@@ -27,6 +33,7 @@ export const PRESETS = {
     gill: 0.32,
     eye: { at: 0.16, v: 0.3 },
     pattern: [{ kind: 'scales' }],
+    above: { width: [[0, 0.02], [0.08, 0.07], [0.2, 0.1], [0.38, 0.11], [0.58, 0.1], [0.78, 0.07], [0.92, 0.045], [1, 0.03]], pectoral: 1 },
   },
   // Slim and silver, a small dorsal over the pelvics, a forked tail.
   minnow: {
@@ -42,6 +49,7 @@ export const PRESETS = {
     gill: 0.25,
     eye: { at: 0.11, v: 0.35 },
     pattern: [{ kind: 'scales' }],
+    above: { width: [[0, 0.015], [0.08, 0.05], [0.22, 0.078], [0.4, 0.085], [0.62, 0.07], [0.82, 0.045], [1, 0.025]], pectoral: 1 },
   },
   // Deep and flat, a short high dorsal, a long anal fin.
   bream: {
@@ -57,6 +65,7 @@ export const PRESETS = {
     gill: 0.24,
     eye: { at: 0.1, v: 0.35 },
     pattern: [{ kind: 'scales' }],
+    above: { width: [[0, 0.015], [0.1, 0.045], [0.3, 0.06], [0.55, 0.055], [0.8, 0.035], [1, 0.02]], pectoral: 1 },
   },
   // Long and low, a duck's bill, the fins far back.
   pike: {
@@ -72,6 +81,7 @@ export const PRESETS = {
     gill: 0.3,
     eye: { at: 0.15, v: 0.25 },
     wide: 0.75,
+    above: { width: [[0, 0.03], [0.05, 0.04], [0.12, 0.045], [0.24, 0.06], [0.45, 0.07], [0.7, 0.06], [0.9, 0.042], [1, 0.03]], pectoral: 0.9 },
   },
   // A spiny dorsal and a soft one, a shallow fork, bars.
   perch: {
@@ -89,6 +99,7 @@ export const PRESETS = {
     tailSpread: 0.17,
     gill: 0.3,
     eye: { at: 0.12, v: 0.3 },
+    above: { width: [[0, 0.02], [0.08, 0.06], [0.22, 0.09], [0.42, 0.095], [0.62, 0.08], [0.82, 0.05], [1, 0.03]], pectoral: 1.1 },
   },
   // A sunfish: round and flat, one long dorsal.
   sunfish: {
@@ -103,6 +114,7 @@ export const PRESETS = {
     tailSpread: 0.2,
     gill: 0.3,
     eye: { at: 0.14, v: 0.3 },
+    above: { width: [[0, 0.02], [0.1, 0.055], [0.3, 0.07], [0.55, 0.065], [0.8, 0.04], [1, 0.022]], pectoral: 1.1 },
   },
   // A cichlid: deep, one long dorsal, a rounded tail.
   cichlid: {
@@ -117,6 +129,7 @@ export const PRESETS = {
     tailSpread: 0.17,
     gill: 0.3,
     eye: { at: 0.14, v: 0.28 },
+    above: { width: [[0, 0.025], [0.1, 0.065], [0.3, 0.08], [0.55, 0.075], [0.8, 0.045], [1, 0.025]], pectoral: 1.1 },
   },
   // Trout and salmon: torpedo-shaped, a fleshy adipose fin, spots.
   trout: {
@@ -135,6 +148,7 @@ export const PRESETS = {
     gill: 0.26,
     eye: { at: 0.11, v: 0.32 },
     pattern: [{ kind: 'spots', n: 10, v0: 0.05, v1: 0.6 }],
+    above: { width: [[0, 0.02], [0.08, 0.06], [0.25, 0.085], [0.45, 0.09], [0.7, 0.07], [0.9, 0.042], [1, 0.03]], pectoral: 1 },
   },
   // Whitefish, herring, smelt: slim and silver, an adipose, a deep fork.
   whitefish: {
@@ -153,6 +167,7 @@ export const PRESETS = {
     gill: 0.24,
     eye: { at: 0.1, v: 0.35 },
     pattern: [{ kind: 'scales' }],
+    above: { width: [[0, 0.015], [0.08, 0.05], [0.25, 0.075], [0.45, 0.08], [0.7, 0.06], [0.9, 0.038], [1, 0.025]], pectoral: 1 },
   },
   // A catfish: a broad flat head, a small dorsal, a long anal fin, whiskers.
   catfish: {
@@ -170,6 +185,7 @@ export const PRESETS = {
     barbels: { n: 2, len: 9 },
     wide: 0.95,
     plain: true,
+    above: { width: [[0, 0.06], [0.05, 0.09], [0.15, 0.11], [0.3, 0.1], [0.5, 0.08], [0.75, 0.05], [1, 0.025]], pectoral: 1.2 },
   },
   // An American catfish: an adipose fin and a forked tail.
   ictalurid: {
@@ -190,6 +206,7 @@ export const PRESETS = {
     barbels: { n: 2, len: 6 },
     wide: 0.9,
     plain: true,
+    above: { width: [[0, 0.05], [0.06, 0.08], [0.18, 0.095], [0.35, 0.09], [0.6, 0.065], [0.85, 0.04], [1, 0.025]], pectoral: 1.2 },
   },
   // An eel: long, its fins one fringe round the tail.
   eel: {
@@ -207,6 +224,7 @@ export const PRESETS = {
     swim: 'eel',
     wide: 0.9,
     plain: true,
+    above: { width: [[0, 0.02], [0.08, 0.035], [0.3, 0.042], [0.7, 0.036], [1, 0.02]], pectoral: 0.8 },
   },
   // A sturgeon: a long snout, a row of bony plates, a shark's tail.
   sturgeon: {
@@ -226,6 +244,7 @@ export const PRESETS = {
     swim: 'stiff',
     wide: 0.8,
     plain: true,
+    above: { width: [[0, 0.008], [0.08, 0.045], [0.22, 0.085], [0.45, 0.09], [0.75, 0.06], [1, 0.025]], pectoral: 1.3 },
   },
   // A shark: a pointed snout, a tall triangle of a dorsal, a long top lobe.
   shark: {
@@ -246,6 +265,7 @@ export const PRESETS = {
     swim: 'stiff',
     wide: 0.8,
     plain: true,
+    above: { width: [[0, 0.03], [0.1, 0.07], [0.3, 0.1], [0.5, 0.09], [0.8, 0.05], [1, 0.025]], pectoral: 1.4 },
   },
   // A loach: slim, low, whiskered, a rounded tail.
   loach: {
@@ -263,6 +283,7 @@ export const PRESETS = {
     barbels: { n: 2, len: 2 },
     swim: 'eel',
     plain: true,
+    above: { width: [[0, 0.02], [0.12, 0.045], [0.5, 0.05], [0.85, 0.04], [1, 0.03]], pectoral: 1 },
   },
   // A sculpin or a goby: a big head, two dorsals, broad pectorals.
   sculpin: {
@@ -282,6 +303,7 @@ export const PRESETS = {
     eye: { at: 0.14, v: 0.12, size: 1 },
     wide: 1,
     plain: true,
+    above: { width: [[0, 0.06], [0.08, 0.1], [0.2, 0.12], [0.4, 0.085], [0.7, 0.045], [1, 0.025]], pectoral: 1.6 },
   },
   // A cod: three dorsals, two anals, a chin barbel.
   cod: {
@@ -304,6 +326,7 @@ export const PRESETS = {
     gill: 0.27,
     eye: { at: 0.12, v: 0.3 },
     barbels: { n: 1, len: 2 },
+    above: { width: [[0, 0.03], [0.1, 0.075], [0.3, 0.095], [0.55, 0.08], [0.8, 0.05], [1, 0.025]], pectoral: 1.1 },
   },
   // A characin: torpedo-shaped, an adipose fin, a forked tail (the dorado, the tigerfish).
   characin: {
@@ -322,6 +345,7 @@ export const PRESETS = {
     gill: 0.27,
     eye: { at: 0.12, v: 0.32 },
     pattern: [{ kind: 'scales' }],
+    above: { width: [[0, 0.02], [0.1, 0.055], [0.3, 0.075], [0.55, 0.07], [0.8, 0.042], [1, 0.024]], pectoral: 1 },
   },
   // A snakehead, a bowfin: a long cylinder, a dorsal down the whole back.
   snakehead: {
@@ -338,6 +362,7 @@ export const PRESETS = {
     eye: { at: 0.08, v: 0.25, size: 1 },
     pattern: [{ kind: 'blotches', n: 30 }],
     wide: 0.9,
+    above: { width: [[0, 0.04], [0.08, 0.065], [0.2, 0.075], [0.5, 0.075], [0.8, 0.055], [1, 0.03]], pectoral: 1 },
   },
 };
 
