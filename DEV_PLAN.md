@@ -120,6 +120,32 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
 - [ ] **8.28** The lower river, working differently (the owner, 2026-12-09, D228): how it is reached and what is
   there, still the owner's to say. Today it is noticed after 20 casts at the river, and the bottle quest sends the
   player there; both wait, out of play, while it is off.
+- [ ] **8.30** Three ways to the swamp, only one per game (the owner's ask and answers, 2026-12-09). The swamp is
+  no longer noticed by casting (no `learnAfter`; told only, as the still water in 8.29). Three events compete to show
+  it; **the first to fire wins** and closes the other two (a flag such as `swamp-way`, the others `needs: no-flag`).
+  Each is gated so the grandma, who is at the inn every day, doesn't win nearly every game: Claude picks the gates
+  and lists them in REVIEW.md.
+  - **The Onion Grandma** (a placeholder person at the inn, there every day with her onions) now and then mentions
+    "the previous madman who fished here" and to go looking for him in the swamp: `learn: spot lake swamp`.
+  - **A drunk villager** at an inn table (evenings), with chatter: "Just rolled the bastard up in a carpet!", "Oh, he
+    got it this time", and the like. Tapped, he mumbles about a generated human, named, who got beaten up for
+    cheating at dice at the horse farm (only a name in the text for now). That shows the swamp, and after the player
+    has fished there a while (casts at the swamp), `body-in-the-bog` fires, the carpet holding that same person. The
+    drunk is gone after it. **`body-in-the-bog` leaves the swamp's ordinary draw:** it is the drunk's path only.
+  - **Blackscale the Whisperer** (no item, just a rare strange bite: a still-water draw). "You feel that the fish
+    you've hooked is a big one." [Try to reel it in]: a d20 that only a **natural 20** makes, Luck no help. Made: the
+    player lands Blackscale, a new legendary fish of the swamp's, straight into the bucket; it says "YOU'LL BE
+    SORRY!" and faints. **Landing him does not show the swamp and doesn't count** as the one path: the other two can
+    still fire. Missed, or [Let go of the pole]: "Oh no you won't. I'll take you for a ride, {race}." The screen goes
+    black; the bucket's fish are lost; the player wakes at the swamp, underwater, the next morning (no `rested`).
+    An event at the swamp: "You weren't there for a while." with the one choice "Get out of the water". This counts
+    as the path (closes the other two) and sets a flag for a later rematch in the swamp (unused for now).
+    **Blackscale is the exception:** he can still come after another path has shown the swamp. Once per game.
+  - Engine words this needs, if not there: `{race}` in event text (the creator's People: Human, Dwarf, Orc; the rest
+    of 8.15 stays open), a generated name an event remembers and shows, a fish put in the bucket with no catch roll,
+    and the whole bucket lost.
+  - Later, not now: a fourth path through the dice poker minigame, where winning gets *you* rolled in a carpet.
+
 - [ ] **8.15** The peoples in play (D188): what being a dwarf, a human or an orc changes for the player beyond looks,
   and `{race}` in events (`docs/events.md`), so an event can name the player's people or branch on it. Questions for
   the owner before it starts: which differences (stats, perks, prices, how townsfolk greet them), and how big.
