@@ -29,6 +29,10 @@
     "burst": 0.2,
     "lunge": 4
   },
+  "speed": {
+    "burst": 5,
+    "cruise": 4
+  },
   "fights": "long-runner",
   "fighter": true,
   "stew": [

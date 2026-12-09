@@ -142,7 +142,7 @@ Done: 9.1–9.4, 9.7.
 
 ## Phase 11: What the real species do
 
-Done: 11.1–11.9, 11.11–11.14 (D138–D141, D146–D157).
+Done: 11.1–11.9, 11.11–11.14, 11.16 (D138–D141, D146–D157, D232; 11.16 is every fish's burst and cruise speed, 0-5).
 
 - [ ] **11.10** Folklore events: the carp leaping the dragon gate, the catfish that shakes the earth, the archerfish
   spitting insects off leaves. Writing work, so placeholders until the creative track. *The owner (2026-11-15):* to
@@ -293,6 +293,8 @@ Not scheduled, and with less behind them than the above.
 Loose ends, limits and things never seen working, found along the way (D182). Not tasks yet; each wants a word from
 the owner or a place in a phase.
 
+- **Fish speeds (11.16, D232):** nothing reads `speed` yet; the minigames and the underwater view still move fish
+  by `swim` (D147), Claude's pixel numbers. Whether `swim.cruise` should come from `speed.cruise` is open.
 - **Minigames (14.1):** a fish-swim run won has been played only in node (`test/minigames.test.js`); the browser
   check loses one on purpose. **fish-bombs (14.3)** has been seen only in headless Chromium (`tools/verify.mjs`):
   never in a real browser or on a real phone, so how it feels, whether the fish are big enough to tap, whether the

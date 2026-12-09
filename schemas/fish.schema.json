@@ -68,6 +68,16 @@
       "required": ["cruise", "rest", "burst", "lunge"],
       "additionalProperties": false
     },
+    "speed": {
+      "description": "How fast the real fish swims (D232), for the minigames and the underwater view: `burst`, its top speed in a strike or dash, and `cruise`, its everyday swimming, each 0-5 (0 never moves, 1 barely, 5 the fastest: a salmon's leap, a tigerfish's run). An adult of the game's size, in metres a second, not body lengths; the steps and each fish's sources are in docs/sources.md.",
+      "type": "object",
+      "properties": {
+        "burst": { "type": "integer", "minimum": 0, "maximum": 5 },
+        "cruise": { "type": "integer", "minimum": 0, "maximum": 5 }
+      },
+      "required": ["burst", "cruise"],
+      "additionalProperties": false
+    },
     "lengthWeight": {
       "description": "Its weight from its length (D146): W = a × L^b, grams and centimetres of total length, from FishBase. `from`: the species the numbers are for, when a relative's were borrowed or for the record.",
       "type": "object",
@@ -132,7 +142,7 @@
     "icon": { "$ref": "common.schema.json#/definitions/icon" },
     "retired": { "$ref": "common.schema.json#/definitions/retired" }
   },
-  "required": ["id", "name", "size", "difficulty", "rarity"],
+  "required": ["id", "name", "size", "difficulty", "rarity", "speed"],
   "additionalProperties": false,
   "definitions": {
     "ids": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "common.schema.json#/definitions/id" } }

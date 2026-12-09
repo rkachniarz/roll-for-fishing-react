@@ -33,6 +33,10 @@
     "burst": 0.45,
     "lunge": 5
   },
+  "speed": {
+    "burst": 3,
+    "cruise": 3
+  },
   "fights": "head-shaker",
   "stew": [
     {

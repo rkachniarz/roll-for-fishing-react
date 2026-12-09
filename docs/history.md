@@ -1346,3 +1346,11 @@ and D219 (the last with all of the phase stood in on the engine before it); what
   the Fighters reach level 7 by then. **Perks that do nothing in the sim:** Aquarium, Conservationist and Sushi
   Enjoyer (held by 10–23 of 50 games each) and Ambidextrous Angling, so the sim's levels run a little behind a player
   who takes something that works. Not in it, as before: quests, the stew, the alchemist, other spots, releasing fish.
+
+## Fish speeds (2026-12-10)
+
+- **11.16** Every fish's speed from the real fish (D232): `speed: { burst, cruise }`, whole steps 0-5, in all 124
+  fish files and required by `schemas/fish.schema.json`; the minigame kit's fish table gained both columns. Two
+  lookup agents found measured figures for about a dozen species; the rest are Claude's judgement from the fish's
+  way of life (`docs/sources.md`). Spread: burst 1-5 for 11, 37, 44, 25 and 7 fish; cruise 25, 42, 48, 8 and 1 (the great sea salmon). No engine change, no save
+  version change.

@@ -34,6 +34,10 @@ export const content = {
         "burst": 0.15,
         "lunge": 5
       },
+      "speed": {
+        "burst": 4,
+        "cruise": 2
+      },
       "fights": "jumper",
       "fighter": true,
       "stew": [
@@ -92,6 +96,10 @@ export const content = {
         "rest": 0.5,
         "burst": 0.35,
         "lunge": 3
+      },
+      "speed": {
+        "burst": 3,
+        "cruise": 2
       },
       "fights": "jumper",
       "stew": [
@@ -153,6 +161,10 @@ export const content = {
         "burst": 0.45,
         "lunge": 4
       },
+      "speed": {
+        "burst": 4,
+        "cruise": 4
+      },
       "fights": "jumper",
       "fighter": true,
       "stew": [
@@ -211,6 +223,10 @@ export const content = {
         "rest": 0.45,
         "burst": 0.15,
         "lunge": 2.5
+      },
+      "speed": {
+        "burst": 3,
+        "cruise": 3
       },
       "fights": "long-runner",
       "stew": [
@@ -275,6 +291,10 @@ export const content = {
         "burst": 0.3,
         "lunge": 4
       },
+      "speed": {
+        "burst": 4,
+        "cruise": 3
+      },
       "fights": "jumper",
       "fighter": true,
       "stew": [
@@ -336,6 +356,10 @@ export const content = {
         "rest": 0.5,
         "burst": 0.25,
         "lunge": 3
+      },
+      "speed": {
+        "burst": 2,
+        "cruise": 2
       },
       "fights": "head-shaker",
       "stew": [
@@ -401,6 +425,10 @@ export const content = {
         "burst": 0.25,
         "lunge": 3
       },
+      "speed": {
+        "burst": 2,
+        "cruise": 1
+      },
       "fights": "head-shaker",
       "stew": [
         {
@@ -453,6 +481,10 @@ export const content = {
         "burst": 0.2,
         "lunge": 5
       },
+      "speed": {
+        "burst": 4,
+        "cruise": 2
+      },
       "fights": "bottom-hugger",
       "stew": [
         {
@@ -493,6 +525,10 @@ export const content = {
         "rest": 0.05,
         "burst": 0.45,
         "lunge": 3
+      },
+      "speed": {
+        "burst": 2,
+        "cruise": 3
       },
       "fights": "jumper",
       "stew": [
@@ -553,6 +589,10 @@ export const content = {
         "rest": 0.5,
         "burst": 0.25,
         "lunge": 3
+      },
+      "speed": {
+        "burst": 2,
+        "cruise": 2
       },
       "fights": "head-shaker",
       "stew": [
@@ -620,6 +660,10 @@ export const content = {
         "lunge": 6,
         "wind": 0.8
       },
+      "speed": {
+        "burst": 3,
+        "cruise": 2
+      },
       "fights": "head-shaker",
       "stew": [
         {
@@ -675,6 +719,10 @@ export const content = {
         "rest": 0.5,
         "burst": 0.3,
         "lunge": 4
+      },
+      "speed": {
+        "burst": 4,
+        "cruise": 3
       },
       "fights": "jumper",
       "stew": [
@@ -732,6 +780,10 @@ export const content = {
         "rest": 0.45,
         "burst": 0.15,
         "lunge": 2.5
+      },
+      "speed": {
+        "burst": 2,
+        "cruise": 2
       },
       "fights": "bottom-hugger",
       "stew": [
@@ -793,6 +845,10 @@ export const content = {
         "rest": 0.5,
         "burst": 0.3,
         "lunge": 4
+      },
+      "speed": {
+        "burst": 4,
+        "cruise": 3
       },
       "fights": "jumper",
       "stew": [
@@ -857,6 +913,10 @@ export const content = {
         "burst": 0.2,
         "lunge": 4
       },
+      "speed": {
+        "burst": 5,
+        "cruise": 4
+      },
       "fights": "long-runner",
       "fighter": true,
       "stew": [
@@ -917,6 +977,10 @@ export const content = {
         "burst": 0.1,
         "lunge": 2,
         "wind": 1.5
+      },
+      "speed": {
+        "burst": 2,
+        "cruise": 1
       },
       "fights": "roller",
       "stew": [
@@ -979,6 +1043,10 @@ export const content = {
         "burst": 0.45,
         "lunge": 3
       },
+      "speed": {
+        "burst": 2,
+        "cruise": 3
+      },
       "fights": "roller",
       "stew": [
         {
@@ -1035,6 +1103,10 @@ export const content = {
         "rest": 0.7,
         "burst": 0.45,
         "lunge": 6
+      },
+      "speed": {
+        "burst": 4,
+        "cruise": 2
       },
       "fights": "head-shaker",
       "fighter": true,
@@ -1097,6 +1169,10 @@ export const content = {
         "rest": 0.65,
         "burst": 0.15,
         "lunge": 4
+      },
+      "speed": {
+        "burst": 2,
+        "cruise": 1
       },
       "fights": "bottom-hugger",
       "stew": [
@@ -1162,6 +1238,10 @@ export const content = {
         "burst": 0.25,
         "lunge": 3
       },
+      "speed": {
+        "burst": 1,
+        "cruise": 1
+      },
       "fights": "bottom-hugger",
       "stew": [
         {
@@ -1220,6 +1300,10 @@ export const content = {
         "burst": 0.45,
         "lunge": 6
       },
+      "speed": {
+        "burst": 4,
+        "cruise": 2
+      },
       "fights": "head-shaker",
       "stew": [
         {
@@ -1275,6 +1359,10 @@ export const content = {
         "rest": 0.35,
         "burst": 0.15,
         "lunge": 3
+      },
+      "speed": {
+        "burst": 3,
+        "cruise": 2
       },
       "fights": "long-runner",
       "stew": [
@@ -1336,6 +1424,10 @@ export const content = {
         "burst": 0.25,
         "lunge": 3
       },
+      "speed": {
+        "burst": 3,
+        "cruise": 3
+      },
       "fights": "jumper",
       "stew": [
         {
@@ -1391,6 +1483,10 @@ export const content = {
         "rest": 0.05,
         "burst": 0.25,
         "lunge": 3
+      },
+      "speed": {
+        "burst": 3,
+        "cruise": 3
       },
       "fights": "jumper",
       "stew": [
@@ -1452,6 +1548,10 @@ export const content = {
         "lunge": 2,
         "wind": 2
       },
+      "speed": {
+        "burst": 2,
+        "cruise": 2
+      },
       "fights": "roller",
       "stew": [
         {
@@ -1505,6 +1605,10 @@ export const content = {
         "burst": 0.15,
         "lunge": 2.5,
         "wind": 0.5
+      },
+      "speed": {
+        "burst": 2,
+        "cruise": 1
       },
       "fights": "bottom-hugger",
       "stew": [
@@ -1564,6 +1668,10 @@ export const content = {
         "rest": 0.25,
         "burst": 0.15,
         "lunge": 3
+      },
+      "speed": {
+        "burst": 3,
+        "cruise": 2
       },
       "fights": "bottom-hugger",
       "stew": [
@@ -1631,6 +1739,10 @@ export const content = {
         "rest": 0.2,
         "burst": 0.15,
         "lunge": 3
+      },
+      "speed": {
+        "burst": 3,
+        "cruise": 3
       },
       "fights": "long-runner",
       "fighter": true,
@@ -1702,6 +1814,10 @@ export const content = {
         "burst": 0.25,
         "lunge": 3
       },
+      "speed": {
+        "burst": 2,
+        "cruise": 2
+      },
       "fights": "bottom-hugger",
       "stew": [
         {
@@ -1760,6 +1876,10 @@ export const content = {
         "burst": 0.45,
         "lunge": 3
       },
+      "speed": {
+        "burst": 3,
+        "cruise": 3
+      },
       "fights": "jumper",
       "stew": [
         {
@@ -1812,6 +1932,10 @@ export const content = {
         "rest": 0.6,
         "burst": 0.15,
         "lunge": 2.5
+      },
+      "speed": {
+        "burst": 1,
+        "cruise": 1
       },
       "fights": "bottom-hugger",
       "stew": [
@@ -1869,6 +1993,10 @@ export const content = {
         "burst": 0.25,
         "lunge": 3
       },
+      "speed": {
+        "burst": 2,
+        "cruise": 1
+      },
       "fights": "bottom-hugger",
       "stew": [
         {
@@ -1925,6 +2053,10 @@ export const content = {
         "lunge": 2,
         "wind": 3
       },
+      "speed": {
+        "burst": 2,
+        "cruise": 2
+      },
       "fights": "roller",
       "stew": [
         {
@@ -1974,6 +2106,10 @@ export const content = {
         "rest": 0.5,
         "burst": 0.35,
         "lunge": 3
+      },
+      "speed": {
+        "burst": 2,
+        "cruise": 2
       },
       "fights": "head-shaker",
       "stew": [
@@ -2037,6 +2173,10 @@ export const content = {
         "burst": 0.15,
         "lunge": 3
       },
+      "speed": {
+        "burst": 3,
+        "cruise": 3
+      },
       "fights": "long-runner",
       "stew": [
         {
@@ -2089,6 +2229,10 @@ export const content = {
         "rest": 0.3,
         "burst": 0.45,
         "lunge": 3
+      },
+      "speed": {
+        "burst": 2,
+        "cruise": 2
       },
       "fights": "jumper",
       "stew": [
@@ -2146,6 +2290,10 @@ export const content = {
         "burst": 0.25,
         "lunge": 3
       },
+      "speed": {
+        "burst": 2,
+        "cruise": 1
+      },
       "fights": "bottom-hugger",
       "stew": [
         {
@@ -2199,6 +2347,10 @@ export const content = {
         "rest": 0.35,
         "burst": 0.3,
         "lunge": 4
+      },
+      "speed": {
+        "burst": 4,
+        "cruise": 3
       },
       "fights": "long-runner",
       "stew": [
@@ -2258,6 +2410,10 @@ export const content = {
         "burst": 0.3,
         "lunge": 4
       },
+      "speed": {
+        "burst": 3,
+        "cruise": 3
+      },
       "fights": "jumper",
       "stew": [
         {
@@ -2313,6 +2469,10 @@ export const content = {
         "rest": 0.25,
         "burst": 0.05,
         "lunge": 3
+      },
+      "speed": {
+        "burst": 3,
+        "cruise": 3
       },
       "fights": "long-runner",
       "fighter": true,
@@ -2370,6 +2530,10 @@ export const content = {
         "rest": 0.55,
         "burst": 0.15,
         "lunge": 2.5
+      },
+      "speed": {
+        "burst": 2,
+        "cruise": 1
       },
       "fights": "bottom-hugger",
       "fighter": true,
@@ -2430,6 +2594,10 @@ export const content = {
         "rest": 0.5,
         "burst": 0.25,
         "lunge": 3
+      },
+      "speed": {
+        "burst": 2,
+        "cruise": 2
       },
       "fights": "long-runner",
       "stew": [
@@ -2493,6 +2661,10 @@ export const content = {
         "burst": 0.35,
         "lunge": 4
       },
+      "speed": {
+        "burst": 5,
+        "cruise": 4
+      },
       "fights": "jumper",
       "fighter": true,
       "stew": [
@@ -2552,6 +2724,10 @@ export const content = {
         "rest": 0.1,
         "burst": 0.25,
         "lunge": 3
+      },
+      "speed": {
+        "burst": 4,
+        "cruise": 4
       },
       "fights": "long-runner",
       "fighter": true,
@@ -2617,6 +2793,10 @@ export const content = {
         "burst": 0.45,
         "lunge": 3
       },
+      "speed": {
+        "burst": 2,
+        "cruise": 3
+      },
       "fights": "jumper",
       "stew": [
         {
@@ -2668,6 +2848,10 @@ export const content = {
         "rest": 0.1,
         "burst": 0.4,
         "lunge": 5
+      },
+      "speed": {
+        "burst": 5,
+        "cruise": 4
       },
       "fights": "head-shaker",
       "fighter": true,
@@ -2725,6 +2909,10 @@ export const content = {
         "burst": 0.25,
         "lunge": 3
       },
+      "speed": {
+        "burst": 1,
+        "cruise": 1
+      },
       "fights": "bottom-hugger",
       "stew": [
         {
@@ -2779,6 +2967,10 @@ export const content = {
         "rest": 0.55,
         "burst": 0.15,
         "lunge": 4
+      },
+      "speed": {
+        "burst": 3,
+        "cruise": 2
       },
       "fights": "bottom-hugger",
       "stew": [
@@ -2835,6 +3027,10 @@ export const content = {
         "rest": 0.1,
         "burst": 0.15,
         "lunge": 3
+      },
+      "speed": {
+        "burst": 4,
+        "cruise": 3
       },
       "fights": "long-runner",
       "fighter": true,
@@ -2898,6 +3094,10 @@ export const content = {
         "burst": 0.45,
         "lunge": 3
       },
+      "speed": {
+        "burst": 3,
+        "cruise": 3
+      },
       "fights": "jumper",
       "stew": [
         {
@@ -2956,6 +3156,10 @@ export const content = {
         "burst": 0.3,
         "lunge": 4
       },
+      "speed": {
+        "burst": 3,
+        "cruise": 3
+      },
       "fights": "jumper",
       "stew": [
         {
@@ -3013,6 +3217,10 @@ export const content = {
         "rest": 0.1,
         "burst": 0.25,
         "lunge": 4
+      },
+      "speed": {
+        "burst": 5,
+        "cruise": 5
       },
       "fights": "jumper",
       "fighter": true,
@@ -3073,6 +3281,10 @@ export const content = {
         "burst": 0.15,
         "lunge": 2.5
       },
+      "speed": {
+        "burst": 2,
+        "cruise": 2
+      },
       "fights": "bottom-hugger",
       "stew": [
         {
@@ -3125,6 +3337,10 @@ export const content = {
         "burst": 0.15,
         "lunge": 2.5,
         "wind": 0.5
+      },
+      "speed": {
+        "burst": 1,
+        "cruise": 1
       },
       "fights": "bottom-hugger",
       "stew": [
@@ -3185,6 +3401,10 @@ export const content = {
         "burst": 0.3,
         "lunge": 5
       },
+      "speed": {
+        "burst": 4,
+        "cruise": 3
+      },
       "fights": "head-shaker",
       "fighter": true,
       "stew": [
@@ -3244,6 +3464,10 @@ export const content = {
         "rest": 0.6,
         "burst": 0.25,
         "lunge": 3
+      },
+      "speed": {
+        "burst": 1,
+        "cruise": 1
       },
       "fights": "roller",
       "stew": [
@@ -3308,6 +3532,10 @@ export const content = {
         "burst": 0.15,
         "lunge": 3
       },
+      "speed": {
+        "burst": 3,
+        "cruise": 3
+      },
       "fights": "jumper",
       "stew": [
         {
@@ -3365,6 +3593,10 @@ export const content = {
         "rest": 0.35,
         "burst": 0.3,
         "lunge": 4
+      },
+      "speed": {
+        "burst": 4,
+        "cruise": 4
       },
       "fights": "jumper",
       "stew": [
@@ -3426,6 +3658,10 @@ export const content = {
         "rest": 0.25,
         "burst": 0.05,
         "lunge": 3
+      },
+      "speed": {
+        "burst": 3,
+        "cruise": 3
       },
       "fights": "long-runner",
       "fighter": true,
@@ -3489,6 +3725,10 @@ export const content = {
         "burst": 0.2,
         "lunge": 3
       },
+      "speed": {
+        "burst": 4,
+        "cruise": 3
+      },
       "fights": "long-runner",
       "stew": [
         {
@@ -3546,6 +3786,10 @@ export const content = {
         "burst": 0.15,
         "lunge": 3
       },
+      "speed": {
+        "burst": 3,
+        "cruise": 3
+      },
       "fights": "long-runner",
       "stew": [
         {
@@ -3602,6 +3846,10 @@ export const content = {
         "rest": 0.1,
         "burst": 0.25,
         "lunge": 4
+      },
+      "speed": {
+        "burst": 5,
+        "cruise": 4
       },
       "fights": "jumper",
       "fighter": true,
@@ -3662,6 +3910,10 @@ export const content = {
         "rest": 0.5,
         "burst": 0.45,
         "lunge": 6
+      },
+      "speed": {
+        "burst": 3,
+        "cruise": 2
       },
       "fights": "jumper",
       "fighter": true,
@@ -3724,6 +3976,10 @@ export const content = {
         "burst": 0.3,
         "lunge": 4
       },
+      "speed": {
+        "burst": 4,
+        "cruise": 3
+      },
       "fights": "jumper",
       "stew": [
         {
@@ -3782,6 +4038,10 @@ export const content = {
         "burst": 0.15,
         "lunge": 2.5
       },
+      "speed": {
+        "burst": 1,
+        "cruise": 1
+      },
       "fights": "bottom-hugger",
       "stew": [
         {
@@ -3838,6 +4098,10 @@ export const content = {
         "burst": 0.3,
         "lunge": 3
       },
+      "speed": {
+        "burst": 1,
+        "cruise": 1
+      },
       "fights": "bottom-hugger",
       "stew": [
         {
@@ -3892,6 +4156,10 @@ export const content = {
         "burst": 0.1,
         "lunge": 2,
         "wind": 3
+      },
+      "speed": {
+        "burst": 2,
+        "cruise": 3
       },
       "fights": "roller",
       "stew": [
@@ -3958,6 +4226,10 @@ export const content = {
         "burst": 0.25,
         "lunge": 3
       },
+      "speed": {
+        "burst": 1,
+        "cruise": 1
+      },
       "fights": "bottom-hugger",
       "stew": [
         {
@@ -4016,6 +4288,10 @@ export const content = {
         "burst": 0.15,
         "lunge": 3
       },
+      "speed": {
+        "burst": 3,
+        "cruise": 3
+      },
       "fights": "long-runner",
       "stew": [
         {
@@ -4068,6 +4344,10 @@ export const content = {
         "rest": 0.55,
         "burst": 0.45,
         "lunge": 6
+      },
+      "speed": {
+        "burst": 4,
+        "cruise": 2
       },
       "fights": "bottom-hugger",
       "fighter": true,
@@ -4128,6 +4408,10 @@ export const content = {
         "lunge": 2,
         "wind": 2
       },
+      "speed": {
+        "burst": 2,
+        "cruise": 1
+      },
       "fights": "roller",
       "stew": [
         {
@@ -4184,6 +4468,10 @@ export const content = {
         "burst": 0.45,
         "lunge": 3
       },
+      "speed": {
+        "burst": 2,
+        "cruise": 2
+      },
       "fights": "jumper",
       "stew": [
         {
@@ -4235,6 +4523,10 @@ export const content = {
         "rest": 0.45,
         "burst": 0.4,
         "lunge": 4
+      },
+      "speed": {
+        "burst": 2,
+        "cruise": 1
       },
       "fights": "jumper",
       "stew": [
@@ -4297,6 +4589,10 @@ export const content = {
         "burst": 0.45,
         "lunge": 7
       },
+      "speed": {
+        "burst": 4,
+        "cruise": 2
+      },
       "fights": "head-shaker",
       "fighter": true,
       "stew": [
@@ -4357,6 +4653,10 @@ export const content = {
         "rest": 0.35,
         "burst": 0.3,
         "lunge": 4
+      },
+      "speed": {
+        "burst": 3,
+        "cruise": 3
       },
       "fights": "long-runner",
       "stew": [
@@ -4419,6 +4719,10 @@ export const content = {
         "rest": 0.75,
         "burst": 0.45,
         "lunge": 7
+      },
+      "speed": {
+        "burst": 4,
+        "cruise": 2
       },
       "fights": "head-shaker",
       "fighter": true,
@@ -4483,6 +4787,10 @@ export const content = {
         "lunge": 6,
         "wind": 0.8
       },
+      "speed": {
+        "burst": 3,
+        "cruise": 2
+      },
       "fights": "head-shaker",
       "stew": [
         {
@@ -4539,6 +4847,10 @@ export const content = {
         "rest": 0.1,
         "burst": 0.15,
         "lunge": 3
+      },
+      "speed": {
+        "burst": 3,
+        "cruise": 3
       },
       "fights": "long-runner",
       "stew": [
@@ -4607,6 +4919,10 @@ export const content = {
         "lunge": 2,
         "wind": 1.5
       },
+      "speed": {
+        "burst": 2,
+        "cruise": 1
+      },
       "fights": "roller",
       "stew": [
         {
@@ -4660,6 +4976,10 @@ export const content = {
         "rest": 0.5,
         "burst": 0.25,
         "lunge": 3
+      },
+      "speed": {
+        "burst": 2,
+        "cruise": 2
       },
       "fights": "head-shaker",
       "stew": [
@@ -4716,6 +5036,10 @@ export const content = {
         "rest": 0.1,
         "burst": 0.15,
         "lunge": 3
+      },
+      "speed": {
+        "burst": 3,
+        "cruise": 3
       },
       "fights": "long-runner",
       "stew": [
@@ -4779,6 +5103,10 @@ export const content = {
         "burst": 0.45,
         "lunge": 7
       },
+      "speed": {
+        "burst": 5,
+        "cruise": 3
+      },
       "fights": "jumper",
       "fighter": true,
       "stew": [
@@ -4832,6 +5160,10 @@ export const content = {
         "rest": 0.4,
         "burst": 0.45,
         "lunge": 6
+      },
+      "speed": {
+        "burst": 4,
+        "cruise": 3
       },
       "fights": "head-shaker",
       "fighter": true,
@@ -4895,6 +5227,10 @@ export const content = {
         "burst": 0.35,
         "lunge": 3
       },
+      "speed": {
+        "burst": 3,
+        "cruise": 2
+      },
       "fights": "head-shaker",
       "stew": [
         {
@@ -4949,6 +5285,10 @@ export const content = {
         "rest": 0.1,
         "burst": 0.15,
         "lunge": 3
+      },
+      "speed": {
+        "burst": 2,
+        "cruise": 2
       },
       "fights": "roller",
       "stew": [
@@ -5012,6 +5352,10 @@ export const content = {
         "burst": 0.25,
         "lunge": 3
       },
+      "speed": {
+        "burst": 2,
+        "cruise": 1
+      },
       "fights": "head-shaker",
       "stew": [
         {
@@ -5068,6 +5412,10 @@ export const content = {
         "rest": 0.5,
         "burst": 0.35,
         "lunge": 4
+      },
+      "speed": {
+        "burst": 4,
+        "cruise": 3
       },
       "fights": "jumper",
       "stew": [
@@ -5132,6 +5480,10 @@ export const content = {
         "burst": 0.45,
         "lunge": 5
       },
+      "speed": {
+        "burst": 3,
+        "cruise": 3
+      },
       "fights": "head-shaker",
       "stew": [
         {
@@ -5189,6 +5541,10 @@ export const content = {
         "rest": 0.45,
         "burst": 0.15,
         "lunge": 2.5
+      },
+      "speed": {
+        "burst": 3,
+        "cruise": 2
       },
       "fights": "long-runner",
       "stew": [
@@ -5250,6 +5606,10 @@ export const content = {
         "burst": 0.25,
         "lunge": 3
       },
+      "speed": {
+        "burst": 3,
+        "cruise": 3
+      },
       "fights": "jumper",
       "stew": [
         {
@@ -5307,6 +5667,10 @@ export const content = {
         "rest": 0.5,
         "burst": 0.25,
         "lunge": 3
+      },
+      "speed": {
+        "burst": 2,
+        "cruise": 2
       },
       "fights": "head-shaker",
       "stew": [
@@ -5369,6 +5733,10 @@ export const content = {
         "burst": 0.3,
         "lunge": 3
       },
+      "speed": {
+        "burst": 2,
+        "cruise": 3
+      },
       "fights": "jumper",
       "stew": [
         {
@@ -5430,6 +5798,10 @@ export const content = {
         "burst": 0.15,
         "lunge": 2.5
       },
+      "speed": {
+        "burst": 2,
+        "cruise": 2
+      },
       "fights": "bottom-hugger",
       "stew": [
         {
@@ -5489,6 +5861,10 @@ export const content = {
         "burst": 0.45,
         "lunge": 6
       },
+      "speed": {
+        "burst": 3,
+        "cruise": 3
+      },
       "fights": "head-shaker",
       "stew": [
         {
@@ -5547,6 +5923,10 @@ export const content = {
         "lunge": 2,
         "wind": 3
       },
+      "speed": {
+        "burst": 2,
+        "cruise": 2
+      },
       "fights": "roller",
       "stew": [
         {
@@ -5603,6 +5983,10 @@ export const content = {
         "burst": 0.2,
         "lunge": 2.5
       },
+      "speed": {
+        "burst": 2,
+        "cruise": 2
+      },
       "fights": "bottom-hugger",
       "stew": [
         {
@@ -5651,6 +6035,10 @@ export const content = {
         "rest": 0.1,
         "burst": 0.25,
         "lunge": 5
+      },
+      "speed": {
+        "burst": 3,
+        "cruise": 2
       },
       "fights": "jumper",
       "stew": [
@@ -5712,6 +6100,10 @@ export const content = {
         "burst": 0.15,
         "lunge": 3
       },
+      "speed": {
+        "burst": 3,
+        "cruise": 2
+      },
       "fights": "bottom-hugger",
       "stew": [
         {
@@ -5770,6 +6162,10 @@ export const content = {
         "burst": 0.25,
         "lunge": 3
       },
+      "speed": {
+        "burst": 4,
+        "cruise": 3
+      },
       "fights": "jumper",
       "fighter": true,
       "stew": [
@@ -5827,6 +6223,10 @@ export const content = {
         "rest": 0.5,
         "burst": 0.35,
         "lunge": 4
+      },
+      "speed": {
+        "burst": 3,
+        "cruise": 2
       },
       "fights": "jumper",
       "fighter": true,
@@ -5887,6 +6287,10 @@ export const content = {
         "burst": 0.45,
         "lunge": 3
       },
+      "speed": {
+        "burst": 3,
+        "cruise": 3
+      },
       "fights": "jumper",
       "stew": [
         {
@@ -5946,6 +6350,10 @@ export const content = {
         "lunge": 2,
         "wind": 1.5
       },
+      "speed": {
+        "burst": 1,
+        "cruise": 1
+      },
       "fights": "roller",
       "stew": [
         {
@@ -5998,6 +6406,10 @@ export const content = {
         "rest": 0.5,
         "burst": 0.3,
         "lunge": 4
+      },
+      "speed": {
+        "burst": 4,
+        "cruise": 3
       },
       "fights": "jumper",
       "stew": [
@@ -6058,6 +6470,10 @@ export const content = {
         "rest": 0.2,
         "burst": 0.05,
         "lunge": 3
+      },
+      "speed": {
+        "burst": 2,
+        "cruise": 3
       },
       "fights": "long-runner",
       "stew": [
@@ -6123,6 +6539,10 @@ export const content = {
         "lunge": 2.5,
         "wind": 1
       },
+      "speed": {
+        "burst": 1,
+        "cruise": 1
+      },
       "fights": "bottom-hugger",
       "stew": [
         {
@@ -6178,6 +6598,10 @@ export const content = {
         "rest": 0.1,
         "burst": 0.15,
         "lunge": 3
+      },
+      "speed": {
+        "burst": 3,
+        "cruise": 3
       },
       "fights": "roller",
       "stew": [
@@ -6246,6 +6670,10 @@ export const content = {
         "burst": 0.15,
         "lunge": 2.5
       },
+      "speed": {
+        "burst": 3,
+        "cruise": 2
+      },
       "fights": "long-runner",
       "stew": [
         {
@@ -6307,6 +6735,10 @@ export const content = {
         "rest": 0.5,
         "burst": 0.35,
         "lunge": 4
+      },
+      "speed": {
+        "burst": 4,
+        "cruise": 3
       },
       "fights": "head-shaker",
       "stew": [
@@ -6371,6 +6803,10 @@ export const content = {
         "burst": 0.15,
         "lunge": 3
       },
+      "speed": {
+        "burst": 5,
+        "cruise": 4
+      },
       "fights": "long-runner",
       "stew": [
         {
@@ -6431,6 +6867,10 @@ export const content = {
         "rest": 0.5,
         "burst": 0.25,
         "lunge": 3
+      },
+      "speed": {
+        "burst": 2,
+        "cruise": 2
       },
       "fights": "jumper",
       "stew": [
@@ -6495,6 +6935,10 @@ export const content = {
         "burst": 0.3,
         "lunge": 5
       },
+      "speed": {
+        "burst": 4,
+        "cruise": 3
+      },
       "fights": "head-shaker",
       "fighter": true,
       "stew": [
@@ -6557,6 +7001,10 @@ export const content = {
         "burst": 0.15,
         "lunge": 2.5
       },
+      "speed": {
+        "burst": 2,
+        "cruise": 1
+      },
       "fights": "bottom-hugger",
       "stew": [
         {
@@ -6609,6 +7057,10 @@ export const content = {
         "rest": 0.45,
         "burst": 0.2,
         "lunge": 2.5
+      },
+      "speed": {
+        "burst": 3,
+        "cruise": 3
       },
       "fights": "long-runner",
       "stew": [
@@ -6670,6 +7122,10 @@ export const content = {
         "burst": 0.45,
         "lunge": 6
       },
+      "speed": {
+        "burst": 3,
+        "cruise": 1
+      },
       "fights": "head-shaker",
       "stew": [
         {
@@ -6727,6 +7183,10 @@ export const content = {
         "rest": 0.05,
         "burst": 0.45,
         "lunge": 3
+      },
+      "speed": {
+        "burst": 3,
+        "cruise": 3
       },
       "fights": "jumper",
       "stew": [
@@ -6790,6 +7250,10 @@ export const content = {
         "burst": 0.45,
         "lunge": 6
       },
+      "speed": {
+        "burst": 3,
+        "cruise": 2
+      },
       "fights": "head-shaker",
       "stew": [
         {
@@ -6851,6 +7315,10 @@ export const content = {
         "burst": 0.1,
         "lunge": 2,
         "wind": 2.5
+      },
+      "speed": {
+        "burst": 1,
+        "cruise": 1
       },
       "fights": "roller",
       "stew": [
@@ -6914,6 +7382,10 @@ export const content = {
         "lunge": 6,
         "wind": 1
       },
+      "speed": {
+        "burst": 4,
+        "cruise": 2
+      },
       "fights": "long-runner",
       "fighter": true,
       "stew": [
@@ -6975,6 +7447,10 @@ export const content = {
         "burst": 0.15,
         "lunge": 2.5
       },
+      "speed": {
+        "burst": 3,
+        "cruise": 3
+      },
       "fights": "long-runner",
       "stew": [
         {
@@ -7030,6 +7506,10 @@ export const content = {
         "rest": 0.05,
         "burst": 0.45,
         "lunge": 3
+      },
+      "speed": {
+        "burst": 3,
+        "cruise": 3
       },
       "fights": "jumper",
       "stew": [
@@ -7089,6 +7569,10 @@ export const content = {
         "burst": 0.3,
         "lunge": 3
       },
+      "speed": {
+        "burst": 3,
+        "cruise": 2
+      },
       "fights": "head-shaker",
       "stew": [
         {
@@ -7147,6 +7631,10 @@ export const content = {
         "rest": 0.45,
         "burst": 0.15,
         "lunge": 4
+      },
+      "speed": {
+        "burst": 2,
+        "cruise": 1
       },
       "fights": "head-shaker",
       "stew": [
@@ -7209,6 +7697,10 @@ export const content = {
         "burst": 0.35,
         "lunge": 3
       },
+      "speed": {
+        "burst": 3,
+        "cruise": 2
+      },
       "fights": "head-shaker",
       "stew": [
         {
@@ -7263,6 +7755,10 @@ export const content = {
         "rest": 0.45,
         "burst": 0.45,
         "lunge": 6
+      },
+      "speed": {
+        "burst": 3,
+        "cruise": 3
       },
       "fights": "head-shaker",
       "stew": [

@@ -23,6 +23,10 @@
     "lunge": 2.5,
     "wind": 0.5
   },
+  "speed": {
+    "burst": 1,
+    "cruise": 1
+  },
   "fights": "bottom-hugger",
   "stew": [
     {

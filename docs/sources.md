@@ -381,6 +381,33 @@ borrows. The rift's fish are read in the section above. Kept here by hand (the o
   at 7× its cruise; bleak cruise at 22 px/s and dart; eels and lampreys wind 3 px; trout and grayling hold still
   half the time, as if against the current.
 
+### How fast each fish swims (D232)
+
+- **Looked up 2026-12-10 by two lookup agents, and mostly not found:** few species have a published burst or
+  cruising speed the agents could reach (FishBase's speed pages answered "no records", the Environment Agency's
+  "Swimming speeds in fish" report wouldn't open). So **most scores are Claude's judgement** from how the fish lives
+  (ambusher, bottom-sitter, open-water schooler, long-distance migrant), held against the measured ones and
+  FishBase's rule of thumb that a burst is about ten times the sustained speed
+  (https://fishbase.se/manual/FishBaseThe_SWIMMING_and_SPEED_Tables.htm).
+- **The steps,** for an adult of the game's size, in metres a second: burst 1 under 0.75, 2 to 1.5, 3 to 3, 4 to 5,
+  5 over; cruise 1 under 0.1, 2 to 0.3, 3 to 0.7, 4 to 1.2, 5 over. Claude's.
+- **The measured ones:** common carp, Ucrit 4.2 BL/s and bursts of 0.8-1.05 m/s at 13-21 cm (Heliyon 2023);
+  lake sturgeon, Ucrit 0.39 m/s at 16 cm (Webb 1986, via USGS Peake), and Siberian sturgeon about 1.05 m/s at
+  58-64 cm (Downie and Kieffer, PMC4806727); nase, from its relative _Pseudochondrostoma polylepis_, Ucrit 0.78 m/s
+  (Romão's thesis); bluegill, 1.0-1.3 BL/s at will (Jayne and Lauder 1995); burbot, tracked adults averaging
+  2.3 cm/s (Carl 1995), hence a cruise of 1; sea lamprey, about 0.9 BL/s upstream; sauger, bursts to 2.19 m/s
+  (USGS Peake); walleye, startled bursts 1.6-2.6 m/s and Ucrit60 0.3-0.7 m/s (USGS); Arctic grayling, 1.66 m/s
+  (5.6 BL/s) at 29 cm (Northwest Science 92:3); brown and brook trout, sprints over 25 BL/s against a flume's current
+  (Castro-Santos 2013, USGS); snow trout from its relative _Schizothorax prenanti_, bursts to 3.49 m/s. Roach, perch
+  and zander rank among Europe's best for Ucrit, stone loach and bullhead the worst (a meta-analysis, figures not
+  seen).
+- **The fastest (burst 5):** both great sea salmon, the bull shark and the strange shark, the golden dorado, the
+  goliath tigerfish, the payara. **The slowest (1, 1):** the sculpins and bullhead, mudminnows, loaches, the
+  weatherfish, lumpfish, snailfish, icefish and golomyanka. The ambushers (pike, muskellunge, snakehead, trahira,
+  wels) burst high and cruise low.
+- **Made-up fish score as their kin at the game's size:** the strange perch (to 2 m) bursts 4 where a perch bursts 3;
+  Blackscale (to 1.5 m) 4 where the bowfin bursts 3.
+
 ### Fight styles (D141)
 
 - **Each fish's style is Claude's, from what it knows of the real fish, not looked up.** The least obvious: roach,

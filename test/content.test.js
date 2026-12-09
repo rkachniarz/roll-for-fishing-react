@@ -76,7 +76,7 @@ test('mistakes in content are caught', async () => {
     lake.fish.push({ id: 'piranha', weight: 1 });
     lake.treasure.push({ id: 'vendor-trash', weight: 1 });
     await writeFile(lakePath, JSON.stringify(lake));
-    await writeFile(join(dir, 'content/fish/eel.json'), JSON.stringify({ id: 'eeel', name: 'Eel', size: { min: 5, max: 5 }, difficulty: 0, rarity: 'common' }));
+    await writeFile(join(dir, 'content/fish/eel.json'), JSON.stringify({ id: 'eeel', name: 'Eel', size: { min: 5, max: 5 }, difficulty: 0, rarity: 'common', speed: { burst: 2, cruise: 2 } }));
     // The prototype's own defect: Summer #8 leading north past its edge line.
     const summerPath = join(dir, 'content/weather/summer.json');
     const summer = JSON.parse(await readFile(summerPath, 'utf8'));

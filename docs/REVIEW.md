@@ -27,6 +27,13 @@ Items with no note are left alone.
 
 Newest first.
 
+## Fish speeds: Claude's calls (11.16, D232)
+
+- **Every fish's burst and cruise, 1-5,** mostly Claude's judgement since few real numbers were found
+  (`docs/sources.md`, "How fast each fish swims"). Measured on a grown fish, in metres a second, so the small quick
+  fish (bleak, minnow, smelt) burst only 2-3 and the big hunters 4-5. Should small fish rate by how quick they look
+  for their size instead? And does any fish's score look wrong to you? (The minigame kit's fish table lists them all.)
+
 ## Three ways to the swamp: Claude's calls (8.30, D231)
 
 - **The gates, so the Grandma doesn't win nearly every game.** She tells of the madman a rolled 2d6 + 2 days (4 to

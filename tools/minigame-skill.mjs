@@ -136,7 +136,7 @@ function fishTable() {
     for (const spot of loc.spots ?? []) for (const f of spot.fish ?? []) where.set(f.id, [...(where.get(f.id) ?? []), spot.id]);
   }
   return table(
-    ['Fish', 'id', 'Length (cm)', 'Rarity', 'Difficulty', 'Predator', 'Swims', 'Fights', 'Where'],
+    ['Fish', 'id', 'Length (cm)', 'Rarity', 'Difficulty', 'Predator', 'Swims', 'Burst', 'Cruise', 'Fights', 'Where'],
     fish.map((f) => [
       f.name + (f.rift ? ' (rift)' : ''),
       f.id,
@@ -145,6 +145,8 @@ function fishTable() {
       f.difficulty,
       f.predator ? 'yes' : '',
       f.swims ?? '',
+      f.speed.burst,
+      f.speed.cruise,
       `${f.fights ?? ''}${f.fighter ? ', famous fighter' : ''}`,
       (where.get(f.id) ?? []).join(', ') || (f.rift ? 'rift tables only' : 'events or none yet'),
     ]),

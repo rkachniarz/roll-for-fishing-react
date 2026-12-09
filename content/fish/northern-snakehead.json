@@ -29,6 +29,10 @@
     "lunge": 6,
     "wind": 0.8
   },
+  "speed": {
+    "burst": 3,
+    "cruise": 2
+  },
   "fights": "head-shaker",
   "stew": [
     {

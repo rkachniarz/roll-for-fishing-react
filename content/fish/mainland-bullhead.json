@@ -27,6 +27,10 @@
     "burst": 0.3,
     "lunge": 3
   },
+  "speed": {
+    "burst": 1,
+    "cruise": 1
+  },
   "fights": "bottom-hugger",
   "stew": [
     {

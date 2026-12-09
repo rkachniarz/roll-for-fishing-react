@@ -141,6 +141,7 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 - `docs/sources.md`: Where fish swim (D136)
 - `docs/sources.md`: Weight from length (D146)
 - `docs/sources.md`: How each fish swims (D147)
+- `docs/sources.md`: How fast each fish swims (D232)
 - `docs/sources.md`: Fight styles (D141)
 - `docs/sources.md`: Spawning (D149)
 - `docs/sources.md`: Plants (D150)
@@ -250,6 +251,7 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 - D225 How 16.12 was built: Jump In waits in the save for its click; the dive is Deep Dive's
 - D226 How 16.13 was built: no XP for a fish caught again after being let go
 - D228 A demo with fewer spots, and a dwarf at the inn who shows the way to the river mouth _(refined by D229, D231)_
+- D232 Every fish has a speed from the real fish: `speed: { burst, cruise }`, whole steps 0-5
 
 ## Life under the surface
 

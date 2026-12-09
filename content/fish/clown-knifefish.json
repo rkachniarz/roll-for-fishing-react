@@ -30,6 +30,10 @@
     "lunge": 2,
     "wind": 2
   },
+  "speed": {
+    "burst": 2,
+    "cruise": 2
+  },
   "fights": "roller",
   "stew": [
     {

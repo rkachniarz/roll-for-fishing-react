@@ -28,6 +28,10 @@
     "burst": 0.15,
     "lunge": 3
   },
+  "speed": {
+    "burst": 2,
+    "cruise": 2
+  },
   "fights": "roller",
   "stew": [
     {

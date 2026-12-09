@@ -29,6 +29,10 @@
     "burst": 0.35,
     "lunge": 3
   },
+  "speed": {
+    "burst": 3,
+    "cruise": 2
+  },
   "fights": "jumper",
   "stew": [
     {
