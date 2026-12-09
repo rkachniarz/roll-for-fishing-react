@@ -83,7 +83,7 @@ test('chatter: a line is picked from the stream given, never the one said last w
 test('chatter: the speakers in a view: hotspots with chatter over their heads, class fish over their aura', () => {
   const inn = at(game(), 'town', 'inn');
   const speakers = speakersHere(inn, hotspotsHere(inn));
-  assert.deepEqual(speakers.map((p) => p.chatter), ['innkeeper']);
+  assert.deepEqual(speakers.map((p) => p.chatter), ['innkeeper', 'gourmet'], 'the dwarf at the corner table too (D228)');
   const keeper = /** @type {any} */ (hotspotsHere(inn).find((h) => h.id === 'innkeeper'));
   assert.equal(speakers[0].x, keeper.x + keeper.w / 2);
   assert.ok(speakers[0].y < keeper.y);
@@ -155,9 +155,9 @@ test('chatter: a speaker with no line whose needs are met stays quiet that minut
 /** The bird on the fence with an order open: the first order unless `orders` says otherwise. @param {Record<string, any>} [flags] */
 const birdUp = (flags = {}) => at(game(), 'town', 'square', { 'bird-on-fence': true, 'bird-order': 3, ...flags });
 
-test("chatter: the calls are exactly the owner's five lines (8.25) and the scholar's (13.12, D203)", () => {
+test("chatter: the calls are exactly the owner's five lines (8.25), the scholar's (13.12, D203) and the dwarf gourmet's (D228)", () => {
   const calls = Object.values(content.chatter).flatMap((c) => c.lines.filter((/** @type {any} */ l) => l.call).map((/** @type {any} */ l) => strings.en[l.text]));
-  assert.deepEqual(calls.sort(), ['A moment of your time.', 'CUSTOMER! APPROACH ME!', 'DELIVERY! COLLECT YOUR MERCHANDISE!', 'The rat problem has returned.', 'VALUED CUSTOMER! MATERIALS REQUIRED!', 'Those pages... may I?', 'All three? Bring them here!'].sort());
+  assert.deepEqual(calls.sort(), ['A moment of your time.', 'CUSTOMER! APPROACH ME!', 'DELIVERY! COLLECT YOUR MERCHANDISE!', 'The rat problem has returned.', 'VALUED CUSTOMER! MATERIALS REQUIRED!', 'Those pages... may I?', 'All three? Bring them here!', 'Fish! Who has fish for me?', 'Is that a full bucket I smell?'].sort());
 });
 
 test('chatter: while a call is active and not quieted, it is the line said; life only once it is quiet', () => {

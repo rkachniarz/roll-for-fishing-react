@@ -47,6 +47,8 @@ by number:
   Claude's numbers came from, and how sure each is (D182). Read the area's section before changing it.
 - `docs/ideas.md`: the owner's loose ideas for events, people and the story, not requirements yet. Read it before
   writing events or content; the engine work they need is in DEV_PLAN.md.
+- `docs/locations.md`: every spot, in the demo or out of it (D228), with its painting, fish, events and the owner's
+  notes on its mood. Move a spot's row when `content/rules/demo.json` switches it (a test checks the two agree).
 - `docs/dialogue.md`: where dialogue should live apart from events (8.16), a finding with questions for the owner.
 - `docs/tech-stack.md`: will the stack keep up as `ideas.md` lands (8.24), measured, a finding with questions for the
   owner.
@@ -106,6 +108,7 @@ npm run map                 # the map's paper and outline, from docs/design/map/
 npm run areas   # rebuild docs/areas.md, the index of where to look (D184); a test fails while it is behind
 npm run knobs   # rebuild docs/knobs.md, every tunable number (D202); a test fails while it is behind
 npm run names   # the owner's name lists (docs/names/*.csv, local only) into content/names/, then npm run content (8.13)
+npm run minigame-skill [no-pictures]   # dist/minigame-kit/: the Claude Desktop skill for minigame prototypes (D227), its style reference and pictures; Pages publishes it; port a prototype with the minigame-port skill
 npm run prompts # record the owner's prompts per session in docs/prompts.json, and print the total
 # http://localhost:8001/art.html   the art sheet: trials, fish that swim, the painted spots by season, every sprite and icon enlarged;
 #   each section folds and builds when opened; #seed=N, #open=all (a # not a ?: serve redirects art.html and drops a ?)
@@ -150,5 +153,8 @@ belongs to one area is a `Trap:` line in the header comment of the file where th
   (R7.3): depth uses separate sprites per band (`BOBBER` / `BOBBER_FAR`), and positions are rounded every frame. The
   scene is wider than the play area (D93): everything the engine places lives in the `play` container in 256×256
   coordinates, so convert pointer positions with `scene.toScene` / `scene.toClient`, never by dividing by 256.
+- **The demo switches spots off (D228, `content/rules/demo.json`).** Anything that sends the player to a spot, or
+  picks one, asks `spotInDemo` (`src/engine/knowledge.js`); `travel`, `go:` and the map already do. A spot that is
+  merely known (`spotKnown`) may still be off.
 - **Luck is read through `luckOf(state)` (`src/engine/events.js`),** which adds the marimo's +1 (D150). Reading
   `state.character.luck` skips it.

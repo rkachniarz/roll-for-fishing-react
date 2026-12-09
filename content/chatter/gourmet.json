@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schemas/chatter.schema.json",
+  "id": "gourmet",
+  "placeholder": true,
+  "lines": [
+    { "id": "hungry", "text": "Fish! Who has fish for me?", "needs": ["no-flag gourmet-order"], "call": true },
+    { "id": "bucket", "text": "Is that a full bucket I smell?", "needs": ["flag gourmet-order", "no-flag gourmet-done", "fish"], "call": true },
+    { "id": "cooks", "text": "River fish, river fish. That's all the cooks ever talk about." },
+    { "id": "napkin", "text": "A good napkin is half the meal.", "needs": ["no-flag gourmet-done"] },
+    { "id": "upriver", "text": "Upriver, now. That's where the real eating is.", "needs": ["flag gourmet-done"] }
+  ]
+}

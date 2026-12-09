@@ -143,6 +143,8 @@ and the art sheet at `/art.html` there.
 | `tools/sim.mjs` | `npm run sim`: seeded games played headless per class, for balance (9.1) |
 | `tools/areas.mjs` | `npm run areas`: the areas of the game and their files, kept by hand, and `docs/areas.md` written from them (D184) |
 | `tools/knobs.mjs` | `npm run knobs`: `docs/knobs.md`, every key of `content/rules/` and every constant marked `@knob` in `src/`, with its value, by area (D202) |
+| `tools/minigame-skill.mjs` | `npm run minigame-skill`: the Claude Desktop skill for minigame prototypes into `dist/minigame-kit/` (published at `/minigame-kit/`): the zip, the game's RNG and dice in its template, a style reference from the content and docs, and pictures of every spot (D227) |
+| `tools/minigame-skill/SKILL.md`, `tools/minigame-skill/template.html` | That skill's instructions and its template page: a minigame in the game's shape, with a Knobs panel (D227) |
 | `tools/prompts.mjs` | `npm run prompts`: the owner's prompts per Claude Code session, added to `docs/prompts.json` |
 | `src/ui/event-words.js` | The placeholders in event text (`{name}`, `{class}`…), and putting a slide's text together |
 | `src/ui/effects.js` | An item's effects as tooltip lines, green or red |
@@ -163,8 +165,9 @@ and the art sheet at `/art.html` there.
 | `tools/commons.py` | Wikimedia Commons pictures: search to a contact sheet, fetch a pick with its licence |
 | `tools/py.mjs` | Runs the Python tools in their own environment, `.venv-cutout/` (`npm run cutout setup`); `tools/python-requirements.txt` lists what it installs |
 | `tools/build-artifact.mjs` | Builds `dist/artifact.html` |
-| `docs/` | Spec, decisions, history, porting notes; `docs/design/` holds sketches and photos, local only (D97); `docs/events.md` is how to write an event, `docs/art.md` how the art is made, `docs/ideas.md` the owner's ideas for events and the story, `docs/placeholders.md` every placeholder (generated, D124), `docs/REVIEW.md` calls the owner hasn't checked yet (D76), `docs/areas.md` the index of where to look by area (generated, D184), `docs/knobs.md` every tunable number (generated, D202), `docs/sources.md` where the real-world facts and Claude's numbers came from (D182), `docs/prompts.json` the prompt count; `docs/town-questions.md`, `docs/brainstorm-2026-11-14.md` and `docs/ideas/items.md` are dated records |
+| `docs/` | Spec, decisions, history, porting notes; `docs/design/` holds sketches and photos, local only (D97); `docs/events.md` is how to write an event, `docs/art.md` how the art is made, `docs/ideas.md` the owner's ideas for events and the story, `docs/locations.md` every spot, in the demo or out of it, and its progress (D228), `docs/placeholders.md` every placeholder (generated, D124), `docs/REVIEW.md` calls the owner hasn't checked yet (D76), `docs/areas.md` the index of where to look by area (generated, D184), `docs/knobs.md` every tunable number (generated, D202), `docs/sources.md` where the real-world facts and Claude's numbers came from (D182), `docs/prompts.json` the prompt count; `docs/town-questions.md`, `docs/brainstorm-2026-11-14.md` and `docs/ideas/items.md` are dated records |
 | `.claude/skills/photo-to-icon/SKILL.md` | The photo-to-icon skill: a photo to a 32×32 icon (D97, D98) |
+| `.claude/skills/minigame-port/SKILL.md` | The minigame-port skill: a prototype from the Claude Desktop skill into the game (D227) |
 | `.github/workflows/` | `pages.yml` publishes to GitHub Pages (D91); `ci.yml` is disabled on GitHub (D133) |
 | `assets/CREDITS.md` | Where outside pictures the art is drawn from came from, with their licences |
 | `OLD-CONCEPT.md` | The prototype's concept, kept for reference |

@@ -41,6 +41,14 @@ jobs:
           mkdir _site
           cp -r index.html art.html styles.css src _site/
           if [ -d assets ]; then cp -r assets _site/; fi
+      # The Claude Desktop skill for minigame prototypes, with its style reference and pictures (D227), at
+      # /minigame-kit/, where the skill checks for a newer build. A failure here never holds the game back.
+      - name: Build the minigame kit
+        continue-on-error: true
+        run: |
+          npx playwright install --with-deps chromium
+          npm run minigame-skill
+          cp -r dist/minigame-kit _site/minigame-kit
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

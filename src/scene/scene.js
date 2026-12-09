@@ -365,6 +365,8 @@ export async function createScene(canvas, rand, look = {}) {
     paintingBack.visible = paintingFront.visible = painted;
     // For tools/verify.mjs, which can't read a WebGL canvas back.
     canvas.dataset.painting = painted && name ? name : '';
+    // And its horizon row, for the minigame skill's pictures (tools/minigame-skill.mjs, D227).
+    canvas.dataset.horizon = painted && painting?.horizon !== undefined ? String(painting.horizon) : '';
     paintingTint.clear();
     if (painted && name === 'open' && spotLook?.tint && painting?.horizon !== undefined) {
       paintingTint.rect(0, painting.horizon, width, SIZE - painting.horizon).fill({ color: spotLook.tint, alpha: spotLook.tintAlpha ?? 0.25 });

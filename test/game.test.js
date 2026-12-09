@@ -13,6 +13,7 @@ import { TIME, clock } from '../src/engine/time.js';
 import { WATER, bringFeature, fishOf } from '../src/engine/features.js';
 import { diceFrom } from '../src/engine/state.js';
 import { content } from '../src/generated/content.js';
+import { withAllSpots } from './all-spots.js';
 import { rollStats } from '../src/engine/character.js';
 import { MAP_SIZE } from '../src/generated/map-paper.js';
 
@@ -708,20 +709,21 @@ test('features appear on the water, drift, and go', () => {
   assert.ok(seen > 10 && gone > 5, `appeared ${seen}, gone ${gone}`);
 });
 
-test("a spot's own schools and big fish come up there, and the location's glint (D102)", () => {
-  const upper = content.locations.river.spots[0];
-  const allowed = new Set([...upper.features, ...content.locations.river.features].map((/** @type {{ id: string }} */ f) => f.id));
-  let state = travel({ ...game(24), places: { river: 'open' } }, 'river', 'upper-river').state;
-  const seen = new Set();
-  for (let n = 0; n < 400; n++) {
-    const out = castLine(state, 0);
-    const done = tick(out.state, out.cast, out.cast.biteAt + out.cast.timing.lateMs + 1);
-    state = endEvent({ ...done.state, missStreak: 0 });
-    for (const e of done.events) if (e.type === 'feature-appeared') seen.add(e.feature);
-  }
-  assert.ok(seen.size >= 3, [...seen].join(', '));
-  for (const id of seen) assert.ok(allowed.has(id), id);
-});
+test("a spot's own schools and big fish come up there, and the location's glint (D102)", () =>
+  withAllSpots(() => {
+    const upper = content.locations.river.spots[0];
+    const allowed = new Set([...upper.features, ...content.locations.river.features].map((/** @type {{ id: string }} */ f) => f.id));
+    let state = travel({ ...game(24), places: { river: 'open' } }, 'river', 'upper-river').state;
+    const seen = new Set();
+    for (let n = 0; n < 400; n++) {
+      const out = castLine(state, 0);
+      const done = tick(out.state, out.cast, out.cast.biteAt + out.cast.timing.lateMs + 1);
+      state = endEvent({ ...done.state, missStreak: 0 });
+      for (const e of done.events) if (e.type === 'feature-appeared') seen.add(e.feature);
+    }
+    assert.ok(seen.size >= 3, [...seen].join(', '));
+    for (const id of seen) assert.ok(allowed.has(id), id);
+  }));
 
 test('landing in a school brings up one of its fish, if a fish bites, and fishes it out (D156)', () => {
   let bitten = 0;
@@ -927,37 +929,38 @@ test('the map: a mark per known spot with a place on it, the town as one, the on
   }
 });
 
-test('a hidden place opens once its map fragments are found, and a quest can close it (8.2, 8.4)', async () => {
-  const { placeOpen } = await import('../src/engine/knowledge.js');
-  const { startEvent } = await import('../src/engine/events.js');
-  let s = game(22);
-  assert.ok(placeOpen(s, 'lake'));
-  assert.ok(!placeOpen(s, 'river'), 'hidden until it is on the map (12.1)');
-  assert.ok(!placeOpen(s, 'mage-tower'), 'hidden at first');
-  assert.equal(travel(s, 'mage-tower', 'the-first-pool').error, 'unknownPlace');
-  // Two pieces found: not yet. The third comes up with the next cast's end.
-  s = { ...s, found: { 'mage-tower-map-1': 1, 'mage-tower-map-2': 1 } };
-  let out = castLine(s, 0);
-  let done = tick(out.state, out.cast, out.cast.biteAt + out.cast.timing.lateMs + 1);
-  assert.ok(!done.events.some((e) => e.type === 'place-opened'));
-  s = endEvent({ ...done.state, missStreak: 0, found: { ...done.state.found, 'mage-tower-map-3': 1 } });
-  out = castLine(s, 0);
-  done = tick(out.state, out.cast, out.cast.biteAt + out.cast.timing.lateMs + 1);
-  assert.deepEqual(done.events.find((e) => e.type === 'place-opened'), { type: 'place-opened', location: 'mage-tower', by: 'fragments' });
-  s = endEvent({ ...done.state, missStreak: 0 });
-  s = travel(s, 'mage-tower', 'the-first-pool').state;
-  assert.equal(s.location, 'mage-tower');
-  // A quest closes it with the player there: back to the start.
-  content.events['test-close'] = { id: 'test-close', title: ['x'], once: false, trigger: 'meter', needs: [], first: 'a',
-    slides: { a: { text: ['x'], choices: [{ text: ['x'], to: 'end', needs: [], effects: [{ kind: 'place', location: 'mage-tower', open: false }] }] } } };
-  try {
-    const closed = choose(startEvent(s, 'test-close'), 0);
-    assert.ok(!placeOpen(closed.state, 'mage-tower'));
-    assert.deepEqual([closed.state.location, closed.state.spot], ['lake', 'reedy-shore']);
-  } finally {
-    delete content.events['test-close'];
-  }
-});
+test('a hidden place opens once its map fragments are found, and a quest can close it (8.2, 8.4)', () =>
+  withAllSpots(async () => {
+    const { placeOpen } = await import('../src/engine/knowledge.js');
+    const { startEvent } = await import('../src/engine/events.js');
+    let s = game(22);
+    assert.ok(placeOpen(s, 'lake'));
+    assert.ok(!placeOpen(s, 'river'), 'hidden until it is on the map (12.1)');
+    assert.ok(!placeOpen(s, 'mage-tower'), 'hidden at first');
+    assert.equal(travel(s, 'mage-tower', 'the-first-pool').error, 'unknownPlace');
+    // Two pieces found: not yet. The third comes up with the next cast's end.
+    s = { ...s, found: { 'mage-tower-map-1': 1, 'mage-tower-map-2': 1 } };
+    let out = castLine(s, 0);
+    let done = tick(out.state, out.cast, out.cast.biteAt + out.cast.timing.lateMs + 1);
+    assert.ok(!done.events.some((e) => e.type === 'place-opened'));
+    s = endEvent({ ...done.state, missStreak: 0, found: { ...done.state.found, 'mage-tower-map-3': 1 } });
+    out = castLine(s, 0);
+    done = tick(out.state, out.cast, out.cast.biteAt + out.cast.timing.lateMs + 1);
+    assert.deepEqual(done.events.find((e) => e.type === 'place-opened'), { type: 'place-opened', location: 'mage-tower', by: 'fragments' });
+    s = endEvent({ ...done.state, missStreak: 0 });
+    s = travel(s, 'mage-tower', 'the-first-pool').state;
+    assert.equal(s.location, 'mage-tower');
+    // A quest closes it with the player there: back to the start.
+    content.events['test-close'] = { id: 'test-close', title: ['x'], once: false, trigger: 'meter', needs: [], first: 'a',
+      slides: { a: { text: ['x'], choices: [{ text: ['x'], to: 'end', needs: [], effects: [{ kind: 'place', location: 'mage-tower', open: false }] }] } } };
+    try {
+      const closed = choose(startEvent(s, 'test-close'), 0);
+      assert.ok(!placeOpen(closed.state, 'mage-tower'));
+      assert.deepEqual([closed.state.location, closed.state.spot], ['lake', 'reedy-shore']);
+    } finally {
+      delete content.events['test-close'];
+    }
+  }));
 
 test('a twin with no room in the bucket gets away, and the book and XP count one fish (D59, R19.4)', () => {
   const size = valuesFor(game()).flat.bucketSize;

@@ -161,9 +161,9 @@ They are checked when the slide opens. If a condition shows nothing, the spaces 
 | `release: fish` | in a `trigger: catch` event: the fish caught goes from the bucket back to the water for good, not into the pool (14.2) |
 | `catch: pumpkinseed else got-away` | a catch roll at once: landed, the fish goes in the bucket and the choice to its arrow; else to the slide named (below) |
 | `timer: bird-away d6 days` / `timer: guard d6+3 casts while here` / `timer: guild-call next half-year` | starts a timer, see below; `clear: bird-away` stops it |
-| `go: river` / `go: river upper-river` | moves the player there, to the first spot if none is named; the log says so |
+| `go: river` / `go: river upper-river` | moves the player there, to the first spot if none is named; the log says so. A spot out of the demo (D228) lands them where a new game starts instead |
 | `lock:` / `unlock:` | the player can't leave the location they're at (other spots there are fine) until an event says `unlock:`. The event should say why (R10.8) |
-| `learn: spot river lower-river` / `learn: fish lake wels-catfish` / `learn: item lake iron-key` | the player learns it's there: a spot shows on the map (the log says so), a fish or item in the journal as not yet found |
+| `learn: spot river lower-river` / `learn: fish lake wels-catfish` / `learn: item lake iron-key` | the player learns it's there: a spot shows on the map (the log says so), a fish or item in the journal as not yet found. An event that tells of a spot out of the demo, or needs one, can't start while it is off (D228) |
 | `open: mage-tower` / `close: mage-tower` | a hidden location shows on the map, or a quest's location is gone from it (a player there goes back to where a new game starts); the log says so |
 | `trade: junk junk-collector` | every useless junk item in the bags goes, and their values, added up, pick the reward from the table (below) |
 | `pick: junk-tale 10` | one of 1 to 10 not picked before, at random from the `events` stream: sets the flag `junk-tale-3` and the counter `junk-tale` to 3; once all ten are picked, the counter goes to 0. A line told once each, in no set order (13.22, below) |

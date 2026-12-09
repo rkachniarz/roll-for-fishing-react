@@ -1,0 +1,9 @@
+{
+  "$schema": "../../schemas/demo.schema.json",
+  "id": "demo",
+  "disabled": {
+    "lake": ["rocky-shore", "open-water", "deep-water"],
+    "river": ["upper-river", "lower-river"],
+    "mage-tower": ["the-first-pool"]
+  }
+}

@@ -279,6 +279,7 @@ const UI_STRINGS = {
   'log.place-closed': '{place} is gone from your map.',
   'error.unknownPlace': "You don't know the way there yet.",
   'error.unknownSpot': "You don't know of that place yet.",
+  'error.notInDemo': "That place isn't in the demo yet.",
   'error.choiceWaiting': 'Make your choice first.',
   'log.travel': 'You move to {spot}.',
   'bucket.count': '{count} of {size} fish',
@@ -286,6 +287,7 @@ const UI_STRINGS = {
   'log.event-lost-fish': 'You hand over {fish}.',
   'error.locked': "Something keeps you here. You can't leave yet.",
   'map.locked': "Something keeps you here. You can't leave yet.",
+  'map.notInDemo': '{name} (not in the demo)',
   'log.hooked': 'You put {fish} on the hook.',
   'error.notTiny': 'Only a Tiny fish goes on the hook.',
   'bag.equipment': 'Equipment',
@@ -549,6 +551,9 @@ const UI_STRINGS = {
  * owner's (CR-13 and the like). Content marks its own with "placeholder".
  */
 export const PLACEHOLDER_UI = new Set([
+  // The demo's switched-off spots (D228): plain words until the demo has its own.
+  'error.notInDemo',
+  'map.notInDemo',
   'log.event-roll-made',
   'log.event-roll-missed',
   'log.waited',

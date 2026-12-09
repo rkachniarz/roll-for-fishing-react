@@ -28,7 +28,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | snap-elixir | all of it |
 | veil-elixir | all of it |
 
-## chatter (15)
+## chatter (16)
 
 | id | what is a placeholder |
 |---|---|
@@ -40,6 +40,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | champion-rogue | all of it |
 | champion-shaman | all of it |
 | champion-witch | all of it |
+| gourmet | all of it |
 | guild-man / not-nineteen | the line |
 | guild-man / ladder | the line |
 | guild-man / remembers | the line |
@@ -54,13 +55,14 @@ their `CR-n` task in `DEV_PLAN.md`.
 |---|---|
 | rogue-fisher | effects |
 
-## events (31)
+## events (32)
 
 | id | what is a placeholder |
 |---|---|
 | alchemist | all of it |
 | bird-returns | all of it |
 | body-in-the-bog | all of it |
+| dwarf-gourmet | all of it |
 | escaped-prisoner | all of it |
 | fence | all of it |
 | fish-cant-swim | all of it |
@@ -276,7 +278,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | water-lobelia | flavor |
 | waterwheel-plant | flavor |
 
-## locations (27)
+## locations (29)
 
 | id | what is a placeholder |
 |---|---|
@@ -303,16 +305,19 @@ their `CR-n` task in `DEV_PLAN.md`.
 | town / inn / hotspot innkeeper | all of it |
 | town / inn / hotspot bar | all of it |
 | town / inn / hotspot table | all of it |
+| town / inn / hotspot gourmet | all of it |
+| town / inn / hotspot gourmet-table | all of it |
 | town / hotspot fence | all of it |
 | town / hotspot bird | all of it |
 | town / hotspot shade | all of it |
 | town / hotspot thief | all of it |
 
-## people (5)
+## people (6)
 
 | id | what is a placeholder |
 |---|---|
 | alchemist | all of it |
+| gourmet | all of it |
 | innkeeper | all of it |
 | junk-collector | all of it |
 | scholar | all of it |

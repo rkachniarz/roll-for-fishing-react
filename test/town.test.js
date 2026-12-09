@@ -177,7 +177,7 @@ test('night sends the player to town; arriving at the inn the first time, the in
   assert.ok(!placeOpen(s, 'town'), 'not on the map before nightfall');
   assert.ok(!placeOpen(s, 'river'), 'nor the river (D161)');
   assert.ok(placeOpen(choose(s, 2).state, 'town'), 'on the map, even staying out');
-  assert.ok(placeOpen(choose(s, 2).state, 'river'), 'and the river with it (D161)');
+  assert.ok(!placeOpen(choose(s, 2).state, 'river'), 'but not the river: the dwarf at the inn shows the way (D228, was D161)');
   const out = choose(s, 1);
   assert.equal(out.state.location, 'town');
   assert.equal(out.state.spot, 'inn');

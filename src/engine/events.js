@@ -59,7 +59,7 @@ import { pick } from './tables.js';
 import { diceFrom, levelFor } from './state.js';
 import { clock, clockOf } from './time.js';
 import { RARITIES, rollFish, sameFish, sizeBands, unstackFish } from './fish.js';
-import { learn, placeOpen, spotKnown } from './knowledge.js';
+import { eventInDemo, learn, placeOpen, spotInDemo, spotKnown } from './knowledge.js';
 import { hasPerk, levelUp } from './perks.js';
 import { vendorStatus } from './schedule.js';
 import { giveBuff } from './buffs.js';
@@ -252,6 +252,8 @@ export function tendTimers(state) {
 export function canStart(state, id) {
   const event = content.events[id];
   if (!event || event.retired) return false;
+  // One that points at a spot out of the demo is out of play (D228).
+  if (!eventInDemo(id)) return false;
   if (event.once && state.eventsSeen[id]) return false;
   const last = state.eventsLast?.[id];
   if (event.again && last) {
@@ -408,6 +410,23 @@ export function leaveHidden(state) {
 }
 
 /**
+ * A player standing at a spot out of the demo (D228), from a save made before
+ * it was switched off, goes to where a new game starts. Returns the state
+ * moved, or the same state if they're somewhere in the demo.
+ * @param {GameState} state
+ * @returns {GameState}
+ */
+export function leaveDemo(state) {
+  if (spotInDemo(state.location, state.spot)) return state;
+  const start = content.rules['new-game'];
+  const next = structuredClone(state);
+  partFish(next);
+  if (next.locked) next.locked = null;
+  Object.assign(next, { location: start.location, spot: start.spot, features: [], lit: {}, cameFrom: null });
+  return next;
+}
+
+/**
  * Where a player goes from a place that hid (D196); null if nowhere will do.
  * @param {GameState} state
  * @param {string} hidden  The spot that hid, at the player's location.
@@ -420,11 +439,13 @@ function wayBack(state, hidden) {
     !(where?.location === state.location && where?.spot === hidden) &&
     (!state.locked || where?.location === state.locked) &&
     (where?.location === state.location || placeOpen(state, /** @type {string} */ (where?.location))) &&
-    (where?.spot == null ? !content.locations[/** @type {string} */ (where?.location)].spots?.length : spotKnown(state, /** @type {string} */ (where?.location), where.spot));
+    (where?.spot == null
+      ? !content.locations[/** @type {string} */ (where?.location)].spots?.length
+      : spotKnown(state, /** @type {string} */ (where?.location), where.spot) && spotInDemo(/** @type {string} */ (where?.location), where.spot));
   if (fits(state.cameFrom)) return state.cameFrom;
   /** @param {string} id */
   const firstSpot = (id) => {
-    const spot = content.locations[id]?.spots?.find((/** @type {{ id: string }} */ s) => !(id === state.location && s.id === hidden) && spotKnown(state, id, s.id));
+    const spot = content.locations[id]?.spots?.find((/** @type {{ id: string }} */ s) => !(id === state.location && s.id === hidden) && spotKnown(state, id, s.id) && spotInDemo(id, s.id));
     return spot ? { location: id, spot: spot.id } : null;
   };
   // Held here (R10.8): somewhere else in the same place.
@@ -747,12 +768,15 @@ function applyEffect(state, effect, dice) {
     }
     case 'go': {
       // Moved by an event (7.6): the surface features stay behind, as with travel.
-      const loc = content.locations[effect.location];
+      // Somewhere out of the demo: where a new game starts instead (D228).
+      const start = content.rules['new-game'];
+      const target = spotInDemo(effect.location, effect.spot ?? content.locations[effect.location]?.spots?.[0]?.id) ? effect : start;
+      const loc = content.locations[target.location];
       partFish(state);
       // Where they came from, for a place that hides (D196).
       state.cameFrom = { location: state.location, spot: state.spot };
-      state.location = effect.location;
-      state.spot = effect.spot ?? loc.spots?.[0]?.id ?? null;
+      state.location = target.location;
+      state.spot = target.spot ?? loc.spots?.[0]?.id ?? null;
       state.features = [];
       // As with travel: a lit ability goes dark, and coming into the room the aquarium has had its days (D96, D152).
       state.lit = {};

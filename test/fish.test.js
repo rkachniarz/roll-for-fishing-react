@@ -10,6 +10,7 @@ import { locationTable, pick, preferenceFactor, preferencesMet, weatherWords } f
 import { bendFish, fishNameKeys, fishRarity, rollFish, sameFish, sizeBands, unstackFish } from '../src/engine/fish.js';
 import { weatherAt } from '../src/engine/weather.js';
 import { content } from '../src/generated/content.js';
+import { withAllSpots } from './all-spots.js';
 import { t } from '../src/strings.js';
 
 const dice = (seed = 1, label = 'line') => diceFor(createRng(deriveSeed(seed, label)));
@@ -48,15 +49,16 @@ test('pick follows the weights', () => {
   assert.equal(pick([], d), null);
 });
 
-test("the Lake's junk table: its 38 items and the empty hook; the white things have their own (R19.1)", () => {
-  const junk = locationTable({ location: 'lake', spot: null }, 'junk');
-  assert.equal(junk.length, 38 + 1);
-  assert.deepEqual(junk.at(-1), { id: null, weight: 45 });
-  const stuff = locationTable({ location: 'lake', spot: null }, 'stuff');
-  // The bottle (7.4), two map fragments (8.2), and what every spot has.
-  assert.ok(['message-in-a-bottle', 'mage-tower-map-1', 'mage-tower-map-2', 'shiny-pebble'].every((id) => stuff.some((e) => e.id === id)));
-  assert.ok(stuff.every((e) => content.items[e.id].category === 'stuff'));
-});
+test("the Lake's junk table: its 38 items and the empty hook; the white things have their own (R19.1)", () =>
+  withAllSpots(() => {
+    const junk = locationTable({ location: 'lake', spot: null }, 'junk');
+    assert.equal(junk.length, 38 + 1);
+    assert.deepEqual(junk.at(-1), { id: null, weight: 45 });
+    const stuff = locationTable({ location: 'lake', spot: null }, 'stuff');
+    // The bottle (7.4), two map fragments (8.2), and what every spot has.
+    assert.ok(['message-in-a-bottle', 'mage-tower-map-1', 'mage-tower-map-2', 'shiny-pebble'].every((id) => stuff.some((e) => e.id === id)));
+    assert.ok(stuff.every((e) => content.items[e.id].category === 'stuff'));
+  }));
 
 test('unique treasure, once found, stops coming up', () => {
   const all = locationTable({ location: 'lake', spot: null }, 'treasure');

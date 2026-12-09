@@ -364,6 +364,19 @@ export async function buildContent(root = ROOT) {
     }
   } else errors.push('content/rules/new-game.json: missing');
 
+  // The demo's spots switched off (D228): each one real, and never where a new game starts.
+  const demo = all.rules.demo;
+  if (demo) {
+    const where = 'content/rules/demo.json';
+    for (const [location, spots] of Object.entries(demo.disabled)) {
+      if (!all.locations[location]) errors.push(`${where}: no location "${location}"`);
+      for (const spot of /** @type {string[]} */ (spots)) {
+        if (!all.locations[location]?.spots?.some((/** @type {{ id: string }} */ s) => s.id === spot)) errors.push(`${where}: "${location}" has no spot "${spot}"`);
+        if (start && start.location === location && start.spot === spot) errors.push(`${where}: "${spot}" is where a new game starts`);
+      }
+    }
+  }
+
   // What fish prefer (D101): the vocabulary in rules/fish-preferences.json.
   const preferences = all.rules['fish-preferences'];
   if (!preferences) errors.push('content/rules/fish-preferences.json: missing');

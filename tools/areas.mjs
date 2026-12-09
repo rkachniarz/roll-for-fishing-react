@@ -56,12 +56,12 @@ export const AREAS = [
   {
     name: 'Places, events and the town',
     about: 'Locations and spots, the map, events and their words, the town and its people, their chatter.',
-    files: ['src/engine/events.js', 'src/engine/hotspots.js', 'src/engine/chatter.js', 'content/chatter/', 'schemas/chatter.schema.json', 'tools/event-text.mjs', 'src/ui/event-words.js', 'src/ui/map.js', 'tools/map.py', 'content/events/', 'content/locations/', 'schemas/location.schema.json'],
+    files: ['src/engine/events.js', 'src/engine/hotspots.js', 'src/engine/chatter.js', 'content/chatter/', 'schemas/chatter.schema.json', 'tools/event-text.mjs', 'src/ui/event-words.js', 'src/ui/map.js', 'tools/map.py', 'content/events/', 'content/locations/', 'schemas/location.schema.json', 'content/rules/demo.json', 'schemas/demo.schema.json'],
   },
   {
     name: 'Minigames',
     about: "Small games an event switches to (`play:`, 14.1): what each rolls when it starts, its physics, and its view.",
-    files: ['src/engine/minigames.js', 'src/scene/minigames.js'],
+    files: ['src/engine/minigames.js', 'src/scene/minigames.js', 'tools/minigame-skill.mjs', 'tools/minigame-skill/'],
   },
   {
     name: 'People: faces and names',

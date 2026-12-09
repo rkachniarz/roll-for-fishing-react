@@ -19,7 +19,9 @@ new one.
 from events, has its first three tasks done: fish-swim, the helped fish coming back, and the water devil with
 fish-bombs (14.1–14.3, D206–D209). Phase 15, the green sun and the blood moon, is in (D211, D212). Phase 16,
 starting stats and the three classes, is done (D213–D226) and measured: the Rogue levels as fast as the Fighter and
-the Wizard slowest, a question for the owner in REVIEW.md. Open next: the rest of the town, supplies, companions, 3D figures and the peoples'
+the Wizard slowest, a question for the owner in REVIEW.md. The game plays as a demo with fewer spots, tracked in
+[docs/locations.md](docs/locations.md), and a dwarf at the inn shows the way to the river mouth (8.26, D228). Open next: the dwarves'
+path upriver and the lower river (8.27, 8.28), the rest of the town, supplies, companions, 3D figures and the peoples'
 differences (8.3, 8.8, 8.9, 8.14, 8.15), the dice's feel and the installable game (9.5, 9.6), the folklore events and
 balance by simulation (11.10, 11.15), the open question Q-40, and the creative track (`CR-n`). What is finished,
 task by task and with what was measured, is in [docs/history.md](docs/history.md).
@@ -86,6 +88,9 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
 - [x] **8.23** Chatter, short lines floating over people and class fish (D199).
 - [x] **8.24** Will the tech stack keep up? A finding: [docs/tech-stack.md](docs/tech-stack.md), with the owner's questions at its end.
 - [x] **8.25** Chatter that calls the player, quiet once the speaker is tapped (D201).
+- [x] **8.26** The demo: fewer spots for now, switched off in `content/rules/demo.json`, greyed on the map, and
+  tracked in [docs/locations.md](docs/locations.md); the dwarf gourmet at the inn, whose order of one of each of the
+  shores' 34 fish shows the way to the river mouth; nightfall no longer opens the river (D228).
 
 - [ ] **8.3** The rest of the town (R11.5, R10.4). Squares and triangles and plain lines until CR-5 and CR-13.
   - [ ] The scrap dealer (a codename, D180), who deals in equipment: unwanted gear traded for something they have,
@@ -104,6 +109,14 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
   outlined and snapped to the palette, one layer at a time from the same pose, exported for `npm run sprite import`.
   Free CC0 animated low-poly characters (Quaternius, for one) may stand in for hand-built figures once their licence is
   checked, credited in `assets/CREDITS.md`. Needs a painted interior to fit to; until then, the inn's placeholder.
+- [ ] **8.27** The dwarves' path to the upper river (D228): the dwarf gourmet's next quest, once his first order is
+  done, which points out the upper river (`learn: spot river upper-river`) and brings it back into the demo. Until
+  it exists he only says "another time". Questions for the owner before it starts: what he asks for, and how the path
+  is shown (a guide, a map, an escort?). Today the upper river is known as soon as the river opens, so it shows greyed
+  on the map from the dwarf's first reward on; the quest will want it `learnAfter` or behind a need.
+- [ ] **8.28** The lower river, working differently (the owner, 2026-12-09, D228): how it is reached and what is
+  there, still the owner's to say. Today it is noticed after 20 casts at the river, and the bottle quest sends the
+  player there; both wait, out of play, while it is off.
 - [ ] **8.15** The peoples in play (D188): what being a dwarf, a human or an orc changes for the player beyond looks,
   and `{race}` in events (`docs/events.md`), so an event can name the player's people or branch on it. Questions for
   the owner before it starts: which differences (stats, perks, prices, how townsfolk greet them), and how big.
@@ -136,7 +149,9 @@ event, a little flavour for what's going on, and a choice whose words don't say 
 A minigame may be **drawn on the scene** (over the water, the spot still showing) **or be a new scene entirely**, as
 fish-swim is. A new one: its name in `MINIGAMES`, what it rolls in `rollMinigame` and its rules in
 `src/engine/minigames.js`, its drawing in `src/scene/minigames.js`, its frame and input in `src/main.js`
-(`updateMinigame`, `kickMinigame`), its word in `docs/events.md`.
+(`updateMinigame`, `kickMinigame`), its word in `docs/events.md`. **New minigames start as prototypes (D227):** the
+owner finds the fun in Claude Desktop with the `minigame-prototype` skill (`npm run minigame-skill` builds it), and
+Claude ports the page with the `minigame-port` project skill, which lists every step above and more.
 
 Done: 14.1, the fish that can't swim, `play:` and `catch:` (D206); 14.2, the helped fish comes back, `pool:`,
 `trigger: catch` and `release:` (D207); 14.3, the water devil, `play: fish-bombs` drawn over the spot, and
@@ -285,8 +300,14 @@ the owner or a place in a phase.
   it could go with its tests.
 - **A failed load** (the scripts never arrive, say no network for the graphics library) leaves a blank background.
   A line of text could say so.
-- **The rivers' unlock order** is still the interim one (D161): the upper river opens with the town, the lower river
-  and the mouth are noticed after 20 and 50 casts there.
+- **The rivers' unlock order** (D161, D228): the river opens with the dwarf gourmet's order done, which points out
+  the river mouth; the upper river (8.27) and the lower river (8.28) are off in the demo. The mouth's own
+  `learnAfter` (50 casts at the river) and the lower river's (20) are left in place, unreachable while the rest of
+  the river is off.
+- **The demo and the dwarf gourmet have never been seen in a browser** (D228): the greyed marks on the map, their
+  "(not in the demo)" name, the dwarf and his table at the inn, his chatter over his head and his long list of
+  wanted fish in the event pop-up are tested in node only. `npm run verify` has no check for them yet, and
+  `npm run sim` never hands fish in.
 - **Goblin gear has never been seen in play** (D193): the pieces came with 8.18, but their log lines and tooltip
   lines are only tested, never seen in a browser, nor the rebuilding debuff on the bar (D195), nor the bird on the
   fence or its pop-ups. `npm run sim` never equips a goblin piece. An extra item it
@@ -371,7 +392,8 @@ placeholder, it's added here.
   figure on a dark patch, 8.20). The sewers' painting (8.20, `src/scene/sewers.js`): the brick wall, pillars,
   arched outflow, dripping pipe, lamp, cobbled ledge and brown water in flat shapes after the owner's reference
   (`docs/design/sewers/reference-sewers.jpg`), with the ladder and the Guild's man as hotspots
-  (`content/locations/sewers.json`). The Elven cogwheel, the Guild pouch, the goblin gear and the Guild token are on
+  (`content/locations/sewers.json`). The dwarf gourmet at the inn's corner table, a figure behind a second table
+  (D228). The Elven cogwheel, the Guild pouch, the goblin gear and the Guild token are on
   default icons, and the Sewer ratfish swims in a bullhead's shape in sewer browns, with no icon (8.20).* The interiors are painted from photos like the spots;
   the owner looks for interior photos with simple, consistent perspective, so the 3D figures of 8.14 fit them
   (D187). The people in them are drawn over 8.14's renders, their scale found by trial.
@@ -458,7 +480,9 @@ placeholder, it's added here.
   (`content/rules/fight-styles.json`), and six placeholder taste lines (`docs/placeholders.md` lists them).*
 - [ ] **CR-13** What the town's people say: the inn, the scrap dealer, the junk collector, the Alchemist, the raid
   orders (8.3, 8.6, 8.8, 8.12).
-  *From Phase 10: Claude's events (`welcome`, `nightfall`, `innkeeper-first`, `the-inn`, `your-room`, `alchemist`,
+  *From 8.26: the dwarf gourmet's event (`dwarf-gourmet`, the opening line the owner's, edited) and chatter
+  (`content/chatter/gourmet.json`), his role "Gourmet", and the two lines for spots out of the demo
+  (`error.notInDemo`, `map.notInDemo`).* *From Phase 10: Claude's events (`welcome`, `nightfall`, `innkeeper-first`, `the-inn`, `your-room`, `alchemist`,
   `swamp-ghost`, all `placeholder: true`) and the new log lines (`PLACEHOLDER_UI` in `src/strings.js`); the
   innkeeper's first words are the owner's, edited.* *From 8.23: the chatter's placeholder lines
   (`content/chatter/`; `docs/placeholders.md` lists them): the bird's, the Guild's man's in the sewers, the

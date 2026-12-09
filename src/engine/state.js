@@ -437,7 +437,7 @@ const MIGRATIONS = {
     const known = {};
     for (const [loc, data] of Object.entries(content.locations)) {
       for (const s of data.spots ?? []) known[knownKey(loc, 'spot', s.id)] = 'heard';
-      const items = locationList(loc).items;
+      const items = locationList(loc, { demo: false }).items;
       for (const id of Object.keys(save.found ?? {})) if (items.includes(id)) known[knownKey(loc, 'item', id)] = 'found';
     }
     for (const [id, e] of Object.entries(save.book?.fish ?? {})) {

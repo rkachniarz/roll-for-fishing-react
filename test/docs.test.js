@@ -27,8 +27,9 @@ const RECORDS = new Set(['docs/decisions.md', 'docs/history.md', 'docs/PORTING-N
 /** The owner's own documents, kept as they wrote them. */
 const OWNERS = new Set(['OLD-CONCEPT.md']);
 
-/** Docs that are instructions for an agent rather than part of the project's documentation. */
-const AGENTS = (/** @type {string} */ f) => f.startsWith('.claude/');
+/** Docs that are instructions for an agent rather than part of the project's documentation: the project skills, and
+ * the Claude Desktop skill built from tools/minigame-skill/ (D227). */
+const AGENTS = (/** @type {string} */ f) => f.startsWith('.claude/') || f === 'tools/minigame-skill/SKILL.md';
 
 const decisions = read('docs/decisions.md');
 /** @type {Map<number, string>} */

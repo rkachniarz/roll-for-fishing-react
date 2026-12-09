@@ -27,6 +27,35 @@ Items with no note are left alone.
 
 Newest first.
 
+## The demo and the dwarf gourmet: Claude's calls (8.26, D228)
+
+- **The dwarf's opening line, edited from yours:** "Every cook in Ferrstad swears the finest fish come from the
+  river. That I must taste for myself! But first, bring me everything these shores have to offer!" "But first" is
+  added, so the lake order reads as the step before the river. Keep it?
+
+- **The rest of his words are Claude's** (`content/events/dwarf-gourmet.md`, `content/chatter/gourmet.json`): the
+  napkin in his beard, his list of what's still wanted as "· roach · rudd …", the napkin map to the river mouth,
+  "another time, friend" once it's done, and five chatter lines (two of them calls). His role reads "Gourmet", his
+  first name is rolled from the dwarf list.
+
+- **250 XP for the whole order**, the most any event gives (the scholar's three pages give 100). The order spans a
+  game year (34 species, five epic, every season). More, less?
+
+- **Where he sits:** at a second table on the inn's right, in front of the bar (x 168, y 160; his table at x 150,
+  y 186), a figure 34 pixels tall where the scholar is 40, in brown. Never seen in a browser yet.
+
+- **The grey of a mark out of the demo** on the map (`#9a907e`, faded ink on the paper), and its name, "Rocky shore
+  (not in the demo)"; travelling there from elsewhere says "That place isn't in the demo yet." Placeholders.
+
+- **The dev bench still goes anywhere**, spots out of the demo included, so they can be looked at while being worked
+  on. Or should it obey the demo too?
+
+- **Once the dwarf opens the river, the upper river shows on the map at once, greyed**, since it has always been
+  known as soon as the river is. It hints at more to come; it could stay hidden until 8.27 instead.
+
+- **Nightfall's three choices no longer say `open: river`**, so the river now comes only from the dwarf, even with
+  the demo switched off. Was that what you meant by "dwarves need to show you a path there first"?
+
 ## Starting stats and the classes: Claude's calls (Phase 16, D213)
 
 - **The classes' levelling, measured on the build** (16.6, numbers in `docs/history.md`): the Rogue reaches level 5
@@ -34,18 +63,12 @@ Newest first.
   Wizard is the slowest (about 320 casts to level 5) and loses the most fights (56–60%). D213 allowed the Rogue to be
   slower. Leave it, or slow the Rogue (its white-item XP at a third of the level?) or speed the Wizard? Nothing was
   retuned.
-- **Overwhelm comes late** (16.6): at level 7, about 1,050 casts in, so most of a 1,000-cast game never sees it; once
-  taken it cuts the Fighter's lost fights by about 10 points. And Deep Dive beats Full Force at level 5 by about 0.12
-  XP a cast. Fine as they are?
 
 - **The log for a fish caught again after being let go** (16.13, D226; placeholders, CR-12): "You caught: Roach (20
   cm). No XP: you let this one go before.", the XP left out of the line. The dive's and Jump In's catch lines add the
   same sentence. Reads right?
-- **A twin of a fish let go gives its XP** (16.13, D226): the stew's identical twin is a fish of its own, never let
-  go. Fine?
-- **Bend Reality on a fish let go gives no XP either** (16.13, D226): the fish still grows, and the log says "You
-  bend reality around Roach. It grows to 25 cm. No XP: you let this one go before." Or should growing give the
-  difference?
+> No log line
+
 
 - **Jump In's target** (16.12, D225; placeholder, CR-22): each piece a trapezoid 15 pixels long and 5 deep, from
   black outside to red inside, 3 pixels clear of the fish; they fly in over 0.48 s, each setting off up to 0.16 s
@@ -54,30 +77,17 @@ Newest first.
 - **A click counts only once every piece has arrived** (16.12): a click while they still fly does nothing. Or should
   an early click land it too?
 - **Up to 5 of the pool's fish swim by** in Jump In's view (`JUMP_SWIMMERS`), the dive showing 3. Fine?
-- **A reload while Jump In waits lands the fish** (D225), as the click would have; the dive's reload puts its fish
-  back in the pool instead. Fine?
-- **Jump In's log lines** (`PLACEHOLDER_UI`): "You jump in after it!" and "You beat [fish] into submission. Into the
-  bucket it goes.", after the perk's own text. Reads right?
-- **Deep Dive** (placeholder, CR-12), the level-5 passive's name, and its text: "Jump In takes you under the water
-  for a few seconds, among the fish there: strike at each, and every one you beat goes in your bucket."
-- **Ambidextrous Angling's text** (placeholder): "You can equip a second pole. It does nothing yet." No second pole
-  slot comes with it yet. Fine until the second pole is decided?
-- **A saved Fighter that took Overwhelm at level 5** is given Ambidextrous Angling at 7 without a choice, being the
-  only perk left there. Fine, or should it be offered something in its place?
 
-- **Look Underwater's Skill goes with the fish, not the perk** (16.11, D224): a fish's looks give the Skill to
-  whoever fishes it, with no check that Look Underwater is held. Only a Wizard with it can look, so today it is the
-  same either way. Or should the Skill need the perk held, in case something else ever shows a fish?
+
 - **Look Underwater's text** (placeholder, CR-12): "…The better you know a fish, the better you fight it: +1 Fishing
   Skill against one you have seen as a shadow, +2 in its colours, +3 once you know what it is." Reads right?
+> Too wordy. Don't explain, leave it at "...fight it".
 - **The roll shows it as "+ 3 Look Underwater"** (16.11), the perk's name as the term, as an item's or perk's
   bonus shows. Or a word of its own ("known")?
-- **Rift Fishing can be drawn at level 2 too** (16.11, D224), as every class perk with no level is, before level 4
-  offers it for certain. Or keep it out of the draw before level 4?
-- **The dive gives no Look Underwater Skill** (16.11, D224): it isn't the fishing roll, and only a Fighter dives.
-  Fine?
+
 - **A saved Wizard that took Look Underwater at a universal level** is offered only Recall at level 3, given
   without a choice; one that took Rift Fishing at level 3 gets two drawn perks at level 4. Fine?
+> Look underwater at level 3
 
 - **The bite on a d20** (16.1): d20 + Fish Find ≥ 11 rather than keeping the d100 and counting each point as 5. The
   same odds a point; the d20 matches the fishing roll, but the bite loses the d100's fine steps. Fine?
@@ -142,6 +152,18 @@ Newest first.
 - **The omens' colours in the log** (`styles.css`): the green sun's #8fd14f in the dark theme and #2f7a12 in the
   light, the blood moon's #e0503a and #a3160f. Read well on both, and apart from the bad news's red?
 - **The aquarium's predators don't grow** when they eat (D212 is the pools only). Should they?
+
+## The minigame prototype skill: to try in Claude Desktop (D227)
+
+`npm run minigame-skill`, then upload `dist/minigame-prototype.zip` in Claude Desktop (Settings, Capabilities,
+Skills). `dist/minigame-template.html` is the template as it plays.
+
+- **The example game in the template** (falling minnows, a d20 to grab one) is mine, there so a new prototype
+  plays from its first load. Fine, or would you rather it started from fish-bombs?
+- **Won or lost only:** the skill tells Claude Desktop that a minigame gives back nothing else, and to write any
+  other need (a score, fish saved) into the spec instead. Fine, or should prototypes be free to keep a score?
+- **Where a finished page goes:** the port skill expects it in `drafts/` (local only, not tracked). Fine, or
+  somewhere tracked, so the prototype is kept with the game?
 
 ## The water devil: to try in the game and on the art sheet (14.3)
 

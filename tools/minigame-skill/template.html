@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+MINIGAME SPEC
+=============
+Name: example (a stand-in: replace this whole block with the game's spec, as SKILL.md says)
+View: spot (drawn over a spot's painting: which spot) | own (a scene of its own: side on, top down…)
+In a sentence: minnows fall from the sky; tap one to grab it, a d20 against how low it is. Three land and it's lost;
+grab ten and it's won.
+Win: ten minnows grabbed.  Lose: three minnows land.
+Input: tap or click a minnow; Space does nothing but start it.
+Dice: a d20 per tap on a minnow, needing KNOBS.needs by height band.
+Numbers: every key of KNOBS, each marked (owner) when the owner set it by hand, (guess) when nobody has.
+Placeholders: the minnows (orange bars), the hearts, the stand-in backdrop.
+Ideas for the event around it: none yet.
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Minigame prototype</title>
+<style>
+  html, body { margin: 0; background: #14161c; color: #e8e2d0; font: 14px/1.4 system-ui, sans-serif; }
+  body { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 8px; min-height: 100vh; box-sizing: border-box; }
+  #stage { position: relative; touch-action: none; user-select: none; -webkit-user-select: none; }
+  canvas { display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+  #hint { position: absolute; left: 0; right: 0; bottom: 12%; text-align: center; pointer-events: none; text-shadow: 0 1px 0 #000, 0 0 4px #000; font-weight: 600; }
+  .word { position: absolute; transform: translate(-50%, -100%); pointer-events: none; font-weight: 700; white-space: nowrap;
+    text-shadow: 0 1px 0 #000, 0 0 3px #000; animation: rise 1.1s ease-out forwards; }
+  .word.roll { color: #ffd36b; } .word.ok { color: #7ee07e; } .word.bad { color: #ff6b5e; } .word.wild { color: #d79bff; }
+  @keyframes rise { from { opacity: 1; margin-top: 0; } to { opacity: 0; margin-top: -28px; } }
+  #bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: center; }
+  button { background: #2b2f3a; color: inherit; border: 1px solid #4a5060; border-radius: 4px; padding: 4px 10px; font: inherit; cursor: pointer; }
+  #knobs { display: none; grid-template-columns: max-content 1fr 4em; gap: 2px 8px; align-items: center; max-width: 520px; width: 100%; }
+  #knobs.open { display: grid; }
+  #knobs input { width: 100%; }
+  #knobs .copied { grid-column: 1 / -1; }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="canvas"></canvas><div id="hint"></div></div>
+<div id="bar"><span id="status"></span><button id="again" type="button">New game</button><button id="knobsButton" type="button">Knobs</button></div>
+<div id="knobs"></div>
+<script type="module">
+// ===== RNG =====
+// A copy of the game's src/rng.js and src/dice.js, put in by tools/minigame-skill.mjs. Never edit it: the rules draw
+// through it exactly as the game will, so the same seed and the same taps play the same game here and there.
+/*@include rng*/
+
+// ===== WORDS =====
+// Every word the game shows, by name, `{name}` filled in. They become `minigame.<game>.<name>` in the game's strings.
+const WORDS = {
+  hint: 'Tap a minnow to grab it',
+  need: '{need}+',
+  hit: '{value} Got it!',
+  missed: '{value} Missed',
+  won: 'Won!',
+  lost: 'Lost',
+};
+
+// ===== KNOBS =====
+/**
+ * Every number the game is tuned by, in the play area's pixels (256 × 256) and seconds. One comment each: what it
+ * does, and (owner) or (guess). The page's Knobs panel changes these as it plays.
+ */
+const KNOBS = {
+  /** Minnows to grab to win. (guess) */
+  goal: 10,
+  /** Minnows that may land before it's lost. (guess) */
+  hearts: 3,
+  /** Seconds between minnows at the start. (guess) */
+  every: 1.4,
+  /** The shortest wait between minnows, seconds. (guess) */
+  fastest: 0.6,
+  /** Seconds taken off the wait for each second played. (guess) */
+  ramp: 0.02,
+  /** How fast a minnow falls, pixels a second. (guess) */
+  fall: 60,
+  /** A tap counts this many pixels outside a minnow. (guess) */
+  margin: 6,
+  /** The ground row: a minnow reaching it lands. (guess) */
+  ground: 246,
+  /** What the d20 must reach to grab a minnow, by band from the top: higher up is easier. (guess) */
+  needs: [4, 8, 12, 16],
+};
+
+/** The Knobs panel's sliders: [min, max, step] per key of KNOBS. A key left out gets no slider. */
+const SLIDERS = {
+  goal: [1, 30, 1],
+  hearts: [1, 9, 1],
+  every: [0.2, 4, 0.05],
+  fastest: [0.1, 2, 0.05],
+  ramp: [0, 0.1, 0.005],
+  fall: [10, 200, 1],
+  margin: [0, 16, 1],
+};
+
+// ===== RULES =====
+// Pure functions of the run, the time gone by and the player's input. They never read a clock, never touch the page,
+// and never use Math.random: every draw comes from the run's own stream, `draw(run)`, so a seed replays the game.
+// A run is plain data (numbers, strings, arrays, objects), so structuredClone copies it.
+//
+//   start(seed, view)       a new run, waiting for the first tap or key
+//   step(run, dt, view)     the run moved on by dt seconds (at most 1/120 at a time)
+//   tap(run, point | null)  a tap at a point in the play area, or a key (null); the first one starts the run
+//   run.over                null while it plays, then 'won' or 'lost'
+//   run.fx                  what happened lately, for the page to show once: { id, kind, x, y, at, ... }
+//
+// `view` is { left, right, horizon }: the visible edges in play-area pixels (wider than 0..256 on a wide screen, in
+// the game) and the spot's horizon row.
+
+/** Draws the next number in [0, 1) from the run's stream. Changes the run. */
+function draw(run) {
+  const rng = createRng(run.rand);
+  const v = rng.next();
+  run.rand = rng.state;
+  return v;
+}
+
+/** A named die from the run's stream: the game's dice are named functions (roll20, roll6…), never roll('NdM'). */
+function rollD20(run) {
+  const rng = createRng(run.rand);
+  const v = diceFor(rng).roll20();
+  run.rand = rng.state;
+  return v;
+}
+
+/** Something for the page to show once. Changes the run. */
+function show(run, fx) {
+  run.fx.push({ ...fx, id: ++run.ids, at: run.clock });
+}
+
+/** How long an effect stays in run.fx, seconds. */
+const FX_LIFE = 1.2;
+
+function start(seed, view) {
+  return {
+    rand: seed >>> 0,
+    t: 0,
+    clock: 0,
+    started: false,
+    over: null,
+    hearts: KNOBS.hearts,
+    got: 0,
+    next: 0.5,
+    minnows: [],
+    fx: [],
+    ids: 0,
+  };
+}
+
+/** Which band a height is in, 0 at the top, for KNOBS.needs. */
+function band(y) {
+  return Math.min(KNOBS.needs.length - 1, Math.max(0, Math.floor((y / KNOBS.ground) * KNOBS.needs.length)));
+}
+
+function step(run, dt, view) {
+  if (!run.started || run.over) return run;
+  const next = structuredClone(run);
+  next.clock += dt;
+  next.t += dt;
+  next.fx = next.fx.filter((f) => next.clock - f.at < FX_LIFE);
+  if (next.t >= next.next) {
+    const x = Math.round(view.left + 10 + draw(next) * (view.right - view.left - 20));
+    next.minnows.push({ id: ++next.ids, x, y: -4 });
+    next.next = next.t + Math.max(KNOBS.fastest, KNOBS.every - KNOBS.ramp * next.t);
+  }
+  for (const m of next.minnows) m.y += KNOBS.fall * dt;
+  for (const m of next.minnows.filter((o) => o.y >= KNOBS.ground)) {
+    show(next, { kind: 'land', x: m.x, y: KNOBS.ground });
+    next.hearts -= 1;
+  }
+  next.minnows = next.minnows.filter((o) => o.y < KNOBS.ground);
+  if (next.hearts <= 0) next.over = 'lost';
+  return next;
+}
+
+function tap(run, point) {
+  if (run.over) return run;
+  const next = structuredClone(run);
+  if (!next.started) {
+    next.started = true;
+    return next;
+  }
+  if (!point) return run;
+  const hit = next.minnows.find((m) => Math.abs(m.x - point.x) <= 3 + KNOBS.margin && Math.abs(m.y - point.y) <= 2 + KNOBS.margin);
+  if (!hit) return next;
+  const need = KNOBS.needs[band(hit.y)];
+  const value = rollD20(next);
+  const ok = value >= need;
+  show(next, { kind: 'toss', x: hit.x, y: hit.y, need, value, hit: ok });
+  if (ok) {
+    next.minnows = next.minnows.filter((m) => m !== hit);
+    next.got += 1;
+    if (next.got >= KNOBS.goal) next.over = 'won';
+  }
+  return next;
+}
+
+// ===== DRAW =====
+// The run drawn in whole pixels, on the 256 × 256 play area. Only `px` and `pattern` draw: each becomes a
+// `g.rect(x, y, w, h).fill(...)` in the game. Never scale a drawing: a thing that looks nearer is a bigger drawing of
+// its own (one per size). Colours live in COLOURS. Cosmetic randomness (sparkles, wobble) comes from `scenery`, never
+// from the run's stream.
+
+const COLOURS = {
+  minnow: '#e8913a',
+  minnowEdge: '#8a4a1a',
+  heart: '#d8323c',
+  heartEmpty: '#3a1a1e',
+  splash: '#dfeef2',
+};
+
+/** A heart, 7 × 6 pixels. */
+const HEART = ['.##.##.', '#######', '#######', '.#####.', '..###..', '...#...'];
+
+/**
+ * @param {(x: number, y: number, w: number, h: number, colour: string, alpha?: number) => void} px
+ * @param {(rows: string[], x: number, y: number, colour: string) => void} pattern
+ * @param {() => number} scenery  Cosmetic only.
+ */
+function drawRun(px, pattern, scenery, run, view) {
+  for (const m of run.minnows) {
+    const x = Math.round(m.x);
+    const y = Math.round(m.y);
+    px(x - 3, y - 1, 7, 3, COLOURS.minnowEdge);
+    px(x - 2, y - 1, 5, 2, COLOURS.minnow);
+    px(x + 4, y - 2, 1, 4, COLOURS.minnowEdge);
+  }
+  for (const e of run.fx) {
+    const age = run.clock - e.at;
+    if (e.kind === 'land' && age < 0.3) {
+      for (let i = 0; i < 5; i++) px(Math.round(e.x + (i - 2) * age * 30), Math.round(e.y - age * 24 * (1 + (i % 3))), 1, 1, COLOURS.splash);
+    }
+  }
+  const middle = Math.round((view.left + view.right) / 2);
+  const first = middle - Math.round((KNOBS.hearts * 9 - 2) / 2);
+  for (let i = 0; i < KNOBS.hearts; i++) pattern(HEART, first + i * 9, 247, i < run.hearts ? COLOURS.heart : COLOURS.heartEmpty);
+}
+
+/**
+ * What a moment says over the scene, as floating words: { text, tone } or null. Tones: roll, ok, bad, wild.
+ * Only looks: the run has already decided everything.
+ */
+function speak(e) {
+  if (e.kind === 'toss') return [
+    { text: say('need', { need: e.need }), tone: 'roll' },
+    { text: say(e.hit ? 'hit' : 'missed', { value: e.value }), tone: e.hit ? 'ok' : 'bad', later: 0.35 },
+  ];
+  return null;
+}
+
+// ===== BACKDROP =====
+// What the game draws behind. For a 'spot' game, the spot's painting: set SPOT_PICTURE to a data: URL of one of the
+// skill's reference/pictures/spot-*.png (640 × 512, the game's 320 × 256 scene at 2×) and the play area is cut from
+// its middle, as the game shows it; left null, flat stand-in colours. Not ported: the game has the real painting.
+// For an 'own' game (any view: side on, top down…), draw the whole scene here; the port moves it into the game.
+const SPOT_PICTURE = null;
+/** Where that painting's horizon is, in play-area rows (the open water's is 110; the reference says each spot's). */
+const HORIZON = 110;
+let spotImage = null;
+if (SPOT_PICTURE) {
+  spotImage = new Image();
+  spotImage.src = SPOT_PICTURE;
+}
+function drawBackdrop(px, view) {
+  if (spotImage?.complete && spotImage.naturalWidth) {
+    // The picture is at 2×, so halving it lands on whole pixels; the play area starts 32 scene pixels in.
+    ctx.drawImage(spotImage, 64, 0, 512, 512, 0, 0, 256, 256);
+    return;
+  }
+  px(0, 0, 256, view.horizon, '#7fb4d8');
+  px(0, view.horizon, 256, 256 - view.horizon, '#2f6a7a');
+  px(0, view.horizon, 256, 1, '#a8d4e0');
+}
+
+// ===== PAGE =====
+// Plays the rules in real time, as the game's page does. Change only what the game needs and say why in the spec.
+
+const SIZE = 256;
+const STEP = 1 / 120;
+const HOLD_MS = 900;
+const VIEW = { left: 0, right: SIZE, horizon: HORIZON };
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+const stage = document.getElementById('stage');
+const hint = document.getElementById('hint');
+const status = document.getElementById('status');
+canvas.width = SIZE;
+canvas.height = SIZE;
+ctx.imageSmoothingEnabled = false;
+
+/** Whole device pixels per play-area pixel, so nothing smears. */
+function fit() {
+  const dpr = window.devicePixelRatio || 1;
+  const room = Math.min(window.innerWidth - 16, window.innerHeight - 120);
+  const scale = Math.max(1, Math.floor((room * dpr) / SIZE));
+  const css = (SIZE * scale) / dpr;
+  canvas.style.width = canvas.style.height = `${css}px`;
+}
+window.addEventListener('resize', fit);
+fit();
+
+const px = (x, y, w, h, colour, alpha = 1) => {
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = colour;
+  ctx.fillRect(Math.round(x), Math.round(y), w, h);
+  ctx.globalAlpha = 1;
+};
+const pattern = (rows, x, y, colour) =>
+  rows.forEach((row, j) => [...row].forEach((c, i) => c === '#' && px(x + i, y + j, 1, 1, colour)));
+const say = (name, fill = {}) => WORDS[name].replace(/\{(\w+)\}/g, (_, k) => String(fill[k] ?? ''));
+
+let seed = Number(new URLSearchParams(location.hash.slice(1)).get('seed')) || crypto.getRandomValues(new Uint32Array(1))[0];
+let run;
+let scenery;
+let seen = 0;
+let last = 0;
+let doneAt = 0;
+let games = 0;
+
+function newGame() {
+  run = start(seed, VIEW);
+  scenery = mulberry32(deriveSeed(seed, 'scenery'));
+  seen = 0;
+  doneAt = 0;
+  games += 1;
+  for (const w of stage.querySelectorAll('.word')) w.remove();
+}
+
+function float(text, tone, x, y) {
+  const rect = canvas.getBoundingClientRect();
+  const el = document.createElement('div');
+  el.className = `word ${tone}`;
+  el.textContent = text;
+  el.style.left = `${(x / SIZE) * rect.width}px`;
+  el.style.top = `${(y / SIZE) * rect.height}px`;
+  stage.appendChild(el);
+  setTimeout(() => el.remove(), 1200);
+}
+
+function toPlay(e) {
+  const rect = canvas.getBoundingClientRect();
+  return { x: ((e.clientX - rect.left) / rect.width) * SIZE, y: ((e.clientY - rect.top) / rect.height) * SIZE };
+}
+
+canvas.addEventListener('pointerdown', (e) => {
+  e.preventDefault();
+  if (!doneAt) run = tap(run, toPlay(e));
+});
+window.addEventListener('keydown', (e) => {
+  if (e.code === 'Space') {
+    e.preventDefault();
+    if (!doneAt) run = tap(run, null);
+  } else if (e.key === 'k' || e.key === 'K') toggleKnobs();
+});
+document.getElementById('again').addEventListener('click', () => {
+  seed = (seed + 1) >>> 0;
+  newGame();
+});
+
+function frame(now) {
+  let left = last ? Math.min(0.1, (now - last) / 1000) : 0;
+  last = now;
+  while (left > 0 && !run.over) {
+    run = step(run, Math.min(left, STEP), VIEW);
+    left -= STEP;
+  }
+  ctx.clearRect(0, 0, SIZE, SIZE);
+  drawBackdrop(px, VIEW);
+  drawRun(px, pattern, scenery, run, VIEW);
+  for (const e of run.fx) {
+    if (e.id <= seen) continue;
+    seen = e.id;
+    const words = speak(e);
+    for (const w of words ? [words].flat() : []) {
+      const game = games;
+      const go = () => game === games && float(w.text, w.tone, e.x, e.y);
+      if (w.later) setTimeout(go, w.later * 1000);
+      else go();
+    }
+  }
+  hint.hidden = run.started;
+  hint.textContent = say('hint');
+  if (run.over && !doneAt) doneAt = now + HOLD_MS;
+  const state = run.over && now >= doneAt ? `${say(run.over)} New game to play again.` : run.started ? `${run.t.toFixed(1)} s.` : 'Waiting for a tap';
+  status.textContent = `${state} Seed ${seed}.`;
+  requestAnimationFrame(frame);
+}
+
+// The Knobs panel: a slider per SLIDERS key, changing KNOBS as it plays, and the numbers to copy back.
+const panel = document.getElementById('knobs');
+function toggleKnobs() {
+  panel.classList.toggle('open');
+}
+document.getElementById('knobsButton').addEventListener('click', toggleKnobs);
+for (const [key, [min, max, stepSize]] of Object.entries(SLIDERS)) {
+  const label = document.createElement('label');
+  label.textContent = key;
+  const input = Object.assign(document.createElement('input'), { type: 'range', min, max, step: stepSize, value: KNOBS[key] });
+  const shown = document.createElement('span');
+  shown.textContent = KNOBS[key];
+  input.addEventListener('input', () => {
+    KNOBS[key] = Number(input.value);
+    shown.textContent = input.value;
+  });
+  panel.append(label, input, shown);
+}
+const copy = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Copy the numbers', className: 'copied' });
+copy.addEventListener('click', async () => {
+  const text = JSON.stringify(KNOBS, null, 2);
+  try {
+    await navigator.clipboard.writeText(text);
+    copy.textContent = 'Copied';
+  } catch {
+    copy.textContent = 'Copy failed: the numbers are in the console';
+    console.log(text);
+  }
+  setTimeout(() => (copy.textContent = 'Copy the numbers'), 1500);
+});
+panel.append(copy);
+
+newGame();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

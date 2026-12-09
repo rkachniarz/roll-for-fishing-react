@@ -1,0 +1,60 @@
+# Locations: what's in the demo, and how far each has come
+
+Every spot in the game, on or off in the demo (D228), with its progress. The game plays as a demo with a short list
+of spots, so each can get its own flavour with the place in view; the rest wait, switched off.
+
+**Not here:** why the demo works as it does (D228 in `docs/decisions.md`), the work still to do on each spot
+(DEV_PLAN.md: CR-1 for the paintings, 8.27 and 8.28 for the river), where the spots' facts came from
+(`docs/sources.md`).
+
+**Switching a spot on or off:** `content/rules/demo.json` lists the spots switched off, by location. Move the spot's
+row to the other half of this file in the same change (`test/demo.test.js` checks the two agree). A spot switched off
+still shows on the map once known, greyed, and can't be gone to; what only it holds (its fish, the events and
+treasure that lead there) is out of play. The rules are in D228, in `docs/decisions.md`.
+
+**Regular** spots are the fishing spots of the Lake and the River. **Special** ones are the rest: the sewers, the
+Mage Tower, the town.
+
+**The columns.** *Painting:* the scene (CR-1), the picture under the water (D159) and the compass facing of its sky
+(D166); "placeholder" is the open water stand-in (D171). *Fish:* the species the spot lists, and how many of them live
+at no other spot. *Events:* the ones that start there or send the player there. *Mood / notes:* the owner's, for the
+flavour aimed at and what's left to do.
+
+## In the demo
+
+### Regular
+
+| Spot | Location | Painting | Fish | Events | Mood / notes |
+|---|---|---|---|---|---|
+| Reedy shore (`reedy-shore`) | Lake | Painted, all four seasons (D117, D118); nothing under the water yet; faces east (90°) | 14 (5 only here) | Where a new game starts; `escaped-prisoner`, `prisoner-guard`, `the-marked-stone`, `fish-cant-swim`, `junk-collector`, `frog`; `swamp-ghost` sends the player here | |
+| Swamp (`swamp`) | Lake | Painted, all four seasons (D158), waiting on the owner's final pass; under the water painted (D159); no sky | 12 (9 only here) | `swamp-ghost`, `body-in-the-bog`, `junk-collector`, `frog` | |
+| Still water (`still-water`) | Lake | Painted as the pond, summer and autumn (D115, D116); nothing under the water yet; faces north-east (35°) | 12 (4 only here) | `junk-collector`, `frog` | |
+| River mouth (`river-mouth`) | River | Placeholder; faces east (95°) | 13 (2 only here) | Reached through `dwarf-gourmet` (the dwarf at the inn); `frog` | |
+
+### Special
+
+| Spot | Location | Painting | Fish | Events | Mood / notes |
+|---|---|---|---|---|---|
+| The outflow (`outflow`) | Sewers | Painted in flat shapes (8.20); no sky | 3 (1 only here) | `guild-offer` sends the player here; `sewer-ladder`, `guild-rats` | |
+| The square (`square`) | Town | Placeholder squares (CR-5) | — | `nightfall`, `guild-man`, `guild-man-back`, `guild-offer`, `mechanical-bird`, `mechanical-bird-again`, `bird-returns`, `sewer-ladder` | |
+| The inn (`inn`) | Town | Placeholder squares (CR-5) | — | `the-inn`, `innkeeper-first`, `inn-morning`, `inn-stairs`, `your-room`, `nightfall`, `the-scholar`, `dwarf-gourmet` | |
+| Your room (`room`) | Town | Placeholder squares (CR-5) | — | `your-room`, `the-inn`, `innkeeper-first` | |
+| The Alchemist's shop (`alchemist`) | Town | Placeholder squares (CR-5) | — | `alchemist` | |
+
+## Out of the demo
+
+### Regular
+
+| Spot | Location | Painting | Fish | Events | Mood / notes |
+|---|---|---|---|---|---|
+| Rocky shore (`rocky-shore`) | Lake | Placeholder; faces north-north-west (335°) | 9 (3 only here) | — | |
+| Open water (`open-water`) | Lake | Placeholder; faces west (270°) | 13 (8 only here) | `water-devil` | |
+| Deep water (`deep-water`) | Lake | Placeholder; faces south-west (210°) | 9 (2 only here) | — | |
+| Upper river (`upper-river`) | River | Placeholder; faces north-north-east (25°) | 12 (9 only here) | To come: the dwarf gourmet's next quest, the dwarves' path there (DEV_PLAN) | |
+| Lower river (`lower-river`) | River | Placeholder; faces north-east (60°) | 15 (8 only here) | `quest-bottle`, `quest-bottle-river`, `quest-bottle-reward` (out of play while it is off); how it is reached is to change (DEV_PLAN) | |
+
+### Special
+
+| Spot | Location | Painting | Fish | Events | Mood / notes |
+|---|---|---|---|---|---|
+| The first pool (`the-first-pool`) | Mage Tower | Placeholder; faces south (180°) | 6 (0 only here) | Opened by its three map fragments, which aren't found while it is off | |

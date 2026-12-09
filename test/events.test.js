@@ -12,6 +12,7 @@ import { PLACEHOLDERS, parseEvent, parseText } from '../tools/event-text.mjs';
 import { eventWords, sayEventText } from '../src/ui/event-words.js';
 import { buildContent, eventText } from '../tools/content.mjs';
 import { content } from '../src/generated/content.js';
+import { withAllSpots } from './all-spots.js';
 import { METER_FIRES, afterCast, arrive, canStart, choose, counter, meets, nextHalfYear, openSlide, startEvent, textNow, uselessJunk } from '../src/engine/events.js';
 import { clock } from '../src/engine/time.js';
 import { castLine, catchFish, tick, travel } from '../src/engine/game.js';
@@ -637,25 +638,26 @@ test('a visitor comes back only after so many casts or days (7.10)', () => {
   }
 });
 
-test('an event can move the player and hold them there until another lets them go (7.6, R10.8)', () => {
-  withEvent(eventFrom(`---\nid: test-portal\ntitle: x\nonce: false\n---\n\n## a\nx\n\n- In -> end\n  go: river lower-river\n  lock:\n- Out -> end\n  unlock:\n`), () => {
-    // The river is hidden until it is on the map (12.1): opened here.
-    const s = { ...game(), places: { river: 'open' } };
-    const moved = choose(startEvent(s, 'test-portal'), 0);
-    assert.equal(moved.state.location, 'river');
-    assert.equal(moved.state.spot, 'lower-river');
-    assert.equal(moved.state.locked, 'river');
-    assert.deepEqual(moved.events[0], { type: 'moved', location: 'river', spot: 'lower-river' });
-    const stuck = travel(moved.state, 'lake', 'reedy-shore');
-    assert.equal(stuck.error, 'locked');
-    assert.equal(stuck.state, moved.state);
-    assert.equal(travel(moved.state, 'river', 'upper-river').state.spot, 'upper-river', 'spots there are fine');
-    assert.equal(travel(moved.state, 'lake', 'reedy-shore', { force: true }).state.location, 'lake', 'the bench may');
-    const freed = choose(startEvent(moved.state, 'test-portal'), 1).state;
-    assert.equal(freed.locked, null);
-    assert.equal(travel(freed, 'lake', 'reedy-shore').state.location, 'lake');
-  });
-});
+test('an event can move the player and hold them there until another lets them go (7.6, R10.8)', () =>
+  withAllSpots(() => {
+    withEvent(eventFrom(`---\nid: test-portal\ntitle: x\nonce: false\n---\n\n## a\nx\n\n- In -> end\n  go: river lower-river\n  lock:\n- Out -> end\n  unlock:\n`), () => {
+      // The river is hidden until it is on the map (12.1): opened here.
+      const s = { ...game(), places: { river: 'open' } };
+      const moved = choose(startEvent(s, 'test-portal'), 0);
+      assert.equal(moved.state.location, 'river');
+      assert.equal(moved.state.spot, 'lower-river');
+      assert.equal(moved.state.locked, 'river');
+      assert.deepEqual(moved.events[0], { type: 'moved', location: 'river', spot: 'lower-river' });
+      const stuck = travel(moved.state, 'lake', 'reedy-shore');
+      assert.equal(stuck.error, 'locked');
+      assert.equal(stuck.state, moved.state);
+      assert.equal(travel(moved.state, 'river', 'upper-river').state.spot, 'upper-river', 'spots there are fine');
+      assert.equal(travel(moved.state, 'lake', 'reedy-shore', { force: true }).state.location, 'lake', 'the bench may');
+      const freed = choose(startEvent(moved.state, 'test-portal'), 1).state;
+      assert.equal(freed.locked, null);
+      assert.equal(travel(freed, 'lake', 'reedy-shore').state.location, 'lake');
+    });
+  }));
 
 test('trading junk: every useless piece goes, the reward by their total value (7.9)', () => {
   withEvent(eventFrom(`---\nid: test-collector\ntitle: x\nonce: false\n---\n\n## a\nx\n\n- Trade -> end\n  trade: junk junk-collector\n`), () => {
@@ -681,34 +683,35 @@ test('a version 7 save gets visitors and no hold', () => {
   assert.equal(migrated.locked, null);
 });
 
-test('the placeholder quest chain: a bottle, a hand-in at the river, a package (7.4)', () => {
-  const roach = { species: 'roach', subname: -1, band: 2, size: 20, difficulty: 1, xp: 1, rarity: 'common' };
-  const dice = diceFor(createRng(1));
-  // The river is hidden until it is on the map (12.1): opened here.
-  let s = { ...game(), places: { river: 'open' } };
-  // Fishing up the bottle starts the first event.
-  s = { ...s, bags: [{ id: 'message-in-a-bottle', count: 1 }] };
-  assert.deepEqual(afterCast(s, dice, { found: 'message-in-a-bottle' }), [{ type: 'event-started', event: 'quest-bottle' }]);
-  s = choose(s, 0).state;
-  assert.equal(s.flags['bottle-quest'], true);
-  // At the lower river, the stranger; without three roach only "Not yet".
-  let there = travel(s, 'river', 'lower-river');
-  assert.equal(there.state.event?.id, 'quest-bottle-river');
-  assert.equal(openSlide(there.state)?.choices.length, 1);
-  s = choose(there.state, 1).state;
-  s = { ...travel(s, 'lake', 'reedy-shore').state, bucket: [{ fish: roach, count: 4 }] };
-  there = travel(s, 'river', 'lower-river');
-  s = choose(there.state, 0).state;
-  assert.equal(s.bucket[0].count, 1, 'three roach handed in');
-  s = choose(s, 0).state;
-  assert.equal(s.event, null);
-  // The next cast's end brings the package.
-  assert.deepEqual(afterCast(s, dice, {}), [{ type: 'event-started', event: 'quest-bottle-reward' }]);
-  s = choose(s, 0).state;
-  assert.ok(s.bags.some((b) => b.id === 'horsehair-line'));
-  assert.equal(s.flags['bottle-done'], true);
-  assert.equal(travel(travel(s, 'lake', 'reedy-shore').state, 'river', 'lower-river').state.event, null, 'the stranger is gone');
-});
+test('the placeholder quest chain: a bottle, a hand-in at the river, a package (7.4)', () =>
+  withAllSpots(() => {
+    const roach = { species: 'roach', subname: -1, band: 2, size: 20, difficulty: 1, xp: 1, rarity: 'common' };
+    const dice = diceFor(createRng(1));
+    // The river is hidden until it is on the map (12.1): opened here.
+    let s = { ...game(), places: { river: 'open' } };
+    // Fishing up the bottle starts the first event.
+    s = { ...s, bags: [{ id: 'message-in-a-bottle', count: 1 }] };
+    assert.deepEqual(afterCast(s, dice, { found: 'message-in-a-bottle' }), [{ type: 'event-started', event: 'quest-bottle' }]);
+    s = choose(s, 0).state;
+    assert.equal(s.flags['bottle-quest'], true);
+    // At the lower river, the stranger; without three roach only "Not yet".
+    let there = travel(s, 'river', 'lower-river');
+    assert.equal(there.state.event?.id, 'quest-bottle-river');
+    assert.equal(openSlide(there.state)?.choices.length, 1);
+    s = choose(there.state, 1).state;
+    s = { ...travel(s, 'lake', 'reedy-shore').state, bucket: [{ fish: roach, count: 4 }] };
+    there = travel(s, 'river', 'lower-river');
+    s = choose(there.state, 0).state;
+    assert.equal(s.bucket[0].count, 1, 'three roach handed in');
+    s = choose(s, 0).state;
+    assert.equal(s.event, null);
+    // The next cast's end brings the package.
+    assert.deepEqual(afterCast(s, dice, {}), [{ type: 'event-started', event: 'quest-bottle-reward' }]);
+    s = choose(s, 0).state;
+    assert.ok(s.bags.some((b) => b.id === 'horsehair-line'));
+    assert.equal(s.flags['bottle-done'], true);
+    assert.equal(travel(travel(s, 'lake', 'reedy-shore').state, 'river', 'lower-river').state.event, null, 'the stranger is gone');
+  }));
 
 test('sets: pieces in the bags are counted, all of them handed in at once (8.7)', async () => {
   const { setPieces } = await import('../src/engine/events.js');

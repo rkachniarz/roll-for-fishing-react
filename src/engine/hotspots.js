@@ -31,7 +31,7 @@
 
 import { content } from '../generated/content.js';
 import { meetsAll, tapEvent } from './events.js';
-import { spotKnown } from './knowledge.js';
+import { spotInDemo, spotKnown } from './knowledge.js';
 import { quietCalls } from './chatter.js';
 
 /** @typedef {import('./state.js').GameState} GameState */
@@ -78,7 +78,7 @@ export function hotspotsHere(state) {
   const spot = loc.spots?.find((/** @type {{ id: string }} */ s) => s.id === state.spot);
   /** @type {Hotspot[]} */
   const all = (inside ? inside.hotspots : (!loc.town && spot?.hotspots) || loc.hotspots) ?? [];
-  return all.filter((h) => (!h.needs?.length || meetsAll(state, h.needs)) && (!h.go || h.otherwise || spotKnown(state, state.location, h.go)));
+  return all.filter((h) => (!h.needs?.length || meetsAll(state, h.needs)) && (!h.go || h.otherwise || (spotKnown(state, state.location, h.go) && spotInDemo(state.location, h.go))));
 }
 
 /**

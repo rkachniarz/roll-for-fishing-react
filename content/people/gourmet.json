@@ -1,0 +1,8 @@
+{
+  "$schema": "../../schemas/person.schema.json",
+  "id": "gourmet",
+  "placeholder": true,
+  "people": "dwarf",
+  "sex": "m",
+  "role": "Gourmet"
+}

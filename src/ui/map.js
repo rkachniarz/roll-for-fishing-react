@@ -1,7 +1,8 @@
 // @ts-check
 // The map (DEV_PLAN 12.1, CR-7): the owner's distressed paper with the lake
 // drawn on it, over the whole screen. A green circle is a spot known of, the
-// red one is where the player is; the name of the one under the pointer shows
+// red one is where the player is, a grey one a spot out of the demo (D228),
+// known of but not to be gone to; the name of the one under the pointer shows
 // at the paper's top. With a mouse, a click goes there; on a touch screen the
 // first tap names the spot and a second tap on it goes.
 //
@@ -34,12 +35,14 @@ const INK = '#3b2a1c';
 const LOOK = {
   known: { fill: '#3f9a42', light: '#8fd27f' },
   here: { fill: '#c23a2c', light: '#f08a6e' },
+  // Out of the demo (D228): faded ink on the paper, plainly not a place to go.
+  off: { fill: '#9a907e', light: '#c4baa6' },
 };
 
 /**
  * One mark as pixel art: a filled circle with an ink rim and a glint, and,
  * when `ring`, a ring of ink round it (hovered or picked).
- * @param {'known' | 'here'} kind
+ * @param {'known' | 'here' | 'off'} kind
  * @param {boolean} ring
  */
 function paintMark(kind, ring) {
@@ -121,7 +124,8 @@ export function createMap(root, on) {
     if (!state || !m) return '';
     const loc = content.locations[m.location];
     const spot = m.town ? t(loc.name) : t(loc.spots.find((/** @type {{ id: string }} */ s) => s.id === m.spot).name);
-    return capital(spot);
+    // Out of the demo (D228): it says so.
+    return m.off && !m.here ? t('map.notInDemo', { name: capital(spot) }) : capital(spot);
   }
 
   function renderName() {
@@ -134,7 +138,7 @@ export function createMap(root, on) {
 
   /** @param {MapMark} m */
   function go(m) {
-    if (!m.here) on.onTravel(m.location, m.spot);
+    if (!m.here && !m.off) on.onTravel(m.location, m.spot);
   }
 
   /**
@@ -165,7 +169,7 @@ export function createMap(root, on) {
     if (e.pointerType !== 'mouse') return;
     const m = markAt(e);
     const key = m ? keyOf(m) : null;
-    sheet.classList.toggle('pointing', Boolean(m && !m.here));
+    sheet.classList.toggle('pointing', Boolean(m && !m.here && !m.off));
     if (key === named) return;
     named = key;
     renderName();
@@ -199,16 +203,18 @@ export function createMap(root, on) {
       ...shownMarks.map((m) => {
         const b = document.createElement('button');
         b.type = 'button';
-        b.className = `map-mark ${m.here ? 'here' : 'known'}`;
+        const look = m.here ? 'here' : m.off ? 'off' : 'known';
+        b.className = `map-mark ${look}`;
         b.dataset.mark = keyOf(m);
         b.style.setProperty('--x', String(m.x));
         b.style.setProperty('--y', String(m.y));
         b.setAttribute('aria-label', nameFor(m));
         if (m.here) b.setAttribute('aria-current', 'location');
+        if (m.off && !m.here) b.setAttribute('aria-disabled', 'true');
         // Somewhere an event holds the player: no other location (R10.8, 7.6).
         if (s.locked && s.locked !== m.location) b.classList.add('held');
-        const plain = paintMark(m.here ? 'here' : 'known', false);
-        const ringed = paintMark(m.here ? 'here' : 'known', true);
+        const plain = paintMark(look, false);
+        const ringed = paintMark(look, true);
         plain.className = 'plain';
         ringed.className = 'ringed';
         b.append(plain, ringed);

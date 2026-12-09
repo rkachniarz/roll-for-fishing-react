@@ -61,7 +61,7 @@ import { afterCast, arrive } from './events.js';
 import { hasPerk, levelUp, perkSources } from './perks.js';
 import { LIGHTS, abilityStatus, spendCooldownCasts, startCooldown, tickCooldowns } from './abilities.js';
 import { clock } from './time.js';
-import { learn, noticeSpots, openByFragments, placeOpen, spotKnown } from './knowledge.js';
+import { learn, noticeSpots, openByFragments, placeOpen, spotInDemo, spotKnown } from './knowledge.js';
 import { stepTime } from './passage.js';
 import { conditionSources } from './conditions.js';
 import { DEEP_DIVE, startDive } from './dive.js';
@@ -619,6 +619,8 @@ export function travel(state, location, spot, { force = false } = {}) {
   if (!placeOpen(state, location) && !force) return { state, events: [], error: 'unknownPlace' };
   // Only to a spot the player knows of (R11.8); the bench goes anywhere.
   if (!spotKnown(state, location, spot) && !force) return { state, events: [], error: 'unknownSpot' };
+  // Not to a spot out of the demo (D228); the bench goes anywhere.
+  if (!spotInDemo(location, spot) && !force) return { state, events: [], error: 'notInDemo' };
   // A lit ability acts on a fish at the spot it lit up; it goes dark here, as
   // it does when the next line goes out (D96).
   const next = structuredClone(state);

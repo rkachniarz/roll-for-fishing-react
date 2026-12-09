@@ -10853,6 +10853,31 @@ export const content = {
               "colour": "#7a5030",
               "placeholder": true,
               "needs": []
+            },
+            {
+              "id": "gourmet",
+              "x": 168,
+              "y": 160,
+              "w": 22,
+              "h": 34,
+              "shape": "figure",
+              "colour": "#5a3a2a",
+              "person": "gourmet",
+              "event": "dwarf-gourmet",
+              "chatter": "gourmet",
+              "placeholder": true,
+              "needs": []
+            },
+            {
+              "id": "gourmet-table",
+              "x": 150,
+              "y": 186,
+              "w": 60,
+              "h": 22,
+              "shape": "ellipse",
+              "colour": "#7a5030",
+              "placeholder": true,
+              "needs": []
             }
           ]
         },
@@ -15531,6 +15556,13 @@ export const content = {
       "people": "orc",
       "role": "person.alchemist.role"
     },
+    "gourmet": {
+      "id": "gourmet",
+      "placeholder": true,
+      "people": "dwarf",
+      "sex": "m",
+      "role": "person.gourmet.role"
+    },
     "innkeeper": {
       "id": "innkeeper",
       "placeholder": true,
@@ -15767,6 +15799,68 @@ export const content = {
               "kind": "fish",
               "species": null,
               "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    "gourmet": {
+      "id": "gourmet",
+      "placeholder": true,
+      "lines": [
+        {
+          "id": "hungry",
+          "text": "chatter.gourmet.lines.hungry.text",
+          "needs": [
+            {
+              "kind": "no-flag",
+              "name": "gourmet-order"
+            }
+          ],
+          "call": true
+        },
+        {
+          "id": "bucket",
+          "text": "chatter.gourmet.lines.bucket.text",
+          "needs": [
+            {
+              "kind": "flag",
+              "name": "gourmet-order"
+            },
+            {
+              "kind": "no-flag",
+              "name": "gourmet-done"
+            },
+            {
+              "kind": "fish",
+              "species": null,
+              "count": 1
+            }
+          ],
+          "call": true
+        },
+        {
+          "id": "cooks",
+          "text": "chatter.gourmet.lines.cooks.text",
+          "needs": []
+        },
+        {
+          "id": "napkin",
+          "text": "chatter.gourmet.lines.napkin.text",
+          "needs": [
+            {
+              "kind": "no-flag",
+              "name": "gourmet-done"
+            }
+          ]
+        },
+        {
+          "id": "upriver",
+          "text": "chatter.gourmet.lines.upriver.text",
+          "needs": [
+            {
+              "kind": "flag",
+              "name": "gourmet-done"
             }
           ]
         }
@@ -16189,6 +16283,23 @@ export const content = {
       "releasesPerLuck": 10,
       "maxLuck": 2,
       "xpPercent": 25
+    },
+    "demo": {
+      "id": "demo",
+      "disabled": {
+        "lake": [
+          "rocky-shore",
+          "open-water",
+          "deep-water"
+        ],
+        "river": [
+          "upper-river",
+          "lower-river"
+        ],
+        "mage-tower": [
+          "the-first-pool"
+        ]
+      }
     },
     "depth": {
       "id": "depth",
@@ -17910,6 +18021,1237 @@ export const content = {
       },
       "placeholder": true
     },
+    "dwarf-gourmet": {
+      "id": "dwarf-gourmet",
+      "title": [
+        "event.dwarf-gourmet.title"
+      ],
+      "once": false,
+      "trigger": "tap",
+      "needs": [],
+      "first": "start",
+      "slides": {
+        "start": {
+          "text": [
+            {
+              "needs": [
+                {
+                  "kind": "no-flag",
+                  "name": "gourmet-order"
+                }
+              ],
+              "text": "event.dwarf-gourmet.start.text.0"
+            },
+            "event.dwarf-gourmet.start.text.1",
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-order"
+                },
+                {
+                  "kind": "no-flag",
+                  "name": "gourmet-done"
+                }
+              ],
+              "text": "event.dwarf-gourmet.start.text.2"
+            },
+            "event.dwarf-gourmet.start.text.3",
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-order"
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-roach",
+                  "min": 0,
+                  "max": 0
+                }
+              ],
+              "text": "event.dwarf-gourmet.start.text.4"
+            },
+            "event.dwarf-gourmet.start.text.5",
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-order"
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-rudd",
+                  "min": 0,
+                  "max": 0
+                }
+              ],
+              "text": "event.dwarf-gourmet.start.text.6"
+            },
+            "event.dwarf-gourmet.start.text.7",
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-order"
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-perch",
+                  "min": 0,
+                  "max": 0
+                }
+              ],
+              "text": "event.dwarf-gourmet.start.text.8"
+            },
+            "event.dwarf-gourmet.start.text.9",
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-order"
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-yellow-perch",
+                  "min": 0,
+                  "max": 0
+                }
+              ],
+              "text": "event.dwarf-gourmet.start.text.10"
+            },
+            "event.dwarf-gourmet.start.text.11",
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-order"
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-pumpkinseed",
+                  "min": 0,
+                  "max": 0
+                }
+              ],
+              "text": "event.dwarf-gourmet.start.text.12"
+            },
+            "event.dwarf-gourmet.start.text.13",
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-order"
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-bluegill",
+                  "min": 0,
+                  "max": 0
+                }
+              ],
+              "text": "event.dwarf-gourmet.start.text.14"
+            },
+            "event.dwarf-gourmet.start.text.15",
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-order"
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-golden-shiner",
+                  "min": 0,
+                  "max": 0
+                }
+              ],
+              "text": "event.dwarf-gourmet.start.text.16"
+            },
+            "event.dwarf-gourmet.start.text.17",
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-order"
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-tench",
+                  "min": 0,
+                  "max": 0
+                }
+              ],
+              "text": "event.dwarf-gourmet.start.text.18"
+            },
+            "event.dwarf-gourmet.start.text.19",
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-order"
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-northern-pike",
+                  "min": 0,
+                  "max": 0
+                }
+              ],
+              "text": "event.dwarf-gourmet.start.text.20"
+            },
+            "event.dwarf-gourmet.start.text.21",
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-order"
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-largemouth-bass",
+                  "min": 0,
+                  "max": 0
+                }
+              ],
+              "text": "event.dwarf-gourmet.start.text.22"
+            },
+            "event.dwarf-gourmet.start.text.23",
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-order"
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-common-carp",
+                  "min": 0,
+                  "max": 0
+                }
+              ],
+              "text": "event.dwarf-gourmet.start.text.24"
+            },
+            "event.dwarf-gourmet.start.text.25",
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-order"
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-chain-pickerel",
+                  "min": 0,
+                  "max": 0
+                }
+              ],
+              "text": "event.dwarf-gourmet.start.text.26"
+            },
+            "event.dwarf-gourmet.start.text.27",
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-order"
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-cassalan-pike",
+                  "min": 0,
+                  "max": 0
+                }
+              ],
+              "text": "event.dwarf-gourmet.start.text.28"
+            },
+            "event.dwarf-gourmet.start.text.29",
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-order"
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-muskellunge",
+                  "min": 0,
+                  "max": 0
+                }
+              ],
+              "text": "event.dwarf-gourmet.start.text.30"
+            },
+            "event.dwarf-gourmet.start.text.31",
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-order"
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-crucian-carp",
+                  "min": 0,
+                  "max": 0
+                }
+              ],
+              "text": "event.dwarf-gourmet.start.text.32"
+            },
+            "event.dwarf-gourmet.start.text.33",
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-order"
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-ferrstad-carp",
+                  "min": 0,
+                  "max": 0
+                }
+              ],
+              "text": "event.dwarf-gourmet.start.text.34"
+            },
+            "event.dwarf-gourmet.start.text.35",
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-order"
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-central-mudminnow",
+                  "min": 0,
+                  "max": 0
+                }
+              ],
+              "text": "event.dwarf-gourmet.start.text.36"
+            },
+            "event.dwarf-gourmet.start.text.37",
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-order"
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-weatherfish",
+                  "min": 0,
+                  "max": 0
+                }
+              ],
+              "text": "event.dwarf-gourmet.start.text.38"
+            },
+            "event.dwarf-gourmet.start.text.39",
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-order"
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-brown-bullhead",
+                  "min": 0,
+                  "max": 0
+                }
+              ],
+              "text": "event.dwarf-gourmet.start.text.40"
+            },
+            "event.dwarf-gourmet.start.text.41",
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-order"
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-cassalan-sleeper",
+                  "min": 0,
+                  "max": 0
+                }
+              ],
+              "text": "event.dwarf-gourmet.start.text.42"
+            },
+            "event.dwarf-gourmet.start.text.43",
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-order"
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-mainland-eel",
+                  "min": 0,
+                  "max": 0
+                }
+              ],
+              "text": "event.dwarf-gourmet.start.text.44"
+            },
+            "event.dwarf-gourmet.start.text.45",
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-order"
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-bowfin",
+                  "min": 0,
+                  "max": 0
+                }
+              ],
+              "text": "event.dwarf-gourmet.start.text.46"
+            },
+            "event.dwarf-gourmet.start.text.47",
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-order"
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-northern-snakehead",
+                  "min": 0,
+                  "max": 0
+                }
+              ],
+              "text": "event.dwarf-gourmet.start.text.48"
+            },
+            "event.dwarf-gourmet.start.text.49",
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-order"
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-trahira",
+                  "min": 0,
+                  "max": 0
+                }
+              ],
+              "text": "event.dwarf-gourmet.start.text.50"
+            },
+            "event.dwarf-gourmet.start.text.51",
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-order"
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-mainland-mudminnow",
+                  "min": 0,
+                  "max": 0
+                }
+              ],
+              "text": "event.dwarf-gourmet.start.text.52"
+            },
+            "event.dwarf-gourmet.start.text.53",
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-order"
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-common-bream",
+                  "min": 0,
+                  "max": 0
+                }
+              ],
+              "text": "event.dwarf-gourmet.start.text.54"
+            },
+            "event.dwarf-gourmet.start.text.55",
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-order"
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-silver-bream",
+                  "min": 0,
+                  "max": 0
+                }
+              ],
+              "text": "event.dwarf-gourmet.start.text.56"
+            },
+            "event.dwarf-gourmet.start.text.57",
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-order"
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-black-crappie",
+                  "min": 0,
+                  "max": 0
+                }
+              ],
+              "text": "event.dwarf-gourmet.start.text.58"
+            },
+            "event.dwarf-gourmet.start.text.59",
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-order"
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-ide",
+                  "min": 0,
+                  "max": 0
+                }
+              ],
+              "text": "event.dwarf-gourmet.start.text.60"
+            },
+            "event.dwarf-gourmet.start.text.61",
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-order"
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-grasslands-silverside",
+                  "min": 0,
+                  "max": 0
+                }
+              ],
+              "text": "event.dwarf-gourmet.start.text.62"
+            },
+            "event.dwarf-gourmet.start.text.63",
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-order"
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-zander",
+                  "min": 0,
+                  "max": 0
+                }
+              ],
+              "text": "event.dwarf-gourmet.start.text.64"
+            },
+            "event.dwarf-gourmet.start.text.65",
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-order"
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-walleye",
+                  "min": 0,
+                  "max": 0
+                }
+              ],
+              "text": "event.dwarf-gourmet.start.text.66"
+            },
+            "event.dwarf-gourmet.start.text.67",
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-order"
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-grass-carp",
+                  "min": 0,
+                  "max": 0
+                }
+              ],
+              "text": "event.dwarf-gourmet.start.text.68"
+            },
+            "event.dwarf-gourmet.start.text.69",
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-order"
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-wels-catfish",
+                  "min": 0,
+                  "max": 0
+                }
+              ],
+              "text": "event.dwarf-gourmet.start.text.70"
+            },
+            "event.dwarf-gourmet.start.text.71",
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-done"
+                }
+              ],
+              "text": "event.dwarf-gourmet.start.text.72"
+            }
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.dwarf-gourmet.start.0"
+              ],
+              "to": "end",
+              "needs": [
+                {
+                  "kind": "no-flag",
+                  "name": "gourmet-order"
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-order",
+                  "set": true
+                }
+              ]
+            },
+            {
+              "text": [
+                "event.dwarf-gourmet.start.1"
+              ],
+              "to": "start",
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-order"
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "fish",
+                  "which": "species",
+                  "species": "roach",
+                  "count": 1,
+                  "tally": {
+                    "name": "gourmet-roach",
+                    "to": 1
+                  }
+                },
+                {
+                  "kind": "fish",
+                  "which": "species",
+                  "species": "rudd",
+                  "count": 1,
+                  "tally": {
+                    "name": "gourmet-rudd",
+                    "to": 1
+                  }
+                },
+                {
+                  "kind": "fish",
+                  "which": "species",
+                  "species": "perch",
+                  "count": 1,
+                  "tally": {
+                    "name": "gourmet-perch",
+                    "to": 1
+                  }
+                },
+                {
+                  "kind": "fish",
+                  "which": "species",
+                  "species": "yellow-perch",
+                  "count": 1,
+                  "tally": {
+                    "name": "gourmet-yellow-perch",
+                    "to": 1
+                  }
+                },
+                {
+                  "kind": "fish",
+                  "which": "species",
+                  "species": "pumpkinseed",
+                  "count": 1,
+                  "tally": {
+                    "name": "gourmet-pumpkinseed",
+                    "to": 1
+                  }
+                },
+                {
+                  "kind": "fish",
+                  "which": "species",
+                  "species": "bluegill",
+                  "count": 1,
+                  "tally": {
+                    "name": "gourmet-bluegill",
+                    "to": 1
+                  }
+                },
+                {
+                  "kind": "fish",
+                  "which": "species",
+                  "species": "golden-shiner",
+                  "count": 1,
+                  "tally": {
+                    "name": "gourmet-golden-shiner",
+                    "to": 1
+                  }
+                },
+                {
+                  "kind": "fish",
+                  "which": "species",
+                  "species": "tench",
+                  "count": 1,
+                  "tally": {
+                    "name": "gourmet-tench",
+                    "to": 1
+                  }
+                },
+                {
+                  "kind": "fish",
+                  "which": "species",
+                  "species": "northern-pike",
+                  "count": 1,
+                  "tally": {
+                    "name": "gourmet-northern-pike",
+                    "to": 1
+                  }
+                },
+                {
+                  "kind": "fish",
+                  "which": "species",
+                  "species": "largemouth-bass",
+                  "count": 1,
+                  "tally": {
+                    "name": "gourmet-largemouth-bass",
+                    "to": 1
+                  }
+                },
+                {
+                  "kind": "fish",
+                  "which": "species",
+                  "species": "common-carp",
+                  "count": 1,
+                  "tally": {
+                    "name": "gourmet-common-carp",
+                    "to": 1
+                  }
+                },
+                {
+                  "kind": "fish",
+                  "which": "species",
+                  "species": "chain-pickerel",
+                  "count": 1,
+                  "tally": {
+                    "name": "gourmet-chain-pickerel",
+                    "to": 1
+                  }
+                },
+                {
+                  "kind": "fish",
+                  "which": "species",
+                  "species": "cassalan-pike",
+                  "count": 1,
+                  "tally": {
+                    "name": "gourmet-cassalan-pike",
+                    "to": 1
+                  }
+                },
+                {
+                  "kind": "fish",
+                  "which": "species",
+                  "species": "muskellunge",
+                  "count": 1,
+                  "tally": {
+                    "name": "gourmet-muskellunge",
+                    "to": 1
+                  }
+                },
+                {
+                  "kind": "fish",
+                  "which": "species",
+                  "species": "crucian-carp",
+                  "count": 1,
+                  "tally": {
+                    "name": "gourmet-crucian-carp",
+                    "to": 1
+                  }
+                },
+                {
+                  "kind": "fish",
+                  "which": "species",
+                  "species": "ferrstad-carp",
+                  "count": 1,
+                  "tally": {
+                    "name": "gourmet-ferrstad-carp",
+                    "to": 1
+                  }
+                },
+                {
+                  "kind": "fish",
+                  "which": "species",
+                  "species": "central-mudminnow",
+                  "count": 1,
+                  "tally": {
+                    "name": "gourmet-central-mudminnow",
+                    "to": 1
+                  }
+                },
+                {
+                  "kind": "fish",
+                  "which": "species",
+                  "species": "weatherfish",
+                  "count": 1,
+                  "tally": {
+                    "name": "gourmet-weatherfish",
+                    "to": 1
+                  }
+                },
+                {
+                  "kind": "fish",
+                  "which": "species",
+                  "species": "brown-bullhead",
+                  "count": 1,
+                  "tally": {
+                    "name": "gourmet-brown-bullhead",
+                    "to": 1
+                  }
+                },
+                {
+                  "kind": "fish",
+                  "which": "species",
+                  "species": "cassalan-sleeper",
+                  "count": 1,
+                  "tally": {
+                    "name": "gourmet-cassalan-sleeper",
+                    "to": 1
+                  }
+                },
+                {
+                  "kind": "fish",
+                  "which": "species",
+                  "species": "mainland-eel",
+                  "count": 1,
+                  "tally": {
+                    "name": "gourmet-mainland-eel",
+                    "to": 1
+                  }
+                },
+                {
+                  "kind": "fish",
+                  "which": "species",
+                  "species": "bowfin",
+                  "count": 1,
+                  "tally": {
+                    "name": "gourmet-bowfin",
+                    "to": 1
+                  }
+                },
+                {
+                  "kind": "fish",
+                  "which": "species",
+                  "species": "northern-snakehead",
+                  "count": 1,
+                  "tally": {
+                    "name": "gourmet-northern-snakehead",
+                    "to": 1
+                  }
+                },
+                {
+                  "kind": "fish",
+                  "which": "species",
+                  "species": "trahira",
+                  "count": 1,
+                  "tally": {
+                    "name": "gourmet-trahira",
+                    "to": 1
+                  }
+                },
+                {
+                  "kind": "fish",
+                  "which": "species",
+                  "species": "mainland-mudminnow",
+                  "count": 1,
+                  "tally": {
+                    "name": "gourmet-mainland-mudminnow",
+                    "to": 1
+                  }
+                },
+                {
+                  "kind": "fish",
+                  "which": "species",
+                  "species": "common-bream",
+                  "count": 1,
+                  "tally": {
+                    "name": "gourmet-common-bream",
+                    "to": 1
+                  }
+                },
+                {
+                  "kind": "fish",
+                  "which": "species",
+                  "species": "silver-bream",
+                  "count": 1,
+                  "tally": {
+                    "name": "gourmet-silver-bream",
+                    "to": 1
+                  }
+                },
+                {
+                  "kind": "fish",
+                  "which": "species",
+                  "species": "black-crappie",
+                  "count": 1,
+                  "tally": {
+                    "name": "gourmet-black-crappie",
+                    "to": 1
+                  }
+                },
+                {
+                  "kind": "fish",
+                  "which": "species",
+                  "species": "ide",
+                  "count": 1,
+                  "tally": {
+                    "name": "gourmet-ide",
+                    "to": 1
+                  }
+                },
+                {
+                  "kind": "fish",
+                  "which": "species",
+                  "species": "grasslands-silverside",
+                  "count": 1,
+                  "tally": {
+                    "name": "gourmet-grasslands-silverside",
+                    "to": 1
+                  }
+                },
+                {
+                  "kind": "fish",
+                  "which": "species",
+                  "species": "zander",
+                  "count": 1,
+                  "tally": {
+                    "name": "gourmet-zander",
+                    "to": 1
+                  }
+                },
+                {
+                  "kind": "fish",
+                  "which": "species",
+                  "species": "walleye",
+                  "count": 1,
+                  "tally": {
+                    "name": "gourmet-walleye",
+                    "to": 1
+                  }
+                },
+                {
+                  "kind": "fish",
+                  "which": "species",
+                  "species": "grass-carp",
+                  "count": 1,
+                  "tally": {
+                    "name": "gourmet-grass-carp",
+                    "to": 1
+                  }
+                },
+                {
+                  "kind": "fish",
+                  "which": "species",
+                  "species": "wels-catfish",
+                  "count": 1,
+                  "tally": {
+                    "name": "gourmet-wels-catfish",
+                    "to": 1
+                  }
+                }
+              ]
+            },
+            {
+              "text": [
+                "event.dwarf-gourmet.start.2"
+              ],
+              "to": "done",
+              "needs": [
+                {
+                  "kind": "no-flag",
+                  "name": "gourmet-done"
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-roach",
+                  "min": 1,
+                  "max": null
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-rudd",
+                  "min": 1,
+                  "max": null
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-perch",
+                  "min": 1,
+                  "max": null
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-yellow-perch",
+                  "min": 1,
+                  "max": null
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-pumpkinseed",
+                  "min": 1,
+                  "max": null
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-bluegill",
+                  "min": 1,
+                  "max": null
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-golden-shiner",
+                  "min": 1,
+                  "max": null
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-tench",
+                  "min": 1,
+                  "max": null
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-northern-pike",
+                  "min": 1,
+                  "max": null
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-largemouth-bass",
+                  "min": 1,
+                  "max": null
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-common-carp",
+                  "min": 1,
+                  "max": null
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-chain-pickerel",
+                  "min": 1,
+                  "max": null
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-cassalan-pike",
+                  "min": 1,
+                  "max": null
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-muskellunge",
+                  "min": 1,
+                  "max": null
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-crucian-carp",
+                  "min": 1,
+                  "max": null
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-ferrstad-carp",
+                  "min": 1,
+                  "max": null
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-central-mudminnow",
+                  "min": 1,
+                  "max": null
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-weatherfish",
+                  "min": 1,
+                  "max": null
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-brown-bullhead",
+                  "min": 1,
+                  "max": null
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-cassalan-sleeper",
+                  "min": 1,
+                  "max": null
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-mainland-eel",
+                  "min": 1,
+                  "max": null
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-bowfin",
+                  "min": 1,
+                  "max": null
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-northern-snakehead",
+                  "min": 1,
+                  "max": null
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-trahira",
+                  "min": 1,
+                  "max": null
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-mainland-mudminnow",
+                  "min": 1,
+                  "max": null
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-common-bream",
+                  "min": 1,
+                  "max": null
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-silver-bream",
+                  "min": 1,
+                  "max": null
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-black-crappie",
+                  "min": 1,
+                  "max": null
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-ide",
+                  "min": 1,
+                  "max": null
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-grasslands-silverside",
+                  "min": 1,
+                  "max": null
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-zander",
+                  "min": 1,
+                  "max": null
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-walleye",
+                  "min": 1,
+                  "max": null
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-grass-carp",
+                  "min": 1,
+                  "max": null
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-wels-catfish",
+                  "min": 1,
+                  "max": null
+                }
+              ],
+              "effects": []
+            },
+            {
+              "text": [
+                "event.dwarf-gourmet.start.3"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        },
+        "done": {
+          "text": [
+            "event.dwarf-gourmet.done.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.dwarf-gourmet.done.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-done",
+                  "set": true
+                },
+                {
+                  "kind": "xp",
+                  "add": 250
+                },
+                {
+                  "kind": "place",
+                  "location": "river",
+                  "open": true
+                },
+                {
+                  "kind": "learn",
+                  "what": "spot",
+                  "location": "river",
+                  "id": "river-mouth"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "face": "gourmet",
+      "placeholder": true
+    },
     "escaped-prisoner": {
       "id": "escaped-prisoner",
       "title": [
@@ -19415,11 +20757,6 @@ export const content = {
                   "open": true
                 },
                 {
-                  "kind": "place",
-                  "location": "river",
-                  "open": true
-                },
-                {
                   "kind": "flag",
                   "name": "town-open",
                   "set": true
@@ -19444,11 +20781,6 @@ export const content = {
                   "open": true
                 },
                 {
-                  "kind": "place",
-                  "location": "river",
-                  "open": true
-                },
-                {
                   "kind": "flag",
                   "name": "town-open",
                   "set": true
@@ -19470,11 +20802,6 @@ export const content = {
                 {
                   "kind": "place",
                   "location": "town",
-                  "open": true
-                },
-                {
-                  "kind": "place",
-                  "location": "river",
                   "open": true
                 },
                 {
@@ -22379,6 +23706,7 @@ export const strings = {
     "names.orc.surnames.98": "Yomad",
     "names.orc.surnames.99": "Zakhchar",
     "person.alchemist.role": "Alchemist",
+    "person.gourmet.role": "Gourmet",
     "person.innkeeper.role": "Innkeeper",
     "person.junk-collector.role": "Ragpicker",
     "person.scholar.role": "Scholar",
@@ -22402,6 +23730,11 @@ export const strings = {
     "chatter.champion-witch.lines.bubble.text": "Bubble, bubble, little angler.",
     "chatter.champion-witch.lines.moon.text": "The night water is mine.",
     "chatter.champion-witch.lines.frogs.text": "One more cast and you're a frog.",
+    "chatter.gourmet.lines.hungry.text": "Fish! Who has fish for me?",
+    "chatter.gourmet.lines.bucket.text": "Is that a full bucket I smell?",
+    "chatter.gourmet.lines.cooks.text": "River fish, river fish. That's all the cooks ever talk about.",
+    "chatter.gourmet.lines.napkin.text": "A good napkin is half the meal.",
+    "chatter.gourmet.lines.upriver.text": "Upriver, now. That's where the real eating is.",
     "chatter.guild-man.lines.a-moment.text": "A moment of your time.",
     "chatter.guild-man.lines.rats-returned.text": "The rat problem has returned.",
     "chatter.guild-man.lines.not-nineteen.text": "Twenty ratfish. Not nineteen.",
@@ -22537,6 +23870,86 @@ export const strings = {
     "event.body-in-the-bog.they-run.0": "Let them go",
     "event.body-in-the-bog.you-run.text": "There are two of them, and one has a shovel. You run for town, and your bucket swings and spills the whole way.",
     "event.body-in-the-bog.you-run.0": "Keep running",
+    "event.dwarf-gourmet.title": "A dwarf with an appetite",
+    "event.dwarf-gourmet.start.text.0": "A stout dwarf sits alone at the corner table, a napkin tucked into his beard and an empty plate before him. \"Every cook in Ferrstad swears the finest fish come from the river. That I must taste for myself! But first, bring me everything these shores have to offer!\"",
+    "event.dwarf-gourmet.start.text.1": " ",
+    "event.dwarf-gourmet.start.text.2": "The dwarf sets down his fork. \"Well? What have you brought me?\" He runs a thick finger down his list. Still wanted:",
+    "event.dwarf-gourmet.start.text.3": " ",
+    "event.dwarf-gourmet.start.text.4": "· roach",
+    "event.dwarf-gourmet.start.text.5": " ",
+    "event.dwarf-gourmet.start.text.6": "· rudd",
+    "event.dwarf-gourmet.start.text.7": " ",
+    "event.dwarf-gourmet.start.text.8": "· perch",
+    "event.dwarf-gourmet.start.text.9": " ",
+    "event.dwarf-gourmet.start.text.10": "· yellow perch",
+    "event.dwarf-gourmet.start.text.11": " ",
+    "event.dwarf-gourmet.start.text.12": "· pumpkinseed",
+    "event.dwarf-gourmet.start.text.13": " ",
+    "event.dwarf-gourmet.start.text.14": "· bluegill",
+    "event.dwarf-gourmet.start.text.15": " ",
+    "event.dwarf-gourmet.start.text.16": "· golden shiner",
+    "event.dwarf-gourmet.start.text.17": " ",
+    "event.dwarf-gourmet.start.text.18": "· tench",
+    "event.dwarf-gourmet.start.text.19": " ",
+    "event.dwarf-gourmet.start.text.20": "· northern pike",
+    "event.dwarf-gourmet.start.text.21": " ",
+    "event.dwarf-gourmet.start.text.22": "· largemouth bass",
+    "event.dwarf-gourmet.start.text.23": " ",
+    "event.dwarf-gourmet.start.text.24": "· common carp",
+    "event.dwarf-gourmet.start.text.25": " ",
+    "event.dwarf-gourmet.start.text.26": "· chain pickerel",
+    "event.dwarf-gourmet.start.text.27": " ",
+    "event.dwarf-gourmet.start.text.28": "· Cassalan pike",
+    "event.dwarf-gourmet.start.text.29": " ",
+    "event.dwarf-gourmet.start.text.30": "· muskellunge",
+    "event.dwarf-gourmet.start.text.31": " ",
+    "event.dwarf-gourmet.start.text.32": "· crucian carp",
+    "event.dwarf-gourmet.start.text.33": " ",
+    "event.dwarf-gourmet.start.text.34": "· Ferrstad carp",
+    "event.dwarf-gourmet.start.text.35": " ",
+    "event.dwarf-gourmet.start.text.36": "· central mudminnow",
+    "event.dwarf-gourmet.start.text.37": " ",
+    "event.dwarf-gourmet.start.text.38": "· weatherfish",
+    "event.dwarf-gourmet.start.text.39": " ",
+    "event.dwarf-gourmet.start.text.40": "· brown bullhead",
+    "event.dwarf-gourmet.start.text.41": " ",
+    "event.dwarf-gourmet.start.text.42": "· Cassalan sleeper",
+    "event.dwarf-gourmet.start.text.43": " ",
+    "event.dwarf-gourmet.start.text.44": "· mainland eel",
+    "event.dwarf-gourmet.start.text.45": " ",
+    "event.dwarf-gourmet.start.text.46": "· bowfin",
+    "event.dwarf-gourmet.start.text.47": " ",
+    "event.dwarf-gourmet.start.text.48": "· northern snakehead",
+    "event.dwarf-gourmet.start.text.49": " ",
+    "event.dwarf-gourmet.start.text.50": "· trahira",
+    "event.dwarf-gourmet.start.text.51": " ",
+    "event.dwarf-gourmet.start.text.52": "· mainland mudminnow",
+    "event.dwarf-gourmet.start.text.53": " ",
+    "event.dwarf-gourmet.start.text.54": "· common bream",
+    "event.dwarf-gourmet.start.text.55": " ",
+    "event.dwarf-gourmet.start.text.56": "· silver bream",
+    "event.dwarf-gourmet.start.text.57": " ",
+    "event.dwarf-gourmet.start.text.58": "· black crappie",
+    "event.dwarf-gourmet.start.text.59": " ",
+    "event.dwarf-gourmet.start.text.60": "· ide",
+    "event.dwarf-gourmet.start.text.61": " ",
+    "event.dwarf-gourmet.start.text.62": "· grasslands silverside",
+    "event.dwarf-gourmet.start.text.63": " ",
+    "event.dwarf-gourmet.start.text.64": "· zander",
+    "event.dwarf-gourmet.start.text.65": " ",
+    "event.dwarf-gourmet.start.text.66": "· walleye",
+    "event.dwarf-gourmet.start.text.67": " ",
+    "event.dwarf-gourmet.start.text.68": "· grass carp",
+    "event.dwarf-gourmet.start.text.69": " ",
+    "event.dwarf-gourmet.start.text.70": "· wels catfish",
+    "event.dwarf-gourmet.start.text.71": " ",
+    "event.dwarf-gourmet.start.text.72": "The dwarf pats his belly. \"The river mouth suits you, I hope. Upriver, now, there's a path only my kin know. Another time, friend.\"",
+    "event.dwarf-gourmet.start.0": "One of everything? I'll see what I can catch",
+    "event.dwarf-gourmet.start.1": "Hand over what he still lacks",
+    "event.dwarf-gourmet.start.2": "That is all of them",
+    "event.dwarf-gourmet.start.3": "Not now",
+    "event.dwarf-gourmet.done.text": "The dwarf tastes the last of them, closes his eyes and sighs. \"The lake is not half bad. But the river, now...\" He draws you a map on his napkin: a path along the shore, down to where the river meets the lake. \"Go and see the river mouth. Tell me what bites.\"",
+    "event.dwarf-gourmet.done.0": "I will",
     "event.escaped-prisoner.title": "A man in the reeds",
     "event.escaped-prisoner.start.text": "The reeds thrash and part. A man crashes out of them, wild-eyed, his wrists in iron and a length of chain dragging in the mud. He sees you and goes still. Then he hisses:\n\n\"You haven't seen anything.\"\n\nHe sinks down among the reeds and is gone from sight, though not, you suspect, very far.",
     "event.escaped-prisoner.start.0": "Fish on",
@@ -22823,6 +24236,11 @@ export const placeholderKeys = [
   "chatter.champion-witch.lines.bubble.text",
   "chatter.champion-witch.lines.frogs.text",
   "chatter.champion-witch.lines.moon.text",
+  "chatter.gourmet.lines.bucket.text",
+  "chatter.gourmet.lines.cooks.text",
+  "chatter.gourmet.lines.hungry.text",
+  "chatter.gourmet.lines.napkin.text",
+  "chatter.gourmet.lines.upriver.text",
   "chatter.guild-man.lines.ladder.text",
   "chatter.guild-man.lines.not-nineteen.text",
   "chatter.guild-man.lines.remembers.text",
@@ -22867,6 +24285,86 @@ export const placeholderKeys = [
   "event.body-in-the-bog.title",
   "event.body-in-the-bog.you-run.0",
   "event.body-in-the-bog.you-run.text",
+  "event.dwarf-gourmet.done.0",
+  "event.dwarf-gourmet.done.text",
+  "event.dwarf-gourmet.start.0",
+  "event.dwarf-gourmet.start.1",
+  "event.dwarf-gourmet.start.2",
+  "event.dwarf-gourmet.start.3",
+  "event.dwarf-gourmet.start.text.0",
+  "event.dwarf-gourmet.start.text.1",
+  "event.dwarf-gourmet.start.text.10",
+  "event.dwarf-gourmet.start.text.11",
+  "event.dwarf-gourmet.start.text.12",
+  "event.dwarf-gourmet.start.text.13",
+  "event.dwarf-gourmet.start.text.14",
+  "event.dwarf-gourmet.start.text.15",
+  "event.dwarf-gourmet.start.text.16",
+  "event.dwarf-gourmet.start.text.17",
+  "event.dwarf-gourmet.start.text.18",
+  "event.dwarf-gourmet.start.text.19",
+  "event.dwarf-gourmet.start.text.2",
+  "event.dwarf-gourmet.start.text.20",
+  "event.dwarf-gourmet.start.text.21",
+  "event.dwarf-gourmet.start.text.22",
+  "event.dwarf-gourmet.start.text.23",
+  "event.dwarf-gourmet.start.text.24",
+  "event.dwarf-gourmet.start.text.25",
+  "event.dwarf-gourmet.start.text.26",
+  "event.dwarf-gourmet.start.text.27",
+  "event.dwarf-gourmet.start.text.28",
+  "event.dwarf-gourmet.start.text.29",
+  "event.dwarf-gourmet.start.text.3",
+  "event.dwarf-gourmet.start.text.30",
+  "event.dwarf-gourmet.start.text.31",
+  "event.dwarf-gourmet.start.text.32",
+  "event.dwarf-gourmet.start.text.33",
+  "event.dwarf-gourmet.start.text.34",
+  "event.dwarf-gourmet.start.text.35",
+  "event.dwarf-gourmet.start.text.36",
+  "event.dwarf-gourmet.start.text.37",
+  "event.dwarf-gourmet.start.text.38",
+  "event.dwarf-gourmet.start.text.39",
+  "event.dwarf-gourmet.start.text.4",
+  "event.dwarf-gourmet.start.text.40",
+  "event.dwarf-gourmet.start.text.41",
+  "event.dwarf-gourmet.start.text.42",
+  "event.dwarf-gourmet.start.text.43",
+  "event.dwarf-gourmet.start.text.44",
+  "event.dwarf-gourmet.start.text.45",
+  "event.dwarf-gourmet.start.text.46",
+  "event.dwarf-gourmet.start.text.47",
+  "event.dwarf-gourmet.start.text.48",
+  "event.dwarf-gourmet.start.text.49",
+  "event.dwarf-gourmet.start.text.5",
+  "event.dwarf-gourmet.start.text.50",
+  "event.dwarf-gourmet.start.text.51",
+  "event.dwarf-gourmet.start.text.52",
+  "event.dwarf-gourmet.start.text.53",
+  "event.dwarf-gourmet.start.text.54",
+  "event.dwarf-gourmet.start.text.55",
+  "event.dwarf-gourmet.start.text.56",
+  "event.dwarf-gourmet.start.text.57",
+  "event.dwarf-gourmet.start.text.58",
+  "event.dwarf-gourmet.start.text.59",
+  "event.dwarf-gourmet.start.text.6",
+  "event.dwarf-gourmet.start.text.60",
+  "event.dwarf-gourmet.start.text.61",
+  "event.dwarf-gourmet.start.text.62",
+  "event.dwarf-gourmet.start.text.63",
+  "event.dwarf-gourmet.start.text.64",
+  "event.dwarf-gourmet.start.text.65",
+  "event.dwarf-gourmet.start.text.66",
+  "event.dwarf-gourmet.start.text.67",
+  "event.dwarf-gourmet.start.text.68",
+  "event.dwarf-gourmet.start.text.69",
+  "event.dwarf-gourmet.start.text.7",
+  "event.dwarf-gourmet.start.text.70",
+  "event.dwarf-gourmet.start.text.71",
+  "event.dwarf-gourmet.start.text.72",
+  "event.dwarf-gourmet.start.text.8",
+  "event.dwarf-gourmet.start.text.9",
+  "event.dwarf-gourmet.title",
   "event.escaped-prisoner.start.0",
   "event.escaped-prisoner.start.text",
   "event.escaped-prisoner.title",
@@ -23213,6 +24711,7 @@ export const placeholderKeys = [
   "perk.polish.description",
   "perk.sushi-enjoyer.description",
   "person.alchemist.role",
+  "person.gourmet.role",
   "person.innkeeper.role",
   "person.junk-collector.role",
   "person.scholar.role",

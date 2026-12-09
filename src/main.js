@@ -54,7 +54,7 @@ import { weatherWords } from './engine/weather.js';
 import { windFrom, windKind } from './engine/wind.js';
 import { GAME_VALUES } from './engine/values.js';
 import { exportGame, guardedStorage, importGame, lastSlot, listSlots, saveGame, slotKey } from './save.js';
-import { completionShown, mapMarks, spotKnown } from './engine/knowledge.js';
+import { completionShown, mapMarks, spotInDemo, spotKnown } from './engine/knowledge.js';
 import { createAudio } from './audio.js';
 import { applySettings, loadSettings, saveSettings, showDice } from './settings.js';
 import { createScene } from './scene/scene.js';
@@ -82,7 +82,7 @@ import { personName, playerLook, playerPicks, townsperson } from './engine/peopl
 import { equip, fits, hookFish, isTiny, moveEquipped, moveInBags, quickEquip, unequip, EQUIPMENT_SLOTS } from './engine/equipment.js';
 import { setupDrag } from './ui/drag.js';
 import { showError } from './ui/errors.js';
-import { arrive, choose, finishMinigame, openSlide } from './engine/events.js';
+import { arrive, choose, finishMinigame, leaveDemo, openSlide } from './engine/events.js';
 import { bombStart, bombStep, bombTap, swimKick, swimStart, swimStep } from './engine/minigames.js';
 import { hotspotAt, hotspotsHere, insideHere, tapHotspot, tappable } from './engine/hotspots.js';
 import { hasPerk, owedLevels, settlePerks, takePerk } from './engine/perks.js';
@@ -2018,7 +2018,7 @@ function viewFor(s) {
   const hotspots = here.map(viewHotspot);
   if (insideHere(s)) return { kind: 'inside', hotspots, night };
   const buildings = Object.entries(BUILDINGS)
-    .filter(([id]) => spotKnown(s, s.location, id))
+    .filter(([id]) => spotKnown(s, s.location, id) && spotInDemo(s.location, id))
     .map(([id, b]) => ({ id, ...b }));
   return { kind: 'town', buildings, here: s.spot, night, hotspots };
 }
@@ -2882,6 +2882,12 @@ function openTitle(view = 'main', imported) {
       // So is a minigame, and lost (14.1): the event goes on to its slide for a loss.
       if (state.minigame) {
         state = finishMinigame(state, false).state;
+        save(state);
+      }
+      // Saved at a spot since switched off for the demo: where a new game starts (D228).
+      const moved = leaveDemo(state);
+      if (moved !== state) {
+        state = moved;
         save(state);
       }
       resetMinigamePage();

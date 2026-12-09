@@ -10,7 +10,9 @@
 // says otherwise: a spot with `learnAfter` is noticed after that many casts at
 // its location, and an event can point one out. A spot with `needs` (event
 // words, read by `npm run content`) is there only while they are met (8.17):
-// hidden, it isn't on the map or in town, and can't be gone to.
+// hidden, it isn't on the map or in town, and can't be gone to. A spot out of
+// the demo (`content/rules/demo.json`, D228) shows greyed on the map once
+// known, can't be gone to, and its fish and items don't count to completion.
 //
 // The state keeps `known`: "lake:fish:roach" -> 'found' or 'heard', and
 // "lake:spot:swamp" -> 'heard'; and `castsAt`, casts gone out per location.
@@ -31,9 +33,10 @@ export const knownKey = (location, kind, id) => `${location}:${kind}:${id}`;
  * items from its treasure and junk lists and its spots'. Retired content and
  * rift fish (a perk's, D104) don't count, nor do bench-only items.
  * @param {string} location
+ * @param {{ demo?: boolean }} [options]  `demo: false` counts the spots out of the demo too (D228).
  * @returns {{ fish: string[], items: string[] }}
  */
-export function locationList(location) {
+export function locationList(location, { demo = true } = {}) {
   const loc = content.locations[location];
   /** @type {Set<string>} */
   const fish = new Set();
@@ -46,14 +49,16 @@ export function locationList(location) {
       for (const id of ids) into.add(id);
     }
   };
-  for (const part of [loc, ...(loc.spots ?? [])]) {
+  // A spot out of the demo is out of play, and so is what only it holds (D228).
+  const spots = (loc.spots ?? []).filter((/** @type {{ id: string }} */ s) => !demo || spotInDemo(location, s.id));
+  for (const part of [loc, ...spots]) {
     add(part.fish, fish);
     add(part.treasure, items);
     add(part.junk, items);
   }
   return {
     fish: [...fish].filter((id) => !content.fish[id].retired && !content.fish[id].rift),
-    items: [...items].filter((id) => !content.items[id].retired && !content.items[id].devOnly),
+    items: [...items].filter((id) => !content.items[id].retired && !content.items[id].devOnly && (!demo || itemInDemo(id))),
   };
 }
 
@@ -90,6 +95,65 @@ export function openByFragments(state) {
 }
 
 /**
+ * Is this spot in the demo (D228)? `content/rules/demo.json` switches spots
+ * off for now: known of or not, nobody goes there, and what only they hold is
+ * out of play.
+ * @param {string} location
+ * @param {string | null | undefined} spot
+ */
+export function spotInDemo(location, spot) {
+  return !(spot && content.rules.demo?.disabled?.[location]?.includes(spot));
+}
+
+/**
+ * Has this location a spot in the demo (D228)? A location without spots (none
+ * yet) counts as in.
+ * @param {string} location
+ */
+export function placeInDemo(location) {
+  const spots = content.locations[location]?.spots ?? [];
+  return !spots.length || spots.some((/** @type {{ id: string }} */ s) => spotInDemo(location, s.id));
+}
+
+/**
+ * Is this event in the demo (D228)? Not if it needs to be at a spot or
+ * location out of it, or tells the player of a spot out of it: a quest that
+ * leads there would never end. A `go:` there doesn't count: it lands at the
+ * new game's start instead.
+ * @param {string} id
+ */
+export function eventInDemo(id) {
+  const event = content.events[id];
+  if (!event) return true;
+  /** @param {string} spot */
+  const where = (spot) => Object.values(content.locations).find((l) => l.spots?.some((/** @type {{ id: string }} */ s) => s.id === spot))?.id;
+  for (const need of event.needs ?? []) {
+    if (need.kind === 'location' && !placeInDemo(need.id)) return false;
+    if (need.kind === 'spot' && !spotInDemo(/** @type {string} */ (where(need.id)), need.id)) return false;
+  }
+  for (const slide of Object.values(event.slides ?? {})) {
+    for (const choice of /** @type {any} */ (slide).choices ?? []) {
+      for (const effect of choice.effects ?? []) {
+        if (effect.kind === 'learn' && effect.what === 'spot' && !spotInDemo(effect.location, effect.id)) return false;
+      }
+    }
+  }
+  return true;
+}
+
+/**
+ * Is this item in the demo (D228)? Not a map fragment of a location with no
+ * spot in it, nor an item whose event is out of it: neither is found.
+ * @param {string} id
+ */
+export function itemInDemo(id) {
+  const item = content.items[id];
+  if (!item) return true;
+  if (item.fragmentOf && !placeInDemo(item.fragmentOf)) return false;
+  return !item.event || eventInDemo(item.event);
+}
+
+/**
  * Is this spot one the player knows of (R11.8, D58)?
  * @param {GameState} state
  * @param {string} location
@@ -111,12 +175,14 @@ export function spotKnown(state, location, spot) {
  * @property {number} y
  * @property {boolean} here  The player is there (in a town: at any of its places).
  * @property {boolean} town  The whole town, one mark.
+ * @property {boolean} [off]  Out of the demo (D228): drawn greyed, and can't be gone to.
  */
 
 /**
  * The marks on the map (12.1): every known spot with a place on it (`map`),
  * at every location on the map; a town is one mark, at the town's `map`. A
- * spot with no `map` can't be gone to from the map.
+ * spot with no `map` can't be gone to from the map. A spot out of the demo
+ * is marked `off` (D228); a town's mark goes to its first spot in it.
  * @param {GameState} state
  * @returns {MapMark[]}
  */
@@ -127,14 +193,17 @@ export function mapMarks(state) {
     if (!placeOpen(state, loc.id)) continue;
     const known = (loc.spots ?? []).filter((/** @type {{ id: string }} */ s) => spotKnown(state, loc.id, s.id));
     if (loc.town) {
-      if (loc.map && known.length) {
-        marks.push({ location: loc.id, spot: known[0].id, x: loc.map.x, y: loc.map.y, here: state.location === loc.id, town: true });
+      const first = known.find((/** @type {{ id: string }} */ s) => spotInDemo(loc.id, s.id)) ?? known[0];
+      if (loc.map && first) {
+        const off = !spotInDemo(loc.id, first.id);
+        marks.push({ location: loc.id, spot: first.id, x: loc.map.x, y: loc.map.y, here: state.location === loc.id, town: true, ...(off ? { off } : {}) });
       }
       continue;
     }
     for (const spot of known) {
       if (!spot.map) continue;
-      marks.push({ location: loc.id, spot: spot.id, x: spot.map.x, y: spot.map.y, here: state.location === loc.id && state.spot === spot.id, town: false });
+      const off = !spotInDemo(loc.id, spot.id);
+      marks.push({ location: loc.id, spot: spot.id, x: spot.map.x, y: spot.map.y, here: state.location === loc.id && state.spot === spot.id, town: false, ...(off ? { off } : {}) });
     }
   }
   return marks;

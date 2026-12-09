@@ -18,6 +18,8 @@
 
 import { content } from '../generated/content.js';
 import { spawningIn } from './spawning.js';
+// knowledge.js imports this file too, through events.js: only functions cross, called long after both have loaded.
+import { itemInDemo } from './knowledge.js';
 
 /** @typedef {ReturnType<import('../dice.js').diceFor>} Dice */
 /** @typedef {{ id: string | null, weight: number }} Entry  id null: an empty hook. */
@@ -111,6 +113,8 @@ export function listTable(list, kind, { moment, found = {} } = {}) {
     const thing = kind === 'fish' ? content.fish[e.id] : content.items[e.id];
     if (thing.retired) continue;
     if (thing.unique && found[e.id]) continue;
+    // An item that leads somewhere out of the demo isn't found (D228): a map fragment, a quest's bottle.
+    if (kind !== 'fish' && !itemInDemo(e.id)) continue;
     let weight = e.weight;
     if (kind === 'fish' && moment) weight = Math.round(weight * preferenceFactor(thing, moment));
     table.push({ id: e.id, weight });

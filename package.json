@@ -23,6 +23,7 @@
     "areas": "node tools/areas.mjs",
     "knobs": "node tools/knobs.mjs",
     "names": "node tools/names.mjs",
+    "minigame-skill": "node tools/minigame-skill.mjs",
     "check": "npm test && npm run verify && npm run build"
   },
   "devDependencies": {

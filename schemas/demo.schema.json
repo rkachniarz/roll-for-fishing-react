@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "The demo: spots switched off for now (D228)",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "const": "demo"
+    },
+    "disabled": {
+      "description": "Spots out of the demo, by location id (D228): greyed on the map even when known, never gone to (an event's go: there lands at the new game's start), and what only they hold (their fish, the events and treasure that point at them) out of play. Track them in docs/locations.md.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "$ref": "common.schema.json#/definitions/id"
+        },
+        "uniqueItems": true
+      }
+    }
+  },
+  "required": ["id", "disabled"],
+  "additionalProperties": false
+}
