@@ -198,6 +198,20 @@ year each came, so events can test it ("since the green sun, X happens at Y").
 Ideas the owner and Claude have talked over, written down so they have a place, but not yet a task or an order. A
 line becomes a task once the owner picks it and answers its questions.
 
+**Laptop mode for the browser checks** (the owner, 2026-12-09): `npm run verify` on the owner's laptop (weaker than
+the main PC), run after 8.30 on top of D230, failed 12 checks, all of them waiting on time rather than on what the
+game does. The same checks pass on the main PC. A laptop mode should give these more time, or wait for what they
+are watching instead of a fixed delay:
+- `strike after the splash: "Fast strike!" floats over the bobber`: got "Slow strike" (the strike's timing slips).
+- `dice: the roll waits for them to land`, `dice: the total floats up over the die`, `dice: then the catch flies`.
+- `the fish's dice: its total floats over its die`.
+- `the dive's dice: then the log, and both totals float`, `the dive's dice: the losing die greys` (0 grey pixels).
+- `a full bucket: a click as it opens lets nothing go`, and `a full bucket` itself: `page.click` timed out after 30 s
+  (the element not visible).
+- `events: a click as it opens picks nothing`.
+- `art sheet` and `art sheet on a phone`: `waitForSelector` timed out after 30 s on `art.html#open=all`. The
+  fish-art session timed the whole sheet at 107 s on this laptop, already before D230 (the sky and cloud sections).
+
 **A second pole** (the owner's napkin notes, 2026-12-07): the Fighter's level-7 perk Ambidextrous Angling (16.12,
 D218) lets it equip a second pole. What two poles do (two lines out at once? a second rod's bonuses? which roll
 uses which?) is still the owner's to say; the perk does nothing until then.
