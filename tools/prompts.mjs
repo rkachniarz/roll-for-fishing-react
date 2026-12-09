@@ -14,8 +14,19 @@ import { homedir } from 'node:os';
 import { join } from 'node:path';
 
 const LOG = 'docs/prompts.json';
-/** Claude Code's folder for this project: the path with every : \ / as a dash. */
-const transcripts = join(homedir(), '.claude', 'projects', process.cwd().replace(/[:\\/]/g, '-'));
+/**
+ * Claude Code's folders for this project, one per config folder: the work
+ * account's ~/.claude, the personal one's ~/.claude-personal, and whatever
+ * CLAUDE_CONFIG_DIR names. In each, the project's path with every : \ / as a dash.
+ */
+const slug = process.cwd().replace(/[:\\/]/g, '-');
+const folders = [
+  ...new Set(
+    [process.env.CLAUDE_CONFIG_DIR, join(homedir(), '.claude'), join(homedir(), '.claude-personal')]
+      .filter(Boolean)
+      .map((dir) => join(/** @type {string} */ (dir), 'projects', slug)),
+  ),
+];
 
 /**
  * @typedef {{ first: string, last: string, prompts: number }} Session
@@ -31,7 +42,7 @@ const isPrompt = (text) =>
   !/^This session is being continued/.test(text);
 
 let read = 0;
-if (existsSync(transcripts)) {
+for (const transcripts of folders.filter((dir) => existsSync(dir))) {
   for (const file of readdirSync(transcripts).filter((f) => f.endsWith('.jsonl'))) {
     const id = file.replace(/\.jsonl$/, '');
     /** @type {Session} */
