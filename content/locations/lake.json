@@ -359,7 +359,7 @@
         "x1": 216,
         "y1": 185
       },
-      "learnAfter": 30,
+      "toldOnly": true,
       "fish": [
         {
           "id": "common-bream",
@@ -478,6 +478,10 @@
         {
           "id": "waterwheel-plant",
           "weight": 2
+        },
+        {
+          "id": "watershield",
+          "weight": 8
         },
         {
           "id": "old-torn-doll",

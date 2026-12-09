@@ -27,6 +27,21 @@ Items with no note are left alone.
 
 Newest first.
 
+## The innkeeper's watershield: Claude's calls (8.29, D229)
+
+- **Your line, edited:** "There you are. You've been yourself for a few days now, so I may as well ask again. Would
+  you bring me three sprigs of watershield from the calm water of the lake? For the stew. Here, I'll show you the
+  way again." "Hey" became "There you are", "try again" became "ask again", and "For the stew." is added.
+
+- **The hand-in is Claude's:** a choice "Here's your watershield" at the innkeeper, shown with three in the bags;
+  the innkeeper drops them in the pot: "That's the stew sorted. Thank you, friend." 50 XP (the scholar gives 100 for
+  three pages). The quest has one choice only, so the player can't ask "again?" yet: that's your story to tell.
+
+- **Watershield turns up only at the still water,** about one in eight of the plants and things there (weight 8 of 66),
+  worth 4. It counts as a water plant for the fish that keep to weed (D150).
+
+- **A game saved before today counts as having played 3 days**, so the innkeeper asks on the next visit to the inn.
+
 ## The demo and the dwarf gourmet: Claude's calls (8.26, D228)
 
 - **The dwarf's opening line, edited from yours:** "Every cook in Ferrstad swears the finest fish come from the

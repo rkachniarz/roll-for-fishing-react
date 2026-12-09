@@ -109,6 +109,9 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
   outlined and snapped to the palette, one layer at a time from the same pose, exported for `npm run sprite import`.
   Free CC0 animated low-poly characters (Quaternius, for one) may stand in for hand-built figures once their licence is
   checked, credited in `assets/CREDITS.md`. Needs a painted interior to fit to; until then, the inn's placeholder.
+- [x] **8.29** The main questline's first step: from day 4, the innkeeper asks for three watershield for the stew
+  and shows the still water, which is no longer noticed by casting (`toldOnly`); `needs: days` (D229). The steps
+  after it need `main-herb-done`; the owner writes them.
 - [ ] **8.27** The dwarves' path to the upper river (D228): the dwarf gourmet's next quest, once his first order is
   done, which points out the upper river (`learn: spot river upper-river`) and brings it back into the demo. Until
   it exists he only says "another time". Questions for the owner before it starts: what he asks for, and how the path
@@ -304,6 +307,8 @@ the owner or a place in a phase.
   the river mouth; the upper river (8.27) and the lower river (8.28) are off in the demo. The mouth's own
   `learnAfter` (50 casts at the river) and the lower river's (20) are left in place, unreachable while the rest of
   the river is off.
+- **The innkeeper's watershield (D229) has never been played in a browser**, only in node tests; the watershield
+  has a default icon (CR-3) and isn't among the plants drawn on the title.
 - **The demo and the dwarf gourmet have never been seen in a browser** (D228): the greyed marks on the map, their
   "(not in the demo)" name, the dwarf and his table at the inn, his chatter over his head and his long list of
   wanted fish in the event pop-up are tested in node only. `npm run verify` has no check for them yet, and
@@ -480,7 +485,8 @@ placeholder, it's added here.
   (`content/rules/fight-styles.json`), and six placeholder taste lines (`docs/placeholders.md` lists them).*
 - [ ] **CR-13** What the town's people say: the inn, the scrap dealer, the junk collector, the Alchemist, the raid
   orders (8.3, 8.6, 8.8, 8.12).
-  *From 8.26: the dwarf gourmet's event (`dwarf-gourmet`, the opening line the owner's, edited) and chatter
+  *From 8.29: the innkeeper's ask (`innkeeper-herb`, the owner's words edited), the hand-in in `the-inn` and its
+  thanks, the watershield's name and flavour line, and still water's name.* *From 8.26: the dwarf gourmet's event (`dwarf-gourmet`, the opening line the owner's, edited) and chatter
   (`content/chatter/gourmet.json`), his role "Gourmet", and the two lines for spots out of the demo
   (`error.notInDemo`, `map.notInDemo`).* *From Phase 10: Claude's events (`welcome`, `nightfall`, `innkeeper-first`, `the-inn`, `your-room`, `alchemist`,
   `swamp-ghost`, all `placeholder: true`) and the new log lines (`PLACEHOLDER_UI` in `src/strings.js`); the

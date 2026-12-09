@@ -13,6 +13,13 @@ placeholder: true
 ## start
 The fire crackles. The innkeeper nods at you from behind the counter.[time night: " Late one, isn't it?"]
 
+- Here's your watershield -> herb
+  needs: flag main-herb-asked
+  needs: no-flag main-herb-done
+  needs: item watershield 3
+  lose: 3 watershield
+  gain: 50 xp
+  set: main-herb-done
 - The perpetual stew -> end
   shop: stew
 - Anything warm to wear? -> end
@@ -32,3 +39,9 @@ dead.]"
 - Thanks -> end
   set: knows-alchemist
   learn: spot town alchemist
+
+## herb
+The innkeeper sniffs the watershield, nods and drops it straight into the pot. "That's the stew sorted. Thank
+you, friend."
+
+- You're welcome -> end

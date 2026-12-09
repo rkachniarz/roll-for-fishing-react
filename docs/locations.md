@@ -28,7 +28,7 @@ flavour aimed at and what's left to do.
 |---|---|---|---|---|---|
 | Reedy shore (`reedy-shore`) | Lake | Painted, all four seasons (D117, D118); nothing under the water yet; faces east (90°) | 14 (5 only here) | Where a new game starts; `escaped-prisoner`, `prisoner-guard`, `the-marked-stone`, `fish-cant-swim`, `junk-collector`, `frog`; `swamp-ghost` sends the player here | |
 | Swamp (`swamp`) | Lake | Painted, all four seasons (D158), waiting on the owner's final pass; under the water painted (D159); no sky | 12 (9 only here) | `swamp-ghost`, `body-in-the-bog`, `junk-collector`, `frog` | |
-| Still water (`still-water`) | Lake | Painted as the pond, summer and autumn (D115, D116); nothing under the water yet; faces north-east (35°) | 12 (4 only here) | `junk-collector`, `frog` | |
+| Still water (`still-water`) | Lake | Painted as the pond, summer and autumn (D115, D116); nothing under the water yet; faces north-east (35°) | 12 (4 only here) | Shown by `innkeeper-herb` from day 4 (the main questline's first step; never noticed by casting); its watershield is handed in at `the-inn`; `junk-collector`, `frog` | The name is a placeholder |
 | River mouth (`river-mouth`) | River | Placeholder; faces east (95°) | 13 (2 only here) | Reached through `dwarf-gourmet` (the dwarf at the inn); `frog` | |
 
 ### Special

@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schemas/item.schema.json",
+  "id": "watershield",
+  "category": "stuff",
+  "name": "Watershield",
+  "flavor": "Little floating leaves on long stems, slippery with jelly. The innkeeper swears by it in the stew.",
+  "rarity": "common",
+  "value": 4,
+  "placeholder": [
+    "name",
+    "flavor",
+    "value"
+  ]
+}

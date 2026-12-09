@@ -419,6 +419,14 @@ borrows. The rift's fish are read in the section above. Kept here by hand (the o
   plant. A marimo counts.
 - **Twice as likely** is a guess. Most of the lake's spots have plants, so it mostly shifts the balance between
   weed fish and others there.
+- **Watershield** (D229, the innkeeper's herb for the stew): *Brasenia schreberi*, picked from a lookup of edible
+  plants that grow *in* still water (search summaries, not pages read in full; about 70% sure it is the best fit).
+  It floats on rooted stems in ponds and lakes 0.5–3 m deep ([USFS](https://www.fs.usda.gov/wildflowers/plant-of-the-week/brasenia_schreberi.shtml));
+  its young, jelly-coated shoots go into soup (West Lake water shield soup in Hangzhou, *junsai* in Japan;
+  [NC State](https://plants.ces.ncsu.edu/plants/brasenia-schreberi)); IUCN Least Concern. Not native to Europe today.
+  Weighed against it: watercress (a soup and stew herb, but of cold running water), water mint (a flavouring, on the
+  margin rather than in the water), the water chestnut *Trapa natans* (invasive in the US, protected in parts of
+  Europe) and arrowhead (tubers dug from the mud). Its weight at the still water (8) and value (4) are Claude's.
 
 ### Shoaling (D151, D154)
 

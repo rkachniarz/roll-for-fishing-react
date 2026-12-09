@@ -86,6 +86,8 @@ export const STREAMS = ['cast-timing', 'fishing', 'line', 'effects', 'weather', 
  * @property {number} time  Game minutes (time.js).
  * @property {number} [firstWeekday]  The first day's weekday, 0 for Monday to 6 (D202), rolled at a new game; left
  *   out, a Monday, as every game was before, so no save version. Read the weekday through `clockOf(state)`.
+ * @property {number} [startedAt]  When the new game began, in game minutes (D229), for `needs: days`; left out in a
+ *   game from before, which counts as having played long enough, so no save version.
  * @property {import('./weather.js').Weather} weather
  * @property {number} wind  The wind's cell on its hexflower (wind.js, D176): which way it blows. How strong is the weather's.
  * @property {Record<string, { id: string, count: number } | null>} equipped  Slot -> what is in it
@@ -252,6 +254,7 @@ export function newGame({ seed, character, month }) {
     tank: { day: 0, fedUntil: 0 },
     fullMoonAt,
     firstWeekday,
+    startedAt: time,
     omens: {},
   };
 }

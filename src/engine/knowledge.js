@@ -8,7 +8,8 @@
 // of it: by finding it there, by a fish getting away there, or by an event
 // telling them (`learn:`). Spots are known from the start unless the location
 // says otherwise: a spot with `learnAfter` is noticed after that many casts at
-// its location, and an event can point one out. A spot with `needs` (event
+// its location, and an event can point one out; one marked `toldOnly` only an event
+// can (D229). A spot with `needs` (event
 // words, read by `npm run content`) is there only while they are met (8.17):
 // hidden, it isn't on the map or in town, and can't be gone to. A spot out of
 // the demo (`content/rules/demo.json`, D228) shows greyed on the map once
@@ -164,7 +165,9 @@ export function spotKnown(state, location, spot) {
   if (!data) return false;
   // A place that comes and goes (8.17): there only while its needs are met (a caravan's camp, soldiers' post).
   if (data.needs?.length && !meetsAll(state, data.needs)) return false;
-  return data.learnAfter === undefined || Boolean(state.known[knownKey(location, 'spot', spot)]);
+  // Told of only by an event (D229), noticed after so many casts, or known from the start.
+  const told = Boolean(state.known[knownKey(location, 'spot', spot)]);
+  return data.toldOnly ? told : data.learnAfter === undefined || told;
 }
 
 /**

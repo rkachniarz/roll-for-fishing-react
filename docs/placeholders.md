@@ -55,7 +55,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 |---|---|
 | rogue-fisher | effects |
 
-## events (32)
+## events (33)
 
 | id | what is a placeholder |
 |---|---|
@@ -73,6 +73,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | inn-morning | all of it |
 | inn-stairs | all of it |
 | innkeeper-first | all of it |
+| innkeeper-herb | all of it |
 | junk-collector | all of it |
 | mechanical-bird-again | all of it |
 | mechanical-bird | all of it |
@@ -232,7 +233,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | yellow-perch | stew |
 | zander | stew |
 
-## items (41)
+## items (42)
 
 | id | what is a placeholder |
 |---|---|
@@ -276,6 +277,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | veil-elixir | all of it |
 | warm-woolen-hat | all of it |
 | water-lobelia | flavor |
+| watershield | name, flavor, value |
 | waterwheel-plant | flavor |
 
 ## locations (29)

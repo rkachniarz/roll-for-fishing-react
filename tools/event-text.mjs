@@ -62,6 +62,7 @@ export const NEEDS = {
   vendor: 'vendor <vendor id> open | asleep | away | closed: whether the vendor is in now, and if not, why (R17.6)',
   perk: 'perk <perk id>: the player has taken the perk',
   weekday: 'weekday mon | tue | wed | thu | fri | sat | sun: the day of the week (R17.6)',
+  days: 'days <amount>: whole days gone by since the new game began; 3+ from the fourth day on (D229)',
   timer: 'timer <name>: the timer (timer:) is running (8.17)',
   'timer-done': 'timer-done <name>: the timer was set and has run out (8.17)',
   'no-timer': 'no-timer <name>: the timer is not running: never set, cleared, or run out (8.12)',
@@ -156,7 +157,7 @@ const INT = /^-?\d+$/;
  *   | { kind: 'fish', species: string | null, rarity?: string, count: number }
  *   | { kind: 'set', set: string, count: number | 'all' } | { kind: 'timer' | 'timer-done' | 'no-timer', name: string }
  *   | { kind: 'vendor', id: string, status: string } | { kind: 'perk', id: string } | { kind: 'weekday', day: number }
- *   | { kind: 'junk' | 'no-junk' }} Need
+ *   | { kind: 'days', min: number | null, max: number | null } | { kind: 'junk' | 'no-junk' }} Need
  * @typedef {{ name: string, to: number | string }} Tally  A hand-in counted up to a number or another counter (8.22).
  * @typedef {{ kind: 'luck' | 'xp', add: number } | { kind: 'item', id: string, add: number, tally?: Tally }
  *   | { kind: 'flag', name: string, set: boolean } | { kind: 'count', name: string, add: number }
@@ -206,6 +207,12 @@ function parseNeed(words) {
     case 'weekday':
       if (args.length !== 1 || !WEEKDAY_WORDS.includes(args[0])) return `"weekday" takes one of ${WEEKDAY_WORDS.join(', ')}`;
       return { kind: 'weekday', day: WEEKDAY_WORDS.indexOf(args[0]) };
+    case 'days': {
+      // Whole days since the new game (D229), as a weather amount: 3+, 3-, 3, 2..4.
+      const range = args.length === 1 ? parseAmount(args[0]) : null;
+      if (!range) return '"days" takes an amount: days 3+';
+      return { kind: 'days', ...range };
+    }
     case 'level':
     case 'luck': {
       const at = n(args[0]);

@@ -89,6 +89,7 @@ or a player could be stuck (`npm run content` warns about that).
 | `needs: vendor alchemist open` | the vendor is in now; or `asleep`, `away` (off getting ingredients) or `closed` (not a day they work), R17.6 |
 | `needs: perk aquarium` | the player has taken the perk |
 | `needs: weekday fri` | it is that day of the week: `mon`, `tue`, `wed`, `thu`, `fri`, `sat`, `sun` |
+| `needs: days 3+` | at least 3 whole days have gone by since the new game began (D229): from the fourth day on. Amounts as the weather's; a game saved before this was added counts as having played long enough |
 | `needs: timer bird-away` | the timer (see `timer:`) is running |
 | `needs: timer-done bird-away` | the timer was set and has run out (a timer never set, or cleared, is neither) |
 | `needs: no-timer junk-away` | the timer is not running: never set, cleared, or run out (8.12): a visitor away for a rolled time, below |

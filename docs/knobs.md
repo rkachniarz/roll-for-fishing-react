@@ -95,7 +95,7 @@ the `?dev` bench can change (`src/engine/values.js`), the content itself (fish, 
 
 **`content/rules/plants.json`** (described in `schemas/plants.schema.json`):
 
-- `plants` = a list of 8: The items that are water plants: a spot whose lists hold one has plants.
+- `plants` = a list of 9: The items that are water plants: a spot whose lists hold one has plants.
 - `factor` = `2`: A plant fish's weight at a spot with plants is multiplied by this.
 - `luck` = `1`: What a marimo in the bags adds to Luck, however many there are.
 

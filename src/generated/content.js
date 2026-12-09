@@ -8978,6 +8978,19 @@ export const content = {
       "rarity": "poor",
       "value": 0
     },
+    "watershield": {
+      "id": "watershield",
+      "category": "stuff",
+      "name": "item.watershield.name",
+      "flavor": "item.watershield.flavor",
+      "rarity": "common",
+      "value": 4,
+      "placeholder": [
+        "name",
+        "flavor",
+        "value"
+      ]
+    },
     "waterwheel-plant": {
       "id": "waterwheel-plant",
       "category": "stuff",
@@ -9446,7 +9459,7 @@ export const content = {
             "x1": 216,
             "y1": 185
           },
-          "learnAfter": 30,
+          "toldOnly": true,
           "fish": [
             {
               "id": "common-bream",
@@ -9565,6 +9578,10 @@ export const content = {
             {
               "id": "waterwheel-plant",
               "weight": 2
+            },
+            {
+              "id": "watershield",
+              "weight": 8
             },
             {
               "id": "old-torn-doll",
@@ -16664,7 +16681,8 @@ export const content = {
         "marimo",
         "floating-water-plantain",
         "lace-plant",
-        "waterwheel-plant"
+        "waterwheel-plant",
+        "watershield"
       ],
       "factor": 2,
       "luck": 1
@@ -20343,6 +20361,65 @@ export const content = {
       "face": "innkeeper",
       "placeholder": true
     },
+    "innkeeper-herb": {
+      "id": "innkeeper-herb",
+      "title": [
+        "event.innkeeper-herb.title"
+      ],
+      "once": true,
+      "trigger": "arrive",
+      "needs": [
+        {
+          "kind": "location",
+          "id": "town"
+        },
+        {
+          "kind": "spot",
+          "id": "inn"
+        },
+        {
+          "kind": "flag",
+          "name": "met-innkeeper"
+        },
+        {
+          "kind": "days",
+          "min": 3,
+          "max": null
+        }
+      ],
+      "first": "start",
+      "slides": {
+        "start": {
+          "text": [
+            "event.innkeeper-herb.start.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.innkeeper-herb.start.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "flag",
+                  "name": "main-herb-asked",
+                  "set": true
+                },
+                {
+                  "kind": "learn",
+                  "what": "spot",
+                  "location": "lake",
+                  "id": "still-water"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "face": "innkeeper",
+      "placeholder": true
+    },
     "junk-collector": {
       "id": "junk-collector",
       "title": [
@@ -21714,12 +21791,36 @@ export const content = {
               "text": [
                 "event.the-inn.start.0"
               ],
-              "to": "end",
-              "needs": [],
+              "to": "herb",
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "main-herb-asked"
+                },
+                {
+                  "kind": "no-flag",
+                  "name": "main-herb-done"
+                },
+                {
+                  "kind": "item",
+                  "id": "watershield",
+                  "count": 3
+                }
+              ],
               "effects": [
                 {
-                  "kind": "shop",
-                  "id": "stew"
+                  "kind": "item",
+                  "id": "watershield",
+                  "add": -3
+                },
+                {
+                  "kind": "xp",
+                  "add": 50
+                },
+                {
+                  "kind": "flag",
+                  "name": "main-herb-done",
+                  "set": true
                 }
               ]
             },
@@ -21732,13 +21833,26 @@ export const content = {
               "effects": [
                 {
                   "kind": "shop",
-                  "id": "innkeeper"
+                  "id": "stew"
                 }
               ]
             },
             {
               "text": [
                 "event.the-inn.start.2"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "shop",
+                  "id": "innkeeper"
+                }
+              ]
+            },
+            {
+              "text": [
+                "event.the-inn.start.3"
               ],
               "to": "end",
               "needs": [],
@@ -21752,7 +21866,7 @@ export const content = {
             },
             {
               "text": [
-                "event.the-inn.start.3"
+                "event.the-inn.start.4"
               ],
               "to": "end",
               "needs": [],
@@ -21764,7 +21878,7 @@ export const content = {
             },
             {
               "text": [
-                "event.the-inn.start.4"
+                "event.the-inn.start.5"
               ],
               "to": "town",
               "needs": [],
@@ -21772,7 +21886,7 @@ export const content = {
             },
             {
               "text": [
-                "event.the-inn.start.5"
+                "event.the-inn.start.6"
               ],
               "to": "end",
               "needs": [],
@@ -21815,6 +21929,21 @@ export const content = {
                   "id": "alchemist"
                 }
               ]
+            }
+          ]
+        },
+        "herb": {
+          "text": [
+            "event.the-inn.herb.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.the-inn.herb.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": []
             }
           ]
         }
@@ -22861,6 +22990,8 @@ export const strings = {
     "item.water-lobelia.flavor": "A pale flower on a spike above the water; its roots feed the mud below.",
     "item.waterlogged-stick.name": "Waterlogged stick",
     "item.waterlogged-stick.flavor": "Sticky.",
+    "item.watershield.name": "Watershield",
+    "item.watershield.flavor": "Little floating leaves on long stems, slippery with jelly. The innkeeper swears by it in the stew.",
     "item.waterwheel-plant.name": "Waterwheel plant",
     "item.waterwheel-plant.flavor": "Rings of tiny snapping traps, with no roots. It just closed on your finger.",
     "item.wicker-creel.name": "Wicker creel",
@@ -24030,6 +24161,9 @@ export const strings = {
     "event.innkeeper-first.stew.text": "The innkeeper nods at the great pot over the fire. \"The stew. It's been going since my grandmother's time. Put your fish in, take a bowl out. It'll keep the cold off your bones longer than any coat.\"",
     "event.innkeeper-first.stew.0": "Let me see the pot",
     "event.innkeeper-first.stew.1": "Maybe later",
+    "event.innkeeper-herb.title": "The innkeeper asks again",
+    "event.innkeeper-herb.start.text": "The innkeeper waves you over to the counter. \"There you are. You've been yourself for a few days now, so I may as well ask again. Would you bring me three sprigs of watershield from the calm water of the lake? For the stew. Here, I'll show you the way again.\"",
+    "event.innkeeper-herb.start.0": "Three sprigs of watershield. I'll find them.",
     "event.junk-collector.title": "A ragpicker at the water",
     "event.junk-collector.start.text.0": "A woman in a coat of a hundred patches comes picking along the shore, a sack over her shoulder that clinks with every step. She stops, looks at your rod, and laughs.",
     "event.junk-collector.start.text.0.else": "The ragpicker comes along the shore again, her sack clinking, and stops beside you as if she never left.",
@@ -24137,17 +24271,20 @@ export const strings = {
     "event.the-inn.title": "The inn",
     "event.the-inn.start.text.0": "The fire crackles. The innkeeper nods at you from behind the counter.",
     "event.the-inn.start.text.1": "\" Late one, isn't it?\"",
-    "event.the-inn.start.0": "The perpetual stew",
-    "event.the-inn.start.1": "Anything warm to wear?",
-    "event.the-inn.start.2": "Go up to my room",
-    "event.the-inn.start.3": "Sleep until morning",
-    "event.the-inn.start.4": "Anything going on in town?",
-    "event.the-inn.start.5": "Leave",
+    "event.the-inn.start.0": "Here's your watershield",
+    "event.the-inn.start.1": "The perpetual stew",
+    "event.the-inn.start.2": "Anything warm to wear?",
+    "event.the-inn.start.3": "Go up to my room",
+    "event.the-inn.start.4": "Sleep until morning",
+    "event.the-inn.start.5": "Anything going on in town?",
+    "event.the-inn.start.6": "Leave",
     "event.the-inn.town.text.0": "\"Not much. ",
     "event.the-inn.town.text.1": "The Alchemist's in from Friday to Sunday, if you can wake them.",
     "event.the-inn.town.text.1.else": "There's an Alchemist on the corner, from Friday to Sunday. Never before one in the afternoon, mind, they sleep like the dead.",
     "event.the-inn.town.text.2": "\"",
     "event.the-inn.town.0": "Thanks",
+    "event.the-inn.herb.text": "The innkeeper sniffs the watershield, nods and drops it straight into the pot. \"That's the stew sorted. Thank you, friend.\"",
+    "event.the-inn.herb.0": "You're welcome",
     "event.the-marked-stone.title": "Something on the hook",
     "event.the-marked-stone.start.text": "Your line comes back heavy, by the marked stone. Snagged on the hook is a pouch of oiled leather, and stitched on it is the same sign: an open hand over a closed eye. Something clinks inside.",
     "event.the-marked-stone.start.0": "Keep it",
@@ -24430,6 +24567,9 @@ export const placeholderKeys = [
   "event.innkeeper-first.stew.1",
   "event.innkeeper-first.stew.text",
   "event.innkeeper-first.title",
+  "event.innkeeper-herb.start.0",
+  "event.innkeeper-herb.start.text",
+  "event.innkeeper-herb.title",
   "event.junk-collector.start.0",
   "event.junk-collector.start.1.0",
   "event.junk-collector.start.1.0.else",
@@ -24534,12 +24674,15 @@ export const placeholderKeys = [
   "event.the-bird.start.text.7",
   "event.the-bird.start.text.8",
   "event.the-bird.title",
+  "event.the-inn.herb.0",
+  "event.the-inn.herb.text",
   "event.the-inn.start.0",
   "event.the-inn.start.1",
   "event.the-inn.start.2",
   "event.the-inn.start.3",
   "event.the-inn.start.4",
   "event.the-inn.start.5",
+  "event.the-inn.start.6",
   "event.the-inn.start.text.0",
   "event.the-inn.start.text.1",
   "event.the-inn.title",
@@ -24678,6 +24821,8 @@ export const placeholderKeys = [
   "item.warm-woolen-hat.flavor",
   "item.warm-woolen-hat.name",
   "item.water-lobelia.flavor",
+  "item.watershield.flavor",
+  "item.watershield.name",
   "item.waterwheel-plant.flavor",
   "location.lake.spots.deep-water.name",
   "location.lake.spots.open-water.name",

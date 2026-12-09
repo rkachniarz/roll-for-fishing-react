@@ -170,6 +170,12 @@ export function meets(state, need) {
       return hasPerk(state, need.id);
     case 'weekday':
       return clockOf(state).weekday === need.day;
+    case 'days': {
+      // Whole days since the new game (D229). A game from before `startedAt` has played a long while: met.
+      if (state.startedAt === undefined) return need.min !== null && need.max === null;
+      const days = Math.floor((state.time - state.startedAt) / DAY);
+      return (need.min === null || days >= need.min) && (need.max === null || days <= need.max);
+    }
     case 'junk':
     case 'no-junk':
       // What `trade: junk` would take (13.22): the junk collector with nothing to trade only asks for some.
