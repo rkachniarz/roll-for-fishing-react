@@ -226,7 +226,7 @@
         "x1": 216,
         "y1": 204
       },
-      "learnAfter": 15,
+      "toldOnly": true,
       "fish": [
         {
           "id": "crucian-carp",
@@ -334,7 +334,7 @@
       "events": [
         {
           "id": "body-in-the-bog",
-          "weight": 1
+          "weight": 2
         },
         {
           "id": "junk-collector",
@@ -491,6 +491,10 @@
       "events": [
         {
           "id": "junk-collector",
+          "weight": 1
+        },
+        {
+          "id": "blackscale",
           "weight": 1
         }
       ]

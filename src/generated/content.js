@@ -430,6 +430,41 @@ export const content = {
         "tasteLine"
       ]
     },
+    "blackscale": {
+      "id": "blackscale",
+      "name": "fish.blackscale.name",
+      "icon": "fish/bowfin",
+      "size": {
+        "min": 110,
+        "max": 150
+      },
+      "lengthWeight": {
+        "a": 0.00437,
+        "b": 3.12,
+        "from": "Amia calva, the bowfin, standing in for a fish that is not real (8.30)"
+      },
+      "difficulty": 12,
+      "rarity": "legendary",
+      "swims": "bottom",
+      "predator": true,
+      "swim": {
+        "cruise": 3,
+        "rest": 0.8,
+        "burst": 0.2,
+        "lunge": 5
+      },
+      "fights": "bottom-hugger",
+      "stew": [
+        {
+          "value": "fishingSkill",
+          "add": 3
+        }
+      ],
+      "taste": "poor",
+      "tasteLine": "fish.blackscale.tasteLine",
+      "parasites": "low",
+      "placeholder": true
+    },
     "bleak": {
       "id": "bleak",
       "name": "fish.bleak.name",
@@ -9323,7 +9358,7 @@ export const content = {
             "x1": 216,
             "y1": 204
           },
-          "learnAfter": 15,
+          "toldOnly": true,
           "fish": [
             {
               "id": "crucian-carp",
@@ -9431,7 +9466,7 @@ export const content = {
           "events": [
             {
               "id": "body-in-the-bog",
-              "weight": 1
+              "weight": 2
             },
             {
               "id": "junk-collector",
@@ -9591,6 +9626,10 @@ export const content = {
           "events": [
             {
               "id": "junk-collector",
+              "weight": 1
+            },
+            {
+              "id": "blackscale",
               "weight": 1
             }
           ]
@@ -10861,6 +10900,29 @@ export const content = {
               "needs": []
             },
             {
+              "id": "drunk",
+              "x": 74,
+              "y": 154,
+              "w": 22,
+              "h": 34,
+              "shape": "figure",
+              "colour": "#4a4a3a",
+              "person": "drunk",
+              "needs": [
+                {
+                  "kind": "time",
+                  "part": "evening"
+                },
+                {
+                  "kind": "no-flag",
+                  "name": "drunk-gone"
+                }
+              ],
+              "event": "the-drunk",
+              "chatter": "drunk",
+              "placeholder": true
+            },
+            {
               "id": "table",
               "x": 30,
               "y": 184,
@@ -10868,6 +10930,20 @@ export const content = {
               "h": 22,
               "shape": "ellipse",
               "colour": "#7a5030",
+              "placeholder": true,
+              "needs": []
+            },
+            {
+              "id": "onion-grandma",
+              "x": 99,
+              "y": 150,
+              "w": 20,
+              "h": 32,
+              "shape": "figure",
+              "colour": "#6a5a4a",
+              "person": "onion-grandma",
+              "event": "onion-grandma",
+              "chatter": "onion-grandma",
               "placeholder": true,
               "needs": []
             },
@@ -15573,6 +15649,13 @@ export const content = {
       "people": "orc",
       "role": "person.alchemist.role"
     },
+    "drunk": {
+      "id": "drunk",
+      "placeholder": true,
+      "people": "human",
+      "sex": "m",
+      "role": "person.drunk.role"
+    },
     "gourmet": {
       "id": "gourmet",
       "placeholder": true,
@@ -15592,6 +15675,13 @@ export const content = {
       "people": "human",
       "sex": "f",
       "role": "person.junk-collector.role"
+    },
+    "onion-grandma": {
+      "id": "onion-grandma",
+      "placeholder": true,
+      "people": "human",
+      "sex": "f",
+      "role": "person.onion-grandma.role"
     },
     "scholar": {
       "id": "scholar",
@@ -15821,6 +15911,52 @@ export const content = {
         }
       ]
     },
+    "drunk": {
+      "id": "drunk",
+      "placeholder": true,
+      "lines": [
+        {
+          "id": "carpet",
+          "text": "chatter.drunk.lines.carpet.text",
+          "needs": [
+            {
+              "kind": "no-flag",
+              "name": "swamp-way"
+            }
+          ]
+        },
+        {
+          "id": "got-it",
+          "text": "chatter.drunk.lines.got-it.text",
+          "needs": [
+            {
+              "kind": "no-flag",
+              "name": "swamp-way"
+            }
+          ]
+        },
+        {
+          "id": "dice",
+          "text": "chatter.drunk.lines.dice.text",
+          "needs": [
+            {
+              "kind": "no-flag",
+              "name": "swamp-way"
+            }
+          ]
+        },
+        {
+          "id": "round",
+          "text": "chatter.drunk.lines.round.text",
+          "needs": []
+        },
+        {
+          "id": "mug",
+          "text": "chatter.drunk.lines.mug.text",
+          "needs": []
+        }
+      ]
+    },
     "gourmet": {
       "id": "gourmet",
       "placeholder": true,
@@ -16015,6 +16151,38 @@ export const content = {
             }
           ],
           "placeholder": true
+        }
+      ]
+    },
+    "onion-grandma": {
+      "id": "onion-grandma",
+      "placeholder": true,
+      "lines": [
+        {
+          "id": "dearie",
+          "text": "chatter.onion-grandma.lines.dearie.text",
+          "needs": [
+            {
+              "kind": "no-flag",
+              "name": "grandma-met"
+            }
+          ],
+          "call": true
+        },
+        {
+          "id": "onions",
+          "text": "chatter.onion-grandma.lines.onions.text",
+          "needs": []
+        },
+        {
+          "id": "cry",
+          "text": "chatter.onion-grandma.lines.cry.text",
+          "needs": []
+        },
+        {
+          "id": "basket",
+          "text": "chatter.onion-grandma.lines.basket.text",
+          "needs": []
         }
       ]
     },
@@ -17859,6 +18027,183 @@ export const content = {
       },
       "placeholder": true
     },
+    "blackscale-wakes": {
+      "id": "blackscale-wakes",
+      "title": [
+        "event.blackscale-wakes.title"
+      ],
+      "once": true,
+      "trigger": "arrive",
+      "needs": [
+        {
+          "kind": "location",
+          "id": "lake"
+        },
+        {
+          "kind": "spot",
+          "id": "swamp"
+        },
+        {
+          "kind": "flag",
+          "name": "blackscale-rematch"
+        }
+      ],
+      "first": "start",
+      "slides": {
+        "start": {
+          "text": [
+            "event.blackscale-wakes.start.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.blackscale-wakes.start.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        }
+      },
+      "placeholder": true
+    },
+    "blackscale": {
+      "id": "blackscale",
+      "title": [
+        "event.blackscale.title"
+      ],
+      "once": true,
+      "trigger": "meter",
+      "needs": [
+        {
+          "kind": "spot",
+          "id": "still-water"
+        },
+        {
+          "kind": "time",
+          "part": "night"
+        }
+      ],
+      "first": "start",
+      "slides": {
+        "start": {
+          "text": [
+            "event.blackscale.start.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.blackscale.start.0"
+              ],
+              "to": "landed",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "roll",
+                  "die": "d20",
+                  "luck": false,
+                  "add": 0,
+                  "target": 20,
+                  "else": "taken"
+                }
+              ]
+            },
+            {
+              "text": [
+                "event.blackscale.start.1"
+              ],
+              "to": "taken",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        },
+        "landed": {
+          "text": [
+            "event.blackscale.landed.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.blackscale.landed.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "land",
+                  "species": "blackscale"
+                }
+              ]
+            }
+          ]
+        },
+        "taken": {
+          "text": [
+            "event.blackscale.taken.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.blackscale.taken.0"
+              ],
+              "to": "dark",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        },
+        "dark": {
+          "text": [
+            "event.blackscale.dark.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.blackscale.dark.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "fish",
+                  "which": "all",
+                  "species": null,
+                  "count": 0
+                },
+                {
+                  "kind": "wait",
+                  "hours": "morning"
+                },
+                {
+                  "kind": "learn",
+                  "what": "spot",
+                  "location": "lake",
+                  "id": "swamp"
+                },
+                {
+                  "kind": "flag",
+                  "name": "swamp-way",
+                  "set": true
+                },
+                {
+                  "kind": "flag",
+                  "name": "blackscale-rematch",
+                  "set": true
+                },
+                {
+                  "kind": "go",
+                  "location": "lake",
+                  "spot": "swamp"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "placeholder": true
+    },
     "body-in-the-bog": {
       "id": "body-in-the-bog",
       "title": [
@@ -17869,7 +18214,7 @@ export const content = {
       "needs": [
         {
           "kind": "flag",
-          "name": "town-open"
+          "name": "drunk-told"
         }
       ],
       "first": "start",
@@ -17937,6 +18282,11 @@ export const content = {
               "needs": [],
               "effects": [
                 {
+                  "kind": "flag",
+                  "name": "drunk-gone",
+                  "set": true
+                },
+                {
                   "kind": "go",
                   "location": "town",
                   "spot": null
@@ -17957,6 +18307,11 @@ export const content = {
               "to": "end",
               "needs": [],
               "effects": [
+                {
+                  "kind": "flag",
+                  "name": "drunk-gone",
+                  "set": true
+                },
                 {
                   "kind": "go",
                   "location": "town",
@@ -18005,7 +18360,13 @@ export const content = {
               ],
               "to": "end",
               "needs": [],
-              "effects": []
+              "effects": [
+                {
+                  "kind": "flag",
+                  "name": "drunk-gone",
+                  "set": true
+                }
+              ]
             }
           ]
         },
@@ -18022,6 +18383,11 @@ export const content = {
               "needs": [],
               "effects": [
                 {
+                  "kind": "flag",
+                  "name": "drunk-gone",
+                  "set": true
+                },
+                {
                   "kind": "fish",
                   "which": "half",
                   "species": null,
@@ -18036,6 +18402,11 @@ export const content = {
             }
           ]
         }
+      },
+      "stranger": {
+        "label": "carpet-man",
+        "people": "human",
+        "sex": "m"
       },
       "placeholder": true
     },
@@ -19576,6 +19947,68 @@ export const content = {
         }
       }
     },
+    "grandma-madman": {
+      "id": "grandma-madman",
+      "title": [
+        "event.grandma-madman.title"
+      ],
+      "once": true,
+      "trigger": "arrive",
+      "needs": [
+        {
+          "kind": "location",
+          "id": "town"
+        },
+        {
+          "kind": "spot",
+          "id": "inn"
+        },
+        {
+          "kind": "flag",
+          "name": "grandma-met"
+        },
+        {
+          "kind": "timer-done",
+          "name": "grandma-gossip"
+        },
+        {
+          "kind": "no-flag",
+          "name": "swamp-way"
+        }
+      ],
+      "first": "start",
+      "slides": {
+        "start": {
+          "text": [
+            "event.grandma-madman.start.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.grandma-madman.start.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "learn",
+                  "what": "spot",
+                  "location": "lake",
+                  "id": "swamp"
+                },
+                {
+                  "kind": "flag",
+                  "name": "swamp-way",
+                  "set": true
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "face": "onion-grandma",
+      "placeholder": true
+    },
     "guild-man-back": {
       "id": "guild-man-back",
       "title": [
@@ -20896,6 +21329,89 @@ export const content = {
         "days": 1
       }
     },
+    "onion-grandma": {
+      "id": "onion-grandma",
+      "title": [
+        "event.onion-grandma.title"
+      ],
+      "once": false,
+      "trigger": "tap",
+      "needs": [
+        {
+          "kind": "location",
+          "id": "town"
+        },
+        {
+          "kind": "spot",
+          "id": "inn"
+        }
+      ],
+      "first": "start",
+      "slides": {
+        "start": {
+          "text": [
+            {
+              "needs": [
+                {
+                  "kind": "no-flag",
+                  "name": "grandma-met"
+                }
+              ],
+              "text": "event.onion-grandma.start.text.0"
+            },
+            "event.onion-grandma.start.text.1",
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "grandma-met"
+                }
+              ],
+              "text": "event.onion-grandma.start.text.2"
+            }
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.onion-grandma.start.0"
+              ],
+              "to": "end",
+              "needs": [
+                {
+                  "kind": "no-flag",
+                  "name": "grandma-met"
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "flag",
+                  "name": "grandma-met",
+                  "set": true
+                },
+                {
+                  "kind": "timer",
+                  "name": "grandma-gossip",
+                  "die": "2d6",
+                  "add": 2,
+                  "unit": "days",
+                  "here": false
+                }
+              ]
+            },
+            {
+              "text": [
+                "event.onion-grandma.start.1"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        }
+      },
+      "face": "onion-grandma",
+      "placeholder": true
+    },
     "prisoner-guard": {
       "id": "prisoner-guard",
       "title": [
@@ -21750,6 +22266,126 @@ export const content = {
       },
       "placeholder": true
     },
+    "the-drunk": {
+      "id": "the-drunk",
+      "title": [
+        "event.the-drunk.title"
+      ],
+      "once": false,
+      "trigger": "tap",
+      "needs": [
+        {
+          "kind": "location",
+          "id": "town"
+        },
+        {
+          "kind": "spot",
+          "id": "inn"
+        }
+      ],
+      "first": "start",
+      "slides": {
+        "start": {
+          "text": [
+            {
+              "needs": [
+                {
+                  "kind": "no-flag",
+                  "name": "swamp-way"
+                }
+              ],
+              "text": "event.the-drunk.start.text.0"
+            },
+            "event.the-drunk.start.text.1",
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "drunk-told"
+                }
+              ],
+              "text": "event.the-drunk.start.text.2"
+            },
+            "event.the-drunk.start.text.3",
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "swamp-way"
+                },
+                {
+                  "kind": "no-flag",
+                  "name": "drunk-told"
+                }
+              ],
+              "text": "event.the-drunk.start.text.4"
+            }
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.the-drunk.start.0"
+              ],
+              "to": "tale",
+              "needs": [
+                {
+                  "kind": "no-flag",
+                  "name": "swamp-way"
+                }
+              ],
+              "effects": []
+            },
+            {
+              "text": [
+                "event.the-drunk.start.1"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        },
+        "tale": {
+          "text": [
+            "event.the-drunk.tale.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.the-drunk.tale.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "learn",
+                  "what": "spot",
+                  "location": "lake",
+                  "id": "swamp"
+                },
+                {
+                  "kind": "flag",
+                  "name": "swamp-way",
+                  "set": true
+                },
+                {
+                  "kind": "flag",
+                  "name": "drunk-told",
+                  "set": true
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "face": "drunk",
+      "stranger": {
+        "label": "carpet-man",
+        "people": "human",
+        "sex": "m"
+      },
+      "placeholder": true
+    },
     "the-inn": {
       "id": "the-inn",
       "title": [
@@ -22531,6 +23167,8 @@ export const strings = {
     "fish.black-crappie.tasteLine": "Sweet, flaky white meat; a favourite for the frying pan.",
     "fish.blackfish.name": "Blackfish",
     "fish.blackfish.tasteLine": "Dark, oily meat; filling rather than fine.",
+    "fish.blackscale.name": "Blackscale the Whisperer",
+    "fish.blackscale.tasteLine": "Black, bitter, and it seems to mutter as it cooks. Nobody finishes a bowl.",
     "fish.bleak.name": "Bleak",
     "fish.bleak.tasteLine": "Too small to fillet; fried whole and eaten bones and all.",
     "fish.bluegill.name": "Bluegill",
@@ -23837,9 +24475,11 @@ export const strings = {
     "names.orc.surnames.98": "Yomad",
     "names.orc.surnames.99": "Zakhchar",
     "person.alchemist.role": "Alchemist",
+    "person.drunk.role": "Drunk",
     "person.gourmet.role": "Gourmet",
     "person.innkeeper.role": "Innkeeper",
     "person.junk-collector.role": "Ragpicker",
+    "person.onion-grandma.role": "Onion Grandma",
     "person.scholar.role": "Scholar",
     "person.scrap-dealer.role": "Tinker",
     "chatter.bird.lines.customer.text": "CUSTOMER! APPROACH ME!",
@@ -23861,6 +24501,11 @@ export const strings = {
     "chatter.champion-witch.lines.bubble.text": "Bubble, bubble, little angler.",
     "chatter.champion-witch.lines.moon.text": "The night water is mine.",
     "chatter.champion-witch.lines.frogs.text": "One more cast and you're a frog.",
+    "chatter.drunk.lines.carpet.text": "Just rolled the bastard up in a carpet!",
+    "chatter.drunk.lines.got-it.text": "Oh, he got it this time.",
+    "chatter.drunk.lines.dice.text": "Loaded bones. Loaded! Hic.",
+    "chatter.drunk.lines.round.text": "Another round! For the carpet!",
+    "chatter.drunk.lines.mug.text": "Who drank my mug?",
     "chatter.gourmet.lines.hungry.text": "Fish! Who has fish for me?",
     "chatter.gourmet.lines.bucket.text": "Is that a full bucket I smell?",
     "chatter.gourmet.lines.cooks.text": "River fish, river fish. That's all the cooks ever talk about.",
@@ -23875,6 +24520,10 @@ export const strings = {
     "chatter.innkeeper.lines.late.text": "Another log on the fire, then.",
     "chatter.innkeeper.lines.alchemist-owes.text": "That Alchemist owes me for three bowls of stew.",
     "chatter.innkeeper.lines.shade.text": "Some odd sorts about at night, lately.",
+    "chatter.onion-grandma.lines.dearie.text": "Come here, dearie, let me look at you!",
+    "chatter.onion-grandma.lines.onions.text": "Onions! Good for the blood, good for the stew.",
+    "chatter.onion-grandma.lines.cry.text": "Nobody cries over my onions. Not since the war.",
+    "chatter.onion-grandma.lines.basket.text": "Mind the basket, mind the basket.",
     "chatter.scholar.lines.may-i.text": "Those pages... may I?",
     "chatter.scholar.lines.all-three.text": "All three? Bring them here!",
     "chatter.scholar.lines.dragons.text": "Dragons, a flood, a valley. But in what order?",
@@ -23984,8 +24633,21 @@ export const strings = {
     "event.bird-returns.title": "A delivery",
     "event.bird-returns.start.text": "The mechanical bird sits on the fence again, ticking, a little canvas bag hanging from its claws.",
     "event.bird-returns.start.0": "Go and see",
+    "event.blackscale-wakes.title": "Underwater",
+    "event.blackscale-wakes.start.text": "You open your eyes underwater, among roots and mud, with the morning light green above you. You weren't there for a while.",
+    "event.blackscale-wakes.start.0": "Get out of the water",
+    "event.blackscale.title": "A strange bite",
+    "event.blackscale.start.text": "The line goes taut, and the water around the float goes still, too still. Something down there is breathing. You feel that the fish you've hooked is a big one.",
+    "event.blackscale.start.0": "Try to reel it in",
+    "event.blackscale.start.1": "Let go of the pole",
+    "event.blackscale.landed.text": "You haul and haul, and out of the black water comes a fish as long as you are, scaled like a coal seam. It opens its mouth. \"YOU'LL BE SORRY!\" Then its eyes roll up, and it faints in your arms.",
+    "event.blackscale.landed.0": "Into the bucket with you",
+    "event.blackscale.taken.text": "A voice comes up the line, wet and very close. \"Oh no you won't. I'll take you for a ride, {race}.\"\n\nThe line jerks, and you go with it.",
+    "event.blackscale.taken.0": "...",
+    "event.blackscale.dark.text": "Black water. Cold. Somewhere, very far away, your bucket empties itself, fish by fish.",
+    "event.blackscale.dark.0": "...",
     "event.body-in-the-bog.title": "A song in the bog",
-    "event.body-in-the-bog.start.text": "Two men come staggering through the bog with a rolled-up carpet between them, sagging in the middle. A boot sticks out of one end. They are singing, badly:\n\n\"Oh, a man in the bog is a problem solved, a problem solved, a problem solved...\"\n\nThen they see you, and the song stops.",
+    "event.body-in-the-bog.start.text": "Two men come staggering through the bog with a rolled-up carpet between them, sagging in the middle. A boot sticks out of one end: {stranger}'s, if the drunk at the inn told it true. And the man at the back is the drunk at the inn. They are singing, badly:\n\n\"Oh, a man in the bog is a problem solved, a problem solved, a problem solved...\"\n\nThen they see you, and the song stops.",
     "event.body-in-the-bog.start.0": "Slip behind a tree",
     "event.body-in-the-bog.start.1": "Speak the word, and be elsewhere",
     "event.body-in-the-bog.start.2": "Stand your ground",
@@ -24110,6 +24772,9 @@ export const strings = {
     "event.frog.observe.0": "Thank you, frog",
     "event.frog.lunge.text": "You lunge forward and get wet, and it's like it was never there.",
     "event.frog.lunge.0": "Well, shit.",
+    "event.grandma-madman.title": "The Onion Grandma remembers",
+    "event.grandma-madman.start.text": "The Onion Grandma waves you over to the hearth. \"You remind me of him, you know. The previous madman who fished here. Out on the lake in all weathers, talking to the fish, and the fish talking back, he said. Then one day he went off to the swamp and never came back. Go and look for him there, dearie, since you're so fond of water. And take an onion.\"",
+    "event.grandma-madman.start.0": "The swamp. I'll go and look.",
     "event.guild-man-back.title": "A man in the shade",
     "event.guild-man-back.start.text.0": "The man in the dark hood is back in the shade beside the inn's door.",
     "event.guild-man-back.start.text.0.else": "The man in the dark hood is back in the shade beside the inn's door, and this time he nods to you.",
@@ -24209,6 +24874,12 @@ export const strings = {
     "event.nightfall.start.0": "Head into town",
     "event.nightfall.start.1": "Go straight to the inn",
     "event.nightfall.start.2": "Stay out here and fish",
+    "event.onion-grandma.title": "The Onion Grandma",
+    "event.onion-grandma.start.text.0": "An old woman sits by the hearth with a basket of onions on her knees, peeling one without looking at it. \"Sit, sit, dearie. You're the new one who fishes, aren't you? Have an onion. Good for the blood.\"",
+    "event.onion-grandma.start.text.1": " ",
+    "event.onion-grandma.start.text.2": "The Onion Grandma peels another onion. \"Still fishing, dearie? Eat something. You're all bones.\"",
+    "event.onion-grandma.start.0": "Thank you, Grandma",
+    "event.onion-grandma.start.1": "Goodbye, Grandma",
     "event.prisoner-guard.title": "A guard on the shore",
     "event.prisoner-guard.start.text": "Boots squelch along the shore. A guard in a dented helmet, spear in hand, looks you over, then looks at the reeds.\n\n\"A prisoner got loose from the convoy. Chains on him, mad eyes. You seen him?\"",
     "event.prisoner-guard.start.0": "Point at the reeds",
@@ -24268,6 +24939,16 @@ export const strings = {
     "event.the-bird.bag.text.1": "\"Until next time, prospective customer.\"",
     "event.the-bird.bag.text.1.else": "\"Until next year, valued customer.\"",
     "event.the-bird.bag.0": "Open the bag",
+    "event.the-drunk.title": "A drunk at the table",
+    "event.the-drunk.start.text.0": "A man slumped over the table lifts his head and squints at you. \"Shh. Shh! You know {stranger}? Course you don't. Nobody knows {stranger}. Not anymore.\" He giggles into his mug.",
+    "event.the-drunk.start.text.1": " ",
+    "event.the-drunk.start.text.2": "The drunk stares into his mug. \"Never said a word about any swamp. Not a word.\"",
+    "event.the-drunk.start.text.3": " ",
+    "event.the-drunk.start.text.4": "The drunk is snoring into his mug.",
+    "event.the-drunk.start.0": "Who is {stranger}?",
+    "event.the-drunk.start.1": "Leave him be",
+    "event.the-drunk.tale.text": "\"Cheated at dice, he did. Up at the horse farm. Loaded bones! So they beat him blue, and then... then we...\" He makes a rolling motion with both hands, nearly knocks over his mug, and leans close. \"The swamp. Out past the reeds. Nobody goes to the swamp. Don't tell.\"",
+    "event.the-drunk.tale.0": "I won't tell.",
     "event.the-inn.title": "The inn",
     "event.the-inn.start.text.0": "The fire crackles. The innkeeper nods at you from behind the counter.",
     "event.the-inn.start.text.1": "\" Late one, isn't it?\"",
@@ -24373,6 +25054,11 @@ export const placeholderKeys = [
   "chatter.champion-witch.lines.bubble.text",
   "chatter.champion-witch.lines.frogs.text",
   "chatter.champion-witch.lines.moon.text",
+  "chatter.drunk.lines.carpet.text",
+  "chatter.drunk.lines.dice.text",
+  "chatter.drunk.lines.got-it.text",
+  "chatter.drunk.lines.mug.text",
+  "chatter.drunk.lines.round.text",
   "chatter.gourmet.lines.bucket.text",
   "chatter.gourmet.lines.cooks.text",
   "chatter.gourmet.lines.hungry.text",
@@ -24384,6 +25070,10 @@ export const placeholderKeys = [
   "chatter.innkeeper.lines.alchemist-owes.text",
   "chatter.innkeeper.lines.late.text",
   "chatter.innkeeper.lines.shade.text",
+  "chatter.onion-grandma.lines.basket.text",
+  "chatter.onion-grandma.lines.cry.text",
+  "chatter.onion-grandma.lines.dearie.text",
+  "chatter.onion-grandma.lines.onions.text",
   "chatter.scholar.lines.all-three.text",
   "chatter.scholar.lines.dragons.text",
   "chatter.scholar.lines.ink.text",
@@ -24405,6 +25095,19 @@ export const placeholderKeys = [
   "event.bird-returns.start.0",
   "event.bird-returns.start.text",
   "event.bird-returns.title",
+  "event.blackscale-wakes.start.0",
+  "event.blackscale-wakes.start.text",
+  "event.blackscale-wakes.title",
+  "event.blackscale.dark.0",
+  "event.blackscale.dark.text",
+  "event.blackscale.landed.0",
+  "event.blackscale.landed.text",
+  "event.blackscale.start.0",
+  "event.blackscale.start.1",
+  "event.blackscale.start.text",
+  "event.blackscale.taken.0",
+  "event.blackscale.taken.text",
+  "event.blackscale.title",
   "event.body-in-the-bog.hidden.0",
   "event.body-in-the-bog.hidden.text",
   "event.body-in-the-bog.start.0",
@@ -24522,6 +25225,9 @@ export const placeholderKeys = [
   "event.fish-cant-swim.start.1",
   "event.fish-cant-swim.start.text",
   "event.fish-cant-swim.title",
+  "event.grandma-madman.start.0",
+  "event.grandma-madman.start.text",
+  "event.grandma-madman.title",
   "event.guild-man-back.start.0",
   "event.guild-man-back.start.text.0",
   "event.guild-man-back.start.text.0.else",
@@ -24615,6 +25321,12 @@ export const placeholderKeys = [
   "event.nightfall.start.2",
   "event.nightfall.start.text",
   "event.nightfall.title",
+  "event.onion-grandma.start.0",
+  "event.onion-grandma.start.1",
+  "event.onion-grandma.start.text.0",
+  "event.onion-grandma.start.text.1",
+  "event.onion-grandma.start.text.2",
+  "event.onion-grandma.title",
   "event.prisoner-guard.given-up.0",
   "event.prisoner-guard.given-up.text",
   "event.prisoner-guard.kept-quiet.0",
@@ -24674,6 +25386,16 @@ export const placeholderKeys = [
   "event.the-bird.start.text.7",
   "event.the-bird.start.text.8",
   "event.the-bird.title",
+  "event.the-drunk.start.0",
+  "event.the-drunk.start.1",
+  "event.the-drunk.start.text.0",
+  "event.the-drunk.start.text.1",
+  "event.the-drunk.start.text.2",
+  "event.the-drunk.start.text.3",
+  "event.the-drunk.start.text.4",
+  "event.the-drunk.tale.0",
+  "event.the-drunk.tale.text",
+  "event.the-drunk.title",
   "event.the-inn.herb.0",
   "event.the-inn.herb.text",
   "event.the-inn.start.0",
@@ -24748,6 +25470,8 @@ export const placeholderKeys = [
   "feature.frostfin-grayling-school.name",
   "feature.grayling-school.name",
   "fish.blackfish.tasteLine",
+  "fish.blackscale.name",
+  "fish.blackscale.tasteLine",
   "fish.sewer-ratfish.name",
   "fish.sewer-ratfish.tasteLine",
   "fish.strange-cod.tasteLine",
@@ -24856,9 +25580,11 @@ export const placeholderKeys = [
   "perk.polish.description",
   "perk.sushi-enjoyer.description",
   "person.alchemist.role",
+  "person.drunk.role",
   "person.gourmet.role",
   "person.innkeeper.role",
   "person.junk-collector.role",
+  "person.onion-grandma.role",
   "person.scholar.role",
   "person.scrap-dealer.role",
   "rules.cold.coldLevels.chilly.name",

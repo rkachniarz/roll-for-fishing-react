@@ -770,7 +770,25 @@ function applyEffect(state, effect, dice) {
       }
       // A rolled count (14.3): the die from the `events` stream, then as many as there are, up to it.
       const count = effect.die ? EVENT_DICE[effect.die](dice.events) : effect.count;
-      return takeFish(state, { ...effect, count }, dice.events).map(({ fish, count }) => ({ type: 'event-lost-fish', fish, count }));
+      const lost = takeFish(state, { ...effect, count }, dice.events).map(({ fish, count }) => ({ type: 'event-lost-fish', fish, count }));
+      // The whole bucket (8.30, D231): a fish waiting for room in it goes too, and what it lit goes dark (D215).
+      if (effect.which === 'all' && state.pendingCatch) {
+        const fish = state.pendingCatch;
+        state.pendingCatch = null;
+        for (const [id, lit] of Object.entries(state.lit)) if (lit.fish && sameFish(lit.fish, fish)) delete state.lit[id];
+        lost.push({ type: 'event-lost-fish', fish, count: 1 });
+      }
+      return lost;
+    }
+    case 'land': {
+      // A fish straight into the bucket, no catch roll (8.30, D231): rolled as an event's catch roll rolls it, from the
+      // `events` stream, then caught as any fish is (the book, its XP; a full bucket asks which to let go, D59).
+      const values = valuesFor(state);
+      const fish = rollFish(effect.species, { fishSizeBand: values.flat.fishSizeBand, fishDifficulty: values.flat.fishDifficulty, fishXp: values.flat.fishXp }, dice.events, {
+        condition: dice.condition,
+      });
+      catchFish(state, fish, values.flat.bucketSize);
+      return [{ type: 'event-landed', fish }, ...(state.pendingCatch ? [{ type: 'bucket-full' }] : [])];
     }
     case 'go': {
       // Moved by an event (7.6): the surface features stay behind, as with travel.
@@ -903,16 +921,16 @@ export function nextHalfYear(time, dice) {
  * (lowest rarity, then smallest), the smallest of a species, the least
  * valuable of a rarity or rarer (8.17), or the rarest (highest rarity, then
  * largest). As many as there are, up to the count. Half: half the fish in the
- * bucket, rounded up, each picked at random from the `events` stream (8.17).
+ * bucket, rounded up, each picked at random from the `events` stream (8.17). All: every one (8.30, D231).
  * @param {GameState} state  Changed in place.
- * @param {{ which: 'any' | 'species' | 'rarest' | 'rarity' | 'half', species: string | null, rarity?: string, count: number }} what
+ * @param {{ which: 'any' | 'species' | 'rarest' | 'rarity' | 'half' | 'all', species: string | null, rarity?: string, count: number }} what
  * @param {Dice} dice  The `events` stream, for half.
  * @returns {{ fish: import('./fish.js').FishInstance, count: number }[]}  What went, a line per kind of fish.
  */
 function takeFish(state, what, dice) {
   const rank = (/** @type {import('./fish.js').FishInstance} */ f) => RARITIES.indexOf(f.rarity) * 10000 + f.size;
   const inBucket = () => state.bucket.reduce((n, b) => n + b.count, 0);
-  const count = what.which === 'half' ? Math.ceil(inBucket() / 2) : what.count;
+  const count = what.which === 'half' ? Math.ceil(inBucket() / 2) : what.which === 'all' ? inBucket() : what.count;
   /** @type {{ fish: import('./fish.js').FishInstance, count: number }[]} */
   const taken = [];
   for (let i = 0; i < count; i++) {

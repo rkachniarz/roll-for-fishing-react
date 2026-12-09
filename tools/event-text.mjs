@@ -104,12 +104,18 @@ export const PLACEHOLDERS = {
   Time: 'the same, capitalised: Dawn',
   weather: "the weather's name: clear and nippy",
   Weather: 'the same, capitalised: Clear and nippy',
+  race: "the player's people, as the creator has them: human, dwarf or orc (8.30, D231)",
+  Race: 'the same, capitalised: Human',
+  stranger: "the full name of the event's stranger, the person its front matter's `stranger:` names (8.30, D231)",
 };
+
+/** The peoples `stranger:` can name, as src/engine/looks.js has them (D188). */
+export const PEOPLE_WORDS = ['human', 'dwarf', 'orc'];
 
 /** Effect words (D84). `gain` and `lose` take an amount and what of. */
 export const EFFECTS = {
-  gain: 'gain: [n] luck | xp | <item id> | table <table id>   (n defaults to 1; a table: one reward from a loot table, by weight, 8.17)',
-  lose: 'lose: [n] luck | <item id> | [n | die] fish [fish id | rarity] | rarest fish | half fish | set <set id>   (fish from the bucket: the least valuable first, 7.8, as many as a die rolls, 14.3; half the bucket at random, 8.17; every piece of a set, 8.7); an item or fish with "tally <counter> to <n | counter>" after it: only as many as the counter still lacks, counted into it (8.22)',
+  gain: 'gain: [n] luck | xp | <item id> | table <table id> | fish <fish id>   (n defaults to 1; a table: one reward from a loot table, by weight, 8.17; a fish: one of the species straight into the bucket, no catch roll, 8.30)',
+  lose: 'lose: [n] luck | <item id> | [n | die] fish [fish id | rarity] | rarest fish | half fish | all fish | set <set id>   (fish from the bucket: the least valuable first, 7.8, as many as a die rolls, 14.3; half the bucket at random, 8.17; the whole bucket, 8.30; every piece of a set, 8.7); an item or fish with "tally <counter> to <n | counter>" after it: only as many as the counter still lacks, counted into it (8.22)',
   set: 'set: <flag name>',
   clear: 'clear: <flag name>   (a counter or a timer too)',
   roll: 'roll: <die> [+ luck] [+ n] <target>+ else <slide id>: the choice goes to its arrow if the total reaches the target, else to that slide (8.17, D192)',
@@ -161,7 +167,8 @@ const INT = /^-?\d+$/;
  * @typedef {{ name: string, to: number | string }} Tally  A hand-in counted up to a number or another counter (8.22).
  * @typedef {{ kind: 'luck' | 'xp', add: number } | { kind: 'item', id: string, add: number, tally?: Tally }
  *   | { kind: 'flag', name: string, set: boolean } | { kind: 'count', name: string, add: number }
- *   | { kind: 'fish', which: 'any' | 'species' | 'rarest' | 'rarity' | 'half', species: string | null, rarity?: string, count: number, tally?: Tally, die?: string }
+ *   | { kind: 'fish', which: 'any' | 'species' | 'rarest' | 'rarity' | 'half' | 'all', species: string | null, rarity?: string, count: number, tally?: Tally, die?: string }
+ *   | { kind: 'land', species: string }
  *   | { kind: 'go', location: string, spot: string | null } | { kind: 'lock', set: boolean }
  *   | { kind: 'trade', what: 'junk', table: string }
  *   | { kind: 'learn', what: 'spot' | 'fish' | 'item', location: string, id: string }
@@ -180,7 +187,9 @@ const INT = /^-?\d+$/;
  * @typedef {{ text: Text, choices: Choice[] }} Slide
  * @typedef {{ id: string, title: Text, once: boolean, trigger: string, needs: Need[],
  *   art?: string, face?: string, again?: { casts?: number, days?: number }, first: string, slides: Record<string, Slide>,
- *   placeholder?: boolean, retired?: boolean }} GameEventData
+ *   stranger?: Stranger, placeholder?: boolean, retired?: boolean }} GameEventData
+ * @typedef {{ label: string, people?: string, sex?: 'm' | 'f' }} Stranger  Someone the event names with `{stranger}`
+ *   (8.30, D231): rolled from the game's seed and the label, so every event with the same label means the same person.
  */
 
 /**
@@ -473,7 +482,7 @@ function parseEffect(verb, words) {
     if (INT.test(target) && Number(target) < 1) return '"tally" counts up to at least 1: lose: fish epic tally bird-epic to 3';
     const what = parseEffect(verb, args.slice(0, at).join(' '));
     if (typeof what === 'string') return what;
-    if (!(what.kind === 'item' || (what.kind === 'fish' && what.which !== 'rarest' && what.which !== 'half' && !what.die))) return wrong;
+    if (!(what.kind === 'item' || (what.kind === 'fish' && what.which !== 'rarest' && what.which !== 'half' && what.which !== 'all' && !what.die))) return wrong;
     return { ...what, tally: { name, to: INT.test(target) ? Number(target) : target } };
   }
   if (verb === 'set' || verb === 'clear') {
@@ -484,6 +493,16 @@ function parseEffect(verb, words) {
   if (args[0] === 'table') {
     if (verb !== 'gain' || args.length !== 2 || !ID.test(args[1])) return '"table" takes a table id, and can only be gained: gain: table goblin-gear';
     return { kind: 'table', table: args[1] };
+  }
+  // The whole bucket (8.30, D231): every fish in it, and one waiting for room.
+  if (args[0] === 'all' && args[1] === 'fish') {
+    if (verb === 'gain' || args.length !== 2) return '"all fish" can only be lost, with nothing after it: lose: all fish';
+    return { kind: 'fish', which: 'all', species: null, count: 0 };
+  }
+  // A fish straight into the bucket, no catch roll (8.30, D231): gain: fish blackscale.
+  if (verb === 'gain' && args[0] === 'fish') {
+    if (args.length !== 2 || !ID.test(args[1]) || RARITY_WORDS.includes(args[1])) return '"gain: fish" takes one fish id, and puts one of it in the bucket: gain: fish blackscale';
+    return { kind: 'land', species: args[1] };
   }
   // Half the bucket, rounded up, picked at random (8.17).
   if (args[0] === 'half' && args[1] === 'fish') {
@@ -578,7 +597,7 @@ export function parseEvent(text) {
       const need = parseNeed(m[2]);
       if (typeof need === 'string') fail(i, need);
       else eventNeeds.push(need);
-    } else if (!['id', 'title', 'once', 'trigger', 'art', 'face', 'again', 'placeholder', 'retired'].includes(m[1])) fail(i, `no front matter key "${m[1]}"`);
+    } else if (!['id', 'title', 'once', 'trigger', 'art', 'face', 'again', 'stranger', 'placeholder', 'retired'].includes(m[1])) fail(i, `no front matter key "${m[1]}"`);
     else if (m[1] in front) fail(i, `"${m[1]}" twice (an event has one ${m[1]})`);
     else front[m[1]] = m[2];
   }
@@ -596,6 +615,18 @@ export function parseEvent(text) {
   const again = front.again !== undefined ? AGAIN.exec(front.again.trim()) : null;
   if (front.again !== undefined && !again) fail(0, '"again" is a number of casts or days: again: 50 casts, again: 3 days');
   if (again && front.once === 'true') fail(0, '"again" brings an event back, so it can\'t be "once: true"');
+  // Someone the text names with {stranger} (8.30, D231): a label, then the people and m or f if given.
+  const strangerWords = front.stranger?.trim().split(/\s+/) ?? [];
+  /** @type {Stranger | null} */
+  let stranger = null;
+  if (front.stranger !== undefined) {
+    const [label, ...rest] = strangerWords;
+    const people = rest.find((w) => PEOPLE_WORDS.includes(w));
+    const sex = rest.find((w) => w === 'm' || w === 'f');
+    if (!label || !ID.test(label) || rest.some((w) => w !== people && w !== sex) || rest.length > 2) {
+      fail(0, `"stranger" takes a label and, if you like, a people (${PEOPLE_WORDS.join(', ')}) and m or f: stranger: carpet-man human m`);
+    } else stranger = { label, ...(people ? { people } : {}), ...(sex ? { sex: /** @type {'m' | 'f'} */ (sex) } : {}) };
+  }
   const trigger = front.trigger ?? 'meter';
   if (!TRIGGERS.includes(trigger)) fail(0, `"trigger" is one of ${TRIGGERS.join(', ')}`);
 
@@ -718,6 +749,7 @@ export function parseEvent(text) {
   };
   if (front.art) event.art = front.art;
   if (front.face) event.face = front.face;
+  if (stranger) event.stranger = stranger;
   // Its text and what it does are stand-ins until the owner's (D124).
   if (front.placeholder === 'true') event.placeholder = true;
   // Ids are permanent (D44): an event no longer used stays, and never opens.

@@ -1,0 +1,8 @@
+{
+  "$schema": "../../schemas/person.schema.json",
+  "id": "onion-grandma",
+  "placeholder": true,
+  "people": "human",
+  "sex": "f",
+  "role": "Onion Grandma"
+}

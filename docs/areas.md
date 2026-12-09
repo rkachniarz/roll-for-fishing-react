@@ -13,7 +13,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 
 **Files:** `content/rules/new-game.json`, `schemas/common.schema.json`, `schemas/game-values.schema.json`, `schemas/new-game.schema.json`, `src/dice.js`, `src/engine/schedule.js`, `src/engine/state.js`, `src/engine/values.js`, `src/rng.js`, `src/save.js`, `src/settings.js`.
 
-**Tests:** `test/abilities.test.js`, `test/audio.test.js`, `test/buffbar.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/clouds.test.js`, `test/content.test.js`, `test/demo.test.js`, `test/dice.test.js`, `test/effects.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/main-quest.test.js`, `test/minigame-skill.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/omens.test.js`, `test/people.test.js`, `test/perks.test.js`, `test/rng.test.js`, `test/sky.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
+**Tests:** `test/abilities.test.js`, `test/audio.test.js`, `test/buffbar.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/clouds.test.js`, `test/content.test.js`, `test/demo.test.js`, `test/dice.test.js`, `test/effects.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/main-quest.test.js`, `test/minigame-skill.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/omens.test.js`, `test/people.test.js`, `test/perks.test.js`, `test/rng.test.js`, `test/sky.test.js`, `test/swamp-ways.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
 
 **Requirements** (`docs/spec.md`): R1, R2.2, R2.3, R2.4, R3.1, R3.3, R3.4, R3.5, R3.6, R4.2, R5.1, R5.2, R5.3, R6.1, R6.6, R8.5, R8.6, R9.1, R10, R10.8, R11.1, R11.8, R12, R13.1, R14, R15.5, R17.3, R17.5, R17.6, R18.2, R19.1, R19.2, R19.4, R19.5, R20.3.
 
@@ -119,7 +119,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - D222 How 16.5 and 16.7 were built: the Rogue's XP for white items, and Fence and Polish on white items
 - D225 How 16.12 was built: Jump In waits in the save for its click; the dive is Deep Dive's
 - D227 Minigames start as prototypes in Claude Desktop, already in the game's shape
-- D229 The main questline begins with the innkeeper's watershield, which shows the still water
+- D229 The main questline begins with the innkeeper's watershield, which shows the still water _(refined by D231)_
 
 ## The cast, the bite and the catch
 
@@ -249,7 +249,7 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 - D223 How 16.8, 16.9 and 16.10 were built: perks off the old numbers, lighting after a full bucket, Summon Fish for 3 casts
 - D225 How 16.12 was built: Jump In waits in the save for its click; the dive is Deep Dive's
 - D226 How 16.13 was built: no XP for a fish caught again after being let go
-- D228 A demo with fewer spots, and a dwarf at the inn who shows the way to the river mouth _(refined by D229)_
+- D228 A demo with fewer spots, and a dwarf at the inn who shows the way to the river mouth _(refined by D229, D231)_
 
 ## Life under the surface
 
@@ -344,7 +344,7 @@ The clock and the seasons, the weather hexflower, the wind, the water temperatur
 
 **Files:** `content/weather/`, `content/rules/cold.json`, `content/rules/moon.json`, `content/rules/omens.json`, `content/rules/weather-scales.json`, `content/rules/wind.json`, `schemas/cold.schema.json`, `schemas/moon.schema.json`, `schemas/omens.schema.json`, `schemas/season.schema.json`, `schemas/weather-scales.schema.json`, `schemas/wind.schema.json`, `src/engine/conditions.js`, `src/engine/hexmap.js`, `src/engine/moon.js`, `src/engine/omens.js`, `src/engine/passage.js`, `src/engine/sky.js`, `src/engine/time.js`, `src/engine/weather.js`, `src/engine/wind.js`.
 
-**Tests:** `test/events.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/moon.test.js`, `test/omens.test.js`, `test/sky.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
+**Tests:** `test/events.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/moon.test.js`, `test/omens.test.js`, `test/sky.test.js`, `test/swamp-ways.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
 
 **Requirements** (`docs/spec.md`): R11.3, R11.4, R12.3, R16.4, R17.1, R17.2, R17.6, R19.2, R19.3, R19.5.
 
@@ -547,7 +547,7 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 
 **Files:** `content/classes/`, `content/perks/`, `content/buffs/`, `content/items/`, `content/sets/`, `content/vendors/`, `content/rules/levels.json`, `content/rules/names.json`, `content/rules/stew.json`, `schemas/buff.schema.json`, `schemas/class.schema.json`, `schemas/item.schema.json`, `schemas/levels.schema.json`, `schemas/names.schema.json`, `schemas/perk.schema.json`, `schemas/set.schema.json`, `schemas/stew.schema.json`, `schemas/vendor.schema.json`, `src/engine/abilities.js`, `src/engine/barter.js`, `src/engine/buffs.js`, `src/engine/character.js`, `src/engine/equipment.js`, `src/engine/gear.js`, `src/engine/knowledge.js`, `src/engine/perks.js`.
 
-**Tests:** `test/abilities.test.js`, `test/demo.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/game.test.js`, `test/main-quest.test.js`, `test/minigames.test.js`, `test/perks.test.js`, `test/town.test.js`.
+**Tests:** `test/abilities.test.js`, `test/demo.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/game.test.js`, `test/main-quest.test.js`, `test/minigames.test.js`, `test/perks.test.js`, `test/swamp-ways.test.js`, `test/town.test.js`.
 
 **Requirements** (`docs/spec.md`): R1.5, R3.6, R4.4, R4.5, R4.6, R5.2, R5.3, R6.1, R6.3, R8.1, R8.2, R8.4, R8.5, R8.10, R10.2, R11.2, R11.8, R12, R12.7, R13.4, R17.5, R17.6, R18, R18.2, R18.3, R18.4, R18.5, R18.7, R18.8, R19.4, R19.5, R21, R21.1.
 
@@ -624,8 +624,8 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 - D221 How 16.3 and 16.4 were built: the fixed total on a d3, fish a point easier with XP one over the difficulty
 - D223 How 16.8, 16.9 and 16.10 were built: perks off the old numbers, lighting after a full bucket, Summon Fish for 3 casts
 - D224 How 16.11 was built: Look Underwater's Skill on the roll, Recall or Look Underwater at level 3, Rift Fishing for certain at level 4
-- D228 A demo with fewer spots, and a dwarf at the inn who shows the way to the river mouth _(refined by D229)_
-- D229 The main questline begins with the innkeeper's watershield, which shows the still water
+- D228 A demo with fewer spots, and a dwarf at the inn who shows the way to the river mouth _(refined by D229, D231)_
+- D229 The main questline begins with the innkeeper's watershield, which shows the still water _(refined by D231)_
 
 ## Places, events and the town
 
@@ -633,7 +633,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 
 **Files:** `content/chatter/`, `content/events/`, `content/locations/`, `content/rules/demo.json`, `schemas/chatter.schema.json`, `schemas/demo.schema.json`, `schemas/location.schema.json`, `src/engine/chatter.js`, `src/engine/events.js`, `src/engine/hotspots.js`, `src/ui/event-words.js`, `src/ui/map.js`, `tools/event-text.mjs`, `tools/map.py`.
 
-**Tests:** `test/chatter.test.js`, `test/demo.test.js`, `test/docs.test.js`, `test/events.test.js`, `test/game.test.js`, `test/main-quest.test.js`, `test/minigames.test.js`, `test/town.test.js`.
+**Tests:** `test/chatter.test.js`, `test/demo.test.js`, `test/docs.test.js`, `test/events.test.js`, `test/game.test.js`, `test/main-quest.test.js`, `test/minigames.test.js`, `test/swamp-ways.test.js`, `test/town.test.js`.
 
 **Requirements** (`docs/spec.md`): R2.8, R3.1, R3.4, R4.2, R4.5, R6.7, R8.10, R10, R10.2, R10.7, R10.8, R11.1, R11.2, R11.8, R12, R14, R15.2, R17.1, R17.2, R17.3, R17.4, R17.6, R18.2, R19.1.
 
@@ -716,6 +716,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 - D172 The stew's cooking and the inn's good morning are taken back; the stew's buff stands still in town and asleep instead
 - D180 The junk collector and the scrap dealer are two people
 - D187 Faces from parts, and town figures from a 3D stand-in fitted to the painting _(refined by D190, D191)_
+- D188 The three peoples: how they look, what they are called, and the player's pick _(refined by D189)_
 - D192 An event's choice may roll a die _(refined by D195)_
 - D194 Hotspots: point and click inside a view _(refined by D196)_
 - D195 The owner's answers on 8.17's events and goblin gear _(refined by D196, D210)_
@@ -735,8 +736,9 @@ Locations and spots, the map, events and their words, the town and its people, t
 - D210 Fixes from the code review of 2026-12-06
 - D213 Starting stats: a fixed total, rolled; every point worth 5%; the classes as first meant _(refined by D214, D215, D219 and D220)_
 - D215 Perks brought off the old numbers; Gut and Bend Reality after a full bucket _(refined by D219 and D223)_
-- D228 A demo with fewer spots, and a dwarf at the inn who shows the way to the river mouth _(refined by D229)_
-- D229 The main questline begins with the innkeeper's watershield, which shows the still water
+- D228 A demo with fewer spots, and a dwarf at the inn who shows the way to the river mouth _(refined by D229, D231)_
+- D229 The main questline begins with the innkeeper's watershield, which shows the still water _(refined by D231)_
+- D231 Three ways to the swamp, one per game
 
 ## Minigames
 
@@ -786,7 +788,7 @@ How people look and what they are called: the parts and colours of a face, portr
 
 **Files:** `content/names/`, `content/people/`, `schemas/name-list.schema.json`, `schemas/person.schema.json`, `src/engine/looks.js`, `src/engine/people.js`, `src/scene/faces.js`, `tools/face-template.mjs`, `tools/names.mjs`.
 
-**Tests:** `test/people.test.js`.
+**Tests:** `test/people.test.js`, `test/swamp-ways.test.js`.
 
 **Requirements** (`docs/spec.md`): R7.3.
 
@@ -818,6 +820,7 @@ How people look and what they are called: the parts and colours of a face, portr
 - D190 Faces are drawn 1.25 times bigger
 - D191 Faces are shaded on the lower left
 - D200 The junk collector _(refined by D204)_
+- D231 Three ways to the swamp, one per game
 
 ## The page: layout, UI and text
 
@@ -825,7 +828,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 
 **Files:** `src/ui/`, `index.html`, `src/audio.js`, `src/dev.js`, `src/main.js`, `src/strings.js`, `styles.css`, `tools/obsidian.py`, `tools/planks.py`.
 
-**Tests:** `test/audio.test.js`, `test/buffbar.test.js`, `test/content.test.js`, `test/demo.test.js`, `test/effects.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/gear.test.js`, `test/hud.test.js`, `test/people.test.js`, `test/weather.test.js`.
+**Tests:** `test/audio.test.js`, `test/buffbar.test.js`, `test/content.test.js`, `test/demo.test.js`, `test/effects.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/gear.test.js`, `test/hud.test.js`, `test/people.test.js`, `test/swamp-ways.test.js`, `test/weather.test.js`.
 
 **Requirements** (`docs/spec.md`): R2.1, R2.6, R4.2, R4.3, R4.4, R4.5, R5, R5.2, R5.3, R6.6, R6.7, R7.3, R7.6, R8.1, R8.6, R8.7, R9.5, R10, R10.8, R12.3, R12.4, R13.4, R15.5, R16.2, R16.3, R16.4, R16.5, R17, R17.1, R17.5, R18.2, R18.7, R18.8, R19.2, R19.3, R19.4, R19.5, R20.2, R20.3, R20.4, R21.1.
 
@@ -988,7 +991,8 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D225 How 16.12 was built: Jump In waits in the save for its click; the dive is Deep Dive's
 - D226 How 16.13 was built: no XP for a fish caught again after being let go
 - D227 Minigames start as prototypes in Claude Desktop, already in the game's shape
-- D228 A demo with fewer spots, and a dwarf at the inn who shows the way to the river mouth _(refined by D229)_
+- D228 A demo with fewer spots, and a dwarf at the inn who shows the way to the river mouth _(refined by D229, D231)_
+- D231 Three ways to the swamp, one per game
 
 ## Tools, checks and publishing
 
@@ -1097,4 +1101,5 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D217 Look Underwater gives Skill against the fish it has shown; it is the Wizard's level-3 active _(refined by D224)_
 - D218 Jump In as first meant; the dive a level-5 upgrade; Overwhelm at level 7 _(refined by D219 and D225)_
 - D219 No XP for a fish caught again after being let go; the sim keeps every catch
-- D228 A demo with fewer spots, and a dwarf at the inn who shows the way to the river mouth _(refined by D229)_
+- D228 A demo with fewer spots, and a dwarf at the inn who shows the way to the river mouth _(refined by D229, D231)_
+- D231 Three ways to the swamp, one per game

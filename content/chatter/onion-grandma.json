@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/chatter.schema.json",
+  "id": "onion-grandma",
+  "placeholder": true,
+  "lines": [
+    { "id": "dearie", "text": "Come here, dearie, let me look at you!", "needs": ["no-flag grandma-met"], "call": true },
+    { "id": "onions", "text": "Onions! Good for the blood, good for the stew." },
+    { "id": "cry", "text": "Nobody cries over my onions. Not since the war." },
+    { "id": "basket", "text": "Mind the basket, mind the basket." }
+  ]
+}

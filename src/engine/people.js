@@ -89,12 +89,15 @@ export function townsperson(id) {
 
 /**
  * A stranger or a patron: rolled from the game's seed and something stable about them (`label`), such as the
- * event that brings them, so they are the same person each time within one game.
+ * event that brings them, so they are the same person each time within one game. An event names one with its
+ * front matter's `stranger:` and shows their name as `{stranger}` (8.30, D231): no stream is drawn from and nothing is
+ * saved, so every event with the same label means the same person all game.
  * @param {number} seed  The game's.
  * @param {string} label
+ * @param {{ people?: People, sex?: Sex }} [given]  Their people or sex, if the event says.
  */
-export function stranger(seed, label) {
-  return rollPerson(deriveSeed(seed, `stranger/${label}`));
+export function stranger(seed, label, given = {}) {
+  return rollPerson(deriveSeed(seed, `stranger/${label}`), given);
 }
 
 /**

@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schemas/chatter.schema.json",
+  "id": "drunk",
+  "placeholder": true,
+  "lines": [
+    { "id": "carpet", "text": "Just rolled the bastard up in a carpet!", "needs": ["no-flag swamp-way"] },
+    { "id": "got-it", "text": "Oh, he got it this time.", "needs": ["no-flag swamp-way"] },
+    { "id": "dice", "text": "Loaded bones. Loaded! Hic.", "needs": ["no-flag swamp-way"] },
+    { "id": "round", "text": "Another round! For the carpet!" },
+    { "id": "mug", "text": "Who drank my mug?" }
+  ]
+}

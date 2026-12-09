@@ -849,7 +849,9 @@ test('spots are noticed by fishing there; a spot not known of is out of reach (R
   assert.ok(!spotKnown(s, 'lake', 'swamp'));
   assert.equal(travel(s, 'lake', 'swamp').error, 'unknownSpot');
   assert.equal(travel(s, 'lake', 'swamp', { force: true }).state.spot, 'swamp', 'the bench goes anywhere');
-  const learnAfter = content.locations.lake.spots.find((/** @type {{ id: string }} */ x) => x.id === 'swamp').learnAfter;
+  // The swamp and the still water are told of only (D229, D231); the rocky shore is still noticed by casting.
+  assert.ok(!spotKnown({ ...s, castsAt: { lake: 10000 } }, 'lake', 'swamp'), 'the swamp is never noticed by casting');
+  const learnAfter = content.locations.lake.spots.find((/** @type {{ id: string }} */ x) => x.id === 'rocky-shore').learnAfter;
   /** @type {any[]} */
   let noticed = [];
   for (let i = 0; i < learnAfter; i++) {
@@ -858,8 +860,8 @@ test('spots are noticed by fishing there; a spot not known of is out of reach (R
     noticed = noticed.concat(done.events.filter((e) => e.type === 'spot-learned'));
     s = endEvent({ ...done.state, missStreak: 0 });
   }
-  assert.deepEqual(noticed, [{ type: 'spot-learned', location: 'lake', spot: 'swamp' }]);
-  assert.ok(spotKnown(s, 'lake', 'swamp'));
+  assert.deepEqual(noticed, [{ type: 'spot-learned', location: 'lake', spot: 'rocky-shore' }]);
+  assert.ok(spotKnown(s, 'lake', 'rocky-shore'));
   assert.equal(s.castsAt.lake, learnAfter);
   // Completion counts the location's list: fish from every spot, its items.
   const list = locationList('lake');

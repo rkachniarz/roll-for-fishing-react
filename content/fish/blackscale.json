@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schemas/fish.schema.json",
+  "id": "blackscale",
+  "name": "Blackscale the Whisperer",
+  "icon": "fish/bowfin",
+  "size": {
+    "min": 110,
+    "max": 150
+  },
+  "lengthWeight": {
+    "a": 0.00437,
+    "b": 3.12,
+    "from": "Amia calva, the bowfin, standing in for a fish that is not real (8.30)"
+  },
+  "difficulty": 12,
+  "rarity": "legendary",
+  "swims": "bottom",
+  "predator": true,
+  "swim": {
+    "cruise": 3,
+    "rest": 0.8,
+    "burst": 0.2,
+    "lunge": 5
+  },
+  "fights": "bottom-hugger",
+  "stew": [
+    {
+      "value": "fishingSkill",
+      "add": 3
+    }
+  ],
+  "taste": "poor",
+  "tasteLine": "Black, bitter, and it seems to mutter as it cooks. Nobody finishes a bowl.",
+  "parasites": "low",
+  "placeholder": true
+}

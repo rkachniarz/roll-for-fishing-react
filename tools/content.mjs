@@ -395,6 +395,15 @@ export async function buildContent(root = ROOT) {
     }
   }
 
+  // A fish an event puts in the bucket (8.30, D231, `gain: fish`) is found there: Blackscale, in no spot's pool.
+  for (const event of Object.values(all.events)) {
+    for (const slide of Object.values(event.slides ?? {})) {
+      for (const choice of /** @type {any} */ (slide).choices ?? []) {
+        for (const effect of choice.effects) if (effect.kind === 'land') note(effect.species, `event ${event.id}`);
+      }
+    }
+  }
+
   for (const fish of Object.values(all.fish)) {
     const where = `content/fish/${fish.id}.json`;
     if (fish.size.min >= fish.size.max) errors.push(`${where}: size.min must be below size.max`);
@@ -916,6 +925,8 @@ function checkEvents(all, errors, warnings, root) {
         for (const s of strings) {
           for (const m of s.matchAll(/\{(\w+)\}/g)) {
             if (!(m[1] in PLACEHOLDERS)) errors.push(`${at}: no placeholder {${m[1]}} (known: ${Object.keys(PLACEHOLDERS).join(', ')})`);
+            // Whose name {stranger} is, the front matter says (8.30, D231).
+            if (m[1] === 'stranger' && !event.stranger) errors.push(`${at}: {stranger} with no "stranger:" in the front matter to say who`);
           }
         }
       }
@@ -939,6 +950,7 @@ function checkEvents(all, errors, warnings, root) {
           if (effect.kind === 'table' && all.tables[effect.table]?.kind !== 'loot') errors.push(`${where} (${id}): no loot table "${effect.table}"`);
           if (effect.kind === 'item' && !all.items[effect.id]) errors.push(`${where} (${id}): no item "${effect.id}"`);
           if (effect.kind === 'fish' && effect.species && !all.fish[effect.species]) errors.push(`${where} (${id}): no fish "${effect.species}"`);
+          if (effect.kind === 'land' && !all.fish[effect.species]) errors.push(`${where} (${id}): no fish "${effect.species}"`);
           if (effect.kind === 'go') {
             const loc = all.locations[effect.location];
             if (!loc) errors.push(`${where} (${id}): no location "${effect.location}"`);

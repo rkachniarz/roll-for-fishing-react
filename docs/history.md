@@ -552,6 +552,26 @@ How it works is D96.
   ground, a d20 + Luck against 14: the men run, or the player runs for town dropping half the bucket. Nightfall now
   sets `town-open` for it. The content check counts a loot table's rewards and an event's `gain:` as places an item
   is found. No save version change. Tests in `test/events.test.js`, one per event's main paths through the engine.
+- **8.30** Three ways to the swamp, one per game (2026-12-09, D231). The swamp is told of only (`toldOnly`, its
+  `learnAfter` of 15 gone; a save that noticed it keeps it). The first way to show it sets `swamp-way`, which the
+  others need unset. **The Onion Grandma** (`content/people/onion-grandma.json`, a figure by the inn's hearth with
+  chatter and a call until met): `onion-grandma` on a tap, meeting her starts `timer: grandma-gossip 2d6+2 days`, and
+  then `grandma-madman` on walking into the inn tells of the previous madman and shows the swamp. **The drunk**
+  (`content/people/drunk.json`, at the front table, a hotspot with `time evening` and `no-flag drunk-gone`, carpet
+  chatter until the swamp is shown): `the-drunk` names a man rolled for the game and shows the swamp, setting
+  `drunk-told`; `body-in-the-bog` now needs `drunk-told` (in place of `town-open`), weight 2 in the swamp's draw, names
+  the same man in the carpet, has the drunk as one of the men, and every way out sets `drunk-gone`. **Blackscale the
+  Whisperer** (`blackscale`, the still water's draw at night, once): a natural 20 lands the first legendary fish,
+  `content/fish/blackscale.json` (in no spot's pool, the bowfin's icon and shape for now), and shows nothing; missed
+  or let go, the whole bucket goes, the morning comes unrested, the swamp is shown, `blackscale-rematch` is set, and
+  `blackscale-wakes` meets the player arriving at the swamp. **New engine words** (`tools/event-text.mjs`,
+  `docs/events.md`): `{race}` / `{Race}` (`src/ui/event-words.js`, from the creator's look); `stranger:` in the front
+  matter and `{stranger}` in the text (`stranger()` in `src/engine/people.js`, from the game's seed and a label, with
+  the people and sex given; nothing saved); `gain: fish <id>` (a new effect, `land`, in `src/engine/events.js`,
+  logged by `log.event-landed`); `lose: all fish`. `npm run content` refuses `{stranger}` without `stranger:`, and
+  counts a fish an event lands as found there. No save version change. Tests: `test/swamp-ways.test.js` (the words,
+  each way, the one-way rule, Blackscale's landing not counting, the ride); the spot-noticing test moved to the
+  rocky shore. Never played in a browser (DEV_PLAN, Known gaps).
 
 ## Phase 9: Balance and finish (in progress)
 

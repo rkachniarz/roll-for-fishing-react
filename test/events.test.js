@@ -582,7 +582,8 @@ x {#cat-trust}
   assert.match(bad('again: soon\n', 'set: a'), /"again" is a number of casts or days/);
   assert.match(bad('again: 3 casts\nonce: true\n', 'set: a'), /can't be "once: true"/);
   assert.match(bad('', 'add: cat-trust'), /"add" takes a counter name and a number/);
-  assert.match(bad('', 'gain: fish'), /only be lost/);
+  assert.match(bad('', 'gain: fish'), /"gain: fish" takes one fish id/);
+  assert.match(bad('', 'gain: all fish'), /only be lost/);
   assert.match(bad('', 'lock: here'), /takes nothing/);
   assert.match(bad('', 'trade: fish x'), /"trade" takes "junk"/);
   assert.match(bad('', 'needs: count cat-trust'), /"count" takes a counter name and an amount/);
@@ -1401,9 +1402,9 @@ test('the escaped prisoner: the guard comes while the player stays; giving him u
 test('the body in the bog: the Rogue hides, the Wizard teleports, the Fighter stands or runs (8.18)', () => {
   const bog = (/** @type {string} */ classId, luck = 0) => {
     const g = game(classId);
-    return /** @type {GameState} */ ({ ...g, spot: 'swamp', flags: { 'town-open': true }, character: { ...g.character, luck } });
+    return /** @type {GameState} */ ({ ...g, spot: 'swamp', flags: { 'town-open': true, 'drunk-told': true }, character: { ...g.character, luck } });
   };
-  assert.ok(!canStart({ ...bog('fish-fighter'), flags: {} }, 'body-in-the-bog'), 'not before the town is open');
+  assert.ok(!canStart({ ...bog('fish-fighter'), flags: { 'town-open': true } }, 'body-in-the-bog'), "only once the drunk has told his tale (8.30)");
   assert.ok(canStart(bog('fish-fighter'), 'body-in-the-bog'));
   const swamp = content.locations.lake.spots.find((/** @type {{ id: string }} */ sp) => sp.id === 'swamp');
   assert.ok(swamp.events.some((/** @type {{ id: string }} */ e) => e.id === 'body-in-the-bog'), 'in the swamp draw');

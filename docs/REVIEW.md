@@ -27,6 +27,38 @@ Items with no note are left alone.
 
 Newest first.
 
+## Three ways to the swamp: Claude's calls (8.30, D231)
+
+- **The gates, so the Grandma doesn't win nearly every game.** She tells of the madman a rolled 2d6 + 2 days (4 to
+  14) after the player first meets her, walking into the inn. The drunk is at the inn only in the evening (the two
+  hours after sunset's hour), and nightfall sends the player to the inn at night, so meeting him is a choice.
+  Blackscale bites only at night at the still water, at weight 1 there beside the junk collector's 1 and the frog's.
+  Are these about right, or should one way come sooner or later?
+
+- **The Grandma's first meeting** sets her wait only when the player answers "Thank you, Grandma"; "Goodbye,
+  Grandma" leaves her calling "Come here, dearie, let me look at you!" until met. Her madman line is an arrive event
+  at the inn, as the innkeeper's ask is, not something said on a tap. Fine?
+
+- **All the words around your lines are Claude's:** the Grandma's onions and her tale ("talking to the fish, and the
+  fish talking back"), her chatter; the drunk's "You know {stranger}? … Nobody knows {stranger}. Not anymore.", his
+  tale (loaded bones at the horse farm, "Don't tell."), his three snoring and denying lines and two more chatter
+  lines; the bog's boot "{stranger}'s, if the drunk at the inn told it true", and the drunk as the man at the back;
+  Blackscale's "Something down there is breathing", his size ("as long as you are, scaled like a coal seam"), the
+  dark slide ("Black water. Cold. … your bucket empties itself, fish by fish."), and waking "among roots and mud".
+  Do they read right?
+
+- **The drunk only snores** once another way has shown the swamp, and stays at his table (his carpet lines stop).
+  Should he be gone instead?
+
+- **Blackscale's numbers:** 110 to 150 cm, difficulty 12, legendary, his XP as any fish's (difficulty + 1), a
+  bottom-hugger, +3 Fishing Skill in the stew, a poor taste ("it seems to mutter as it cooks"). He is in no spot's
+  pool, so he doesn't count to the lake's completion and the dwarf doesn't want him.
+
+- **The "..." choices** on Blackscale's two dark slides, so the player clicks through the dark: fine, or words?
+
+- **{race} reads lower case** mid-sentence ("I'll take you for a ride, dwarf."); `{Race}` is there for the start of
+  a sentence.
+
 ## Fish from above and from behind: to look at on the art sheet (D230)
 
 - **How wide each kind of body is from above** is Claude's guess, per preset (`above` in

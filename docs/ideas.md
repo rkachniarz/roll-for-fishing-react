@@ -109,7 +109,10 @@ problem solved. Then they see the player.
   class. Missing it, the player runs for town and drops half their fish on the way: half the bucket, rounded up,
   picked at random.
 
-**Once per game.** **Built:** 8.18, 8.22 (D197).
+**Once per game.** **Built:** 8.18, 8.22 (D197). **Since 8.30 (D231) it belongs to the drunk's way to the swamp:**
+a drunk at the inn in the evenings, one of the two men, names the man in the carpet and shows the swamp, and the bog
+comes only after that; it is no longer in the swamp's ordinary draw. The three ways to the swamp are in
+DEV_PLAN.md's 8.30.
 
 ### The Guild comes calling (the sewers)
 

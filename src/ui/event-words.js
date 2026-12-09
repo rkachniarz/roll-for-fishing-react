@@ -9,6 +9,7 @@ import { content } from '../generated/content.js';
 import { levelFor } from '../engine/state.js';
 import { clock } from '../engine/time.js';
 import { className } from '../engine/character.js';
+import { personName, stranger } from '../engine/people.js';
 
 /** @param {string} s */
 const lowerFirst = (s) => s.charAt(0).toLowerCase() + s.slice(1);
@@ -27,6 +28,10 @@ export function eventWords(state) {
   const season = t(content.weather[now.season].name);
   const time = t(`time.${now.partOfDay}`);
   const weather = t(content.weather[state.weather.season].weathers[state.weather.cell].name);
+  // The player's people (8.30, D231), from the creator's look.
+  const race = t(`people.${c.look?.people ?? 'human'}`);
+  // The open event's stranger (8.30, D231): the same person for every event with the same label, all game.
+  const who = state.event ? content.events[state.event.id]?.stranger : null;
   return {
     name: c.name,
     class: t(className(c.classId, c.gender)),
@@ -39,6 +44,9 @@ export function eventWords(state) {
     Time: upperFirst(time),
     weather: lowerFirst(weather),
     Weather: upperFirst(weather),
+    race: lowerFirst(race),
+    Race: upperFirst(race),
+    stranger: who ? personName(stranger(state.seed, who.label, { people: who.people, sex: who.sex })) : '',
   };
 }
 

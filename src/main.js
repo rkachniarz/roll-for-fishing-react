@@ -1182,6 +1182,9 @@ function describeEvent(e) {
       return tParts('log.event-released', { fish: fishLink(e.fish) });
     case 'event-catch':
       return tParts(e.caught ? 'log.event-caught' : 'log.event-got-away', { fish: fishLink(e.fish), player: e.player, total: e.total, required: e.required });
+    case 'event-landed':
+      // Into the bucket with no catch roll (8.30, D231, `gain: fish`).
+      return tParts('log.event-landed', { fish: fishLink(e.fish) });
     case 'dive-caught':
     case 'dive-escaped': {
       const parts = tParts(`log.${e.type}`, { fish: fishLink(e.fish), player: e.player, total: e.total, required: e.required });

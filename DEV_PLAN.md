@@ -20,7 +20,8 @@ from events, has its first three tasks done: fish-swim, the helped fish coming b
 fish-bombs (14.1–14.3, D206–D209). Phase 15, the green sun and the blood moon, is in (D211, D212). Phase 16,
 starting stats and the three classes, is done (D213–D226) and measured: the Rogue levels as fast as the Fighter and
 the Wizard slowest, a question for the owner in REVIEW.md. The game plays as a demo with fewer spots, tracked in
-[docs/locations.md](docs/locations.md), and a dwarf at the inn shows the way to the river mouth (8.26, D228). Open next: the dwarves'
+[docs/locations.md](docs/locations.md), and a dwarf at the inn shows the way to the river mouth (8.26, D228); the
+still water and the swamp are told of only, the swamp by one of three ways a game (8.29, 8.30, D229, D231). Open next: the dwarves'
 path upriver and the lower river (8.27, 8.28), the rest of the town, supplies, companions, 3D figures and the peoples'
 differences (8.3, 8.8, 8.9, 8.14, 8.15), the dice's feel and the installable game (9.5, 9.6), the folklore events and
 balance by simulation (11.10, 11.15), the open question Q-40, and the creative track (`CR-n`). What is finished,
@@ -120,34 +121,15 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
 - [ ] **8.28** The lower river, working differently (the owner, 2026-12-09, D228): how it is reached and what is
   there, still the owner's to say. Today it is noticed after 20 casts at the river, and the bottle quest sends the
   player there; both wait, out of play, while it is off.
-- [ ] **8.30** Three ways to the swamp, only one per game (the owner's ask and answers, 2026-12-09). The swamp is
-  no longer noticed by casting (no `learnAfter`; told only, as the still water in 8.29). Three events compete to show
-  it; **the first to fire wins** and closes the other two (a flag such as `swamp-way`, the others `needs: no-flag`).
-  Each is gated so the grandma, who is at the inn every day, doesn't win nearly every game: Claude picks the gates
-  and lists them in REVIEW.md.
-  - **The Onion Grandma** (a placeholder person at the inn, there every day with her onions) now and then mentions
-    "the previous madman who fished here" and to go looking for him in the swamp: `learn: spot lake swamp`.
-  - **A drunk villager** at an inn table (evenings), with chatter: "Just rolled the bastard up in a carpet!", "Oh, he
-    got it this time", and the like. Tapped, he mumbles about a generated human, named, who got beaten up for
-    cheating at dice at the horse farm (only a name in the text for now). That shows the swamp, and after the player
-    has fished there a while (casts at the swamp), `body-in-the-bog` fires, the carpet holding that same person. The
-    drunk is gone after it. **`body-in-the-bog` leaves the swamp's ordinary draw:** it is the drunk's path only.
-  - **Blackscale the Whisperer** (no item, just a rare strange bite: a still-water draw). "You feel that the fish
-    you've hooked is a big one." [Try to reel it in]: a d20 that only a **natural 20** makes, Luck no help. Made: the
-    player lands Blackscale, a new legendary fish of the swamp's, straight into the bucket; it says "YOU'LL BE
-    SORRY!" and faints. **Landing him does not show the swamp and doesn't count** as the one path: the other two can
-    still fire. Missed, or [Let go of the pole]: "Oh no you won't. I'll take you for a ride, {race}." The screen goes
-    black; the bucket's fish are lost; the player wakes at the swamp, underwater, the next morning (no `rested`).
-    An event at the swamp: "You weren't there for a while." with the one choice "Get out of the water". This counts
-    as the path (closes the other two) and sets a flag for a later rematch in the swamp (unused for now).
-    **Blackscale is the exception:** he can still come after another path has shown the swamp. Once per game.
-  - Engine words this needs, if not there: `{race}` in event text (the creator's People: Human, Dwarf, Orc; the rest
-    of 8.15 stays open), a generated name an event remembers and shows, a fish put in the bucket with no catch roll,
-    and the whole bucket lost.
-  - Later, not now: a fourth path through the dice poker minigame, where winning gets *you* rolled in a carpet.
+- [x] **8.30** Three ways to the swamp, only one per game (D231): the swamp is told of only; the Onion Grandma's
+  gossip after a rolled wait, the evening drunk's tale with the body in the bog after it, and Blackscale the
+  Whisperer's ride from the still water at night; the first to show it sets `swamp-way` and closes the others,
+  landing Blackscale (a natural 20) doesn't count. New words `{race}`, `stranger:` with `{stranger}`, `gain: fish`,
+  `lose: all fish`. *Later, not now:* a fourth way through the dice poker minigame, where winning gets *you* rolled
+  in a carpet; Blackscale's rematch in the swamp (`blackscale-rematch` is set, nothing reads it yet).
 
 - [ ] **8.15** The peoples in play (D188): what being a dwarf, a human or an orc changes for the player beyond looks,
-  and `{race}` in events (`docs/events.md`), so an event can name the player's people or branch on it. Questions for
+  and an event branching on the player's people (`{race}` in event text came with 8.30, D231). Questions for
   the owner before it starts: which differences (stats, perks, prices, how townsfolk greet them), and how big.
 
 ## Phase 9: Balance and finish
@@ -346,8 +328,14 @@ the owner or a place in a phase.
 - **The bird's bag can come up empty** (8.18): goblin gear is unique, and once every piece in the order's table is
   found, `gain: table` finds nothing, and the bag holds nothing. Many years of orders away, but it would want a
   fallback.
-- **The bog's town-open flag** is set by nightfall from 8.18 on: an older save that has seen nightfall gets it on the
-  next night, so the bog waits a day longer there.
+- **The three ways to the swamp (8.30, D231) have never been played in a browser**, only in node
+  (`test/swamp-ways.test.js`): the Onion Grandma and the drunk at the inn, their faces, their chatter, the drunk's
+  coming only in the evening, Blackscale's d20 in the pop-up and his ride. **No black screen:** the screen going
+  black is the dark slide's text; a fade to black would be scene and page work. Blackscale caught shows in the
+  bowfin's icon and shape (CR-3), and lands in the bucket even when it is full, asking which to let go, as an
+  event's catch does. In a save from before 8.30 that saw the bog already, the bog never comes again, so the
+  drunk, once he has told his tale, stays at his table. `npm run sim` never leaves the reedy shore, so none of
+  the three ways shows in its numbers.
 - **Point and click on a phone** (D194): the hotspots and the inn's inside have only been tapped in headless
   Chromium; nothing marks a hotspot on touch, where there is no hand cursor, and there is no way to reach one from
   the keyboard. The event die has only been seen with a made-up event at desktop size, never a natural 20, a miss
@@ -409,7 +397,8 @@ placeholder, it's added here.
   with the wind's direction (D176; the owner, 2026-11-21; `docs/art.md`), where now they lean one fixed way.
 - [ ] **CR-3** Fish icons (D97, D98): the eyes, one by one, since they were placed by script (a 2×2 a tenth of the way
   in from the snout) and some look comedic or out of place; the weak icons on `docs/design/fish-image-hunt.md`; and
-  the four with no icon yet: Mainland eel, golomyanka, Grasslands silverside, Wildlands pejerrey.
+  the four with no icon yet: Mainland eel, golomyanka, Grasslands silverside, Wildlands pejerrey. *From 8.30:
+  Blackscale the Whisperer, the first legendary fish, borrows the bowfin's icon and swimming shape.*
 - [ ] **CR-4** Item icons, and the items' names and texts: the placeholder items and rods (5.3, 5.7), the bait items
   (D101) and Small fish (5.8), the Alchemist's potions and ingredients (8.6), the set pieces (8.7). *From Phase 10:
   the ten potions, the eight plants (the owner's names, Claude's flavour), the Shiny pebble, Alchemist's vial, Shiny
@@ -424,7 +413,7 @@ placeholder, it's added here.
   arched outflow, dripping pipe, lamp, cobbled ledge and brown water in flat shapes after the owner's reference
   (`docs/design/sewers/reference-sewers.jpg`), with the ladder and the Guild's man as hotspots
   (`content/locations/sewers.json`). The dwarf gourmet at the inn's corner table, a figure behind a second table
-  (D228). The Elven cogwheel, the Guild pouch, the goblin gear and the Guild token are on
+  (D228). The Onion Grandma by the hearth and the drunk at the front table, figures (8.30, D231). The Elven cogwheel, the Guild pouch, the goblin gear and the Guild token are on
   default icons, and the Sewer ratfish swims in a bullhead's shape in sewer browns, with no icon (8.20).* The interiors are painted from photos like the spots;
   the owner looks for interior photos with simple, consistent perspective, so the 3D figures of 8.14 fit them
   (D187). The people in them are drawn over 8.14's renders, their scale found by trial.
@@ -511,6 +500,12 @@ placeholder, it's added here.
   (`content/rules/fight-styles.json`), and six placeholder taste lines (`docs/placeholders.md` lists them).*
 - [ ] **CR-13** What the town's people say: the inn, the scrap dealer, the junk collector, the Alchemist, the raid
   orders (8.3, 8.6, 8.8, 8.12).
+  *From 8.30: the three ways to the swamp, all Claude's words around the owner's lines: the Onion Grandma
+  (`onion-grandma`, `grandma-madman`, `content/chatter/onion-grandma.json`), the drunk (`the-drunk`,
+  `content/chatter/drunk.json`, the owner's two carpet lines), the bog's new lines naming the man in the carpet and
+  the drunk (`body-in-the-bog`), Blackscale (`blackscale`, `blackscale-wakes`, the owner's lines), Blackscale's
+  name, taste line and numbers (`content/fish/blackscale.json`), the roles "Onion Grandma" and "Drunk", and the log's
+  "You land …" (`log.event-landed`, `PLACEHOLDER_UI`). The screen going black is a dark slide (D231).*
   *From 8.29: the innkeeper's ask (`innkeeper-herb`, the owner's words edited), the hand-in in `the-inn` and its
   thanks, the watershield's name and flavour line, and still water's name.* *From 8.26: the dwarf gourmet's event (`dwarf-gourmet`, the opening line the owner's, edited) and chatter
   (`content/chatter/gourmet.json`), his role "Gourmet", and the two lines for spots out of the demo

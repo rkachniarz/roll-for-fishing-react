@@ -1,10 +1,14 @@
 ---
 id: body-in-the-bog
 title: A song in the bog
-needs: flag town-open
+needs: flag drunk-told
+stranger: carpet-man human m
 placeholder: true
-# The swamp's draw, once per game (8.18, docs/ideas.md "Three events"). Every way out but standing firm and winning
-# ends in town, so it waits until the town is open (nightfall.md sets town-open). Standing your ground is no fight
+# The drunk's way to the swamp, once per game (8.18, 8.30, D231; docs/ideas.md "Three events"): in the swamp's draw
+# only once the drunk at the inn has told his tale (the-drunk sets drunk-told), and the carpet holds the man he named,
+# the same {stranger} (the label carpet-man). One of the two men is the drunk; every way out sets drunk-gone, and he
+# is gone from the inn. Every way out but standing firm and winning ends in town, which the drunk's tale needs open
+# already. Standing your ground is no fight
 # (8.22): anyone may pick it, so the slide has a choice with no requirement, and a win reads by class: the Fighter
 # scares them off, the Rogue shows them who's boss, the Wizard talks them into the ground. The Rogue and the Wizard
 # have their own ways out besides.
@@ -12,7 +16,8 @@ placeholder: true
 
 ## start
 Two men come staggering through the bog with a rolled-up carpet between them, sagging in the middle. A boot sticks
-out of one end. They are singing, badly:
+out of one end: {stranger}'s, if the drunk at the inn told it true. And the man at the back is the drunk at the inn.
+They are singing, badly:
 
 "Oh, a man in the bog is a problem solved, a problem solved, a problem solved..."
 
@@ -30,12 +35,14 @@ You press yourself into the shadow of a dead willow and hold your breath. They c
 You don't wait to see where the carpet ends up.
 
 - Make for town -> end
+  set: drunk-gone
   go: town
 
 ## teleported
 A word, a twist of the air, and the bog is gone. You stand in the town square, smelling faintly of marsh.
 
 - Breathe -> end
+  set: drunk-gone
   go: town
 
 ## they-run
@@ -49,10 +56,12 @@ peat, the hydrology of bog water, and the precise number of witnesses that a son
 around the third footnote they drop the carpet and flee into the reeds, babbling about the hydrology.]
 
 - Let them go -> end
+  set: drunk-gone
 
 ## you-run
 There are two of them, and one has a shovel. You run for town, and your bucket swings and spills the whole way.
 
 - Keep running -> end
+  set: drunk-gone
   lose: half fish
   go: town

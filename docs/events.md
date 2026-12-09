@@ -49,6 +49,7 @@ You lunge forward and get wet, and it's like it was never there.
 | `needs` | any number of lines | Requirements for it to start at all, in the words below. |
 | `art` | a name | The picture in the round portrait beside the title: the 64×64 icon `event/<name>` in `src/scene/icons.js` (D142). Optional: without one, an old scroll. |
 | `face` | a person's id | Someone's face in the portrait instead of a picture, with their name under the title (`Name the Role`, D188): a townsperson in `content/people/` (8.13, D187), as `face: innkeeper`. An event has `art` or `face`, not both. |
+| `stranger` | `carpet-man human m` | Someone the text names with `{stranger}` (8.30, D231): a label, and if you like their people (`human`, `dwarf`, `orc`) and `m` or `f`. They are rolled from the game's seed and the label, a name from the owner's lists, so every event with the same label names the same person all game, and another game someone else: the drunk names the man the bog's carpet holds, both with `stranger: carpet-man human m`. Nothing is saved. |
 | `placeholder` | `true` | Claude's stand-in, to be rewritten (D124): listed in `docs/placeholders.md`, marked with a ° under `?ph`. |
 | `retired` | `true` | No longer used: it never opens, but its id stays (D44). Never delete an event file. |
 
@@ -115,6 +116,8 @@ Slide text, choices and the title can use these; they're filled in when the slid
 | `{season}` / `{Season}` | the season: spring / Spring |
 | `{time}` / `{Time}` | the time of day, as on the HUD: dawn / Dawn |
 | `{weather}` / `{Weather}` | the weather's name: clear and nippy / Clear and nippy |
+| `{race}` / `{Race}` | the player's people, as picked in the creator: dwarf / Dwarf (8.30) |
+| `{stranger}` | the full name of the event's stranger, the person its front matter's `stranger:` names (8.30); `npm run content` refuses it in an event with no `stranger:` |
 
 The capitalised ones are for the start of a sentence. `npm run content` reports any other `{word}`, so a typo can't
 slip through. More can be added (code work, D42); say which.
@@ -154,6 +157,8 @@ They are checked when the slide opens. If a condition shows nothing, the spaces 
 | `lose: rarest fish` / `lose: 2 rarest fish` | the rarest fish in the bucket, the biggest if there's a tie (the cat's theft) |
 | `lose: 3 fish epic` | that many fish of exactly that rarity, the least valuable first; the log says so |
 | `lose: half fish` | half the fish in the bucket, rounded up, each picked at random; the log says so |
+| `lose: all fish` | every fish in the bucket, and one waiting for room in it (8.30, D231: Blackscale's ride); the log says so |
+| `gain: fish blackscale` | one of the species straight into the bucket, with no catch roll (8.30, D231): rolled as `catch:` rolls it, its size and XP as a catch's, in the book; a full bucket asks which to let go. The log says "You land …". One fish; an event that names one also makes it found at the place (`npm run content` doesn't ask a spot to list it) |
 | `lose: fish epic tally bird-epic to bird-order` / `lose: elven-cogwheel tally bird-cogs to 3` | a hand-in toward an order (8.22): only as many as the counter still lacks of the number or other counter after `to`, as many as there are, and the counter goes up by as many as went; see below |
 | `gain: table goblin-gear` | one reward from a loot table, picked by weight (below); the log says so |
 | `roll: d20 + luck 14+ else run` | rolls a die: the choice goes to its arrow if the total reaches the target, else to the slide named (below) |
@@ -340,6 +345,11 @@ needs: no-timer junk-away
 times and a flag for the end. The event needs `no-timer devil-away`, `count devil-losses 2-` and
 `no-flag devil-gone`; a loss's choice says `add: devil-losses 1` and `timer: devil-away d6+2 days`, a win's
 `set: devil-gone`. Lost a third time, the counter is at 3 and he is out of the draw for good.
+
+**One of several ways, the first wins** (the swamp, 8.30, D231): every way that counts sets one flag, `swamp-way`,
+and every way's events and choices need `no-flag swamp-way`. A way that shouldn't count (Blackscale landed) simply
+doesn't set it. A person who belongs to one way can check it in their hotspot's needs and their text: the drunk
+snores, `[flag swamp-way, no-flag drunk-told: …]`, once another way won.
 
 ## Places that come and go (D196)
 

@@ -27,8 +27,8 @@ flavour aimed at and what's left to do.
 | Spot | Location | Painting | Fish | Events | Mood / notes |
 |---|---|---|---|---|---|
 | Reedy shore (`reedy-shore`) | Lake | Painted, all four seasons (D117, D118); nothing under the water yet; faces east (90°) | 14 (5 only here) | Where a new game starts; `escaped-prisoner`, `prisoner-guard`, `the-marked-stone`, `fish-cant-swim`, `junk-collector`, `frog`; `swamp-ghost` sends the player here | |
-| Swamp (`swamp`) | Lake | Painted, all four seasons (D158), waiting on the owner's final pass; under the water painted (D159); no sky | 12 (9 only here) | `swamp-ghost`, `body-in-the-bog`, `junk-collector`, `frog` | |
-| Still water (`still-water`) | Lake | Painted as the pond, summer and autumn (D115, D116); nothing under the water yet; faces north-east (35°) | 12 (4 only here) | Shown by `innkeeper-herb` from day 4 (the main questline's first step; never noticed by casting); its watershield is handed in at `the-inn`; `junk-collector`, `frog` | The name is a placeholder |
+| Swamp (`swamp`) | Lake | Painted, all four seasons (D158), waiting on the owner's final pass; under the water painted (D159); no sky | 12 (9 only here) | Shown by one of three ways a game, never noticed by casting (8.30, D231): `grandma-madman` (the Onion Grandma at the inn), `the-drunk` (at the inn, evenings), or `blackscale`'s ride from the still water, which ends in `blackscale-wakes` here; `body-in-the-bog` only on the drunk's way; `swamp-ghost`, `junk-collector`, `frog` | |
+| Still water (`still-water`) | Lake | Painted as the pond, summer and autumn (D115, D116); nothing under the water yet; faces north-east (35°) | 12 (4 only here) | Shown by `innkeeper-herb` from day 4 (the main questline's first step; never noticed by casting); its watershield is handed in at `the-inn`; `blackscale` at night (8.30, D231; his fish, Blackscale, is the event's, in no pool); `junk-collector`, `frog` | The name is a placeholder |
 | River mouth (`river-mouth`) | River | Placeholder; faces east (95°) | 13 (2 only here) | Reached through `dwarf-gourmet` (the dwarf at the inn); `frog` | |
 
 ### Special
@@ -37,7 +37,7 @@ flavour aimed at and what's left to do.
 |---|---|---|---|---|---|
 | The outflow (`outflow`) | Sewers | Painted in flat shapes (8.20); no sky | 3 (1 only here) | `guild-offer` sends the player here; `sewer-ladder`, `guild-rats` | |
 | The square (`square`) | Town | Placeholder squares (CR-5) | — | `nightfall`, `guild-man`, `guild-man-back`, `guild-offer`, `mechanical-bird`, `mechanical-bird-again`, `bird-returns`, `sewer-ladder` | |
-| The inn (`inn`) | Town | Placeholder squares (CR-5) | — | `the-inn`, `innkeeper-first`, `inn-morning`, `inn-stairs`, `your-room`, `nightfall`, `the-scholar`, `dwarf-gourmet` | |
+| The inn (`inn`) | Town | Placeholder squares (CR-5) | — | `the-inn`, `innkeeper-first`, `inn-morning`, `inn-stairs`, `your-room`, `nightfall`, `the-scholar`, `dwarf-gourmet`, `onion-grandma`, `grandma-madman`, `the-drunk` | |
 | Your room (`room`) | Town | Placeholder squares (CR-5) | — | `your-room`, `the-inn`, `innkeeper-first` | |
 | The Alchemist's shop (`alchemist`) | Town | Placeholder squares (CR-5) | — | `alchemist` | |
 

@@ -1,0 +1,8 @@
+{
+  "$schema": "../../schemas/person.schema.json",
+  "id": "drunk",
+  "placeholder": true,
+  "people": "human",
+  "sex": "m",
+  "role": "Drunk"
+}

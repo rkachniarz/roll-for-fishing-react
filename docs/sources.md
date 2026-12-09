@@ -657,3 +657,17 @@ load, so the Crusader Kings and Sims facts rest on guides and forums.
   a bullhead in sewer browns: its weight, spawning and swimming numbers are the brown bullhead's (_Ameiurus
   nebulosus_), a catfish that puts up with warm, muddy, stale water (from memory, not looked up); it is common and easy (difficulty -1) so twenty
   of them are a night's work, and the sewers' pool is mostly ratfish (100) with a few bullheads (20) and eels (6).
+- **The three ways to the swamp** (8.30, D231), all Claude's, untested in play. The owner asked only that the Grandma,
+  at the inn every day, shouldn't win nearly every game. **Her wait,** 2d6 + 2 days (4 to 14, about 9) from meeting
+  her: the swamp used to be noticed after 15 casts, a few hours' fishing, so the Grandma's way is a week or two of
+  play, long enough for the other two to come first now and then. **The drunk in the evening only** (the owner's
+  "evenings"): the two hours after sunset's hour, which a player reaches at the inn only by walking in then, since
+  nightfall's "Go straight to the inn" comes at night. **Blackscale at night only, weight 1** at the still water
+  (beside the junk collector's 1 and the frog's 1 at the lake): the meter fills about once in a day of casts (D202),
+  so at the still water by night he comes on a fraction of the fills, and the still water itself is known only from
+  day 4 (D229). **The bog at weight 2** in the swamp's draw (the junk collector's 1), so it is the likelier draw at
+  the swamp's next fill once the drunk has told his tale: "after fishing there a while". **Blackscale himself** is
+  made up: his weight is the bowfin's formula (_Amia calva_, an old, dark, air-breathing fish of swamps), the shape
+  and icon borrowed with it until his own art; 110–150 cm (bigger than any bowfin, as "a big one" and a legend),
+  difficulty 12 (a hard fish's, so his XP, difficulty + 1, is among the most a catch gives), a bottom-hugger
+  (D141), +3 Fishing Skill in the stew (the bowfin's +2 and one for the legend), poor taste.

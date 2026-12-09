@@ -147,6 +147,20 @@
           "placeholder": true
         },
         {
+          "id": "drunk",
+          "x": 74,
+          "y": 154,
+          "w": 22,
+          "h": 34,
+          "shape": "figure",
+          "colour": "#4a4a3a",
+          "person": "drunk",
+          "needs": ["time evening", "no-flag drunk-gone"],
+          "event": "the-drunk",
+          "chatter": "drunk",
+          "placeholder": true
+        },
+        {
           "id": "table",
           "x": 30,
           "y": 184,
@@ -154,6 +168,19 @@
           "h": 22,
           "shape": "ellipse",
           "colour": "#7a5030",
+          "placeholder": true
+        },
+        {
+          "id": "onion-grandma",
+          "x": 99,
+          "y": 150,
+          "w": 20,
+          "h": 32,
+          "shape": "figure",
+          "colour": "#6a5a4a",
+          "person": "onion-grandma",
+          "event": "onion-grandma",
+          "chatter": "onion-grandma",
           "placeholder": true
         },
         {

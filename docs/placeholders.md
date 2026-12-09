@@ -28,7 +28,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | snap-elixir | all of it |
 | veil-elixir | all of it |
 
-## chatter (16)
+## chatter (18)
 
 | id | what is a placeholder |
 |---|---|
@@ -40,6 +40,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | champion-rogue | all of it |
 | champion-shaman | all of it |
 | champion-witch | all of it |
+| drunk | all of it |
 | gourmet | all of it |
 | guild-man / not-nineteen | the line |
 | guild-man / ladder | the line |
@@ -47,6 +48,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | innkeeper / late | the line |
 | innkeeper / alchemist-owes | the line |
 | innkeeper / shade | the line |
+| onion-grandma | all of it |
 | scholar | all of it |
 
 ## classes (1)
@@ -55,17 +57,20 @@ their `CR-n` task in `DEV_PLAN.md`.
 |---|---|
 | rogue-fisher | effects |
 
-## events (33)
+## events (38)
 
 | id | what is a placeholder |
 |---|---|
 | alchemist | all of it |
 | bird-returns | all of it |
+| blackscale-wakes | all of it |
+| blackscale | all of it |
 | body-in-the-bog | all of it |
 | dwarf-gourmet | all of it |
 | escaped-prisoner | all of it |
 | fence | all of it |
 | fish-cant-swim | all of it |
+| grandma-madman | all of it |
 | guild-man-back | all of it |
 | guild-man | all of it |
 | guild-offer | all of it |
@@ -78,6 +83,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | mechanical-bird-again | all of it |
 | mechanical-bird | all of it |
 | nightfall | all of it |
+| onion-grandma | all of it |
 | prisoner-guard | all of it |
 | quest-bottle-reward | all of it |
 | quest-bottle-river | all of it |
@@ -86,6 +92,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | swamp-ghost | all of it |
 | swimmer-caught | all of it |
 | the-bird | all of it |
+| the-drunk | all of it |
 | the-inn | all of it |
 | the-marked-stone | all of it |
 | the-scholar | all of it |
@@ -105,7 +112,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | frostfin-grayling-school | name |
 | grayling-school | name |
 
-## fish (123)
+## fish (124)
 
 | id | what is a placeholder |
 |---|---|
@@ -116,6 +123,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | barramundi | stew |
 | black-crappie | stew |
 | blackfish | stew, taste, tasteLine |
+| blackscale | all of it |
 | bleak | stew |
 | bluegill | stew |
 | bowfin | stew |
@@ -280,7 +288,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | watershield | name, flavor, value |
 | waterwheel-plant | flavor |
 
-## locations (29)
+## locations (31)
 
 | id | what is a placeholder |
 |---|---|
@@ -306,7 +314,9 @@ their `CR-n` task in `DEV_PLAN.md`.
 | town / inn / hotspot scholar | all of it |
 | town / inn / hotspot innkeeper | all of it |
 | town / inn / hotspot bar | all of it |
+| town / inn / hotspot drunk | all of it |
 | town / inn / hotspot table | all of it |
+| town / inn / hotspot onion-grandma | all of it |
 | town / inn / hotspot gourmet | all of it |
 | town / inn / hotspot gourmet-table | all of it |
 | town / hotspot fence | all of it |
@@ -314,14 +324,16 @@ their `CR-n` task in `DEV_PLAN.md`.
 | town / hotspot shade | all of it |
 | town / hotspot thief | all of it |
 
-## people (6)
+## people (8)
 
 | id | what is a placeholder |
 |---|---|
 | alchemist | all of it |
+| drunk | all of it |
 | gourmet | all of it |
 | innkeeper | all of it |
 | junk-collector | all of it |
+| onion-grandma | all of it |
 | scholar | all of it |
 | scrap-dealer | all of it |
 
