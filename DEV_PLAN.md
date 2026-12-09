@@ -200,8 +200,11 @@ line becomes a task once the owner picks it and answers its questions.
 
 **Laptop mode for the browser checks** (the owner, 2026-12-09): `npm run verify` on the owner's laptop (weaker than
 the main PC), run after 8.30 on top of D230, failed 12 checks, all of them waiting on time rather than on what the
-game does (my reading of the failures; not yet rerun on the main PC). A laptop mode should give these more time, or wait for what they
-are watching instead of a fixed delay:
+game does (my reading of the failures; not yet rerun on the main PC). **Landed as a stopgap, 2026-12-09:**
+`npm run verify:laptop` (`LAPTOP` in `tools/verify.mjs`) prints a miss in the checks below as SLOW without failing,
+skips the two clicks meant to land inside a dialog's guard, and gives the art sheet 300 s. Still open: those checks
+are not checked on the laptop at all, so the real fix is to wait for what they are watching instead of a fixed
+delay, and to see on the main PC that they still pass there. The checks:
 - `strike after the splash: "Fast strike!" floats over the bobber`: got "Slow strike" (the strike's timing slips).
 - `dice: the roll waits for them to land`, `dice: the total floats up over the die`, `dice: then the catch flies`.
 - `the fish's dice: its total floats over its die`.
@@ -209,6 +212,9 @@ are watching instead of a fixed delay:
 - `a full bucket: a click as it opens lets nothing go`, and `a full bucket` itself: `page.click` timed out after 30 s
   (the element not visible).
 - `events: a click as it opens picks nothing`.
+- Seen in the first laptop-mode run (2026-12-09), also racy now: `dice: no catch flies before they go`, and
+  `the clouds: "Scattered clouds rush through the sky" draws its own heaps` (2 heaps, not 3 or more; it passed when
+  rerun alone, so my reading is that the scenery stream's position depends on how many frames drew first).
 - `art sheet` and `art sheet on a phone`: `waitForSelector` timed out after 30 s on `art.html#open=all`. The
   fish-art session timed the whole sheet at 107 s on this laptop, already before D230 (the sky and cloud sections).
 

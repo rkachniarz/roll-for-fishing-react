@@ -1102,4 +1102,5 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D218 Jump In as first meant; the dive a level-5 upgrade; Overwhelm at level 7 _(refined by D219 and D225)_
 - D219 No XP for a fish caught again after being let go; the sim keeps every catch
 - D228 A demo with fewer spots, and a dwarf at the inn who shows the way to the river mouth _(refined by D229, D231)_
+- D230 Every fish seen from above and from behind
 - D231 Three ways to the swamp, one per game

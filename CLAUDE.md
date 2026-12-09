@@ -94,6 +94,7 @@ npm run content # check content/ and regenerate src/generated/content.js (run af
 npm test        # unit tests (node:test): rng, dice, content, weather, time, fish, the game engine, the docs' pointers (D183)
 npm run verify  # browser checks in headless Chromium; starts its own server on :8123
 npm run verify strike   # only the checks whose label contains "strike"
+npm run verify:laptop   # on the owner's slower laptop: checks that race the animations print SLOW instead of failing
 npm run build   # -> dist/artifact.html, the single-file copy for claude.ai
 npm run check   # test, verify, build in turn, stopping at the first failure
 npm run sprite export bobber   # a sprite as art/bobber.png to draw on; `import <file> [keys=icons] [bg=ffffff]` reads one back

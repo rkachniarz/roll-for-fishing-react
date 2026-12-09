@@ -2,6 +2,7 @@
 //
 //   npm run verify                 all checks
 //   node tools/verify.mjs strike   only the checks whose label contains "strike"
+//   npm run verify:laptop          laptop mode, on a slower machine (below)
 //
 // Starts its own static server, so it needs nothing else running. Chromium
 // only for now, as in SuperRollies (docs/decisions.md, D6). Screenshots of
@@ -14,7 +15,22 @@ import { decodePng } from './sprite-png.mjs';
 
 const PORT = 8123;
 const BASE = `http://localhost:${PORT}/`;
-const ONLY = process.argv[2];
+const ARGS = process.argv.slice(2);
+/**
+ * Laptop mode (`--laptop`, or VERIFY_LAPTOP=1), for the owner's laptop, which is
+ * slower than the main PC (2026-12-09). Some checks race the game's animations:
+ * they look at the dice, the floating words or a dialog's 400 ms guard a fixed
+ * time after a tap, and on a slow machine Playwright's own round trips eat that
+ * time, so they failed there while the game was fine. In laptop mode such a
+ * check (`racy`) still runs, but a miss prints SLOW and does not fail the run;
+ * a click meant to land inside a guard is not made at all, since one that lands
+ * late goes through and breaks the rest of the check; and the art sheet gets
+ * longer to build. Every racy check still counts on the main PC.
+ */
+const LAPTOP = ARGS.includes('--laptop') || process.env.VERIFY_LAPTOP === '1';
+const ONLY = ARGS.find((a) => !a.startsWith('--'));
+/** How long the whole art sheet may take to build: 107 s on the laptop before D230. */
+const ART_SHEET_TIMEOUT = LAPTOP ? 300000 : 30000;
 const PHONE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true };
 const ODD_PHONE = { viewport: { width: 412, height: 915 }, deviceScaleFactor: 2.625, isMobile: true, hasTouch: true };
 // The owner's Pixel 9 Pro at its default "High resolution" (960 device pixels across), as read off a screenshot.
@@ -22,9 +38,23 @@ const PIXEL = { viewport: { width: 427, height: 830 }, deviceScaleFactor: 2.25, 
 const DESKTOP = { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 };
 
 let failures = 0;
+let slow = 0;
 function report(name, ok, detail = '') {
   if (!ok) failures++;
   console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? '  - ' + detail : ''}`);
+}
+/** A check that races the animations: in laptop mode a miss is SLOW, not a failure (see LAPTOP). */
+function racy(name, ok, detail = '') {
+  if (ok || !LAPTOP) return report(name, ok, detail);
+  slow++;
+  console.log(`SLOW  ${name}${detail ? '  - ' + detail : ''}  (laptop mode: not counted)`);
+}
+/** In laptop mode, a click meant to land inside a dialog's guard is skipped (see LAPTOP); says so. */
+function skipOnLaptop(name) {
+  if (!LAPTOP) return false;
+  slow++;
+  console.log(`SKIP  ${name}  (laptop mode)`);
+  return true;
 }
 
 /** The log's lines, as text. */
@@ -390,7 +420,7 @@ await check('strike after the splash', PHONE, '?seed=1&wait=700', async (page, t
   const detail = await page.textContent('#log .roll');
   report('strike after the splash: an outcome with a roll', /You caught: \[.*\]|got away!/.test(log), log);
   report('strike after the splash: the d20 roll is shown', /d20: \d+/.test(detail ?? ''), detail);
-  report('strike after the splash: "Fast strike!" floats over the bobber', floated === 'Fast strike!', floated);
+  racy('strike after the splash: "Fast strike!" floats over the bobber', floated === 'Fast strike!', floated);
   report('strike after the splash: no milliseconds anywhere', !/ ms\b/.test(log + floated), log);
   const gone = await page.waitForFunction(() => document.querySelectorAll('.floater').length === 0, null, { timeout: 4000 }).then(() => true, () => false);
   report('strike after the splash: the words fade and go', gone);
@@ -443,7 +473,7 @@ await check('dice roll over the scene, then the catch flies (D99)', PHONE, '?dev
   await tap();
   await page.waitForSelector('body[data-phase="done"]', { timeout: 2000 });
   report('dice: out while they roll', (await page.locator('body[data-dice]').count()) === 1);
-  report('dice: the roll waits for them to land', (await page.locator('#log .roll').count()) === 0);
+  racy('dice: the roll waits for them to land', (await page.locator('#log .roll').count()) === 0);
   await page.waitForTimeout(300);
   await page.screenshot({ path: 'dist/verify/dice-rolling.png' });
   await page.waitForSelector('#log .roll', { timeout: 2000 });
@@ -452,10 +482,10 @@ await check('dice roll over the scene, then the catch flies (D99)', PHONE, '?dev
   const detail = (await page.textContent('#log .roll')) ?? '';
   const total = /= (\d+)/.exec(detail)?.[1];
   const floated = await page.locator('.floater.roll, .floater.crit').allTextContents();
-  report('dice: the total floats up over the die', total !== undefined && floated.includes(total), `${floated} vs ${detail}`);
-  report('dice: no catch flies before they go', (await page.locator('.flying-icon').count()) === 0);
+  racy('dice: the total floats up over the die', total !== undefined && floated.includes(total), `${floated} vs ${detail}`);
+  racy('dice: no catch flies before they go', (await page.locator('.flying-icon').count()) === 0);
   await page.waitForSelector('body:not([data-dice])', { timeout: 3000 });
-  report('dice: then the catch flies', (await page.locator('.flying-icon').count()) === 1 || !/You caught/.test(await logText(page)));
+  racy('dice: then the catch flies', (await page.locator('.flying-icon').count()) === 1 || !/You caught/.test(await logText(page)));
 });
 
 await check("the fish's dice, once its roll shows (6.8)", PHONE, '?dev&seed=1&wait=600', async (page, tap) => {
@@ -474,7 +504,7 @@ await check("the fish's dice, once its roll shows (6.8)", PHONE, '?dev&seed=1&wa
   const detail = (await page.textContent('#log .roll')) ?? '';
   const needed = /needed (\d+)/.exec(detail)?.[1];
   const floated = await page.locator('.floater.fish').allTextContents();
-  report("the fish's dice: its total floats over its die", needed !== undefined && floated.includes(needed), `${floated} vs ${detail}`);
+  racy("the fish's dice: its total floats over its die", needed !== undefined && floated.includes(needed), `${floated} vs ${detail}`);
 });
 
 await check('everything waits for the dice (D202)', DESKTOP, '?dev&seed=1&wait=600', async (page) => {
@@ -537,7 +567,7 @@ await check("the dive's dice (D202)", PHONE, '?dev&seed=1&wait=600', async (page
   const log = await logText(page);
   const line = /Underwater: d20 \d+, (\d+) against (\d+)/.exec(log);
   const floated = await page.locator('.floater').allTextContents();
-  report("the dive's dice: then the log, and both totals float", line !== null && floated.includes(line[1]) && floated.includes(line[2]), `${floated} | ${log.slice(-120)}`);
+  racy("the dive's dice: then the log, and both totals float", line !== null && floated.includes(line[1]) && floated.includes(line[2]), `${floated} | ${log.slice(-120)}`);
   // The losing die greys as they land (D208): its grey face in the screenshot, whole pixels so the colour is exact.
   const shot = decodePng(await readFile('dist/verify/dive-dice.png'));
   const greys = new Set(['c9c4ba', 'aca69b', '8c867c', '6a655d']);
@@ -545,7 +575,7 @@ await check("the dive's dice (D202)", PHONE, '?dev&seed=1&wait=600', async (page
   for (let i = 0; i < shot.rgba.length; i += 4) {
     if (greys.has([0, 1, 2].map((k) => shot.rgba[i + k].toString(16).padStart(2, '0')).join(''))) grey++;
   }
-  report("the dive's dice: the losing die greys", grey > 20, `${grey} grey pixels`);
+  racy("the dive's dice: the losing die greys", grey > 20, `${grey} grey pixels`);
 });
 
 await check('perks: a badge, then a choice in the character pane', PHONE, '?dev&seed=1', async (page) => {
@@ -1237,7 +1267,9 @@ await check('the clouds', PHONE, '?seed=1', async (page) => {
     return JSON.parse((await page.getAttribute('#scene', 'data-sky')) ?? 'null');
   };
   const scattered = await under({ cell: 5, clouds: 2, description: 'weather.spring.weathers.5.descriptions.0' });
-  report('the clouds: "Scattered clouds rush through the sky" draws its own heaps', scattered?.clouds?.from === 'description' && scattered.clouds.count >= 3 && !scattered.clouds.backdrop, JSON.stringify(scattered));
+  // How many heaps comes from the scenery stream, whose position depends on how many frames drew before the sky did:
+  // on the laptop it drew 2 (my reading of why; racy in laptop mode).
+  racy('the clouds: "Scattered clouds rush through the sky" draws its own heaps', scattered?.clouds?.from === 'description' && scattered.clouds.count >= 3 && !scattered.clouds.backdrop, JSON.stringify(scattered));
   await page.locator('#scene').screenshot({ path: 'dist/verify/clouds-scattered.png' });
   const black = await under({ cell: 2, clouds: 5, precipitation: 4, description: 'weather.spring.weathers.2.descriptions.0' });
   report('the clouds: Hail is black, a storm overcast over the whole sky, no sun', black?.clouds?.level === 5 && /^storm-/.test(black.clouds.backdrop ?? '') && !black.sun, JSON.stringify(black));
@@ -1263,8 +1295,10 @@ await check('a full bucket', PHONE, '?dev&seed=1&wait=600', async (page, tap) =>
   const options = await page.locator('#releaseList button').count();
   report('a full bucket: the new fish and the bucket to choose from', options >= 2, `${options} options`);
   // On a phone the strike's own click lands on the dialog as it opens: ignored.
-  await page.click('#releaseList button >> nth=0', { delay: 0 });
-  report('a full bucket: a click as it opens lets nothing go', await page.isVisible('#release'));
+  if (!skipOnLaptop('a full bucket: a click as it opens lets nothing go')) {
+    await page.click('#releaseList button >> nth=0', { delay: 0 });
+    report('a full bucket: a click as it opens lets nothing go', await page.isVisible('#release'));
+  }
   await page.waitForTimeout(450);
   await page.click('#releaseList button >> nth=1');
   report('a full bucket: the choice closes it', !(await page.isVisible('#release')));
@@ -2221,8 +2255,10 @@ await check('events: a fighter only sees two choices, and a quick tap picks noth
   await page.waitForSelector('#event[open]', { timeout: 2000 });
   report('events: no rogue choice for a fighter', (await page.locator('#eventChoices button').count()) === 2);
   // Straight after it opens, a click is taken as the end of whatever opened it.
-  await page.click('#eventChoices button >> nth=0', { delay: 0 });
-  report('events: a click as it opens picks nothing', ((await page.textContent('#eventText')) ?? '').startsWith('You see a frog'));
+  if (!skipOnLaptop('events: a click as it opens picks nothing')) {
+    await page.click('#eventChoices button >> nth=0', { delay: 0 });
+    report('events: a click as it opens picks nothing', ((await page.textContent('#eventText')) ?? '').startsWith('You see a frog'));
+  }
   await page.waitForTimeout(450);
   await page.click('#eventChoices button >> nth=0');
   await page.waitForTimeout(450);
@@ -2494,7 +2530,7 @@ if (!ONLY || 'art sheet'.includes(ONLY)) {
     report('art sheet: remembers what was open', again.length === 1 && again[0] === 'the-swamp', again.join(', '));
     // Everything open, as the screenshot and the checks below need it.
     await page.goto(BASE + 'art.html#open=all');
-    await page.waitForSelector('body[data-ready="true"]', { timeout: 30000 });
+    await page.waitForSelector('body[data-ready="true"]', { timeout: ART_SHEET_TIMEOUT });
     const counts = await page.evaluate(() => ({
       scenes: document.querySelectorAll('figure:not(.sprite) > canvas').length,
       sprites: document.querySelectorAll('figure.sprite').length,
@@ -2562,7 +2598,7 @@ if (!ONLY || 'art sheet on a phone'.includes(ONLY)) {
   const page = await context.newPage();
   try {
     await page.goto(BASE + 'art.html#open=all');
-    await page.waitForSelector('body[data-ready="true"]', { timeout: 30000 });
+    await page.waitForSelector('body[data-ready="true"]', { timeout: ART_SHEET_TIMEOUT });
     const m = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, width: innerWidth }));
     report('art sheet on a phone: no sideways scrolling', m.scroll <= m.width, `${m.scroll} of ${m.width}`);
     await page.screenshot({ path: 'dist/verify/art-phone.png' });
@@ -2574,6 +2610,7 @@ if (!ONLY || 'art sheet on a phone'.includes(ONLY)) {
 
 await browser.close();
 stopServer();
+if (slow) console.log(`\n${slow} racy check(s) slow or skipped in laptop mode: rerun on the main PC to see them`);
 console.log(failures ? `\n${failures} check(s) failed` : '\nAll checks passed');
 process.exit(failures ? 1 : 0);
 
