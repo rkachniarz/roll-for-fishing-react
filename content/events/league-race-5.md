@@ -10,6 +10,8 @@ placeholder: true
 # race and is as fast as the dorado now (speed 6): a simulated perfect roach wins this course by under two seconds,
 # one at 95 % loses. It is defeated, not caught. The river mouth's draw of the meter, once; a player who gives up is handed the
 # race-starter. The words and the reward are placeholders, listed under CR-10 in DEV_PLAN.md.
+# Set and not read yet (the league's end, for what comes after the Crimson Dorado): npm run content would warn without this (8.31).
+kept: red-dorado-defeated
 ---
 
 ## start

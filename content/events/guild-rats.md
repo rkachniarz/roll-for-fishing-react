@@ -8,6 +8,8 @@ placeholder: true
 # The Guild's man in the sewers tapped (8.20): the order of 20 Sewer Ratfish, handed in by tally (guild-rats). The
 # first order done gives the Guild token, which does nothing yet (the owner's answer); later ones give nothing, and
 # the sewers' white items are the payoff. guild-orders counts the orders done.
+# Set and not read yet (the Guild's orders done, for its later quests): npm run content would warn without this (8.31).
+kept: guild-orders
 ---
 
 ## start

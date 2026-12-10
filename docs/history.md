@@ -573,6 +573,16 @@ How it works is D96.
   each way, the one-way rule, Blackscale's landing not counting, the ride); the spot-noticing test moved to the
   rocky shore. Never played in a browser (DEV_PLAN, Known gaps).
 
+- **8.31** Quests checked (2026-12-10, D235, D238). `tools/quests.mjs`, run by `npm run content`, gathers every flag,
+  counter and timer that events, chatter, spots, hotspots and vendors set, read or clear. Read and never set is an
+  error (it was for counters and timers already, now flags too); set and never read a warning, unless the setting
+  event's front matter says `kept: <name>`. It writes `docs/quests.md`, 12 chains, each as a Mermaid map and a table.
+  **Measured:** the first run found 12 names set and never read, not the rough grep's 18: the grep had missed reads in
+  the town's hotspots (`drunk-gone`), chatter and the junk collector's `pick:` flags. All 12 were records or hooks
+  (`helped-swimmer`, `guild-orders`, `red-dorado-defeated`, `town-open`, `guard-rep`, `bounty-board`, `guild-path`,
+  `bottle-done`, the four `background-…`), now marked `kept:`. Nothing was read and never set. The Guild, the
+  escaped prisoner and the inn come out as one chain, since the innkeeper's chatter reads the Guild's trust.
+
 ## Phase 9: Balance and finish (in progress)
 
 - **9.3** A save to a file: Save to a file in the in-game menu downloads the game as JSON; Load from a file on the

@@ -209,11 +209,37 @@ test('npm run content checks what a minigame, a pooled fish, a face, a counter a
   }
 });
 
-test("the counters and timers the content check lets the engine write are the engine's own", async () => {
-  const { ENGINE_WRITES } = await import('../tools/content.mjs');
+test("the counters and timers the content check lets the engine write and read are the engine's own", async () => {
+  const { ENGINE_WRITES, ENGINE_READS } = await import('../tools/content.mjs');
   const { GUILD } = await import('../src/engine/events.js');
   const { CONSERVED } = await import('../src/engine/barter.js');
   assert.deepEqual(ENGINE_WRITES.names, [...Object.values(GUILD), CONSERVED]);
+  assert.deepEqual(ENGINE_READS.names, Object.values(GUILD));
+});
+
+test('npm run content checks flags both ways, and kept: marks one set on purpose (8.31)', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'rff-quests-'));
+  try {
+    await cp(join(root, 'schemas'), join(dir, 'schemas'), { recursive: true });
+    await cp(join(root, 'content'), join(dir, 'content'), { recursive: true });
+    const event = (/** @type {string} */ id, /** @type {string[]} */ front, /** @type {string[]} */ lines) =>
+      writeFile(join(dir, `content/events/${id}.md`), ['---', `id: ${id}`, 'title: Quest', 'trigger: tap', ...front, '---', '## a', 'Text.', '- One -> end', ...lines, ''].join('\n'));
+    await event('quest-a', ['kept: q-kept q-read q-never'], ['  set: q-unread', '  set: q-kept', '  set: q-read', '  pick: q-tale 3']);
+    await event('quest-b', [], ['  needs: flag q-read', '- Two -> end', '  needs: no-flag q-typo', '- Three -> end', '  needs: count q-tale 1+']);
+    await event('quest-c', ['retired: true'], ['  set: q-retired', '  needs: flag q-retired-read']);
+    const built = await buildContent(dir);
+    const has = (/** @type {string[]} */ list, /** @type {string} */ text) => list.some((e) => e.includes(text));
+    assert.ok(has(built.errors, 'quest-b.md: nothing sets the flag "q-typo"'), 'a no-flag on a typo is always met');
+    assert.ok(has(built.warnings, 'quest-a.md: nothing reads the flag "q-unread"'));
+    assert.ok(!has(built.warnings, '"q-kept"'), 'kept: quiets it');
+    assert.ok(has(built.warnings, 'quest-a.md: "kept: q-read" is read now'), 'a mark no longer needed');
+    assert.ok(has(built.errors, 'quest-a.md: "kept: q-never", but this event doesn\'t set it'));
+    assert.ok(!has([...built.errors, ...built.warnings], 'q-tale-'), "a pick's own flags wait for a reader");
+    assert.ok(!has([...built.errors, ...built.warnings], 'q-retired'), 'a retired event counts for neither side');
+    assert.match(built.quests, /## Quest \(`quest-a`\)[\s\S]*`q-read` \| flag \| \[quest-a\]/, 'docs/quests.md maps the chain');
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
 });
 
 test('a tally counts up to at least 1 (the code review)', () => {

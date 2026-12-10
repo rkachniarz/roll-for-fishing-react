@@ -8,6 +8,8 @@ placeholder: true
 # content/locations/lake.json. Helped, it eats its fill and joins the pool here at the biggest a pumpkinseed grows,
 # and catching it later starts swimmer-caught.md (14.2). The species, the reward and how often it comes back are
 # placeholders, listed under CR-10 in DEV_PLAN.md.
+# Set and not read yet (a record of the fish helped, for a quest to come): npm run content would warn without this (8.31).
+kept: helped-swimmer
 ---
 
 ## start

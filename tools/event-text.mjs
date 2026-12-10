@@ -187,7 +187,7 @@ const INT = /^-?\d+$/;
  * @typedef {{ text: Text, choices: Choice[] }} Slide
  * @typedef {{ id: string, title: Text, once: boolean, trigger: string, needs: Need[],
  *   art?: string, face?: string, again?: { casts?: number, days?: number }, first: string, slides: Record<string, Slide>,
- *   stranger?: Stranger, placeholder?: boolean, retired?: boolean }} GameEventData
+ *   stranger?: Stranger, kept?: string[], placeholder?: boolean, retired?: boolean }} GameEventData
  * @typedef {{ label: string, people?: string, sex?: 'm' | 'f' }} Stranger  Someone the event names with `{stranger}`
  *   (8.30, D231): rolled from the game's seed and the label, so every event with the same label means the same person.
  */
@@ -623,7 +623,7 @@ export function parseEvent(text) {
       const need = parseNeed(m[2]);
       if (typeof need === 'string') fail(i, need);
       else eventNeeds.push(need);
-    } else if (!['id', 'title', 'once', 'trigger', 'art', 'face', 'again', 'stranger', 'placeholder', 'retired'].includes(m[1])) fail(i, `no front matter key "${m[1]}"`);
+    } else if (!['id', 'title', 'once', 'trigger', 'art', 'face', 'again', 'stranger', 'kept', 'placeholder', 'retired'].includes(m[1])) fail(i, `no front matter key "${m[1]}"`);
     else if (m[1] in front) fail(i, `"${m[1]}" twice (an event has one ${m[1]})`);
     else front[m[1]] = m[2];
   }
@@ -653,6 +653,10 @@ export function parseEvent(text) {
       fail(0, `"stranger" takes a label and, if you like, a people (${PEOPLE_WORDS.join(', ')}) and m or f: stranger: carpet-man human m`);
     } else stranger = { label, ...(people ? { people } : {}), ...(sex ? { sex: /** @type {'m' | 'f'} */ (sex) } : {}) };
   }
+  // Flags, counters and timers this event sets that nothing reads yet, on purpose (8.31, D238): a hook for a quest
+  // still to come. tools/quests.mjs warns of any other set and never read.
+  const kept = front.kept?.trim().split(/\s+/) ?? [];
+  if (front.kept !== undefined && (!kept.length || kept.some((w) => !ID.test(w)))) fail(0, '"kept" takes the names of flags, counters or timers this event sets: kept: guard-rep bounty-board');
   const trigger = front.trigger ?? 'meter';
   if (!TRIGGERS.includes(trigger)) fail(0, `"trigger" is one of ${TRIGGERS.join(', ')}`);
 
@@ -776,6 +780,7 @@ export function parseEvent(text) {
   if (front.art) event.art = front.art;
   if (front.face) event.face = front.face;
   if (stranger) event.stranger = stranger;
+  if (kept.length) event.kept = kept;
   // Its text and what it does are stand-ins until the owner's (D124).
   if (front.placeholder === 'true') event.placeholder = true;
   // Ids are permanent (D44): an event no longer used stays, and never opens.

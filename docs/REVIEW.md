@@ -27,6 +27,15 @@ Items with no note are left alone.
 
 Newest first.
 
+## Quests checked: Claude's calls (8.31, D238)
+
+- **Twelve flags and counters marked `kept:`**, set and read by nothing yet: `helped-swimmer`, `guild-orders`,
+  `red-dorado-defeated`, `town-open`, `guard-rep`, `bounty-board`, `guild-path`, `bottle-done` and the four
+  `background-…` from the welcome. I took each for a record or a hook for a quest to come. Any you'd rather see
+  go, say so. The whole map is [quests.md](quests.md).
+- **Set and never read is a warning, read and never set an error.** The second is always a bug (a misspelt
+  `no-flag` is always met); the first is often a hook, so it only warns.
+
 ## The racing league: Claude's calls (14.5, D237)
 
 Try it with `?dev` and the bench's event list: `league-roach` (choose "Let it go"), then `league-race-1` at the

@@ -174,6 +174,7 @@ and the art sheet at `/art.html` there.
 | `test/` | Unit tests (`node:test`) |
 | `tools/content.mjs` | Checks content and builds the generated module, plus `dist/content-overview.html` |
 | `tools/event-text.mjs` | Reads the event text format (`content/events/*.md`) and holds its vocabulary |
+| `tools/quests.mjs` | Every flag, counter and timer the content sets and reads: checked both ways, and mapped into `docs/quests.md` (8.31) |
 | `tools/verify.mjs` | Browser checks (Playwright) |
 | `tools/sprite-png.mjs` | Sprites out to PNG for drawing in MS Paint, and PNG or BMP drawings back into the code's grids |
 | `tools/face-template.mjs` | Templates for drawing face parts (CR-19): a PDF to print and a 64×64 guide layer, into `art/` |
@@ -185,7 +186,7 @@ and the art sheet at `/art.html` there.
 | `tools/commons.py` | Wikimedia Commons pictures: search to a contact sheet, fetch a pick with its licence |
 | `tools/py.mjs` | Runs the Python tools in their own environment, `.venv-cutout/` (`npm run cutout setup`); `tools/python-requirements.txt` lists what it installs |
 | `tools/build-artifact.mjs` | Builds `dist/artifact.html` |
-| `docs/` | Spec, decisions, history, porting notes; `docs/design/` holds sketches and photos, local only (D97); `docs/events.md` is how to write an event, `docs/art.md` how the art is made, `docs/ideas.md` the owner's ideas for events and the story, `docs/locations.md` every spot, in the demo or out of it, and its progress (D228), `docs/placeholders.md` every placeholder (generated, D124), `docs/REVIEW.md` calls the owner hasn't checked yet (D76), `docs/areas.md` the index of where to look by area (generated, D184), `docs/knobs.md` every tunable number (generated, D202), `docs/sources.md` where the real-world facts and Claude's numbers came from (D182), `docs/prompts.json` the prompt count; `docs/town-questions.md`, `docs/brainstorm-2026-11-14.md` and `docs/ideas/items.md` are dated records |
+| `docs/` | Spec, decisions, history, porting notes; `docs/design/` holds sketches and photos, local only (D97); `docs/events.md` is how to write an event, `docs/art.md` how the art is made, `docs/ideas.md` the owner's ideas for events and the story, `docs/locations.md` every spot, in the demo or out of it, and its progress (D228), `docs/placeholders.md` every placeholder (generated, D124), `docs/quests.md` every quest's flags, counters and timers, chain by chain (generated, D238), `docs/REVIEW.md` calls the owner hasn't checked yet (D76), `docs/areas.md` the index of where to look by area (generated, D184), `docs/knobs.md` every tunable number (generated, D202), `docs/sources.md` where the real-world facts and Claude's numbers came from (D182), `docs/prompts.json` the prompt count; `docs/town-questions.md`, `docs/brainstorm-2026-11-14.md` and `docs/ideas/items.md` are dated records |
 | `.claude/skills/photo-to-icon/SKILL.md` | The photo-to-icon skill: a photo to a 32×32 icon (D97, D98) |
 | `.claude/skills/minigame-port/SKILL.md` | The minigame-port skill: a prototype from the Claude Desktop skill into the game (D227) |
 | `.github/workflows/` | `pages.yml` publishes to GitHub Pages (D91); `ci.yml` is disabled on GitHub (D133) |

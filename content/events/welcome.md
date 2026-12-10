@@ -4,6 +4,8 @@ title: A familiar shore
 trigger: arrive
 needs: location lake
 placeholder: true
+# Set and not read yet (the player's past, for events that branch on it): npm run content would warn without this (8.31).
+kept: background-coast background-squire background-witch background-forgotten
 ---
 
 ## start

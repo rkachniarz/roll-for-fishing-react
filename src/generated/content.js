@@ -20438,6 +20438,9 @@ export const content = {
           ]
         }
       },
+      "kept": [
+        "helped-swimmer"
+      ],
       "placeholder": true,
       "again": {
         "days": 5
@@ -21130,6 +21133,9 @@ export const content = {
           ]
         }
       },
+      "kept": [
+        "guild-orders"
+      ],
       "placeholder": true
     },
     "inn-morning": {
@@ -22439,6 +22445,9 @@ export const content = {
           ]
         }
       },
+      "kept": [
+        "red-dorado-defeated"
+      ],
       "placeholder": true
     },
     "league-roach": {
@@ -22725,6 +22734,9 @@ export const content = {
           ]
         }
       },
+      "kept": [
+        "town-open"
+      ],
       "placeholder": true,
       "again": {
         "days": 1
@@ -22921,6 +22933,11 @@ export const content = {
           ]
         }
       },
+      "kept": [
+        "guard-rep",
+        "bounty-board",
+        "guild-path"
+      ],
       "placeholder": true
     },
     "quest-bottle-reward": {
@@ -22974,6 +22991,9 @@ export const content = {
           ]
         }
       },
+      "kept": [
+        "bottle-done"
+      ],
       "placeholder": true
     },
     "quest-bottle-river": {
@@ -24575,6 +24595,12 @@ export const content = {
           ]
         }
       },
+      "kept": [
+        "background-coast",
+        "background-squire",
+        "background-witch",
+        "background-forgotten"
+      ],
       "placeholder": true
     },
     "your-room": {

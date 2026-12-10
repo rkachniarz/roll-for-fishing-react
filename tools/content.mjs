@@ -24,15 +24,10 @@ import { GAME_VALUES, EFFECT_DICE, effectSign } from '../src/engine/values.js';
 import { DIRECTIONS, HEX_NEIGHBOURS, OPPOSITE } from '../src/engine/hexmap.js';
 import { PLACEHOLDERS, parseEvent, parseNeed } from './event-text.mjs';
 import { PEOPLES, fits } from '../src/engine/looks.js';
+import { questNames, checkQuests, questsMarkdown } from './quests.mjs';
 
-/**
- * Counters and timers the engine writes itself, which events may read: the
- * Guild's man (`GUILD`, src/engine/events.js, D208), the Conservationist's
- * count (`CONSERVED`, src/engine/barter.js), and the trades counted per vendor
- * (`trades-<vendor>`, R18.4). Kept here, not imported, since those modules read
- * the content this tool generates; test/minigames.test.js checks they agree.
- */
-export const ENGINE_WRITES = { names: ['guild-wait', 'guild-call', 'guild-trips', 'endangered-released'], prefixes: ['trades-'] };
+// The engine's own reads and writes of flags, counters and timers live with the check (8.31).
+export { ENGINE_WRITES, ENGINE_READS } from './quests.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -106,6 +101,7 @@ const TEXT = {
 const GENERATED = 'src/generated/content.js';
 const VALUES_SCHEMA = 'schemas/game-values.schema.json';
 const PLACEHOLDERS_DOC = 'docs/placeholders.md';
+const QUESTS_DOC = 'docs/quests.md';
 
 /** The effect vocabulary as a schema, so VS Code completes value and die names. */
 export function gameValuesSchema() {
@@ -482,6 +478,10 @@ export async function buildContent(root = ROOT) {
   checkSeasons(all.weather, errors);
   if (all.rules.wind) checkWind(all.rules.wind, all.weather, errors);
   checkEvents(all, errors, warnings, root);
+  // Every flag, counter and timer set and read (8.31, D238), once events, chatter, spots and vendors are parsed.
+  const names = questNames(all);
+  checkQuests(names, errors, warnings);
+  const quests = questsMarkdown(names, all);
 
   // Champions (D114): their size band and the weathers the shaman calls up.
   const champions = all.rules.champions;
@@ -526,7 +526,7 @@ export async function buildContent(root = ROOT) {
     ['fish', 'items', 'locations'].map((kind) => [kind, Object.values(all[kind]).filter((e) => !e.icon).length]),
   );
 
-  return { errors, warnings, all, bundle, strings, foundAt, missingArt, placeholders };
+  return { errors, warnings, all, bundle, strings, foundAt, missingArt, placeholders, quests };
 }
 
 /**
@@ -746,35 +746,7 @@ function checkEvents(all, errors, warnings, root) {
       }
     }
   }
-  // A counter or timer an event reads is written somewhere (the code review): by an event's `add:`, `pick:`,
-  // `tally` or `timer:`, or by the engine (ENGINE_WRITES); otherwise a typo reads as never set, and is always met.
-  {
-    const counters = new Set();
-    const timers = new Set();
-    /** @type {{ where: string, kind: 'counter' | 'timer', name: string }[]} */
-    const read = [];
-    /** @param {string} where @param {any} node */
-    const walk = (where, node) => {
-      if (Array.isArray(node)) return node.forEach((n) => walk(where, n));
-      if (!node || typeof node !== 'object') return;
-      if (node.kind === 'count' && 'add' in node) counters.add(node.name);
-      else if (node.kind === 'count') read.push({ where, kind: 'counter', name: node.name }, ...(node.than ? [{ where, kind: /** @type {const} */ ('counter'), name: node.than }] : []));
-      if (node.kind === 'pick') counters.add(node.name);
-      if (node.tally) {
-        counters.add(node.tally.name);
-        if (typeof node.tally.to === 'string') read.push({ where, kind: 'counter', name: node.tally.to });
-      }
-      if (node.kind === 'timer' && 'unit' in node) timers.add(node.name);
-      else if (node.kind === 'timer' || node.kind === 'timer-done' || node.kind === 'no-timer') read.push({ where, kind: 'timer', name: node.name });
-      for (const v of Object.values(node)) walk(where, v);
-    };
-    for (const ev of Object.values(all.events)) walk(`content/events/${/** @type {any} */ (ev).id}.md`, ev);
-    const engine = (/** @type {string} */ name) => ENGINE_WRITES.names.includes(name) || ENGINE_WRITES.prefixes.some((p) => name.startsWith(p));
-    for (const r of read) {
-      if (engine(r.name) || (r.kind === 'counter' ? counters : timers).has(r.name)) continue;
-      errors.push(`${r.where}: nothing sets the ${r.kind} "${r.name}"`);
-    }
-  }
+  // Flags, counters and timers, read and never set or set and never read: tools/quests.mjs, once all is parsed (8.31).
   for (const item of Object.values(all.items)) {
     if (!item.event) continue;
     const event = all.events[item.event];
@@ -1078,7 +1050,7 @@ function moveText(node, path, key, strings) {
 }
 
 /** The generated files, path -> text. */
-export function generatedFiles({ bundle, strings, placeholders }) {
+export function generatedFiles({ bundle, strings, placeholders, quests }) {
   const content =
     '// Generated by `npm run content` from content/ (docs/decisions.md, D43). Don\'t edit\n' +
     '// this file: edit content/ and run it again. Text is replaced by keys into\n' +
@@ -1092,6 +1064,7 @@ export function generatedFiles({ bundle, strings, placeholders }) {
     [GENERATED]: content,
     [VALUES_SCHEMA]: JSON.stringify(gameValuesSchema(), null, 2) + '\n',
     [PLACEHOLDERS_DOC]: placeholdersMarkdown(placeholders ?? { rows: [] }),
+    ...(quests !== undefined ? { [QUESTS_DOC]: quests } : {}),
   };
 }
 
@@ -1187,5 +1160,5 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const art = Object.entries(result.missingArt).filter(([, n]) => n > 0);
   if (art.length) console.log(`No art yet: ${art.map(([kind, n]) => `${n} ${kind}`).join(', ')} (default icons used).`);
   console.log(`${result.placeholders.rows.length} placeholder(s), listed in ${PLACEHOLDERS_DOC}.`);
-  console.log(`Written: ${GENERATED}, ${VALUES_SCHEMA}, ${PLACEHOLDERS_DOC}, dist/content-overview.html`);
+  console.log(`Written: ${GENERATED}, ${VALUES_SCHEMA}, ${PLACEHOLDERS_DOC}, ${QUESTS_DOC}, dist/content-overview.html`);
 }

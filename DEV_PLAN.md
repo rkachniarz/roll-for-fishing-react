@@ -22,7 +22,7 @@ D234, D236, D237), every minigame in one shape and `src/main.js` in parts in `sr
 starting stats and the three classes, is done (D213–D226) and measured: the Rogue levels as fast as the Fighter and
 the Wizard slowest, a question for the owner in REVIEW.md. The game plays as a demo with fewer spots, tracked in
 [docs/locations.md](docs/locations.md), and a dwarf at the inn shows the way to the river mouth (8.26, D228); the
-still water and the swamp are told of only, the swamp by one of three ways a game (8.29, 8.30, D229, D231). Open next: the dwarves'
+still water and the swamp are told of only, the swamp by one of three ways a game (8.29, 8.30, D229, D231). Quests are checked both ways and mapped in `docs/quests.md` (8.31, D238). Open next: the dwarves'
 path upriver and the lower river (8.27, 8.28), the rest of the town, supplies, companions, 3D figures and the peoples'
 differences (8.3, 8.8, 8.9, 8.14, 8.15), the dice's feel and the installable game (9.5, 9.6), the folklore events and
 balance by simulation (11.10, 11.15), the open question Q-40, and the creative track (`CR-n`). What is finished,
@@ -128,11 +128,9 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
   landing Blackscale (a natural 20) doesn't count. New words `{race}`, `stranger:` with `{stranger}`, `gain: fish`,
   `lose: all fish`. *Later, not now:* a fourth way through the dice poker minigame, where winning gets *you* rolled
   in a carpet; Blackscale's rematch in the swamp (`blackscale-rematch` is set, nothing reads it yet).
-- [ ] **8.31** Quests checked (D235): `npm run content` warns of a flag, counter or timer that an event reads but
-  nothing sets, or sets but nothing reads (`needs:`, `[flag …]` in text, `set:`/`clear:`/`add:`/`pick:`/`timer:`,
-  and any the code reads), with a way to mark one kept on purpose (`blackscale-rematch`, `roach-race-won` until
-  14.5); and generates `quests.md` beside the other docs (not yet written), each chain as a map of its events and flags. A rough grep on 2026-12-10
-  found about 18 set and seemingly never read, most likely read in ways the grep missed: the check settles it.
+- [x] **8.31** Quests checked (D235, D238): `npm run content` errors on a flag, counter or timer read and never
+  set, warns of one set and never read unless the setting event says `kept:`, and generates `docs/quests.md`, each
+  chain as a map. The 12 found unread were records or hooks, now `kept:` (history.md).
 
 - [ ] **8.15** The peoples in play (D188): what being a dwarf, a human or an orc changes for the player beyond looks,
   and an event branching on the player's people (`{race}` in event text came with 8.30, D231). Questions for

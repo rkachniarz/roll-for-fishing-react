@@ -8,6 +8,8 @@ placeholder: true
 # The escaped prisoner's guard (8.18). Giving the man up raises guard-rep and sets bounty-board, for the guards'
 # bounty board to come; keeping quiet sets guild-path, and the marked stone's pouch comes a few casts later
 # (the-marked-stone.md).
+# Set and not read yet (for the guards' bounty board and the Guild, to come): npm run content would warn without this (8.31).
+kept: guard-rep bounty-board guild-path
 ---
 
 ## start

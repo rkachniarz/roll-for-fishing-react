@@ -4,6 +4,8 @@ title: A package on the line
 trigger: needs
 needs: flag bottle-paid
 placeholder: true
+# Set and not read yet (the bottle quest's end, a record): npm run content would warn without this (8.31).
+kept: bottle-done
 ---
 
 ## start

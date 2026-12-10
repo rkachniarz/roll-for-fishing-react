@@ -7,6 +7,8 @@ needs: time night
 needs: no-flag guild-down
 # Not while the player is down in the sewers (8.20): no lights of the town down there.
 placeholder: true
+# Set and not read yet (the first night in town, a record): npm run content would warn without this (8.31).
+kept: town-open
 ---
 
 ## start
