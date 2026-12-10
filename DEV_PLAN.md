@@ -220,8 +220,22 @@ with its testbed on the art sheet; its numbers are the `@knob` object `FISH_RACE
       slide (a `CR-n` task for the owner to write).
     - **The race-starter item is given when the player gives up**, by the opponent, with a cocky line; the owner's
       words: "when you're ready to be humiliated again, toss this in the water and I find you".
-  - Still open, Claude's placeholder pick until the owner says otherwise: how each race is harder (laps, ghosts,
-    predators); which fish stands for the player (the roach to start with).
+    - **The way in is a roach on the line** that begs to be let go: its future is racing, not the frying pan.
+      Released, it is the player's racer, and each league race the fizzing water puts the player in its fins, as
+      in the dare; the player races as **that roach** throughout. This **replaces the roach's dare**: `roach-race`
+      is retired (its id kept, D44) once the league is in.
+    - **The races, each with its fixed seed** (no ghosts in any):
+
+      | # | Spot | Rival | Rival's level | Course |
+      |---|---|---|---|---|
+      | 1 | reedy shore | common carp (3/3) | easy | loop, usual length |
+      | 2 | still water | zander (3/3) | medium | loop, usual length |
+      | 3 | swamp | Ferrstad carp (3/3) | hard | run, extra-long |
+      | 4 | river mouth | lake brown trout (4/4) | hard | run, extra-long |
+      | 5 | river mouth | the golden dorado (legend) | very hard | run **upstream**, extra-long |
+
+      The lake is not connected to the sea: the final runs up the river, against the current. Whether the race
+      knows which way a current runs is to be checked when building it (it may be engine work).
 
 
 ## Phase 15: The green sun and the blood moon in the game
