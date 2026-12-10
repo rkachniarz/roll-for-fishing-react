@@ -482,6 +482,16 @@
           "id": "lorebook-page-2",
           "weight": 3
         }
+      ],
+      "events": [
+        {
+          "id": "league-race-4",
+          "weight": 2
+        },
+        {
+          "id": "league-race-5",
+          "weight": 2
+        }
       ]
     }
   ]

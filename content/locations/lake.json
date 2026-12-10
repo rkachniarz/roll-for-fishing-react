@@ -209,8 +209,12 @@
           "weight": 1
         },
         {
-          "id": "roach-race",
+          "id": "league-roach",
           "weight": 1
+        },
+        {
+          "id": "league-race-1",
+          "weight": 2
         }
       ]
     },
@@ -343,6 +347,10 @@
         {
           "id": "junk-collector",
           "weight": 1
+        },
+        {
+          "id": "league-race-3",
+          "weight": 2
         }
       ]
     },
@@ -500,6 +508,10 @@
         {
           "id": "blackscale",
           "weight": 1
+        },
+        {
+          "id": "league-race-2",
+          "weight": 2
         }
       ]
     },

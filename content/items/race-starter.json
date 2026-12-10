@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/item.schema.json",
+  "id": "race-starter",
+  "category": "stuff",
+  "name": "Race Starter Item PH",
+  "flavor": "Toss it in the water where you were beaten, and your rival will come for another race.",
+  "rarity": "common",
+  "value": 0,
+  "use": {
+    "events": ["league-race-1", "league-race-2", "league-race-3", "league-race-4", "league-race-5"]
+  },
+  "placeholder": true
+}

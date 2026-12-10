@@ -27,9 +27,36 @@ Items with no note are left alone.
 
 Newest first.
 
+## The racing league: Claude's calls (14.5, D237)
+
+Try it with `?dev` and the bench's event list: `league-roach` (choose "Let it go"), then `league-race-1` at the
+reedy shore; the others need their spot (the bench's spot picker) and the race before won.
+
+- **The roach's speeds, 3, 4, 4, 5, 6**: the last as fast as the dorado, so at very hard a perfect run is close to
+  a dead heat, and the chosen course is won by under two seconds.
+- **The five courses** (seeds 10, 1, 12, 3, 3), picked by simulation so each race is closer than the last at 95 %
+  of a perfect line: +13.9, +7.6, +2.9, then −0.4 and −1.6 s (only near-perfect wins the last two). Try them; any
+  you'd swap, say so.
+- **Upstream doubles the currents** (`upstreamMore: 2`), and every one runs against the fish.
+- **The Crimson Dorado**: its name (`red-dorado` is its id, permanent; the name can change), 120-140 cm, its look
+  for now (the golden dorado in reds, outlined in a red glow like Blackscale's purple), and its speed, 6 and 6.
+- **The words** of all six events: the begging roach ("I'm not supper. I'm a racer."), each rival's taunt, the
+  loss ("Same course again, if you've the fins for it?"), your line edited to "When you're ready to be humiliated
+  again, toss this in the water. I'll find you.", the dorado's ("Nobody has ever beaten me, little thing.") and its
+  defeat ("Then the river is yours, racer."), and the win slide shared by races 1 to 4.
+- **"Not now" at a race's start hands over the race-starter too**, as giving up does; each race comes by the meter
+  only once, so the race-starter is the only way back to one not raced or not won.
+- **The begging roach, kept, gets away** ("Your loss, fisherman!") and begs again in 5 days.
+- **The reward for the dorado** is 100 XP and the flags `league-5-won` and `red-dorado-defeated`; the races before
+  give nothing but the next race, as you said.
+- **The weights in the spots' event lists are 2**, twice the other events there, so a race comes soon after the
+  one before is won.
+- **A course is the same only while the wind is the same:** the wind's lanes are part of a course. Fix the weather
+  for league races?
+
 ## The fish race: Claude's calls (14.4, D234)
 
-Try it in the game (the reedy shore's roach, or `?dev` and the bench's event list: `roach-race`) and on the art sheet
+Try it in the game (`?dev` and the bench's event list: `roach-race`, retired in 14.5 but still startable there) and on the art sheet
 (`art.html`, "The fish race (fish-race)"), where the sliders and menus change it as you play.
 
 - **"Guided minigames" starts off**, as the prototype's spec said, under its own heading "Minigames" in the settings.

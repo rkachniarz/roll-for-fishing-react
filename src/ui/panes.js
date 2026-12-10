@@ -14,6 +14,7 @@
 import { createBench } from '../dev.js';
 import { addToStew, eatStew, feedTank, fromAquarium, takeFromStew, trade } from '../engine/barter.js';
 import { useItem } from '../engine/buffs.js';
+import { useEventItem } from '../engine/events.js';
 import { equip, EQUIPMENT_SLOTS, fits, hookFish, moveEquipped, moveInBags, quickEquip, unequip } from '../engine/equipment.js';
 import { travel, valuesFor } from '../engine/game.js';
 import { completionShown } from '../engine/knowledge.js';
@@ -333,8 +334,9 @@ function quickMove(from) {
   }
   const spot = parseSpot(from);
   const id = spot.kind === 'bag' && spot.index !== null ? state.bags[spot.index]?.id : null;
-  // A potion is drunk (R18.8); anything else goes into its slot.
-  if (id && content.items[id]?.use) changeState(useItem(state, id));
+  // A potion is drunk (R18.8), an item that calls up an event is used for it (14.5); anything else goes into its slot.
+  if (id && content.items[id]?.use?.events) changeState(useEventItem(state, id));
+  else if (id && content.items[id]?.use) changeState(useItem(state, id));
   else if (spot.kind === 'bag' && spot.index !== null) changeItems(quickEquip(state, spot.index));
   else if (spot.kind === 'equip') {
     const stack = state.equipped[spot.key];

@@ -406,6 +406,7 @@ const UI_STRINGS = {
   'log.slept': 'You sleep until morning.',
   'log.buff-gained': 'You feel the effect of {buff}.',
   'log.used': 'You use {item}.',
+  'log.use-nothing': 'You try {item}, but nothing happens here.',
   'log.traded-away': 'You hand over {item}.',
   'log.traded-fish': 'You hand over {fish}.',
   'log.stewed': 'You put {fish} in the stew.',

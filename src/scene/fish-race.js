@@ -325,7 +325,7 @@ function drawRun(px, pattern, run, view) {
   for (let i = 0; i < C.N; i += 3) {
     const s = C.cur[i];
     if (!s || !seen(C.cx[i], C.cy[i], 60)) continue;
-    const shift = ((run.clock * s * 0.9 + i * 7) % 18) - 9;
+    const shift = ((((run.clock * s * 0.9 + i * 7) % 18) + 18) % 18) - 9; // a current against the fish (upstream, 14.5) drifts back
     for (const f of [-0.6, -0.2, 0.25, 0.65]) {
       const q = beside(C, i, shift, f * C.hw);
       for (let k = 0; k < 4; k++) px(sx(q.x + C.tx[i] * k), sy(q.y + C.ty[i] * k), 1, 1, RACE.current, 0.4);

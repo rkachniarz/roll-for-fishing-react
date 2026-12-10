@@ -49,10 +49,13 @@
     "page": { "description": "Text the player can read in its tooltip: a page of a book, a letter (8.7).", "$ref": "common.schema.json#/definitions/text" },
     "fragmentOf": { "description": "A piece of a hidden location's map (8.2): enough of them found opens it.", "$ref": "common.schema.json#/definitions/id" },
     "use": {
-      "description": "Used from the bags (right-click, as WoW's), it's used up and gives this buff (R18.8): a potion.",
+      "description": "Used from the bags (right-click, as WoW's), one is used up: for a buff, a potion, giving it (R18.8); for events, the first of them whose needs are met here and now starts, seen before or not (14.5: the racing league's race-starter, tossed in the water at the spot whose race the player gave up on). Where none can, nothing is used up.",
       "type": "object",
-      "properties": { "buff": { "$ref": "common.schema.json#/definitions/id" } },
-      "required": ["buff"],
+      "properties": {
+        "buff": { "$ref": "common.schema.json#/definitions/id" },
+        "events": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "common.schema.json#/definitions/id" } }
+      },
+      "oneOf": [{ "required": ["buff"] }, { "required": ["events"] }],
       "additionalProperties": false
     },
     "rolled": {

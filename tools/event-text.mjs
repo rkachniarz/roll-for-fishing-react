@@ -135,7 +135,7 @@ export const EFFECTS = {
   pick: 'pick: <name> <n>: one of 1 to n not picked before, at random: sets the flag <name>-<k> and the counter <name> to k; with all n picked, the counter goes to 0 (13.22)',
   pool: 'pool: <fish id> [biggest] [event <event id>]: a fish of the species joins the pool here, met, as one let go; "biggest" at the most the species grows; with an event (trigger: catch), catching it starts that event (14.2)',
   release: 'release: fish: the fish a "trigger: catch" event is about goes from the bucket, back to the water for good (14.2)',
-  play: 'play: <minigame> [fish id] [race words] else <slide id>: the event switches to the minigame; a win goes to the arrow, a loss to that slide (14.1). fish-race (D234) also takes: loop | run, easy | medium | hard | very-hard, <n> laps, extra-long, ghost, rival <fish id>, and again (the last course again)',
+  play: 'play: <minigame> [fish id] [race words] else <slide id>: the event switches to the minigame; a win goes to the arrow, a loss to that slide (14.1). fish-race (D234) also takes: loop | run, easy | medium | hard | very-hard, <n> laps, extra-long, ghost, rival <fish id>, speed <0-6> (the fish raced as, this fast for this race: the league roach getting faster, 14.5), upstream, seed <n> (always the same course, 14.5), and again (the last course again)',
   catch: "catch: <fish id> else <slide id>: a catch roll at once, d20 + Fishing Skill against the fish's d20 + difficulty; caught, it goes in the bucket and the choice to its arrow, else to that slide (14.1)",
 };
 
@@ -179,7 +179,7 @@ const INT = /^-?\d+$/;
  *   | { kind: 'timer', name: string, die: string | null, add: number, unit: 'casts' | 'days' | 'half-year', here: boolean }
  *   | { kind: 'pick', name: string, of: number }
  *   | { kind: 'pool', species: string, biggest: boolean, event: string | null } | { kind: 'release' }
- *   | { kind: 'play', game: string, species: string | null, setup: Record<string, any> | null, again: boolean, else: string } | { kind: 'catch', species: string, else: string }} Effect
+ *   | { kind: 'play', game: string, species: string | null, setup: Record<string, any> | null, again: boolean, seed?: number, else: string } | { kind: 'catch', species: string, else: string }} Effect
  * @typedef {string | { needs: Need[], text: string, otherwise?: string }} Part  Plain text, or text
  *   shown only when its needs are met, with what to show otherwise (D88).
  * @typedef {Part[]} Text
@@ -432,12 +432,14 @@ function parseEffect(verb, words) {
     const m = /^([a-z0-9-]+)((?:\s+[a-z0-9-]+)*?)\s+else\s+(\S+)$/.exec(words.trim());
     const usage = `"play" takes a minigame (${MINIGAMES.join(', ')}), maybe a fish, and the slide for a loss: play: fish-swim perch else sank`;
     if (!m || !MINIGAMES.includes(m[1]) || !ID.test(m[3])) return usage;
-    const raceUsage = '"play: fish-race" takes a fish, then any of: loop or run, easy, medium, hard or very-hard, <n> laps, extra-long, ghost, rival <fish id>, again: play: fish-race roach run easy else lost';
+    const raceUsage = '"play: fish-race" takes a fish, then any of: loop or run, easy, medium, hard or very-hard, <n> laps, extra-long, ghost, rival <fish id>, speed <0-6>, upstream, seed <n>, again: play: fish-race roach run easy else lost';
     const tokens = m[2].trim() ? m[2].trim().split(/\s+/) : [];
     /** @type {Record<string, any>} */
     const setup = {};
     let species = null;
     let again = false;
+    /** @type {number | null} */
+    let seed = null;
     for (let i = 0; i < tokens.length; i++) {
       const w = tokens[i];
       const race = m[1] === 'fish-race';
@@ -447,11 +449,15 @@ function parseEffect(verb, words) {
       else if (race && w === 'extra-long') setup.length = 'extra long';
       else if (race && w === 'ghost') setup.ghost = true;
       else if (race && w === 'rival' && tokens[i + 1] && ID.test(tokens[i + 1])) setup.rivalFish = tokens[++i];
+      else if (race && w === 'upstream') setup.upstream = true;
+      else if (race && w === 'speed' && /^[0-6]$/.test(tokens[i + 1] ?? '')) setup.speed = Number(tokens[++i]);
+      else if (race && w === 'seed' && /^\d+$/.test(tokens[i + 1] ?? '') && Number(tokens[i + 1]) > 0 && Number(tokens[i + 1]) <= 0xffffffff) seed = Number(tokens[++i]);
       else if (race && w === 'again') again = true;
       else if (species === null && i === 0 && ID.test(w)) species = w;
       else return race ? raceUsage : usage;
     }
-    return { kind: 'play', game: m[1], species, setup: Object.keys(setup).length ? setup : null, again, else: m[3] };
+    if (again && seed !== null) return '"play: fish-race" takes "seed" or "again", not both: a fixed seed is always the same course';
+    return { kind: 'play', game: m[1], species, setup: Object.keys(setup).length ? setup : null, again, ...(seed !== null ? { seed } : {}), else: m[3] };
   }
   if (verb === 'catch') {
     // catch: perch else got-away (14.1)

@@ -1206,6 +1206,39 @@ in batches on 2026-12-02. Listed in the order they landed; the owner's questions
   name in `src/main.js` and `src/ui/`. `npm run verify:laptop` passes, with the 7 checks that race the animations
   slow or skipped as laptop mode allows; a first run had one failure, not named in what was kept of its output, which
   did not come back on the rerun.
+- **14.5** The racing league (2026-12-10, D237), from the owner's answers of that day. A roach on the line begs to be
+  let go (`league-roach`, the reedy shore's meter, in place of the roach's dare, now retired); let go, it is the
+  player's racer. Five races (`league-race-1` to `-5`), each its spot's draw of the meter once the race before is
+  won, each on a fixed course, the roach faster each time (the owner's pick, after the first measurement below):
+  `play: fish-race` gained `speed <0-6>` (the player's fish), `seed <n>` (nothing rolled) and `upstream` (every current
+  against the fish, twice as many: `FISH_RACE.upstreamMore`; the drawn current drifts back). The last rival is the
+  Crimson Dorado (`red-dorado`), legendary, the first fish at speed 6 (the schema and the race now allow 6, for a
+  legend only), drawn for now as the golden dorado in reds with a red glowing outline. Giving up, or refusing, gets
+  the race-starter (`race-starter`), whose `use.events` calls the race back where it's tossed in
+  (`useEventItem` in `src/engine/events.js`; `canStart(…, { summoned: true })` counts only the needs); used
+  elsewhere, it says nothing happens and stays. `npm run content` checks a raced fish exists, a speed of 6 is a
+  legend's, and an item's events exist. The browser check of the race now plays the league's first race, gives up
+  and takes the race-starter, and a new one tosses it back in from the bags. **Measured:** the seeds were picked by
+  a bot that drives the player's roach with the rival's own planner (a copy of `src/engine/fish-race.js` with its
+  `rivalHolds` and `swim` exported, in a scratch folder), at 100 %, 95 % and 90 % of its best line, over seeds 1 to
+  12, the wind at 2 from the west. First, with the roach at its own 3/3 throughout: at very hard, the dorado at 6/6
+  (or 6/4) beat the 100 % bot on all twelve seeds, by 2.6 to 7.8 s; at hard, the bot won on five of twelve, seed 3
+  by 0.7 s. Its cruise hardly matters: the rival seldom lets go. So the roach gets faster instead, and the last race
+  stays very hard. Winning margins in seconds (positive: the roach first) for the seeds chosen:
+
+  | Race | Roach | Seed | 100 % | 95 % | 90 % |
+  |---|---|---|---|---|---|
+  | 1, common carp, easy, loop | 3 | 10 | +15.5 | +13.9 | +12.0 |
+  | 2, zander, medium, loop | 4 | 1 | +8.6 | +7.6 | +5.9 |
+  | 3, Ferrstad carp, hard, run, extra-long | 4 | 12 | +4.7 | +2.9 | −0.5 |
+  | 4, lake brown trout, hard, run, extra-long | 5 | 3 | +3.5 | −0.4 | −2.1 |
+  | 5, Crimson Dorado (6/6), very hard, upstream, extra-long | 6 | 3 | +1.9 | −1.6 | −3.9 |
+
+  With the roach as fast as the dorado, most courses end in a dead heat at 100 % (within 0.1 s on six of twelve).
+  `npm run verify:laptop` passes, the 5 checks that race the animations slow or skipped as laptop mode allows (run
+  before the roach's speeds, then the league's checks again after). The bench's "Start" in the checks is now the
+  button itself (`button:text-is("Start")`): the race-starter's name in the bench's item list matched `text=Start`.
+  `npm test` 533 of 533.
 
 ## The owner's notes on REVIEW.md (2026-12-04)
 

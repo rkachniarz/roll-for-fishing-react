@@ -6818,6 +6818,29 @@ Object.assign(OWN_KEYS, {
   'ui/d20': { k: '#1b2b34', I: '#f6efdc', i: '#e4d8bb', e: '#b8a47c' },
 });
 
+// The Crimson Dorado (14.5), the racing league's legend, a placeholder until CR-3's art: the golden dorado's icon
+// with every colour turned to forge reds, and its outline a red glow, as Blackscale's is purple (D233).
+Object.assign(ICONS, { 'fish/red-dorado': ICONS['fish/golden-dorado'] });
+Object.assign(OWN_KEYS, {
+  'fish/red-dorado': {
+    k: '#ff3a1f', // outline: a red glow (D233's exception for legendary fish)
+    A: '#2a0404', // back, dark shading
+    B: '#4a0808', // back, dark shading
+    C: '#6a0c0c', // back, dark shading
+    D: '#d81010', // upper flank; fin colour
+    E: '#7a1010', // upper flank
+    F: '#98140e', // upper flank; fin colour
+    G: '#ee2414', // upper flank; fin colour
+    H: '#b01c14', // lower flank; fin colour
+    I: '#f03a16', // lower flank; fin colour
+    J: '#f25424', // belly, highlights; fin colour
+    L: '#f47034', // belly, highlights; fin colour
+    M: '#ff9a4a', // belly, highlights; fin colour
+    x: '#141414', // eye
+    e: '#ffd2b8', // eye ring
+  },
+});
+
 /**
  * An event slide's picture (D142): the icon `event/<art>`, or the scroll.
  * @param {string | undefined} art

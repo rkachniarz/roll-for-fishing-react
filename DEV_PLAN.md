@@ -16,9 +16,9 @@ listed under the creative task that will replace it, so nothing is forgotten; a 
 new one.
 
 **Where things stand:** Phases 1 to 7, 10, 12 and 13 are done, with the testers' fixes (T.1–T.4). Phase 14, minigames
-from events, has its first four tasks done: fish-swim, the helped fish coming back, the water devil with fish-bombs,
-and the fish race with the roach's dare (14.1–14.4, D206–D209, D234); the racing league (14.5) has its first step,
-the minigame interface and `src/main.js` split into `src/ui/` (D236), and waits on the owner's answers for the rest. Phase 15, the green sun and the blood moon, is in (D211, D212). Phase 16,
+from events, is done: fish-swim, the helped fish coming back, the water devil with fish-bombs, the fish race, and
+the racing league, five races from the reedy shore to the Crimson Dorado up the river (14.1–14.5, D206–D209,
+D234, D236, D237), every minigame in one shape and `src/main.js` in parts in `src/ui/`. Phase 15, the green sun and the blood moon, is in (D211, D212). Phase 16,
 starting stats and the three classes, is done (D213–D226) and measured: the Rogue levels as fast as the Fighter and
 the Wizard slowest, a question for the owner in REVIEW.md. The game plays as a demo with fewer spots, tracked in
 [docs/locations.md](docs/locations.md), and a dwarf at the inn shows the way to the river mouth (8.26, D228); the
@@ -183,59 +183,24 @@ with its testbed on the art sheet; its numbers are the `@knob` object `FISH_RACE
 - [x] **14.4 The fish race** (D234): `play: fish-race` from the owner's prototype, held input, the course from one
   seed, the fish's speeds and a spot's predators from content, the race's words in `play:` and `again` for the same
   course, the "Guided minigames" option, the porthole; the roach's dare at the reedy shore (`roach-race`).
-- [ ] **14.5 The racing league**, an event series after the roach's dare (the owner, 2026-12-10). **First step done
-  (D235, D236, 2026-12-10):** the minigame interface, each game one rules file and one drawing file with the same
-  parts, played by `src/ui/minigame-page.js` and drawn by `src/scene/minigames.js` without a branch per game; and
-  `src/main.js` split along its section headers into `src/ui/`; this phase's "A new one:" paragraph and the
-  `minigame-port` skill match. **Unrefined requirements**, the owner's notes as given:
-  - The player learns of the fish racing at the reedy shore. Today beating the roach sets `roach-race-won` and the
-    roach speaks of "the League"; nothing reads the flag yet.
-  - The player is then led through a series of races, each harder than the last.
-  - Each race is at a different spot in the demo, against a fish from that spot's pool (the owner's "biome": each
-    spot has its own plants and fish). The demo's fishing spots today
-    (`content/rules/demo.json`, `docs/locations.md`): reedy shore, swamp, still water, river mouth, and the outflow
-    in the sewers; anything that picks a spot asks `spotInDemo`.
-  - The last race is against **the second legendary fish**, based on one of the fastest fish in the game. Like
-    Blackscale (D233), it gets its own model, sprite and the rest, and it is **very red**: the fastest fish in the
-    lake. The fastest by `speed` (D232) today: great sea salmon (burst 5, cruise 5); then at 5/4 bull shark, golden
-    dorado, goliath tigerfish, landlocked great sea salmon and the strange shark. Which one is the owner's pick.
-  - It is **not caught** at the end but **defeated**; defeating it finishes its story.
-  - **Open:** which fish stands for the player through the league. It doesn't block the rest: in the roach's dare
-    the player races as a roach (`play: fish-race roach …`), and the league can start with that.
-  - **Answered (the owner, 2026-12-10):**
-    - The legendary fish is **the golden dorado**: a legend of its own, like Blackscale (D233), with its own model,
-      sprite and the rest, very red, and faster than any fish in the lake (it may go past 5 for the race). The
-      ordinary golden dorado keeps its numbers (burst 5, cruise 4).
-    - **One race per demo spot, in this order:** reedy shore, still water, swamp, river mouth, each against a fish
-      from that spot's pool, harder each time; then the golden dorado's final race, **at the last spot raced** (the
-      river mouth). **Not the sewers:** there's no easy way down there, so the outflow gets a race of its own
-      outside the league (not planned yet).
-    - **Each race has a fixed seed,** so a retry is the same track to learn; the seeds are Claude's placeholder
-      picks until the owner has tried them.
-    - **Nobody runs it: the fish find you.** Each spot's racer turns up as an event once the race before is won.
-    - **A lost race can be retried as often as the player likes.** A player who gives up (closes the event without
-      racing again) can bring the race back with **[Race Starter Item PH]**, an item tossed in the water at the
-      spot whose race they are stuck on. Its name and art are a placeholder (a `CR-n` task when built).
-    - **A win gives only the next race.** Defeating the golden dorado gives a placeholder reward and a closing
-      slide (a `CR-n` task for the owner to write).
-    - **The race-starter item is given when the player gives up**, by the opponent, with a cocky line; the owner's
-      words: "when you're ready to be humiliated again, toss this in the water and I find you".
-    - **The way in is a roach on the line** that begs to be let go: its future is racing, not the frying pan.
-      Released, it is the player's racer, and each league race the fizzing water puts the player in its fins, as
-      in the dare; the player races as **that roach** throughout. This **replaces the roach's dare**: `roach-race`
-      is retired (its id kept, D44) once the league is in.
-    - **The races, each with its fixed seed** (no ghosts in any):
+- [x] **14.5 The racing league** (D236, D237, 2026-12-10). First the minigame interface and `src/main.js` in parts
+  (D236). Then the league, from the owner's answers of 2026-12-10: a roach on the line begs to be let go
+  (`league-roach`, in place of the retired dare), and the player races as that roach, faster each race (the owner's
+  pick: a new speed and a new track to learn each time); one race per demo spot, each
+  drawn by the spot's meter once the one before is won, on a fixed course (`seed`), and the Crimson Dorado
+  (`red-dorado`, a legend, speed 6) up the river (`upstream`) at the end, defeated, not caught. A player who gives up
+  or won't race gets the race-starter (`race-starter`), which calls the race back when tossed in at its spot
+  (`use.events`, the first item that calls up events). The sewers are left out (no easy way down); their own race is
+  not planned yet.
 
-      | # | Spot | Rival | Rival's level | Course |
-      |---|---|---|---|---|
-      | 1 | reedy shore | common carp (3/3) | easy | loop, usual length |
-      | 2 | still water | zander (3/3) | medium | loop, usual length |
-      | 3 | swamp | Ferrstad carp (3/3) | hard | run, extra-long |
-      | 4 | river mouth | lake brown trout (4/4) | hard | run, extra-long |
-      | 5 | river mouth | the golden dorado (legend) | very hard | run **upstream**, extra-long |
+  | # | Spot | Rival | Rival's level | The roach's speed | Course |
+  |---|---|---|---|---|---|
+  | 1 | reedy shore | common carp (3/3) | easy | 3 | loop, seed 10 |
+  | 2 | still water | zander (3/3) | medium | 4 | loop, seed 1 |
+  | 3 | swamp | Ferrstad carp (3/3) | hard | 4 | run, extra-long, seed 12 |
+  | 4 | river mouth | lake brown trout (4/4) | hard | 5 | run, extra-long, seed 3 |
+  | 5 | river mouth | the Crimson Dorado (6/6) | very hard | 6 | run upstream, extra-long, seed 3 |
 
-      The lake is not connected to the sea: the final runs up the river, against the current. Whether the race
-      knows which way a current runs is to be checked when building it (it may be engine work).
 
 
 ## Phase 15: The green sun and the blood moon in the game
@@ -502,8 +467,9 @@ placeholder, it's added here.
   the eye and fins (`fish/blackscale`, the owner's ask of 2026-12-10); he swims at 62, the longest
   any fish is drawn, where the bowfin swims at 52; his shape beyond that is still the bowfin's. His two events
   (`blackscale`, `blackscale-wakes`) show `event/blackscale`: his head, mouth open, drawn as code from a
-  bowfin's photo, on night water in a purple glow.* *From 14.5 (not built yet): the second legendary fish, the racing
-  league's last rival, very red, made the way Blackscale was.*
+  bowfin's photo, on night water in a purple glow.* *From 14.5: the Crimson Dorado (`red-dorado`), the racing league's last rival, is the golden dorado's icon
+  and swimming shape in forge reds, its outline a red glow (D233), at 62 like Blackscale; its own art, very red, made
+  the way Blackscale's was, and its name.*
 - [ ] **CR-4** Item icons, and the items' names and texts: the placeholder items and rods (5.3, 5.7), the bait items
   (D101) and Small fish (5.8), the Alchemist's potions and ingredients (8.6), the set pieces (8.7). *From Phase 10:
   the ten potions, the eight plants (the owner's names, Claude's flavour), the Shiny pebble, Alchemist's vial, Shiny
@@ -599,7 +565,9 @@ placeholder, it's added here.
   `guild-man-back`, `guild-offer`, `guild-rats`, `sewer-ladder`), the night's line kept out of the sewers (`nightfall`), the Sewer ratfish (name, taste line, numbers), the Guild token (name, flavour), and the
   sewers' names (`the City's sewers`, `the outflow`).* *From 14.3: the water devil's event (`water-devil`), all of
   it, his first words and his return's, the win (he tastes his own medicine) and the loss, and the Arcana of Fish
-  Explosions' flavour.* *From 14.4: the roach's dare (`roach-race`), all of it; and the race's other two event
+  Explosions' flavour.* *From 14.5: the racing league's events (`league-roach`, `league-race-1` to `league-race-5`), all of their words,
+  the rivals' taunts and the dorado's, the final reward (100 XP) and closing slide, and the race-starter's name and
+  flavour (`Race Starter Item PH`).* *From 14.4: the roach's dare (`roach-race`, retired in 14.5), all of it; and the race's other two event
   ideas from the prototype, not written: a frightened fish asking to be led home past the pike, and a spawning run
   to beat a rival to the gravel.* *From 14.1 and 14.2: the fish that can't swim's events (`fish-cant-swim` and `swimmer-caught`), all their text, the pumpkinseed's words and the helped fish's later plea; and the hint "Tap to swim" (`minigame.fish-swim.hint` in `src/strings.js`, `PLACEHOLDER_UI`).*
 - [ ] **CR-12** Names: the spots (placeholder names since D101), the "Greedy" and "Bent" marks on fish (D106), and the

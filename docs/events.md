@@ -273,6 +273,11 @@ and a reload mid-game counts as a loss. One `play:`, `roll:` or `catch:` per cho
   - `easy`, `medium`, `hard` or `very-hard`: the rival's level (medium if none);
   - `<n> laps`: a loop's laps (2 if none); `extra-long`: about twice the usual length;
   - `ghost`: the rival drawn pale and see-through; `rival <fish id>`: the rival's species (the player's if none);
+  - `speed <0-6>`: the player's fish this fast for this race, in place of its own (14.5, D237: the league's roach,
+    faster each race);
+  - `upstream`: a run up a river (14.5, D237): every current runs against the fish, and there are more of them;
+  - `seed <n>`: always the same course, nothing rolled (14.5, D237: each league race); as long as the wind is the
+    same, since the wind's lanes are part of a course. Not with `again`;
   - `again`: the same course as the last race, for a retry; with no race before it, a new course.
 
   ```
@@ -475,6 +480,11 @@ save (`quiet`).
   ```
 
   with `"event": "doodad"` in both halves' item files.
+- **An item used from the bags** (14.5, D237): an item with `"use": { "events": [...] }` in its file calls up the
+  first of those events whose `needs` are met here and now, **seen before or not**: whatever its trigger, `once` and
+  `again` don't count. One of the item is used up; where none can start, nothing is, and the log says nothing
+  happens. So give each such event a `needs: spot`. The racing league's race-starter (`race-starter`), handed over
+  by a rival when the player gives up, calls back the race at the spot it is tossed in at.
 - **`trigger: needs`**: as soon as its `needs` are met, checked after every cast, anywhere. For hidden objectives:
   `needs: caught northern-pike 10` and the minor deity who loves pike turns up (D51). Leave `once` at its default: with
   `once: false` it starts again after every cast.

@@ -1,0 +1,41 @@
+{
+  "$schema": "../../schemas/fish.schema.json",
+  "id": "red-dorado",
+  "name": "The Crimson Dorado",
+  "icon": "fish/red-dorado",
+  "size": {
+    "min": 120,
+    "max": 140
+  },
+  "lengthWeight": {
+    "a": 0.01,
+    "b": 3.09,
+    "from": "Salminus brasiliensis, the golden dorado, standing in for a fish that is not real (14.5)"
+  },
+  "difficulty": 12,
+  "rarity": "legendary",
+  "swims": "upper",
+  "predator": true,
+  "swim": {
+    "cruise": 18,
+    "rest": 0.05,
+    "burst": 0.45,
+    "lunge": 5
+  },
+  "speed": {
+    "burst": 6,
+    "cruise": 6
+  },
+  "fights": "jumper",
+  "fighter": true,
+  "stew": [
+    {
+      "value": "fishingSkill",
+      "add": 3
+    }
+  ],
+  "taste": "good",
+  "tasteLine": "Nobody has ever tasted it. Nobody has ever caught it.",
+  "parasites": "low",
+  "placeholder": true
+}

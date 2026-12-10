@@ -486,6 +486,7 @@ export const SHAPES = {
   'fish/payara': { preset: 'characin', deep: 0.95, snout: -0.02, len: 52, pelvic: { at: 0.4, len: 0.16 } },
   'fish/goliath-tigerfish': { preset: 'characin', len: 60, pattern: [{ kind: 'stripe', colour: 'back', v0: 0.4, v1: 0.48, from: 0.3, to: 0.95 }], tailColour: RED },
   'fish/golden-dorado': { preset: 'characin', deep: 1.05, len: 56, pattern: [{ kind: 'scales' }] },
+  'fish/red-dorado': { preset: 'characin', deep: 1.05, len: 62, pattern: [{ kind: 'scales' }], eye: { ring: '#ffd2b8' }, colours: { back: '#4a0808', upper: '#98140e', flank: '#d81010', lower: '#f03a16', belly: '#ff9a4a', fin: '#ee2414', gill: '#ff9a4a', outline: '#ff3a1f' } }, // The Crimson Dorado (14.5): the golden dorado's shape in forge reds, as long as Blackscale (62), its outline a red glow (D233); a placeholder until CR-3's art.
   // ---- Cod and their likes
   'fish/polar-cod': { preset: 'cod', deep: 0.85 },
   'fish/strange-cod': { preset: 'cod' },

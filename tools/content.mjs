@@ -404,10 +404,29 @@ export async function buildContent(root = ROOT) {
     }
   }
 
+  // A fish a race names (`play: fish-race`, D234) must exist; one only raced against, never caught (14.5: the
+  // league's Crimson Dorado), needs no location.
+  const raced = new Set();
+  for (const event of Object.values(all.events)) {
+    for (const slide of Object.values(event.slides ?? {})) {
+      for (const choice of /** @type {any} */ (slide).choices ?? []) {
+        for (const effect of choice.effects) {
+          if (effect.kind !== 'play') continue;
+          for (const fish of [effect.species, effect.setup?.rivalFish]) {
+            if (!fish) continue;
+            if (!all.fish[fish]) errors.push(`content/events/${event.id}.md: no fish "${fish}"`);
+            raced.add(fish);
+          }
+        }
+      }
+    }
+  }
+
   for (const fish of Object.values(all.fish)) {
     const where = `content/fish/${fish.id}.json`;
     if (fish.size.min >= fish.size.max) errors.push(`${where}: size.min must be below size.max`);
-    if (!foundAt.has(fish.id) && !fish.retired) warnings.push(`${where}: no location lists it`);
+    if (!foundAt.has(fish.id) && !raced.has(fish.id) && !fish.retired) warnings.push(`${where}: no location lists it`);
+    if ((fish.speed.burst > 5 || fish.speed.cruise > 5) && fish.rarity !== 'legendary') errors.push(`${where}: a speed of 6 is a legendary fish's only (14.5)`);
     for (const id of fish.prefers?.weather ?? []) if (!weatherWords.has(id)) errors.push(`${where}: no weather word "${id}"`);
     for (const id of fish.prefers?.season ?? []) if (!all.weather[id]) errors.push(`${where}: no season "${id}"`);
     for (const id of fish.prefers?.bait ?? []) if (!baits.has(id)) errors.push(`${where}: no bait "${id}"`);
@@ -904,7 +923,12 @@ function checkEvents(all, errors, warnings, root) {
     }
   }
   for (const item of Object.values(all.items)) {
-    if (item.use && !all.buffs?.[item.use.buff]) errors.push(`content/items/${item.id}.json: no buff "${item.use.buff}"`);
+    if (item.use?.buff && !all.buffs?.[item.use.buff]) errors.push(`content/items/${item.id}.json: no buff "${item.use.buff}"`);
+    // An item that calls up events (14.5): each one there, and not retired.
+    for (const id of item.use?.events ?? []) {
+      if (!all.events[id]) errors.push(`content/items/${item.id}.json: no event "${id}"`);
+      else if (all.events[id].retired) errors.push(`content/items/${item.id}.json: event "${id}" is retired`);
+    }
   }
 
   for (const event of Object.values(all.events)) {

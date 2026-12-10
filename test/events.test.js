@@ -437,13 +437,12 @@ test('location and spot requirements, and an empty gain line', () => {
 test('the event meter: a d4 per cast, +1 for an empty hook, fires above 100 at the Lake', () => {
   const dice = diceFor(createRng(5));
   // The reedy shore's own draws (the escaped prisoner, 8.18; the junk collector away, 8.12; the fish that can't swim
-  // seen today, 14.1; the roach's dare won, 14.4) out, to leave the Lake's frog.
+  // seen today, 14.1; the league's begging roach seen today, 14.5) out, to leave the Lake's frog.
   const s = structuredClone({
     ...game(),
-    eventsSeen: { welcome: 1, 'escaped-prisoner': 1, 'fish-cant-swim': 1 },
-    eventsLast: { 'fish-cant-swim': { cast: 0, time: game().time } },
+    eventsSeen: { welcome: 1, 'escaped-prisoner': 1, 'fish-cant-swim': 1, 'league-roach': 1 },
+    eventsLast: { 'fish-cant-swim': { cast: 0, time: game().time }, 'league-roach': { cast: 0, time: game().time } },
     timers: { 'junk-away': { time: 1e9 } },
-    flags: { ...game().flags, 'roach-race-won': true },
   });
   afterCast(s, dice, {});
   assert.ok(s.eventMeter >= 1 && s.eventMeter <= 4);

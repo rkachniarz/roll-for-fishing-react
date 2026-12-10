@@ -25,7 +25,8 @@
 //   (`shape.tick`), so the tests and the art sheet play the same race the page does.
 //
 // `fishRace` is the game's rules in the shape every minigame has (D235); its drawing is src/scene/fish-race.js.
-// `play: fish-race … again` races the last course again: the seed kept in `lastMinigame` (src/engine/events.js).
+// `play: fish-race … again` races the last course again: the seed kept in `lastMinigame` (src/engine/events.js);
+// `seed <n>` always the same one, and `upstream` turns the currents against the fish (the racing league, D237).
 //
 // Not type-checked: a port kept line for line with the prototype, whose loose shapes JSDoc would bury.
 
@@ -141,6 +142,8 @@ export const FISH_RACE = {
   /** A current's strength, weakest and strongest, pixels a second. Claude's guess. */
   currentMin: 24,
   currentMax: 42,
+  /** Raced upstream (setup.upstream, 14.5, D237): every current runs against the fish, and comes this many times as often. Claude's guess. */
+  upstreamMore: 2,
   /** A current's length, fewest and most track points. Claude's guess. */
   currentLenMin: 25,
   currentLenMax: 60,
@@ -311,15 +314,16 @@ export const FISH_RACE = {
  *   kind:  'loop' or 'run' (A to B); null leaves it to the seed (FISH_RACE.loopChance)
  *   fish:  the species you race as;  rivalFish: the rival's species, null for the same as yours
  *   speed: null for your fish's own (its `speed` in content, D232), or the event's own for a one-off:
- *          { burst, cruise }, each 0 to 5, or one number for both;  rivalSpeed: the same for the rival
+ *          { burst, cruise }, each 0 to 6 (6 only a legend's, 14.5), or one number for both;  rivalSpeed: the same for the rival
  *   laps: a loop's laps, null for FISH_RACE.laps;  length: 'usual' or 'extra long' (FISH_RACE.longBy)
  *   guide: the player's option "Guided minigames", the bubble stream coloured green, orange or red
  *   weather: wind (state.weather.wind, 0 to 5), windFrom (windFrom(state.wind), degrees, null for variable),
  *          windKind (windKind(state.wind)), water (state.water, on the weather's scale)
  *   level: the rival's level, one of RACE_LEVELS;  ghost: the rival drawn pale and see-through
+ *   upstream: a run against the river (14.5): every current against the fish (FISH_RACE.upstreamMore)
  * To race the same course again (`play: fish-race … again`), start again with the same seed and setup.
  */
-export const RACE_SETUP = { spot: 'reedy-shore', kind: null, laps: null, length: 'usual', fish: 'roach', speed: null, rivalFish: null, rivalSpeed: null, level: 'medium', ghost: false,
+export const RACE_SETUP = { spot: 'reedy-shore', kind: null, laps: null, length: 'usual', fish: 'roach', speed: null, rivalFish: null, rivalSpeed: null, level: 'medium', ghost: false, upstream: false,
   guide: false,
   weather: { wind: 2, windFrom: 270, windKind: 'steady', water: 8 } };
 
@@ -500,7 +504,7 @@ export function beside(C, i, along, side) {
 }
 
 /** Builds the course for a seed at a spot: its middle line, obstacles, hazards and the line the fish follow. */
-function buildCourse(seed, spotId, kind, wind = null, long = 1) {
+function buildCourse(seed, spotId, kind, wind = null, long = 1, upstream = false) {
   const K = FISH_RACE, S = K.shape, spot = raceSpot(spotId), r = courseDraws(seed), PT = K.pointGap;
   const rolled = r.chance(K.loopChance), loop = kind ? kind === 'loop' : rolled; // drawn either way: the seed's course stays the seed's
   const dir0 = r.chance(0.5) ? -Math.PI / 2 : 0; // up or right (owner)
@@ -559,7 +563,8 @@ function buildCourse(seed, spotId, kind, wind = null, long = 1) {
   let i = loop ? S.firstLoop : S.firstRun, lastPred = -Infinity;
   while (i < end) {
     if (i > S.firstRun + 10 && r.chance(K.calm)) { i += r.int(K.calmMin, K.calmMax); continue; } // a clear stretch
-    if (r.chance(spot.current)) { const len = r.int(K.currentLenMin, K.currentLenMax), s = r.range(K.currentMin, K.currentMax); for (let k = 0; k < len; k++) cur[at(C, i + k)] = s; }
+    // upstream (14.5) the currents run against the fish (a negative strength) and come more often; the draws are the same
+    if (r.chance(spot.current * (upstream ? K.upstreamMore : 1))) { const len = r.int(K.currentLenMin, K.currentLenMax), s = r.range(K.currentMin, K.currentMax) * (upstream ? -1 : 1); for (let k = 0; k < len; k++) cur[at(C, i + k)] = s; }
     if (spot.predators.length && i > K.predatorFrom && i - lastPred > K.predatorSpacing && r.chance(K.predatorChance)) {
       const kind = r.pick(spot.predators), burst = fishSpeed(kind)?.[0] ?? K.speedUsual; // its own burst: quicker lunges, shorter sweeps
       preds.push({ kind, i, reach: hw + K.predatorReach, every: r.range(K.sweepMin, K.sweepMax) / (1 + K.predatorPerStep * (burst - K.speedUsual)), phase: r.range(0, TAU) });
@@ -905,17 +910,17 @@ export function learn(C, mul = 1, mulC = mul) {
 const COURSES = new Map();
 /** How many courses are kept. */
 const COURSES_KEPT = 6;
-const SHAPE_KEYS = ['windPerLevel', 'windGapMin', 'windGapMax', 'windLenMin', 'windLenMax', 'windVeer', 'loopChance', 'predatorScale', 'halfMin', 'halfMax', 'pointGap', 'gapMin', 'gapMax', 'calm', 'calmMin', 'calmMax', 'swerve', 'natural', 'predatorChance', 'predatorSpacing', 'predatorFrom', 'ventChance', 'ventRadius', 'fishRadius', 'currentMin', 'currentMax', 'currentLenMin', 'currentLenMax', 'predatorLeast', 'predatorReach', 'sweepMin', 'sweepMax', 'eelReachMin', 'eelReachMax', 'eelEveryMin', 'eelEveryMax', 'predatorPerStep', 'speedUsual'];
+const SHAPE_KEYS = ['upstreamMore', 'windPerLevel', 'windGapMin', 'windGapMax', 'windLenMin', 'windLenMax', 'windVeer', 'loopChance', 'predatorScale', 'halfMin', 'halfMax', 'pointGap', 'gapMin', 'gapMax', 'calm', 'calmMin', 'calmMax', 'swerve', 'natural', 'predatorChance', 'predatorSpacing', 'predatorFrom', 'ventChance', 'ventRadius', 'fishRadius', 'currentMin', 'currentMax', 'currentLenMin', 'currentLenMax', 'predatorLeast', 'predatorReach', 'sweepMin', 'sweepMax', 'eelReachMin', 'eelReachMax', 'eelEveryMin', 'eelEveryMax', 'predatorPerStep', 'speedUsual'];
 const PLAN_KEYS = Object.keys(FISH_RACE).filter((k) => !SHAPE_KEYS.includes(k) && !['countdown', 'laps', 'predatorScale', 'eatenPause', 'respawnBack'].includes(k));
-function courseKey(seed, spot, kind, wind = null, long = 1) {
-  return `${seed}|${spot}|${kind}|${long}|${JSON.stringify(wind)}|${JSON.stringify(SHAPE_KEYS.map((k) => FISH_RACE[k]))}|${JSON.stringify(FISH_RACE.shape)}`;
+function courseKey(seed, spot, kind, wind = null, long = 1, upstream = false) {
+  return `${seed}|${spot}|${kind}|${long}|${upstream}|${JSON.stringify(wind)}|${JSON.stringify(SHAPE_KEYS.map((k) => FISH_RACE[k]))}|${JSON.stringify(FISH_RACE.shape)}`;
 }
 /** The run's course, as it was built when the run started (shape knobs changed later wait for the next course). */
 export function raceCourse(run) {
-  const key = run.courseKey ?? courseKey(run.seed, run.spot, run.kind, run.wind, run.long);
+  const key = run.courseKey ?? courseKey(run.seed, run.spot, run.kind, run.wind, run.long, !!run.upstream);
   let C = COURSES.get(key);
   if (!C) {
-    C = buildCourse(run.seed, run.spot, run.kind, run.wind, run.long ?? 1);
+    C = buildCourse(run.seed, run.spot, run.kind, run.wind, run.long ?? 1, !!run.upstream);
     COURSES.set(key, C);
     if (COURSES.size > COURSES_KEPT) COURSES.delete(COURSES.keys().next().value);
   }
@@ -939,9 +944,11 @@ function speedOf(fish, given) {
 }
 /** A fish's speeds as shares of the usual, top (held, from burst) and crawl (let go, from cruise), with the water's
  * warmth: all from the game. */
+/** The fastest a fish may be: 5 for a real one, 6 for a legend (14.5, the league's dorado). */
+const SPEED_MOST = 6;
 function paceOf(sp, water) {
   const K = FISH_RACE, w = clamp(water, K.waterMin, K.waterMax), warm = 1 + K.waterPerStep * (w - K.waterUsual);
-  const one = (s) => Math.round((1 + K.speedPerStep * (clamp(s, 0, 5) - K.speedUsual)) * warm * 1000) / 1000;
+  const one = (s) => Math.round((1 + K.speedPerStep * (clamp(s, 0, SPEED_MOST) - K.speedUsual)) * warm * 1000) / 1000;
   return { top: one(sp.burst), crawl: one(sp.cruise) };
 }
 
@@ -951,10 +958,10 @@ export function raceStart(seed, view, setup = {}) {
   const S = { ...RACE_SETUP, ...setup }, W = { ...RACE_SETUP.weather, ...(setup.weather ?? {}) };
   const water = W.water ?? W.temperature ?? FISH_RACE.waterUsual, speed = speedOf(S.fish, S.speed), rivalSpeed = speedOf(S.rivalFish ?? S.fish, S.rivalSpeed);
   const laps = clamp(Math.round(S.laps ?? FISH_RACE.laps), 1, 99), long = S.length === 'extra long' ? FISH_RACE.longBy : 1;
-  const run = { seed: seed >>> 0, spot: S.spot, kind: S.kind ?? null, laps, long, guide: !!S.guide, fish: S.fish, rivalFish: S.rivalFish ?? S.fish, level: S.level, ghost: !!S.ghost,
+  const run = { seed: seed >>> 0, spot: S.spot, kind: S.kind ?? null, laps, long, guide: !!S.guide, fish: S.fish, rivalFish: S.rivalFish ?? S.fish, level: S.level, ghost: !!S.ghost, upstream: !!S.upstream,
     wind: windOf(W), water, speed, rivalSpeed, rand: deriveSeed(seed, 'race'), clock: 0, t: 0, started: false, racing: false,
     count: FISH_RACE.countdown, said: 0, over: null, held: false, spare: 0, tick: 0, me: null, rival: null, fx: [], ids: 0 };
-  run.courseKey = courseKey(run.seed, run.spot, run.kind, run.wind, run.long);
+  run.courseKey = courseKey(run.seed, run.spot, run.kind, run.wind, run.long, run.upstream);
   const C = raceCourse(run), mine = paceOf(speed, water), theirs = paceOf(rivalSpeed, water);
   if (!C.plans?.[planKey(theirs.top, theirs.crawl)]) learn(C, theirs.top, theirs.crawl);
   if (run.guide && !C.plans?.[planKey(mine.top, mine.crawl)]) learn(C, mine.top, mine.crawl); // the coloured bubbles read your fish's own best line (DRAW)

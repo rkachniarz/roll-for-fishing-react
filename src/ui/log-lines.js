@@ -133,6 +133,9 @@ function describeEvent(e) {
       ];
     case 'used':
       return tParts('log.used', { item: itemLink(e.item) });
+    // An item that calls up an event (14.5) used where none comes.
+    case 'use-nothing':
+      return tParts('log.use-nothing', { item: itemLink(e.item) });
     case 'traded-away': {
       const parts = tParts('log.traded-away', { item: itemLink(e.item) });
       return e.count > 1 ? [...parts, ` ×${e.count}`] : parts;

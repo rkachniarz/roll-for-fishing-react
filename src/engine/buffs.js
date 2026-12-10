@@ -66,7 +66,8 @@ export function giveBuff(state, id) {
 export function useItem(state, id) {
   const use = content.items[id]?.use;
   const stack = state.bags.find((b) => b.id === id);
-  if (!use || !stack) return { state, events: [] };
+  // An item that calls up an event instead (14.5) is useEventItem's (src/engine/events.js).
+  if (!use?.buff || !stack) return { state, events: [] };
   const next = structuredClone(state);
   const mine = /** @type {{ id: string, count: number }} */ (next.bags.find((b) => b.id === id));
   mine.count--;

@@ -4,12 +4,14 @@ title: A roach with a dare
 again: 5 days
 needs: no-flag roach-race-won
 placeholder: true
+retired: true
 # The fish race (14.4, D234): the reedy shore's draw of the meter, in its own events list in
 # content/locations/lake.json. "Take the dare" plays fish-race: the player races as a roach against a cocky
 # one, a short run from A to B at the rival's easiest. Won, 25 xp, and the roach speaks of a racing league
 # (roach-race-won, the hook for the league questline, DEV_PLAN 14.5); the dare doesn't come again. Lost, the
 # player may race the same course again as often as they like (`again`), or leave it for another day. The
-# words and the reward are placeholders, listed under CR-10 in DEV_PLAN.md.
+# words and the reward are placeholders, listed under CR-10 in DEV_PLAN.md. Retired (14.5): the racing league's
+# begging roach (league-roach) is the way in instead, at the owner's word (2026-12-10).
 ---
 
 ## start

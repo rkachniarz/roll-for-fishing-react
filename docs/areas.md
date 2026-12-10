@@ -13,7 +13,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 
 **Files:** `content/rules/new-game.json`, `schemas/common.schema.json`, `schemas/game-values.schema.json`, `schemas/new-game.schema.json`, `src/dice.js`, `src/engine/schedule.js`, `src/engine/state.js`, `src/engine/values.js`, `src/rng.js`, `src/save.js`, `src/settings.js`.
 
-**Tests:** `test/abilities.test.js`, `test/audio.test.js`, `test/buffbar.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/clouds.test.js`, `test/content.test.js`, `test/demo.test.js`, `test/dice.test.js`, `test/effects.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/fish-race.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/main-quest.test.js`, `test/minigame-skill.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/omens.test.js`, `test/people.test.js`, `test/perks.test.js`, `test/rng.test.js`, `test/sky.test.js`, `test/swamp-ways.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
+**Tests:** `test/abilities.test.js`, `test/audio.test.js`, `test/buffbar.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/clouds.test.js`, `test/content.test.js`, `test/demo.test.js`, `test/dice.test.js`, `test/effects.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/fish-race.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/league.test.js`, `test/main-quest.test.js`, `test/minigame-skill.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/omens.test.js`, `test/people.test.js`, `test/perks.test.js`, `test/rng.test.js`, `test/sky.test.js`, `test/swamp-ways.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
 
 **Requirements** (`docs/spec.md`): R1, R2.2, R2.3, R2.4, R3.1, R3.3, R3.4, R3.5, R3.6, R4.2, R5.1, R5.2, R5.3, R6.1, R6.6, R8.5, R8.6, R9.1, R10, R10.8, R11.1, R11.8, R12, R13.1, R14, R15.5, R17.3, R17.5, R17.6, R18.2, R19.1, R19.2, R19.4, R19.5, R20.3.
 
@@ -545,6 +545,7 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 - D227 Minigames start as prototypes in Claude Desktop, already in the game's shape
 - D230 Every fish seen from above and from behind
 - D231 Three ways to the swamp, one per game
+- D233 Blackscale has art of his own, and a legendary fish may glow
 - D234 The fish race: fish-race, a held race in a view of its own
 - D235 The stack stays; three tidy-ups instead
 
@@ -640,7 +641,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 
 **Files:** `content/chatter/`, `content/events/`, `content/locations/`, `content/rules/demo.json`, `schemas/chatter.schema.json`, `schemas/demo.schema.json`, `schemas/location.schema.json`, `src/engine/chatter.js`, `src/engine/events.js`, `src/engine/hotspots.js`, `src/ui/event-words.js`, `src/ui/map.js`, `tools/event-text.mjs`, `tools/map.py`.
 
-**Tests:** `test/chatter.test.js`, `test/demo.test.js`, `test/docs.test.js`, `test/events.test.js`, `test/fish-race.test.js`, `test/game.test.js`, `test/main-quest.test.js`, `test/minigames.test.js`, `test/swamp-ways.test.js`, `test/town.test.js`.
+**Tests:** `test/chatter.test.js`, `test/demo.test.js`, `test/docs.test.js`, `test/events.test.js`, `test/fish-race.test.js`, `test/game.test.js`, `test/league.test.js`, `test/main-quest.test.js`, `test/minigames.test.js`, `test/swamp-ways.test.js`, `test/town.test.js`.
 
 **Requirements** (`docs/spec.md`): R2.8, R3.1, R3.4, R4.2, R4.5, R6.7, R8.10, R10, R10.2, R10.7, R10.8, R11.1, R11.2, R11.8, R12, R14, R15.2, R17.1, R17.2, R17.3, R17.4, R17.6, R18.2, R19.1.
 
@@ -748,6 +749,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 - D231 Three ways to the swamp, one per game
 - D234 The fish race: fish-race, a held race in a view of its own
 - D236 One shape for every minigame, and the page in parts
+- D237 The racing league: a released roach, four spots in order, then the Crimson Dorado up the river
 
 ## Minigames
 
@@ -755,7 +757,7 @@ Small games an event switches to (`play:`, 14.1): what each rolls when it starts
 
 **Files:** `tools/minigame-skill/`, `src/engine/fish-bombs.js`, `src/engine/fish-race.js`, `src/engine/fish-swim.js`, `src/engine/minigames.js`, `src/scene/fish-bombs.js`, `src/scene/fish-race.js`, `src/scene/fish-swim.js`, `src/scene/minigames.js`, `src/scene/race-sprites.js`, `src/ui/minigame-page.js`, `tools/minigame-skill.mjs`.
 
-**Tests:** `test/fish-race.test.js`, `test/minigame-skill.test.js`, `test/minigames.test.js`.
+**Tests:** `test/fish-race.test.js`, `test/league.test.js`, `test/minigame-skill.test.js`, `test/minigames.test.js`.
 
 **Requirements** (`docs/spec.md`): R7.3.
 
@@ -809,6 +811,7 @@ Small games an event switches to (`play:`, 14.1): what each rolls when it starts
 - D234 The fish race: fish-race, a held race in a view of its own
 - D235 The stack stays; three tidy-ups instead
 - D236 One shape for every minigame, and the page in parts
+- D237 The racing league: a released roach, four spots in order, then the Crimson Dorado up the river
 
 ## People: faces and names
 
@@ -1138,4 +1141,5 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D228 A demo with fewer spots, and a dwarf at the inn who shows the way to the river mouth _(refined by D229, D231)_
 - D230 Every fish seen from above and from behind
 - D231 Three ways to the swamp, one per game
+- D234 The fish race: fish-race, a held race in a view of its own
 - D236 One shape for every minigame, and the page in parts

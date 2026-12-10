@@ -254,12 +254,15 @@ export function tendTimers(state) {
  * has been away long enough.
  * @param {GameState} state
  * @param {string} id
+ * @param {{ summoned?: boolean }} [options]  Called up by an item: only its needs count (14.5).
  */
-export function canStart(state, id) {
+export function canStart(state, id, { summoned = false } = {}) {
   const event = content.events[id];
   if (!event || event.retired) return false;
   // One that points at a spot out of the demo is out of play (D228).
   if (!eventInDemo(id)) return false;
+  // Called up by an item (`useEventItem`, 14.5), an event comes whether or not it has been seen; its needs still count.
+  if (summoned) return meetsAll(state, event.needs);
   if (event.once && state.eventsSeen[id]) return false;
   const last = state.eventsLast?.[id];
   if (event.again && last) {
@@ -386,6 +389,27 @@ export function tapEvent(state, id) {
   if (state.event || content.events[id]?.trigger !== 'tap' || !canStart(state, id)) return { state, events: [] };
   const next = structuredClone(state);
   return { state: next, events: [open(next, id)] };
+}
+
+/**
+ * An item used from the bags that calls up an event (14.5, D237: the racing league's race-starter, tossed in the water):
+ * the first of its `use.events` whose needs are met here and now starts, seen before or not, and one of the item is
+ * used up. If none can, nothing is used, and the log says nothing answered. Not while a line is out (the page
+ * checks) or an event is open.
+ * @param {GameState} state
+ * @param {string} id  The item's.
+ * @returns {{ state: GameState, events: GameEvent[] }}  The same state if nothing starts.
+ */
+export function useEventItem(state, id) {
+  const ids = content.items[id]?.use?.events;
+  if (!ids || state.event || state.minigame || !state.bags.some((b) => b.id === id)) return { state, events: [] };
+  const called = ids.find((e) => canStart(state, e, { summoned: true }));
+  if (!called) return { state, events: [{ type: 'use-nothing', item: id }] };
+  const next = structuredClone(state);
+  const stack = /** @type {{ id: string, count: number }} */ (next.bags.find((b) => b.id === id));
+  stack.count--;
+  next.bags = next.bags.filter((b) => b.count > 0);
+  return { state: next, events: [{ type: 'used', item: id }, open(next, called)] };
 }
 
 /**
@@ -603,9 +627,11 @@ export function choose(state, index) {
       if (!out.caught) to = effect.else;
     } else if (effect.kind === 'play') {
       // A minigame (14.1, D206): what it needs rolled now, from its own stream; the event waits on the result.
-      // `again` (D234) plays the last one of the game again: its seed, nothing rolled.
+      // `again` (D234) plays the last one of the game again: its seed, nothing rolled; so does a fixed `seed`
+      // (14.5, the racing league: each race always the same course).
       const last = next.lastMinigame;
-      const rolled = effect.again && last?.game === effect.game ? { gaps: [], seed: last.seed } : rollMinigame(effect.game, dice.minigames);
+      const rolled = effect.seed !== undefined ? { gaps: [], seed: effect.seed }
+        : effect.again && last?.game === effect.game ? { gaps: [], seed: last.seed } : rollMinigame(effect.game, dice.minigames);
       game = { game: effect.game, species: effect.species, ...rolled, setup: effect.setup ?? null, win: to, lose: effect.else, moved: false };
     } else events.push(...applyEffect(next, effect, dice));
   }

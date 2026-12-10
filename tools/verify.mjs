@@ -1348,7 +1348,7 @@ await check("a white item's XP in the log (the Rogue's, D214)", PHONE, '?dev&see
 await check('the town: the inn, the innkeeper, the room (R17)', DESKTOP, '?dev&seed=1', async (page) => {
   await openBench(page);
   await page.selectOption('#dev-event', 'nightfall');
-  await page.click('#devBench >> text=Start');
+  await page.click('#devBench button:text-is("Start")');
   await page.waitForSelector('#event[open]', { timeout: 2000 });
   await page.waitForTimeout(450);
   await page.click('#eventChoices button:has-text("Go straight to the inn")');
@@ -1463,7 +1463,7 @@ await check("Bend Reality: the log names the fish as it is now (D208)", DESKTOP,
 await check('chatter: the innkeeper says a line over their head, pale and outlined, not in the log (8.23)', DESKTOP, '?dev&seed=1', async (page) => {
   await openBench(page);
   await page.selectOption('#dev-event', 'nightfall');
-  await page.click('#devBench >> text=Start');
+  await page.click('#devBench button:text-is("Start")');
   await page.waitForSelector('#event[open]', { timeout: 2000 });
   await page.waitForTimeout(450);
   await page.click('#eventChoices button:has-text("Go straight to the inn")');
@@ -1587,7 +1587,7 @@ content.events['verify-die'] = { id: 'verify-die', title: ['A die'], once: false
 await check('the sewers: a sack, the painting, the Guild man and the ladder up to the square (8.20)', DESKTOP, '?dev&seed=1', async (page) => {
   await openBench(page);
   await page.selectOption('#dev-event', 'guild-offer');
-  await page.click('#devBench >> text=Start');
+  await page.click('#devBench button:text-is("Start")');
   await page.waitForSelector('#event[open]', { timeout: 2000 });
   report('the sewers: the offer', ((await page.textContent('#eventText')) ?? '').includes('Will you come with me?'));
   await page.waitForTimeout(450);
@@ -1632,7 +1632,7 @@ await check('the event die: it rolls in the pop-up, lands gold, then the next sl
   await page.waitForSelector('body[data-phase="idle"]', { timeout: 15000 });
   await openBench(page);
   await page.selectOption('#dev-event', 'verify-die');
-  await page.click('#devBench >> text=Start');
+  await page.click('#devBench button:text-is("Start")');
   await page.waitForSelector('#event[open]', { timeout: 2000 });
   await page.waitForTimeout(450);
   await page.click('#eventChoices button:has-text("Roll it")');
@@ -1661,7 +1661,7 @@ await check('the event die: a d6 rolls in the pop-up, drawn with pips, and lands
   await page.waitForSelector('body[data-phase="idle"]', { timeout: 15000 });
   await openBench(page);
   await page.selectOption('#dev-event', 'verify-d6');
-  await page.click('#devBench >> text=Start');
+  await page.click('#devBench button:text-is("Start")');
   await page.waitForSelector('#event[open]', { timeout: 2000 });
   await page.waitForTimeout(450);
   await page.click('#eventChoices button:has-text("Roll it")');
@@ -2251,7 +2251,7 @@ await check('events: a fighter only sees two choices, and a quick tap picks noth
   await openBench(page);
   await page.selectOption('#dev-class', 'fish-fighter');
   await page.selectOption('#dev-event', 'frog');
-  await page.click('#devBench >> text=Start');
+  await page.click('#devBench button:text-is("Start")');
   await page.waitForSelector('#event[open]', { timeout: 2000 });
   report('events: no rogue choice for a fighter', (await page.locator('#eventChoices button').count()) === 2);
   // Straight after it opens, a click is taken as the end of whatever opened it.
@@ -2270,7 +2270,7 @@ await check("events: the slides and the choice in the log, Baldur's Gate style (
   await openBench(page);
   await page.selectOption('#dev-class', 'fish-fighter');
   await page.selectOption('#dev-event', 'frog');
-  await page.click('#devBench >> text=Start');
+  await page.click('#devBench button:text-is("Start")');
   await page.waitForSelector('#event[open]', { timeout: 2000 });
   await page.waitForTimeout(450);
   await page.click('#eventChoices button:has-text("Observe it closely")');
@@ -2314,7 +2314,7 @@ await check('events: the junk collector, her face, her junk and a tale (8.12, 13
   await page.selectOption('#devBench select:has(option[value="bent-fork"])', 'bent-fork');
   await page.click('#devBench >> text=Add to bags');
   await page.selectOption('#dev-event', 'junk-collector');
-  await page.click('#devBench >> text=Start');
+  await page.click('#devBench button:text-is("Start")');
   await page.waitForSelector('#event[open]', { timeout: 2000 });
   const who = await page.evaluate(() => ({ text: document.querySelector('#eventWho')?.textContent ?? '', width: document.querySelector('#eventArt canvas')?.getAttribute('width') }));
   report("events: the junk collector's face and name", / the Ragpicker°?$/.test(who.text) && who.width === '64', JSON.stringify(who));
@@ -2334,7 +2334,7 @@ await check('events: the junk collector, her face, her junk and a tale (8.12, 13
 await check('minigames: helping the fish switches to fish-swim, and a fish left to sink loses (14.1)', PHONE, '?dev&seed=1', async (page, tap) => {
   await openBench(page);
   await page.selectOption('#dev-event', 'fish-cant-swim');
-  await page.click('#devBench >> text=Start');
+  await page.click('#devBench button:text-is("Start")');
   await page.waitForSelector('#event[open]', { timeout: 2000 });
   await page.waitForTimeout(450);
   await page.click('#eventChoices button:has-text("Help the fish")');
@@ -2371,7 +2371,7 @@ await check('minigames: helping the fish switches to fish-swim, and a fish left 
 await check('minigames: the water devil, fish-bombs over the spot: a fish thrown back, hearts lost, and lost (14.3)', PHONE, '?dev&seed=1', async (page, tap) => {
   await openBench(page);
   await page.selectOption('#dev-event', 'water-devil');
-  await page.click('#devBench >> text=Start');
+  await page.click('#devBench button:text-is("Start")');
   await page.waitForSelector('#event[open]', { timeout: 2000 });
   await page.waitForTimeout(450);
   await page.click('#eventChoices button:has-text("Stand your ground")');
@@ -2419,13 +2419,29 @@ await check('minigames: the water devil, fish-bombs over the spot: a fish thrown
   report('fish-bombs: Curse him closes it', !(await page.isVisible('#event')));
 });
 
-await check('minigames: the roach\'s dare, fish-race in a view of its own: a countdown, a held press, and lost (14.4)', PHONE, '?dev&seed=1', async (page, tap) => {
+/** The racing league's way in (14.5), from the ?dev bench: the begging roach let go, then the first race's event
+ * open at the reedy shore, where a new game starts. */
+const openLeagueRace = async (page) => {
   await openBench(page);
-  await page.selectOption('#dev-event', 'roach-race');
-  await page.click('#devBench >> text=Start');
+  await page.selectOption('#dev-event', 'league-roach');
+  await page.click('#devBench button:text-is("Start")');
   await page.waitForSelector('#event[open]', { timeout: 2000 });
   await page.waitForTimeout(450);
-  await page.click('#eventChoices button:has-text("Take the dare")');
+  await page.click('#eventChoices button:has-text("Let it go")');
+  await page.waitForTimeout(450);
+  await page.click('#eventChoices button:has-text("Good luck, little racer")');
+  await page.waitForSelector('#event', { state: 'hidden', timeout: 2000 });
+  // The bench stays open behind an event it started.
+  if (!(await page.isVisible('#dev-event'))) await openBench(page);
+  await page.selectOption('#dev-event', 'league-race-1');
+  await page.click('#devBench button:text-is("Start")');
+  await page.waitForSelector('#event[open]', { timeout: 2000 });
+  await page.waitForTimeout(450);
+};
+
+await check('minigames: the league\'s first race, fish-race in a view of its own: a countdown, a held press, and lost (14.4, 14.5)', PHONE, '?dev&seed=1', async (page, tap) => {
+  await openLeagueRace(page);
+  await page.click('#eventChoices button:has-text("Race")');
   await page.waitForSelector('body[data-minigame="waiting"]', { timeout: 5000 });
   if (await page.isVisible('#pane')) await page.click('#paneClose');
   report(
@@ -2453,11 +2469,31 @@ await check('minigames: the roach\'s dare, fish-race in a view of its own: a cou
   // Left alone the fish drifts, and the rival gets there first.
   await page.waitForSelector('body[data-minigame="lost"]', { timeout: 120000 });
   await page.waitForSelector('#event[open]', { timeout: 3000 });
-  report('fish-race: lost, the event goes on to its slide for a loss, offering the same course again', ((await page.textContent('#eventText')) ?? '').includes('Slowcoach') && (await page.isVisible('#eventChoices button:has-text("Race me again!")')));
+  report('fish-race: lost, the event goes on to its slide for a loss, offering the same course again', ((await page.textContent('#eventText')) ?? '').includes('Same course again') && (await page.isVisible('#eventChoices button:has-text("Again!")')));
   report('fish-race: and the scene is the water again', (await page.getAttribute('body', 'data-place')) === 'water' && !(await page.getAttribute('body', 'data-race')));
   await page.waitForTimeout(450);
-  await page.click('#eventChoices button:has-text("Enough for today")');
-  report('fish-race: Enough for today closes it', !(await page.isVisible('#event')));
+  await page.click('#eventChoices button:has-text("I give up")');
+  await page.waitForTimeout(450);
+  report('fish-race: given up, the rival hands over the race-starter (14.5)', ((await page.textContent('#eventText')) ?? '').includes('humiliated again'));
+  await page.click('#eventChoices button:has-text("Take it")');
+  report('fish-race: Take it closes it', !(await page.isVisible('#event')));
+});
+
+await check('the league: the race-starter, tossed in at the reedy shore, calls the race back (14.5)', DESKTOP, '?dev&seed=1', async (page) => {
+  await openLeagueRace(page);
+  await page.click('#eventChoices button:has-text("Not now")');
+  await page.waitForTimeout(450);
+  await page.click('#eventChoices button:has-text("Take it")');
+  await page.waitForSelector('#event', { state: 'hidden', timeout: 2000 });
+  if (await page.isVisible('#pane')) await page.click('#paneClose');
+  await page.click('#bag');
+  await page.click('#tab-stuff');
+  await page.waitForSelector(bagSlot('Race Starter Item PH'), { timeout: 2000 });
+  report('the league: the race-starter is in the bags', true);
+  await page.click(bagSlot('Race Starter Item PH'), { button: 'right' });
+  await page.waitForSelector('#event[open]', { timeout: 2000 });
+  report('the league: tossed in, the race is back', ((await page.textContent('#event')) ?? '').includes('Race'));
+  report('the league: and the race-starter is used up', (await page.locator(bagSlot('Race Starter Item PH')).count()) === 0);
 });
 
 // The scene's modules, taken one by one in the page (the code review's batch B):

@@ -5512,6 +5512,46 @@ export const content = {
         "stew"
       ]
     },
+    "red-dorado": {
+      "id": "red-dorado",
+      "name": "fish.red-dorado.name",
+      "icon": "fish/red-dorado",
+      "size": {
+        "min": 120,
+        "max": 140
+      },
+      "lengthWeight": {
+        "a": 0.01,
+        "b": 3.09,
+        "from": "Salminus brasiliensis, the golden dorado, standing in for a fish that is not real (14.5)"
+      },
+      "difficulty": 12,
+      "rarity": "legendary",
+      "swims": "upper",
+      "predator": true,
+      "swim": {
+        "cruise": 18,
+        "rest": 0.05,
+        "burst": 0.45,
+        "lunge": 5
+      },
+      "speed": {
+        "burst": 6,
+        "cruise": 6
+      },
+      "fights": "jumper",
+      "fighter": true,
+      "stew": [
+        {
+          "value": "fishingSkill",
+          "add": 3
+        }
+      ],
+      "taste": "good",
+      "tasteLine": "fish.red-dorado.tasteLine",
+      "parasites": "low",
+      "placeholder": true
+    },
     "redtail-catfish": {
       "id": "redtail-catfish",
       "name": "fish.redtail-catfish.name",
@@ -9131,6 +9171,24 @@ export const content = {
         "flavor"
       ]
     },
+    "race-starter": {
+      "id": "race-starter",
+      "category": "stuff",
+      "name": "item.race-starter.name",
+      "flavor": "item.race-starter.flavor",
+      "rarity": "common",
+      "value": 0,
+      "use": {
+        "events": [
+          "league-race-1",
+          "league-race-2",
+          "league-race-3",
+          "league-race-4",
+          "league-race-5"
+        ]
+      },
+      "placeholder": true
+    },
     "reed-pole": {
       "id": "reed-pole",
       "category": "treasure",
@@ -9834,8 +9892,12 @@ export const content = {
               "weight": 1
             },
             {
-              "id": "roach-race",
+              "id": "league-roach",
               "weight": 1
+            },
+            {
+              "id": "league-race-1",
+              "weight": 2
             }
           ]
         },
@@ -9971,6 +10033,10 @@ export const content = {
             {
               "id": "junk-collector",
               "weight": 1
+            },
+            {
+              "id": "league-race-3",
+              "weight": 2
             }
           ]
         },
@@ -10131,6 +10197,10 @@ export const content = {
             {
               "id": "blackscale",
               "weight": 1
+            },
+            {
+              "id": "league-race-2",
+              "weight": 2
             }
           ]
         },
@@ -11096,6 +11166,16 @@ export const content = {
             {
               "id": "lorebook-page-2",
               "weight": 3
+            }
+          ],
+          "events": [
+            {
+              "id": "league-race-4",
+              "weight": 2
+            },
+            {
+              "id": "league-race-5",
+              "weight": 2
             }
           ]
         }
@@ -21624,6 +21704,823 @@ export const content = {
       "face": "junk-collector",
       "placeholder": true
     },
+    "league-race-1": {
+      "id": "league-race-1",
+      "title": [
+        "event.league-race-1.title"
+      ],
+      "once": true,
+      "trigger": "meter",
+      "needs": [
+        {
+          "kind": "flag",
+          "name": "league-roach"
+        },
+        {
+          "kind": "no-flag",
+          "name": "league-1-won"
+        },
+        {
+          "kind": "spot",
+          "id": "reedy-shore"
+        }
+      ],
+      "first": "start",
+      "slides": {
+        "start": {
+          "text": [
+            "event.league-race-1.start.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.league-race-1.start.0"
+              ],
+              "to": "won",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "play",
+                  "game": "fish-race",
+                  "species": "roach",
+                  "setup": {
+                    "kind": "loop",
+                    "level": "easy",
+                    "rivalFish": "common-carp",
+                    "speed": 3
+                  },
+                  "again": false,
+                  "seed": 10,
+                  "else": "lost"
+                }
+              ]
+            },
+            {
+              "text": [
+                "event.league-race-1.start.1"
+              ],
+              "to": "later",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        },
+        "lost": {
+          "text": [
+            "event.league-race-1.lost.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.league-race-1.lost.0"
+              ],
+              "to": "won",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "play",
+                  "game": "fish-race",
+                  "species": "roach",
+                  "setup": {
+                    "kind": "loop",
+                    "level": "easy",
+                    "rivalFish": "common-carp",
+                    "speed": 3
+                  },
+                  "again": false,
+                  "seed": 10,
+                  "else": "lost"
+                }
+              ]
+            },
+            {
+              "text": [
+                "event.league-race-1.lost.1"
+              ],
+              "to": "later",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        },
+        "later": {
+          "text": [
+            "event.league-race-1.later.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.league-race-1.later.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "item",
+                  "id": "race-starter",
+                  "add": 1
+                }
+              ]
+            }
+          ]
+        },
+        "won": {
+          "text": [
+            "event.league-race-1.won.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.league-race-1.won.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "flag",
+                  "name": "league-1-won",
+                  "set": true
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "placeholder": true
+    },
+    "league-race-2": {
+      "id": "league-race-2",
+      "title": [
+        "event.league-race-2.title"
+      ],
+      "once": true,
+      "trigger": "meter",
+      "needs": [
+        {
+          "kind": "flag",
+          "name": "league-1-won"
+        },
+        {
+          "kind": "no-flag",
+          "name": "league-2-won"
+        },
+        {
+          "kind": "spot",
+          "id": "still-water"
+        }
+      ],
+      "first": "start",
+      "slides": {
+        "start": {
+          "text": [
+            "event.league-race-2.start.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.league-race-2.start.0"
+              ],
+              "to": "won",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "play",
+                  "game": "fish-race",
+                  "species": "roach",
+                  "setup": {
+                    "kind": "loop",
+                    "level": "medium",
+                    "rivalFish": "zander",
+                    "speed": 4
+                  },
+                  "again": false,
+                  "seed": 1,
+                  "else": "lost"
+                }
+              ]
+            },
+            {
+              "text": [
+                "event.league-race-2.start.1"
+              ],
+              "to": "later",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        },
+        "lost": {
+          "text": [
+            "event.league-race-2.lost.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.league-race-2.lost.0"
+              ],
+              "to": "won",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "play",
+                  "game": "fish-race",
+                  "species": "roach",
+                  "setup": {
+                    "kind": "loop",
+                    "level": "medium",
+                    "rivalFish": "zander",
+                    "speed": 4
+                  },
+                  "again": false,
+                  "seed": 1,
+                  "else": "lost"
+                }
+              ]
+            },
+            {
+              "text": [
+                "event.league-race-2.lost.1"
+              ],
+              "to": "later",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        },
+        "later": {
+          "text": [
+            "event.league-race-2.later.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.league-race-2.later.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "item",
+                  "id": "race-starter",
+                  "add": 1
+                }
+              ]
+            }
+          ]
+        },
+        "won": {
+          "text": [
+            "event.league-race-2.won.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.league-race-2.won.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "flag",
+                  "name": "league-2-won",
+                  "set": true
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "placeholder": true
+    },
+    "league-race-3": {
+      "id": "league-race-3",
+      "title": [
+        "event.league-race-3.title"
+      ],
+      "once": true,
+      "trigger": "meter",
+      "needs": [
+        {
+          "kind": "flag",
+          "name": "league-2-won"
+        },
+        {
+          "kind": "no-flag",
+          "name": "league-3-won"
+        },
+        {
+          "kind": "spot",
+          "id": "swamp"
+        }
+      ],
+      "first": "start",
+      "slides": {
+        "start": {
+          "text": [
+            "event.league-race-3.start.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.league-race-3.start.0"
+              ],
+              "to": "won",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "play",
+                  "game": "fish-race",
+                  "species": "roach",
+                  "setup": {
+                    "kind": "run",
+                    "level": "hard",
+                    "length": "extra long",
+                    "rivalFish": "ferrstad-carp",
+                    "speed": 4
+                  },
+                  "again": false,
+                  "seed": 12,
+                  "else": "lost"
+                }
+              ]
+            },
+            {
+              "text": [
+                "event.league-race-3.start.1"
+              ],
+              "to": "later",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        },
+        "lost": {
+          "text": [
+            "event.league-race-3.lost.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.league-race-3.lost.0"
+              ],
+              "to": "won",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "play",
+                  "game": "fish-race",
+                  "species": "roach",
+                  "setup": {
+                    "kind": "run",
+                    "level": "hard",
+                    "length": "extra long",
+                    "rivalFish": "ferrstad-carp",
+                    "speed": 4
+                  },
+                  "again": false,
+                  "seed": 12,
+                  "else": "lost"
+                }
+              ]
+            },
+            {
+              "text": [
+                "event.league-race-3.lost.1"
+              ],
+              "to": "later",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        },
+        "later": {
+          "text": [
+            "event.league-race-3.later.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.league-race-3.later.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "item",
+                  "id": "race-starter",
+                  "add": 1
+                }
+              ]
+            }
+          ]
+        },
+        "won": {
+          "text": [
+            "event.league-race-3.won.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.league-race-3.won.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "flag",
+                  "name": "league-3-won",
+                  "set": true
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "placeholder": true
+    },
+    "league-race-4": {
+      "id": "league-race-4",
+      "title": [
+        "event.league-race-4.title"
+      ],
+      "once": true,
+      "trigger": "meter",
+      "needs": [
+        {
+          "kind": "flag",
+          "name": "league-3-won"
+        },
+        {
+          "kind": "no-flag",
+          "name": "league-4-won"
+        },
+        {
+          "kind": "spot",
+          "id": "river-mouth"
+        }
+      ],
+      "first": "start",
+      "slides": {
+        "start": {
+          "text": [
+            "event.league-race-4.start.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.league-race-4.start.0"
+              ],
+              "to": "won",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "play",
+                  "game": "fish-race",
+                  "species": "roach",
+                  "setup": {
+                    "kind": "run",
+                    "level": "hard",
+                    "length": "extra long",
+                    "rivalFish": "lake-brown-trout",
+                    "speed": 5
+                  },
+                  "again": false,
+                  "seed": 3,
+                  "else": "lost"
+                }
+              ]
+            },
+            {
+              "text": [
+                "event.league-race-4.start.1"
+              ],
+              "to": "later",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        },
+        "lost": {
+          "text": [
+            "event.league-race-4.lost.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.league-race-4.lost.0"
+              ],
+              "to": "won",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "play",
+                  "game": "fish-race",
+                  "species": "roach",
+                  "setup": {
+                    "kind": "run",
+                    "level": "hard",
+                    "length": "extra long",
+                    "rivalFish": "lake-brown-trout",
+                    "speed": 5
+                  },
+                  "again": false,
+                  "seed": 3,
+                  "else": "lost"
+                }
+              ]
+            },
+            {
+              "text": [
+                "event.league-race-4.lost.1"
+              ],
+              "to": "later",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        },
+        "later": {
+          "text": [
+            "event.league-race-4.later.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.league-race-4.later.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "item",
+                  "id": "race-starter",
+                  "add": 1
+                }
+              ]
+            }
+          ]
+        },
+        "won": {
+          "text": [
+            "event.league-race-4.won.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.league-race-4.won.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "flag",
+                  "name": "league-4-won",
+                  "set": true
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "placeholder": true
+    },
+    "league-race-5": {
+      "id": "league-race-5",
+      "title": [
+        "event.league-race-5.title"
+      ],
+      "once": true,
+      "trigger": "meter",
+      "needs": [
+        {
+          "kind": "flag",
+          "name": "league-4-won"
+        },
+        {
+          "kind": "no-flag",
+          "name": "league-5-won"
+        },
+        {
+          "kind": "spot",
+          "id": "river-mouth"
+        }
+      ],
+      "first": "start",
+      "slides": {
+        "start": {
+          "text": [
+            "event.league-race-5.start.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.league-race-5.start.0"
+              ],
+              "to": "won",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "play",
+                  "game": "fish-race",
+                  "species": "roach",
+                  "setup": {
+                    "kind": "run",
+                    "level": "very hard",
+                    "length": "extra long",
+                    "upstream": true,
+                    "rivalFish": "red-dorado",
+                    "speed": 6
+                  },
+                  "again": false,
+                  "seed": 3,
+                  "else": "lost"
+                }
+              ]
+            },
+            {
+              "text": [
+                "event.league-race-5.start.1"
+              ],
+              "to": "later",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        },
+        "lost": {
+          "text": [
+            "event.league-race-5.lost.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.league-race-5.lost.0"
+              ],
+              "to": "won",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "play",
+                  "game": "fish-race",
+                  "species": "roach",
+                  "setup": {
+                    "kind": "run",
+                    "level": "very hard",
+                    "length": "extra long",
+                    "upstream": true,
+                    "rivalFish": "red-dorado",
+                    "speed": 6
+                  },
+                  "again": false,
+                  "seed": 3,
+                  "else": "lost"
+                }
+              ]
+            },
+            {
+              "text": [
+                "event.league-race-5.lost.1"
+              ],
+              "to": "later",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        },
+        "later": {
+          "text": [
+            "event.league-race-5.later.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.league-race-5.later.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "item",
+                  "id": "race-starter",
+                  "add": 1
+                }
+              ]
+            }
+          ]
+        },
+        "won": {
+          "text": [
+            "event.league-race-5.won.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.league-race-5.won.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "flag",
+                  "name": "league-5-won",
+                  "set": true
+                },
+                {
+                  "kind": "flag",
+                  "name": "red-dorado-defeated",
+                  "set": true
+                },
+                {
+                  "kind": "xp",
+                  "add": 100
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "placeholder": true
+    },
+    "league-roach": {
+      "id": "league-roach",
+      "title": [
+        "event.league-roach.title"
+      ],
+      "once": false,
+      "trigger": "meter",
+      "needs": [
+        {
+          "kind": "no-flag",
+          "name": "league-roach"
+        }
+      ],
+      "first": "start",
+      "slides": {
+        "start": {
+          "text": [
+            "event.league-roach.start.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.league-roach.start.0"
+              ],
+              "to": "deal",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "flag",
+                  "name": "league-roach",
+                  "set": true
+                }
+              ]
+            },
+            {
+              "text": [
+                "event.league-roach.start.1"
+              ],
+              "to": "kept",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        },
+        "deal": {
+          "text": [
+            "event.league-roach.deal.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.league-roach.deal.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        },
+        "kept": {
+          "text": [
+            "event.league-roach.kept.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.league-roach.kept.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        }
+      },
+      "placeholder": true,
+      "again": {
+        "days": 5
+      }
+    },
     "mechanical-bird-again": {
       "id": "mechanical-bird-again",
       "title": [
@@ -22314,6 +23211,7 @@ export const content = {
         }
       },
       "placeholder": true,
+      "retired": true,
       "again": {
         "days": 5
       }
@@ -23951,6 +24849,8 @@ export const strings = {
     "fish.rainbow-trout.tasteLine": "Mild, pink and tender.",
     "fish.red-bellied-piranha.name": "Red-bellied piranha",
     "fish.red-bellied-piranha.tasteLine": "Bony, but good in soup; said to be a tonic.",
+    "fish.red-dorado.name": "The Crimson Dorado",
+    "fish.red-dorado.tasteLine": "Nobody has ever tasted it. Nobody has ever caught it.",
     "fish.redtail-catfish.name": "Redtail catfish",
     "fish.redtail-catfish.tasteLine": "Dark meat that few will eat.",
     "fish.roach.name": "Roach",
@@ -24193,6 +25093,8 @@ export const strings = {
     "item.potion-of-breath.flavor": "Bubbles rise in it forever. Drink it and the fish seem to come to you.",
     "item.quillwort.name": "Quillwort",
     "item.quillwort.flavor": "A spiky little rosette that breathes in at night, when everything else is asleep.",
+    "item.race-starter.name": "Race Starter Item PH",
+    "item.race-starter.flavor": "Toss it in the water where you were beaten, and your rival will come for another race.",
     "item.reed-pole.name": "Reed pole",
     "item.reed-pole.flavor": "Light enough to point exactly where you mean. Snaps if you dawdle.",
     "item.rift-shard.name": "Rift shard",
@@ -25485,6 +26387,69 @@ export const strings = {
     "event.junk-collector.tale.text.20": " ",
     "event.junk-collector.tale.text.21": "\"No more stories. I've told you all I know. The lake can tell you the rest, if you fish long enough.\"",
     "event.junk-collector.tale.0": "Thank her",
+    "event.league-race-1.title": "The League, race 1",
+    "event.league-race-1.start.text": "A fat common carp noses out of the reeds, barbels twitching, and eyes your roach-shaped reflection.\n\n\"So you're the new one. Round the reeds and back, twice. Try not to get lost.\" The water round your boots begins to fizz.",
+    "event.league-race-1.start.0": "Race",
+    "event.league-race-1.start.1": "Not now",
+    "event.league-race-1.lost.text": "Your rival crosses the line ahead of you, and you're back on the bank, dripping.\n\n\"Same course again, if you've the fins for it?\"",
+    "event.league-race-1.lost.0": "Again!",
+    "event.league-race-1.lost.1": "I give up",
+    "event.league-race-1.later.text": "Your rival spits something onto the bank at your feet.\n\n\"When you're ready to be humiliated again, toss this in the water. I'll find you.\"",
+    "event.league-race-1.later.0": "Take it",
+    "event.league-race-1.won.text": "You're back on the bank, out of breath, with the taste of the water in your mouth. Your rival is nowhere to be seen, and somewhere near your boots, a roach is doing a victory lap, quicker than it was this morning. It's getting faster.",
+    "event.league-race-1.won.0": "On to the next",
+    "event.league-race-2.title": "The League, race 2",
+    "event.league-race-2.start.text": "A zander rises from the deep, glass-eyed and all teeth, and circles you slowly.\n\n\"Beat the carp, did you? Carp are furniture. Twice round the pond, little roach, and keep up.\" The water round your boots begins to fizz.",
+    "event.league-race-2.start.0": "Race",
+    "event.league-race-2.start.1": "Not now",
+    "event.league-race-2.lost.text": "Your rival crosses the line ahead of you, and you're back on the bank, dripping.\n\n\"Same course again, if you've the fins for it?\"",
+    "event.league-race-2.lost.0": "Again!",
+    "event.league-race-2.lost.1": "I give up",
+    "event.league-race-2.later.text": "Your rival spits something onto the bank at your feet.\n\n\"When you're ready to be humiliated again, toss this in the water. I'll find you.\"",
+    "event.league-race-2.later.0": "Take it",
+    "event.league-race-2.won.text": "You're back on the bank, out of breath, with the taste of the water in your mouth. Your rival is nowhere to be seen, and somewhere near your boots, a roach is doing a victory lap, quicker than it was this morning. It's getting faster.",
+    "event.league-race-2.won.0": "On to the next",
+    "event.league-race-3.title": "The League, race 3",
+    "event.league-race-3.start.text": "A Ferrstad carp heaves itself out of the bog, scales streaked with black mud, and grins.\n\n\"Long way through the bog, this. Weed, roots, eels in the mud. Plenty of places to give up.\" The water round your boots begins to fizz.",
+    "event.league-race-3.start.0": "Race",
+    "event.league-race-3.start.1": "Not now",
+    "event.league-race-3.lost.text": "Your rival crosses the line ahead of you, and you're back on the bank, dripping.\n\n\"Same course again, if you've the fins for it?\"",
+    "event.league-race-3.lost.0": "Again!",
+    "event.league-race-3.lost.1": "I give up",
+    "event.league-race-3.later.text": "Your rival spits something onto the bank at your feet.\n\n\"When you're ready to be humiliated again, toss this in the water. I'll find you.\"",
+    "event.league-race-3.later.0": "Take it",
+    "event.league-race-3.won.text": "You're back on the bank, out of breath, with the taste of the water in your mouth. Your rival is nowhere to be seen, and somewhere near your boots, a roach is doing a victory lap, quicker than it was this morning. It's getting faster.",
+    "event.league-race-3.won.0": "On to the next",
+    "event.league-race-4.title": "The League, race 4",
+    "event.league-race-4.start.text": "A lake brown trout holds still in the current where the river meets the lake, as if the water owes it money.\n\n\"Three wins. Lucky ones. Down the river, out to the lake. Last one there is bait.\" The water round your boots begins to fizz.",
+    "event.league-race-4.start.0": "Race",
+    "event.league-race-4.start.1": "Not now",
+    "event.league-race-4.lost.text": "Your rival crosses the line ahead of you, and you're back on the bank, dripping.\n\n\"Same course again, if you've the fins for it?\"",
+    "event.league-race-4.lost.0": "Again!",
+    "event.league-race-4.lost.1": "I give up",
+    "event.league-race-4.later.text": "Your rival spits something onto the bank at your feet.\n\n\"When you're ready to be humiliated again, toss this in the water. I'll find you.\"",
+    "event.league-race-4.later.0": "Take it",
+    "event.league-race-4.won.text": "You're back on the bank, out of breath, with the taste of the water in your mouth. Your rival is nowhere to be seen, and somewhere near your boots, a roach is doing a victory lap, quicker than it was this morning. It's getting faster.",
+    "event.league-race-4.won.0": "On to the next",
+    "event.league-race-5.title": "The League, the last race",
+    "event.league-race-5.start.text": "The river goes quiet. Every fish in it has fled, and in the gap they leave hangs a dorado the colour of a forge, longer than you are tall, burning red through the brown water.\n\n\"So this is the roach that beat the League. Upstream, against the river. Nobody has ever beaten me, little thing. Nobody ever will.\" The water round your boots begins to boil.",
+    "event.league-race-5.start.0": "Race",
+    "event.league-race-5.start.1": "Not now",
+    "event.league-race-5.lost.text": "A red streak flashes past you and is gone up the river, and you're back on the bank, steaming.\n\n\"As I said. Nobody.\"",
+    "event.league-race-5.lost.0": "Again!",
+    "event.league-race-5.lost.1": "I give up",
+    "event.league-race-5.later.text": "Something hot lands on the bank at your feet and hisses in the mud.\n\n\"When you're ready to be humiliated again, toss this in the water. I'll find you.\"",
+    "event.league-race-5.later.0": "Take it",
+    "event.league-race-5.won.text": "For one long moment there's nothing but the river and your heartbeat. Then the dorado drifts back down the current, red fading to gold, and turns to face you.\n\n\"Beaten. By a roach.\" It sounds almost glad. \"Then the river is yours, racer.\" It sinks into the deep water of the mouth, and is gone.",
+    "event.league-race-5.won.0": "The champion of the League",
+    "event.league-roach.title": "A roach with a future",
+    "event.league-roach.start.text": "Your line goes taut, and up comes a roach. It doesn't thrash. It hangs from the hook, looks you in the eye, and clears its throat.\n\n\"Before you reach for the pan, fisherman: I'm not supper. I'm a racer. Fastest fins in the reeds, me, and the League starts any day now. Let me go, and I'll make it worth your while.\"",
+    "event.league-roach.start.0": "Let it go",
+    "event.league-roach.start.1": "Into the bucket with you",
+    "event.league-roach.deal.text": "The roach slips off the hook and turns a neat circle at your boots.\n\n\"Here's how it works. When a racer comes calling, the water fizzes, and you're in my fins: your nerve, my tail. We win together. Don't come looking for them. They'll find us.\"",
+    "event.league-roach.deal.0": "Good luck, little racer",
+    "event.league-roach.kept.text": "You reach for it, and it wriggles free with a flick of the tail, gone before your hand closes.\n\n\"Your loss, fisherman! Think it over.\"",
+    "event.league-roach.kept.0": "Hm",
     "event.mechanical-bird-again.title": "The bird is back",
     "event.mechanical-bird-again.start.text": "The mechanical bird sits on the fence again, ticking, a fresh order tucked under one brass wing.",
     "event.mechanical-bird-again.start.0": "Back for more business",
@@ -25941,6 +26906,69 @@ export const placeholderKeys = [
   "event.junk-collector.tale.text.8",
   "event.junk-collector.tale.text.9",
   "event.junk-collector.title",
+  "event.league-race-1.later.0",
+  "event.league-race-1.later.text",
+  "event.league-race-1.lost.0",
+  "event.league-race-1.lost.1",
+  "event.league-race-1.lost.text",
+  "event.league-race-1.start.0",
+  "event.league-race-1.start.1",
+  "event.league-race-1.start.text",
+  "event.league-race-1.title",
+  "event.league-race-1.won.0",
+  "event.league-race-1.won.text",
+  "event.league-race-2.later.0",
+  "event.league-race-2.later.text",
+  "event.league-race-2.lost.0",
+  "event.league-race-2.lost.1",
+  "event.league-race-2.lost.text",
+  "event.league-race-2.start.0",
+  "event.league-race-2.start.1",
+  "event.league-race-2.start.text",
+  "event.league-race-2.title",
+  "event.league-race-2.won.0",
+  "event.league-race-2.won.text",
+  "event.league-race-3.later.0",
+  "event.league-race-3.later.text",
+  "event.league-race-3.lost.0",
+  "event.league-race-3.lost.1",
+  "event.league-race-3.lost.text",
+  "event.league-race-3.start.0",
+  "event.league-race-3.start.1",
+  "event.league-race-3.start.text",
+  "event.league-race-3.title",
+  "event.league-race-3.won.0",
+  "event.league-race-3.won.text",
+  "event.league-race-4.later.0",
+  "event.league-race-4.later.text",
+  "event.league-race-4.lost.0",
+  "event.league-race-4.lost.1",
+  "event.league-race-4.lost.text",
+  "event.league-race-4.start.0",
+  "event.league-race-4.start.1",
+  "event.league-race-4.start.text",
+  "event.league-race-4.title",
+  "event.league-race-4.won.0",
+  "event.league-race-4.won.text",
+  "event.league-race-5.later.0",
+  "event.league-race-5.later.text",
+  "event.league-race-5.lost.0",
+  "event.league-race-5.lost.1",
+  "event.league-race-5.lost.text",
+  "event.league-race-5.start.0",
+  "event.league-race-5.start.1",
+  "event.league-race-5.start.text",
+  "event.league-race-5.title",
+  "event.league-race-5.won.0",
+  "event.league-race-5.won.text",
+  "event.league-roach.deal.0",
+  "event.league-roach.deal.text",
+  "event.league-roach.kept.0",
+  "event.league-roach.kept.text",
+  "event.league-roach.start.0",
+  "event.league-roach.start.1",
+  "event.league-roach.start.text",
+  "event.league-roach.title",
   "event.mechanical-bird-again.start.0",
   "event.mechanical-bird-again.start.text",
   "event.mechanical-bird-again.title",
@@ -26112,6 +27140,8 @@ export const placeholderKeys = [
   "fish.blackfish.tasteLine",
   "fish.blackscale.name",
   "fish.blackscale.tasteLine",
+  "fish.red-dorado.name",
+  "fish.red-dorado.tasteLine",
   "fish.sewer-ratfish.name",
   "fish.sewer-ratfish.tasteLine",
   "fish.strange-cod.tasteLine",
@@ -26176,6 +27206,8 @@ export const placeholderKeys = [
   "item.potion-of-breath.flavor",
   "item.potion-of-breath.name",
   "item.quillwort.flavor",
+  "item.race-starter.flavor",
+  "item.race-starter.name",
   "item.shiny-fish-scales.flavor",
   "item.shiny-pebble.flavor",
   "item.snap-elixir.flavor",

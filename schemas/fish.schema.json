@@ -69,11 +69,11 @@
       "additionalProperties": false
     },
     "speed": {
-      "description": "How fast the real fish swims (D232), for the minigames and the underwater view: `burst`, its top speed in a strike or dash, and `cruise`, its everyday swimming, each 0-5 (0 never moves, 1 barely, 5 the fastest: a salmon's leap, a tigerfish's run). An adult of the game's size, in metres a second, not body lengths; the steps and each fish's sources are in docs/sources.md.",
+      "description": "How fast the real fish swims (D232), for the minigames and the underwater view: `burst`, its top speed in a strike or dash, and `cruise`, its everyday swimming, each 0-5 (0 never moves, 1 barely, 5 the fastest: a salmon's leap, a tigerfish's run); 6 only for a legendary fish faster than any real one (14.5, the league's dorado). An adult of the game's size, in metres a second, not body lengths; the steps and each fish's sources are in docs/sources.md.",
       "type": "object",
       "properties": {
-        "burst": { "type": "integer", "minimum": 0, "maximum": 5 },
-        "cruise": { "type": "integer", "minimum": 0, "maximum": 5 }
+        "burst": { "type": "integer", "minimum": 0, "maximum": 6 },
+        "cruise": { "type": "integer", "minimum": 0, "maximum": 6 }
       },
       "required": ["burst", "cruise"],
       "additionalProperties": false

@@ -57,7 +57,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 |---|---|
 | rogue-fisher | effects |
 
-## events (39)
+## events (45)
 
 | id | what is a placeholder |
 |---|---|
@@ -80,6 +80,12 @@ their `CR-n` task in `DEV_PLAN.md`.
 | innkeeper-first | all of it |
 | innkeeper-herb | all of it |
 | junk-collector | all of it |
+| league-race-1 | all of it |
+| league-race-2 | all of it |
+| league-race-3 | all of it |
+| league-race-4 | all of it |
+| league-race-5 | all of it |
+| league-roach | all of it |
 | mechanical-bird-again | all of it |
 | mechanical-bird | all of it |
 | nightfall | all of it |
@@ -113,7 +119,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | frostfin-grayling-school | name |
 | grayling-school | name |
 
-## fish (124)
+## fish (125)
 
 | id | what is a placeholder |
 |---|---|
@@ -205,6 +211,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | pumpkinseed | stew |
 | rainbow-trout | stew |
 | red-bellied-piranha | stew |
+| red-dorado | all of it |
 | redtail-catfish | stew |
 | roach | stew |
 | rock-bass | stew |
@@ -242,7 +249,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | yellow-perch | stew |
 | zander | stew |
 
-## items (42)
+## items (43)
 
 | id | what is a placeholder |
 |---|---|
@@ -280,6 +287,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | plantain-float | all of it |
 | potion-of-breath | all of it |
 | quillwort | flavor |
+| race-starter | all of it |
 | shiny-fish-scales | flavor |
 | shiny-pebble | flavor |
 | snap-elixir | all of it |
