@@ -23,6 +23,11 @@
 // taken; the run draws everything else from it, in order (`draw`), so the same
 // seed and the same taps play the same game.
 //
+// fish-race (14.4, D234): a one-button race against a rival fish, seen from above, in a view of its
+// own. Its rules are src/engine/fish-race.js's (they read content, which tools/event-text.mjs, importing
+// this file, must not); here only its name and its roll: one seed, as fish-bombs', from which the course
+// is built. `play: fish-race … again` races the last course again: the seed kept in `lastMinigame`.
+//
 // Trap: Nothing that decides a win may draw from Math.random or the scenery stream: the gaps and
 //   fish-bombs' seed are rolled in `rollMinigame`, from the `minigames` stream, when the choice is
 //   taken; fish-bombs draws the rest from its seed, carried in the run (`BombRun.rand`).
@@ -33,7 +38,7 @@ import { diceFor } from '../dice.js';
 /** @typedef {ReturnType<import('../dice.js').diceFor>} Dice */
 
 /** The games there are, by the name a `play:` gives. */
-export const MINIGAMES = ['fish-swim', 'fish-bombs'];
+export const MINIGAMES = ['fish-swim', 'fish-bombs', 'fish-race'];
 
 /**
  * The fish that can't swim (14.1), in the play area's pixels and seconds. A
@@ -71,9 +76,10 @@ export const FISH_SWIM = {
 };
 
 /**
- * @typedef {{ game: string, species: string | null, gaps: number[], seed?: number, win: string, lose: string,
- *   moved: boolean }} Minigame  One under way (14.1): what was rolled for it (fish-swim's gaps, fish-bombs'
- *   seed), and where the event goes after.
+ * @typedef {{ game: string, species: string | null, gaps: number[], seed?: number, setup?: Record<string, any> | null,
+ *   win: string, lose: string, moved: boolean }} Minigame  One under way (14.1): what was rolled for it (fish-swim's
+ *   gaps, fish-bombs' and fish-race's seed), what the event set for it (fish-race's course and rival, D234), and
+ *   where the event goes after.
  * @typedef {{ t: number, y: number, vy: number, started: boolean, over: 'won' | 'lost' | null }} SwimRun  A run of
  *   fish-swim on the page: the time since the first kick, the fish's height and speed.
  */
@@ -86,7 +92,8 @@ export const FISH_SWIM = {
  */
 export function rollMinigame(game, dice) {
   // fish-bombs (14.3): one seed, everything else drawn from it as the run goes.
-  if (game === 'fish-bombs') return { gaps: [], seed: dice.getRandomNumber(1, 0xffffffff) };
+  // fish-race (14.4) the same: the course is built from the seed.
+  if (game === 'fish-bombs' || game === 'fish-race') return { gaps: [], seed: dice.getRandomNumber(1, 0xffffffff) };
   if (game !== 'fish-swim') return { gaps: [] };
   const s = FISH_SWIM;
   // The middle of each gap, with room above and below it.

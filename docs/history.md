@@ -1170,6 +1170,29 @@ in batches on 2026-12-02. Listed in the order they landed; the owner's questions
   player throwing back every fish once it is within 10 px of the ground beats the devil in some of thirty seeds. The
   browser check (`fish-bombs` in `tools/verify.mjs`) taps a fish once it is low, sees "19+" and then the number with
   Hit! or Missed float up, and loses the rest.
+- **14.4** The fish race, fish-race (2026-12-10, D234): the owner's prototype (`drafts/fish-race.html`, made with
+  the minigame-prototype skill, D227) ported with the minigame-port skill and the owner's answers. Its rules are
+  `src/engine/fish-race.js` (`raceStart`, `raceStep`, `raceTap`, `raceRelease`; numbers in the `@knob` object
+  `FISH_RACE`), extracted from the prototype's KNOBS and RULES and changed only in names and data sources: each
+  fish's speeds and each predator's size from content, a spot's predators its fish marked predator that grow to at
+  least 75 cm (the owner's pick). Its view is `src/scene/fish-race.js`, drawn a pixel at a time into a canvas shown
+  as one sprite (`src/scene/minigames.js`), its pictures `src/scene/race-sprites.js`; the fish come from the game's
+  own top and back views (`aboveModel`, `behindModel`, now exported from `src/scene/fish-art.js`). `play:` takes the
+  race's words and `again`, which reuses the seed kept in the new `lastMinigame` (save version 39). The page holds
+  the press until it is let go (pointer up, Space or Enter up, the window losing focus), shows the countdown big in
+  chatter's colour (`floatText`'s new `big`), and the settings have "Guided minigames" (off). The event `roach-race`
+  is a placeholder at the reedy shore. The art sheet has a playable testbed ("The fish race (fish-race)") with the
+  prototype's sliders and the setup as menus. **Measured:** the prototype's own rules, run in node beside the port,
+  played 30 races of 30 alike (six spots whose predators agree, five seeds, a fixed hold pattern), to the
+  thousandth of a pixel. In `test/fish-race.test.js`: a fish never held loses on four seeds; one braking as the
+  rival does (without its waits for predators) beats an easy rival on at least three of four; the reedy shore's
+  courses over 40 seeds draw only its five content predators and no eel; held through a predator, the fish is put
+  back 24 track points before it. Drawing a frame takes 10 to 28 ms in node (about 12,000 single pixels), and
+  starting a race about a third of a second, the rival's learning most of it. The browser checks (`the roach's dare`
+  in `tools/verify.mjs`, and the art sheet's race testbed) pass: the countdown shows big, a held press swims and
+  shows as held, let go it is released, and left alone the race is lost to the rival. `npm run check` on the
+  owner's laptop otherwise failed only the 11 checks DEV_PLAN already lists as the laptop's timing races; the art
+  sheet passed in laptop mode.
 
 ## The owner's notes on REVIEW.md (2026-12-04)
 

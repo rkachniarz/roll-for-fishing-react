@@ -9832,6 +9832,10 @@ export const content = {
             {
               "id": "fish-cant-swim",
               "weight": 1
+            },
+            {
+              "id": "roach-race",
+              "weight": 1
             }
           ]
         },
@@ -20251,6 +20255,8 @@ export const content = {
                   "kind": "play",
                   "game": "fish-swim",
                   "species": "pumpkinseed",
+                  "setup": null,
+                  "again": false,
                   "else": "sank"
                 }
               ]
@@ -22196,6 +22202,122 @@ export const content = {
       },
       "placeholder": true
     },
+    "roach-race": {
+      "id": "roach-race",
+      "title": [
+        "event.roach-race.title"
+      ],
+      "once": false,
+      "trigger": "meter",
+      "needs": [
+        {
+          "kind": "no-flag",
+          "name": "roach-race-won"
+        }
+      ],
+      "first": "start",
+      "slides": {
+        "start": {
+          "text": [
+            "event.roach-race.start.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.roach-race.start.0"
+              ],
+              "to": "won",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "play",
+                  "game": "fish-race",
+                  "species": "roach",
+                  "setup": {
+                    "kind": "run",
+                    "level": "easy"
+                  },
+                  "again": false,
+                  "else": "lost"
+                }
+              ]
+            },
+            {
+              "text": [
+                "event.roach-race.start.1"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        },
+        "won": {
+          "text": [
+            "event.roach-race.won.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.roach-race.won.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "xp",
+                  "add": 25
+                },
+                {
+                  "kind": "flag",
+                  "name": "roach-race-won",
+                  "set": true
+                }
+              ]
+            }
+          ]
+        },
+        "lost": {
+          "text": [
+            "event.roach-race.lost.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.roach-race.lost.0"
+              ],
+              "to": "won",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "play",
+                  "game": "fish-race",
+                  "species": "roach",
+                  "setup": {
+                    "kind": "run",
+                    "level": "easy"
+                  },
+                  "again": true,
+                  "else": "lost"
+                }
+              ]
+            },
+            {
+              "text": [
+                "event.roach-race.lost.1"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        }
+      },
+      "placeholder": true,
+      "again": {
+        "days": 5
+      }
+    },
     "sewer-ladder": {
       "id": "sewer-ladder",
       "title": [
@@ -23290,6 +23412,8 @@ export const content = {
                   "kind": "play",
                   "game": "fish-bombs",
                   "species": null,
+                  "setup": null,
+                  "again": false,
                   "else": "lost"
                 }
               ]
@@ -25398,6 +25522,15 @@ export const strings = {
     "event.quest-bottle.title": "A message in a bottle",
     "event.quest-bottle.start.text": "Inside the bottle is a note: \"Bring three roach to the lower river. Someone will be waiting.\"",
     "event.quest-bottle.start.0": "Keep the note",
+    "event.roach-race.title": "A roach with a dare",
+    "event.roach-race.start.text": "A roach pokes its head out of the shallows and looks you up and down, fins on its hips, as far as a fish can manage that.\n\n\"Oi, fisherman! You lot think you're so clever, with your rods and your little floats. Bet you couldn't beat me to the far reeds if you were a fish yourself.\" It winks, and the water round your boots begins to fizz.",
+    "event.roach-race.start.0": "Take the dare",
+    "event.roach-race.start.1": "Not today",
+    "event.roach-race.won.text": "You blink, and you're back on the bank, dripping and out of breath, with the taste of pondweed in your mouth. The roach bobs up beside the far reeds, gasping.\n\n\"Beaten! By a landlubber! You ought to race in the League, you ought. I'll put in a word.\"",
+    "event.roach-race.won.0": "What league?",
+    "event.roach-race.lost.text": "The roach shoots past the last reed a length ahead of you, and you're back on the bank before you can blink, dripping.\n\n\"Ha! Slowcoach! Same course again, if you've the fins for it?\"",
+    "event.roach-race.lost.0": "Race me again!",
+    "event.roach-race.lost.1": "Enough for today",
     "event.sewer-ladder.title": "The ladder",
     "event.sewer-ladder.start.text.0": "Iron rungs, slick with damp, climb to a grate under the lamp. ",
     "event.sewer-ladder.start.text.1": "The man in the hood watches you. \"Up already? Mind, you'll not get down here again till we send for you.\"",
@@ -25845,6 +25978,15 @@ export const placeholderKeys = [
   "event.quest-bottle.start.0",
   "event.quest-bottle.start.text",
   "event.quest-bottle.title",
+  "event.roach-race.lost.0",
+  "event.roach-race.lost.1",
+  "event.roach-race.lost.text",
+  "event.roach-race.start.0",
+  "event.roach-race.start.1",
+  "event.roach-race.start.text",
+  "event.roach-race.title",
+  "event.roach-race.won.0",
+  "event.roach-race.won.text",
   "event.sewer-ladder.start.0",
   "event.sewer-ladder.start.1",
   "event.sewer-ladder.start.text.0",

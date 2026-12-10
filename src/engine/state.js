@@ -24,7 +24,7 @@ import { PLAYER_FIXED, playerLook } from './people.js';
 import { rollStats } from './character.js';
 
 /** Bump with a migration below whenever the shape changes. */
-export const SAVE_VERSION = 38;
+export const SAVE_VERSION = 39;
 
 /**
  * One stream per consumer (D4): drawing more from one never shifts another.
@@ -145,6 +145,8 @@ export const STREAMS = ['cast-timing', 'fishing', 'line', 'effects', 'weather', 
  *   away, out of the pool, waiting for the click that lands it.
  * @property {import('./minigames.js').Minigame | null} minigame  A minigame an event started (14.1), under way: the
  *   event waits on its slide until it's over.
+ * @property {{ game: string, seed: number } | null} lastMinigame  The last seeded minigame played, for
+ *   `play: … again` (D234): the same course raced again.
  * @property {{ day: number, fedUntil: number }} tank  The aquarium (D152): the game day its predators were last
  *   checked on, and the game minute a feeding lasts until.
  * @property {number} water  The water's temperature on the weather's scale (D149), following the air's.
@@ -247,6 +249,7 @@ export function newGame({ seed, character, month }) {
     dive: null,
     jump: null,
     minigame: null,
+    lastMinigame: null,
     tasted: {},
     lineDepth: null,
     water: weather.temperature,
@@ -315,6 +318,8 @@ const easier = (fish) => (typeof fish?.difficulty === 'number' ? { ...fish, diff
  * @type {Record<number, (save: any) => any>}
  */
 const MIGRATIONS = {
+  // 38 -> 39 (14.4, D234): the last seeded minigame, for a race on the same course again; none yet.
+  38: (save) => ({ ...save, lastMinigame: null }),
   // 37 -> 38 (16.12, D218, D225): Jump In lands the fish that got away with a click under the water; none under way.
   37: (save) => ({ ...save, jump: null }),
   // 36 -> 37 (16.7, D214, D222): Fence and Polish work on white items. The two finds waiting for a choice keep

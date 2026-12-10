@@ -16,8 +16,9 @@ listed under the creative task that will replace it, so nothing is forgotten; a 
 new one.
 
 **Where things stand:** Phases 1 to 7, 10, 12 and 13 are done, with the testers' fixes (T.1–T.4). Phase 14, minigames
-from events, has its first three tasks done: fish-swim, the helped fish coming back, and the water devil with
-fish-bombs (14.1–14.3, D206–D209). Phase 15, the green sun and the blood moon, is in (D211, D212). Phase 16,
+from events, has its first four tasks done: fish-swim, the helped fish coming back, the water devil with fish-bombs,
+and the fish race with the roach's dare (14.1–14.4, D206–D209, D234); the racing league (14.5) waits on the owner's
+answers. Phase 15, the green sun and the blood moon, is in (D211, D212). Phase 16,
 starting stats and the three classes, is done (D213–D226) and measured: the Rogue levels as fast as the Fighter and
 the Wizard slowest, a question for the owner in REVIEW.md. The game plays as a demo with fewer spots, tracked in
 [docs/locations.md](docs/locations.md), and a dwarf at the inn shows the way to the river mouth (8.26, D228); the
@@ -167,7 +168,17 @@ Claude ports the page with the `minigame-port` project skill, which lists every 
 Done: 14.1, the fish that can't swim, `play:` and `catch:` (D206); 14.2, the helped fish comes back, `pool:`,
 `trigger: catch` and `release:` (D207); 14.3, the water devil, `play: fish-bombs` drawn over the spot, and
 `lose: 1d6 fish` (D209), with its testbed on the art sheet. The numbers are the `@knob` object `FISH_BOMBS` in
-`src/engine/minigames.js`; the event and the item are placeholders (CR-10, CR-21).
+`src/engine/minigames.js`; the event and the item are placeholders (CR-10, CR-21). 14.4, the fish race, the
+owner's prototype ported (D234), its rules in `src/engine/fish-race.js` and its view in `src/scene/fish-race.js`,
+with its testbed on the art sheet; its numbers are the `@knob` object `FISH_RACE`.
+
+- [x] **14.4 The fish race** (D234): `play: fish-race` from the owner's prototype, held input, the course from one
+  seed, the fish's speeds and a spot's predators from content, the race's words in `play:` and `again` for the same
+  course, the "Guided minigames" option, the porthole; the roach's dare at the reedy shore (`roach-race`).
+- [ ] **14.5 The racing league**, a questline after the roach's dare (the owner, 2026-12-10): beating the roach sets
+  `roach-race-won` and the roach speaks of "the League"; nothing reads the flag yet. Questions for the owner before
+  it starts: who runs the league and where, how many races and against whom (harder levels, other fish, ghosts,
+  loops and laps, other spots), what a win gives, and whether a lost league race can be retried.
 
 
 ## Phase 15: The green sun and the blood moon in the game
@@ -293,8 +304,8 @@ Not scheduled, and with less behind them than the above.
 Loose ends, limits and things never seen working, found along the way (D182). Not tasks yet; each wants a word from
 the owner or a place in a phase.
 
-- **Fish speeds (11.16, D232):** nothing reads `speed` yet; the minigames and the underwater view still move fish
-  by `swim` (D147), Claude's pixel numbers. Whether `swim.cruise` should come from `speed.cruise` is open.
+- **Fish speeds (11.16, D232):** only the fish race reads `speed` (14.4, D234); the other minigames and the
+  underwater view still move fish by `swim` (D147), Claude's pixel numbers. Whether `swim.cruise` should come from `speed.cruise` is open.
 - **Minigames (14.1):** a fish-swim run won has been played only in node (`test/minigames.test.js`); the browser
   check loses one on purpose. **fish-bombs (14.3)** has been seen only in headless Chromium (`tools/verify.mjs`):
   never in a real browser or on a real phone, so how it feels, whether the fish are big enough to tap, whether the
@@ -307,6 +318,13 @@ the owner or a place in a phase.
   pool may eat it (D203) before it is ever caught. An event's `catch:` roll counts the player's one-attempt buffs
   (Battle Focus and the like, through `valuesFor`) without spending them, so the next cast has them too (the code
   review of 2026-12-06, not changed).
+- **The fish race (14.4, D234)** has been seen only in headless Chromium (`tools/verify.mjs`: "the roach's dare",
+  which holds a press, lets go and loses, and the art sheet's testbed), never on a real phone, so how the held press,
+  the porthole and the countdown's big words feel there is unknown. A race won has been played only in node. Building a course and the rival's learning take about a third of a second in
+  node when the race starts (the prototype said a tenth): on a slow phone the first frame may stall. The canvas is
+  drawn whole every frame (about 12,000 pixels, as the prototype's page did); how a slow phone keeps up is unknown.
+  The camera and the coloured bubbles' colour are kept in the module, not the run: two races at once (the art
+  sheet's testbed and the game) would share them.
 - **The dive's grey die (D208)** is checked by counting the grey die's colours anywhere in the screenshot, not on the
   die itself; the player's die greying (a strike lost) has only been seen in node, as `diveRollWon`'s tests.
 - **Never seen in a browser:** a fight manoeuvre's splash and its text over the bobber (no check reaches one, and
@@ -490,6 +508,14 @@ placeholder, it's added here.
   (gold on a fish, faint where a tap missed), the wall splash, the air burst and the explosion (rings of pixels and a
   dithered disc); the shake (one or two whole pixels); the hint "Tap a fish to throw it back" and the floating words
   ("19+", "17 Hit!", "17 Missed", "Armed!") in `src/strings.js`.
+  *From 14.4, fish-race (`src/scene/fish-race.js`, `src/scene/race-sprites.js`):* the lakebed seen from above per spot
+  (`LOOKS`, mixes of the game's underwater palettes, until a top-down painting per spot); the rocks, logs, roots,
+  stumps and mussels drawn by code in the swamp's bark and the tank's stone colours; the bubble vent and the eel's
+  burrow; the junk the game has no icon for (iron dagger, dwarven stein, candle stump, rusted saucepan, small wheel,
+  old skull, rusted chain, fish skeleton, broken lute, dice cup), drawn for the race in the icons' manner, which
+  would become icons of the game's junk table too; the plants at half and a quarter size; the bones where a predator
+  hunts; the map, the progress bar, the hold button and the porthole's rim; the race's floating words and the hint
+  "Tap to start, then hold to swim fast" (`minigame.fish-race.*`, `PLACEHOLDER_UI`).
 
 - [ ] **CR-22** Jump In's target indicators (16.12, D218). The owner's reference: four red pieces, each a trapezoid
   glowing red at its inner edge and fading to black, one for each side (top, bottom, left, right), as Half-Life's
@@ -512,7 +538,9 @@ placeholder, it's added here.
   `guild-man-back`, `guild-offer`, `guild-rats`, `sewer-ladder`), the night's line kept out of the sewers (`nightfall`), the Sewer ratfish (name, taste line, numbers), the Guild token (name, flavour), and the
   sewers' names (`the City's sewers`, `the outflow`).* *From 14.3: the water devil's event (`water-devil`), all of
   it, his first words and his return's, the win (he tastes his own medicine) and the loss, and the Arcana of Fish
-  Explosions' flavour.* *From 14.1 and 14.2: the fish that can't swim's events (`fish-cant-swim` and `swimmer-caught`), all their text, the pumpkinseed's words and the helped fish's later plea; and the hint "Tap to swim" (`minigame.fish-swim.hint` in `src/strings.js`, `PLACEHOLDER_UI`).*
+  Explosions' flavour.* *From 14.4: the roach's dare (`roach-race`), all of it; and the race's other two event
+  ideas from the prototype, not written: a frightened fish asking to be led home past the pike, and a spawning run
+  to beat a rival to the gravel.* *From 14.1 and 14.2: the fish that can't swim's events (`fish-cant-swim` and `swimmer-caught`), all their text, the pumpkinseed's words and the helped fish's later plea; and the hint "Tap to swim" (`minigame.fish-swim.hint` in `src/strings.js`, `PLACEHOLDER_UI`).*
 - [ ] **CR-12** Names: the spots (placeholder names since D101), the "Greedy" and "Bent" marks on fish (D106), and the
   perks' names and texts (all Claude's). *From 16.5 and 16.7: Fence's, Polish's and Gut's descriptions, and the
   log's and dialog's words for two finds, Polish and the white item's XP (`log.found-choice`, `log.gutted-choice`,

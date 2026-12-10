@@ -207,6 +207,10 @@
         {
           "id": "fish-cant-swim",
           "weight": 1
+        },
+        {
+          "id": "roach-race",
+          "weight": 1
         }
       ]
     },

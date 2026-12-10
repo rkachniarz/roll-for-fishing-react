@@ -263,6 +263,22 @@ and a reload mid-game counts as a loss. One `play:`, `roll:` or `catch:` per cho
   first. Three hearts each: a fish landing costs one of the player's, a fish thrown back that hits costs one of his.
   Skill and dice both: one seed is rolled when the choice is taken, and the whole game is drawn from it. Takes no
   fish id.
+- **`fish-race [fish id] [race words]`** (14.4, D234): a race against a rival fish, seen from above in a view of its
+  own, the course built from one seed rolled when the choice is taken. The player holds a press (or Space) to swim
+  fast and lets go to slow down and turn tighter; rocks, weed and junk stun, a predator lunging across the course
+  puts the fish back. The fish named is the player's (a roach if none). At the spot the event is at: its look, its
+  predators and eels; the weather and the player's "Guided minigames" option come from the game. Any of these words
+  may follow the fish, in any order:
+  - `loop` or `run`: round a loop, or from A to B (neither: the seed's choice);
+  - `easy`, `medium`, `hard` or `very-hard`: the rival's level (medium if none);
+  - `<n> laps`: a loop's laps (2 if none); `extra-long`: about twice the usual length;
+  - `ghost`: the rival drawn pale and see-through; `rival <fish id>`: the rival's species (the player's if none);
+  - `again`: the same course as the last race, for a retry; with no race before it, a new course.
+
+  ```
+  - Race me again! -> won
+    play: fish-race roach run easy again else lost
+  ```
 
 Another minigame is code work (`src/engine/minigames.js` and `src/scene/minigames.js`).
 

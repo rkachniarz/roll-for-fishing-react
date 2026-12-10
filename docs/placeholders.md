@@ -57,7 +57,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 |---|---|
 | rogue-fisher | effects |
 
-## events (38)
+## events (39)
 
 | id | what is a placeholder |
 |---|---|
@@ -88,6 +88,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | quest-bottle-reward | all of it |
 | quest-bottle-river | all of it |
 | quest-bottle | all of it |
+| roach-race | all of it |
 | sewer-ladder | all of it |
 | swamp-ghost | all of it |
 | swimmer-caught | all of it |

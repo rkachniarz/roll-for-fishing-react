@@ -603,7 +603,10 @@ export function choose(state, index) {
       if (!out.caught) to = effect.else;
     } else if (effect.kind === 'play') {
       // A minigame (14.1, D206): what it needs rolled now, from its own stream; the event waits on the result.
-      game = { game: effect.game, species: effect.species, ...rollMinigame(effect.game, dice.minigames), win: to, lose: effect.else, moved: false };
+      // `again` (D234) plays the last one of the game again: its seed, nothing rolled.
+      const last = next.lastMinigame;
+      const rolled = effect.again && last?.game === effect.game ? { gaps: [], seed: last.seed } : rollMinigame(effect.game, dice.minigames);
+      game = { game: effect.game, species: effect.species, ...rolled, setup: effect.setup ?? null, win: to, lose: effect.else, moved: false };
     } else events.push(...applyEffect(next, effect, dice));
   }
   next.streams = commit();
@@ -655,6 +658,8 @@ export function finishMinigame(state, won) {
   const next = structuredClone(state);
   const game = /** @type {import('./minigames.js').Minigame} */ (next.minigame);
   next.minigame = null;
+  // Kept for `play: … again` (D234): the same course raced again.
+  if (game.seed !== undefined) next.lastMinigame = { game: game.game, seed: game.seed };
   /** @type {GameEvent[]} */
   const events = [{ type: 'minigame-ended', game: game.game, won }];
   events.push(...goOn(next, /** @type {{ id: string }} */ (next.event).id, won ? game.win : game.lose, game.moved));

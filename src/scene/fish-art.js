@@ -805,7 +805,7 @@ function bodyOf(s, k) {
  * @param {number} step  Body pixels between points.
  * @param {(x: number, z: number, layer: number, colour: string) => void} emit
  */
-function aboveModel(s, k, step, emit) {
+export function aboveModel(s, k, step, emit) {
   const { c, Lb, phase, bend, w, named, turn, TL, S, pectoralSpread } = bodyOf(s, k);
   const darker = mix(c.back, '#000000', 0.35);
   const centre = mix(c.back, c.upper, 0.35);
@@ -931,7 +931,7 @@ export function aboveGrid(s, k, dir) {
  * @param {number} step
  * @param {(x: number, z: number, h: number, colour: string) => void} emit
  */
-function behindModel(s, k, step, emit) {
+export function behindModel(s, k, step, emit) {
   const { c, Lb, phase, bend, w, top, bottom, named, turn, TL, S, pectoralSpread } = bodyOf(s, k);
   const rim = mix(c.back, '#000000', 0.22);
   const darker = /** @type {Record<string, string>} */ ({ [c.belly]: c.lower, [c.lower]: c.flank, [c.flank]: c.upper, [c.upper]: c.back, [c.back]: rim });

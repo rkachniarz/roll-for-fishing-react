@@ -2419,6 +2419,47 @@ await check('minigames: the water devil, fish-bombs over the spot: a fish thrown
   report('fish-bombs: Curse him closes it', !(await page.isVisible('#event')));
 });
 
+await check('minigames: the roach\'s dare, fish-race in a view of its own: a countdown, a held press, and lost (14.4)', PHONE, '?dev&seed=1', async (page, tap) => {
+  await openBench(page);
+  await page.selectOption('#dev-event', 'roach-race');
+  await page.click('#devBench >> text=Start');
+  await page.waitForSelector('#event[open]', { timeout: 2000 });
+  await page.waitForTimeout(450);
+  await page.click('#eventChoices button:has-text("Take the dare")');
+  await page.waitForSelector('body[data-minigame="waiting"]', { timeout: 5000 });
+  if (await page.isVisible('#pane')) await page.click('#paneClose');
+  report(
+    'fish-race: the event gives way to the race, waiting for a press, the hint showing',
+    !(await page.isVisible('#event')) && (await page.getAttribute('body', 'data-place')) === 'minigame' && (await page.isVisible('#minigameHint')),
+  );
+  await tap();
+  await page.waitForSelector('body[data-minigame="countdown"]', { timeout: 2000 });
+  const count = await page.waitForFunction(() => [...document.querySelectorAll('.floater.big')].map((f) => f.textContent).find((w) => /^[123]$/.test(w ?? '')), null, { timeout: 2000 }).then((h) => h.jsonValue()).catch(() => null);
+  report('fish-race: the first press starts the countdown, big, and the hint goes', Boolean(count) && !(await page.isVisible('#minigameHint')), String(count));
+  await page.screenshot({ path: 'dist/verify/fish-race-countdown.png' });
+  await page.waitForSelector('body[data-minigame="playing"]', { timeout: 6000 });
+  // Held down: the fish swims on, the press shown as held.
+  const box = await page.locator('#scene').boundingBox();
+  if (!box) throw new Error('no scene');
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 3);
+  await page.mouse.down();
+  await page.waitForTimeout(2000);
+  const held = JSON.parse((await page.getAttribute('body', 'data-race')) ?? '{}');
+  report('fish-race: held, the fish swims fast along the course', held.held === true && held.me > 0, JSON.stringify(held));
+  await page.screenshot({ path: 'dist/verify/fish-race-held.png' });
+  await page.mouse.up();
+  await page.waitForTimeout(200);
+  report('fish-race: let go, the press is released', JSON.parse((await page.getAttribute('body', 'data-race')) ?? '{}').held === false);
+  // Left alone the fish drifts, and the rival gets there first.
+  await page.waitForSelector('body[data-minigame="lost"]', { timeout: 120000 });
+  await page.waitForSelector('#event[open]', { timeout: 3000 });
+  report('fish-race: lost, the event goes on to its slide for a loss, offering the same course again', ((await page.textContent('#eventText')) ?? '').includes('Slowcoach') && (await page.isVisible('#eventChoices button:has-text("Race me again!")')));
+  report('fish-race: and the scene is the water again', (await page.getAttribute('body', 'data-place')) === 'water' && !(await page.getAttribute('body', 'data-race')));
+  await page.waitForTimeout(450);
+  await page.click('#eventChoices button:has-text("Enough for today")');
+  report('fish-race: Enough for today closes it', !(await page.isVisible('#event')));
+});
+
 // The scene's modules, taken one by one in the page (the code review's batch B):
 // what a painting or a view paints is freed when it goes, every frame of it;
 // swimming fish sit on whole pixels, and change their look when told to.
@@ -2590,6 +2631,33 @@ await check('art sheet: the water devil testbed plays (14.3)', DESKTOP, null, as
   report('art sheet: a tap starts it, and it plays', played, (await status()) ?? '');
   report('art sheet: its sliders are there', (await page.locator(`${section} input[type="range"]`).count()) > 10);
   await page.locator(section).screenshot({ path: 'dist/verify/art-fish-bombs.png' });
+});
+
+// The fish race's testbed (14.4): it starts on its button, a press starts the countdown, held it races.
+await check('art sheet: the fish race testbed plays (14.4)', DESKTOP, null, async (page) => {
+  await page.goto(BASE + 'art.html');
+  await page.waitForSelector('body[data-ready="true"]', { timeout: 20000 });
+  await page.click('summary:has-text("The fish race")');
+  const section = 'details[data-section="the-fish-race-fish-race"]';
+  await page.click(`${section} button:has-text("Start the testbed")`);
+  await page.waitForSelector(`${section} canvas`, { timeout: 20000 });
+  const status = () => page.textContent(`${section} figcaption`);
+  report('art sheet: the race testbed waits for a press', ((await status()) ?? '').includes('Press to start'), (await status()) ?? '');
+  await page.locator(`${section} canvas`).scrollIntoViewIfNeeded();
+  const box = await page.locator(`${section} canvas`).boundingBox();
+  if (!box) throw new Error('no canvas');
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.up();
+  await page.mouse.down();
+  // Raced on, held down: the clock past a second after the countdown, waited for rather than slept on.
+  const raced = await page
+    .waitForFunction((sel) => Number(/^([\d.]+) s, /.exec(document.querySelector(sel)?.textContent ?? '')?.[1] ?? 0) >= 1, `${section} figcaption`, { timeout: 20000 })
+    .then(() => true, () => false);
+  await page.mouse.up();
+  report('art sheet: a press starts the countdown, then it races', raced, (await status()) ?? '');
+  report('art sheet: the race\'s menus and sliders are there', (await page.locator(`${section} select`).count()) >= 10 && (await page.locator(`${section} input[type="range"]`).count()) > 20);
+  await page.locator(section).screenshot({ path: 'dist/verify/art-fish-race.png' });
 });
 
 // The owner reads the art sheet on a phone too, away from the computer.

@@ -84,6 +84,7 @@ import { setupDrag } from './ui/drag.js';
 import { showError } from './ui/errors.js';
 import { arrive, choose, finishMinigame, leaveDemo, openSlide } from './engine/events.js';
 import { bombStart, bombStep, bombTap, swimKick, swimStart, swimStep } from './engine/minigames.js';
+import { raceCourse, raceRelease, raceStart, raceStep, raceTap } from './engine/fish-race.js';
 import { hotspotAt, hotspotsHere, insideHere, tapHotspot, tappable } from './engine/hotspots.js';
 import { hasPerk, owedLevels, settlePerks, takePerk } from './engine/perks.js';
 import { eventWords, sayEventText } from './ui/event-words.js';
@@ -777,6 +778,13 @@ canvas.addEventListener('pointerdown', (e) => {
   if (!state?.minigame && closedByTap()) return;
   act(e.timeStamp, scene.toScene(e.clientX, e.clientY));
 });
+
+// fish-race is held (14.4, D234): letting go of the press, the tap or Space, slows the fish.
+for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) canvas.addEventListener(type, releaseMinigame);
+window.addEventListener('keyup', (e) => {
+  if (e.key === ' ' || e.key === 'Enter') releaseMinigame();
+});
+window.addEventListener('blur', releaseMinigame);
 
 window.addEventListener('keydown', (e) => {
   if (document.querySelector('dialog[open]')) return;
@@ -2248,6 +2256,10 @@ let swimRun = null;
 let bombRun = null;
 /** The last of its effects the page has shown the floating words for. */
 let bombSeen = 0;
+/** fish-race's run (14.4), the same way, and the last of its effects shown. */
+/** @type {import('./engine/fish-race.js').RaceRun | null} */
+let raceRun = null;
+let raceSeen = 0;
 /** The last frame's time (performance.now()), for the time gone by. */
 let swimAt = 0;
 /** When the end of a run stops showing and the event goes on: 0 until it's over. */
@@ -2272,7 +2284,34 @@ function kickMinigame(point) {
     if (point || !bombRun.started) bombRun = bombTap(bombRun, point ?? { x: -999, y: -999 });
     return;
   }
+  // fish-race (14.4): the first press starts the countdown; then held is swimming fast, until let go.
+  if (game.game === 'fish-race') {
+    raceRun ??= raceStart(game.seed ?? 1, scene.edges(), raceSetup(game));
+    raceRun = raceTap(raceRun, point);
+    return;
+  }
   swimRun = swimKick(swimRun ?? swimStart());
+}
+
+/** A press let go: in fish-race (14.4) the fish slows. Nothing in the other games. */
+function releaseMinigame() {
+  if (raceRun && state?.minigame?.game === 'fish-race') raceRun = raceRelease(raceRun);
+}
+
+/**
+ * What the game sets for a race (14.4, D234): the event's own (`play:`'s words), the spot, the fish, the weather
+ * now and the player's "Guided minigames" option.
+ * @param {import('./engine/minigames.js').Minigame} game
+ */
+function raceSetup(game) {
+  if (!state) return {};
+  return {
+    spot: state.spot,
+    fish: game.species ?? 'roach',
+    ...(game.setup ?? {}),
+    guide: Boolean(settings.guided),
+    weather: { wind: state.weather.wind, windFrom: windFrom(state.wind), windKind: windKind(state.wind), water: state.water },
+  };
 }
 
 /**
@@ -2285,6 +2324,10 @@ function updateMinigame(now) {
   if (!game) return;
   if (game.game === 'fish-bombs') {
     updateBombs(now, game);
+    return;
+  }
+  if (game.game === 'fish-race') {
+    updateRace(now, game);
     return;
   }
   swimRun ??= swimStart();
@@ -2341,6 +2384,77 @@ function updateBombs(now, game) {
 }
 
 /**
+ * fish-race, each frame (14.4): as fish-bombs, its words shown as they happen, the view drawn whole.
+ * @param {number} now
+ * @param {import('./engine/minigames.js').Minigame} game
+ */
+function updateRace(now, game) {
+  raceRun ??= raceStart(game.seed ?? 1, scene.edges(), raceSetup(game));
+  let left = swimAt ? Math.min(0.1, (now - swimAt) / 1000) : 0;
+  swimAt = now;
+  const edges = scene.edges();
+  while (left > 0 && !raceRun.over) {
+    raceRun = raceStep(raceRun, Math.min(left, SWIM_STEP), edges);
+    left -= SWIM_STEP;
+  }
+  scene.drawRace(raceRun);
+  for (const e of raceRun.fx) {
+    if (e.id <= raceSeen) continue;
+    raceSeen = e.id;
+    showRaceFx(e);
+  }
+  const hint = $('minigameHint');
+  hint.hidden = raceRun.started;
+  hint.textContent = t(`minigame.${game.game}.hint`);
+  // How it's going, for tools/verify.mjs: waiting, the countdown, racing, then won or lost; and how far along.
+  document.body.dataset.minigame = raceRun.over ?? (raceRun.racing ? 'playing' : raceRun.started ? 'countdown' : 'waiting');
+  const course = raceCourse(raceRun);
+  const total = course.loop ? raceRun.laps * course.length : course.finish * course.pt;
+  document.body.dataset.race = JSON.stringify({ me: Math.round((raceRun.me.prog / total) * 100), rival: Math.round((raceRun.rival.prog / total) * 100), held: raceRun.held });
+  if (!raceRun.over) return;
+  if (!minigameDoneAt) minigameDoneAt = now + MINIGAME_HOLD_MS;
+  else if (now >= minigameDoneAt) endMinigame(raceRun.over === 'won');
+}
+
+/**
+ * What a moment of the race says over the scene, as floating words (the prototype's `speak`): the countdown big, in
+ * chatter's style; a lap, a bump, a vent, being eaten. Only looks: the run has decided all of it.
+ * @param {{ kind: string, x: number, y: number, n?: number, lap?: number, last?: boolean, thing?: string, fish?: string }} e
+ */
+function showRaceFx(e) {
+  const scale = scene.pixelScale();
+  const R = 'minigame.fish-race.';
+  // The prototype stands its words' foot at (x, y): the floater lifts its own by 24 scene pixels.
+  const at = scene.toClient({ x: e.x, y: e.y + 24 });
+  if (e.kind === 'count' || e.kind === 'go') {
+    floatText({ text: e.kind === 'go' ? t(R + 'go') : t(R + 'count', { n: e.n ?? 0 }), tone: 'chatter', at: scene.toClient(e), scale, big: true });
+    return;
+  }
+  let text = '';
+  let tone = /** @type {'fast' | 'bad' | 'early'} */ ('fast');
+  if (e.kind === 'lap') text = e.last ? t(R + 'lastLap') : t(R + 'lap', { n: (e.lap ?? 0) + 1 });
+  else if (e.kind === 'vent') text = t(R + 'vent');
+  else if (e.kind === 'bonk') {
+    text = t(e.thing === 'eel' ? R + 'bite' : R + 'bonk', { thing: raceThing(e.thing ?? '') });
+    tone = 'bad';
+  } else if (e.kind === 'eaten') {
+    text = t(R + 'eaten', { fish: withArticle(t(`fish.${e.fish}.name`)) });
+    tone = 'early';
+  }
+  if (e.kind === 'bonk' || e.kind === 'eaten') audio.play('splash');
+  if (text) floatText({ text, tone, at, scale });
+}
+
+/** What the fish bumped into, in words: an obstacle's or the bank's, or the eel's. @param {string} thing */
+function raceThing(thing) {
+  if (thing === 'eel') return withArticle(t('fish.mainland-eel.name'));
+  return t(`minigame.fish-race.thing.${thing}`);
+}
+
+/** A fish's name with "A" or "An" before it, for the race's words. @param {string} name */
+const withArticle = (name) => `${/^[aeiou]/i.test(name) ? 'An' : 'A'} ${name}`;
+
+/**
  * What a moment of fish-bombs says over the scene: a toss-back roll, a red
  * fish armed, a bang. Only looks: the run has decided all of it (D4).
  * @param {import('./engine/minigames.js').BombFx} e
@@ -2392,6 +2506,8 @@ function resetMinigamePage() {
   swimRun = null;
   bombRun = null;
   bombSeen = 0;
+  raceRun = null;
+  raceSeen = 0;
   swimAt = 0;
   minigameDoneAt = 0;
   minigameRun++;
@@ -2399,6 +2515,7 @@ function resetMinigamePage() {
   delete document.body.dataset.hearts;
   delete document.body.dataset.bombFish;
   delete document.body.dataset.minigame;
+  delete document.body.dataset.race;
   $('minigameHint').hidden = true;
 }
 

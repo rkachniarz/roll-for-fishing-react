@@ -538,8 +538,8 @@ export function menuPane({ onMainMenu, onSettings, onDev, onExport }) {
 }
 
 /**
- * Settings (D81): the theme, the background (D144), the font (D132), whether the dice are shown (D99), the sound's
- * volume (9.2).
+ * Settings (D81): the theme, the background (D144), the font (D132), whether the dice are shown (D99), whether
+ * minigames are guided (D234), the sound's volume (9.2).
  * @param {import('../settings.js').Settings} settings
  * @param {(change: Partial<import('../settings.js').Settings>) => void} onChange  Only what changed.
  * @param {boolean} diceShown  The box's tick: the setting, or what the device's "reduce motion" chose.
@@ -610,6 +610,19 @@ export function settingsPane(settings, onChange, diceShown) {
           onchange: (/** @type {Event} */ e) => onChange({ dice: /** @type {HTMLInputElement} */ (e.target).checked }),
         }),
         el('span', { textContent: t('settings.showDice') }),
+      ]),
+    ]),
+    // Guided minigames (D234): the fish race's bubbles coloured as a racing line's, off unless turned on.
+    el('h3', { textContent: t('settings.minigames') }),
+    el('div', { className: 'choices' }, [
+      el('label', {}, [
+        el('input', {
+          type: 'checkbox',
+          id: 'guided-minigames',
+          checked: Boolean(settings.guided),
+          onchange: (/** @type {Event} */ e) => onChange({ guided: /** @type {HTMLInputElement} */ (e.target).checked }),
+        }),
+        el('span', { textContent: t('settings.guided') }),
       ]),
     ]),
     el('h3', { textContent: t('settings.sound') }),

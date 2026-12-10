@@ -71,8 +71,8 @@ y
   assert.deepEqual(errors, []);
   assert.ok(event);
   assert.deepEqual(event.slides.a.choices.map((c) => c.effects), [
-    [{ kind: 'play', game: 'fish-swim', species: 'pumpkinseed', else: 'c' }],
-    [{ kind: 'play', game: 'fish-swim', species: null, else: 'c' }],
+    [{ kind: 'play', game: 'fish-swim', species: 'pumpkinseed', setup: null, again: false, else: 'c' }],
+    [{ kind: 'play', game: 'fish-swim', species: null, setup: null, again: false, else: 'c' }],
     [{ kind: 'catch', species: 'perch', else: 'c' }],
   ]);
   const bad = (/** @type {string} */ lines) => parseEvent(`---\nid: x\ntitle: x\n---\n\n## a\nx\n\n- x -> end\n  ${lines}\n`).errors.join(' ');

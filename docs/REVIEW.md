@@ -27,6 +27,25 @@ Items with no note are left alone.
 
 Newest first.
 
+## The fish race: Claude's calls (14.4, D234)
+
+Try it in the game (the reedy shore's roach, or `?dev` and the bench's event list: `roach-race`) and on the art sheet
+(`art.html`, "The fish race (fish-race)"), where the sliders and menus change it as you play.
+
+- **"Guided minigames" starts off**, as the prototype's spec said, under its own heading "Minigames" in the settings.
+  On at first for a new player instead?
+- **The roach's dare** (`content/events/roach-race.md`), all of it: the roach's taunt, the fizzing water that makes
+  the player a fish, "Take the dare" and "Not today", the win ("You ought to race in the League"), the loss
+  ("Slowcoach!") and its "Race me again!". The reward is 25 xp, as the fish that can't swim's, without its Luck.
+- **The hint over the race:** "Tap to start, then hold to swim fast" (`minigame.fish-race.hint`). The prototype had
+  none in the scene ("Tap the water to start" was its status line).
+- **The predators' cutoff, 75 cm** (`predatorLeast`): the reedy shore races five predators (pike, largemouth bass,
+  pickerel, Cassalan pike, muskellunge), the still water four, the lower river four (ide, asp, zander, golden
+  dorado). The prototype's lists were three each.
+- **A retry is the same course every time** (`again`), the rival as easy as before; nothing changes between tries.
+- **The race's words** keep the prototype's: "Thunk! Iron dagger", "Gulp! A Northern pike" (the game's fish names,
+  with "A" or "An" put before them), "Whoosh!", "Lap 2", "Last lap!", the countdown "3, 2, 1, Swim!".
+
 ## Fish speeds: Claude's calls (11.16, D232)
 
 - **Every fish's burst and cruise, 1-5,** mostly Claude's judgement since few real numbers were found

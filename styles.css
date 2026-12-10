@@ -1465,6 +1465,16 @@ body.is-dragging {
   color: #7fd3e3;
 }
 
+/* The fish race's words in chatter's colour (D234), and its countdown, big, with a thicker outline. */
+.floater.chatter {
+  color: #f3ead2;
+}
+
+.floater.big {
+  font-weight: 700;
+  text-shadow: 2px 2px 0 #000, -2px 2px 0 #000, 2px -2px 0 #000, -2px -2px 0 #000, 0 2px 0 #000, 0 -2px 0 #000, 2px 0 0 #000, -2px 0 0 #000;
+}
+
 /* ---------- The title screen (D80) ---------- */
 
 /* Where the log is (`--title-*`, set by fit in src/main.js): on a phone one

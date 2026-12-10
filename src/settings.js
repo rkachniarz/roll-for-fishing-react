@@ -1,8 +1,8 @@
 // @ts-check
 // Settings: kept per device, apart from the save slots, since they belong to
 // the player at this screen rather than to a game (D81): the theme (dark, or
-// light), the background (D144: plain, or the theme's pattern), the font (D132: clear or pixel), whether the fight's dice are shown (D99), and how loud
-// the sound is (9.2, 9.3).
+// light), the background (D144: plain, or the theme's pattern), the font (D132: clear or pixel), whether the fight's dice are shown (D99), how loud
+// the sound is (9.2, 9.3), and whether minigames are guided (D234: the fish race's coloured bubbles).
 //
 // The theme, the background and the font are also read by a line in index.html's <head>,
 // before the page draws, so a light page doesn't flash dark first. That line
@@ -14,8 +14,9 @@ const KEY = 'roll-for-fishing:settings';
  * `dice` is left out until the player sets it: the dice then follow the
  * device's "reduce motion" (`showDice`). `sound` is 0 (none) to 100. `font` is
  * Alegreya Sans (`clear`) or Pixelify Sans (`pixel`), D132. `background` is the
- * page's plain colour or its theme's pattern (D144).
- * @typedef {{ theme: 'dark' | 'light', background: 'plain' | 'pattern', font: 'clear' | 'pixel', dice?: boolean, sound: number }} Settings
+ * page's plain colour or its theme's pattern (D144). `guided` (D234), off until the player turns it on: minigames
+ * show the player how to play them better (the fish race's bubbles coloured green, orange or red).
+ * @typedef {{ theme: 'dark' | 'light', background: 'plain' | 'pattern', font: 'clear' | 'pixel', dice?: boolean, sound: number, guided?: boolean }} Settings
  */
 
 /** @type {Settings} */

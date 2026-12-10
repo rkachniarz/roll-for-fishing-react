@@ -13,7 +13,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 
 **Files:** `content/rules/new-game.json`, `schemas/common.schema.json`, `schemas/game-values.schema.json`, `schemas/new-game.schema.json`, `src/dice.js`, `src/engine/schedule.js`, `src/engine/state.js`, `src/engine/values.js`, `src/rng.js`, `src/save.js`, `src/settings.js`.
 
-**Tests:** `test/abilities.test.js`, `test/audio.test.js`, `test/buffbar.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/clouds.test.js`, `test/content.test.js`, `test/demo.test.js`, `test/dice.test.js`, `test/effects.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/main-quest.test.js`, `test/minigame-skill.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/omens.test.js`, `test/people.test.js`, `test/perks.test.js`, `test/rng.test.js`, `test/sky.test.js`, `test/swamp-ways.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
+**Tests:** `test/abilities.test.js`, `test/audio.test.js`, `test/buffbar.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/clouds.test.js`, `test/content.test.js`, `test/demo.test.js`, `test/dice.test.js`, `test/effects.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/fish-race.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/main-quest.test.js`, `test/minigame-skill.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/omens.test.js`, `test/people.test.js`, `test/perks.test.js`, `test/rng.test.js`, `test/sky.test.js`, `test/swamp-ways.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
 
 **Requirements** (`docs/spec.md`): R1, R2.2, R2.3, R2.4, R3.1, R3.3, R3.4, R3.5, R3.6, R4.2, R5.1, R5.2, R5.3, R6.1, R6.6, R8.5, R8.6, R9.1, R10, R10.8, R11.1, R11.8, R12, R13.1, R14, R15.5, R17.3, R17.5, R17.6, R18.2, R19.1, R19.2, R19.4, R19.5, R20.3.
 
@@ -120,6 +120,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - D225 How 16.12 was built: Jump In waits in the save for its click; the dive is Deep Dive's
 - D227 Minigames start as prototypes in Claude Desktop, already in the game's shape
 - D229 The main questline begins with the innkeeper's watershield, which shows the still water _(refined by D231)_
+- D234 The fish race: fish-race, a held race in a view of its own
 
 ## The cast, the bite and the catch
 
@@ -544,6 +545,7 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 - D227 Minigames start as prototypes in Claude Desktop, already in the game's shape
 - D230 Every fish seen from above and from behind
 - D231 Three ways to the swamp, one per game
+- D234 The fish race: fish-race, a held race in a view of its own
 
 ## The character, perks and items
 
@@ -637,7 +639,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 
 **Files:** `content/chatter/`, `content/events/`, `content/locations/`, `content/rules/demo.json`, `schemas/chatter.schema.json`, `schemas/demo.schema.json`, `schemas/location.schema.json`, `src/engine/chatter.js`, `src/engine/events.js`, `src/engine/hotspots.js`, `src/ui/event-words.js`, `src/ui/map.js`, `tools/event-text.mjs`, `tools/map.py`.
 
-**Tests:** `test/chatter.test.js`, `test/demo.test.js`, `test/docs.test.js`, `test/events.test.js`, `test/game.test.js`, `test/main-quest.test.js`, `test/minigames.test.js`, `test/swamp-ways.test.js`, `test/town.test.js`.
+**Tests:** `test/chatter.test.js`, `test/demo.test.js`, `test/docs.test.js`, `test/events.test.js`, `test/fish-race.test.js`, `test/game.test.js`, `test/main-quest.test.js`, `test/minigames.test.js`, `test/swamp-ways.test.js`, `test/town.test.js`.
 
 **Requirements** (`docs/spec.md`): R2.8, R3.1, R3.4, R4.2, R4.5, R6.7, R8.10, R10, R10.2, R10.7, R10.8, R11.1, R11.2, R11.8, R12, R14, R15.2, R17.1, R17.2, R17.3, R17.4, R17.6, R18.2, R19.1.
 
@@ -743,20 +745,22 @@ Locations and spots, the map, events and their words, the town and its people, t
 - D228 A demo with fewer spots, and a dwarf at the inn who shows the way to the river mouth _(refined by D229, D231)_
 - D229 The main questline begins with the innkeeper's watershield, which shows the still water _(refined by D231)_
 - D231 Three ways to the swamp, one per game
+- D234 The fish race: fish-race, a held race in a view of its own
 
 ## Minigames
 
 Small games an event switches to (`play:`, 14.1): what each rolls when it starts, its physics, and its view.
 
-**Files:** `tools/minigame-skill/`, `src/engine/minigames.js`, `src/scene/minigames.js`, `tools/minigame-skill.mjs`.
+**Files:** `tools/minigame-skill/`, `src/engine/fish-race.js`, `src/engine/minigames.js`, `src/scene/fish-race.js`, `src/scene/minigames.js`, `src/scene/race-sprites.js`, `tools/minigame-skill.mjs`.
 
-**Tests:** `test/minigame-skill.test.js`, `test/minigames.test.js`.
+**Tests:** `test/fish-race.test.js`, `test/minigame-skill.test.js`, `test/minigames.test.js`.
 
 **Requirements** (`docs/spec.md`): R7.3.
 
 **Read also:**
 
 - `docs/sources.md`: The view, the sun and the moon (D166, D167, D169)
+- `docs/sources.md`: How fast each fish swims (D232)
 - `docs/ui.md`: Sizes and the page's scale (D121, D10, D119)
 - `docs/ui.md`: Whole pixels (D10, R7.3)
 - `docs/ui.md`: Touch and pointer (D10, D119, D163, D164)
@@ -766,8 +770,13 @@ Small games an event switches to (`play:`, 14.1): what each rolls when it starts
 
 **Traps** (each file's `Trap:` lines; the file has the detail):
 
+- `src/engine/fish-race.js`: The course draws only from the seed's own `course` and `wind` streams (deriveSeed), never
+- `src/engine/fish-race.js`: Nothing here reads a clock (D7): `raceStep` takes the time gone by, played in fixed ticks
 - `src/engine/minigames.js`: Nothing that decides a win may draw from Math.random or the scenery stream: the gaps and
+- `src/scene/fish-race.js`: Everything random here is looks only, from the course's own `scenery` stream: the rules never read
+- `src/scene/fish-race.js`: The porthole and the hold button stand in the bottom left and bottom middle of the visible scene: a
 - `src/scene/minigames.js`: Positions are rounded every frame and sprites never scaled (R7.3, D10); the fish turns to
+- `src/scene/race-sprites.js`: The rules' collision circles (PICTURE_PARTS in src/engine/fish-race.js) were read off these pixels:
 
 **Decisions:**
 
@@ -785,6 +794,9 @@ Small games an event switches to (`play:`, 14.1): what each rolls when it starts
 - D206 Minigames from events, and a catch roll from an event _(refined by D207, D209, D210, D227)_
 - D209 The water devil: fish-bombs, a minigame drawn on the scene _(refined by D227)_
 - D227 Minigames start as prototypes in Claude Desktop, already in the game's shape
+- D230 Every fish seen from above and from behind
+- D232 Every fish has a speed from the real fish: `speed: { burst, cruise }`, whole steps 0-5
+- D234 The fish race: fish-race, a held race in a view of its own
 
 ## People: faces and names
 
@@ -997,6 +1009,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D227 Minigames start as prototypes in Claude Desktop, already in the game's shape
 - D228 A demo with fewer spots, and a dwarf at the inn who shows the way to the river mouth _(refined by D229, D231)_
 - D231 Three ways to the swamp, one per game
+- D234 The fish race: fish-race, a held race in a view of its own
 
 ## Tools, checks and publishing
 

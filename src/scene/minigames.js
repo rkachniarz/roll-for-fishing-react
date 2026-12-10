@@ -15,6 +15,10 @@
 // sparking fuse (a red one with its counter on it), a heart a 7×6 pixel heart.
 // Each size is a drawing of its own, never a scaled one (R7.3).
 //
+// fish-race (14.4, D234): a view of its own, top down, following the player's fish along a course
+// bigger than the play area. src/scene/fish-race.js draws each frame into a canvas the size of the
+// visible scene, shown here as one sprite, its texture made again when the scene's width changes.
+//
 // Trap: Positions are rounded every frame and sprites never scaled (R7.3, D10); the fish turns to
 //   face right by mirroring, as the shoal's fish do, which is not a scaling.
 
@@ -22,6 +26,7 @@ import { Container, Graphics, Sprite, Texture } from 'pixi.js';
 import { paintWater } from './deep.js';
 import { swimSprite } from './swim.js';
 import { FISH_BOMBS, FISH_SWIM, bombRadius, obstacleX } from '../engine/minigames.js';
+import { drawRaceFrame } from './fish-race.js';
 
 /** The scene's height and the play area's width (scene.js). */
 const SIZE = 256;
@@ -88,14 +93,29 @@ export function createMinigames(parent, rand) {
   let offset = 0;
   /** @type {Texture | null} */
   let water = null;
+  // fish-race: its canvas, and the sprite showing it, made when the race shows.
+  /** @type {HTMLCanvasElement | null} */
+  let raceCanvas = null;
+  /** @type {Sprite | null} */
+  let race = null;
 
   function paint() {
     for (const child of back.removeChildren()) child.destroy();
     water?.destroy(true);
     water = null;
     play.x = offset;
+    race = null;
+    raceCanvas = null;
     // fish-bombs is drawn over the spot's painting: no water of its own.
     if (!shown || shown.game === 'fish-bombs') return;
+    // fish-race paints its own lakebed each frame (drawRace): a canvas as wide as the scene, behind the play area.
+    if (shown.game === 'fish-race') {
+      raceCanvas = Object.assign(document.createElement('canvas'), { width, height: SIZE });
+      water = Texture.from(raceCanvas);
+      race = new Sprite(water);
+      back.addChild(race);
+      return;
+    }
     // The sand where the fish loses: the run's bottom.
     water = Texture.from(paintWater(width, SIZE, SIZE - FISH_SWIM.bottom, rand));
     back.addChild(new Sprite(water));
@@ -167,6 +187,15 @@ export function createMinigames(parent, rand) {
     drawBombs(run) {
       if (!shown) return { x: 0, y: 0 };
       return drawBombRun(bombs, run, -offset, width - offset);
+    },
+    /**
+     * Draws a run of the fish race where it is now (14.4): the whole view, made again.
+     * @param {import('../engine/fish-race.js').RaceRun} run
+     */
+    drawRace(run) {
+      if (!shown || !raceCanvas || !water) return;
+      drawRaceFrame(raceCanvas, run, { left: -offset, right: width - offset });
+      water.source.update();
     },
     active: () => Boolean(shown),
   };

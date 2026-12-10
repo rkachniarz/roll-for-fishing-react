@@ -40,6 +40,8 @@ import { CLOTHES, EYES, HAIR, PEOPLES, SKIN } from './engine/looks.js';
 import { personName, rollPerson, townsperson } from './engine/people.js';
 import { FISH_BOMBS, bombStart, bombStep, bombTap } from './engine/minigames.js';
 import { drawBombRun } from './scene/minigames.js';
+import { FISH_RACE, RACE_LEVELS, RACE_SPOTS, raceCourse, raceRelease, raceStart, raceStep, raceTap } from './engine/fish-race.js';
+import { drawRaceFrame } from './scene/fish-race.js';
 
 /** The sheet's options, from after the # or the ? (see above). */
 const options = new URLSearchParams(location.hash.slice(1) || location.search);
@@ -1123,6 +1125,143 @@ section(
         scene.app.stage.position.set(shake.x, shake.y);
         const state = run.over ? `${run.over === 'won' ? 'Won' : 'Lost'}: New game to play again` : run.started ? `${run.t.toFixed(1)} s played` : 'Tap to start';
         status.textContent = `${state}. Hearts: devil ${run.hearts.devil}, you ${run.hearts.player}. ${said}`;
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  },
+);
+
+// The fish race (14.4, D234), playable: its own view, drawn on a plain canvas as in the game, the
+// setup an event and the page pass in as menus, and sliders for its numbers (FISH_RACE) from the
+// owner's prototype, the same ranges, changed as it plays. "The numbers" are what to put back.
+section(
+  'The fish race (fish-race)',
+  'The third minigame (14.4, src/engine/fish-race.js and src/scene/fish-race.js), ported from the owner’s prototype: press and hold on the picture (or Space) to swim fast, let go to slow down and turn tighter. The first press starts the countdown. The menus are what the event and the page set (the spot, the course, the fish, the rival, the weather, Guided minigames); a change starts a new race on the same seed. The sliders change FISH_RACE as it plays: the course’s numbers on the next course (New course), the rest at once. When it feels right, “The numbers” are what to put back in FISH_RACE. Everything but the fish is a placeholder (CR-21).',
+  async (body) => {
+    const startButton = /** @type {HTMLButtonElement} */ (el('button', { type: 'button', class: 'save' }, ['Start the testbed']));
+    body.append(el('p', {}, [startButton]));
+    startButton.addEventListener('click', () => {
+      startButton.remove();
+      const numbers = el('code', { style: 'word-break: break-all' }, [JSON.stringify(FISH_RACE)]);
+      /** @param {string} name @param {keyof typeof FISH_RACE} key @param {number} min @param {number} max @param {number} step */
+      const slider = (name, key, min, max, step) => {
+        const input = /** @type {HTMLInputElement} */ (el('input', { type: 'range', min: String(min), max: String(max), step: String(step), value: String(FISH_RACE[key]) }));
+        const shown = el('span', { class: 'size' }, [String(FISH_RACE[key])]);
+        input.addEventListener('input', () => {
+          /** @type {any} */ (FISH_RACE)[key] = Number(input.value);
+          shown.textContent = input.value;
+          numbers.textContent = JSON.stringify(FISH_RACE);
+        });
+        return el('label', { class: 'control' }, [el('span', { class: 'name' }, [name]), input, shown]);
+      };
+      /** @type {Record<string, any>} */
+      const setup = { spot: 'reedy-shore', kind: 'run', laps: null, length: 'usual', fish: 'roach', rivalFish: null, level: 'easy', ghost: false, guide: true, weather: { wind: 2, windFrom: 270, windKind: 'steady', water: 8 } };
+      /** @param {string} name @param {Record<string, any>} into @param {string} key @param {[any, string][]} choices */
+      const menu = (name, into, key, choices) => {
+        const select = /** @type {HTMLSelectElement} */ (el('select', {}, choices.map(([v, label]) => el('option', { value: JSON.stringify(v) }, [label]))));
+        select.value = JSON.stringify(into[key]);
+        select.addEventListener('change', () => {
+          into[key] = JSON.parse(select.value);
+          newRace();
+        });
+        return el('label', { class: 'control' }, [el('span', { class: 'name' }, [name]), select]);
+      };
+      const racers = ['roach', 'perch', 'rudd', 'common-bream', 'tench', 'bleak', 'pumpkinseed', 'grayling', 'brown-bullhead', 'ruffe', 'brown-trout'];
+      const fishName = (/** @type {string} */ id) => t(`fish.${id}.name`);
+      const choices = el('div', { class: 'controls' }, [
+        menu('Where', setup, 'spot', Object.keys(RACE_SPOTS).map((id) => [id, id])),
+        menu('Course', setup, 'kind', [[null, 'Either, by the seed'], ['loop', 'A loop'], ['run', 'A to B']]),
+        menu('Laps', setup, 'laps', [[null, `Usual (${FISH_RACE.laps})`], [1, '1'], [2, '2'], [3, '3'], [4, '4'], [5, '5']]),
+        menu('Length', setup, 'length', [['usual', 'Usual'], ['extra long', 'Extra long']]),
+        menu('Your fish', setup, 'fish', racers.map((id) => [id, fishName(id)])),
+        menu('The rival', setup, 'rivalFish', [[null, 'The same as yours'], ...racers.map((id) => /** @type {[any, string]} */ ([id, fishName(id)]))]),
+        menu('Rival’s level', setup, 'level', Object.keys(RACE_LEVELS).map((v) => [v, v])),
+        menu('Ghost', setup, 'ghost', [[false, 'A real fish'], [true, 'A ghost']]),
+        menu('Guided minigames', setup, 'guide', [[true, 'On'], [false, 'Off']]),
+        menu('Wind', setup.weather, 'wind', [0, 1, 2, 3, 4, 5].map((v) => [v, String(v)])),
+        menu('Wind from', setup.weather, 'windFrom', [[null, 'Variable'], ...[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((v) => /** @type {[any, string]} */ ([v, `${v}°`]))]),
+        menu('Wind is', setup.weather, 'windKind', [['steady', 'Steady'], ['unsettled', 'Unsettled']]),
+        menu('Water', setup.weather, 'water', [...Array(17).keys()].map((v) => [v, String(v)])),
+      ]);
+      // The prototype's Knobs panel's sliders, the same ranges.
+      const controls = el('div', { class: 'controls' }, [
+        slider('Laps on a loop', 'laps', 1, 5, 1),
+        slider('Extra long', 'longBy', 1.2, 3, 0.1),
+        slider('Loops vs. A to B', 'loopChance', 0, 1, 0.05),
+        slider('Top speed', 'top', 60, 200, 1),
+        slider('Drifting speed', 'crawl', 0, 60, 1),
+        slider('Speeding up', 'accel', 20, 200, 1),
+        slider('Slowing down', 'brake', 20, 250, 1),
+        slider('Turning at top speed', 'turnFast', 0.2, 3, 0.05),
+        slider('Turning when slow', 'turnSlow', 1, 12, 0.1),
+        slider('How turning fades', 'turnCurve', 0.5, 4, 0.1),
+        slider('Stunned after a crash', 'stun', 0, 2, 0.05),
+        slider('Closest things', 'gapMin', 3, 30, 1),
+        slider('Furthest things', 'gapMax', 4, 40, 1),
+        slider('Clear stretches', 'calm', 0, 0.5, 0.01),
+        slider('How many predators', 'predatorChance', 0, 0.3, 0.01),
+        slider('Bubble vents', 'ventChance', 0, 0.3, 0.01),
+        slider('Put back this far', 'respawnBack', 8, 60, 1),
+        slider('Still after being eaten', 'eatenPause', 0, 4, 0.1),
+        slider('Countdown', 'countdown', 0, 5, 0.5),
+        slider('Wind lanes’ strength', 'windPerLevel', 0, 15, 0.5),
+        slider('Wind’s sideways push', 'windCross', 0, 2, 0.05),
+        slider('Warm water’s boost', 'waterPerStep', 0, 0.06, 0.005),
+        slider('Speed step’s effect', 'speedPerStep', 0, 0.15, 0.01),
+        slider('Predator speed’s effect', 'predatorPerStep', 0, 0.15, 0.01),
+      ]);
+      const view = { left: -32, right: 288 };
+      const canvas = /** @type {HTMLCanvasElement} */ (el('canvas', { style: 'image-rendering: pixelated; touch-action: none; user-select: none' }));
+      const scale = Math.max(1, Math.floor(Math.min(640, document.documentElement.clientWidth - 32) / (view.right - view.left)));
+      canvas.style.width = `${(view.right - view.left) * scale}px`;
+      canvas.style.height = `${SIZE * scale}px`;
+      const status = el('span');
+      const again = /** @type {HTMLButtonElement} */ (el('button', { type: 'button', class: 'save' }, ['New course']));
+      const retry = /** @type {HTMLButtonElement} */ (el('button', { type: 'button', class: 'save' }, ['Same course again']));
+      body.append(choices, controls, el('div', { class: 'row' }, [el('figure', {}, [canvas, el('figcaption', {}, [status, ' ', again, ' ', retry])])]), el('p', { class: 'note' }, ['The numbers: ', numbers]));
+      let raceSeed = deriveSeed(seed, 'fish-race-0');
+      let games = 0;
+      /** @type {any} */
+      let run = null;
+      let last = 0;
+      const newRace = () => {
+        run = raceStart(raceSeed, view, setup);
+      };
+      newRace();
+      again.addEventListener('click', () => {
+        raceSeed = deriveSeed(seed, `fish-race-${++games}`);
+        newRace();
+      });
+      retry.addEventListener('click', newRace);
+      canvas.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        canvas.setPointerCapture(e.pointerId);
+        if (!run.over) run = raceTap(run, null);
+      });
+      for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) canvas.addEventListener(type, () => (run = raceRelease(run)));
+      window.addEventListener('keydown', (e) => {
+        if (e.code !== 'Space' || e.repeat || !canvas.isConnected || !canvas.matches(':hover')) return;
+        e.preventDefault();
+        if (!run.over) run = raceTap(run, null);
+      });
+      window.addEventListener('keyup', (e) => {
+        if (e.code === 'Space') run = raceRelease(run);
+      });
+      /** @param {number} now */
+      const tick = (now) => {
+        if (!canvas.isConnected) return;
+        let left = last ? Math.min(0.1, (now - last) / 1000) : 0;
+        last = now;
+        while (left > 0 && !run.over) {
+          run = raceStep(run, Math.min(left, 1 / 120), view);
+          left -= 1 / 120;
+        }
+        drawRaceFrame(canvas, run, view);
+        const C = raceCourse(run);
+        const where = C.loop ? `lap ${Math.min(run.laps, run.me.lap + 1)} of ${run.laps}` : `${Math.round(Math.min(1, run.me.prog / (C.finish * C.pt)) * 100)}% of the way`;
+        const state = run.over ? `${run.over === 'won' ? 'Won' : 'Lost'} in ${run.t.toFixed(2)} s` : run.racing ? `${run.t.toFixed(1)} s, ${where}` : run.started ? 'Get ready…' : 'Press to start';
+        status.textContent = `${state}. Crashes ${run.me.hits}, eaten ${run.me.deaths}. Seed ${raceSeed}.`;
         requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);

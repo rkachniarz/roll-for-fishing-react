@@ -947,6 +947,7 @@ function checkEvents(all, errors, warnings, root) {
           if (effect.kind === 'pool' && !all.fish[effect.species]) errors.push(`${where} (${id}): no fish "${effect.species}"`);
           if (effect.kind === 'release' && event.trigger !== 'catch') errors.push(`${where} (${id}): "release: fish" lets go the fish a "trigger: catch" event is about; this one has none`);
           if ((effect.kind === 'play' || effect.kind === 'catch') && effect.species && !all.fish[effect.species]) errors.push(`${where} (${id}): no fish "${effect.species}"`);
+          if (effect.kind === 'play' && effect.setup?.rivalFish && !all.fish[effect.setup.rivalFish]) errors.push(`${where} (${id}): no fish "${effect.setup.rivalFish}"`);
           if (effect.kind === 'table' && all.tables[effect.table]?.kind !== 'loot') errors.push(`${where} (${id}): no loot table "${effect.table}"`);
           if (effect.kind === 'item' && !all.items[effect.id]) errors.push(`${where} (${id}): no item "${effect.id}"`);
           if (effect.kind === 'fish' && effect.species && !all.fish[effect.species]) errors.push(`${where} (${id}): no fish "${effect.species}"`);

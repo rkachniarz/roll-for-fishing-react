@@ -785,6 +785,8 @@ export async function createScene(canvas, rand, look = {}) {
       const shake = minigames.drawBombs(run);
       app.stage.position.set(shake.x, shake.y);
     },
+    /** Draws a run of the fish race where it is now (14.4), its own view. */
+    drawRace: minigames.drawRace,
     /**
      * The spot's horizon row (D169): its painting's, or, with none showing
      * (the sewers' has no horizon), the far band's line.
