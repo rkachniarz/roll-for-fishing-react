@@ -19,6 +19,7 @@ import { textureOf } from './swamp.js';
 import { SILT_DRIFT, paintSwampUnder, underFloor } from './swamp-under.js';
 import { POND_SILT_DRIFT, paintPondUnder, pondUnderFloor } from './pond-under.js';
 import { REEDY_SILT_DRIFT, paintReedyUnder, reedyUnderFloor } from './reedy-under.js';
+import { RIVER_SILT_DRIFT, paintRiverUnder, riverUnderFloor } from './river-under.js';
 import { createTarget, cross } from './target.js';
 
 /**
@@ -55,16 +56,18 @@ const TITLE_WATER = { x0: 12, y0: 24, x1: 244, y1: 224 };
 /**
  * The pictures under the water of the painted spots that have one (D159), by
  * the painting's name (a spot's `look.painting`): the water and what's far off
- * (`back`), silt that drifts (`silt`, `drift` wider each side), what's close
- * up, over the fish (`front`); where the bottom is at a column of the
+ * (`back`), light on it that wavers through its frames, if it has any
+ * (`light`, the river's caustics), silt that drifts (`silt`, `drift` wider each
+ * side), what's close up, over the fish (`front`); where the bottom is at a column of the
  * painting; and the colour of the water that hazes far plants.
- * @type {Record<string, { paint: (rand: () => number) => { back: any, silt: any, front: any }, drift: number,
+ * @type {Record<string, { paint: (rand: () => number) => { back: any, light?: any[], silt: any, front: any }, drift: number,
  *   floor: (x: number) => number, haze: number[] }>}
  */
 const UNDER = {
   swamp: { paint: paintSwampUnder, drift: SILT_DRIFT, floor: underFloor, haze: [0x29, 0x3b, 0x26] },
   pond: { paint: paintPondUnder, drift: POND_SILT_DRIFT, floor: pondUnderFloor, haze: [0x63, 0x6f, 0x63] },
   reedy: { paint: paintReedyUnder, drift: REEDY_SILT_DRIFT, floor: reedyUnderFloor, haze: [0x6b, 0x71, 0x52] },
+  river: { paint: paintRiverUnder, drift: RIVER_SILT_DRIFT, floor: riverUnderFloor, haze: [0x55, 0x94, 0x94] },
 };
 /** How far a picture under the water (320 wide) reaches left of the play area, as the paintings do. */
 const UNDER_LEFT = 32;
@@ -205,6 +208,9 @@ export function createViews(parent, rand) {
   /** The silt drifting in the water under a painted spot, and how far it may go. */
   /** @type {{ sprite: Sprite, drift: number } | null} */
   let silt = null;
+  /** The light wavering on the bottom under a painted spot, if it has any: its frames. */
+  /** @type {{ sprite: Sprite, frames: Texture[] } | null} */
+  let light = null;
   // The game's name over the water, and the d20 that rolls into its O,
   // behind the fish (D134).
   const logo = new Container();
@@ -262,6 +268,7 @@ export function createViews(parent, rand) {
     shafts = [];
     weed = [];
     silt = null;
+    light = null;
     play.x = offset;
     logoFor++;
     if (view?.kind !== 'title') {
@@ -376,6 +383,13 @@ export function createViews(parent, rand) {
     const back = new Sprite(own(textureOf(layers.back)));
     back.position.set(x, 0);
     title.addChild(back);
+    if (layers.light) {
+      const frames = layers.light.map((/** @type {any} */ b) => own(textureOf(b)));
+      const sprite = new Sprite(frames[0]);
+      sprite.position.set(x, 0);
+      title.addChild(sprite);
+      light = { sprite, frames };
+    }
     const drifting = new Sprite(own(textureOf(layers.silt)));
     drifting.position.set(x - under.drift, 0);
     title.addChild(drifting);
@@ -521,6 +535,8 @@ export function createViews(parent, rand) {
       bubbleLayer.clear();
       // The silt under a painted spot drifts slowly to and fro.
       if (silt) silt.sprite.x = offset - UNDER_LEFT - silt.drift + Math.round(Math.sin(now / 11000) * silt.drift * 0.7);
+      // The light on the bottom wavers as the surface moves, a frame at a time, round and round.
+      if (light) light.sprite.texture = light.frames[Math.floor(now / 350) % light.frames.length];
       if (view.kind === 'title' || view.kind === 'look' || silt) {
         logoDie.update(now);
         // The light flickers as the surface moves over it and drifts a pixel

@@ -28,6 +28,8 @@ import { CLOUD_PATTERNS, FILM, rampColours, skySpec } from './scene/clouds.js';
 import { SWAMP_UNDER, swampUnderStill } from './scene/swamp-under.js';
 import { POND_UNDER, pondUnderStill } from './scene/pond-under.js';
 import { REEDY_UNDER, reedyUnderStill } from './scene/reedy-under.js';
+import { RIVER, RIVER_SEASONS, riverStill } from './scene/river-pixels.js';
+import { RIVER_UNDER, riverUnderStill } from './scene/river-under.js';
 import { BOBBER, BOBBER_DIPPED, BOBBER_FAR, PALETTE, SPLASH, WAVES, bobberKeys, paintGrid } from './scene/sprites.js';
 import { ICONS, KEYS as ICON_KEYS, OWN_KEYS, paintIcon } from './scene/icons.js';
 import { TRIALS } from './art-trials.js';
@@ -541,6 +543,25 @@ section(
     reedy.append(el('h3', {}, ['Under the water (src/scene/reedy-under.js), from the owner’s aquarium photos, mostly their lower halves: rush stems fanning out of the murk, the dark log']), under);
     const rand = createRng(deriveSeed(seed, 'scenery'));
     stillCard(under, 'Under the reedy shore', reedyUnderStill(() => rand.next()), `reedy-under-seed${seed}.png`);
+  },
+);
+
+// The river mouth (CR-1): a placeholder from Wikimedia Commons photos, as stills
+// (the sheet keeps at most 16 live scenes, docs/art.md); it moves in the game.
+section(
+  'The river mouth',
+  'A placeholder painted as code from Wikimedia Commons photos (docs/design/river/, credits in assets/CREDITS.md) until the owner has photos of their own: the Biała Wisełka running into Jezioro Czerniańskie for the scene, the Białka’s bed of rounded stones for under the water. Forested hills and spruces beyond a calm lake, willows and a gravel spit on the left, a gravel bar on the right, the shallow river over its stones with a riffle across it. Stills over a plain sky; in the game the sky layer shows there, the riffle and the current run and the lake’s mirror wobbles.',
+  async (body) => {
+    const seasons = el('div', { class: 'row' });
+    body.append(seasons);
+    for (const season of ['spring', 'summer', 'autumn', 'winter']) {
+      const rand = createRng(deriveSeed(seed, 'scenery'));
+      stillCard(seasons, `River mouth in ${season}`, riverStill(() => rand.next(), season), `river-${season}-seed${seed}.png`);
+    }
+    const under = el('div', { class: 'row' });
+    body.append(el('h3', {}, ['Under the water (src/scene/river-under.js), from the Białka photos: clear water, rounded stones, water-crowfoot in the current']), under);
+    const rand = createRng(deriveSeed(seed, 'scenery'));
+    stillCard(under, 'Under the river mouth', riverUnderStill(() => rand.next()), `river-under-seed${seed}.png`);
   },
 );
 
@@ -1487,6 +1508,10 @@ section('Palettes', 'Every colour the art uses. A new colour gets a name here be
   palette('Still water in summer (POND_SUMMER in src/scene/pond.js)', POND_SUMMER),
   palette('Under the still water (POND_UNDER in src/scene/pond-under.js)', POND_UNDER),
   palette('Under the reedy shore (REEDY_UNDER in src/scene/reedy-under.js)', REEDY_UNDER),
+  palette('The river mouth in summer (RIVER in src/scene/river-pixels.js)', RIVER),
+  palette('The river mouth in autumn', RIVER_SEASONS.autumn.palette),
+  palette('The river mouth in winter', RIVER_SEASONS.winter.palette),
+  palette('Under the river mouth (RIVER_UNDER in src/scene/river-under.js)', RIVER_UNDER),
   palette('The sky by day, spring (SKY_DAY in src/scene/sky-layer.js)', SKY_DAY.spring),
   palette('The sky by day, summer', SKY_DAY.summer),
   palette('The sky by day, autumn', SKY_DAY.autumn),

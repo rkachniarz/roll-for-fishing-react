@@ -310,7 +310,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | mage-tower | all of it |
 | river / upper-river | name |
 | river / lower-river | name |
-| river / river-mouth | name |
+| river / river-mouth | name, look |
 | sewers | all of it |
 | sewers / outflow | all of it |
 | sewers / outflow / hotspot ladder | all of it |

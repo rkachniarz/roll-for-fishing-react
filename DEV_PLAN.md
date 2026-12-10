@@ -410,11 +410,14 @@ the owner or a place in a phase.
   Recall it and let it go again, counting each time; a pool fish struck at in a dive and missed is still "new".
 - **The tank's hiding zone** (80 by 36) covers most of the glass (96 by 66), so small fish beside a pike flee about a
   third of the time. (Hiding now goes by the actual fish, as meals do, since 13.14.)
-- **The pictures under the water are one all year and one all day** (the swamp's, the still water's and the reedy shore's): no sinking
+- **The pictures under the water are one all year and one all day** (the swamp's, the still water's, the reedy shore's and the river mouth's): no sinking
   leaves in autumn, no ice or darker winter, no dusk or night. The owner's thought (2026-12-10): perhaps a tint over
   them, by season and by the hour, rather than a painting for each.
 - **The reedy shore's winter grass** sweeps through the lower reeds and may be too much next to the photo's dark
   mass; never judged.
+- **The river mouth's placeholder doesn't sway** (CR-1): its willows, grass and spruces stand still in any wind;
+  only the water moves. It shows on the art sheet as stills only (the sheet's 16 live scenes), so it has been seen
+  moving only in the game, and not by the owner.
 - **The buff bar's squares** aren't drawn at the scene's pixel scale (D71).
 - **A Tiny fish goes on the hook from a button** under the bucket's grid (5.8), since the bucket and the character
   pane don't show together on a phone; WoW would right-click it.
@@ -437,7 +440,9 @@ placeholder, it's added here.
   D116; autumn and summer) and the reedy shore (D117, D118; all four seasons). The swamp (D158; all four seasons,
   from the photos in `docs/design/swamp/`), waiting on the owner's final pass, with the first picture under the
   water (D159); the pond's first pass is in (`src/scene/pond-under.js`, from the owner's aquarium photo), and the reedy
-  shore's (`src/scene/reedy-under.js`, from the lower halves of the owner's two aquarium photos). Spots painted from now on are painted without a
+  shore's (`src/scene/reedy-under.js`, from the lower halves of the owner's two aquarium photos). The river mouth
+  has a placeholder painting, above and under the water (`src/scene/river.js`, `river-under.js`), from Wikimedia
+  Commons photos until the owner has their own (`docs/sources.md`). Spots painted from now on are painted without a
   sky, only their horizon, facing the spot's way (D166, D169).
   *Placeholder (D171):* every other spot shows the open water (`paintOpen`), the reedy shore's lake without the
   reeds, facing the spot's way, with its old `tint` over the water; the owner may make copies of it with slight

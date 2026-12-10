@@ -232,6 +232,19 @@ Which photo gave what is in the comments at the head of `src/scene/pond.js`, `re
   boulders tumbling down to a strip of pale gravel, cichlids over them).
 - **The reedy shore's outline** (`SKETCH_TOP`) is read off the owner's sketch column by column, with their red line
   over the painting from x 24 to 123 and 180 to 268; blade tips poke up to 7 px over it so the edge is ragged.
+- **The river mouth, above and under the water:** a placeholder, since the owner has no photos of their own yet
+  (2026-12-10). Wikimedia Commons photos in `docs/design/river/` (local; `credits.csv` there, and
+  `assets/CREDITS.md`), found after a fact-finder's search for Polish mountain rivers running into lakes. Above
+  the water (`src/scene/river-pixels.js`), the layout follows `wiselka-mouth-3.jpg` (the Biała Wisełka into
+  Jezioro Czerniańskie, Beskid Śląski): hills over a calm lake, spruces either side, a willow bank and gravel spit
+  on the left, a gravel bar on the right; `wiselka-mouth-1.jpg` gave the shallow stony river running out towards
+  the lake. The stones' colours (grey, warm, a few pink) are from `bialka-gravel.jpg` and `bialka-stones.jpg`
+  (the Białka, Podhale). Under the water (`src/scene/river-under.js`), the bed of rounded stones is from
+  `bialka-stones.jpg` and `bialka-boulders.jpg`, seen from above the water, so how it looks from under it is
+  Claude's guess: the clear blue-green water, the web of light on the bed (caustics: curved Voronoi cells, flattened by the slant, wavering through four frames), the algae on the stones' tops and the
+  water-crowfoot (common in mountain rivers, but in no photo here). The other seasons, the riffle's place and the
+  colours are Claude's, by eye. Places worth the owner's own photos, by the fact-finder: the Białka's mouth at
+  Jezioro Czorsztyńskie and the Wisełka at Wisła Czarne (it found no Polish aquarium with a mountain-stream tank).
 
 ## The map (D161)
 

@@ -11036,28 +11036,18 @@ export const content = {
             "y": 213
           },
           "placeholder": [
-            "name"
+            "name",
+            "look"
           ],
           "look": {
             "facing": 95,
-            "tint": "#3a6f80",
-            "tintAlpha": 0.15,
-            "shapes": [
-              {
-                "shape": "band",
-                "y": 0,
-                "h": 8,
-                "colour": "#7a9a6a"
-              },
-              {
-                "shape": "ellipse",
-                "x": 190,
-                "y": 70,
-                "w": 30,
-                "h": 7,
-                "colour": "#d8c99a"
-              }
-            ]
+            "painting": "river"
+          },
+          "water": {
+            "x0": 56,
+            "y0": 120,
+            "x1": 200,
+            "y1": 196
           },
           "learnAfter": 50,
           "fish": [

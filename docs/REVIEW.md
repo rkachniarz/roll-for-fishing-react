@@ -27,6 +27,17 @@ Items with no note are left alone.
 
 Newest first.
 
+## The river mouth's placeholder: to look at on the art sheet (CR-1)
+
+- **Above the water** (`src/scene/river-pixels.js`; art sheet, "The river mouth", four seasons; in the game at
+  the river mouth). From Commons photos of the Biała Wisełka running into Jezioro Czerniańskie: hills and spruces
+  beyond a calm lake, a willow bank and gravel spit on the left, a gravel bar on the right, the shallow stony river
+  with a riffle across it. Does the layout suit the spot, and the line landing in both the lake and the river?
+- **Under the water** (`src/scene/river-under.js`): clear blue-green water, a web of light wavering on the bed and the stones (caustics), rounded stones (grey,
+  warm, a few pink, after the Białka) and water-crowfoot streaming in the current. Clear enough, or murkier?
+- **Where the line lands** (`water` in `content/locations/river.json`): rows 120 to 196, so over the lake and the
+  riffle; the closest shallows are left out.
+
 ## Under the reedy shore: to look at on the art sheet (D159)
 
 - **The first pass from your two aquarium photos, mostly their lower halves** (`src/scene/reedy-under.js`; art

@@ -16,9 +16,10 @@
 //   `src/scene/pond.js`; `reedy`: `src/scene/reedy.js`; `swamp`: `src/scene/swamp.js`, painted in
 //   `swamp-pixels.js`; `open`: the reedy shore without reeds, which every spot naming none shows,
 //   its `tint` over the water; `sewers`: `src/scene/sewers.js`, flat placeholder shapes under a
-//   roof, 8.20). `PAINTINGS` hides the scene's own water, waves, cloud shadows and
+//   roof, 8.20; `river`: the river mouth, `src/scene/river.js`, painted in `river-pixels.js`, a
+//   placeholder from Commons photos, CR-1). `PAINTINGS` hides the scene's own water, waves, cloud shadows and
 //   reeds for the painting's back and front layers, repainted when the spot or the painting's own
-//   season changes (the pond has two seasons, the reedy shore and the swamp four). A painting can
+//   season changes (the pond has two seasons, the reedy shore, the swamp and the river mouth four). A painting can
 //   also have a picture under the water (`UNDER` in `src/scene/views.js`, D159), shown for Look
 //   Underwater and the dive; `body[data-under]` names the one showing, for `tools/verify.mjs`.
 
@@ -34,6 +35,7 @@ import { paintPond, pondSeason } from './pond.js';
 import { paintOpen, paintReedy, reedySeason } from './reedy.js';
 import { paintSwamp, swampSeason } from './swamp.js';
 import { paintSewers } from './sewers.js';
+import { paintRiver, riverSeason } from './river.js';
 import {
   BOBBER,
   BOBBER_DIPPED,
@@ -81,6 +83,7 @@ const PAINTINGS = {
   open: { paint: paintOpen, season: reedySeason, farLine: 136 },
   swamp: { paint: paintSwamp, season: swampSeason, farLine: 150 },
   sewers: { paint: paintSewers, season: () => 'all', farLine: 175, roofed: true },
+  river: { paint: paintRiver, season: riverSeason, farLine: 136 },
 };
 
 /**
@@ -116,9 +119,9 @@ const ROD_TIP = { x: SIZE / 2, y: SIZE + 6 };
  * defaults; a knob whose option the owner picks becomes the default and
  * leaves this list.
  * @typedef {{ tint?: string, tintAlpha?: number, shapes?: { shape: 'rect' | 'ellipse' | 'triangle' | 'band', x?: number, y: number,
- *   w?: number, h: number, colour: string }[], painting?: 'pond' | 'reedy' | 'swamp' | 'open' | 'sewers', facing?: number }} SpotLook  A spot's placeholder look (4.2),
+ *   w?: number, h: number, colour: string }[], painting?: 'pond' | 'reedy' | 'swamp' | 'open' | 'sewers' | 'river', facing?: number }} SpotLook  A spot's placeholder look (4.2),
  *   or a painting in its place (`painting`: src/scene/pond.js, D115; src/scene/reedy.js, D117; src/scene/swamp.js, D158;
- *   src/scene/sewers.js, 8.20).
+ *   src/scene/sewers.js, 8.20; src/scene/river.js, CR-1).
  *   A spot without one shows the open water (`paintOpen`, D171), its `tint` washed over the water; the `shapes` don't show.
  *
  * @typedef {Object} SceneLook

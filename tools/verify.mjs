@@ -400,7 +400,7 @@ await check('each spot looks different until painted (4.2); the open water by de
   );
   report(
     'a spot without a painting of its own shows the open water',
-    paintings.join(' ') === 'reedy-shore:reedy swamp:swamp rocky-shore:open deep-water:open upper-river:open river-mouth:open the-first-pool:open',
+    paintings.join(' ') === 'reedy-shore:reedy swamp:swamp rocky-shore:open deep-water:open upper-river:open river-mouth:river the-first-pool:open',
     paintings.join(' '),
   );
 });
@@ -2509,6 +2509,7 @@ await check('scene: paintings and views free every frame; fish on whole pixels (
     const { paintReedy, paintOpen } = await import('/src/scene/reedy.js');
     const { paintSwamp } = await import('/src/scene/swamp.js');
     const { paintSewers } = await import('/src/scene/sewers.js');
+    const { paintRiver } = await import('/src/scene/river.js');
     const { createViews } = await import('/src/scene/views.js');
     const { createShoal, swimSprite } = await import('/src/scene/swim.js');
     const { content } = await import('/src/generated/content.js');
@@ -2525,7 +2526,7 @@ await check('scene: paintings and views free every frame; fish on whole pixels (
     const left = (start, end = made.length) => made.slice(start, end).filter((t) => !t.destroyed).length;
     const result = { paintings: {}, views: {}, offGrid: [], look: '' };
     try {
-      for (const [name, paint, season] of [['pond', paintPond, 'autumn'], ['reedy', paintReedy, 'winter'], ['open', paintOpen, 'summer'], ['swamp', paintSwamp, 'autumn'], ['sewers', paintSewers, 'all']]) {
+      for (const [name, paint, season] of [['pond', paintPond, 'autumn'], ['reedy', paintReedy, 'winter'], ['open', paintOpen, 'summer'], ['swamp', paintSwamp, 'autumn'], ['sewers', paintSewers, 'all'], ['river', paintRiver, 'summer']]) {
         const start = made.length;
         const p = paint(rand, season);
         // In the rain, so rings of several sizes are made.

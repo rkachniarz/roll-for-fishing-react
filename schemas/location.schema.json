@@ -119,7 +119,7 @@
               "tint": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
               "tintAlpha": { "type": "number", "minimum": 0, "maximum": 1 },
               "facing": { "description": "The way the player looks from this spot, a compass bearing in degrees: 0 north, 90 east, clockwise (12.1, D166). Every spot that shows sky has one; the sun and moon are placed in the picture from it (src/engine/sky.js, VIEW).", "type": "integer", "minimum": 0, "maximum": 359 },
-              "painting": { "description": "A painted scene in place of the game's water: \"pond\" (src/scene/pond.js, D115), \"reedy\" (src/scene/reedy.js, D117), \"swamp\" (src/scene/swamp.js, D158), \"open\" (the open water, src/scene/reedy.js, D171), \"sewers\" (the City's sewers in flat placeholder shapes, src/scene/sewers.js, 8.20: under a roof, so no sky and no rain). A spot without one shows the open water, with its tint washed over the water; the shapes don't show.", "enum": ["pond", "reedy", "swamp", "open", "sewers"] },
+              "painting": { "description": "A painted scene in place of the game's water: \"pond\" (src/scene/pond.js, D115), \"reedy\" (src/scene/reedy.js, D117), \"swamp\" (src/scene/swamp.js, D158), \"open\" (the open water, src/scene/reedy.js, D171), \"sewers\" (the City's sewers in flat placeholder shapes, src/scene/sewers.js, 8.20: under a roof, so no sky and no rain), \"river\" (the river mouth, src/scene/river.js, CR-1: a placeholder from Commons photos). A spot without one shows the open water, with its tint washed over the water; the shapes don't show.", "enum": ["pond", "reedy", "swamp", "open", "sewers", "river"] },
               "shapes": {
                 "type": "array",
                 "items": {
