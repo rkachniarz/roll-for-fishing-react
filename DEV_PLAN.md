@@ -206,8 +206,12 @@ with its testbed on the art sheet; its numbers are the `@knob` object `FISH_RACE
     - The legendary fish is **the golden dorado**: a legend of its own, like Blackscale (D233), with its own model,
       sprite and the rest, very red, and faster than any fish in the lake (it may go past 5 for the race). The
       ordinary golden dorado keeps its numbers (burst 5, cruise 4).
-    - **One race per demo spot:** reedy shore, swamp, still water, river mouth, the sewers' outflow, each against a
-      fish from that spot's pool, harder each time, the golden dorado last.
+    - **One race per demo spot, in this order:** reedy shore, still water, swamp, river mouth, each against a fish
+      from that spot's pool, harder each time; then the golden dorado's final race, **at the last spot raced** (the
+      river mouth). **Not the sewers:** there's no easy way down there, so the outflow gets a race of its own
+      outside the league (not planned yet).
+    - **Each race has a fixed seed,** so a retry is the same track to learn; the seeds are Claude's placeholder
+      picks until the owner has tried them.
     - **Nobody runs it: the fish find you.** Each spot's racer turns up as an event once the race before is won.
     - **A lost race can be retried as often as the player likes.** A player who gives up (closes the event without
       racing again) can bring the race back with **[Race Starter Item PH]**, an item tossed in the water at the
