@@ -119,7 +119,8 @@ export function tipFor(thing) {
   const buff = item.use ? content.buffs?.[item.use.buff] : null;
   if (buff) lines.push({ text: t('tip.use', { buff: t(buff.name), effects: effectsText(buff.effects), duration: durationText(buff.duration) }), tone: 'good' });
   // No sell price: there's no money, only barter (D85).
-  return { title: itemName(thing.id), colour: rarityColour(item.rarity), lines };
+  // Its picture too, as a fish's (D119).
+  return { title: itemName(thing.id), colour: rarityColour(item.rarity), icon: iconName(thing), lines };
 }
 
 /**

@@ -27,6 +27,12 @@ Items with no note are left alone.
 
 Newest first.
 
+## The sweep of known gaps: Claude's calls (2026-12-10)
+
+- **Fog lets 0.3 of the moonlight through** (`fogCover`), on top of the clouds' share. Thicker or thinner?
+- **The line when the game can't load:** "The game couldn't load. Check the connection, then reload the page."
+  In English only, since the strings didn't load either.
+
 ## Quests checked: Claude's calls (8.31, D238)
 
 - **Twelve flags and counters marked `kept:`**, set and read by nothing yet: `helped-swimmer`, `guild-orders`,

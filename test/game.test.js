@@ -31,7 +31,7 @@ const game = (seed = 1) => newGame({ seed, character: { ...character, luck: 0, x
 const POOL = 'lake/reedy-shore';
 
 /**
- * A game with a feature on the water, a school's or a big fish's own fish in the pool with it (D156).
+ * A game with a feature on the water, a big fish's own fish in the pool with it (D156).
  * @param {GameState} state
  * @param {string} id
  */
@@ -170,9 +170,9 @@ test('every resolved cast moves time on 30 minutes and may move the weather', ()
 });
 
 test('pulling out before anything bites: no time, no meter, the feature keeps its fish but ages (D85)', () => {
-  const start = withFeature(game(), 'roach-school');
+  const start = withFeature(game(), 'big-pike');
   const fish = start.features[0].uses;
-  assert.ok(fish >= 3 && fish <= 5, `a school of ${fish}`);
+  assert.equal(fish, 1, 'a big fish is one fish');
   const { state, cast } = castLine(start, 0, { landing: { x: 120, y: 100 } });
   const out = strikeLine(state, cast, 1);
   assert.equal(out.cast.phase === 'done' && out.cast.outcome.result, 'too-early');
@@ -181,7 +181,7 @@ test('pulling out before anything bites: no time, no meter, the feature keeps it
   assert.equal(out.state.features.length, 1, 'no new feature');
   assert.equal(out.state.features[0].uses, fish, 'every fish of it still there');
   assert.equal(fishOf(out.state, out.state.features[0]).length, fish);
-  assert.equal(out.state.features[0].castsLeft, content.features['roach-school'].lifetime - 1, 'but a cast older, so retrying until it hits costs its lifetime');
+  assert.equal(out.state.features[0].castsLeft, content.features['big-pike'].lifetime - 1, 'but a cast older, so retrying until it hits costs its lifetime');
   assert.deepEqual(out.state.weather, start.weather);
 });
 
@@ -725,39 +725,27 @@ test("a spot's own schools and big fish come up there, and the location's glint 
     for (const id of seen) assert.ok(allowed.has(id), id);
   }));
 
-test('landing in a school brings up one of its fish, if a fish bites, and fishes it out (D156)', () => {
-  let bitten = 0;
+test('landing on a big fish brings it up, and caught, it is gone from the water (D156)', () => {
   let fishedOut = false;
-  for (let seed = 1; seed <= 60; seed++) {
-    const start = withFeature(game(seed), 'roach-school');
+  for (let seed = 1; seed <= 30; seed++) {
+    const start = withFeature(game(seed), 'big-pike');
     const born = start.features[0].born;
-    const fish = start.features[0].uses;
     const out = castLine(start, 0, { landing: { x: 120, y: 100 } });
-    assert.ok(out.events.some((e) => e.type === 'feature-hit' && e.feature === 'roach-school'));
-    assert.equal(out.checkpoint.features[0].uses, fish, 'a voided cast leaves the feature as it was');
-    if (out.cast.line.kind !== 'fish') continue;
-    bitten++;
-    assert.equal(out.cast.line.fish.species, 'roach');
-    assert.equal(out.cast.line.fish.of, born, 'one of the school\u2019s own');
+    assert.ok(out.events.some((e) => e.type === 'feature-hit' && e.feature === 'big-pike'));
+    assert.equal(out.checkpoint.features[0].uses, 1, 'a voided cast leaves the feature as it was');
+    assert.ok(out.cast.line.kind === 'fish', 'a sure bite');
+    assert.equal(out.cast.line.fish.of, born, 'the feature\u2019s own fish');
     const done = strikeAfter(out.state, out.cast, 300);
-    const caught = done.events.some((e) => e.type === 'caught');
-    assert.equal(done.state.features.find((f) => f.born === born)?.uses, caught ? fish - 1 : fish);
-    if (caught) assert.ok(!done.state.bucket.some((b) => 'of' in b.fish || 'x' in b.fish), 'the bucket holds the fish, not its place in the pool');
-    // The last of a school: with it caught, the school is gone.
-    const last = structuredClone(start);
-    const one = fishOf(last, last.features[0])[0];
-    last.escaped[POOL] = last.escaped[POOL].filter((f) => f.of === undefined || f === one);
-    const lastCast = castLine(last, 0, { landing: { x: 120, y: 100 } });
-    if (lastCast.cast.line.kind !== 'fish') continue;
-    const end = strikeAfter(lastCast.state, lastCast.cast, 300);
-    if (!end.events.some((e) => e.type === 'caught')) continue;
-    assert.ok(end.events.some((e) => e.type === 'feature-gone' && e.fishedOut));
-    assert.ok(!end.state.features.some((f) => f.born === born));
+    if (!done.events.some((e) => e.type === 'caught')) {
+      assert.equal(done.state.features.find((f) => f.born === born)?.uses, 1, 'got away, still there');
+      continue;
+    }
+    assert.ok(!done.state.bucket.some((b) => 'of' in b.fish || 'x' in b.fish), 'the bucket holds the fish, not its place in the pool');
+    assert.ok(done.events.some((e) => e.type === 'feature-gone' && e.fishedOut));
+    assert.ok(!done.state.features.some((f) => f.born === born));
     fishedOut = true;
   }
-  // No bonus to the bite any more: about as often as any cast here.
-  assert.ok(bitten > 15 && bitten < 55, `a fish bit in ${bitten} of 60`);
-  assert.ok(fishedOut, 'a school was fished out');
+  assert.ok(fishedOut, 'a big fish was caught');
 });
 
 test('a big fish under the surface is at least Gigantic, and still a sure bite', () => {
@@ -767,8 +755,8 @@ test('a big fish under the surface is at least Gigantic, and still a sure bite',
   }
 });
 
-test('going elsewhere, a school\u2019s fish leave the pool with it (D156)', () => {
-  const start = withFeature({ ...game(3), known: { 'lake:spot:swamp': 'heard' } }, 'roach-school');
+test('going elsewhere, a big fish leaves the pool with its feature (D156)', () => {
+  const start = withFeature({ ...game(3), known: { 'lake:spot:swamp': 'heard' } }, 'big-pike');
   assert.ok(start.escaped[POOL].some((f) => f.of !== undefined));
   const there = travel(start, 'lake', 'swamp').state;
   assert.equal(there.spot, 'swamp');
@@ -776,11 +764,11 @@ test('going elsewhere, a school\u2019s fish leave the pool with it (D156)', () =
 });
 
 test('a cast that misses a feature is an ordinary cast', () => {
-  const state = withFeature(game(23), 'roach-school', { x: 60, y: 40 });
+  const state = withFeature(game(23), 'big-pike', { x: 60, y: 40 });
   const out = castLine(state, 0, { aim: { x: 200, y: 170 }, bounds: water });
   assert.ok(!out.events.some((e) => e.type === 'feature-hit'));
   assert.equal(out.state.features[0].uses, state.features[0].uses);
-  assert.ok(out.cast.line.kind !== 'fish' || out.cast.line.fish.of === undefined, 'never a school\u2019s fish from elsewhere');
+  assert.ok(out.cast.line.kind !== 'fish' || out.cast.line.fish.of === undefined, 'never a feature\u2019s fish from elsewhere');
 });
 
 // ---------- A full bucket (5.5, D57, D59) ----------

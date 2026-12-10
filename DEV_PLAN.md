@@ -142,7 +142,8 @@ Done: 9.1–9.4, 9.7.
 
 - [ ] **9.6** The dice's feel (D99): timing, where they land, the floating total. The ivory colour is settled, and
   13.7 settled what waits for the dice, a natural 20's colours and the dive's dice (D202).
-- [ ] **9.5** Installable and offline: web app manifest and service worker (R9.8, D55).
+- [ ] **9.5** Installable and offline: web app manifest and service worker (R9.8, D55). *The owner (2026-12-10):* the name
+  under the icon is **Fishing**; how a new version arrives is still to ask.
 
 ## Phase 11: What the real species do
 
@@ -348,6 +349,9 @@ the owner or a place in a phase.
   drawn whole every frame (about 12,000 pixels, as the prototype's page did); how a slow phone keeps up is unknown.
   The camera and the coloured bubbles' colour are kept in the module, not the run: two races at once (the art
   sheet's testbed and the game) would share them.
+- **The sweep of 2026-12-10, never seen in a browser:** the line shown when the scripts don't arrive (`index.html`:
+  a capturing error listener on the window; tried in no browser, with no network or otherwise), item icons in tooltips,
+  and the sans-serif fallback font. Fog dimming the moonlight is tested in node only.
 - **The dive's grey die (D208)** is checked by counting the grey die's colours anywhere in the screenshot, not on the
   die itself; the player's die greying (a strike lost) has only been seen in node, as `diveRollWon`'s tests.
 - **Never seen in a browser:** a fight manoeuvre's splash and its text over the bobber (no check reaches one, and
@@ -368,12 +372,6 @@ the owner or a place in a phase.
 - **Uncredited icons:** the fish and item icons drawn from Commons photos (D97, D98) aren't in `assets/CREDITS.md`;
   their sources are only in the local, untracked `docs/design/refs/credits.csv`. Many are CC BY or CC BY-SA, so
   they want listing before the game is shared more widely.
-- **The old schools' code stays (13.16, D203):** the school features are retired and listed nowhere, but the engine
-  still handles a feature of kind `school` (its few fish in the pool, `rules/pool.json`'s `school`, the scene's
-  milling shadows), and `test/game.test.js` still spawns `roach-school` to test it. Nothing in play brings one up;
-  it could go with its tests.
-- **A failed load** (the scripts never arrive, say no network for the graphics library) leaves a blank background.
-  A line of text could say so.
 - **The rivers' unlock order** (D161, D228): the river opens with the dwarf gourmet's order done, which points out
   the river mouth; the upper river (8.27) and the lower river (8.28) are off in the demo. The mouth's own
   `learnAfter` (50 casts at the river) and the lower river's (20) are left in place, unreachable while the rest of
@@ -407,7 +405,6 @@ the owner or a place in a phase.
   in the shade at night on the street has never been seen in a browser, nor a return in a later half of the year. The
   sewers' pool and its endangered eel have never been fished there; `npm run sim` never goes down.
   The sewers have no sky, so the HUD's time and weather go on as above ground while the scene stays lamp-lit.
-- **Fog doesn't dim the moonlight** (`src/engine/moon.js` reads only the clouds).
 - **From Review 3, small rules meeting oddly:** a second twin is lost without a word when the bucket is full; a
   predator can eat an endangered fish or a class fish in the tank; a Conservationist can let the same fish go,
   Recall it and let it go again, counting each time; a pool fish struck at in a dive and missed is still "new".
@@ -416,10 +413,6 @@ the owner or a place in a phase.
 - **The swamp's picture under the water is one all year:** no sinking leaves in autumn, no darker winter.
 - **The reedy shore's winter grass** sweeps through the lower reeds and may be too much next to the photo's dark
   mass; never judged.
-- **The fallback font** is still `ui-monospace, monospace` (`styles.css`) if Google Fonts doesn't load; with
-  Alegreya Sans the default, a plain sans-serif may be the better stand-in.
-- **Only fish show their icon in a tooltip** (D119); items could too, the same way (`icon` in `tipFor`,
-  `src/ui/links.js`).
 - **The buff bar's squares** aren't drawn at the scene's pixel scale (D71).
 - **A Tiny fish goes on the hook from a button** under the bucket's grid (5.8), since the bucket and the character
   pane don't show together on a phone; WoW would right-click it.

@@ -62,25 +62,6 @@
       "minimum": 0,
       "maximum": 100
     },
-    "school": {
-      "description": "How many fish a school feature brings into the pool (the bench only: schools form by themselves, D157).",
-      "type": "object",
-      "properties": {
-        "min": {
-          "type": "integer",
-          "minimum": 1
-        },
-        "max": {
-          "type": "integer",
-          "minimum": 1
-        }
-      },
-      "required": [
-        "min",
-        "max"
-      ],
-      "additionalProperties": false
-    },
     "show": {
       "description": "The chance (%) that a pool fish shows as a shadow from the bank, by the depth it swims at (D136).",
       "type": "object",
@@ -189,7 +170,6 @@
     "id",
     "add",
     "leave",
-    "school",
     "colourAt",
     "nameAt",
     "lookSkill",

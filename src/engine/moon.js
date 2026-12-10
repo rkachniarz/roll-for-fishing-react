@@ -74,18 +74,29 @@ export function solunarPeriod(minutes, fullMoonAt) {
 /**
  * The moonlight on the water at a game minute: 0 by day and in the twilight
  * (the sun above `dark`), else the part lit, times how high the moon stands
- * (whole from `fullLightAt`), times what the clouds let through.
+ * (whole from `fullLightAt`), times what the clouds let through, and the fog
+ * (`fogCover`), which the cloud level alone doesn't tell.
  * @param {number} minutes
  * @param {number} fullMoonAt
  * @param {number} clouds  The weather's cloud level.
+ * @param {boolean} [fog]  Its map cell is tagged fog.
  */
-export function moonlight(minutes, fullMoonAt, clouds) {
+export function moonlight(minutes, fullMoonAt, clouds, fog = false) {
   const rules = content.rules.moon;
   if (!rules) return 0;
   if (sunPosition(minutes).altitude >= rules.dark) return 0;
   const moon = moonPosition(minutes, fullMoonAt);
   const cover = rules.cloudCover[Math.min(rules.cloudCover.length - 1, Math.max(0, clouds))] ?? 1;
-  return moon.lit * clamp01(moon.altitude / rules.fullLightAt) * cover;
+  return moon.lit * clamp01(moon.altitude / rules.fullLightAt) * cover * (fog ? rules.fogCover ?? 1 : 1);
+}
+
+/**
+ * Whether a weather is fog: its map cell's tag (content/weather/), as the sky reads it.
+ * @param {{ season?: string, cell?: number } | undefined} weather
+ */
+export function isFog(weather) {
+  if (!weather?.season || typeof weather.cell !== 'number') return false;
+  return (content.weather[weather.season]?.weathers[weather.cell]?.tags ?? []).includes('fog');
 }
 
 /**
@@ -104,14 +115,14 @@ export function moonWords(moon) {
 /**
  * Everything the moon means for the fish now, or null for a state without a
  * moon (D168).
- * @param {{ time: number, fullMoonAt?: number, weather: { clouds: number } }} state
+ * @param {{ time: number, fullMoonAt?: number, weather: { clouds: number, season?: string, cell?: number } }} state
  * @returns {MoonNow | null}
  */
 export function moonNow(state) {
   if (typeof state.fullMoonAt !== 'number' || !content.rules.moon) return null;
   const moon = moonPosition(state.time, state.fullMoonAt);
   const night = sunPosition(state.time).altitude < content.rules.moon.dark;
-  const light = moonlight(state.time, state.fullMoonAt, state.weather?.clouds ?? 0);
+  const light = moonlight(state.time, state.fullMoonAt, state.weather?.clouds ?? 0, isFog(state.weather));
   const now = { phase: moon.phase, lit: moon.lit, name: moon.name, altitude: moon.altitude, night, light, period: solunarPeriod(state.time, state.fullMoonAt) };
   return { ...now, words: moonWords(now) };
 }

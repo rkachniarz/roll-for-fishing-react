@@ -109,7 +109,6 @@ the `?dev` bench can change (`src/engine/values.js`), the content itself (fish, 
 - `shoal` = `3`: This many of a shoaling kind in a pool swim as a school.
 - `shoalGap` = `{ x: 6, y: 3 }`: How far apart, in scene pixels across and up, the fish of a school keep.
 - `drift` = `4`: How many scene pixels a pool fish may drift with each cast, at most; half as much up and down.
-- `school` = `{ min: 3, max: 5 }`: How many fish a school feature brings into the pool (the bench only: schools form by themselves, D157).
 - `colourAt` = `2`: From this many looks, Look Underwater shows a fish in its colours; before, as a shadow.
 - `nameAt` = `3`: From this many looks, the player knows what the fish is: the log names it and the journal lists it.
 - `lookSkill` = `{ shadow: 1, colour: 2, named: 3 }`: Fishing Skill on the roll against a pool fish looked at, by how well it is known: its shadow, its colours, its name (D217). A class fish looked at counts as named.
@@ -163,6 +162,7 @@ the `?dev` bench can change (`src/engine/values.js`), the content itself (fish, 
 - `dark` = `-6`: The sun's height, in degrees (negative: under the horizon), below which the night is dark enough for the moonlight to count. Above it the moonlight is 0, and no night is dark.
 - `fullLightAt` = `20`: The moon's height, in degrees, from which its light is whole; lower, it fades to nothing at the horizon.
 - `cloudCover` = `[1, 0.9, 0.7, 0.25, 0.1, 0]`: How much of the moonlight gets through, by cloud level (0 clear up to 5 black, rules/weather-scales.json).
+- `fogCover` = `0.3`: How much of the moonlight gets through fog, on top of the clouds' share (a weather whose map cell is tagged fog). Claude's guess.
 - `periods` = a list of 2: The anglers' moon tables: `major` while the moon stands due south or due north under the earth, `minor` around moonrise and moonset, each `hours` either side. A major period wins over a minor one. Outdoors, each is a buff with its `effects`; while one lasts, a pool's turn (D157) has its predators eat `eat` times as often and brings `arrive` more fish.
 
 **`content/rules/omens.json`** (described in `schemas/omens.schema.json`):

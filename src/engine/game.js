@@ -333,7 +333,7 @@ export function castLine(state, now, { aim = null, bounds = null, landing = null
     lineValues = valuesFor(state, [...lineExtra, { label: champion.class, effects: [{ value: 'biteCertain', add: 1 }] }]);
     events.push({ type: 'champion-hit', fish: champion.fish });
   } else if (hit && feature) {
-    // A school or a big fish is as many as its fish in the pool (D156); anything else is used once more.
+    // A big fish is there while its fish is in the pool (D156); anything else is used once more.
     if (!feature.fish) hit.uses--;
     lineValues = valuesFor(state, [...lineExtra, { label: feature.id, effects: feature.effects ?? [] }]);
     events.push({ type: 'feature-hit', feature: feature.id });
@@ -408,8 +408,8 @@ export function rollShown(state, values, kind) {
  * @param {Values} values
  * @param {Record<string, Dice>} dice
  * @param {any} [feature]  The surface feature the cast landed in, from content.
- * @param {import('./features.js').Feature | null} [hit]  That feature on the water: a school's fish and a big
- *   fish are the pool's, marked as its own (D156).
+ * @param {import('./features.js').Feature | null} [hit]  That feature on the water: a big fish is the pool's,
+ *   marked as the feature's own (D156).
  * @param {import('./champions.js').Champion | null} [champion]  The class fish cast by (D114).
  * @param {PoolFish | null} [aimed]  The pool fish whose shadow the cast landed on (D156).
  * @returns {{ line: Line, rolls: Roll[] }}
@@ -450,7 +450,7 @@ function rollLine(state, values, dice, feature = null, hit = null, champion = nu
   if (Object.values(depthBites).some(Boolean) && !nonFish) {
     // A fish that got away here may come back: the more there are, the likelier (R3.6).
     const key = poolKey(state);
-    // The pool's own fish; a school's and a big fish are theirs, and come up only when cast at (D156).
+    // The pool's own fish; a big fish is its feature's, and comes up only when cast at (D156).
     const pool = (state.escaped[key] ?? []).filter((f) => f.of === undefined && canBite(f.species));
     /** @param {PoolFish} one  Out of the pool, onto the line. */
     const take = (one) => {
@@ -477,7 +477,7 @@ function rollLine(state, values, dice, feature = null, hit = null, champion = nu
       // A class fish isn't the pool's: it holds its spot, and stays there if pulled out too early (D114).
       fish = canBite(champion.fish.species) ? champion.fish : null;
     } else if (feature?.fish) {
-      // A school or a big fish: one of its own fish, if one bites at this depth; no other.
+      // A big fish: its own fish, if it bites at this depth; no other.
       const theirs = hit ? (state.escaped[key] ?? []).filter((f) => f.of === hit.born && canBite(f.species)) : [];
       if (theirs.length) {
         fish = onLine(take(theirs.length === 1 ? theirs[0] : theirs[dice.line.getRandomNumber(0, theirs.length - 1)]));
@@ -624,7 +624,7 @@ export function travel(state, location, spot, { force = false } = {}) {
   // A lit ability acts on a fish at the spot it lit up; it goes dark here, as
   // it does when the next line goes out (D96).
   const next = structuredClone(state);
-  // The schools and big fish stay behind, and their fish go from the pool with them (D156).
+  // The big fish stay behind, and their fish go from the pool with them (D156).
   partFish(next);
   // Where they came from, for a place that hides (D196).
   Object.assign(next, { location, spot, features: [], lit: {}, cameFrom: { location: state.location, spot: state.spot } });
@@ -953,7 +953,7 @@ function resolveCast(state, cast) {
         // A class fish stays where it is, and is met again there (D114).
         champion.fish = escaped;
       } else {
-        // Back into the pool, where the bobber was. A school's fish is still the school's. A big fish swims
+        // Back into the pool, where the bobber was. A feature's fish that doesn't swim off stays its own. A big fish swims
         // off somewhere else and can be tried again, the same fish (D85); after its last escape it is on its
         // own, a fish of the pool like any other (D156).
         const theirs = hit && fish.of === hit.born;

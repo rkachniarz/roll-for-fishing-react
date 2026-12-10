@@ -167,6 +167,15 @@
   </form>
 </dialog>
 
+<!-- The scripts never arriving (no network for the graphics library, say) would leave a blank page: a failed
+     script's error comes to the window while capturing. The words are here, not in src/strings.js, which
+     didn't load either. The tag below stays as it is: tools/build-artifact.mjs replaces it. -->
+<p class="load-failed">The game couldn't load. Check the connection, then reload the page.</p>
+<script>
+  addEventListener('error', (e) => {
+    if (e.target instanceof HTMLScriptElement && e.target.type === 'module') document.body.dataset.phase = 'failed';
+  }, true);
+</script>
 <script type="module" src="./src/main.js"></script>
 </body>
 </html>

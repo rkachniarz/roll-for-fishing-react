@@ -912,7 +912,7 @@ function applyEffect(state, effect, dice) {
       if (!effect.open && state.location === effect.location) {
         const start = content.rules['new-game'];
         if (state.locked === effect.location) state.locked = null;
-        // As with `go`: the schools and big fish stay behind with their fish, and a lit ability goes dark.
+        // As with `go`: the big fish stay behind with their fish, and a lit ability goes dark.
         partFish(state);
         state.cameFrom = { location: state.location, spot: state.spot };
         state.location = start.location;

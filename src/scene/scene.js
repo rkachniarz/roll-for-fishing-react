@@ -107,7 +107,7 @@ const ROD_TIP = { x: SIZE / 2, y: SIZE + 6 };
  * A surface feature as the scene draws it (R14): where it is, what kind, and
  * how much is left of it.
  * @typedef {{ id: string, kind: string, x: number, y: number, uses: number, born: number, aura?: string, species?: string }} SceneFeature
- *   `aura`: a class fish's colour (D114); `species`: a school's or big fish's, for its shadows (R20.2).
+ *   `aura`: a class fish's colour (D114); `species`: a big fish's, for its shadow (R20.2).
  */
 
 /**
@@ -244,7 +244,7 @@ export async function createScene(canvas, rand, look = {}) {
   const play = new Container();
   app.stage.addChild(play);
 
-  // Fish just under the surface (R20.2): schools and big fish, as swimming shadows.
+  // Fish just under the surface (R20.2): big fish, as swimming shadows; the pool's schools are drawn with its fish (D157).
   const surfaceFish = createShoal(play, rand);
 
   const ripples = createRings(PALETTE.ripple);
@@ -454,23 +454,8 @@ export async function createScene(canvas, rand, look = {}) {
       const cy = Math.round(at.y);
       const far = cy < farLine;
       const phase = i * 1.7;
-      if (f.kind === 'school' && f.species) {
-        // Small fish milling about under the surface (R20.2): as many as the school has in the pool (D156).
-        const r = far ? 12 : 18;
-        for (let n = 0; n < f.uses; n++) {
-          shadows.push({ key: `${key}-${n}`, species: f.species, look: 'small', box: { x0: cx - r, y0: cy - r * 0.5, x1: cx + r, y1: cy + r * 0.5 } });
-        }
-      } else if (f.kind === 'school') {
-        // Fish backs milling about; fewer as it is fished out.
-        const count = 2 + f.uses * 2;
-        for (let n = 0; n < count; n++) {
-          const a = phase + n * 2.4 + now / (1400 + n * 90);
-          const r = (far ? 4 : 6) + ((n * 3) % (far ? 5 : 8));
-          const x = Math.round(cx + Math.cos(a) * r);
-          const y = Math.round(cy + Math.sin(a) * r * 0.4);
-          featureLayer.rect(x, y, far ? 2 : 3, 1).fill({ color: PALETTE.shadow, alpha: 0.7 });
-        }
-      } else if (f.kind === 'champion') {
+      // The old schools' milling shadows are gone with them (D203): schools form in the pool now (D157).
+      if (f.kind === 'champion') {
         // A class fish (D114): the fish below the surface in a glowing ring of
         // its class's colour.
         const x = Math.round(cx + Math.sin(now / 2600 + phase) * 3);

@@ -16,6 +16,12 @@
       "type": "number",
       "exclusiveMinimum": 0
     },
+    "fogCover": {
+      "description": "How much of the moonlight gets through fog, on top of the clouds' share (a weather whose map cell is tagged fog). Claude's guess.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
     "cloudCover": {
       "description": "How much of the moonlight gets through, by cloud level (0 clear up to 5 black, rules/weather-scales.json).",
       "type": "array",

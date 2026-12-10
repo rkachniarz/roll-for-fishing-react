@@ -136,9 +136,10 @@ export function featureAt(features, landing) {
 }
 
 /**
- * A feature comes up on the water. A school or a big fish brings its fish
- * into the spot's pool with it (D156): a school's few, or the one big fish,
- * rolled now and marked as its own. Changes `state` in place.
+ * A feature comes up on the water. A big fish brings itself into the spot's
+ * pool (D156), rolled now and marked as the feature's own. (The old schools
+ * brought a few; they are retired, D203, and schools form in the pool, D157.)
+ * Changes `state` in place.
  * @param {import('./state.js').GameState} state
  * @param {string} id  A feature id.
  * @param {{ x: number, y: number }} at
@@ -151,15 +152,12 @@ export function bringFeature(state, id, at, dice, condition) {
   /** @type {Feature} */
   const feature = { id, x: at.x, y: at.y, uses: def.uses, castsLeft: def.lifetime, born: state.book.casts };
   if (def.fish?.length) {
-    const school = content.rules.pool.school;
-    const count = def.kind === 'school' ? dice.getRandomNumber(school.min, school.max) : 1;
     const minBand = def.minBand ? sizeBands().findIndex((/** @type {{ id: string }} */ b) => b.id === def.minBand) : 0;
     const key = poolKey(state);
     /** @type {import('./state.js').PoolFish[]} */
     const fish = [];
-    for (let i = 0; i < count; i++) {
-      const species = pick(def.fish, dice);
-      if (!species?.id) continue;
+    const species = pick(def.fish, dice);
+    if (species?.id) {
       // As the pool's own (D153): none of the player's values.
       fish.push({ ...rollFish(species.id, { fishSizeBand: 0, fishDifficulty: 0, fishXp: 0 }, dice, { minBand, condition }), wild: true, of: feature.born });
     }
@@ -190,7 +188,7 @@ export function updateFeatures(state, dice, { appear = true, champions, extraCha
   for (const f of state.features) {
     const def = content.features[f.id];
     const next = { ...f, castsLeft: f.castsLeft - 1 };
-    // A school or a big fish is as many as its fish still in the pool (D156).
+    // A big fish is there while its fish is still in the pool (D156).
     if (def.fish) next.uses = fishOf(state, f).length;
     if (next.uses <= 0 || next.castsLeft <= 0) {
       events.push({ type: 'feature-gone', feature: f.id, fishedOut: next.uses <= 0 });
@@ -216,7 +214,7 @@ export function updateFeatures(state, dice, { appear = true, champions, extraCha
     if (champion.length) return [...events, ...champion];
     // Schools form by themselves from the pool's fish (D157): only the rest come up from the list.
     const choice = pick(
-      list.filter((/** @type {{ id: string }} */ e) => !content.features[e.id].retired && content.features[e.id].kind !== 'school'),
+      list.filter((/** @type {{ id: string }} */ e) => !content.features[e.id].retired),
       dice,
     );
     if (choice) {

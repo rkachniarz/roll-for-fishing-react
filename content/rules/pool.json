@@ -13,10 +13,6 @@
     "y": 3
   },
   "drift": 4,
-  "school": {
-    "min": 3,
-    "max": 5
-  },
   "colourAt": 2,
   "nameAt": 3,
   "lookSkill": {

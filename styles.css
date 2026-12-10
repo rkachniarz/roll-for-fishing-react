@@ -145,6 +145,21 @@ body[data-phase='loading'] > * {
   visibility: hidden;
 }
 
+/* The scripts never arrived (index.html): only the line saying so. */
+.load-failed {
+  display: none;
+}
+body[data-phase='failed'] > * {
+  display: none;
+}
+body[data-phase='failed'] > .load-failed {
+  display: block;
+  max-width: 28em;
+  margin: 30vh auto 0;
+  padding: 0 1em;
+  text-align: center;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -154,7 +169,8 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font), ui-monospace, monospace;
+  /* If Google Fonts doesn't load, a plain sans-serif, as near the usual Alegreya Sans as any. */
+  font-family: var(--font), system-ui, sans-serif;
   /* Pixelify Sans draws its "fi" ligature as an "A": "fisher" read "Asher". */
   font-variant-ligatures: none;
   font-size: calc(17px * var(--type));

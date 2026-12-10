@@ -17303,6 +17303,7 @@ export const content = {
         0.1,
         0
       ],
+      "fogCover": 0.3,
       "periods": [
         {
           "id": "major",
@@ -17449,10 +17450,6 @@ export const content = {
         "y": 3
       },
       "drift": 4,
-      "school": {
-        "min": 3,
-        "max": 5
-      },
       "colourAt": 2,
       "nameAt": 3,
       "lookSkill": {

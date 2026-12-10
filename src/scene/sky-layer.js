@@ -36,7 +36,7 @@ import { moonlight } from '../engine/moon.js';
 import { TIME } from '../engine/time.js';
 import { seasons } from '../engine/weather.js';
 import { isBloodMoon, isGreenSun } from './light.js';
-import { CLOUD_PATTERNS, FILM, SKY_SIZE, SKY_W, driftSpeed, layOutSky, rampColours, skySpec } from './clouds.js';
+import { CLOUD_PATTERNS, FILM, SKY_SIZE, SKY_W, driftSpeed, layOutSky, rampColours, skySpec, weatherTags } from './clouds.js';
 import { windAcross } from './wind.js';
 
 /** Pixels per degree of height above the horizon (Claude's pick): about the width's 256 px per 60°, so the sky isn't stretched; the picture's top is then 27° up (docs/sources.md). */
@@ -708,7 +708,7 @@ export function createSkyLayer(rand) {
       target.moonOff = world.facing === null ? 999 : wrap180(m.bearing - world.facing);
       target.phase = m.phase;
       target.moonUp = m.lit > 0.03;
-      target.light = moonlight(world.time, world.fullMoonAt, world.weather.clouds ?? 0);
+      target.light = moonlight(world.time, world.fullMoonAt, world.weather.clouds ?? 0, weatherTags(world.weather).includes('fog'));
       target.blood = isBloodMoon(world);
     } else {
       target.moonUp = false;

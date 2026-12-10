@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { content } from '../src/generated/content.js';
 import { moonHourAngle, moonPosition, sunPosition } from '../src/engine/sky.js';
-import { moonNow, moonWords, moonlight, solunarPeriod } from '../src/engine/moon.js';
+import { isFog, moonNow, moonWords, moonlight, solunarPeriod } from '../src/engine/moon.js';
 import { preferencesMet } from '../src/engine/tables.js';
 import { momentOf, valuesFor } from '../src/engine/game.js';
 import { conditionBuffs } from '../src/engine/conditions.js';
@@ -62,6 +62,7 @@ test('moonlight: none by day, most from a high full moon in a clear sky, none un
   assert.ok(moonlight(midnight, full, 0) > 0.9, String(moonlight(midnight, full, 0)));
   assert.ok(moonlight(midnight, full, 3) < moonlight(midnight, full, 0), 'clouds dim it');
   assert.equal(moonlight(midnight, full, 5), 0, 'black cloud hides it');
+  assert.ok(moonlight(midnight, full, 1, true) < moonlight(midnight, full, 1), 'fog dims it too');
   const noon = find(full, (m) => sunPosition(m).altitude > 5);
   assert.equal(moonlight(noon, full, 0), 0, 'no moonlight by day');
   // At new moon there is next to none.
@@ -148,4 +149,14 @@ test('the pools feel the moon tables: more come in a major period (D157)', () =>
     return total;
   };
   assert.ok(count(true) > count(false), 'one more on the move');
+});
+
+test('fog is read off the weather\u2019s map cell, and dims the moonlight', () => {
+  const cells = content.weather.autumn.weathers;
+  const fog = cells.findIndex((/** @type {{ tags?: string[] }} */ w) => w.tags?.includes('fog'));
+  const clear = cells.findIndex((/** @type {{ tags?: string[] }} */ w) => !w.tags?.includes('fog'));
+  assert.ok(fog >= 0 && clear >= 0);
+  assert.equal(isFog({ season: 'autumn', cell: fog }), true);
+  assert.equal(isFog({ season: 'autumn', cell: clear }), false);
+  assert.equal(isFog(undefined), false);
 });

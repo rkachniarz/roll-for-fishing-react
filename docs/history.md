@@ -583,6 +583,14 @@ How it works is D96.
   `bottle-done`, the four `background-…`), now marked `kept:`. Nothing was read and never set. The Guild, the
   escaped prisoner and the inn come out as one chain, since the innkeeper's chatter reads the Guild's trust.
 
+- **Known gaps, a sweep** (2026-12-10, the owner's picks). The old schools' code is gone (D203): a feature brings one
+  fish now, a big fish's (`bringFeature`), `rules/pool.json`'s `school` and the scene's milling shadows went, and
+  the feature tests use `big-pike` instead of `roach-school` (whose id, as every school's, stays retired, D44); the
+  big fish's draws are unchanged. Fog dims the moonlight: `fogCover` (0.3) in `rules/moon.json`, read through
+  `isFog` (`src/engine/moon.js`) for the fish and `weatherTags` for the sky. Items show their icon in a tooltip,
+  as fish do (D119). The fallback font is `system-ui, sans-serif`. A page whose scripts never arrive says so in a
+  line (`index.html`, `.load-failed`) instead of staying blank.
+
 ## Phase 9: Balance and finish (in progress)
 
 - **9.3** A save to a file: Save to a file in the in-game menu downloads the game as JSON; Load from a file on the

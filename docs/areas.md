@@ -520,7 +520,6 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 - D142 Event pictures are icons, in a round portrait
 - D149 Spawning, by the water's temperature _(refined by D153 and D157)_
 - D151 Shoaling _(refined by D154)_
-- D156 The pool turns over, and a shadow is a fish to aim at _(refined by D157)_
 - D157 The simulation under the surface _(refined by D203)_
 - D158 The swamp, painted
 - D159 A picture under the water per painted spot
@@ -539,6 +538,7 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 - D196 The owner's answers on 8.19 _(refined by D204 and D228)_
 - D198 The Guild comes calling, and the sewers _(refined by D204)_
 - D202 The owner's answers on REVIEW.md, first batch _(refined by D205 and D208)_
+- D203 The owner's answers on REVIEW.md: the fish pass _(refined by D208 and D219)_
 - D208 The owner's notes on REVIEW.md, 2026-12-04
 - D209 The water devil: fish-bombs, a minigame drawn on the scene _(refined by D227)_
 - D218 Jump In as first meant; the dive a level-5 upgrade; Overwhelm at level 7 _(refined by D219 and D225)_
