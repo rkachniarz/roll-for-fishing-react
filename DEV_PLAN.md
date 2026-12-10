@@ -410,7 +410,9 @@ the owner or a place in a phase.
   Recall it and let it go again, counting each time; a pool fish struck at in a dive and missed is still "new".
 - **The tank's hiding zone** (80 by 36) covers most of the glass (96 by 66), so small fish beside a pike flee about a
   third of the time. (Hiding now goes by the actual fish, as meals do, since 13.14.)
-- **The swamp's picture under the water is one all year:** no sinking leaves in autumn, no darker winter.
+- **The pictures under the water are one all year and one all day** (the swamp's and the still water's): no sinking
+  leaves in autumn, no ice or darker winter, no dusk or night. The owner's thought (2026-12-10): perhaps a tint over
+  them, by season and by the hour, rather than a painting for each.
 - **The reedy shore's winter grass** sweeps through the lower reeds and may be too much next to the photo's dark
   mass; never judged.
 - **The buff bar's squares** aren't drawn at the scene's pixel scale (D71).
@@ -434,7 +436,8 @@ placeholder, it's added here.
   4.2's placeholder looks (each spot's `look` in `content/locations/`).* Painted so far: still water (the pond, D115,
   D116; autumn and summer) and the reedy shore (D117, D118; all four seasons). The swamp (D158; all four seasons,
   from the photos in `docs/design/swamp/`), waiting on the owner's final pass, with the first picture under the
-  water (D159); the pond's and the reedy shore's are still to do. Spots painted from now on are painted without a
+  water (D159); the pond's first pass is in (`src/scene/pond-under.js`, from the owner's aquarium photo), the reedy
+  shore's is still to do. Spots painted from now on are painted without a
   sky, only their horizon, facing the spot's way (D166, D169).
   *Placeholder (D171):* every other spot shows the open water (`paintOpen`), the reedy shore's lake without the
   reeds, facing the spot's way, with its old `tint` over the water; the owner may make copies of it with slight

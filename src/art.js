@@ -26,6 +26,7 @@ import { SWAMP, SWAMP_AUTUMN, SWAMP_H, SWAMP_SUMMER, SWAMP_W, SWAMP_WINTER, swam
 import { paintSwamp } from './scene/swamp.js';
 import { CLOUD_PATTERNS, FILM, rampColours, skySpec } from './scene/clouds.js';
 import { SWAMP_UNDER, swampUnderStill } from './scene/swamp-under.js';
+import { POND_UNDER, pondUnderStill } from './scene/pond-under.js';
 import { BOBBER, BOBBER_DIPPED, BOBBER_FAR, PALETTE, SPLASH, WAVES, bobberKeys, paintGrid } from './scene/sprites.js';
 import { ICONS, KEYS as ICON_KEYS, OWN_KEYS, paintIcon } from './scene/icons.js';
 import { TRIALS } from './art-trials.js';
@@ -509,6 +510,11 @@ section(
     }
     await pondCard(pondSummer, 'Pond in summer, breezy', SUMMER_DAY, 640, 320, 'summer');
     await pondCard(pondSummer, 'Pond in summer, 256 wide', SUMMER_DAY, 384, 256, 'summer');
+    // Under its water (D159): what Look Underwater and the dive show here.
+    const under = el('div', { class: 'row' });
+    pond.append(el('h3', {}, ['Under the water (src/scene/pond-under.js), from the owner’s aquarium photo: the mossy sunk trunk, sand, ribbon weed']), under);
+    const rand = createRng(deriveSeed(seed, 'scenery'));
+    stillCard(under, 'Under the still water', pondUnderStill(() => rand.next()), `pond-under-seed${seed}.png`);
   },
 );
 
@@ -1473,6 +1479,7 @@ section('Palettes', 'Every colour the art uses. A new colour gets a name here be
   palette('Scene sprite keys', bobberKeys(null)),
   palette('Still water, the pond (POND in src/scene/pond.js)', POND),
   palette('Still water in summer (POND_SUMMER in src/scene/pond.js)', POND_SUMMER),
+  palette('Under the still water (POND_UNDER in src/scene/pond-under.js)', POND_UNDER),
   palette('The sky by day, spring (SKY_DAY in src/scene/sky-layer.js)', SKY_DAY.spring),
   palette('The sky by day, summer', SKY_DAY.summer),
   palette('The sky by day, autumn', SKY_DAY.autumn),

@@ -27,6 +27,13 @@ Items with no note are left alone.
 
 Newest first.
 
+## Under the still water: to look at on the art sheet (D159)
+
+- **The first pass from your aquarium photo** (`src/scene/pond-under.js`; art sheet, "Still water (the pond)", at
+  the bottom; in the game, Look Underwater or the dive at the still water). Does it read as the photo? The trunk
+  comes down from the top left and lies along the back, the ribbon weed stands at both sides with one ribbon across
+  the sand, and the middle is kept open for the fish. The colours are by eye, a little darker than the photo.
+
 ## The sweep of known gaps: Claude's calls (2026-12-10)
 
 - **Fog lets 0.3 of the moonlight through** (`fogCover`), on top of the clouds' share. Thicker or thinner?

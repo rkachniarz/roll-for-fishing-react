@@ -214,6 +214,15 @@ Which photo gave what is in the comments at the head of `src/scene/pond.js`, `re
   it so a bobber can land on one; the reedy shore's (118-180) goes down to just above the lowest reed tips; the
   swamp's (128-204) is a little bigger, and nothing drawn over the bobber reaches into it. `farLine` (the pond's
   145, about a quarter down its water; the reedy shore's 136, the swamp's 150) is by eye the same way.
+- **Under the still water and the reedy shore:** the owner's own photos, taken at the Gdynia aquarium through thick
+  glass (so the haze, scratches and glare are partly the glass, not the water). The still water's main reference is
+  `docs/design/photo-underwater-still-water.jpg` (a mossy log over sand, eelgrass-like ribbons, sticklebacks),
+  painted in `src/scene/pond-under.js`: the trunk's curve, the sand, the stones and the weed tufts follow the photo
+  loosely; the far bank's post is its middle column of algae; the shafts, the colours (by eye, a little darker) and
+  the trunk's moss pattern are Claude's. The photo's lamp is the light in the middle. The reedy shore's (not painted
+  yet) are `photo-underwater-reedy-shore-1.jpg` (a reed bed with fluffy,
+  overgrown heads under hazy light, a dark log in front) and `-2.jpg` (a dense tuft of thin rush stems lit yellow
+  from above).
 - **The reedy shore's outline** (`SKETCH_TOP`) is read off the owner's sketch column by column, with their red line
   over the painting from x 24 to 123 and 180 to 268; blade tips poke up to 7 px over it so the edge is ragged.
 
