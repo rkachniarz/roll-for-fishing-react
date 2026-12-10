@@ -5,7 +5,8 @@ this looks ahead to (`docs/ideas.md`), plans (`DEV_PLAN.md`).
 
 A finding for the owner (DEV_PLAN.md 8.24, 2026-11-30), taken at commit `b618d02`. The question: as the game grows the
 way `docs/ideas.md` describes (the world sim, the villagers and their families, dialogue, the town, many more events
-and items), will this stack keep up?
+and items), will this stack keep up? **Refreshed on 2026-12-10** at commit `c318bad`, after the first big minigame
+(the fish race, D234), with point and click (D194) and quest chains now in play too; the owner's answers are D235.
 
 - **PixiJS** draws the scene (the water, the sky, the fish).
 - **Plain DOM** for everything around it: panes, the log, tooltips, windows. No framework (a framework is a library
@@ -23,29 +24,37 @@ fixed by tidying, not by new tools: **`src/main.js`** keeps growing because ever
 **the world sim's save** will grow without limit if it keeps a history of everything. Neither needs a framework, a
 build step or a database.
 
+**On 2026-12-10, the same.** The fish race showed a minigame can bring a view of its own (a 2D canvas, outside Pixi)
+without the stack in the way. What grew is the wiring: `src/main.js` faster than before, a branch per minigame in it
+and in `src/scene/minigames.js`, and quest chains whose flags nothing checks. Both are tidying (D235), below as 1, 7
+and 8.
+
 ## The numbers
 
 How each was taken is beside it. Measured on the owner's desktop (Windows 10, Node 22.16); a phone is slower, by how
 much is not measured.
 
-| What | Now | How measured |
-|---|---|---|
-| Source, without generated files | 34,025 lines in 87 files | `wc -l` over `git ls-files 'src/*.js'` |
-| `src/main.js` | 2,643 lines, 107 kB | `wc -l` |
-| Biggest other files | `icons.js` 6,740 lines (icons drawn as code), `game.js` 1,350, `swamp-pixels.js` 1,343, `pond.js` 1,325, `clouds.js` 1,321 | `wc -l` |
-| Content | 430 files: 123 fish, 121 items, 57 surface features, 31 events, 24 perks, 15 buffs, 5 locations… | `git ls-files content/<kind>` |
-| `src/generated/content.js` | 571 kB, 22,788 lines; 69 kB gzipped | `ls -l`, `gzip -c \| wc -c` |
-| A saved game | 22 kB (5 kB gzipped) after 5,000 casts; levels off | see below |
-| One cast, played by the engine | 0.95 ms | see below |
-| One game day passing (asleep) | 0.46 ms | see below |
-| Writing the save (`JSON.stringify`) | 0.06 ms | 1,000 runs, averaged |
-| Page: modules | 85 of ours, plus PixiJS | esbuild's list of inputs from `src/main.js` |
-| Page: our code | 2.07 MB raw, 544 kB gzipped | the same, each file gzipped |
-| Page: PixiJS | 841 kB raw, 238 kB compressed | downloaded from jsDelivr |
-| Page load, to the title screen | 0.4 s on the desktop; 6 s on a slow phone; 94 requests, 844 kB transferred | headless Chromium against `serve`, empty cache; "slow phone": 1.6 Mbit/s, 150 ms latency, the processor slowed four times |
-| `npm test` | 407 tests, 6.5 s | its own `duration_ms` |
-| `npm run verify` | 388 checks, 5 min 15 s | wall clock |
-| `dist/artifact.html` | 1.65 MB (388 kB gzipped); loads in 4.5 s on the same slow phone | `npm run build`, then as page load |
+The second column is 2026-11-30; the third, 2026-12-10, taken the same way where filled ("–": not taken again).
+
+| What | 2026-11-30 | 2026-12-10 | How measured |
+|---|---|---|---|
+| Source, without generated files | 34,025 lines in 87 files | 39,993 lines in 93 files | `wc -l` over `git ls-files 'src/*.js'` |
+| `src/main.js` | 2,643 lines, 107 kB | 3,187 lines, 135 kB | `wc -l` |
+| Biggest other files | `icons.js` 6,740 lines (icons drawn as code), `game.js` 1,350, `swamp-pixels.js` 1,343, `pond.js` 1,325, `clouds.js` 1,321 | `icons.js` 6,878, `art.js` 1,507, `game.js` 1,443, `engine/fish-race.js` 1,005 | `wc -l` |
+| Content | 430 files: 123 fish, 121 items, 57 surface features, 31 events, 24 perks, 15 buffs, 5 locations… | 455: 124 fish, 123 items, 57 features, 42 events, 26 perks, 15 buffs, 5 locations… | `git ls-files content/<kind>` |
+| `src/generated/content.js` | 571 kB, 22,788 lines; 69 kB gzipped | 671 kB, 26,256 lines; 80 kB gzipped | `ls -l`, `gzip -c \| wc -c` |
+| Save version, random streams | – | 39, 20 | `SAVE_VERSION`, `STREAMS` in `src/engine/state.js` |
+| A saved game | 22 kB (5 kB gzipped) after 5,000 casts; levels off | – | see below |
+| One cast, played by the engine | 0.95 ms | – | see below |
+| One game day passing (asleep) | 0.46 ms | – | see below |
+| Writing the save (`JSON.stringify`) | 0.06 ms | – | 1,000 runs, averaged |
+| Page: modules | 85 of ours, plus PixiJS | – | esbuild's list of inputs from `src/main.js` |
+| Page: our code | 2.07 MB raw, 544 kB gzipped | – | the same, each file gzipped |
+| Page: PixiJS | 841 kB raw, 238 kB compressed | – | downloaded from jsDelivr |
+| Page load, to the title screen | 0.4 s on the desktop; 6 s on a slow phone; 94 requests, 844 kB transferred | – | headless Chromium against `serve`, empty cache; "slow phone": 1.6 Mbit/s, 150 ms latency, the processor slowed four times |
+| `npm test` | 407 tests, 6.5 s | 523 `test(` calls in `test/` (a count, not run) | its own `duration_ms` |
+| `npm run verify` | 388 checks, 5 min 15 s | – | wall clock |
+| `dist/artifact.html` | 1.65 MB (388 kB gzipped); loads in 4.5 s on the same slow phone | – | `npm run build`, then as page load |
 
 **How `src/main.js` and the content grew** (lines, and the generated content's size, at the last commit of each
 day; `git show <commit>:<file>`):
@@ -59,6 +68,7 @@ day; `git show <commit>:<file>`):
 | 2026-11-20 | 2,191 | 29,263 | 74 | 426 kB |
 | 2026-11-25 | 2,437 | 32,404 | 81 | 470 kB |
 | 2026-11-30 | 2,643 | 34,025 | 87 | 571 kB |
+| 2026-12-10 | 3,187 | 39,993 | 93 | 671 kB |
 
 **The save.** `tools/sim.mjs`, copied to a scratch folder, played one Rogue game of 5,000 casts (about 130 game
 days) and printed the saved game's length now and then: 3.5 kB at the first cast, 15 kB at 100, 20 kB at 500,
@@ -103,6 +113,12 @@ it loaded to be safe.
    window (dialogue), so the new window gets its own file from the start.
 2. **Split it now, as a task of its own.** The same work, before it is needed.
 3. **Leave it.** Works, but every feature makes the next one slower to place.
+
+**2026-12-10:** 544 lines in ten days, faster than before. About 400 of them are the minigames' section, where
+every function branches on the game (`if (game.game === 'fish-bombs') … 'fish-race'`); `src/scene/minigames.js` names
+the games 19 times. Each new minigame adds a branch in each place. **Answered (D235):** before the next minigame
+(the first step of 14.5), a minigame interface (each game one rules file and one drawing file with the same parts,
+dispatched without a branch per game) and the split above.
 
 ### 2. The world sim's save
 
@@ -181,21 +197,41 @@ slowest part of ending a task, and the one to watch.
 2. **Run verify's checks in several browser pages at once.** Touches `tools/verify.mjs` only; checks that share a
    save would need their own browser context, which most already have.
 
+### 7. Quest chains that nothing checks
+
+Quests are flags, counters and timers in events' words (`docs/events.md`), and the one-of-several-ways pattern
+(D231) is plain content too. That keeps them simple to write, but `npm run content` checks schemas, not whether a
+flag one event reads is set by any other. A grep on 2026-12-10 (`set:`/`clear:` against `flag`/`no-flag` in
+`content/`) found about 18 names set and seemingly never read; most are likely read as timers, in `[flag …]` text or
+in code, which the grep misses, so it shows the need for a check, not 18 bugs. With the racing league and the main
+questline coming, a dangling flag is a quest that silently never starts. **Answered (D235, 8.31):** a check in
+`npm run content`, with a way to mark a name kept on purpose, and a generated `quests.md` beside the other docs (not yet written), mapping each chain.
+Touches `tools/content.mjs` and a test; leaves the event format alone.
+
+### 8. A minigame's own view on a phone
+
+The fish race draws as the owner's prototype did: every pixel of the visible scene with `fillRect` into a canvas,
+each frame, uploaded to Pixi as one texture (D234). Cheap on the desktop; on a phone, not measured, and the file is
+`@ts-nocheck` (kept line for line with the prototype). **Answered (D235):** the owner plays it on their phone; made
+faster (an `ImageData` buffer written directly, or the still lakebed drawn once) only if it stutters. Known gaps in
+DEV_PLAN.md holds it until then.
+
 ### Things that don't strain
 
 - **Content's count and load.** One generated module, loaded once; reading it costs nothing next to PixiJS. Content
   ids are permanent (D44), so the file only grows, but even ten times today's content is under a megabyte gzipped.
 - **The one-file build.** Not published (D25); it only proves the game bundles. It keeps working as long as all art
   stays code, as it does today.
+- **Point and click** (D194): hotspots are content and DOM, the same machinery as the town's buildings.
+- **A minigame with a view of its own:** a 2D canvas shown as one sprite works beside Pixi; the scene doesn't have to
+  draw everything through Pixi.
 - **The three.js page for town figures** (8.14) is a separate page, as the editor is, so it adds nothing to the game's
   load.
 
 ## Questions for the owner
 
-Each with Claude's recommendation first.
+Each with Claude's recommendation first. Question 1 and the new points 7 and 8 are answered (D235); 2 to 6 are open.
 
-1. **`src/main.js`:** (a) split it along its sections when the next window (dialogue) is built; (b) split it now, as a
-   task of its own; (c) leave it.
 2. **Windows:** (a) stay plain DOM, one module per window, with D179's rule to revisit; (b) move `src/ui/` to Preact
    before dialogue is built.
 3. **The world sim's save:** (a) people as a seed plus what changed, and a short history (recent seasons in full,

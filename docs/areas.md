@@ -797,6 +797,7 @@ Small games an event switches to (`play:`, 14.1): what each rolls when it starts
 - D230 Every fish seen from above and from behind
 - D232 Every fish has a speed from the real fish: `speed: { burst, cruise }`, whole steps 0-5
 - D234 The fish race: fish-race, a held race in a view of its own
+- D235 The stack stays; three tidy-ups instead
 
 ## People: faces and names
 
@@ -1010,6 +1011,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D228 A demo with fewer spots, and a dwarf at the inn who shows the way to the river mouth _(refined by D229, D231)_
 - D231 Three ways to the swamp, one per game
 - D234 The fish race: fish-race, a held race in a view of its own
+- D235 The stack stays; three tidy-ups instead
 
 ## Tools, checks and publishing
 

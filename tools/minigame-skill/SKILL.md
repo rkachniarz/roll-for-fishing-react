@@ -84,7 +84,7 @@ port works section by section.
 
 | Section | What goes there | Rules |
 | --- | --- | --- |
-| SPEC (the comment at the top) | The game in the owner's words, for the port | Update it whenever the game changes |
+| SPEC (the comment at the top, just inside `<head>`) | The game in the owner's words, for the port | Update it whenever the game changes |
 | RNG | The game's own random numbers and dice | **Never edit.** It is a copy of the game's code |
 | WORDS | Every word the page shows | Words only, `{name}` to fill in |
 | KNOBS | Every number the game is tuned by, one comment each | Mark each one (owner) or (guess) |

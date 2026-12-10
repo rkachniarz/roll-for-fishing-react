@@ -128,6 +128,11 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
   landing Blackscale (a natural 20) doesn't count. New words `{race}`, `stranger:` with `{stranger}`, `gain: fish`,
   `lose: all fish`. *Later, not now:* a fourth way through the dice poker minigame, where winning gets *you* rolled
   in a carpet; Blackscale's rematch in the swamp (`blackscale-rematch` is set, nothing reads it yet).
+- [ ] **8.31** Quests checked (D235): `npm run content` warns of a flag, counter or timer that an event reads but
+  nothing sets, or sets but nothing reads (`needs:`, `[flag …]` in text, `set:`/`clear:`/`add:`/`pick:`/`timer:`,
+  and any the code reads), with a way to mark one kept on purpose (`blackscale-rematch`, `roach-race-won` until
+  14.5); and generates `quests.md` beside the other docs (not yet written), each chain as a map of its events and flags. A rough grep on 2026-12-10
+  found about 18 set and seemingly never read, most likely read in ways the grep missed: the check settles it.
 
 - [ ] **8.15** The peoples in play (D188): what being a dwarf, a human or an orc changes for the player beyond looks,
   and an event branching on the player's people (`{race}` in event text came with 8.30, D231). Questions for
@@ -175,10 +180,27 @@ with its testbed on the art sheet; its numbers are the `@knob` object `FISH_RACE
 - [x] **14.4 The fish race** (D234): `play: fish-race` from the owner's prototype, held input, the course from one
   seed, the fish's speeds and a spot's predators from content, the race's words in `play:` and `again` for the same
   course, the "Guided minigames" option, the porthole; the roach's dare at the reedy shore (`roach-race`).
-- [ ] **14.5 The racing league**, a questline after the roach's dare (the owner, 2026-12-10): beating the roach sets
-  `roach-race-won` and the roach speaks of "the League"; nothing reads the flag yet. Questions for the owner before
-  it starts: who runs the league and where, how many races and against whom (harder levels, other fish, ghosts,
-  loops and laps, other spots), what a win gives, and whether a lost league race can be retried.
+- [ ] **14.5 The racing league**, an event series after the roach's dare (the owner, 2026-12-10). **First step
+  (D235):** the minigame interface, each game one rules file and one drawing file with the same parts (start, tap,
+  release, step, draw, setup), dispatched by `src/main.js` and `src/scene/minigames.js` without a branch per game;
+  and `src/main.js` split along its section headers into `src/ui/`. Then update this phase's "A new one:" paragraph
+  and the `minigame-port` skill to match. **Unrefined requirements**, the owner's notes as given:
+  - The player learns of the fish racing at the reedy shore. Today beating the roach sets `roach-race-won` and the
+    roach speaks of "the League"; nothing reads the flag yet.
+  - The player is then led through a series of races, each harder than the last.
+  - Each race is at a different spot in the demo, against a fish from that spot's pool (the owner's "biome": each
+    spot has its own plants and fish). The demo's fishing spots today
+    (`content/rules/demo.json`, `docs/locations.md`): reedy shore, swamp, still water, river mouth, and the outflow
+    in the sewers; anything that picks a spot asks `spotInDemo`.
+  - The last race is against **the second legendary fish**, based on one of the fastest fish in the game. Like
+    Blackscale (D233), it gets its own model, sprite and the rest, and it is **very red**: the fastest fish in the
+    lake. The fastest by `speed` (D232) today: great sea salmon (burst 5, cruise 5); then at 5/4 bull shark, golden
+    dorado, goliath tigerfish, landlocked great sea salmon and the strange shark. Which one is the owner's pick.
+  - It is **not caught** at the end but **defeated**; defeating it finishes its story.
+  - **Open:** which fish stands for the player through the league. It doesn't block the rest: in the roach's dare
+    the player races as a roach (`play: fish-race roach …`), and the league can start with that.
+  - Still open from before: who runs the league and where, how many races and against whom (harder levels, other
+    fish, ghosts, loops and laps, other spots), what a win gives, and whether a lost league race can be retried.
 
 
 ## Phase 15: The green sun and the blood moon in the game
@@ -304,6 +326,9 @@ Not scheduled, and with less behind them than the above.
 Loose ends, limits and things never seen working, found along the way (D182). Not tasks yet; each wants a word from
 the owner or a place in a phase.
 
+- **The fish race on a phone (14.4, D234, D235):** its view draws every pixel of the visible scene each frame into a
+  canvas uploaded as a texture; seen only on the desktop and in headless Chromium. The owner tries the roach's dare
+  on their phone; made faster only if it stutters.
 - **Fish speeds (11.16, D232):** only the fish race reads `speed` (14.4, D234); the other minigames and the
   underwater view still move fish by `swim` (D147), Claude's pixel numbers. Whether `swim.cruise` should come from `speed.cruise` is open.
 - **Minigames (14.1):** a fish-swim run won has been played only in node (`test/minigames.test.js`); the browser
@@ -442,7 +467,8 @@ placeholder, it's added here.
   the eye and fins (`fish/blackscale`, the owner's ask of 2026-12-10); he swims at 62, the longest
   any fish is drawn, where the bowfin swims at 52; his shape beyond that is still the bowfin's. His two events
   (`blackscale`, `blackscale-wakes`) show `event/blackscale`: his head, mouth open, drawn as code from a
-  bowfin's photo, on night water in a purple glow.*
+  bowfin's photo, on night water in a purple glow.* *From 14.5 (not built yet): the second legendary fish, the racing
+  league's last rival, very red, made the way Blackscale was.*
 - [ ] **CR-4** Item icons, and the items' names and texts: the placeholder items and rods (5.3, 5.7), the bait items
   (D101) and Small fish (5.8), the Alchemist's potions and ingredients (8.6), the set pieces (8.7). *From Phase 10:
   the ten potions, the eight plants (the owner's names, Claude's flavour), the Shiny pebble, Alchemist's vial, Shiny
