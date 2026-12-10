@@ -313,6 +313,51 @@ the `?dev` bench can change (`src/engine/values.js`), the content itself (fish, 
 
 ## Minigames
 
+**`src/engine/fish-bombs.js`**:
+
+- `FISH_BOMBS`: The water devil's game (14.3), in the play area's pixels and seconds. The owner's stand-alone page ("Bomb Toss", 800×560) had these numbers; its distances are scaled here by the play area's height over its own, 256/560, and its times kept. The devil-to-bottom drop is shorter here than there, so the feel differs: the art sheet has a testbed with sliders for these (the water devil's section), and what the owner settles on comes back here.
+  - `hearts` = `3`: Hearts each side starts with.
+  - `gravity` = `238`: A throw's pull down at the start, pixels a second each second: the spec's 520, scaled.
+  - `gravityRamp` = `2.3`: What it gains each second played: the spec's 5, scaled.
+  - `gravityMost` = `174`: The most it gains in all: the spec's 380, scaled.
+  - `throwEvery` = `2.1`: Seconds between throws at the start (the spec's), less `throwRamp` each second played.
+  - `throwRamp` = `0.025`: Seconds taken off the wait between throws each second played (the spec's).
+  - `throwFastest` = `0.75`: The shortest wait between throws, seconds (the spec's).
+  - `jitterLow` = `0.8`: Each wait is the above times a share from here (the spec's 0.8)…
+  - `jitterHigh` = `1.2`: …to here (the spec's 1.2).
+  - `firstThrow` = `0.8`: Seconds from the first tap to the first throw, and after a heart lost to the next. Claude's guess.
+  - `airStart` = `1`: Fish coming in at once at the start (the spec's 1)…
+  - `airEvery` = `18`: …one more every this many seconds played (the spec's 18)…
+  - `airMost` = `4`: …up to this many (the spec's 4).
+  - `riseLeast` = `32`: A throw rises at least this far above the devil's hands: the spec's 70, scaled.
+  - `top` = `18`: And at most to this far below the scene's top (the spec's margin, not given): Claude's guess, under the devil's hearts.
+  - `hands` = `8`: How far above the devil's feet a throw starts: his hands.
+  - `landMargin` = `12`: A throw lands at least this far inside the walls. Claude's guess.
+  - `ground` = `250`: The bottom edge, the player: a fish reaching this row lands.
+  - `fizzle` = `0.15`: How long a landed fish fizzles before it explodes, seconds (the spec's); it can still be thrown back.
+  - `radius` = `[2, 3, 4, 5, 6]`: The fish's five sizes, by band (`bombBand`): its radius in pixels, the smallest above the devil's line.
+  - `needs` = `[0, 20, 19, 18, 17]`: What the d20 must reach to throw a fish back, by band: 0 can't, then 20, 19+, 18+, 17+ (the owner's).
+  - `clickMargin` = `6`: A tap hits a fish this many pixels outside its radius too. Claude's guess (the spec's margin, not given).
+  - `trail` = `0.1`: And where the fish was over this many seconds back (the spec's ~100 ms).
+  - `redAfter` = `6`: No red fish before this many seconds played (the spec's 6).
+  - `redChance` = `0.12`: Then a throw is red with this chance (the spec's 0.12)…
+  - `redRamp` = `0.006`: …plus this much a second played (the spec's 0.006)…
+  - `redMost` = `0.4`: …up to this (the spec's 0.40).
+  - `bumpUp` = `137`: A red fish bumped by a tap goes up at this speed, pixels a second. Claude's guess, about 300 of the spec's pixels.
+  - `bumpPush` = `55`: And is pushed sideways this much more, left or right at random. Claude's guess, about 120 of the spec's.
+  - `bumpGuard` = `0.12`: After a bump it ignores taps this long, seconds, so a double tap counts once (the spec's).
+  - `bounce` = `0.8`: A fish coming in bounces off a wall with this share of its sideways speed (the spec's).
+  - `backLeast` = `0.75`: A fish thrown back flies this many seconds at least (the spec's)…
+  - `backMost` = `1`: …and at most (the spec's).
+  - `missSideLeast` = `18`: A missed throw flies to the devil's left or right by this much at least… Claude's guess.
+  - `missSideMost` = `34`: …and at most.
+  - `missUpLeast` = `12`: And this much above his hands at least… Claude's guess.
+  - `missUpMost` = `28`: …and at most.
+  - `pause` = `1.3`: The pause after a heart lost, either side, seconds (the spec's ~1.3): the devil fades out, moves and fades in.
+  - `moveLeast` = `73`: He moves at least this far: the spec's 160, scaled.
+  - `devilMargin` = `24`: He stands at least this far inside the play area's edges. Claude's guess.
+  - `flash` = `0.3`: How long he flashes white when hit, seconds. Claude's guess.
+
 **`src/engine/fish-race.js`**:
 
 - `FISH_RACE`: Every number the race is tuned by, in the play area's pixels (256 × 256) and seconds: the prototype's KNOBS, each with its comment. Distances and speeds are the owner's Fin Sprint prototype's times 0.3; turning (radians a second) is unchanged, so the feel carries over. The art sheet's testbed (the fish race) changes these as it plays.
@@ -410,7 +455,7 @@ the `?dev` bench can change (`src/engine/values.js`), the content itself (fish, 
   - `river-mouth` = `{ look: 'river', eel: 0.04, current: 0.12 }`
   - `outflow` = `{ look: 'sewer', eel: 0.09, current: 0.08 }`
 
-**`src/engine/minigames.js`**:
+**`src/engine/fish-swim.js`**:
 
 - `FISH_SWIM`: The fish that can't swim (14.1), in the play area's pixels and seconds. A placeholder feel, for the owner to tune by hand.
   - `x` = `64`: Where the fish stays across, from the left.
@@ -427,48 +472,6 @@ the `?dev` bench can change (`src/engine/values.js`), the content itself (fish, 
   - `lead` = `40`: How far the first is from the right edge when it starts.
   - `halfW` = `6`: Half the fish's box across: smaller than its picture, to forgive a pixel's touch.
   - `halfH` = `3`: Half the fish's box down, as halfW.
-- `FISH_BOMBS`: The water devil's game (14.3), in the play area's pixels and seconds. The owner's stand-alone page ("Bomb Toss", 800×560) had these numbers; its distances are scaled here by the play area's height over its own, 256/560, and its times kept. The devil-to-bottom drop is shorter here than there, so the feel differs: the art sheet has a testbed with sliders for these (the water devil's section), and what the owner settles on comes back here.
-  - `hearts` = `3`: Hearts each side starts with.
-  - `gravity` = `238`: A throw's pull down at the start, pixels a second each second: the spec's 520, scaled.
-  - `gravityRamp` = `2.3`: What it gains each second played: the spec's 5, scaled.
-  - `gravityMost` = `174`: The most it gains in all: the spec's 380, scaled.
-  - `throwEvery` = `2.1`: Seconds between throws at the start (the spec's), less `throwRamp` each second played.
-  - `throwRamp` = `0.025`: Seconds taken off the wait between throws each second played (the spec's).
-  - `throwFastest` = `0.75`: The shortest wait between throws, seconds (the spec's).
-  - `jitterLow` = `0.8`: Each wait is the above times a share from here (the spec's 0.8)…
-  - `jitterHigh` = `1.2`: …to here (the spec's 1.2).
-  - `firstThrow` = `0.8`: Seconds from the first tap to the first throw, and after a heart lost to the next. Claude's guess.
-  - `airStart` = `1`: Fish coming in at once at the start (the spec's 1)…
-  - `airEvery` = `18`: …one more every this many seconds played (the spec's 18)…
-  - `airMost` = `4`: …up to this many (the spec's 4).
-  - `riseLeast` = `32`: A throw rises at least this far above the devil's hands: the spec's 70, scaled.
-  - `top` = `18`: And at most to this far below the scene's top (the spec's margin, not given): Claude's guess, under the devil's hearts.
-  - `hands` = `8`: How far above the devil's feet a throw starts: his hands.
-  - `landMargin` = `12`: A throw lands at least this far inside the walls. Claude's guess.
-  - `ground` = `250`: The bottom edge, the player: a fish reaching this row lands.
-  - `fizzle` = `0.15`: How long a landed fish fizzles before it explodes, seconds (the spec's); it can still be thrown back.
-  - `radius` = `[2, 3, 4, 5, 6]`: The fish's five sizes, by band (`bombBand`): its radius in pixels, the smallest above the devil's line.
-  - `needs` = `[0, 20, 19, 18, 17]`: What the d20 must reach to throw a fish back, by band: 0 can't, then 20, 19+, 18+, 17+ (the owner's).
-  - `clickMargin` = `6`: A tap hits a fish this many pixels outside its radius too. Claude's guess (the spec's margin, not given).
-  - `trail` = `0.1`: And where the fish was over this many seconds back (the spec's ~100 ms).
-  - `redAfter` = `6`: No red fish before this many seconds played (the spec's 6).
-  - `redChance` = `0.12`: Then a throw is red with this chance (the spec's 0.12)…
-  - `redRamp` = `0.006`: …plus this much a second played (the spec's 0.006)…
-  - `redMost` = `0.4`: …up to this (the spec's 0.40).
-  - `bumpUp` = `137`: A red fish bumped by a tap goes up at this speed, pixels a second. Claude's guess, about 300 of the spec's pixels.
-  - `bumpPush` = `55`: And is pushed sideways this much more, left or right at random. Claude's guess, about 120 of the spec's.
-  - `bumpGuard` = `0.12`: After a bump it ignores taps this long, seconds, so a double tap counts once (the spec's).
-  - `bounce` = `0.8`: A fish coming in bounces off a wall with this share of its sideways speed (the spec's).
-  - `backLeast` = `0.75`: A fish thrown back flies this many seconds at least (the spec's)…
-  - `backMost` = `1`: …and at most (the spec's).
-  - `missSideLeast` = `18`: A missed throw flies to the devil's left or right by this much at least… Claude's guess.
-  - `missSideMost` = `34`: …and at most.
-  - `missUpLeast` = `12`: And this much above his hands at least… Claude's guess.
-  - `missUpMost` = `28`: …and at most.
-  - `pause` = `1.3`: The pause after a heart lost, either side, seconds (the spec's ~1.3): the devil fades out, moves and fades in.
-  - `moveLeast` = `73`: He moves at least this far: the spec's 160, scaled.
-  - `devilMargin` = `24`: He stands at least this far inside the play area's edges. Claude's guess.
-  - `flash` = `0.3`: How long he flashes white when hit, seconds. Claude's guess.
 
 **`src/scene/fish-race.js`**:
 
@@ -499,6 +502,10 @@ the `?dev` bench can change (`src/engine/values.js`), the content itself (fish, 
   - `fish` = `1.05`: Your fish from behind in the porthole, at this many times the game's size (before zoom).
   - `zoom` = `1.6`: Zoom (owner: bigger fish in the porthole): every fish drawn in it this many times larger, and the lens this much narrower to the power 0.6, so the course closes in a little with them. Claude's guess: the size.
 
+**`src/ui/minigame-page.js`**:
+
+- `MINIGAME_HOLD_MS` = `900`: How long a run's end stays on screen, won or lost, before the event goes on.
+
 ## People: faces and names
 
 **`src/engine/people.js`**:
@@ -507,12 +514,6 @@ the `?dev` bench can change (`src/engine/values.js`), the content itself (fish, 
 
 ## The page: layout, UI and text
 
-**`src/main.js`**:
-
-- `EVENT_DIE_HOLD_MS` = `900`: How long the event die stays still, its colour showing, before the next slide.
-- `JUMP_SWIMMERS` = `5`: How many of the spot's pool swim by the fish Jump In is after (D218): the rest stay out of sight.
-- `MINIGAME_HOLD_MS` = `900`: How long a run's end stays on screen, won or lost, before the event goes on.
-
 **`src/ui/actionbar.js`**:
 
 - `LONG_PRESS_MS` = `500`: How long a finger holds a button before its tooltip shows, in ms.
@@ -520,6 +521,10 @@ the `?dev` bench can change (`src/engine/values.js`), the content itself (fish, 
 **`src/ui/buffbar.js`**:
 
 - `LONG_PRESS_MS` = `1200`: How long a finger holds a buff to cancel it, in ms: longer than the 500 at which Android fires its own long press.
+
+**`src/ui/dialogs.js`**:
+
+- `EVENT_DIE_HOLD_MS` = `900`: How long the event die stays still, its colour showing, before the next slide.
 
 **`src/ui/drag.js`**:
 
@@ -544,3 +549,7 @@ the `?dev` bench can change (`src/engine/values.js`), the content itself (fish, 
 **`src/ui/log.js`**:
 
 - `LIMIT` = `200`: How many lines it keeps; older ones drop off the top.
+
+**`src/ui/places.js`**:
+
+- `JUMP_SWIMMERS` = `5`: How many of the spot's pool swim by the fish Jump In is after (D218): the rest stay out of sight.

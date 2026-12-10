@@ -1193,6 +1193,19 @@ in batches on 2026-12-02. Listed in the order they landed; the owner's questions
   shows as held, let go it is released, and left alone the race is lost to the rival. `npm run check` on the
   owner's laptop otherwise failed only the 11 checks DEV_PLAN already lists as the laptop's timing races; the art
   sheet passed in laptop mode.
+- **14.5, first step** One shape for every minigame, and the page in parts (2026-12-10, D235, D236). fish-swim's and
+  fish-bombs' rules moved out of `src/engine/minigames.js` into `src/engine/fish-swim.js` and
+  `src/engine/fish-bombs.js`, their drawings out of `src/scene/minigames.js` into `src/scene/fish-swim.js` and
+  `src/scene/fish-bombs.js`; each game, fish-race too, now exports a rules object (`fishSwim`, `fishBombs`,
+  `fishRace`) and a drawing object (`fishSwimDrawing`…) with the same parts, and `src/ui/minigame-page.js` plays them
+  with no branch per game (fish-race's `raceSetup` became its rules' `setup`, its and fish-bombs' words their
+  drawings' `say`). `src/main.js` went from 3,187 lines to 376: the rest is 13 files in `src/ui/`, cut along its
+  section headers by a script, with what they share in `src/ui/page.js`. Nothing in the engine's behaviour changed:
+  the tests needed only their imports moved. **Measured:** `npm test` 526 of 526; `npm run build` bundles it; a type
+  check (TypeScript's, run from outside the repo for this, `checkJs` with unused names on) finds no missing or unused
+  name in `src/main.js` and `src/ui/`. `npm run verify:laptop` passes, with the 7 checks that race the animations
+  slow or skipped as laptop mode allows; a first run had one failure, not named in what was kept of its output, which
+  did not come back on the rerun.
 
 ## The owner's notes on REVIEW.md (2026-12-04)
 

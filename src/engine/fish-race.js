@@ -24,11 +24,15 @@
 // Trap: Nothing here reads a clock (D7): `raceStep` takes the time gone by, played in fixed ticks
 //   (`shape.tick`), so the tests and the art sheet play the same race the page does.
 //
+// `fishRace` is the game's rules in the shape every minigame has (D235); its drawing is src/scene/fish-race.js.
+// `play: fish-race … again` races the last course again: the seed kept in `lastMinigame` (src/engine/events.js).
+//
 // Not type-checked: a port kept line for line with the prototype, whose loose shapes JSDoc would bury.
 
 import { createRng, deriveSeed } from '../rng.js';
 import { diceFor } from '../dice.js';
 import { content } from '../generated/content.js';
+import { windFrom, windKind } from './wind.js';
 
 /**
  * Every number the race is tuned by, in the play area's pixels (256 × 256) and seconds: the prototype's
@@ -1003,3 +1007,25 @@ export function raceRelease(run) {
   if (!run.held) return run;
   return { ...run, held: false };
 }
+
+/**
+ * fish-race's rules in every minigame's shape (D235). The first press starts the countdown; then held is
+ * swimming fast, until let go.
+ * @type {import('./minigames.js').MinigameRules}
+ */
+export const fishRace = {
+  start: (game, view, setup) => raceStart(game.seed ?? 1, view, setup),
+  tap: raceTap,
+  release: raceRelease,
+  step: raceStep,
+  status: (run) => run.over ?? (run.racing ? 'playing' : run.started ? 'countdown' : 'waiting'),
+  // What the game sets for a race (D234): the event's own (`play:`'s words), the spot, the fish, the weather now
+  // and the player's "Guided minigames" option.
+  setup: (state, game, options) => ({
+    spot: state.spot,
+    fish: game.species ?? 'roach',
+    ...(game.setup ?? {}),
+    guide: options.guided,
+    weather: { wind: state.weather.wind, windFrom: windFrom(state.wind), windKind: windKind(state.wind), water: state.water },
+  }),
+};

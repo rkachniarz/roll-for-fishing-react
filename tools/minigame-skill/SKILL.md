@@ -171,5 +171,6 @@ ports it with its `minigame-port` skill. The page itself stays as a game of its 
 
 `reference/fish-bombs-rules.js` and `reference/fish-bombs-draw.js` are the water devil's game as it is now in the
 game, ported from a prototype made before this skill: the rules (`bombStart`, `bombStep`, `bombTap`, the `FISH_BOMBS`
-knobs) and the drawing (`drawBombRun`). Read them to see where your sections end up. Don't copy their imports: the
+knobs, and `fishBombs`, the parts every game has) and the drawing (`drawBombRun`, and `fishBombsDrawing` with its
+words). Read them to see where your sections end up. Don't copy their imports: the
 template's RNG section already has `createRng`, `deriveSeed`, `mulberry32` and `diceFor`.

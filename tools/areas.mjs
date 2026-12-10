@@ -61,7 +61,7 @@ export const AREAS = [
   {
     name: 'Minigames',
     about: "Small games an event switches to (`play:`, 14.1): what each rolls when it starts, its physics, and its view.",
-    files: ['src/engine/minigames.js', 'src/engine/fish-race.js', 'src/scene/minigames.js', 'src/scene/fish-race.js', 'src/scene/race-sprites.js', 'tools/minigame-skill.mjs', 'tools/minigame-skill/'],
+    files: ['src/engine/minigames.js', 'src/engine/fish-swim.js', 'src/engine/fish-bombs.js', 'src/engine/fish-race.js', 'src/scene/minigames.js', 'src/scene/fish-swim.js', 'src/scene/fish-bombs.js', 'src/scene/fish-race.js', 'src/ui/minigame-page.js', 'src/scene/race-sprites.js', 'tools/minigame-skill.mjs', 'tools/minigame-skill/'],
   },
   {
     name: 'People: faces and names',

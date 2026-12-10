@@ -17,8 +17,8 @@ new one.
 
 **Where things stand:** Phases 1 to 7, 10, 12 and 13 are done, with the testers' fixes (T.1–T.4). Phase 14, minigames
 from events, has its first four tasks done: fish-swim, the helped fish coming back, the water devil with fish-bombs,
-and the fish race with the roach's dare (14.1–14.4, D206–D209, D234); the racing league (14.5) waits on the owner's
-answers. Phase 15, the green sun and the blood moon, is in (D211, D212). Phase 16,
+and the fish race with the roach's dare (14.1–14.4, D206–D209, D234); the racing league (14.5) has its first step,
+the minigame interface and `src/main.js` split into `src/ui/` (D236), and waits on the owner's answers for the rest. Phase 15, the green sun and the blood moon, is in (D211, D212). Phase 16,
 starting stats and the three classes, is done (D213–D226) and measured: the Rogue levels as fast as the Fighter and
 the Wizard slowest, a question for the owner in REVIEW.md. The game plays as a demo with fewer spots, tracked in
 [docs/locations.md](docs/locations.md), and a dwarf at the inn shows the way to the river mouth (8.26, D228); the
@@ -164,9 +164,12 @@ Small games an event can switch to, the player not knowing one is coming (the ow
 is the model: its own view, everything rolled when it starts, a reload ends it. The owner's shape: usually a meter
 event, a little flavour for what's going on, and a choice whose words don't say a game follows ("Help the fish").
 A minigame may be **drawn on the scene** (over the water, the spot still showing) **or be a new scene entirely**, as
-fish-swim is. A new one: its name in `MINIGAMES`, what it rolls in `rollMinigame` and its rules in
-`src/engine/minigames.js`, its drawing in `src/scene/minigames.js`, its frame and input in `src/main.js`
-(`updateMinigame`, `kickMinigame`), its word in `docs/events.md`. **New minigames start as prototypes (D227):** the
+fish-swim is. Each game is **one rules file and one drawing file with the same parts** (D235, D236): its rules in
+`src/engine/<game>.js` (`start`, `tap`, `release`, `step`, `status`, `setup`: `MinigameRules` in
+`src/engine/minigames.js`), its drawing in `src/scene/<game>.js` (`create`, `say`, `report`: `MinigameDrawing` in
+`src/scene/minigames.js`). A new one: its name in `MINIGAMES` and what it rolls in `rollMinigame`
+(`src/engine/minigames.js`), its two files, one line each in `RULES` (`src/ui/minigame-page.js`) and `DRAWINGS`
+(`src/scene/minigames.js`), and its word in `docs/events.md`. The page plays any game through those parts alone. **New minigames start as prototypes (D227):** the
 owner finds the fun in Claude Desktop with the `minigame-prototype` skill (`npm run minigame-skill` builds it), and
 Claude ports the page with the `minigame-port` project skill, which lists every step above and more.
 
@@ -180,11 +183,11 @@ with its testbed on the art sheet; its numbers are the `@knob` object `FISH_RACE
 - [x] **14.4 The fish race** (D234): `play: fish-race` from the owner's prototype, held input, the course from one
   seed, the fish's speeds and a spot's predators from content, the race's words in `play:` and `again` for the same
   course, the "Guided minigames" option, the porthole; the roach's dare at the reedy shore (`roach-race`).
-- [ ] **14.5 The racing league**, an event series after the roach's dare (the owner, 2026-12-10). **First step
-  (D235):** the minigame interface, each game one rules file and one drawing file with the same parts (start, tap,
-  release, step, draw, setup), dispatched by `src/main.js` and `src/scene/minigames.js` without a branch per game;
-  and `src/main.js` split along its section headers into `src/ui/`. Then update this phase's "A new one:" paragraph
-  and the `minigame-port` skill to match. **Unrefined requirements**, the owner's notes as given:
+- [ ] **14.5 The racing league**, an event series after the roach's dare (the owner, 2026-12-10). **First step done
+  (D235, D236, 2026-12-10):** the minigame interface, each game one rules file and one drawing file with the same
+  parts, played by `src/ui/minigame-page.js` and drawn by `src/scene/minigames.js` without a branch per game; and
+  `src/main.js` split along its section headers into `src/ui/`; this phase's "A new one:" paragraph and the
+  `minigame-port` skill match. **Unrefined requirements**, the owner's notes as given:
   - The player learns of the fish racing at the reedy shore. Today beating the roach sets `roach-race-won` and the
     roach speaks of "the League"; nothing reads the flag yet.
   - The player is then led through a series of races, each harder than the last.

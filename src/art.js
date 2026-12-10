@@ -38,8 +38,8 @@ import { DEEP_BANDS, paintDeep } from './scene/deep.js';
 import { paintFace } from './scene/faces.js';
 import { CLOTHES, EYES, HAIR, PEOPLES, SKIN } from './engine/looks.js';
 import { personName, rollPerson, townsperson } from './engine/people.js';
-import { FISH_BOMBS, bombStart, bombStep, bombTap } from './engine/minigames.js';
-import { drawBombRun } from './scene/minigames.js';
+import { FISH_BOMBS, bombStart, bombStep, bombTap } from './engine/fish-bombs.js';
+import { drawBombRun } from './scene/fish-bombs.js';
 import { FISH_RACE, RACE_LEVELS, RACE_SPOTS, raceCourse, raceRelease, raceStart, raceStep, raceTap } from './engine/fish-race.js';
 import { drawRaceFrame } from './scene/fish-race.js';
 

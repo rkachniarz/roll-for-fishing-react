@@ -774,19 +774,16 @@ export async function createScene(canvas, rand, look = {}) {
       // No shake left over from fish-bombs.
       if (!game) app.stage.position.set(0, 0);
     },
-    /** Draws a run of fish-swim where it is now (14.1). */
-    drawSwim: minigames.drawSwim,
     /**
-     * Draws a run of fish-bombs where it is now (14.3), shaking the whole
-     * scene by whole pixels when a fish explodes on the ground.
-     * @param {import('../engine/minigames.js').BombRun} run
+     * Draws the minigame's run where it is now (14.1, D235), shaking the whole scene by whole pixels when
+     * its drawing says so (fish-bombs' explosions on the ground).
+     * @param {any} run
+     * @param {number} now
      */
-    drawBombs(run) {
-      const shake = minigames.drawBombs(run);
+    drawMinigame(run, now) {
+      const shake = minigames.draw(run, now);
       app.stage.position.set(shake.x, shake.y);
     },
-    /** Draws a run of the fish race where it is now (14.4), its own view. */
-    drawRace: minigames.drawRace,
     /**
      * The spot's horizon row (D169): its painting's, or, with none showing
      * (the sewers' has no horizon), the far band's line.

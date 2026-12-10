@@ -29,43 +29,56 @@ also shows the extra work the skill now saves. Read the Minigames area in `docs/
   was kept from the prototype and what changed. Add a task to DEV_PLAN.md's Phase 14, and the placeholder art under
   its CR task (CR-21 for minigame art).
 
-## 2. Rules: `src/engine/minigames.js`
+## 2. Rules: `src/engine/<game>.js`
 
-- Its id (the spec's name) into `MINIGAMES`.
-- `rollMinigame`: a branch rolling **one seed** from the `minigames` stream, as fish-bombs:
+Every game has the same parts (D235, D236): one rules file and one drawing file, and nothing else of its own in the
+page or the scene. fish-bombs' pair is the model (`src/engine/fish-bombs.js`, `src/scene/fish-bombs.js`).
+
+- Its id (the spec's name) into `MINIGAMES` (`src/engine/minigames.js`).
+- `rollMinigame` (the same file): a branch rolling **one seed** from the `minigames` stream, as fish-bombs:
   `{ gaps: [], seed: dice.getRandomNumber(1, 0xffffffff) }`. No new stream, so no new save version (D53).
+- A new file `src/engine/<game>.js` (the id: `fish-bombs.js`), its header comment a paragraph for the game with
+  its `Trap:` lines.
 - **KNOBS** becomes one `@knob` object named after the game in capitals (`FISH_BOMBS`), with the same keys and
   numbers. Keep each comment; "(owner)" becomes "the owner's" and "(guess)" "Claude's guess" (fish-bombs' style).
 - **RULES** becomes `<game>Start`, `<game>Step`, `<game>Tap` (camelCase from the id: `bombStart`), with JSDoc types
   for the run (`@typedef … BombRun`). Change only the names: `draw`, `show` and the die helper come over as they are
   (`draw` and `tossDie` in fish-bombs). A die is `diceFor(rng).roll20()` from `../dice.js` (D5); if the prototype
-  needs one the game hasn't got, add it to `src/dice.js` as a named function. `start(seed, view)` becomes whatever
-  the game can give: `view.horizon` is `scene.horizon()`, the walls `scene.edges()`.
-- The header comment gets a paragraph for the game and its `Trap:` lines stay true.
+  needs one the game hasn't got, add it to `src/dice.js` as a named function.
+- **The game's rules object**, at the end of the file, in the shape `MinigameRules` (`src/engine/minigames.js`):
+  `start(game, view, setup)` from the roll (`game.seed`), the scene (`view.horizon`, `view.left`, `view.right`) and
+  the setup; `tap(run, point)`, the point null for Space or Enter; `release(run)`, the same run if letting go means
+  nothing; `step(run, dt, view)`; `status(run)`, one of waiting, countdown, playing, won, lost; and `setup(state,
+  game, options)` only if the game needs something from the state (fish-race's spot, fish and weather). Moments
+  shown once go in `run.fx`, each with a new `id`. Then one line in `RULES` (`src/ui/minigame-page.js`).
 
-## 3. Drawing: `src/scene/minigames.js`
+## 3. Drawing: `src/scene/<game>.js`
 
 - **DRAW** becomes `draw<Game>Run(g, run, left, right)` like `drawBombRun`: `px(x, y, w, h, c, a)` becomes
-  `g.rect(x, y, w, h).fill({ color: c, alpha: a })`, `pattern` is already there, `COLOURS` becomes a const named after
-  the game (`BOMB`), marked as placeholders (CR-21). It returns the shake if the game shakes.
-- **View:** over a spot, nothing behind it (`paint` returns early, as for fish-bombs); the prototype's
-  `SPOT_PICTURE` was only a stand-in. A view of its own: a backdrop in `paint`, as fish-swim's water, drawn from the
-  prototype's BACKDROP. **A new angle (top down, a board…) is expected work, not a defect** (D227): its backdrop and
-  sprites become new drawings in the game's style (`docs/art.md`), each a placeholder under CR-21 until the owner
-  draws it. Everything the spec lists under "Needs from the game" becomes a task or a CR line, never silently
-  dropped.
-- `set` makes the game's sprites if any; a `draw<Game>` method on the returned object; `src/scene/scene.js` passes it
-  through, as `drawBombs`.
+  `g.rect(x, y, w, h).fill({ color: c, alpha: a })`, `pattern` comes over beside it, `COLOURS` becomes a const named
+  after the game (`BOMB`), marked as placeholders (CR-21). It returns the shake if the game shakes.
+- **The game's drawing object**, in the shape `MinigameDrawing` (`src/scene/minigames.js`): `create(layers)` makes
+  its sprites in `layers.back` (its water or its own view) and `layers.play` (the play area) at `layers.width` and
+  `layers.offset`, and returns `draw(run, now)` and `destroy()`; it is made again when the scene's width changes.
+  Then one line in `DRAWINGS` (`src/scene/minigames.js`).
+- **View:** over a spot, nothing in `back` (as fish-bombs); the prototype's `SPOT_PICTURE` was only a stand-in. A
+  view of its own: a backdrop in `back`, as fish-swim's water, drawn from the prototype's BACKDROP; one drawn whole
+  each frame on a 2D canvas, as fish-race's. **A new angle (top down, a board…) is expected work, not a defect**
+  (D227): its backdrop and sprites become new drawings in the game's style (`docs/art.md`), each a placeholder under
+  CR-21 until the owner draws it. Everything the spec lists under "Needs from the game" becomes a task or a CR line,
+  never silently dropped.
 
-## 4. The page: `src/main.js`
+## 4. The page: nothing of its own
 
-- `kickMinigame`: a branch starting the run (`??= <game>Start(game.seed ?? 1, …)`) and passing the tap, `null` for a
-  key.
-- `updateMinigame`: a branch calling `update<Game>(now, game)`, written like `updateBombs`: the fixed 1/120 s step
-  capped at 0.1 s, the drawing, each new `fx` once (`speak` from the prototype becomes `show<Game>Fx`, with
-  `floatText` and, for a roll, `scene.rollDiceAt` when the show dice setting is on, D99), the hint, and
-  `document.body.dataset.minigame` and anything verify needs.
-- `resetMinigamePage` forgets the new run (D210).
+`src/ui/minigame-page.js` plays every game through its parts: the fixed 1/120 s step capped at 0.1 s, the drawing,
+the hint while `status` is waiting, `document.body.dataset.minigame`, the end after a hold, forgetting the run (D210).
+What the game adds is in its drawing file:
+
+- **`say(fx)`**: the prototype's `speak`, a moment of the run as words (`MinigameWord`): the text, its tone, where in
+  the play area, `big` for a countdown, a `sound`, a `tally` for verify, and a `die` rolled there (when the show
+  dice setting is on, D99) before `then` floats up, as fish-bombs' toss-back.
+- **`report(run, toClient)`**: anything `tools/verify.mjs` needs beyond the status, as `document.body.dataset` entries
+  (fish-bombs' hearts and where its fish are on the page); the page takes them off again when the run ends.
 
 ## 5. Words and the event
 
@@ -87,8 +100,9 @@ also shows the extra work the skill now saves. Read the Minigames area in `docs/
 
 ## 7. Docs and finish
 
-- `npm run knobs`, `npm run areas` (the Minigames area already holds both files), `npm run content`.
+- The two new files into the Minigames area in `tools/areas.mjs` and a row each in README.md's Files table; `git add`
+  them, then `npm run knobs`, `npm run areas`, `npm run content` (a test fails while a new file is untracked or unlisted).
 - `docs/history.md` (the task, what was measured), DEV_PLAN.md (tick, "Where things stand"), `docs/REVIEW.md` for
-  every (guess) knob and every call you made, README.md if a file was added.
+  every (guess) knob and every call you made.
 - `npm run check`.
 - Tell the owner what changed in the feel, if anything had to. Ideally nothing did.

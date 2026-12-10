@@ -1370,7 +1370,7 @@ await check('the town: the inn, the innkeeper, the room (R17)', DESKTOP, '?dev&s
   await page.waitForFunction(() => !document.querySelector('#event[open]'), null, { timeout: 2000 });
   // The bench's pane, still open over the scene, out of the way.
   await page.keyboard.press('Escape');
-  /** Where the tappable hotspots are on the page, as the game notes them (src/main.js). */
+  /** Where the tappable hotspots are on the page, as the game notes them (src/ui/places.js). */
   const hotspots = async () => /** @type {Record<string, { x: number, y: number }>} */ (JSON.parse((await page.getAttribute('body', 'data-hotspots')) ?? '{}'));
   const inside = await hotspots();
   report('the town: back down, the inn drawn inside with the innkeeper and the door', Boolean(inside.innkeeper && inside.door), Object.keys(inside).join());
@@ -1553,7 +1553,7 @@ await check("the scholar: at the inn's round table with the pages, calling; tapp
     await page.click('#eventChoices button:last-child');
     await page.waitForFunction(() => !document.querySelector('#event[open]'), null, { timeout: 2000 });
   }
-  /** Where the tappable hotspots are on the page, as the game notes them (src/main.js). */
+  /** Where the tappable hotspots are on the page, as the game notes them (src/ui/places.js). */
   const hotspots = async () => /** @type {Record<string, { x: number, y: number }>} */ (JSON.parse((await page.getAttribute('body', 'data-hotspots')) ?? '{}'));
   const here = await hotspots();
   report('the scholar: at the round table', Boolean(here.scholar), Object.keys(here).join());
@@ -1599,7 +1599,7 @@ await check('the sewers: a sack, the painting, the Guild man and the ladder up t
   await page.keyboard.press('Escape');
   await page.waitForTimeout(300);
   report('the sewers: at the water, painted', (await page.getAttribute('body', 'data-place')) === 'water' && (await page.getAttribute('canvas', 'data-painting')) === 'sewers');
-  /** Where the tappable hotspots are on the page, as the game notes them (src/main.js). */
+  /** Where the tappable hotspots are on the page, as the game notes them (src/ui/places.js). */
   const hotspots = async () => /** @type {Record<string, { x: number, y: number }>} */ (JSON.parse((await page.getAttribute('body', 'data-hotspots')) ?? '{}'));
   const here = await hotspots();
   report('the sewers: the ladder and the Guild man to tap', Boolean(here.ladder && here['guild-man']), Object.keys(here).join());

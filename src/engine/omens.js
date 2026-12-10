@@ -16,7 +16,7 @@
 //
 // Trap: The rolls happen in `stepTime` (passage.js) as a step crosses sunrise or sunset, from the `omens`
 //   stream; a step that starts the game or a reload never rolls. The scene learns of them only through
-//   `omenNow`, which main.js sets as the weather's `sky`: the art sheet sets `sky` by hand.
+//   `omenNow`, which src/ui/render.js sets as the weather's `sky`: the art sheet sets `sky` by hand.
 
 import { content } from '../generated/content.js';
 import { clock } from './time.js';

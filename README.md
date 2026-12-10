@@ -65,7 +65,7 @@ and the art sheet at `/art.html` there.
 | `src/ui/buffbar.js` | The buff and debuff bar over the scene's top right |
 | `src/ui/actionbar.js` | The action bar on the scene's bottom left (D120): abilities, cooldowns, glows; statuses such as the line's depth (D148) |
 | `src/dev.js` | The `?dev` bench: game values, world, character, inventory, buffs |
-| `src/main.js` | Wiring: input → engine → scene and page; character creation; saving |
+| `src/main.js` | Wiring: input → engine → scene and page: the cast and the strike (`apply`), taps and keys, the frame loop, the start; the rest of the page is in `src/ui/`, one file per part (D235) |
 | `src/rng.js` | Seeded random streams (from SuperRollies) |
 | `src/dice.js` | The dice: `roll20`, `roll2d6`, `roll100`… |
 | `src/engine/cast.js` | One cast: waiting, bite, strike, reaction grade, the d20 roll; a landed fish's fight (`fightStrike`, D141) |
@@ -93,7 +93,9 @@ and the art sheet at `/art.html` there.
 | `src/engine/spawning.js` | The water's temperature, and who is spawning (D149) |
 | `src/engine/pool.js` | The fish under the surface at a spot (D139, D156, D157): stocking its pool, every pool's turn with each part of the day (leaving, predators, arrivals, spawners), the drift and the shoals, its room, which fish show as shadows and the one a cast lands on, the wizard's Look Underwater |
 | `src/engine/dive.js` | The Fighter's dive (R20.3, D128), Deep Dive's since D218: the fish, their rolls, strikes, coming up; and Jump In without it, landing the fish that got away (`landJump`, D225) |
-| `src/engine/minigames.js` | Minigames an event starts (14.1, D206): what each rolls, fish-swim's physics, and fish-bombs, the water devil's game, whose numbers are one `@knob` object (14.3, D209) |
+| `src/engine/minigames.js` | Minigames an event starts (14.1, D206): their names, what each rolls, and the shape every game's rules have (`MinigameRules`: start, tap, release, step, status, setup; D235) |
+| `src/engine/fish-swim.js` | fish-swim's rules (14.1, D206): the fish that can't swim, its physics and its `@knob` object `FISH_SWIM` |
+| `src/engine/fish-bombs.js` | fish-bombs' rules (14.3, D209): the water devil's game, drawn from its seed, its numbers the `@knob` object `FISH_BOMBS` |
 | `src/engine/fish-race.js` | The fish race's rules (14.4, D234), ported from the owner's prototype: the course built from the seed, both fish's physics, the rival that learns the course; the fish's speeds and a spot's predators read from content; its numbers the `@knob` object `FISH_RACE` |
 | `src/engine/looks.js` | How a person looks (D187, D188): the parts of a face and their options per people, the skin, hair, eye and clothes colours, a look rolled part by part from a seed |
 | `src/engine/people.js` | Who someone is: a look with a name from their people's lists, the named townsfolk (`content/people/`), strangers, the player's look; `Name the Role` or `Name Surname` on screen |
@@ -117,8 +119,10 @@ and the art sheet at `/art.html` there.
 | `src/scene/fish-shapes.js` | Each fish's shape for swimming: presets for kinds of body, and each fish's own fins, tail and pattern |
 | `src/scene/views.js` | What takes the water's place: the town, the room and its aquarium, the dive and Jump In (placeholders, CR-5; D218), the title screen's water (D134), Look Underwater (D139) |
 | `src/scene/target.js` | Jump In's target (D218, D225): four red pieces fly in from the screen's edges and lock on the fish that got away (placeholders, CR-22) |
-| `src/scene/minigames.js` | Minigames on the scene (14.1, 14.3): fish-swim's water, obstacles and fish, and fish-bombs drawn over the spot's painting: the devil, the fish in five sizes, the hearts, the bursts (placeholders, CR-21; D206, D209) |
-| `src/scene/fish-race.js` | The fish race's view (14.4, D234): the lakebed from above following the player's fish, the course and all on it, the game's fish from above and behind, the map, the porthole; drawn into a canvas, a pixel at a time |
+| `src/scene/minigames.js` | Minigames on the scene (14.1): the layers a game draws in, every game's drawing by name, and the shape a drawing has (`MinigameDrawing`: create, say, report; D235) |
+| `src/scene/fish-swim.js` | fish-swim's drawing (14.1, D206): the water, the obstacles and the fish (placeholders, CR-21) |
+| `src/scene/fish-bombs.js` | fish-bombs' drawing (14.3, D209), over the spot's painting: the devil, the fish in five sizes, the hearts, the bursts (placeholders, CR-21), and its words |
+| `src/scene/fish-race.js` | The fish race's view (14.4, D234): the lakebed from above following the player's fish, the course and all on it, the game's fish from above and behind, the map, the porthole; drawn into a canvas, a pixel at a time; and its words |
 | `src/scene/race-sprites.js` | The fish race's pictures: the game's plant and junk icons without outlines at half and a quarter size, and placeholder junk (CR-21) |
 | `src/scene/logo.js` | The title's logo: ROLL with the d20 as its O, "for fishing" under it (D135, CR-18) |
 | `src/scene/deep.js` | Under the water, side on: the bands, the sand and the shafts of light, for the art sheet's tank and the title (D134) |
@@ -154,6 +158,19 @@ and the art sheet at `/art.html` there.
 | `src/ui/errors.js` | Red error text over the scene ("Must have a fishing pole equipped.") |
 | `src/ui/map.js` | The map over the whole screen (12.1, D161): the paper, a circle per spot, the name at the top |
 | `src/ui/panels.js` | The panes: character (the paper doll), journal, bucket, bag (over the log), menu, settings; the barter, stew and aquarium window (`shopPane`) |
+| `src/ui/page.js` | The page's shared state (D235): the game being played, the cast, the settings, the save slot and saving, the scene, the sound, the log, what is open; each read live by the other parts, changed by its setter |
+| `src/ui/desk-dice.js` | The dice on the desk (D99): the strike's dice over the scene, and what waits for them to land and go; `shown()`, the state from before the strike (D202) |
+| `src/ui/dialogs.js` | The dialogs that wait for the player: a full bucket, two finds, an event's slide and its rolled die (R10, D192) |
+| `src/ui/bars.js` | What the buff bar's and the action bar's buttons do (R12.3, D96), and the adjustable line's depth window (D148) |
+| `src/ui/log-lines.js` | The log's words for each event, the roll's line, and how a strike went (R16.5, D82) |
+| `src/ui/hud.js` | The button row, the time and the weather, the XP bar (R16.4) |
+| `src/ui/panes.js` | Opening and closing the panes and the bag, the map's travel, moving items (drag, right-click) and a slot's list (D83, D164), the dev bench |
+| `src/ui/render.js` | Drawing it all from the state (`render`), and taking what an action returned (`changeState`) |
+| `src/ui/places.js` | The views in the water's place: the town, an inside, the room, the dive, Jump In, the look under the water; a tap in them; the pointer |
+| `src/ui/minigame-page.js` | A minigame played on the page (14.1): any game through its rules and its drawing's parts (D235), its words, its end |
+| `src/ui/fish-menu.js` | A fish's options from the bucket (R21.1): right-click or long press, and the aquarium's warning (D152) |
+| `src/ui/creation.js` | Character creation (3.3, D189): who, then the face part by part |
+| `src/ui/title.js` | The title screen (D80): continue, new, load, a game from a file; and back to it from the menu |
 | `test/` | Unit tests (`node:test`) |
 | `tools/content.mjs` | Checks content and builds the generated module, plus `dist/content-overview.html` |
 | `tools/event-text.mjs` | Reads the event text format (`content/events/*.md`) and holds its vocabulary |

@@ -463,8 +463,8 @@ export function skillFiles(v = version(), pictures = [], pictureDir) {
     ['minigame-prototype/template.html', template()],
     ['minigame-prototype/reference/version.json', `${JSON.stringify(v, null, 2)}\n`],
     ['minigame-prototype/reference/style.md', styleMarkdown(v, pictures)],
-    ['minigame-prototype/reference/fish-bombs-rules.js', note('src/engine/minigames.js') + read('src/engine/minigames.js')],
-    ['minigame-prototype/reference/fish-bombs-draw.js', note('src/scene/minigames.js') + read('src/scene/minigames.js')],
+    ['minigame-prototype/reference/fish-bombs-rules.js', note('src/engine/fish-bombs.js') + read('src/engine/fish-bombs.js')],
+    ['minigame-prototype/reference/fish-bombs-draw.js', note('src/scene/fish-bombs.js') + read('src/scene/fish-bombs.js')],
   ]);
   if (pictureDir) for (const p of pictures) files.set(`minigame-prototype/reference/pictures/${p.file}`, readFileSync(new URL(p.file, pictureDir)));
   return files;

@@ -1,10 +1,11 @@
 // @ts-nocheck
 // The fish race's view (14.4, D234): its own scene, top down, a stretch of lakebed seen from above
 // following the player's fish, ported from the owner's prototype (drafts/fish-race.html, D227) with its
-// drawing kept as it was. The rules are src/engine/fish-race.js's; this only draws a run.
+// drawing kept as it was. The rules are src/engine/fish-race.js's; this draws a run and says its moments, in
+// the shape every minigame's drawing has (D235, src/scene/minigames.js: `fishRaceDrawing`).
 //
 // It draws as the prototype did, one whole pixel at a time (`px`), into a canvas the size of the visible
-// scene, which src/scene/minigames.js shows as a sprite, updated each frame: thousands of single pixels a
+// scene, which `fishRaceDrawing` shows as a sprite, updated each frame: thousands of single pixels a
 // frame (the bed, the porthole's every pixel) are cheap on a 2D canvas and dear as Pixi rectangles.
 //
 // The fish are the game's own (D230): each species' shape (shapeOf) drawn by the top and back views'
@@ -23,6 +24,8 @@
 //
 // Not type-checked: a port kept line for line with the prototype.
 
+import { Sprite, Texture } from 'pixi.js';
+import { t } from '../strings.js';
 import { mix, shapeOf, aboveModel, behindModel } from './fish-art.js';
 import { RACE_SPRITES as SPRITES } from './race-sprites.js';
 import { deriveSeed, mulberry32 } from '../rng.js';
@@ -602,3 +605,55 @@ export function drawRaceFrame(canvas, run, view) {
   drawRun(px, pattern, run, view);
   ctx.globalAlpha = 1;
 }
+
+/** A fish's name with "A" or "An" before it, for the race's words. */
+const withArticle = (name) => `${/^[aeiou]/i.test(name) ? 'An' : 'A'} ${name}`;
+
+/** What the fish bumped into, in words: an obstacle's or the bank's, or the eel's. */
+function raceThing(thing) {
+  if (thing === 'eel') return withArticle(t('fish.mainland-eel.name'));
+  return t(`minigame.fish-race.thing.${thing}`);
+}
+
+/** The fish race in the shape every minigame's drawing has (D235): its own view, drawn whole each frame. */
+export const fishRaceDrawing = {
+  // A canvas as wide as the scene, behind the play area: the race paints its own lakebed each frame.
+  create({ back, width, offset }) {
+    const canvas = Object.assign(document.createElement('canvas'), { width, height: 256 });
+    const texture = Texture.from(canvas);
+    const sprite = new Sprite(texture);
+    back.addChild(sprite);
+    return {
+      draw(run) {
+        drawRaceFrame(canvas, run, { left: -offset, right: width - offset });
+        texture.source.update();
+      },
+      destroy() {
+        sprite.destroy();
+        texture.destroy(true);
+      },
+    };
+  },
+  /**
+   * What a moment of the race says over the scene, as floating words (the prototype's `speak`): the countdown
+   * big, in chatter's style; a lap, a bump, a vent, being eaten. Only looks: the run has decided all of it.
+   */
+  say(e) {
+    const R = 'minigame.fish-race.';
+    if (e.kind === 'count' || e.kind === 'go') return [{ at: { x: e.x, y: e.y }, text: e.kind === 'go' ? t(R + 'go') : t(R + 'count', { n: e.n ?? 0 }), tone: 'chatter', big: true }];
+    // The prototype stands its words' foot at (x, y): the floater lifts its own by 24 scene pixels.
+    const at = { x: e.x, y: e.y + 24 };
+    const sound = e.kind === 'bonk' || e.kind === 'eaten' ? 'splash' : undefined;
+    if (e.kind === 'lap') return [{ at, text: e.last ? t(R + 'lastLap') : t(R + 'lap', { n: (e.lap ?? 0) + 1 }), tone: 'fast' }];
+    if (e.kind === 'vent') return [{ at, text: t(R + 'vent'), tone: 'fast' }];
+    if (e.kind === 'bonk') return [{ at, sound, text: t(e.thing === 'eel' ? R + 'bite' : R + 'bonk', { thing: raceThing(e.thing ?? '') }), tone: 'bad' }];
+    if (e.kind === 'eaten') return [{ at, sound, text: t(R + 'eaten', { fish: withArticle(t(`fish.${e.fish}.name`)) }), tone: 'early' }];
+    return [];
+  },
+  /** For tools/verify.mjs: how far along each fish is, and whether the press is held. */
+  report(run) {
+    const C = course(run);
+    const total = C.loop ? run.laps * C.length : C.finish * C.pt;
+    return { race: JSON.stringify({ me: Math.round((run.me.prog / total) * 100), rival: Math.round((run.rival.prog / total) * 100), held: run.held }) };
+  },
+};

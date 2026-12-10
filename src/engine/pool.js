@@ -37,7 +37,7 @@
 //  `stepTime` gives every stocked pool its turn with each new part of the day (`stepPools`: fish
 //   leave, predators eat, others arrive), and each cast drifts the fish where the player is
 //   (`driftPool`). Stocking is lazy (`tendPool`, from `castLine`, the dive, the wizard's look, and
-//   `render` in `src/main.js`); call it before taking dice, as it commits its own. No bait and none
+//   `render` in `src/ui/render.js`); call it before taking dice, as it commits its own. No bait and none
 //   of the player's values count for who lives there (D153).
 //
 // Trap: Which pool fish show as shadows, and where, is worked out here (`shadowsOf`, D156) from the

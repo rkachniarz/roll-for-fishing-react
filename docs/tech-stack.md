@@ -118,7 +118,9 @@ it loaded to be safe.
 every function branches on the game (`if (game.game === 'fish-bombs') … 'fish-race'`); `src/scene/minigames.js` names
 the games 19 times. Each new minigame adds a branch in each place. **Answered (D235):** before the next minigame
 (the first step of 14.5), a minigame interface (each game one rules file and one drawing file with the same parts,
-dispatched without a branch per game) and the split above.
+dispatched without a branch per game) and the split above. **Done (14.5, D236):** `src/main.js` is 376 lines, the
+rest in 13 files in `src/ui/`, the largest `panes.js` at 471; each minigame is a rules file and a drawing file, and
+the page and the scene name the games only in one list each (`RULES`, `DRAWINGS`).
 
 ### 2. The world sim's save
 

@@ -23,7 +23,7 @@
 // With neither `event` nor `go` it is scenery: drawn, never tapped (the bar,
 // and the street's fence, silent since 8.21: only the bird on it does anything).
 // Which show for a state and what a tap does is here, so the tests can play it
-// without a page; src/scene/views.js draws them and src/main.js taps them,
+// without a page; src/scene/views.js draws them and src/ui/places.js taps them,
 // converting the pointer with scene.toScene (CLAUDE.md, whole pixels).
 //
 // Trap: A later hotspot is drawn over an earlier one and is tapped first (`hotspotAt` looks from the

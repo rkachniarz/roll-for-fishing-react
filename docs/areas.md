@@ -546,6 +546,7 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 - D230 Every fish seen from above and from behind
 - D231 Three ways to the swamp, one per game
 - D234 The fish race: fish-race, a held race in a view of its own
+- D235 The stack stays; three tidy-ups instead
 
 ## The character, perks and items
 
@@ -746,12 +747,13 @@ Locations and spots, the map, events and their words, the town and its people, t
 - D229 The main questline begins with the innkeeper's watershield, which shows the still water _(refined by D231)_
 - D231 Three ways to the swamp, one per game
 - D234 The fish race: fish-race, a held race in a view of its own
+- D236 One shape for every minigame, and the page in parts
 
 ## Minigames
 
 Small games an event switches to (`play:`, 14.1): what each rolls when it starts, its physics, and its view.
 
-**Files:** `tools/minigame-skill/`, `src/engine/fish-race.js`, `src/engine/minigames.js`, `src/scene/fish-race.js`, `src/scene/minigames.js`, `src/scene/race-sprites.js`, `tools/minigame-skill.mjs`.
+**Files:** `tools/minigame-skill/`, `src/engine/fish-bombs.js`, `src/engine/fish-race.js`, `src/engine/fish-swim.js`, `src/engine/minigames.js`, `src/scene/fish-bombs.js`, `src/scene/fish-race.js`, `src/scene/fish-swim.js`, `src/scene/minigames.js`, `src/scene/race-sprites.js`, `src/ui/minigame-page.js`, `tools/minigame-skill.mjs`.
 
 **Tests:** `test/fish-race.test.js`, `test/minigame-skill.test.js`, `test/minigames.test.js`.
 
@@ -770,13 +772,19 @@ Small games an event switches to (`play:`, 14.1): what each rolls when it starts
 
 **Traps** (each file's `Trap:` lines; the file has the detail):
 
+- `src/engine/fish-bombs.js`: Nothing that decides a win may draw from Math.random or the scenery stream: the run draws
 - `src/engine/fish-race.js`: The course draws only from the seed's own `course` and `wind` streams (deriveSeed), never
 - `src/engine/fish-race.js`: Nothing here reads a clock (D7): `raceStep` takes the time gone by, played in fixed ticks
+- `src/engine/minigames.js`: This file imports no game's rules: tools/event-text.mjs imports it for MINIGAMES, and
 - `src/engine/minigames.js`: Nothing that decides a win may draw from Math.random or the scenery stream: the gaps and
+- `src/scene/fish-bombs.js`: Positions are rounded every frame (R7.3, D10); the shake is whole pixels.
 - `src/scene/fish-race.js`: Everything random here is looks only, from the course's own `scenery` stream: the rules never read
 - `src/scene/fish-race.js`: The porthole and the hold button stand in the bottom left and bottom middle of the visible scene: a
-- `src/scene/minigames.js`: Positions are rounded every frame and sprites never scaled (R7.3, D10); the fish turns to
+- `src/scene/fish-swim.js`: Positions are rounded every frame and sprites never scaled (R7.3, D10); the fish turns to
+- `src/scene/minigames.js`: A drawing is made again when the scene's width changes (`setSize`): it keeps nothing a run
 - `src/scene/race-sprites.js`: The rules' collision circles (PICTURE_PARTS in src/engine/fish-race.js) were read off these pixels:
+- `src/ui/minigame-page.js`: A run is the page's alone, never saved (D206): a reload, or leaving for the title, is a loss
+- `src/ui/minigame-page.js`: Words timed to land later (a toss-back's die, D99) check `runs` first: the run they belong to
 
 **Decisions:**
 
@@ -787,17 +795,20 @@ Small games an event switches to (`play:`, 14.1): what each rolls when it starts
 - D53 The save holds the position of every random stream
 - D91 GitHub Pages, now
 - D93 A wider scene on a phone
+- D99 Dice rolled over the scene _(refined by D202)_
 - D105 Creative work never blocks development
 - D128 Jump In becomes the dive _(refined by D130, D139, D202, D218 and D225)_
 - D169 The sky is its own layer behind every painted spot that shows sky
 - D171 The open water is the default scene, for testing the sky in each spot's facing
 - D206 Minigames from events, and a catch roll from an event _(refined by D207, D209, D210, D227)_
 - D209 The water devil: fish-bombs, a minigame drawn on the scene _(refined by D227)_
+- D210 Fixes from the code review of 2026-12-06
 - D227 Minigames start as prototypes in Claude Desktop, already in the game's shape
 - D230 Every fish seen from above and from behind
 - D232 Every fish has a speed from the real fish: `speed: { burst, cruise }`, whole steps 0-5
 - D234 The fish race: fish-race, a held race in a view of its own
 - D235 The stack stays; three tidy-ups instead
+- D236 One shape for every minigame, and the page in parts
 
 ## People: faces and names
 
@@ -890,18 +901,21 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 
 - `index.html`: The script in `<head>` reads the theme, the background (D144) and the font (D132) from the settings key before the page draws, so a light page doesn't flash dark. It duplicates `src/settings.js`'s key on purpose (D81).
 - `src/main.js`: `biteAt` is reset to the frame that first shows the splash (D16).
-- `src/main.js`: The roll's log lines, the catch's flight and any dialog wait for the dice (D99), and so does everything else the strike changed (D202): the HUD, the action bar, the buffs and the panes draw `shown()`, the state from before the strike, until they land; the next `apply` ends the show at once (`finishDice`).
 - `src/main.js`: A tap within 500 ms of the last action is ignored after a cast ends, so a double tap on the splash strikes once instead of striking and instantly recasting.
-- `src/main.js`: `castInProgress()` is not `lineOut()`.
 - `src/main.js`: A cast in the phase `fight` (D141) is a line still out; the scene is given it as `waiting`, then `bite`.
-- `src/main.js`: The event dialog ignores clicks for 400 ms after it opens (`openedAt`), so the Space press or tap that ended the cast can't pick a choice.
-- `src/main.js`: A tap or left click on a paper-doll slot opens its list (D164), WoW's flyout, and relies on the click after a long press or right-click being swallowed (`src/ui/drag.js`): one that fired a click would open the list too.
 - `src/ui/actionbar.js`: The bar takes statuses that aren't perks (D148): the adjustable line's depth button brings its own `label` and `tip`; `useFromBar` sends `line-depth` to its window.
 - `src/ui/book.js`: The text is cut into pages by measuring it in the open window (`paginate`), so the page must be shown before it is cut, and is cut again when the screen changes size. Nothing about a page's length is written down: a longer text, a bigger font or a narrower phone just gives more pages.
+- `src/ui/desk-dice.js`: The roll's log lines, the catch's flight and any dialog wait for the dice (D99), and so does everything else the strike changed (D202): the HUD, the action bar, the buffs and the panes draw `shown()`, the state from before the strike, until they land; the next `apply` ends the show at once (`finishDice`).
+- `src/ui/dialogs.js`: The event dialog ignores clicks for 400 ms after it opens (`openedAt`), so the Space press or tap that ended the cast can't pick a choice.
 - `src/ui/drag.js`: A long press or a right-click must fire no click: the click after it is swallowed, and the paper doll's slot list (D164) relies on it.
-- `src/ui/links.js`: A fish's tooltip can't see the game, so `src/main.js` tells this file when to show a taste (`showTasteWhen`, D138); the journal reads the state itself.
+- `src/ui/links.js`: A fish's tooltip can't see the game, so `src/ui/page.js` tells this file when to show a taste (`showTasteWhen`, D138); the journal reads the state itself.
 - `src/ui/map.js`: A spot without `map` (a town's, for the whole town) can't be gone to from the map; a test wants every spot placed.
+- `src/ui/minigame-page.js`: A run is the page's alone, never saved (D206): a reload, or leaving for the title, is a loss
+- `src/ui/minigame-page.js`: Words timed to land later (a toss-back's die, D99) check `runs` first: the run they belong to
+- `src/ui/page.js`: `castInProgress()` is not `lineOut()`.
+- `src/ui/page.js`: A cast in the phase `fight` (D141) is a line still out; the scene is given it as `waiting`, then `bite`.
 - `src/ui/panels.js`: The bag pane sits over the log, not over the scene (D83), so it can be open with the character pane on a phone.
+- `src/ui/panes.js`: A tap or left click on a paper-doll slot opens its list (D164), WoW's flyout, and relies on the click after a long press or right-click being swallowed (`src/ui/drag.js`): one that fired a click would open the list too.
 - `src/ui/tooltip.js`: Bind tooltips with `bindTip` (D119): hover with a mouse, a tap on touch. A bare `showTip` toggles and has no hover.
 - `styles.css`: Every `font-size` is `calc(Npx * var(--type))`: `--type` is the text size factor (`--ui`, 1.25 on a wide screen, D121, times the font's own factor: Alegreya Sans at 1.05, D132); `--text` is the text colour. `fit` in `src/main.js` sets `--ui`, `--hud`, `--button`, `--slot`, `--slot-icon` and `--tip-icon`; the icons are whole device pixels (D119).
 - `styles.css`: `font-variant-ligatures: none`: Pixelify Sans, the Pixel font setting (D132), draws its "fi" ligature as an "A".
@@ -1012,6 +1026,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D231 Three ways to the swamp, one per game
 - D234 The fish race: fish-race, a held race in a view of its own
 - D235 The stack stays; three tidy-ups instead
+- D236 One shape for every minigame, and the page in parts
 
 ## Tools, checks and publishing
 
@@ -1123,3 +1138,4 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D228 A demo with fewer spots, and a dwarf at the inn who shows the way to the river mouth _(refined by D229, D231)_
 - D230 Every fish seen from above and from behind
 - D231 Three ways to the swamp, one per game
+- D236 One shape for every minigame, and the page in parts

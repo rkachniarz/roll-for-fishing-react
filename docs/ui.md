@@ -30,7 +30,7 @@ Taken at commit `368a988` (2026-12-02).
   traps (font sizes, ligatures, the generated patterns, rarity colours).
 - `index.html`: the page's frame, the dialogs, and the `<head>` script that reads the theme, font and background
   before the page draws (D132, D144).
-- `src/main.js`: `fit`, which sets the sizes below; the panes' wiring.
+- `src/main.js`: `fit`, which sets the sizes below; `src/ui/panes.js`: the panes' wiring.
 - `src/ui/`: one file per piece (tooltips, the log, links, the bars, drag, the menu, the map, chatter, floaters).
 
 ## Colours (D81)

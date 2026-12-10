@@ -11,7 +11,7 @@
 //
 // Two shapes (8.21): the d20, and a d6 with pips (d6.js, borrowed from
 // SuperRollies) for the events' rolls. Any other die is a plain square in the
-// event's pop-up (src/main.js), not drawn here.
+// event's pop-up (src/ui/dialogs.js), not drawn here.
 
 import { Sprite, Texture } from 'pixi.js';
 import { FACES, NUMBERS, NORMALS, VERTS, apply, multiply, restPose, rotation } from './d20.js';

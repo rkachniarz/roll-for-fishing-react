@@ -15,22 +15,8 @@ import { poolKey } from '../src/engine/champions.js';
 import { content } from '../src/generated/content.js';
 import { createRng } from '../src/rng.js';
 import { diceFor } from '../src/dice.js';
-import {
-  FISH_BOMBS,
-  FISH_SWIM,
-  bombAir,
-  bombFish,
-  bombNeed,
-  bombRadius,
-  bombRedChance,
-  bombStart,
-  bombStep,
-  bombTap,
-  obstacleX,
-  swimKick,
-  swimStart,
-  swimStep,
-} from '../src/engine/minigames.js';
+import { FISH_BOMBS, bombAir, bombFish, bombNeed, bombRadius, bombRedChance, bombStart, bombStep, bombTap } from '../src/engine/fish-bombs.js';
+import { FISH_SWIM, obstacleX, swimKick, swimStart, swimStep } from '../src/engine/fish-swim.js';
 import { SAVE_VERSION, deserialize, newGame } from '../src/engine/state.js';
 import { deriveSeed } from '../src/rng.js';
 
@@ -272,7 +258,7 @@ function withFish(y, red = 0, seed = 5) {
   return run;
 }
 
-/** Steps a run on, a 120th of a second at a time. @param {import('../src/engine/minigames.js').BombRun} run @param {number} seconds */
+/** Steps a run on, a 120th of a second at a time. @param {import('../src/engine/fish-bombs.js').BombRun} run @param {number} seconds */
 function play(run, seconds) {
   for (let i = 0; i < Math.round(seconds * 120) && !run.over; i++) run = bombStep(run, 1 / 120, WALLS);
   return run;
