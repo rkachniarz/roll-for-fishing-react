@@ -8,10 +8,14 @@
 // the whole width, under the dice. Placeholder art (D105), all but the title's
 // and the water under a painted spot (D159): a spot with its own picture under
 // the water (UNDER) shows it for a look under the water and for the dive.
+// Every water here is painted UNDER_DRIFT wider than the screen shows, the
+// extra off the right (src/scene/deep.js), for a minigame's background to
+// slide into; nothing of it shows until something slides it.
 
 import { Container, Graphics, Sprite, Texture } from 'pixi.js';
 import { createShoal } from './swim.js';
-import { paintShaft, paintWater, sandTop } from './deep.js';
+import { UNDER_DRIFT, paintShaft, paintWater, sandTop } from './deep.js';
+import { stream } from './swamp-pixels.js';
 import { iconName, paintIcon } from './icons.js';
 import { createDice } from './dice.js';
 import { paintLogo } from './logo.js';
@@ -59,7 +63,8 @@ const TITLE_WATER = { x0: 12, y0: 24, x1: 244, y1: 224 };
  * (`back`), light on it that wavers through its frames, if it has any
  * (`light`, the river's caustics), silt that drifts (`silt`, `drift` wider each
  * side), what's close up, over the fish (`front`); where the bottom is at a column of the
- * painting; and the colour of the water that hazes far plants.
+ * painting; and the colour of the water that hazes far plants. Each layer is UNDER_DRIFT wider on
+ * the right than the painting's 320 columns, off the screen.
  * @type {Record<string, { paint: (rand: () => number) => { back: any, light?: any[], silt: any, front: any }, drift: number,
  *   floor: (x: number) => number, haze: number[] }>}
  */
@@ -69,7 +74,7 @@ const UNDER = {
   reedy: { paint: paintReedyUnder, drift: REEDY_SILT_DRIFT, floor: reedyUnderFloor, haze: [0x6b, 0x71, 0x52] },
   river: { paint: paintRiverUnder, drift: RIVER_SILT_DRIFT, floor: riverUnderFloor, haze: [0x55, 0x94, 0x94] },
 };
-/** How far a picture under the water (320 wide) reaches left of the play area, as the paintings do. */
+/** How far a picture under the water (320 wide as shown) reaches left of the play area, as the paintings do. */
 const UNDER_LEFT = 32;
 
 /** The plants that can be found in the water (content/items), growing on the title's sand. */
@@ -201,7 +206,7 @@ export function createViews(parent, rand) {
   // The title's water, its shafts of light and its weed, behind the fish.
   const title = new Container();
   root.addChild(title);
-  /** @type {{ sprite: Sprite, frames: Texture[], next: number, x: number, phase: number, drift: number }[]} */
+  /** @type {{ sprite: Sprite, frames: Texture[], next: number, x: number, phase: number, drift: number, rand?: () => number }[]} */
   let shafts = [];
   /** @type {{ sprite: Sprite, frames: Texture[], next: number }[]} */
   let weed = [];
@@ -351,12 +356,16 @@ export function createViews(parent, rand) {
       const bands = ['#2f8f9f', '#28808f', '#22717f', '#1c626f', '#16535f', '#11444f', '#0c3640'];
       // Each band from a whole row to a whole row (R7.3): 256 doesn't divide by 7.
       const row = (/** @type {number} */ i) => Math.round((i * SIZE) / bands.length);
-      bands.forEach((c, i) => back.rect(0, row(i), width, row(i + 1) - row(i)).fill(c));
-      for (let i = 0; i < 5; i++) {
+      // UNDER_DRIFT wider, off the right, its shafts going on there too.
+      const wide = width + UNDER_DRIFT;
+      bands.forEach((c, i) => back.rect(0, row(i), wide, row(i + 1) - row(i)).fill(c));
+      for (let i = 0; offset + 20 + i * 52 < wide; i++) {
         const x = offset + 20 + i * 52;
+        // Past the five, only those wholly off the screen: what shows is as it was.
+        if (i >= 5 && x < width) continue;
         back.poly([x, 0, x + 14, 0, x + 34, 200, x + 24, 200]).fill({ color: '#bfeff0', alpha: 0.07 });
       }
-      back.rect(0, 228, width, SIZE - 228).fill('#3a3a2a');
+      back.rect(0, 228, wide, SIZE - 228).fill('#3a3a2a');
       for (let x = 8; x < 250; x += 17) front.rect(x, 200 + ((x * 7) % 20), 2, 40).fill('#2f6f3a');
       bubbles = Array.from({ length: 10 }, () => ({ x: 10 + rand() * 236, y: 40 + rand() * 200, speed: 10 + rand() * 20 }));
     }
@@ -445,12 +454,13 @@ export function createViews(parent, rand) {
    * The title's water across the whole width: the bands and sand; a shaft of
    * light every fifty pixels or so, with three frames of its dither to flicker
    * between; and plants that can be found, planted at varied depths on the
-   * lake bottom, the far ones hazed, the near ones in front of the fish.
+   * lake bottom, the far ones hazed, the near ones in front of the fish. The
+   * water is UNDER_DRIFT wider, off the right, with a shaft of its own there.
    * @param {string[]} plants  Which plants grow here: all of them on the title, a spot's own for a look (D139).
    * @param {boolean} withLogo  The game's name and its die: the title's.
    */
   function paintTitle(plants, withLogo) {
-    title.addChild(new Sprite(own(Texture.from(paintWater(width, SIZE, SAND, rand, true)))));
+    title.addChild(new Sprite(own(Texture.from(paintWater(width, SIZE, SAND, rand, true, UNDER_DRIFT)))));
     const len = SIZE - SAND - 2;
     const count = Math.max(3, Math.round(width / 50));
     for (let i = 0; i < count; i++) {
@@ -462,6 +472,21 @@ export function createViews(parent, rand) {
       sprite.position.set(x, 0);
       title.addChild(sprite);
       shafts.push({ sprite, frames, next: 0, x, phase: rand() * 6, drift: 4000 + rand() * 4000 });
+    }
+    // The extra columns' shafts from a stream of their own, flickering by it too, so the rest draw as
+    // they always did; each wholly off the screen, leaning on to the right.
+    const extra = stream(0x5eed + width);
+    for (let i = 0; i < Math.round(UNDER_DRIFT / 50); i++) {
+      const wide = 6 + Math.floor(extra() * 5);
+      const strength = 0.7 + extra() * 0.3;
+      const frames = /** @type {const} */ ([0, 1, 0]).map((parity) =>
+        own(Texture.from(paintShaft(len, wide, extra, parity, strength))),
+      );
+      const sprite = new Sprite(frames[0]);
+      const x = width + 2 + Math.floor(extra() * (UNDER_DRIFT / 2));
+      sprite.position.set(x, 0);
+      title.addChild(sprite);
+      shafts.push({ sprite, frames, next: 0, x, phase: extra() * 6, drift: 4000 + extra() * 4000, rand: extra });
     }
     // A plant every twenty pixels or so across, each at its own depth: its
     // foot further up the bottom the further away, drawn far to near. The
@@ -543,8 +568,9 @@ export function createViews(parent, rand) {
         // or two; the weed sways a pixel now and then, each to its own time.
         for (const s of shafts) {
           if (now >= s.next) {
-            s.sprite.texture = s.frames[Math.floor(rand() * s.frames.length)];
-            s.next = now + 250 + rand() * 650;
+            const r = s.rand ?? rand;
+            s.sprite.texture = s.frames[Math.floor(r() * s.frames.length)];
+            s.next = now + 250 + r() * 650;
           }
           s.sprite.x = s.x + Math.round(Math.sin(now / s.drift + s.phase) * 2);
         }

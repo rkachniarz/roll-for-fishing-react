@@ -9,7 +9,7 @@
 //   face right by mirroring, as the shoal's fish do, which is not a scaling.
 
 import { Graphics, Sprite, Texture } from 'pixi.js';
-import { paintWater } from './deep.js';
+import { UNDER_DRIFT, paintWater } from './deep.js';
 import { swimSprite } from './swim.js';
 import { FISH_SWIM, obstacleX } from '../engine/fish-swim.js';
 
@@ -27,8 +27,9 @@ const ROOT_EDGE = '#3a2a1e';
 /** @type {import('./minigames.js').MinigameDrawing} */
 export const fishSwimDrawing = {
   create({ back, play, width, offset, species, rand }) {
-    // The sand where the fish loses: the run's bottom.
-    const water = Texture.from(paintWater(width, SIZE, SIZE - FISH_SWIM.bottom, rand));
+    // The sand where the fish loses: the run's bottom. UNDER_DRIFT wider, off the right, for the
+    // water to slide into behind the obstacles (not yet: the prototype's drift is still to port).
+    const water = Texture.from(paintWater(width, SIZE, SIZE - FISH_SWIM.bottom, rand, false, UNDER_DRIFT));
     const bed = new Sprite(water);
     back.addChild(bed);
     const bars = new Graphics();

@@ -2,7 +2,23 @@
 // Under the water, side on: the art sheet's tank (D131) and the title
 // screen's background. Deep teal fading down in bands blended through
 // dithered rows, sand at the bottom, and shafts of light slanting down from
-// the surface, dithered so they stay hard pixels.
+// the surface, dithered so they stay hard pixels. Also fish-swim's water
+// (src/scene/fish-swim.js), and UNDER_DRIFT, the extra width every picture
+// under the water is painted.
+//
+// Trap: The extra columns (`extra`, UNDER_DRIFT) are painted last, from a stream of their own.
+//   So the columns shown take the draws they always did, and a seed paints the same pixels in them.
+
+import { stream } from './swamp-pixels.js';
+
+/**
+ * How much wider than they are shown every picture under the water is painted, the extra on the
+ * right: room for a minigame's background to slide left behind what's in front of it (fish-swim's
+ * prototype slides it up to 64 pixels over a run). The swamp's and the other spots' pictures (320
+ * wide) and the plain water (`paintWater`) all take it.
+ * @knob
+ */
+export const UNDER_DRIFT = 64;
 
 /** The dive's water, top to bottom (src/scene/views.js). */
 export const DEEP_BANDS = ['#2f8f9f', '#28808f', '#22717f', '#1c626f', '#16535f', '#11444f'];
@@ -13,40 +29,45 @@ const LEAN = 0.35;
 
 /**
  * The still water: bands blended through dithered rows, and sand `sand`
- * pixels deep along the bottom, its top in a gentle wave.
+ * pixels deep along the bottom, its top in a gentle wave. The canvas is
+ * `extra` wider than `w`, on the right: its sand's grains from a stream of
+ * its own, painted last, so the first `w` columns are as they would be alone.
  * @param {number} w
  * @param {number} h
  * @param {number} sand
  * @param {() => number} rand  Cosmetic only (D4).
  * @param {boolean} [floor]  The title's deep floor (`paintFloor`) instead of the tank's sand.
+ * @param {number} [extra]  How much wider to paint it, on the right (UNDER_DRIFT).
  */
-export function paintWater(w, h, sand, rand, floor = false) {
+export function paintWater(w, h, sand, rand, floor = false, extra = 0) {
   const canvas = document.createElement('canvas');
-  canvas.width = w;
+  canvas.width = w + extra;
   canvas.height = h;
   const ctx = /** @type {CanvasRenderingContext2D} */ (canvas.getContext('2d'));
   const band = (h - sand) / DEEP_BANDS.length;
   for (let y = 0; y < h; y++) {
     const i = Math.min(DEEP_BANDS.length - 1, Math.floor(y / band));
     const edge = y - i * band >= band - 1 && i < DEEP_BANDS.length - 1;
-    for (let x = 0; x < w; x++) {
+    for (let x = 0; x < w + extra; x++) {
       ctx.fillStyle = DEEP_BANDS[edge && (x + y) % 2 ? i + 1 : i];
       ctx.fillRect(x, y, 1, 1);
     }
   }
-  if (floor) paintFloor(ctx, w, h, sand, rand);
-  else paintSand(ctx, w, h, sand, rand);
+  const bottom = floor ? paintFloor : paintSand;
+  bottom(ctx, w, h, sand, rand);
+  // The extra columns' grains from their own stream, the same for every water this wide.
+  if (extra > 0) bottom(ctx, w + extra, h, sand, stream(0x5eed + w), w);
   return canvas;
 }
 
 /**
- * The bottom: sand with darker grains, its top line lighter.
+ * The bottom: sand with darker grains, its top line lighter, in the columns from `from` to `w`.
  * @param {CanvasRenderingContext2D} ctx
  * @param {number} w @param {number} h @param {number} sand
- * @param {() => number} rand
+ * @param {() => number} rand @param {number} [from]
  */
-function paintSand(ctx, w, h, sand, rand) {
-  for (let x = 0; x < w; x++) {
+function paintSand(ctx, w, h, sand, rand, from = 0) {
+  for (let x = from; x < w; x++) {
     const top = sandTop(x, h, sand);
     for (let y = top; y < h; y++) {
       ctx.fillStyle = y === top ? '#7a6a48' : rand() < 0.12 ? '#4f4430' : '#5f5238';
@@ -67,14 +88,15 @@ const FLOOR = [
  * in three bands blended through dithered rows (D134). The far band is hazed
  * towards the water, its grains few and fine; near ones have more, and the
  * nearest some two pixels wide. A light streak or two lies in the near sand.
+ * In the columns from `from` to `w`.
  * @param {CanvasRenderingContext2D} ctx
  * @param {number} w @param {number} h @param {number} sand
- * @param {() => number} rand
+ * @param {() => number} rand @param {number} [from]
  */
-export function paintFloor(ctx, w, h, sand, rand) {
+export function paintFloor(ctx, w, h, sand, rand, from = 0) {
   const top = h - sand;
   const band = sand / FLOOR.length;
-  for (let x = 0; x < w; x++) {
+  for (let x = from; x < w; x++) {
     for (let y = sandTop(x, h, sand); y < h; y++) {
       const at = Math.max(0, y - top);
       const i = Math.min(FLOOR.length - 1, Math.floor(at / band));
@@ -85,15 +107,15 @@ export function paintFloor(ctx, w, h, sand, rand) {
     }
   }
   // Bigger grains in the nearest band, and light streaks of sand.
-  for (let n = 0; n < w / 6; n++) {
-    const x = Math.floor(rand() * w);
+  for (let n = 0; n < (w - from) / 6; n++) {
+    const x = from + Math.floor(rand() * (w - from));
     const y = Math.floor(top + 2 * band + rand() * (band - 1));
     ctx.fillStyle = FLOOR[2][1];
     ctx.fillRect(x, y, 2, 1);
   }
   ctx.fillStyle = '#7a6a48';
-  for (let n = 0; n < w / 40; n++) {
-    const x = Math.floor(rand() * w);
+  for (let n = 0; n < (w - from) / 40; n++) {
+    const x = from + Math.floor(rand() * (w - from));
     const y = Math.floor(top + band + rand() * (2 * band - 2));
     const len = 4 + Math.floor(rand() * 6);
     for (let d = 0; d < len; d += 2) ctx.fillRect(x + d, y, 1, 1);

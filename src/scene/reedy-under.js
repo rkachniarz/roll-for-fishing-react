@@ -15,14 +15,43 @@
 // the bottom, photo 1's dark log, its top lit red-brown, its cut end on the
 // right, and past it a pale stone in the murk (photo 2). Close up, over the
 // fish: a few stems leaning in at either edge, kept to the sides.
+//
+// Painted UNDER_DRIFT wider than it is shown, the extra on the right, as the swamp's
+// (src/scene/swamp-under.js): the water, the far stems, a tuft more and the silt go on across it;
+// the log, its stone and the near stems stay where they are.
+//
+// Trap: The extra columns draw from a stream of their own (`strip`), never the part shown's.
+//   What they paint is kept out of the part shown (`beyond`), so it is as it was.
 
+import { UNDER_DRIFT } from './deep.js';
 import { dot, makeBuf, makeNoise, mix, ramp, sift, stream, stroke, swampBytes, lay } from './swamp-pixels.js';
 
-/** The painting's size, as the reedy shore's: the play area's 256 plus a strip either side (D93). */
-const W = 320;
+/** The part shown, as the reedy shore's painting: the play area's 256 plus a strip either side (D93). */
+const SHOWN = 320;
+/** The picture's size: what is shown, and UNDER_DRIFT more on the right. */
+const W = SHOWN + UNDER_DRIFT;
 const H = 256;
 /** How far the silt drifts either way: its buffer is this much wider each side. */
 export const REEDY_SILT_DRIFT = 20;
+/** What a seed is turned by for the extra columns' own stream. */
+const STRIP = 0x5eed;
+/** How many of `n` things scattered over the part shown go in the extra columns, as thick. @param {number} n */
+const more = (n) => Math.round((n * UNDER_DRIFT) / SHOWN);
+/**
+ * Paints with `paint` on a buffer of its own and lays only its columns from SHOWN on over `b`: what the
+ * extra columns' stream paints never reaches into the part shown.
+ * @param {ReturnType<typeof makeBuf>} b @param {(o: ReturnType<typeof makeBuf>) => void} paint
+ */
+function beyond(b, paint) {
+  const o = makeBuf(b.w, b.h);
+  paint(o);
+  for (let y = 0; y < b.h; y++) {
+    for (let x = SHOWN; x < b.w; x++) {
+      const c = o.px[y * b.w + x];
+      if (c >= 0) b.px[y * b.w + x] = c;
+    }
+  }
+}
 
 /** Every colour, by name (docs/art.md), picked by eye from the photos' lower halves and darkened a little. */
 export const REEDY_UNDER = {
@@ -167,9 +196,10 @@ function tuft(b, rand, x, n, tall, far, lean = 0) {
  * The stems behind the fish: a hazy wall far off with a faint fringe of
  * fluffy heads along its top (photo 1, kept faint), then tufts in two rows,
  * nearer ones darker and clearer; then the murk at their feet.
- * @param {ReturnType<typeof makeBuf>} b @param {() => number} rand @param {(x: number, y: number) => number} noise
+ * @param {ReturnType<typeof makeBuf>} b @param {() => number} rand @param {() => number} strip  The extra columns' stream.
+ * @param {(x: number, y: number) => number} noise
  */
-function paintStems(b, rand, noise) {
+function paintStems(b, rand, strip, noise) {
   const P = REEDY_UNDER;
   // The far wall's fringe: soft clumps along the top of the stems, mostly melted into the water.
   for (let x = 0; x < W; x++) {
@@ -181,14 +211,32 @@ function paintStems(b, rand, noise) {
     }
   }
   // The far wall: dense, nearly upright, hazed.
-  for (let i = 0; i < 260; i++) {
-    const x = rand() * W;
-    const high = 110 + rand() * 40 + (noise(x * 0.05, 40) - 0.5) * 26;
-    stem(b, { x, y: 236 }, high, (rand() - 0.5) * 0.12, false, rand() < 0.4 ? 'lit' : 'dark', 0.62);
-  }
-  // Tufts in the middle distance, then nearer.
+  const wall = (
+    /** @type {typeof b} */ o,
+    /** @type {() => number} */ r,
+    /** @type {number} */ n,
+    /** @type {number} */ x0,
+    /** @type {number} */ x1,
+  ) => {
+    for (let i = 0; i < n; i++) {
+      const x = x0 + r() * (x1 - x0);
+      const high = 110 + r() * 40 + (noise(x * 0.05, 40) - 0.5) * 26;
+      stem(o, { x, y: 236 }, high, (r() - 0.5) * 0.12, false, r() < 0.4 ? 'lit' : 'dark', 0.62);
+    }
+  };
+  wall(b, rand, 260, 0, SHOWN);
+  // The extra columns' from a little left of them, so the wall runs on unbroken, kept out of the part shown.
+  beyond(b, (o) => wall(o, strip, more(260) + 4, SHOWN - 8, W));
+  // Tufts in the middle distance, then nearer; the middle row's goes on into the extra columns.
   for (const x of [20, 70, 128, 182, 236, 296]) tuft(b, rand, x + Math.round((rand() - 0.5) * 16), 34, 150, 0.35);
-  for (const [x, lean] of [[6, 1], [92, -0.5], [214, 0.5], [312, -1]]) tuft(b, rand, x, 42, 175, 0.12, lean);
+  beyond(b, (o) => tuft(o, strip, 350 + Math.round((strip() - 0.5) * 16), 34, 150, 0.35));
+  for (const [x, lean] of [
+    [6, 1],
+    [92, -0.5],
+    [214, 0.5],
+    [312, -1],
+  ])
+    tuft(b, rand, x, 42, 175, 0.12, lean);
   // The murk at the bottom, deepening down.
   for (let y = 196; y < H; y++) {
     for (let x = 0; x < W; x++) {
@@ -244,15 +292,21 @@ function paintLog(b, rand, noise) {
 
 /**
  * Silt and motes hanging in the water, on a buffer of its own so it can drift.
- * @param {() => number} rand
+ * @param {() => number} rand @param {() => number} strip  The extra columns' stream.
  */
-function paintSilt(rand) {
+function paintSilt(rand, strip) {
   const P = REEDY_UNDER;
   const b = makeBuf(W + 2 * REEDY_SILT_DRIFT, H);
-  for (let i = 0; i < 160; i++) {
-    const x = Math.floor(rand() * b.w);
-    const y = 6 + Math.floor(rand() * 200);
-    dot(b, x, y, rand() < 0.6 ? P.silt : P.siltDark);
+  const shown = SHOWN + 2 * REEDY_SILT_DRIFT;
+  for (const [r, n, x0, x1] of /** @type {const} */ ([
+    [rand, 160, 0, shown],
+    [strip, more(160), shown, b.w],
+  ])) {
+    for (let i = 0; i < n; i++) {
+      const x = x0 + Math.floor(r() * (x1 - x0));
+      const y = 6 + Math.floor(r() * 200);
+      dot(b, x, y, r() < 0.6 ? P.silt : P.siltDark);
+    }
   }
   return b;
 }
@@ -264,8 +318,11 @@ function paintSilt(rand) {
  */
 function paintFront(rand) {
   const P = REEDY_UNDER;
-  const b = makeBuf();
-  for (const [x, lean, n] of [[4, 0.5, 5], [316, -0.45, 4]]) {
+  const b = makeBuf(W, H);
+  for (const [x, lean, n] of [
+    [4, 0.5, 5],
+    [316, -0.45, 4],
+  ]) {
     for (let i = 0; i < n; i++) {
       const fx = x + Math.round((rand() - 0.5) * 12);
       const high = 120 + rand() * 100;
@@ -286,17 +343,23 @@ function paintFront(rand) {
 /**
  * The reedy shore under its surface: `back` (the water, the stems, the log),
  * `silt` (REEDY_SILT_DRIFT wider each side, to drift) and `front` (the stems
- * close up, over the fish), each a buffer 320×256 like the painting above.
+ * close up, over the fish), each a buffer W×256: the painting above's 320, and
+ * UNDER_DRIFT more on the right.
  * @param {() => number} rand  The scenery stream.
  */
 export function paintReedyUnder(rand) {
   const seed = () => Math.floor(rand() * 2 ** 31);
+  // A part's stream, and the extra columns' own beside it.
+  const twin = () => {
+    const s = seed();
+    return /** @type {const} */ ([stream(s), stream(s ^ STRIP)]);
+  };
   const noise = makeNoise(seed());
-  const back = makeBuf();
+  const back = makeBuf(W, H);
   paintWater(back, stream(seed()), noise);
-  paintStems(back, stream(seed()), noise);
+  paintStems(back, ...twin(), noise);
   paintLog(back, stream(seed()), noise);
-  return { back, silt: paintSilt(stream(seed())), front: paintFront(stream(seed())) };
+  return { back, silt: paintSilt(...twin()), front: paintFront(stream(seed())) };
 }
 
 /** As one still picture, for the art sheet. @param {() => number} rand @returns {Uint8ClampedArray} */

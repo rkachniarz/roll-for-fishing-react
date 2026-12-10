@@ -330,6 +330,10 @@ the owner or a place in a phase.
   on their phone; made faster only if it stutters.
 - **Fish speeds (11.16, D232):** only the fish race reads `speed` (14.4, D234); the other minigames and the
   underwater view still move fish by `swim` (D147), Claude's pixel numbers. Whether `swim.cruise` should come from `speed.cruise` is open.
+- **The seam at column 320 under the water (D239):** the extra 64 columns are painted so that the shown part keeps
+  its old pixels, so a few things stop at the seam when the picture slides: the pond's trunk keeps a column of moss
+  at 319 (its old right edge), and the reedy shore's far stems and the river's stones painted for the extra columns
+  are clipped at 320 where they would reach into the shown part. Never seen sliding: nothing slides yet.
 - **Minigames (14.1):** a fish-swim run won has been played only in node (`test/minigames.test.js`); the browser
   check loses one on purpose. **fish-bombs (14.3)** has been seen only in headless Chromium (`tools/verify.mjs`):
   never in a real browser or on a real phone, so how it feels, whether the fish are big enough to tap, whether the

@@ -27,6 +27,14 @@ Items with no note are left alone.
 
 Newest first.
 
+## The pictures under the water, 64 pixels wider (D239)
+
+- **What fills the extra 64 columns** (seen only once something slides the picture, as fish-swim's drift will):
+  Claude kept the scatter as thick as in the rest (silt, leaves, shells, grains, far stems, stones), gave the swamp
+  one more shaft of light and the title's water one, the plain dive's teal its next shaft along, and the reedy shore
+  one more middle-distance tuft (at column 350). Nothing else was added: no second tree, trunk or log. Right, or
+  should the extra be plainer (just water and floor)?
+
 ## The river mouth's placeholder: to look at on the art sheet (CR-1)
 
 - **Above the water** (`src/scene/river-pixels.js`; art sheet, "The river mouth", four seasons; in the game at

@@ -260,7 +260,7 @@ A spot's pool of fish, its turns with the time, spawning, predators, shoals, cla
 
 **Files:** `content/rules/champions.json`, `content/rules/conservation.json`, `content/rules/plants.json`, `content/rules/pool.json`, `content/rules/spawning.json`, `content/rules/tank.json`, `schemas/champions.schema.json`, `schemas/conservation.schema.json`, `schemas/plants.schema.json`, `schemas/pool.schema.json`, `schemas/spawning.schema.json`, `schemas/tank.schema.json`, `src/engine/champions.js`, `src/engine/dive.js`, `src/engine/pool.js`, `src/engine/spawning.js`, `src/scene/deep.js`, `src/scene/fish-art.js`, `src/scene/fish-shapes.js`, `src/scene/swim.js`, `src/scene/target.js`, `src/scene/views.js`.
 
-**Tests:** `test/abilities.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/fish-art.test.js`, `test/gear.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/omens.test.js`, `test/town.test.js`.
+**Tests:** `test/abilities.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/fish-art.test.js`, `test/gear.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/omens.test.js`, `test/town.test.js`, `test/under.test.js`.
 
 **Requirements** (`docs/spec.md`): R3.6, R4.5, R7.3, R17.1, R17.5, R20.1, R20.3.
 
@@ -293,6 +293,7 @@ A spot's pool of fish, its turns with the time, spawning, predators, shoals, cla
 - `src/engine/pool.js`: Put a met fish back with `joinPool`, never by pushing onto the list; a test that counts a pool must leave out the `wild` fish.
 - `src/engine/pool.js`: Which pool fish show as shadows, and where, is worked out here (`shadowsOf`, D156) from the state with a hash and no dice, so a cast can land on one (`aimedAt`).
 - `src/engine/spawning.js`: Whether the water is warming is the water against its own slow average (`state.waterSlow`, D153), never the air against the water: that flips with every change of weather.
+- `src/scene/deep.js`: The extra columns (`extra`, UNDER_DRIFT) are painted last, from a stream of their own.
 - `src/scene/fish-art.js`: A new fish needs a shape in `src/scene/fish-shapes.js` (a test checks); a fish with none falls back to its icon turned level (D129).
 - `src/scene/swim.js`: Shoaling, swim styles and hiding (D147, D151, D152) are looks only, on scenery randomness: the dive's scatter changes what a tap hits, never the rolls.
 - `src/scene/target.js`: Positions are rounded every frame and nothing is scaled (R7.3, D10): the four pieces are one
@@ -341,6 +342,7 @@ A spot's pool of fish, its turns with the time, spawning, predators, shoals, cla
 - D225 How 16.12 was built: Jump In waits in the save for its click; the dive is Deep Dive's
 - D230 Every fish seen from above and from behind
 - D233 Blackscale has art of his own, and a legendary fish may glow
+- D239 Every picture under the water is painted 64 pixels wider, on the right
 
 ## Time, weather and the water
 
@@ -447,7 +449,7 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 
 **Files:** `art.html`, `src/art-trials.js`, `src/art.js`, `src/scene/d20.js`, `src/scene/d6.js`, `src/scene/dice.js`, `src/scene/icons.js`, `src/scene/logo.js`, `src/scene/pond-under.js`, `src/scene/pond.js`, `src/scene/reedy-under.js`, `src/scene/reedy.js`, `src/scene/rings.js`, `src/scene/river-pixels.js`, `src/scene/river-under.js`, `src/scene/river.js`, `src/scene/scene.js`, `src/scene/sewers.js`, `src/scene/sprites.js`, `src/scene/swamp-pixels.js`, `src/scene/swamp-roots.js`, `src/scene/swamp-under.js`, `src/scene/swamp.js`, `tools/commons.py`, `tools/cutout.py`, `tools/photo-icon.mjs`, `tools/py.mjs`, `tools/python-requirements.txt`, `tools/sprite-png.mjs`.
 
-**Tests:** `test/d20.test.js`, `test/fish-art.test.js`, `test/hud.test.js`, `test/sprite-png.test.js`.
+**Tests:** `test/d20.test.js`, `test/fish-art.test.js`, `test/hud.test.js`, `test/sprite-png.test.js`, `test/under.test.js`.
 
 **Requirements** (`docs/spec.md`): R7, R7.2, R7.3, R7.4, R7.5, R14, R15.5, R16.4, R17.1, R20.2, R20.3.
 
@@ -481,9 +483,13 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 - `art.html`: This page repeats `index.html`'s import map (a test checks the two agree). It is the art sheet, not part of the game, and the build leaves it out.
 - `src/scene/icons.js`: The grids above the `DRAWN_AT_16` line are 16 wide (drawn before D98) and `paintIcon` doubles them; new icons go after it, at 32.
 - `src/scene/icons.js`: Event pictures are icons too, 64×64 (D142), shown in a round portrait: draw them inside the circle.
+- `src/scene/pond-under.js`: The extra columns draw from a stream of their own (`strip`), never the part shown's.
+- `src/scene/reedy-under.js`: The extra columns draw from a stream of their own (`strip`), never the part shown's.
+- `src/scene/river-under.js`: The extra columns draw from a stream of their own (`strip`), never the part shown's.
 - `src/scene/scene.js`: `createScene` takes a `SceneLook` only for the art sheet's trials (`src/art-trials.js`); the game passes none, and a knob goes once its trial is settled.
 - `src/scene/scene.js`: A painting is seen from eye level, so each painted spot has its own open water (`water`) or the default `WATER` (rows 118-190); the swamp's comes from its layout (`SWAMP_LAYOUT`, 32 columns further right): change the two together.
 - `src/scene/sprites.js`: `paintBackdrop`'s dithered rows between water bands stop the band edges reading as horizon lines.
+- `src/scene/swamp-under.js`: The extra columns draw from a stream of their own (`strip`), never the part shown's.
 
 **Decisions:**
 

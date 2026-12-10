@@ -13,14 +13,29 @@
 // two furred stones. Close up, over the fish: tufts of long ribbon weed at
 // either side, rising and flopping over, and one long ribbon lying across the
 // sand, all kept low and to the sides so the fish have the open water.
+//
+// Painted UNDER_DRIFT wider than it is shown, the extra on the right, as the swamp's
+// (src/scene/swamp-under.js): the water, bank, sand and silt go on across it; the trunk, the post,
+// the stones and the weed stay where they are.
+//
+// Trap: The extra columns draw from a stream of their own (`strip`), never the part shown's.
+//   The trunk's moss is found as if it ended at the shown edge, and the extra columns' moss is kept
+//   out of the part shown, so it is as it was.
 
+import { UNDER_DRIFT } from './deep.js';
 import { dot, has, makeBuf, makeNoise, mix, ramp, sift, stream, swampBytes, lay } from './swamp-pixels.js';
 
-/** The painting's size, as the pond's: the play area's 256 plus a strip either side (D93). */
-const W = 320;
+/** The part shown, as the pond's painting: the play area's 256 plus a strip either side (D93). */
+const SHOWN = 320;
+/** The picture's size: what is shown, and UNDER_DRIFT more on the right. */
+const W = SHOWN + UNDER_DRIFT;
 const H = 256;
 /** How far the silt drifts either way: its buffer is this much wider each side. */
 export const POND_SILT_DRIFT = 20;
+/** What a seed is turned by for the extra columns' own stream. */
+const STRIP = 0x5eed;
+/** How many of `n` things scattered over the part shown go in the extra columns, as thick. @param {number} n */
+const more = (n) => Math.round((n * UNDER_DRIFT) / SHOWN);
 
 /** Every colour, by name (docs/art.md), picked by eye from the photo and darkened a little. */
 export const POND_UNDER = {
@@ -184,11 +199,12 @@ function tube(b, from, via, to, w0, w1, colour) {
  * lying along the bottom to the right; a branch stub up off it. Dark wood,
  * furred with moss on top where the light falls, in tufts that hang over its
  * sides; seen through some water.
- * @param {() => number} rand @param {(x: number, y: number) => number} noise
+ * @param {() => number} rand @param {() => number} strip  The extra columns' stream.
+ * @param {(x: number, y: number) => number} noise
  */
-function paintTrunk(rand, noise) {
+function paintTrunk(rand, strip, noise) {
   const P = POND_UNDER;
-  const t = makeBuf();
+  const t = makeBuf(W, H);
   const wood = (/** @type {number} */ x, /** @type {number} */ y, /** @type {number} */ v) => {
     const grain = noise(x * 0.3, y * 0.08);
     return v < 0.25 ? P.logLight : v > 0.7 || grain < 0.3 ? P.logDark : P.log;
@@ -199,54 +215,83 @@ function paintTrunk(rand, noise) {
   // The moss: a coat on the trunk's lit side, the top and the right of the upright part, thick in patches,
   // shaggy where it stands off the wood; and dark fur hanging from the underside and the left. Found
   // first, then painted, so a tuft never grows another.
-  /** @type {[number, number, 'lit' | 'shade'][]} */
-  const edge = [];
-  for (let y = 0; y < H; y++) {
-    for (let x = 0; x < W; x++) {
-      if (!has(t, x, y)) continue;
-      if (!has(t, x, y - 1) || !has(t, x + 1, y)) edge.push([x, y, 'lit']);
-      else if (!has(t, x, y + 1) || !has(t, x - 1, y)) edge.push([x, y, 'shade']);
-    }
-  }
-  for (const [x, y, side] of edge) {
-    const thick = noise(x * 0.06, y * 0.06);
-    if (side === 'shade') {
-      // Strands of brown fur hanging down off it.
-      if (rand() < 0.45) {
-        const len = 1 + Math.floor(rand() * (2 + thick * 5));
-        for (let k = 1; k <= len; k++) dot(t, x, y + k, k === len ? P.fur : P.furDark);
+  // The shown part's edges as when it ended at SHOWN, its last column an edge, so its moss is as it was.
+  /** @param {number} x0 @param {number} x1 */
+  const find = (x0, x1) => {
+    const on = (/** @type {number} */ x, /** @type {number} */ y) => x < x1 && has(t, x, y);
+    /** @type {[number, number, 'lit' | 'shade'][]} */
+    const edge = [];
+    for (let y = 0; y < H; y++) {
+      for (let x = x0; x < x1; x++) {
+        if (!has(t, x, y)) continue;
+        if (!on(x, y - 1) || !on(x + 1, y)) edge.push([x, y, 'lit']);
+        else if (!on(x, y + 1) || !on(x - 1, y)) edge.push([x, y, 'shade']);
       }
-      continue;
     }
-    if (thick < 0.22) continue;
-    // Into the trunk from the edge, down from its top or in from its right: the moss coat, deep where
-    // it is thick, in fluffy lumps.
-    const top = !has(t, x, y - 1);
-    const deep = 1 + Math.round((thick - 0.22) * 22);
-    for (let k = 0; k < deep; k++) {
-      const mx = top ? x - Math.round(k * 0.3) : x - k;
-      const my = top ? y + k : y + Math.round(k * 0.2);
-      if (!has(t, mx, my)) break;
-      const lump = noise(mx * 0.5, my * 0.5 + 60);
-      const c = k === 0 || lump > 0.66 ? P.mossLight : lump < 0.33 ? P.mossDark : P.moss;
-      dot(t, mx, my, c);
+    return edge;
+  };
+  const shownEdge = find(0, SHOWN);
+  const extraEdge = find(SHOWN, W);
+  /**
+   * The moss and fur along `edge`, painted only from column `x0` on, so the extra columns' never reach
+   * into the part shown. @param {() => number} r @param {[number, number, 'lit' | 'shade'][]} edge @param {number} x0
+   */
+  const grow = (r, edge, x0) => {
+    const put = (/** @type {number} */ x, /** @type {number} */ y, /** @type {string} */ c) => {
+      if (x >= x0) dot(t, x, y, c);
+    };
+    for (const [x, y, side] of edge) {
+      const thick = noise(x * 0.06, y * 0.06);
+      if (side === 'shade') {
+        // Strands of brown fur hanging down off it.
+        if (r() < 0.45) {
+          const len = 1 + Math.floor(r() * (2 + thick * 5));
+          for (let k = 1; k <= len; k++) put(x, y + k, k === len ? P.fur : P.furDark);
+        }
+        continue;
+      }
+      if (thick < 0.22) continue;
+      // Into the trunk from the edge, down from its top or in from its right: the moss coat, deep where
+      // it is thick, in fluffy lumps.
+      const top = !has(t, x, y - 1);
+      const deep = 1 + Math.round((thick - 0.22) * 22);
+      for (let k = 0; k < deep; k++) {
+        const mx = top ? x - Math.round(k * 0.3) : x - k;
+        const my = top ? y + k : y + Math.round(k * 0.2);
+        if (!has(t, mx, my)) break;
+        const lump = noise(mx * 0.5, my * 0.5 + 60);
+        const c = k === 0 || lump > 0.66 ? P.mossLight : lump < 0.33 ? P.mossDark : P.moss;
+        put(mx, my, c);
+      }
+      // Out from it: shaggy tufts standing up and off, longer where it is thick.
+      if (r() < 0.3 + thick * 0.4) {
+        const tall = 1 + Math.floor(r() * (2 + thick * 4));
+        const drift = r() < 0.5 ? 0 : r() < 0.5 ? 1 : -1;
+        // Up off a top, out off a side.
+        const [ox, oy] = top ? [drift * 0.5, -1] : [1, drift * 0.5];
+        for (let k = 1; k <= tall; k++)
+          put(
+            x + Math.round(ox * k),
+            y + Math.round(oy * k),
+            k === tall ? P.mossLight : r() < 0.4 ? P.mossDark : P.moss,
+          );
+      }
     }
-    // Out from it: shaggy tufts standing up and off, longer where it is thick.
-    if (rand() < 0.3 + thick * 0.4) {
-      const tall = 1 + Math.floor(rand() * (2 + thick * 4));
-      const drift = rand() < 0.5 ? 0 : rand() < 0.5 ? 1 : -1;
-      // Up off a top, out off a side.
-      const [ox, oy] = top ? [drift * 0.5, -1] : [1, drift * 0.5];
-      for (let k = 1; k <= tall; k++) dot(t, x + Math.round(ox * k), y + Math.round(oy * k), k === tall ? P.mossLight : rand() < 0.4 ? P.mossDark : P.moss);
-    }
-  }
+  };
+  grow(rand, shownEdge, 0);
+  grow(strip, extraEdge, SHOWN);
   // The bark: furrows along it, and dark pits.
-  for (let y = 0; y < H; y++) {
-    for (let x = 0; x < W; x++) {
-      if (!has(t, x, y)) continue;
-      const c = t.px[y * W + x];
-      if (c !== parseInt(P.log.slice(1), 16) && c !== parseInt(P.logLight.slice(1), 16)) continue;
-      if (noise(x * 0.9, y * 0.25 + 30) < 0.25 || rand() < 0.05) dot(t, x, y, P.logDark);
+  for (const [r, x0, x1] of /** @type {const} */ ([
+    [rand, 0, SHOWN],
+    [strip, SHOWN, W],
+  ])) {
+    for (let y = 0; y < H; y++) {
+      for (let x = x0; x < x1; x++) {
+        if (!has(t, x, y)) continue;
+        const c = t.px[y * W + x];
+        if (c !== parseInt(P.log.slice(1), 16) && c !== parseInt(P.logLight.slice(1), 16)) continue;
+        if (noise(x * 0.9, y * 0.25 + 30) < 0.25 || r() < 0.05) dot(t, x, y, P.logDark);
+      }
     }
   }
   // Seen through water: further into it the further up, the trunk being further off at the top.
@@ -265,31 +310,50 @@ function paintTrunk(rand, noise) {
 /**
  * The bottom: sand going away, hazed at the back, bright in the light, with
  * dark algae clumps, grains, shells and two furred stones.
- * @param {ReturnType<typeof makeBuf>} b @param {() => number} rand @param {(x: number, y: number) => number} noise
+ * @param {ReturnType<typeof makeBuf>} b @param {() => number} rand @param {() => number} strip  The extra columns' stream.
+ * @param {(x: number, y: number) => number} noise
  */
-function paintFloor(b, rand, noise) {
+function paintFloor(b, rand, strip, noise) {
   const P = POND_UNDER;
-  for (let x = 0; x < W; x++) {
-    const top = pondUnderFloor(x);
-    for (let y = top; y < H; y++) {
-      const t = (y - top) / (H - top);
-      const light = lit(x) * 0.5 + 0.5;
-      let c = ramp([mix(P.sandFar, P.water3, 0.3), P.sandShade, P.sand, P.sandLight], Math.min(1, t * 1.6) * light + 0.05, x, y);
-      if (rand() < 0.08) c = P.sandGrain;
-      // Algae clumps lying on it.
-      // Algae lying on it in drifts, flattened by the view along the bottom, ragged at their edges.
-      const clump = noise(x * 0.035, y * 0.1 + 40) * 0.7 + noise(x * 0.3, y * 0.4 + 9) * 0.3;
-      if (clump > 0.7) c = clump > 0.76 ? P.algaeDark : P.algae;
-      else if (clump > 0.64 && sift((clump - 0.64) / 0.06, x, y)) c = P.algae;
-      dot(b, x, y, c);
+  for (const [r, x0, x1] of /** @type {const} */ ([
+    [rand, 0, SHOWN],
+    [strip, SHOWN, W],
+  ]))
+    sand(r, x0, x1);
+  /** @param {() => number} rand @param {number} x0 @param {number} x1 */
+  function sand(rand, x0, x1) {
+    for (let x = x0; x < x1; x++) {
+      const top = pondUnderFloor(x);
+      for (let y = top; y < H; y++) {
+        const t = (y - top) / (H - top);
+        const light = lit(x) * 0.5 + 0.5;
+        let c = ramp(
+          [mix(P.sandFar, P.water3, 0.3), P.sandShade, P.sand, P.sandLight],
+          Math.min(1, t * 1.6) * light + 0.05,
+          x,
+          y,
+        );
+        if (rand() < 0.08) c = P.sandGrain;
+        // Algae clumps lying on it.
+        // Algae lying on it in drifts, flattened by the view along the bottom, ragged at their edges.
+        const clump = noise(x * 0.035, y * 0.1 + 40) * 0.7 + noise(x * 0.3, y * 0.4 + 9) * 0.3;
+        if (clump > 0.7) c = clump > 0.76 ? P.algaeDark : P.algae;
+        else if (clump > 0.64 && sift((clump - 0.64) / 0.06, x, y)) c = P.algae;
+        dot(b, x, y, c);
+      }
+      dot(b, x, top, mix(P.sandFar, P.water4, 0.4));
     }
-    dot(b, x, top, mix(P.sandFar, P.water4, 0.4));
   }
-  for (let i = 0; i < 10; i++) {
-    const x = Math.floor(rand() * W);
-    const y = pondUnderFloor(x) + 8 + Math.floor(rand() * 44);
-    dot(b, x, y, P.shell);
-    if (rand() < 0.5) dot(b, x + 1, y, P.shell);
+  for (const [r, n, x0, x1] of /** @type {const} */ ([
+    [rand, 10, 0, SHOWN],
+    [strip, more(10), SHOWN, W],
+  ])) {
+    for (let i = 0; i < n; i++) {
+      const x = x0 + Math.floor(r() * (x1 - x0));
+      const y = pondUnderFloor(x) + 8 + Math.floor(r() * 44);
+      dot(b, x, y, P.shell);
+      if (r() < 0.5) dot(b, x + 1, y, P.shell);
+    }
   }
   // Two stones, furred with algae, as the photo's.
   for (const [cx, cy, rx, ry] of [[70, 222, 22, 12], [232, 232, 26, 14]]) {
@@ -311,15 +375,21 @@ function paintFloor(b, rand, noise) {
 
 /**
  * Silt and motes hanging in the water, on a buffer of its own so it can drift.
- * @param {() => number} rand
+ * @param {() => number} rand @param {() => number} strip  The extra columns' stream.
  */
-function paintSilt(rand) {
+function paintSilt(rand, strip) {
   const P = POND_UNDER;
   const b = makeBuf(W + 2 * POND_SILT_DRIFT, H);
-  for (let i = 0; i < 180; i++) {
-    const x = Math.floor(rand() * b.w);
-    const y = 6 + Math.floor(rand() * 200);
-    dot(b, x, y, rand() < 0.6 ? P.silt : P.siltDark);
+  const shown = SHOWN + 2 * POND_SILT_DRIFT;
+  for (const [r, n, x0, x1] of /** @type {const} */ ([
+    [rand, 180, 0, shown],
+    [strip, more(180), shown, b.w],
+  ])) {
+    for (let i = 0; i < n; i++) {
+      const x = x0 + Math.floor(r() * (x1 - x0));
+      const y = 6 + Math.floor(r() * 200);
+      dot(b, x, y, r() < 0.6 ? P.silt : P.siltDark);
+    }
   }
   return b;
 }
@@ -383,7 +453,7 @@ function tuft(b, rand, x, n, tall, lean) {
  * @param {() => number} rand
  */
 function paintWeed(rand) {
-  const b = makeBuf();
+  const b = makeBuf(W, H);
   tuft(b, rand, 30, 9, 120, 1);
   tuft(b, rand, 288, 8, 150, -1);
   tuft(b, rand, 160, 3, 46, 1);
@@ -401,19 +471,24 @@ function paintWeed(rand) {
 /**
  * The still water under its surface: `back` (the water, the far bank, the
  * sunk trunk, the sand), `silt` (POND_SILT_DRIFT wider each side, to drift)
- * and `front` (the ribbon weed, over the fish), each a buffer 320×256 like the
- * painting above the water.
+ * and `front` (the ribbon weed, over the fish), each a buffer W×256: the
+ * painting above the water's 320, and UNDER_DRIFT more on the right.
  * @param {() => number} rand  The scenery stream.
  */
 export function paintPondUnder(rand) {
   const seed = () => Math.floor(rand() * 2 ** 31);
+  // A part's stream, and the extra columns' own beside it.
+  const twin = () => {
+    const s = seed();
+    return /** @type {const} */ ([stream(s), stream(s ^ STRIP)]);
+  };
   const noise = makeNoise(seed());
-  const back = makeBuf();
+  const back = makeBuf(W, H);
   paintWater(back, stream(seed()), noise);
   paintBank(back, noise);
-  paintFloor(back, stream(seed()), noise);
-  lay(back, paintTrunk(stream(seed()), noise));
-  return { back, silt: paintSilt(stream(seed())), front: paintWeed(stream(seed())) };
+  paintFloor(back, ...twin(), noise);
+  lay(back, paintTrunk(...twin(), noise));
+  return { back, silt: paintSilt(...twin()), front: paintWeed(stream(seed())) };
 }
 
 /** As one still picture, for the art sheet. @param {() => number} rand @returns {Uint8ClampedArray} */

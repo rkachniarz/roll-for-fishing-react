@@ -13,13 +13,28 @@
 // water-crowfoot stream out with the current from a clump on the left. Close
 // up, over the fish: two big stones in the bottom corners and a trail of
 // crowfoot across the left.
+//
+// Painted UNDER_DRIFT wider than it is shown, the extra on the right, as the swamp's
+// (src/scene/swamp-under.js): the water, the bed and its stones, the web of light and the silt go on
+// across it; the crowfoot and the two near stones stay where they are.
+//
+// Trap: The extra columns draw from a stream of their own (`strip`), never the part shown's.
+//   Their stones are kept out of the part shown, so it is as it was.
 
+import { UNDER_DRIFT } from './deep.js';
 import { dot, makeBuf, makeNoise, mix, ramp, sift, stream, swampBytes, lay } from './swamp-pixels.js';
 
-const W = 320;
+/** The part shown, as the river's painting: the play area's 256 plus a strip either side (D93). */
+const SHOWN = 320;
+/** The picture's size: what is shown, and UNDER_DRIFT more on the right. */
+const W = SHOWN + UNDER_DRIFT;
 const H = 256;
 /** How far the bubbles and silt drift either way: their buffer is this much wider each side. */
 export const RIVER_SILT_DRIFT = 20;
+/** What a seed is turned by for the extra columns' own stream. */
+const STRIP = 0x5eed;
+/** How many of `n` things scattered over the part shown go in the extra columns, as thick. @param {number} n */
+const more = (n) => Math.round((n * UNDER_DRIFT) / SHOWN);
 
 /** Every colour, by name (docs/art.md), by eye from the photos, under clear water. */
 export const RIVER_UNDER = {
@@ -61,7 +76,7 @@ const STEPS = () => {
   return [P.water1, P.water2, P.water3, P.water4, P.water5, P.water6];
 };
 /** The water's place on its ramp: light near the surface, deepening down and away to the left. @param {number} x @param {number} y */
-const depthAt = (x, y) => (y / H) * 0.9 + (1 - x / W) * 0.12;
+const depthAt = (x, y) => (y / H) * 0.9 + (1 - x / SHOWN) * 0.12;
 /** The water's colour at a pixel, flat. @param {number} x @param {number} y */
 const waterAt = (x, y) => {
   const s = STEPS();
@@ -136,11 +151,12 @@ function paintWater(b, noise) {
  * if `fur`, shaded and dark at its foot; seen through `far` of the water.
  * @param {ReturnType<typeof makeBuf>} b @param {number} cx @param {number} cy @param {number} rx @param {number} ry
  * @param {string} base @param {number} far @param {boolean} fur @param {(x: number, y: number) => number} noise
+ * @param {number} [from]  The first column it may paint.
  */
-function stone(b, cx, cy, rx, ry, base, far, fur, noise) {
+function stone(b, cx, cy, rx, ry, base, far, fur, noise, from = -Infinity) {
   const P = RIVER_UNDER;
   for (let y = Math.floor(cy - ry); y <= cy + ry; y++) {
-    for (let x = Math.floor(cx - rx); x <= cx + rx; x++) {
+    for (let x = Math.max(from, Math.floor(cx - rx)); x <= cx + rx; x++) {
       const dx = (x - cx) / rx;
       const dy = (y - cy) / ry;
       if (dx * dx + dy * dy > 1 + (noise(x * 0.3, y * 0.3) - 0.5) * 0.2) continue;
@@ -164,10 +180,13 @@ const stoneColour = (rand) => {
 
 /**
  * The bed: gravel coming up to the viewer, and stones on it back to front,
- * small and hazed far off, big and clear close up.
- * @param {ReturnType<typeof makeBuf>} b @param {() => number} rand @param {(x: number, y: number) => number} noise
+ * small and hazed far off, big and clear close up. The extra columns' stones,
+ * from their own stream, are mixed in among the rest by distance but kept out
+ * of the part shown.
+ * @param {ReturnType<typeof makeBuf>} b @param {() => number} rand @param {() => number} strip  The extra columns' stream.
+ * @param {(x: number, y: number) => number} noise
  */
-function paintBed(b, rand, noise) {
+function paintBed(b, rand, strip, noise) {
   const P = RIVER_UNDER;
   for (let x = 0; x < W; x++) {
     const top = riverUnderFloor(x);
@@ -178,15 +197,31 @@ function paintBed(b, rand, noise) {
       dot(b, x, y, mix(c, waterAt(x, y), 0.75 - Math.sqrt(near) * 0.7));
     }
   }
-  // Back to front, so the near ones overlap the far.
-  const stones = [];
-  for (let i = 0; i < 150; i++) stones.push({ x: rand() * (W + 20) - 10, u: rand() ** 0.8 });
+  // Back to front, so the near ones overlap the far. Each stone's size and
+  // colour drawn in that order, then all of them painted.
+  /** @param {() => number} r @param {number} n @param {number} x0 @param {number} x1 @param {number} from */
+  const scatter = (r, n, x0, x1, from) => {
+    const stones = [];
+    for (let i = 0; i < n; i++) stones.push({ x: x0 + r() * (x1 - x0), u: r() ** 0.8 });
+    stones.sort((a, c) => a.u - c.u);
+    return stones.map((s) => ({
+      ...s,
+      size: 2 + s.u ** 1.5 * 22 * (0.6 + r() * 0.5),
+      colour: stoneColour(r),
+      fur: r() < 0.5,
+      from,
+    }));
+  };
+  const stones = [
+    ...scatter(rand, 150, -10, SHOWN + 10, -Infinity),
+    ...scatter(strip, more(150), SHOWN + 10, W + 10, SHOWN),
+  ];
+  // Stable: the part shown's stones keep their order among themselves.
   stones.sort((a, c) => a.u - c.u);
   for (const s of stones) {
     const top = riverUnderFloor(s.x);
     const y = top + s.u * (H - top + 6);
-    const size = 2 + s.u ** 1.5 * 22 * (0.6 + rand() * 0.5);
-    stone(b, s.x, y, size, size * (0.5 + s.u * 0.2), stoneColour(rand), 0.7 - Math.sqrt(s.u) * 0.66, rand() < 0.5, noise);
+    stone(b, s.x, y, s.size, s.size * (0.5 + s.u * 0.2), s.colour, 0.7 - Math.sqrt(s.u) * 0.66, s.fur, noise, s.from);
   }
 }
 
@@ -224,7 +259,7 @@ function crowfoot(b, rand, x, y, n, len, far) {
 function paintLight(back) {
   const P = RIVER_UNDER;
   return Array.from({ length: RIVER_LIGHT_FRAMES }, (_, frame) => {
-    const b = makeBuf();
+    const b = makeBuf(W, H);
     for (let x = 0; x < W; x++) {
       const top = riverUnderFloor(x) - 2;
       for (let y = top; y < H; y++) {
@@ -243,21 +278,30 @@ function paintLight(back) {
   });
 }
 
-/** Bubbles and specks carried in the water, on a buffer of their own so they can drift. @param {() => number} rand */
-function paintSilt(rand) {
+/**
+ * Bubbles and specks carried in the water, on a buffer of their own so they can drift.
+ * @param {() => number} rand @param {() => number} strip  The extra columns' stream.
+ */
+function paintSilt(rand, strip) {
   const P = RIVER_UNDER;
   const b = makeBuf(W + 2 * RIVER_SILT_DRIFT, H);
-  for (let i = 0; i < 110; i++) {
-    const x = Math.floor(rand() * b.w);
-    const y = 6 + Math.floor(rand() * 180);
-    dot(b, x, y, rand() < 0.3 ? P.bubble : P.silt);
+  const shown = SHOWN + 2 * RIVER_SILT_DRIFT;
+  for (const [r, n, x0, x1] of /** @type {const} */ ([
+    [rand, 110, 0, shown],
+    [strip, more(110), shown, b.w],
+  ])) {
+    for (let i = 0; i < n; i++) {
+      const x = x0 + Math.floor(r() * (x1 - x0));
+      const y = 6 + Math.floor(r() * 180);
+      dot(b, x, y, r() < 0.3 ? P.bubble : P.silt);
+    }
   }
   return b;
 }
 
 /** Close up, over the fish: two big stones in the bottom corners, crowfoot across the left. @param {() => number} rand @param {(x: number, y: number) => number} noise */
 function paintFront(rand, noise) {
-  const b = makeBuf();
+  const b = makeBuf(W, H);
   stone(b, 22, 250, 46, 24, RIVER_UNDER.stonePink, 0.12, true, noise);
   stone(b, 300, 246, 40, 26, RIVER_UNDER.stoneB, 0.12, true, noise);
   crowfoot(b, rand, 0, 238, 5, 110, 0.05);
@@ -267,19 +311,25 @@ function paintFront(rand, noise) {
 /**
  * The river mouth under its surface: `back` (the water, the bed, the far
  * crowfoot), `light` (the web of light on the bed, RIVER_LIGHT_FRAMES frames), `silt` (RIVER_SILT_DRIFT wider each side, to drift) and `front`
- * (over the fish), each a buffer 320×256 like the painting above.
+ * (over the fish), each a buffer W×256: the painting above's 320, and
+ * UNDER_DRIFT more on the right.
  * @param {() => number} rand  The scenery stream.
  */
 export function paintRiverUnder(rand) {
   const seed = () => Math.floor(rand() * 2 ** 31);
+  // A part's stream, and the extra columns' own beside it.
+  const twin = () => {
+    const s = seed();
+    return /** @type {const} */ ([stream(s), stream(s ^ STRIP)]);
+  };
   const noise = makeNoise(seed());
-  const back = makeBuf();
+  const back = makeBuf(W, H);
   paintWater(back, noise);
   const r = stream(seed());
   crowfoot(back, r, 20, 186, 9, 160, 0.4);
-  paintBed(back, stream(seed()), noise);
+  paintBed(back, ...twin(), noise);
   crowfoot(back, r, 150, 212, 6, 120, 0.2);
-  return { back, light: paintLight(back), silt: paintSilt(stream(seed())), front: paintFront(stream(seed()), noise) };
+  return { back, light: paintLight(back), silt: paintSilt(...twin()), front: paintFront(stream(seed()), noise) };
 }
 
 /** As one still picture, for the art sheet. @param {() => number} rand @returns {Uint8ClampedArray} */

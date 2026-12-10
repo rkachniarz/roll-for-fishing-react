@@ -12,17 +12,31 @@
 // up, the owner's sunk branch (docs/design/swamp/photo-12-underwater-branch.png):
 // a thick limb crusted with growths, branching into twigs that curl, kept low
 // and to the sides so the fish have the open water in the middle.
+//
+// Painted UNDER_DRIFT wider than it is shown, the extra on the right (src/scene/deep.js), for a
+// minigame's background to slide into. Everything drawn from x goes on across it; the tree and the
+// branch stay where they are.
+//
+// Trap: The extra columns draw from a stream of their own (`strip`), never the part shown's.
+//   So the columns shown take the draws they always did: the same seed, the same picture in them.
 
 import { SWAMP_ROOTS } from './swamp-roots.js';
+import { UNDER_DRIFT } from './deep.js';
 import { dot, has, makeBuf, makeNoise, mix, ramp, sift, stream, swampBytes, lay } from './swamp-pixels.js';
 
-/** The painting's size, as the swamp's: the play area's 256 plus a strip either side (D93). */
-export const UNDER_W = 320;
+/** The part shown, as the swamp's painting: the play area's 256 plus a strip either side (D93). */
+const SHOWN = 320;
+/** The picture's size: what is shown, and UNDER_DRIFT more on the right. */
+export const UNDER_W = SHOWN + UNDER_DRIFT;
 export const UNDER_H = 256;
 const W = UNDER_W;
 const H = UNDER_H;
 /** How far the silt drifts either way: its buffer is this much wider each side. */
 export const SILT_DRIFT = 24;
+/** What a seed is turned by for the extra columns' own stream. */
+const STRIP = 0x5eed;
+/** How many of `n` things scattered over the part shown go in the extra columns, as thick. @param {number} n */
+const more = (n) => Math.round((n * UNDER_DRIFT) / SHOWN);
 
 /** Every colour, by name (docs/art.md). */
 export const SWAMP_UNDER = {
@@ -84,9 +98,10 @@ export function underFloor(x) {
  * The water: bands blended through dithered rows, thick with silt in
  * patches; the surface's underside at the top, bright, with duckweed lying on
  * it in dark rafts; a few weak shafts of light through the gaps.
- * @param {ReturnType<typeof makeBuf>} b @param {() => number} rand @param {(x: number, y: number) => number} noise
+ * @param {ReturnType<typeof makeBuf>} b @param {() => number} rand @param {() => number} strip  The extra columns' stream.
+ * @param {(x: number, y: number) => number} noise
  */
-function paintWater(b, rand, noise) {
+function paintWater(b, rand, strip, noise) {
   const P = SWAMP_UNDER;
   const steps = [P.water1, P.water2, P.water3, P.water4, P.water5, P.water6];
   for (let y = 0; y < H; y++) {
@@ -107,16 +122,27 @@ function paintWater(b, rand, noise) {
     }
   }
   // Weak shafts of light, down from the gaps between the rafts, slanting and fading.
-  for (let i = 0; i < 5; i++) {
-    let x0 = Math.floor(rand() * W);
-    for (let tries = 0; tries < 10 && noise(x0 * 0.035, 50) > 0.5; tries++) x0 = Math.floor(rand() * W);
-    const wide = 5 + Math.floor(rand() * 6);
-    const len = 120 + Math.floor(rand() * 70);
-    for (let y = 6; y < len; y++) {
-      const from = x0 + Math.floor(y * 0.3);
-      for (let x = from; x < from + wide; x++) if ((x + y) % 2 === 0 && rand() < 0.55 * (1 - y / len)) dot(b, x, y, P.shaft);
+  const shafts = (
+    /** @type {() => number} */ r,
+    /** @type {number} */ n,
+    /** @type {number} */ x0,
+    /** @type {number} */ x1,
+  ) => {
+    const at = () => x0 + Math.floor(r() * (x1 - x0));
+    for (let i = 0; i < n; i++) {
+      let left = at();
+      for (let tries = 0; tries < 10 && noise(left * 0.035, 50) > 0.5; tries++) left = at();
+      const wide = 5 + Math.floor(r() * 6);
+      const len = 120 + Math.floor(r() * 70);
+      for (let y = 6; y < len; y++) {
+        const from = left + Math.floor(y * 0.3);
+        for (let x = from; x < from + wide; x++)
+          if ((x + y) % 2 === 0 && r() < 0.55 * (1 - y / len)) dot(b, x, y, P.shaft);
+      }
     }
-  }
+  };
+  shafts(rand, 5, 0, SHOWN);
+  shafts(strip, more(5), SHOWN, W);
 }
 
 /**
@@ -142,43 +168,72 @@ function paintRoots(b) {
 /**
  * The bottom, far off: mud going away, hazed towards the water, with grains,
  * a few sunk leaves and a stick or two.
- * @param {ReturnType<typeof makeBuf>} b @param {() => number} rand
+ * @param {ReturnType<typeof makeBuf>} b @param {() => number} rand @param {() => number} strip  The extra columns' stream.
  */
-function paintFloor(b, rand) {
+function paintFloor(b, rand, strip) {
   const P = SWAMP_UNDER;
-  for (let x = 0; x < W; x++) {
-    const top = underFloor(x);
-    for (let y = top; y < H; y++) {
-      const t = (y - top) / (H - top);
-      dot(b, x, y, rand() < 0.1 ? P.mudGrain : ramp([mix(P.mudFar, P.water5, 0.3), P.mud, P.mudNear], t, x, y));
+  const mud = (/** @type {() => number} */ r, /** @type {number} */ x0, /** @type {number} */ x1) => {
+    for (let x = x0; x < x1; x++) {
+      const top = underFloor(x);
+      for (let y = top; y < H; y++) {
+        const t = (y - top) / (H - top);
+        dot(b, x, y, r() < 0.1 ? P.mudGrain : ramp([mix(P.mudFar, P.water5, 0.3), P.mud, P.mudNear], t, x, y));
+      }
+      dot(b, x, top, mix(P.mudFar, P.water4, 0.4));
     }
-    dot(b, x, top, mix(P.mudFar, P.water4, 0.4));
-  }
-  for (let i = 0; i < 70; i++) {
-    const x = Math.floor(rand() * W);
-    const y = underFloor(x) + 3 + Math.floor(rand() * (H - 210));
-    dot(b, x, y, P.leaf);
-    if (y > 228) dot(b, x + 1, y, P.leaf);
-  }
-  for (let i = 0; i < 4; i++) {
-    const x = Math.floor(rand() * W);
-    const y = 220 + Math.floor(rand() * 30);
-    const len = 8 + Math.floor(rand() * 16);
-    for (let k = 0; k < len; k++) dot(b, x + k, y + Math.round(k * (rand() < 0.5 ? 0.1 : -0.1)), P.limbShade);
-  }
+  };
+  const leaves = (
+    /** @type {() => number} */ r,
+    /** @type {number} */ n,
+    /** @type {number} */ x0,
+    /** @type {number} */ x1,
+  ) => {
+    for (let i = 0; i < n; i++) {
+      const x = x0 + Math.floor(r() * (x1 - x0));
+      const y = underFloor(x) + 3 + Math.floor(r() * (H - 210));
+      dot(b, x, y, P.leaf);
+      if (y > 228) dot(b, x + 1, y, P.leaf);
+    }
+  };
+  const sticks = (
+    /** @type {() => number} */ r,
+    /** @type {number} */ n,
+    /** @type {number} */ x0,
+    /** @type {number} */ x1,
+  ) => {
+    for (let i = 0; i < n; i++) {
+      const x = x0 + Math.floor(r() * (x1 - x0));
+      const y = 220 + Math.floor(r() * 30);
+      const len = 8 + Math.floor(r() * 16);
+      for (let k = 0; k < len; k++) dot(b, x + k, y + Math.round(k * (r() < 0.5 ? 0.1 : -0.1)), P.limbShade);
+    }
+  };
+  // The extra columns' mud before anything lies on it, so a stick across the edge goes on over it.
+  mud(rand, 0, SHOWN);
+  mud(strip, SHOWN, W);
+  leaves(rand, 70, 0, SHOWN);
+  sticks(rand, 4, 0, SHOWN);
+  leaves(strip, more(70), SHOWN, W);
+  sticks(strip, Math.max(1, more(4)), SHOWN, W);
 }
 
 /**
  * Silt hanging in the water, on a buffer of its own so it can drift.
- * @param {() => number} rand
+ * @param {() => number} rand @param {() => number} strip  The extra columns' stream.
  */
-function paintSilt(rand) {
+function paintSilt(rand, strip) {
   const P = SWAMP_UNDER;
   const b = makeBuf(W + 2 * SILT_DRIFT, H);
-  for (let i = 0; i < 260; i++) {
-    const x = Math.floor(rand() * b.w);
-    const y = 8 + Math.floor(rand() * 196);
-    dot(b, x, y, rand() < 0.55 ? P.silt : P.siltDark);
+  const shown = SHOWN + 2 * SILT_DRIFT;
+  for (const [r, n, x0, x1] of /** @type {const} */ ([
+    [rand, 260, 0, shown],
+    [strip, more(260), shown, b.w],
+  ])) {
+    for (let i = 0; i < n; i++) {
+      const x = x0 + Math.floor(r() * (x1 - x0));
+      const y = 8 + Math.floor(r() * 196);
+      dot(b, x, y, r() < 0.55 ? P.silt : P.siltDark);
+    }
   }
   return b;
 }
@@ -213,11 +268,11 @@ function limb(b, from, via, to, w0, w1) {
  * The sunk branch (photo 12), close up: limbs as curves, thick to thin, each
  * crusted with lumpy growths along its top and darker beneath. Painted on its
  * own buffer: it is the front layer, over the fish.
- * @param {() => number} rand
+ * @param {() => number} rand @param {() => number} strip  The extra columns' stream.
  */
-function paintBranch(rand) {
+function paintBranch(rand, strip) {
   const P = SWAMP_UNDER;
-  const b = makeBuf();
+  const b = makeBuf(W, H);
   /** @type {{ from: { x: number, y: number }, via: { x: number, y: number }, to: { x: number, y: number }, w0: number, w1: number }[]} */
   const limbs = [
     // The main limb, from the bottom left rising to the right, then on up as a thinner bough.
@@ -255,28 +310,39 @@ function paintBranch(rand) {
   // The growths: knobbly lumps all along the top and sides of every limb and
   // twig, pale where the light catches, some green; darker ones beneath.
   // Found first, then painted, so a lump never grows another.
-  /** @type {[number, number, 'top' | 'under'][]} */
-  const lumps = [];
-  for (let y = 1; y < H - 1; y++) {
-    for (let x = 0; x < W; x++) {
-      if (!has(b, x, y)) continue;
-      if (!has(b, x, y - 1) && rand() < 0.5) lumps.push([x, y, 'top']);
-      else if (!has(b, x, y + 1) && rand() < 0.3) lumps.push([x, y, 'under']);
+  /** @param {() => number} r @param {number} x0 @param {number} x1 */
+  const find = (r, x0, x1) => {
+    /** @type {[number, number, 'top' | 'under'][]} */
+    const lumps = [];
+    for (let y = 1; y < H - 1; y++) {
+      for (let x = x0; x < x1; x++) {
+        if (!has(b, x, y)) continue;
+        if (!has(b, x, y - 1) && r() < 0.5) lumps.push([x, y, 'top']);
+        else if (!has(b, x, y + 1) && r() < 0.3) lumps.push([x, y, 'under']);
+      }
     }
-  }
-  for (const [x, y, where] of lumps) {
-    if (where === 'under') {
-      dot(b, x, y + 1, P.limbShade);
-      continue;
+    return lumps;
+  };
+  /** @param {() => number} r @param {[number, number, 'top' | 'under'][]} lumps */
+  const grow = (r, lumps) => {
+    for (const [x, y, where] of lumps) {
+      if (where === 'under') {
+        dot(b, x, y + 1, P.limbShade);
+        continue;
+      }
+      const tall = r() < 0.35 ? 3 : r() < 0.6 ? 2 : 1;
+      for (let k = 1; k <= tall; k++) {
+        const c = k === tall ? P.crustLight : r() < 0.35 ? P.crustGreen : P.crust;
+        dot(b, x, y - k, c);
+        // A big lump is two pixels wide at its foot.
+        if (tall === 3 && k === 1) dot(b, x + 1, y - k, P.crust);
+      }
     }
-    const tall = rand() < 0.35 ? 3 : rand() < 0.6 ? 2 : 1;
-    for (let k = 1; k <= tall; k++) {
-      const c = k === tall ? P.crustLight : rand() < 0.35 ? P.crustGreen : P.crust;
-      dot(b, x, y - k, c);
-      // A big lump is two pixels wide at its foot.
-      if (tall === 3 && k === 1) dot(b, x + 1, y - k, P.crust);
-    }
-  }
+  };
+  const shown = find(rand, 0, SHOWN);
+  const extra = find(strip, SHOWN, W);
+  grow(rand, shown);
+  grow(strip, extra);
   // Seen through a little water even close up.
   for (let i = 0; i < b.px.length; i++) {
     if (b.px[i] < 0) continue;
@@ -289,17 +355,23 @@ function paintBranch(rand) {
 /**
  * The swamp under its water: `back` (the water, the far roots, the floor),
  * `silt` (SILT_DRIFT wider each side, to drift) and `front` (the branch, over
- * the fish), each a buffer 320×256 like the painting above the water.
+ * the fish), each a buffer UNDER_W×256: the painting above the water's 320,
+ * and UNDER_DRIFT more on the right.
  * @param {() => number} rand  The scenery stream.
  */
 export function paintSwampUnder(rand) {
   const seed = () => Math.floor(rand() * 2 ** 31);
+  // Each part's stream, and the extra columns' own beside it.
+  const twin = () => {
+    const s = seed();
+    return /** @type {const} */ ([stream(s), stream(s ^ STRIP)]);
+  };
   const noise = makeNoise(seed());
-  const back = makeBuf();
-  paintWater(back, stream(seed()), noise);
+  const back = makeBuf(W, H);
+  paintWater(back, ...twin(), noise);
   paintRoots(back);
-  paintFloor(back, stream(seed()));
-  return { back, silt: paintSilt(stream(seed())), front: paintBranch(stream(seed())) };
+  paintFloor(back, ...twin());
+  return { back, silt: paintSilt(...twin()), front: paintBranch(...twin()) };
 }
 
 /** As one still picture, for the art sheet. @param {() => number} rand @returns {Uint8ClampedArray} */
