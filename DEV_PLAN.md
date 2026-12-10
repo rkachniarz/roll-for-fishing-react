@@ -202,8 +202,22 @@ with its testbed on the art sheet; its numbers are the `@knob` object `FISH_RACE
   - It is **not caught** at the end but **defeated**; defeating it finishes its story.
   - **Open:** which fish stands for the player through the league. It doesn't block the rest: in the roach's dare
     the player races as a roach (`play: fish-race roach …`), and the league can start with that.
-  - Still open from before: who runs the league and where, how many races and against whom (harder levels, other
-    fish, ghosts, loops and laps, other spots), what a win gives, and whether a lost league race can be retried.
+  - **Answered (the owner, 2026-12-10):**
+    - The legendary fish is **the golden dorado**: a legend of its own, like Blackscale (D233), with its own model,
+      sprite and the rest, very red, and faster than any fish in the lake (it may go past 5 for the race). The
+      ordinary golden dorado keeps its numbers (burst 5, cruise 4).
+    - **One race per demo spot:** reedy shore, swamp, still water, river mouth, the sewers' outflow, each against a
+      fish from that spot's pool, harder each time, the golden dorado last.
+    - **Nobody runs it: the fish find you.** Each spot's racer turns up as an event once the race before is won.
+    - **A lost race can be retried as often as the player likes.** A player who gives up (closes the event without
+      racing again) can bring the race back with **[Race Starter Item PH]**, an item tossed in the water at the
+      spot whose race they are stuck on. Its name and art are a placeholder (a `CR-n` task when built).
+    - **A win gives only the next race.** Defeating the golden dorado gives a placeholder reward and a closing
+      slide (a `CR-n` task for the owner to write).
+    - **The race-starter item is given when the player gives up**, by the opponent, with a cocky line; the owner's
+      words: "when you're ready to be humiliated again, toss this in the water and I find you".
+  - Still open, Claude's placeholder pick until the owner says otherwise: how each race is harder (laps, ghosts,
+    predators); which fish stands for the player (the roach to start with).
 
 
 ## Phase 15: The green sun and the blood moon in the game
