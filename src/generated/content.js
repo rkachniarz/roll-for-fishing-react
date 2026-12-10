@@ -461,7 +461,7 @@ export const content = {
     "blackscale": {
       "id": "blackscale",
       "name": "fish.blackscale.name",
-      "icon": "fish/bowfin",
+      "icon": "fish/blackscale",
       "size": {
         "min": 110,
         "max": 150
@@ -18562,6 +18562,7 @@ export const content = {
           ]
         }
       },
+      "art": "blackscale",
       "placeholder": true
     },
     "blackscale": {
@@ -18698,6 +18699,7 @@ export const content = {
           ]
         }
       },
+      "art": "blackscale",
       "placeholder": true
     },
     "body-in-the-bog": {

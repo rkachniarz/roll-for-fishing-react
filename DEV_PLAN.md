@@ -353,8 +353,8 @@ the owner or a place in a phase.
 - **The three ways to the swamp (8.30, D231) have never been played in a browser**, only in node
   (`test/swamp-ways.test.js`): the Onion Grandma and the drunk at the inn, their faces, their chatter, the drunk's
   coming only in the evening, Blackscale's d20 in the pop-up and his ride. **No black screen:** the screen going
-  black is the dark slide's text; a fade to black would be scene and page work. Blackscale caught shows in the
-  bowfin's icon and shape (CR-3), and lands in the bucket even when it is full, asking which to let go, as an
+  black is the dark slide's text; a fade to black would be scene and page work. Blackscale caught shows in his own
+  icon, the bowfin's in blacks (CR-3), and lands in the bucket even when it is full, asking which to let go, as an
   event's catch does. In a save from before 8.30 that saw the bog already, the bog never comes again, so the
   drunk, once he has told his tale, stays at his table. `npm run sim` never leaves the reedy shore, so none of
   the three ways shows in its numbers.
@@ -420,7 +420,11 @@ placeholder, it's added here.
 - [ ] **CR-3** Fish icons (D97, D98): the eyes, one by one, since they were placed by script (a 2×2 a tenth of the way
   in from the snout) and some look comedic or out of place; the weak icons on `docs/design/fish-image-hunt.md`; and
   the four with no icon yet: Mainland eel, golomyanka, Grasslands silverside, Wildlands pejerrey. *From 8.30:
-  Blackscale the Whisperer, the first legendary fish, borrows the bowfin's icon and swimming shape.*
+  Blackscale the Whisperer, the first legendary fish, is the bowfin recoloured (D233): coal black and dark greys, purple in
+  the eye and fins (`fish/blackscale`, the owner's ask of 2026-12-10); he swims at 62, the longest
+  any fish is drawn, where the bowfin swims at 52; his shape beyond that is still the bowfin's. His two events
+  (`blackscale`, `blackscale-wakes`) show `event/blackscale`: his head, mouth open, drawn as code from a
+  bowfin's photo, on night water in a purple glow.*
 - [ ] **CR-4** Item icons, and the items' names and texts: the placeholder items and rods (5.3, 5.7), the bait items
   (D101) and Small fish (5.8), the Alchemist's potions and ingredients (8.6), the set pieces (8.7). *From Phase 10:
   the ten potions, the eight plants (the owner's names, Claude's flavour), the Shiny pebble, Alchemist's vial, Shiny

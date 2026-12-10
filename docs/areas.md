@@ -339,6 +339,7 @@ A spot's pool of fish, its turns with the time, spawning, predators, shoals, cla
 - D224 How 16.11 was built: Look Underwater's Skill on the roll, Recall or Look Underwater at level 3, Rift Fishing for certain at level 4
 - D225 How 16.12 was built: Jump In waits in the save for its click; the dive is Deep Dive's
 - D230 Every fish seen from above and from behind
+- D233 Blackscale has art of his own, and a legendary fish may glow
 
 ## Time, weather and the water
 
@@ -542,6 +543,7 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 - D218 Jump In as first meant; the dive a level-5 upgrade; Overwhelm at level 7 _(refined by D219 and D225)_
 - D227 Minigames start as prototypes in Claude Desktop, already in the game's shape
 - D230 Every fish seen from above and from behind
+- D231 Three ways to the swamp, one per game
 
 ## The character, perks and items
 

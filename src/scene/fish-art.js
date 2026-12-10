@@ -184,6 +184,8 @@ export function levelIcon(name) {
  * @typedef {Object} Colours  A fish's colours, from the back down, and its fins'.
  * @property {string} back @property {string} upper @property {string} flank
  * @property {string} lower @property {string} belly @property {string} fin
+ * @property {string} [gill]  The gill cover's edge, where a darker back wouldn't show (Blackscale's).
+ * @property {string} [outline]  In place of the icons' dark outline (Blackscale's purple).
  */
 
 /**
@@ -264,7 +266,7 @@ export function iconColours(name) {
  * @property {{ at: number, len: number, colour?: string } | null} [pelvic]
  * @property {{ at: number, len: number, colour?: string } | null} [pectoral]
  * @property {number} [gill]  The gill cover's edge, in body lengths.
- * @property {{ at?: number, v?: number, size?: 1 | 2 }} [eye]
+ * @property {{ at?: number, v?: number, size?: 1 | 2, ring?: string }} [eye]
  * @property {{ n: number, len: number }} [barbels]  Short ones; `len` over 4 sweeps them back, a catfish's.
  * @property {Pattern[]} [pattern]
  * @property {Partial<Colours>} [colours]
@@ -557,7 +559,7 @@ export function sideGrid(s, k, { gulp = false, outline = true } = {}) {
       }
       // The gill cover's edge, a curve behind the eye.
       const gx = x0 + s.gill * Lb - (0.07 * (36 / Lb)) * (cy - dy - c) ** 2;
-      if (Math.abs(cx - gx) < 0.5 && v > 0.08 && v < 0.85 && s.gill > 0.05) pc = mix(col.back, '#000000', 0.2);
+      if (Math.abs(cx - gx) < 0.5 && v > 0.08 && v < 0.85 && s.gill > 0.05) pc = col.gill ?? mix(col.back, '#000000', 0.2);
       set(x, y, pc);
     }
   }
@@ -597,12 +599,13 @@ export function sideGrid(s, k, { gulp = false, outline = true } = {}) {
   const ec = centre(eu) + wave(ex);
   const ey = Math.round(ec - top(eu) + (top(eu) + bottom(eu)) * (s.eye?.v ?? 0.38));
   const big = (s.eye?.size ?? (Lb > 30 ? 2 : 1)) === 2;
-  set(ex - 1, ey, '#e9e6de');
-  set(ex, ey - 1, '#e9e6de');
+  const ring = s.eye?.ring ?? '#e9e6de';
+  set(ex - 1, ey, ring);
+  set(ex, ey - 1, ring);
   set(ex, ey, '#141414');
   if (big) {
     set(ex + 1, ey, '#141414');
-    set(ex + 1, ey - 1, '#e9e6de');
+    set(ex + 1, ey - 1, ring);
   }
   // The mouth works.
   if (gulp) {
@@ -610,18 +613,19 @@ export function sideGrid(s, k, { gulp = false, outline = true } = {}) {
     set(Math.floor(x0), my, '');
     set(Math.floor(x0) + 1, my + 1, rim);
   }
-  return outline ? outlined(g) : g;
+  return outline ? outlined(g, col.outline) : g;
 }
 
 /**
  * The icons' dark outline: every empty pixel touching the fish.
  * @param {string[][]} g
+ * @param {string} [colour]  A shape's own, in place of the icons'.
  */
-function outlined(g) {
+function outlined(g, colour = OUTLINE) {
   return g.map((row, y) =>
     row.map((c, x) => {
       if (c) return c;
-      return [g[y - 1]?.[x], g[y + 1]?.[x], row[x - 1], row[x + 1]].some(Boolean) ? OUTLINE : '';
+      return [g[y - 1]?.[x], g[y + 1]?.[x], row[x - 1], row[x + 1]].some(Boolean) ? colour : '';
     }),
   );
 }
@@ -1227,7 +1231,7 @@ function drawFish(species, outline) {
   // A ray is a sheet, not a body: its own model, side on and from above.
   if (s.disc) {
     const frames = Array.from({ length: SWIM_FRAMES }, (_, k) => rayGrid(s, k, 'side'));
-    const side = crop(outline ? frames.map(outlined) : frames);
+    const side = crop(outline ? frames.map((f) => outlined(f)) : frames);
     return {
       side,
       gulp: side[0],

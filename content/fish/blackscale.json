@@ -2,7 +2,7 @@
   "$schema": "../../schemas/fish.schema.json",
   "id": "blackscale",
   "name": "Blackscale the Whisperer",
-  "icon": "fish/bowfin",
+  "icon": "fish/blackscale",
   "size": {
     "min": 110,
     "max": 150

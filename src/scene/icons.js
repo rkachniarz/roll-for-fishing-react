@@ -1322,6 +1322,41 @@ Object.assign(ICONS, {
     '................................',
     '................................',
   ],
+  // Blackscale the Whisperer, the legendary fish (8.30, D231): the bowfin's pixels in coal black and dark greys, a little magic purple in the fins and the eye (CR-3).
+  'fish/blackscale': [
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '...kk...........................',
+    '..kHDkkkkkk.....................',
+    '..kHDFFDBCCkkkkkk...............',
+    '..kMJgxDFDJACDHIIkk.............',
+    '...kLgxFCDJABBCFHFHk............',
+    '....kJLJFJADDCBACFFHk...........',
+    '.....kkLHJAIHDCBAADFHk..........',
+    '.......kkGILJHECBAADFHk.........',
+    '........kIJMMLIEDBBABFFk........',
+    '.........kkkMMMJFDCBAADHk.......',
+    '............kkMMLIECBAACFk......',
+    '..............kMMMJHDBAAEFk.....',
+    '...............kkMMLHDCAADHk....',
+    '.................kMMMJFDBADkk...',
+    '..................kMLMJHFCDHIk..',
+    '...................kkkkIGEEHIJk.',
+    '.......................kGGGIIJk.',
+    '........................kEGGILk.',
+    '.........................kkGIk..',
+    '...........................kk...',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+  ],
   // The brook trout, from Wikipedia's photo (docs/design/fish_refs/Brook trout.jpg, cut out with rembg, D97).
   'fish/brook-trout': [
     '................................',
@@ -5010,6 +5045,24 @@ export const OWN_KEYS = {
     x: '#141414', // eye
     e: '#e9e6de', // eye glint
   },
+  'fish/blackscale': {
+    A: '#050505', // back, black (not #000000: the eye's, and a PNG can't tell two keys of one colour apart)
+    B: '#0b0b0e', // back, dark shading
+    C: '#16161a', // back, dark shading
+    D: '#212126', // upper flank
+    E: '#2b2b31', // upper flank
+    F: '#35353d', // upper flank
+    G: '#462a68', // fins and tail: magic purple, a shade over his outline (a PNG can't tell two keys of one colour apart)
+    k: '#3a2258', // his outline: purple, a glow as in his event picture, where other icons are dark
+    H: '#404049', // lower flank
+    I: '#4c4c56', // lower flank
+    J: '#5a5a66', // belly
+    L: '#6a6a77', // belly
+    M: '#7d7d8a', // belly, lightest grey
+    x: '#000000', // eye
+    e: '#c8a2ff', // eye glint, magic purple
+    g: '#6a3fb0', // the iris, magic purple, as in his event picture
+  },
   'fish/bowfin': {
     A: '#49321b', // back, dark shading
     B: '#593f23', // back, dark shading
@@ -6619,6 +6672,91 @@ Object.assign(ICONS, {
     '................................................................',
     '................................................................',
   ],
+});
+Object.assign(ICONS, {
+  // Blackscale the Whisperer (8.30, D231) for his events: his head side on, the mouth open on its teeth, a slit
+  // purple eye, the gill cover's edge, on night water in a purple glow (CR-3). Drawn as code from a photo of a
+  // bowfin's head (docs/design/refs/BowfinHead.jpg, Clara Dandridge, CC BY 4.0; assets/CREDITS.md), in his blacks.
+  'event/blackscale': [
+    '................................................................',
+    '........................uuuuuuuuuuuuuuuu........................',
+    '.....................uuuuuuuuuuuuuuuuuuuuuu.....................',
+    '...................uuuuuuuuuuuuuuuuuuuuuuuuuu...................',
+    '.................uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu.................',
+    '...............uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuqqqq...............',
+    '..............uuuuuuuuuuuuuuuuuuuuuuuuuuqqqqqppppp..............',
+    '............uuuuuuuuuuuuuuuuuuuuuuuqqqqqpppppkkkkkkk............',
+    '...........uuuuuuuuuuuuuuuuuuuqqqqqpppppkkkkkAAAAAAAA...........',
+    '..........uuuuuuuuuuuuuuuuuqqqpppppkkkkkAAAAAAAAAAAAAA..........',
+    '.........uuuuuuuuuuuuuuuqqqpppkkkkkAAAAAAAAAAAAAAAAAAAA.........',
+    '........uuuuuuuuuuuuqqqqpppkkkAAAAAAAAAAAAAAAAAAAAAAAAAA........',
+    '.......uuuuuuuuuuuqqppppkkkAAAAAAAAAHHADAAAAAAAAAAAAAAAAA.......',
+    '.......uuuuuuuuuqqppkkkkAAAAAAAAAAAAAHHHAAAAAAAAAAAAAAAAA.......',
+    '......uuuuuuuqqqppkkAAAAAAAAAAADADAAAAAHHAAAAAAAAAAAAAAAAA......',
+    '.....uuuuuuuqpppkkAAAAAAADAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAAAA.....',
+    '.....uuuqqqqpkkkAAAAAAAAADAAAAAAAAAADAAAAHAAAAAAAAAAAAAAAAA.....',
+    '....uuuqppppkAAAADADAAAAAAAAAAAAAAAAAAAAAHHAAAAAAAAAAABABABA....',
+    '....uuqpkkkkAAAADADAeggAAAAAAAAAAAAAAAABABHAABABABABABABABAB....',
+    '...uuuqpkCAAAAAAAAAegxggAAAAEABABABABABABABHABBBBBBBBBBBBBBBB...',
+    '...uuqpkAAAAAAAAAAAggxggABABEEABABBBBBBBBBBHABBBBBBBBBBBBBBBB...',
+    '..uuqpkAAAAAAAAAAAAggxggAABBBEBBBBBBBBBBBBBHHABBBBBBBBBBBBBBBB..',
+    '..vqpkAAAAAAAAAADBDAgggABBBBBEEBBBBBBBBBBBBBHABBBBBBBBBBBBBBBB..',
+    '..qpkAAAAAAAAABDDBDBAAABBBBBBBEBBBBBBBBBBBBBHABBBBBBBBBBBBBBBB..',
+    '.vqpkAAAAAABABDDBBBBBBBBBBBBBCECBCBCBCBCBCBCHHACBCBCBCBCBCBCBCB.',
+    '.vqpkABBBBBBBBBBBBBBCBCBCBCBCCEECCCCCCCCCCCCCHACCCCCCCCCCCCCCCC.',
+    '.vqpkBHHBCCCCCCCBCBCCCCCCCCCCCCECCCCCCCCCCCCCHACCCCCCCCCCCCCCCC.',
+    '.vqpkBLLHHHHCCCCDCDCCCCCCCCCCCCECCCCCCCCCCCCCHACCCCCCCCCCCCCCCC.',
+    '.vvqpkkmLLLLHHHHHHDDDDDDDDCDCDCECDCDCDCDCDCDCHADCDCDCDCDCCCCCCC.',
+    '.vvvqpkmmtmmLLLLLLHHHHHDDDDDDDDEDDDDDDDDDDDDDHADDDDDDCDCDCDCDCD.',
+    '.vvvqpkmmmmmtmmtmmLLLLLHHDDDDDDEDDDDDDDDDDDDDHADDDDDDDDDDDDDDDD.',
+    '.vvvqpkmmmmmmmmmmmtmmtmLLEFFFDDEDDDDDDDDDDDDDHADDDDDDDDDDDDDDDD.',
+    '.rrvqpkmmmmmmmmmmmmmmmmLLFFFFEEEDEDEDEDEDEDEDHAEDEDDDDDDDDDDDDD.',
+    '.vvvqpkmmmmmmmmmmmmtmLLJJFFFFEEEEEEEEEEEEEEEEHAEEEEDEDEDEDEDEDE.',
+    '.vvvqpkmmmmmmmmmtmLLLJJHHHHHFEEEEEEEEEEEEEEEHAAEEEEEEEEEEEEEEEE.',
+    '.vvvqpktmmtmmtLLLLJJJHHHHHHHHFEEFEFEFEFEEEEEHAEEEEEEEEEEEEEEEEE.',
+    '.vvqpkLLLLLLLLJJJJHIHIHIHIHHHFEFFFFFFFFFFFEFHAEFEFEFEEEEEEEEEEE.',
+    '.rvqpkJJJJJJJJIIIIIIIIIIIIIIIFEFFFFFFFFFFFFHAAFFFFFFFEFEFEFEFEF.',
+    '.vvqpkLLLJJJJJJJIJIJIIIIIICCIEEHFHFHFHFFFFFHAFFFFFFFFFFFFFFFFFF.',
+    '.vvqpkMMMLLJLJJJJJJJJJCCCCJIJEHHHHHHHHHHHFHHAFHFFFFFFFFFFFFFFFF.',
+    '..vqpkMMCCCCLLLLJLCCCCJJJJJJEEHIHHHHHHHHHHHAHHHHHHFHFHFHFFFFFF..',
+    '..vvqpkMMMMMCCCCCCLLLLLJLJJEEIIIIIIHIHHHHHAAHHHHHHHHHHHHHHHFHF..',
+    '..vvvqpkMMMMMMMMLMLLLLLLLLEELIIIIIIIIIIIHHAIHIHHHHHHHHHHHHHHHH..',
+    '...vvvqpkkMMMMMMMMMMMMMLMLLLLJJIJIIIIIIIHAIIIIIIIHIHIHHHHHHHH...',
+    '...wwwwqppkkMMMMMMMMMMMMMMMMLJJJJJJJIJIHAAIIIIIIIIIIIIIIHIHIH...',
+    '....wwwwqqppkkkMMMMMMMMMMMMMMJLJJJJJJHAAAIJIJIIIIIIIIIIIIIII....',
+    '....wwwwwwqqpppkkkMMMMMMMMMMMLLLLLJLHAAJJJJJJJJJIJIJIIIIIIII....',
+    '.....wwwwwwwqqqpppkkkkMMMMMMMLLLLLLLLLLJLJJJJJJJJJJJJJJIJIJ.....',
+    '.....wwwwwwwwwwqqqppppkkkkMMMMMMLMLLLLLLLLLLJLJJJJJJJJJJJJJ.....',
+    '......wwwwwwwwwwwwqqqqppppkkkkMMMMMMMLLLLLLLLLLLLJLJLJJJJJ......',
+    '.......wwwwwwwwwwwwwwwqqqqppppkkkkMMMMMMLMLLLLLLLLLLLLJLJ.......',
+    '.......wwwwwwwwwwwwwwwwwwwqqqqppppkkkkMMMMMMMLMLLLLLLLLLL.......',
+    '........wwwwwwwwwwrrrwwwwwwwwwqqqqppppkkkkkMMMMMMMLMLLLL........',
+    '.........wwwwwwwwwwwwwwwwwwwwwwwwwqqqqpppppkkkkkMMMMMMM.........',
+    '..........wwwwwwwwwwwwwwwwwwwwwwwwwwwwqqqqqpppppkkkkMM..........',
+    '...........wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwqqqqqppppk...........',
+    '............wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwqqqq............',
+    '..............wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww..............',
+    '...............wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww...............',
+    '.................wwwwwwwwwwwwwwwwwwwwwwwwwwwwww.................',
+    '...................wwwwwwwwwwwwwwwwwwwwwwwwww...................',
+    '.....................wwwwwwwwwwwwwwwwwwwwww.....................',
+    '........................wwwwwwwwwwwwrrww........................',
+    '................................................................',
+  ],
+});
+Object.assign(OWN_KEYS, {
+  'event/blackscale': {
+    ...OWN_KEYS['fish/blackscale'],
+    u: '#0d1626', // night water, far
+    v: '#0b1220', // night water
+    w: '#090e1a', // night water, near
+    r: '#1f2e48', // a ripple
+    p: '#2c1a44', // glow, next to him: magic purple
+    q: '#1a1430', // glow, fading into the water
+    m: '#0e0614', // inside the mouth
+    t: '#8e8a98', // teeth
+    g: '#6a3fb0', // the iris: magic purple
+  },
 });
 Object.assign(OWN_KEYS, {
   'event/scroll': {

@@ -60,6 +60,15 @@ Newest first.
 - **Blackscale's numbers:** 110 to 150 cm, difficulty 12, legendary, his XP as any fish's (difficulty + 1), a
   bottom-hugger, +3 Fishing Skill in the stew, a poor taste ("it seems to mutter as it cooks"). He is in no spot's
   pool, so he doesn't count to the lake's completion and the dwarf doesn't want him.
+- **Blackscale's blacks** (`fish/blackscale` in `src/scene/icons.js`, his shape in `src/scene/fish-shapes.js`):
+  the greys, and how much purple: the icon's tail and eye a clear magic purple, the swimming fins only a
+  near-black purple (the first go, a clear purple, was loud); both shade from a black back to a grey belly and
+  have a purple iris, a pale gill cover's edge and a purple outline (D233), to match his event picture. Right
+  amount?
+- **Blackscale's event picture** (`event/blackscale`): his head side on, the mouth open on a row of teeth
+  (wider than the photo's, as if shouting), a slit purple eye (the photo's is round and dark), on night water with a
+  purple glow; shown in both `blackscale` and `blackscale-wakes` (he isn't in the second's text, but it
+  is his ride). Both events, or only the bite?
 
 - **The "..." choices** on Blackscale's two dark slides, so the player clicks through the dark: fine, or words?
 

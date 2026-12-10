@@ -1,6 +1,7 @@
 ---
 id: blackscale-wakes
 title: Underwater
+art: blackscale
 trigger: arrive
 # Blackscale's ride ends here (8.30, D231): the morning after, at the swamp. An arrive event, since `go:` arrives
 # once the dragging event has closed. Named so it sorts before swamp-ghost, which also starts on arriving here.

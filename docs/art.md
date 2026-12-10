@@ -140,7 +140,7 @@ The look so far, from the owner's sketches. A change to a rule is a decision (`d
   colours), never a hard line.
 - **Outlines: icons yes, scene no.** Icons have a dark outline (`k`) so they read on the page. Weather icons don't,
   because they sit on the dark page as they are. Scene sprites have no outline; the bobber's rim is part of its
-  design.
+  design. A legendary fish may glow instead: Blackscale's icon and swimming outline are purple (D233).
 - **The view is from the shore,** looking out; a painted spot is seen from eye level (D117). Things on the water lie flat: ripples are
   squashed ovals, flatter further out.
 - **Little animation.** Two or three frames, flipped now and then: waves shimmer, reeds sway, the bobber bobs one

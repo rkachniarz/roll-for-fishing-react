@@ -1,6 +1,7 @@
 ---
 id: blackscale
 title: A strange bite
+art: blackscale
 # One of the three ways to the swamp (8.30, D231), and the exception: a rare draw at the still water, at night,
 # once per game, even after another way has shown the swamp. Reeling him in takes a natural 20 (no Luck): landed,
 # Blackscale goes in the bucket and nothing else happens (not the way to the swamp). Missed, or the pole let go:

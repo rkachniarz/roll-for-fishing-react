@@ -12,6 +12,7 @@ author and licence. A picture under CC BY-SA passes its licence on to what is ma
 | The dark theme's obsidian (`styles.css`, drawn as code by `tools/obsidian.py` after the photo, D145) | [File:Golden-sheen obsidian (Mexico) 6.jpg](https://commons.wikimedia.org/wiki/File:Golden-sheen_obsidian_(Mexico)_6.jpg), Wikimedia Commons | James St. John | CC BY 2.0 |
 | The dark theme's banded obsidian, an art trial (`npm run obsidian banded`, not in use, D145) | [File:Golden-sheen obsidian (Mexico) 2.jpg](https://commons.wikimedia.org/wiki/File:Golden-sheen_obsidian_(Mexico)_2.jpg), Wikimedia Commons | James St. John | CC BY 2.0 |
 | The default event picture, an old scroll (`event/scroll` in `src/scene/icons.js`, D142) | [Bern, Burgerbibliothek, Cod. 803, front paste-down, Rotulus von Mülinen](https://commons.wikimedia.org/wiki/File:Bern,_Burgerbibliothek,_Cod._803,_Front_paste-down_%E2%80%93_Rotulus_von_M%C3%BClinen_Recipes,_incantations,_blessings,_De_taxone_liber,_alphabetical_glossary_of_plants.JPG), Wikimedia Commons | unknown | Public domain |
+| Blackscale's event picture, his head (`event/blackscale` in `src/scene/icons.js`, drawn as code after the photo, 8.30) | [File:Amia calva 106276512.jpg](https://commons.wikimedia.org/wiki/File:Amia_calva_106276512.jpg), Wikimedia Commons | Clara Dandridge | CC BY 4.0 |
 
 Not yet listed: the fish and item icons drawn from Commons photos before this file existed (D97, D98). Their
 sources are in each icon's comment in `src/scene/icons.js` where one was written, and in the local, untracked
