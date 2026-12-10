@@ -26,9 +26,9 @@ flavour aimed at and what's left to do.
 
 | Spot | Location | Painting | Fish | Events | Mood / notes |
 |---|---|---|---|---|---|
-| Reedy shore (`reedy-shore`) | Lake | Painted, all four seasons (D117, D118); nothing under the water yet; faces east (90°) | 14 (5 only here) | Where a new game starts; `escaped-prisoner`, `prisoner-guard`, `the-marked-stone`, `fish-cant-swim`, `league-roach` and `league-race-1` (the racing league, D237; `roach-race` retired), `junk-collector`, `frog`; `swamp-ghost` sends the player here | |
+| Reedy shore (`reedy-shore`) | Lake | Painted, all four seasons (D117, D118); under the water a first pass (`src/scene/reedy-under.js`, D159); faces east (90°) | 14 (5 only here) | Where a new game starts; `escaped-prisoner`, `prisoner-guard`, `the-marked-stone`, `fish-cant-swim`, `league-roach` and `league-race-1` (the racing league, D237; `roach-race` retired), `junk-collector`, `frog`; `swamp-ghost` sends the player here | |
 | Swamp (`swamp`) | Lake | Painted, all four seasons (D158), waiting on the owner's final pass; under the water painted (D159); no sky | 12 (9 only here) | Shown by one of three ways a game, never noticed by casting (8.30, D231): `grandma-madman` (the Onion Grandma at the inn), `the-drunk` (at the inn, evenings), or `blackscale`'s ride from the still water, which ends in `blackscale-wakes` here; `body-in-the-bog` only on the drunk's way; `swamp-ghost`, `junk-collector`, `league-race-3`, `frog` | |
-| Still water (`still-water`) | Lake | Painted as the pond, summer and autumn (D115, D116); nothing under the water yet; faces north-east (35°) | 12 (4 only here) | Shown by `innkeeper-herb` from day 4 (the main questline's first step; never noticed by casting); its watershield is handed in at `the-inn`; `blackscale` at night (8.30, D231; his fish, Blackscale, is the event's, in no pool); `junk-collector`, `league-race-2`, `frog` | The name is a placeholder |
+| Still water (`still-water`) | Lake | Painted as the pond, summer and autumn (D115, D116); under the water a first pass (`src/scene/pond-under.js`, D159); faces north-east (35°) | 12 (4 only here) | Shown by `innkeeper-herb` from day 4 (the main questline's first step; never noticed by casting); its watershield is handed in at `the-inn`; `blackscale` at night (8.30, D231; his fish, Blackscale, is the event's, in no pool); `junk-collector`, `league-race-2`, `frog` | The name is a placeholder |
 | River mouth (`river-mouth`) | River | Placeholder; faces east (95°) | 13 (2 only here) | Reached through `dwarf-gourmet` (the dwarf at the inn); `league-race-4` and the Crimson Dorado's `league-race-5`, up the river (D237); `frog` | |
 
 ### Special
@@ -47,7 +47,7 @@ flavour aimed at and what's left to do.
 
 | Spot | Location | Painting | Fish | Events | Mood / notes |
 |---|---|---|---|---|---|
-| Rocky shore (`rocky-shore`) | Lake | Placeholder; faces north-north-west (335°) | 9 (3 only here) | — | |
+| Rocky shore (`rocky-shore`) | Lake | Placeholder; the owner's two photos for under its water in `docs/design/` (see `docs/sources.md`); faces north-north-west (335°) | 9 (3 only here) | — | |
 | Open water (`open-water`) | Lake | Placeholder; faces west (270°) | 13 (8 only here) | `water-devil` | |
 | Deep water (`deep-water`) | Lake | Placeholder; faces south-west (210°) | 9 (2 only here) | — | |
 | Upper river (`upper-river`) | River | Placeholder; faces north-north-east (25°) | 12 (9 only here) | To come: the dwarf gourmet's next quest, the dwarves' path there (DEV_PLAN) | |

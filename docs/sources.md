@@ -219,10 +219,17 @@ Which photo gave what is in the comments at the head of `src/scene/pond.js`, `re
   `docs/design/photo-underwater-still-water.jpg` (a mossy log over sand, eelgrass-like ribbons, sticklebacks),
   painted in `src/scene/pond-under.js`: the trunk's curve, the sand, the stones and the weed tufts follow the photo
   loosely; the far bank's post is its middle column of algae; the shafts, the colours (by eye, a little darker) and
-  the trunk's moss pattern are Claude's. The photo's lamp is the light in the middle. The reedy shore's (not painted
-  yet) are `photo-underwater-reedy-shore-1.jpg` (a reed bed with fluffy,
+  the trunk's moss pattern are Claude's. The photo's lamp is the light in the middle. The reedy shore's are
+  `photo-underwater-reedy-shore-1.jpg` (a reed bed with fluffy,
   overgrown heads under hazy light, a dark log in front) and `-2.jpg` (a dense tuft of thin rush stems lit yellow
-  from above).
+  from above), painted in `src/scene/reedy-under.js` mostly from their lower halves, as the owner asked: the
+  fanning stems and their lit and reddish colours from photo 2, the log's lit red-brown top, its cut end on the right
+  and the black under it from photo 1, the pale stone from photo 2's bottom right. The fluffy heads are only a faint
+  far fringe; the stems' count, the bent-over ones, the colours (by eye, a little darker) and the close stems at the
+  edges are Claude's. The rocky shore's (not painted yet, its spot not in the demo) are
+  `photo-underwater-rocky-shore-1.jpg` (a close wall of grey-brown boulders, cracked and blotched pale, over pale
+  speckled sand) and `-2.jpg` (a gully between rock walls furred green with algae, rounded mossy stones and
+  boulders tumbling down to a strip of pale gravel, cichlids over them).
 - **The reedy shore's outline** (`SKETCH_TOP`) is read off the owner's sketch column by column, with their red line
   over the painting from x 24 to 123 and 180 to 268; blade tips poke up to 7 px over it so the edge is ragged.
 

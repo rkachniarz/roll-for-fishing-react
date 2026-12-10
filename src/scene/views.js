@@ -18,6 +18,7 @@ import { paintLogo } from './logo.js';
 import { textureOf } from './swamp.js';
 import { SILT_DRIFT, paintSwampUnder, underFloor } from './swamp-under.js';
 import { POND_SILT_DRIFT, paintPondUnder, pondUnderFloor } from './pond-under.js';
+import { REEDY_SILT_DRIFT, paintReedyUnder, reedyUnderFloor } from './reedy-under.js';
 import { createTarget, cross } from './target.js';
 
 /**
@@ -63,6 +64,7 @@ const TITLE_WATER = { x0: 12, y0: 24, x1: 244, y1: 224 };
 const UNDER = {
   swamp: { paint: paintSwampUnder, drift: SILT_DRIFT, floor: underFloor, haze: [0x29, 0x3b, 0x26] },
   pond: { paint: paintPondUnder, drift: POND_SILT_DRIFT, floor: pondUnderFloor, haze: [0x63, 0x6f, 0x63] },
+  reedy: { paint: paintReedyUnder, drift: REEDY_SILT_DRIFT, floor: reedyUnderFloor, haze: [0x6b, 0x71, 0x52] },
 };
 /** How far a picture under the water (320 wide) reaches left of the play area, as the paintings do. */
 const UNDER_LEFT = 32;

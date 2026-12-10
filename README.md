@@ -131,6 +131,7 @@ and the art sheet at `/art.html` there.
 | `src/scene/sewers.js` | The City's sewers (8.20): a placeholder painting in flat shapes after the owner's reference, under a roof; a dripping pipe and a pouring outflow |
 | `src/scene/swamp-under.js` | Under the swamp's water (D159): murky water, the sunk branch, a far beech foot |
 | `src/scene/pond-under.js` | Under the still water (D159): hazy lit water, a mossy sunk trunk, sand, ribbon weed |
+| `src/scene/reedy-under.js` | Under the reedy shore (D159): hazy water, rush stems fanning out of the murk, a dark log |
 | `src/scene/swamp-roots.js` | Photo 3's beech foot, baked into a grid of tones for the picture under the water |
 | `src/scene/swamp-pixels.js` | The swamp painted as code from the owner's photos, into plain pixel buffers: its layout, four seasons and palettes |
 | `src/scene/faces.js` | Portraits layered from parts (D187): a look drawn at 64 for the round portrait, or 32 for an icon, colours as palette swaps; placeholder shapes until CR-19 |

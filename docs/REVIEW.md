@@ -27,6 +27,14 @@ Items with no note are left alone.
 
 Newest first.
 
+## Under the reedy shore: to look at on the art sheet (D159)
+
+- **The first pass from your two aquarium photos, mostly their lower halves** (`src/scene/reedy-under.js`; art
+  sheet, "The reedy shore", at the bottom; in the game, Look Underwater or the dive at the reedy shore). Tufts of
+  thin stems fan up out of dark murk, lit yellow-green, a few reddish and a few bent over; photo 1's dark log lies
+  across the bottom with its cut end on the right, a pale stone past it. The fluffy heads are only a faint fringe far
+  off. Does it read as the photos? More heads, fewer, or none?
+
 ## Under the still water: to look at on the art sheet (D159)
 
 - **The first pass from your aquarium photo** (`src/scene/pond-under.js`; art sheet, "Still water (the pond)", at

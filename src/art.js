@@ -27,6 +27,7 @@ import { paintSwamp } from './scene/swamp.js';
 import { CLOUD_PATTERNS, FILM, rampColours, skySpec } from './scene/clouds.js';
 import { SWAMP_UNDER, swampUnderStill } from './scene/swamp-under.js';
 import { POND_UNDER, pondUnderStill } from './scene/pond-under.js';
+import { REEDY_UNDER, reedyUnderStill } from './scene/reedy-under.js';
 import { BOBBER, BOBBER_DIPPED, BOBBER_FAR, PALETTE, SPLASH, WAVES, bobberKeys, paintGrid } from './scene/sprites.js';
 import { ICONS, KEYS as ICON_KEYS, OWN_KEYS, paintIcon } from './scene/icons.js';
 import { TRIALS } from './art-trials.js';
@@ -535,6 +536,11 @@ section(
     ])) {
       await pondCard(reedyRow, `Reedy shore in ${caption.toLowerCase()}`, world, 480, 320, season, paintReedy);
     }
+    // Under its water (D159): what Look Underwater and the dive show here.
+    const under = el('div', { class: 'row' });
+    reedy.append(el('h3', {}, ['Under the water (src/scene/reedy-under.js), from the owner’s aquarium photos, mostly their lower halves: rush stems fanning out of the murk, the dark log']), under);
+    const rand = createRng(deriveSeed(seed, 'scenery'));
+    stillCard(under, 'Under the reedy shore', reedyUnderStill(() => rand.next()), `reedy-under-seed${seed}.png`);
   },
 );
 
@@ -1480,6 +1486,7 @@ section('Palettes', 'Every colour the art uses. A new colour gets a name here be
   palette('Still water, the pond (POND in src/scene/pond.js)', POND),
   palette('Still water in summer (POND_SUMMER in src/scene/pond.js)', POND_SUMMER),
   palette('Under the still water (POND_UNDER in src/scene/pond-under.js)', POND_UNDER),
+  palette('Under the reedy shore (REEDY_UNDER in src/scene/reedy-under.js)', REEDY_UNDER),
   palette('The sky by day, spring (SKY_DAY in src/scene/sky-layer.js)', SKY_DAY.spring),
   palette('The sky by day, summer', SKY_DAY.summer),
   palette('The sky by day, autumn', SKY_DAY.autumn),
