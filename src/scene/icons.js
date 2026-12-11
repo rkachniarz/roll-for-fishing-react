@@ -6818,6 +6818,97 @@ Object.assign(OWN_KEYS, {
   'ui/d20': { k: '#1b2b34', I: '#f6efdc', i: '#e4d8bb', e: '#b8a47c' },
 });
 
+// The old cat (8.9) for its events: an old tom, head on, heavy-lidded yellow eyes, the left ear torn and notched,
+// scruffy fur, a little white on the chest, lying in a loaf, on the warm backdrop that town event pictures share
+// (docs/art.md, "Sizes"). Drawn as code from the owner's photo of a real old cat they knew (CR-6).
+Object.assign(ICONS, {
+  'event/old-cat': [
+    'ssssrsrrrrrrrrrbbrbbbbbbbbbbbbbbbbbbbbbbbrbbbrrrrrrrrsrrrsssssss',
+    'srsssrrrrrrrrbbrrbbbbbbbbbbbbbbbbbbbbbbbbbbbrbbrrrrrrrrrsrssssss',
+    'ssrsrrrrrrbrrbbrbbbbbbbbbbabbbabbbbbbbbbbbbbbbbrrrrrrrrssrrsssss',
+    'sssrrrrrrrrbbbrbbbbbbbbabbbaabbabbbabbbbbbbbbbrbbrrrrrrrrssrssss',
+    'rsrrrrrrbrrbbbbbbbbbabbaabbaabbaabbaabbbbbbbbbbbbrrrrrrrrssrrsss',
+    'srrrrrrrrbbbbbbbbbbbbaabbaaabaaabaaabaabbabbbbbbCCbrrrrrrrrssrss',
+    'rrrrrrbrrbbbbCCbbbabbaabaaaaaaaaaaabaaabbbabbbbCAACrrrrrrrrsssss',
+    'rrrrrrrbbbCbCBBCbbbaaaaaaaaaaaaaaaaaaabaabbabbCAAACbbrrrrrrrrsss',
+    'rrrrrrrbbbCCBBCBCCaaaaaaaaaaaaaaaaaaaaaaabbaaCAAAACbbrrrrrrrrsss',
+    'rrrrrbbbbbCBBPBBBCaaaaaaaaaaaaaaaaaaaaaaaaaCCAAPBACbrbbrrrrrsrrs',
+    'rrrrrbbrbbCBPPPCBBCaaaaaaaaaaaaaaaaaaaaaaaaCAAPPAACbbbbrrrrrrrrs',
+    'rrrbbrrbbbbCPPPPBBBCaaaaaaaaaaaaaaaaaaaaaaCBBPPPAACbbbrbrrrrrrsr',
+    'rrrrbrbbbbbbCPPPPBBBCaaaaaaaaaaaaaaaaaaaaCBBPPPPACbbbbbbbrrrrsrr',
+    'rrrrrbbbbbbbaCPPPPBBBCaaaaaaaaaaaaaaaaaaCBBPPPPPACbbbbbbrbrrrrrs',
+    'rrbrbbbbbbbaCaPPPPPBBBCaaaaaaaaaaaaaaaaCBBPPPPPPACabbbbrrrbrrrrs',
+    'rrrbbbbbbbbCaPPPPPPPBBBCCaaaaaaaaaaaaaCBBPPPPPPPACbbbbbbbrrrrrrr',
+    'rrrbbbbbabaCPPPPPPPPPBBCCaaaaaaaaaaaCCCBPPPPPPPPACbbbbbbbrrrrrrr',
+    'rbbbbbbbbaaCPPPPPPPPPPBBBaaaaaaaaaaaCBBPPPPPPPPAACabbbbbrbrrrrrr',
+    'rbbrbbbbbaCBPPPPPPPPPBBBaCaaaaaaCaaaaBBCPPPPPPPAACabbbbbbbbrrrrs',
+    'rrrbbbbaabCBPPPPPPPPBBBCDCCCCCCCCCCaaCBBBPPPPPPAACbabbbbbbrbrrrr',
+    'brbbbbbbabCBPPPPPPBBCBBCCDBBBBCBBBBCCCBBCBPPPPPAACaaabbbbrrrrrrr',
+    'rbbbbbbbbaCBPPPPPBBBBBBBBDBBBBBBBBBBBBBBBBBPPPPAACabbbbbbbbrrrrr',
+    'rbbbbbabbaCCPPPPCBBCCCBBBBCBBBBCBBBCCCBBBCBBPPPAACabbbbbbbbrrrrr',
+    'rrrbbbbaaaCBPPABABCBBBABABABABABABABABCBABBBAPPAACbabbbbbbrbrrrr',
+    'brbbbbbaabCAPABABABABACABABABABACABABABABACAAAPACaaaabbbbrrbbrrr',
+    'rbbbbbbbbaCAAAAABAKKKKKKKKABAAAAAAKKKKKKKKAAAAAACaabbabbbbbrrrrr',
+    'rbbbbbabbaCAAAAAAKYZYKYYYAAAAAAAAAAYYYKYZYKAAAAACaabbbbbbbbrrrrr',
+    'brrbbbbaaaCABAAAAAAYYKYYAAAAAAAAAABAYYKYYAAAABAACabaabbbbbrbrrrr',
+    'brbbbbbbaDCAAAAAAAAAAAAAAAAAABBAAAAAAAAAAAAAAAAACaaaabbbbrrrbrrr',
+    'rbbbbbbbbaaCAAAAAAABAAAAAAAAABBAAAAAAAAAABAAAAAACaabbabbbbbrrrrr',
+    'rbbbbbbbbaaCAAAAAAAAAAAADAAAABBAAAAAAAAAAAAAAAAAAaabbbbbbbbrrrrr',
+    'rrrbbbbaaaCAAAABAAAAAAAAADBAABBAAAAAABAAAAAAAAAABCbabbbbbbrbrrrr',
+    'brbbbbbbabCAAAAAAAAAAAAAAADAABBAAAAAAAAAAAAAAAAAAAbaabbbbrrrrrrr',
+    'rbbbbbbbbaCBAAAAAAAAAABAAAAAABBAABAAAAAAAAAABAAAAAabbbbbrbbrrrrr',
+    'rrbrbbbbbaCAAAAAAAAAAAAAAAAAACDAAAAAAAAAAAAAAAAAAAabbbbbbbbrrrrs',
+    'rrrbbbbbbbCAAAAAAABAAAAAAAAAKKKKAAAAAAAABAAAAAAAAAbabbbbbrrrrrrr',
+    'rrrbbbbbbbCAAAAAAAAAAAAAAAAAAKKAAAAAAAAAAAAAAAAAAAbbCbbbbrrrrrrr',
+    'rbrrrbbbbaCAAABAAAAAAAAAABBBAKKABBAABAAAAAAAAAABAACCCCbbrbrrrrrs',
+    'rrbrbbbbbCAAAAAADEEDEDEAABAAAKKAAABAAEDEDEEDAAAAAAAKAACCCrrrrrrs',
+    'rrrbbbbbbCBAAADEAAAAABAAAAAKKAAKKAAAAAAAAAABEDAAAAAKAABAACCCCrsr',
+    'rrrrbrbbbCAADEAAAAAAADEAAAKAAAAAAKAAAEDAAAAAAAEDAAAKAAAAAAAACCsr',
+    'rrrrrbbbbCAAAAAAABADEAAAAAAABAAAAAAAAAAEDAAAAAAAAABKAAAAAAAAABCC',
+    'rrrrrbbrbbCAAAAAAEEAAAAAAAAAAAAAAAAAAAAAAEEAAAAAAAKAAAAAAAAAAAAA',
+    'rrrrrrrbbbCAABAADAAAAAAABAAAAAAAAAABAAAAAAADAABAAAKAAAAAABAAAAAA',
+    'rrrrrrrbbrbCAADEAAAAAAAAAAAAAAAAAAAAAAAAAAAAEDAAAKAAAAAAAAAAAAAA',
+    'srrrrrrrrbbbCEAAAAAABAAAAAAAAAABAAAAAAAAAABAAAEAKAAAABAAAAAAAAAA',
+    'srrrrrrrrbbrCAAAAKAAAAAAAAAAAAAAAAAAAAAAAAAKAAAKAAAAAAAAAAAAAAAA',
+    'rssrrrrrrrrbCAAABKKKKKAAAAABAAAAAAAAAABKKKKKAAAAABAAAAAAAAAABAAA',
+    'rssrrrrrrrrCAAAAAAAAKKKKKKKKKKKKKKKKKKKKKAAAAAAAAAAAAAAAAAAAAAAA',
+    'srrssrrrrrDCBAAAAAAAAAABAAKKKKKKKKKAAAAAAAAAABAAAAAAAAAABAAAAAAA',
+    'ssrsrrrrrrAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA',
+    'sssrrrsrrrAAAAAAAAABAAAAAAAAAVWWVAAAAAAAABAAAAAAAAAABAAAAAAAAAAB',
+    'ssssrssrrrAAAAAAAAAAAAAAAAAAVWWWWVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA',
+    'sssssrrssrAAAAABAAAAAAAAAABAAVWWVAAAABAAAAAAAAAABAAAAAAAAAABAAAA',
+    'ssssssrssrAAAAAAAAAAAAAAAAAAAAAVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA',
+    'sssssssrrsABAAAAAAAAAABAAAAAAAAAABAAAAAAAAAABAAAAAAAAAABAAAAAAAA',
+    'ssssssssrssAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA',
+    'sssssssssrsAAAAAAABAAAAAAAAAABAAAAAAAAAABAAAAAAAAAABAAAAAAAAAABA',
+    'ssssssssssssAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA',
+    'ssssssssssssAABAAAAAAAAAABAAAAAAAAAABAAAAAAAAAABAAAAAAAAAABAAAAA',
+    'sssssssssssssAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA',
+    'ssssssssssssssAAAAAAABAAAAAAAAAABAAAAAAAAAABAAAAAAAAAABAAAAAAAAA',
+    'sssssssssssssssAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA',
+    'sssssssssssssssssBAAAAAAAAAABAAAAAAAAAABAAAAAAAAAABAAAAAAAAAABAA',
+  ],
+});
+Object.assign(OWN_KEYS, {
+  'event/old-cat': {
+    a: '#c9a77c', // backdrop, warm glow behind the head (the town default, as for the scroll)
+    b: '#b8946a', // backdrop, warm
+    r: '#a5825b', // backdrop, warm, darker
+    s: '#8f6f4d', // backdrop, warm, at the rim
+    K: '#0f1015', // deepest shadow, the lids, the nose
+    A: '#1a1b22', // black fur
+    B: '#272934', // fur in the light
+    C: '#3a3d4b', // fur's lit edge, scruff
+    D: '#5d6170', // stray grey hairs, the old scars
+    E: '#8f939c', // whiskers
+    Y: '#c9a12a', // eyes, a tired yellow
+    Z: '#e6cf6b', // eye's catch light
+    P: '#3a2a2e', // inside the ears
+    W: '#d9d8d2', // white chest patch
+    V: '#9d9e9b', // white patch's edge
+  },
+});
+
 // The Crimson Dorado (14.5), the racing league's legend, a placeholder until CR-3's art: the golden dorado's icon
 // with every colour turned to forge reds, and its outline a red glow, as Blackscale's is purple (D233).
 Object.assign(ICONS, { 'fish/red-dorado': ICONS['fish/golden-dorado'] });

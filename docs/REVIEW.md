@@ -27,6 +27,13 @@ Items with no note are left alone.
 
 Newest first.
 
+## The old cat's picture: to look at on the art sheet (CR-6)
+
+- **The grey scar beside the nose and the pale tuft on the forehead** in `event/old-cat` are Claude's, to make him look
+  battered; they stand in for the speckles on the muzzle in the photo.
+- **The cat's look now follows the photo** (black, yellow eyes), not the cat's first design draft ("a thin grey tabby,
+  one eye clouded"): the event text written for 8.9 should describe a black cat.
+
 ## The river mouth's placeholder: to look at on the art sheet (CR-1)
 
 - **Above the water** (`src/scene/river-pixels.js`; art sheet, "The river mouth", four seasons; in the game at

@@ -117,7 +117,7 @@ places goes in the strips.
 | Reeds | 26×110 a side, 2 frames | Drawn by code today: a real-size drawing would replace it. |
 | Icons | 32×32 | Items, fish, the button row, the weather (D98). Fish lie tilted about 30°, to fill the square. Older icons drawn at 16 show doubled until redrawn. |
 | Swimming fish | 18 to 62 long, from the species' size unless its shape sets `len`; 8 frames to a beat | Drawn as code (D131), not by hand: see "Swimming fish" below. |
-| Event pictures | 64×64 | Icons, `event/<name>` (D142), in a round portrait beside the event's title. Draw inside the circle: the corners are cut off. |
+| Event pictures | 64×64 | Icons, `event/<name>` (D142), in a round portrait beside the event's title. Draw inside the circle: the corners are cut off. A person or creature in town sits on the **warm backdrop** (the owner's pick, from `event/old-cat`): a parchment-brown glow behind the head, dithered rings darkening to the rim, `#c9a77c` `#b8946a` `#a5825b` `#8f6f4d`. Kept for later pictures: **mist**, grey-green (`#b7bdb3` `#a6ada2` `#959d92` `#848c82`), and **dusk**, blue-grey (`#8f9bb0` `#7d89a0` `#6c778f` `#5b657d`). |
 | Face parts | 64×64 layers | Stacked into a portrait from a person's recipe (D187, `src/scene/faces.js`), the face at 1.25 times the placeholders' first size (D190): draw on the template (`npm run face-template`); skin and hair are palette swaps, so draw them in the base colours. The silhouette parts matter most. |
 | People in a scene | Found by trial in each scene | Part of the painting's scene, never on their own (D187): drawn over renders of a 3D stand-in fitted to the painting, one layer per part. |
 
