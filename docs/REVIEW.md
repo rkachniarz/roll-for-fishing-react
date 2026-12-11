@@ -27,6 +27,18 @@ Items with no note are left alone.
 
 Newest first.
 
+## Three fish icons drawn as code, and the sewer ratfish's new body (draw-sprite skill)
+
+- **The sewer ratfish** (`fish/sewer-ratfish` in `src/scene/icons.js`; swimming: `axolotlSide` in
+  `src/scene/fish-art.js`): the owner's idea, an axolotl's body with rat ears and the solid tail only. Claude's
+  calls: pale whiskers kept from the old ratfish, sewer browns mottled, legs folded back when it swims, and its
+  views from the bank, above and behind drawn from a plain outline (`top`, `bottom` in `src/scene/fish-shapes.js`)
+  with no legs or ears. Do those views look like it?
+- **The golomyanka** (`fish/golomyanka`): no photo; see-through pink, the spine showing as dots, big wing-like
+  pectorals. Does it read at bag-slot size?
+- **The mainland eel** (`fish/mainland-eel`): no photo; olive-brown in an S, a yellow belly. Its eye hardly shows
+  against the dark back: worth a lighter ring?
+
 ## The river mouth's placeholder: to look at on the art sheet (CR-1)
 
 - **Above the water** (`src/scene/river-pixels.js`; art sheet, "The river mouth", four seasons; in the game at

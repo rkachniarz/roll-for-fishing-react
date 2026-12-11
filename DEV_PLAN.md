@@ -461,7 +461,8 @@ placeholder, it's added here.
   with the wind's direction (D176; the owner, 2026-11-21; `docs/art.md`), where now they lean one fixed way.
 - [ ] **CR-3** Fish icons (D97, D98): the eyes, one by one, since they were placed by script (a 2×2 a tenth of the way
   in from the snout) and some look comedic or out of place; the weak icons on `docs/design/fish-image-hunt.md`; and
-  the four with no icon yet: Mainland eel, golomyanka, Grasslands silverside, Wildlands pejerrey. *From 8.30:
+  the two with no icon yet: Grasslands silverside, Wildlands pejerrey (the mainland eel and the golomyanka were drawn
+  as code with no photo, with the draw-sprite skill, 2026-12-11: first drafts for the owner's markup). *From 8.30:
   Blackscale the Whisperer, the first legendary fish, is the bowfin recoloured (D233): coal black and dark greys, purple in
   the eye and fins (`fish/blackscale`, the owner's ask of 2026-12-10); he swims at 62, the longest
   any fish is drawn, where the bowfin swims at 52; his shape beyond that is still the bowfin's. His two events

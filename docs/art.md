@@ -194,6 +194,9 @@ and it's the way the spots will be made (CR-1).
   `SceneLook` (`src/scene/scene.js`), with the game's current value as its default, and add the options to
   `src/art-trials.js`. When the owner picks one, make it the default, delete the trial, and remove the knob unless
   something else uses it.
+- With no photo to start from (a made-up fish, a gadget, a placeholder, options to pick from), follow the
+  draw-sprite skill (`.claude/skills/draw-sprite/`): the sprite drawn in a script on a pixel canvas, previewed beside
+  the icons it sits among.
 - A real-size drawing becomes a grid via `npm run sprite import` (`keys=icons` for an icon, `bg=ffffff` for a
   drawing on white). Snap near-miss colours to the palette; ask about genuinely new ones, and name any that stay.
 - A marked-up scene from the art sheet's **Save as PNG** is read by eye: compare it with the same scene (its file name

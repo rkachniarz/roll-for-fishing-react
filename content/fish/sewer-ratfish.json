@@ -2,6 +2,7 @@
   "$schema": "../../schemas/fish.schema.json",
   "id": "sewer-ratfish",
   "name": "Sewer ratfish",
+  "icon": "fish/sewer-ratfish",
   "size": {
     "min": 15,
     "max": 35

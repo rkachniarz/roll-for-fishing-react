@@ -6841,6 +6841,156 @@ Object.assign(OWN_KEYS, {
   },
 });
 
+Object.assign(ICONS, {
+  // The golomyanka, drawn as code with no photo (the draw-sprite skill): a see-through pink oilfish, its spine
+  // showing, great wing-like pectorals, long low dorsal and anal fins, no pelvics.
+  'fish/golomyanka': [
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '......k.........................',
+    '....kkAkk.......................',
+    '...kABAAAkk.....................',
+    '..kCCCBBBAAk....................',
+    '..kCCCCwIBAAkk..................',
+    '.kDHDCCIICBBAAk.kkk.............',
+    '..kDHDCCCCCBBAAkGFFk............',
+    '...kDDDDFFGECBBAFFGFk...........',
+    '....kDDDFFFFCEBBAAFGFk..........',
+    '.....kkDFFGFCCECBAAFFGkk........',
+    '.......kFFGFDDCCEBBAFFFGk.......',
+    '.......kFFGFFDDDCCEBAFFFk.......',
+    '.......kFFFGFDDDDDCCEAFFk.......',
+    '.......kFFFFFFFFDDDDCEBFk..k.k..',
+    '.......kFFFGGFFFFFFDDDCBAkkGkFk.',
+    '.......kFFFFFFGFGFFFFDDCCAFFFk..',
+    '........kFFFGGkkkkGFFFFkDCCAk...',
+    '.........kFFFFFk..kkGkk.kFDCk...',
+    '..........kFFGFk....k...kGFk....',
+    '...........kkkk.........kFk.....',
+    '.........................k......',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+  ],
+  // The mainland eel, drawn as code with no photo (the draw-sprite skill): the yellow eel in an S, one long fin
+  // round the tail.
+  'fish/mainland-eel': [
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '..kk............................',
+    '.kBIk...........................',
+    '.kCHAk..........................',
+    '.kCBAk..........................',
+    '.kCCBAk.........................',
+    '.kDCBAAk........................',
+    '.kDDGBAAk.......................',
+    '..kDCCBAAk.kk...................',
+    '...kECCBAAkEFkkkk...............',
+    '...kEECCBBAAAEEFFkkkk...........',
+    '..kEkkDDCCBBAAAAEFFFFkkk........',
+    '...k..kDDCCCBBBBAAAAEFFFkk......',
+    '.......kkDDDCCCCBBBBAAAEFFk.....',
+    '.........kkEDDDDDCCCBBBAAEFk....',
+    '..........kFFFFEEDDDCCCBBAEFk...',
+    '...........kkkkFFFFEDDDCCBAEk...',
+    '...............kkkkFFEDDDCBAFk..',
+    '...................kkFFFEDCBFk..',
+    '.....................kkkFEECAk..',
+    '........................kkFEBk..',
+    '..........................kkk...',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+  ],
+  // The sewer ratfish, the owner's idea (2026-12-11, from an axolotl at the Gdynia aquarium), drawn as code with
+  // the draw-sprite skill: an axolotl's body, rat ears where the gill frills would be, whiskers, and only the solid
+  // part of the tail, tapering like a rat's.
+  'fish/sewer-ratfish': [
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '.........k......................',
+    '........kFkk....................',
+    '....kkkkFFFFk...................',
+    '.JJkAAAFFGGFk...................',
+    '..kEBBMAFGGFk...................',
+    'JJkCCCLLAFFk....................',
+    '.kIIDCCCBEAAkk..................',
+    '..kDIDDCCBBAAAk.................',
+    '...kDDDDDCCBBAAkk...............',
+    '....kkDDDDCEBBBAAk..............',
+    '......kHDDDDCCEBAAk.............',
+    '.....kHHHDDDDCCCBEAk............',
+    '....kkHHkkDDDDDCCBBAk...........',
+    '...kHHHk..kDDDDDDCCBAk..........',
+    '....kHkk...kkkHDDDDECBkk........',
+    '.....kkHk....kHHkkDDDCEAk.......',
+    '.......k...kkHHHk.kkkDDCBk......',
+    '..........kHkHHk.....kkDDBkk....',
+    '...........kHkk........kkkDAk...',
+    '............kkHk..........kk....',
+    '..............k.................',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+  ],
+});
+Object.assign(OWN_KEYS, {
+  'fish/golomyanka': {
+    A: '#c49a90', // back
+    B: '#dbb6aa', // upper flank
+    C: '#ebcfc4', // flank, see-through pink
+    D: '#f7e7df', // belly
+    E: '#b98a80', // the spine showing through
+    F: '#f3ece8', // fins, clear
+    G: '#b88f86', // fin rays
+    H: '#8f6a62', // mouth
+    I: '#141414', // eye
+  },
+  'fish/mainland-eel': {
+    A: '#3d3c22', // back
+    B: '#5a5832', // upper flank
+    C: '#7d7744', // flank
+    D: '#d8cc8a', // belly, the yellow eel
+    E: '#6b6638', // the long fin
+    F: '#4d4a2a', // the fin's edge
+    G: '#2f2e1a', // gill slit
+    H: '#141414', // eye
+    I: '#e9e6de', // eye glint
+  },
+  'fish/sewer-ratfish': {
+    A: '#4a3c2a', // back
+    B: '#5e4c34', // upper flank
+    C: '#76623f', // flank
+    D: '#a8966c', // belly
+    E: '#3a2f20', // mottling
+    F: '#8a6a5a', // rat ear
+    G: '#d99a9a', // rat ear, inside
+    H: '#93805a', // legs
+    I: '#2f261a', // mouth
+    J: '#d8ccb0', // whiskers
+    L: '#141414', // eye
+    M: '#e9e6de', // eye glint
+  },
+});
+
 /**
  * An event slide's picture (D142): the icon `event/<art>`, or the scroll.
  * @param {string | undefined} art
