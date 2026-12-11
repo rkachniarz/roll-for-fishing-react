@@ -610,7 +610,7 @@ the onions, the soup), so generated NPCs need a few concrete hooks like that too
 
 - **The first working version of the sim delivers a list of who is in the inn:** people who got there thanks to the
   sim. Its requirements are written once it works.
-- **Run once a day, for the whole day:** the daily run writes a schedule of arrivals and departures, so the game knows
+- **Run once a day, for the whole day, at sunrise (D241):** the daily run writes a schedule of arrivals and departures, so the game knows
   someone walks in at Night and leaves at Dawn; who is in the inn at any moment is read from it. Times use the game's
   time-of-day words (Night, Dawn, Morning, Noon, Afternoon, Sunset, Evening): always the standards the project
   already has.
@@ -654,7 +654,7 @@ stew is where it all ends up.
 - **The weather** drifts every half hour over a 19-cell map per season (`src/engine/weather.js`), with temperature,
   rain, wind and clouds; seasons are 28 days.
 - **Things that live on while the player is away:** the pools take a turn with each part of the day in `stepTime`
-  (`src/engine/passage.js`, `stepPools`). A world ledger would take its turn the same way, once a day.
+  (`src/engine/passage.js`, `stepPools`). A world ledger would take its turn the same way, once a day, at sunrise (D241).
 - **Schedules that store nothing:** a vendor's days and days away are drawn from the seed per day
   (`src/engine/schedule.js`). That covers the "simple, slightly random schedule" already.
 - **The player can change the weather:** the Shaman calls weather up (D114), so a player could in principle save a dry

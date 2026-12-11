@@ -121,6 +121,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - D227 Minigames start as prototypes in Claude Desktop, already in the game's shape
 - D229 The main questline begins with the innkeeper's watershield, which shows the still water _(refined by D231)_
 - D234 The fish race: fish-race, a held race in a view of its own
+- D241 Anything that happens once a day happens at sunrise
 
 ## The cast, the bite and the catch
 
@@ -402,6 +403,7 @@ The clock and the seasons, the weather hexflower, the wind, the water temperatur
 - D186 README.md's file map names every source file
 - D202 The owner's answers on REVIEW.md, first batch _(refined by D205 and D208)_
 - D211 The green sun and the blood moon come into the game
+- D241 Anything that happens once a day happens at sunrise
 
 ## The sky, the light and the waves on screen
 

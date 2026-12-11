@@ -270,7 +270,7 @@ uses which?) is still the owner's to say; the perk does nothing until then.
 the town's visitors, kingdoms and peoples that live beyond the town (Kolradia, Ferrstad, the Breadbasket, the
 Wildlands), simulated as the pools are, their doings reaching the town and the lake. Growing in `docs/ideas.md`.
 The owner's first deliverable (2026-12-10; `docs/ideas.md`, "The first deliverable: who is in the inn"): extend
-the person data (done: D240), then a dice mock against the NPC generator, then a daily schedule of who is in the inn. The setting
+the person data (done: D240), then a dice mock against the NPC generator, then a daily schedule of who is in the inn, rolled at sunrise for the day ahead (D241). The setting
 is a fantasy Kashubia (`docs/ideas/kashubian-lore.md`).
 - **Next, the owner's ask of 2026-12-11:** make the scholar and his event (`content/events/the-scholar.md`) wilder,
   more "MTG Green", to fit him belonging to the Wildlands (D240), once the person data is in use.

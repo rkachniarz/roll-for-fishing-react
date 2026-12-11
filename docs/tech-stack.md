@@ -81,7 +81,7 @@ bucket 2.6 kB. A spot's pool of fish is under 100 bytes: it keeps a few numbers 
 ## Where it holds
 
 - **The engine.** Plain functions that take the state and return the next one, no clock, seeded dice (D4, D7). A
-  world sim is more of the same: a ledger stepped once a day in `stepTime`, beside the pools. At today's half a
+  world sim is more of the same: a ledger stepped once a day in `stepTime`, at sunrise (D241), beside the pools. At today's half a
   millisecond a day, a hundred people stepped daily would still be small, though that is a guess until it is built.
 - **PixiJS.** The scene is 256×256, small for PixiJS, which is built for thousands of sprites. Town figures, chatter
   and a busier town are well inside what it does.

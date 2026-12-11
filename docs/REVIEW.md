@@ -40,6 +40,8 @@ Newest first.
   forts 12, the Wildlands 20; the farm rings 0, ½, ½ and 1. Right order and rough size?
 - **1 in 20 below Liked with their own group,** for the generator to roll (`docs/ideas.md`, "What a person holds"):
   Claude's guess, to tune once the inn list runs.
+- **Vendors' days still turn at midnight** (D241): only new once-a-day things start at sunrise; a vendor's
+  working day and days away follow the calendar as before. Leave them, or move them to sunrise too?
 - **The Wild Folk's khan as data:** a relationship to the group `wildlands` narrowed to the role "Wild Folk",
   Beloved `as: khan` (`content/people/onion-grandma.json`). The Wild Folk have no group of their own, only a role in
   the Wildlands. Right shape?
