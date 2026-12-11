@@ -3,5 +3,16 @@
   "id": "scholar",
   "placeholder": true,
   "people": "human",
-  "role": "Scholar"
+  "group": "wildlands",
+  "role": "Scholar",
+  "home": "wildlands",
+  "land": false,
+  "born": -37,
+  "yearsByLake": 0,
+  "status": "alive",
+  "named": true,
+  "traits": ["curious", "quiet", "dreamy"],
+  "mood": "worried",
+  "goals": { "visit": "quest", "life": "knowledge" },
+  "events": ["the-scholar"]
 }

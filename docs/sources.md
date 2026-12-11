@@ -636,6 +636,15 @@ not the full pages; nothing from ORBIS or a study of medieval ox carts turned up
   (sourcing unclear). Any slowdown for mud, snow or a good road will be Claude's or the owner's guess.
 - **Rest days:** nothing found; trains stopped for weather, river crossings and repairs.
 
+### Days of travel to the lake (D240, 2026-12-11)
+
+`content/rules/homes.json`: **Claude's guesses, with nothing measured behind them,** until the owner's larger map
+gives distances. The only figure used is the caravan's pace above (about 20 km a day), and the order follows the
+setting (`docs/ideas.md`, "The town and the lands around it"): the City north-east on the coast, 4 days; Ferrstad
+south of the lake, up a mountain road, 5; the Breadbasket to the west, 6; the forts at its far edge, 12; the
+Wildlands beyond them, 20. The rings of farms are "a day's walk or less" (`docs/ideas.md`, "The villagers"): ring 1
+by the lake counts as 0, the next two half a day, the outermost a day.
+
 ## The villagers (the world sim, not built yet)
 
 ### The farms around the town (2026-11-28)

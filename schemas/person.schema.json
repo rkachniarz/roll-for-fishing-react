@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "A named townsperson (D187, D188): rolled from their id, the same in every game; anything written here wins over the roll",
+  "title": "A named person (D187, D188, D240): rolled from their id, the same in every game; anything written here wins over the roll",
   "type": "object",
   "properties": {
     "$schema": { "type": "string" },
@@ -11,7 +11,61 @@
     "sex": { "description": "The list their first name comes from: m or f. Rolled if left out.", "enum": ["m", "f"] },
     "name": { "description": "Their first name. Rolled from their people's list if left out.", "$ref": "common.schema.json#/definitions/text" },
     "surname": { "description": "Their surname, shown when they have no role. Rolled if left out.", "$ref": "common.schema.json#/definitions/text" },
-    "role": { "description": "What they are, shown as `Name the Role` (D188): Alchemist, Innkeeper.", "$ref": "common.schema.json#/definitions/text" },
+    "group": {
+      "description": "Who they belong to, and so whose standing with the player they start from (D240): villagers (the lake farms), townsfolk (the Old Crossroads), dwarves (Ferrstad), the kingdom (soldiers, officers, penal recruits, couriers, tax collectors, nobles), the city (its traders and merchants), settlers, the wildlands (orcs, goblins, Wild Folk, adventurers, scholars).",
+      "enum": ["villagers", "townsfolk", "dwarves", "kingdom", "city", "settlers", "wildlands"]
+    },
+    "role": { "description": "Their job, the subgroup under their group, shown as `Name the Role` (D188, D240): Alchemist, Innkeeper. Left out, they are a visitor, shown as `Name Surname`.", "$ref": "common.schema.json#/definitions/text" },
+    "home": { "description": "Where they come from: a place in content/rules/homes.json, which gives its days of travel to the lake, and so how stale their news is (D240).", "$ref": "common.schema.json#/definitions/id" },
+    "ring": { "description": "For a home in `farms` only, and needed there: which ring of farms round the lake, 1 (nearest) to 4. What the ring grows is in docs/ideas.md, \"The villagers\"; the farm itself waits for farms to exist.", "type": "integer", "minimum": 1, "maximum": 4 },
+    "land": { "description": "Whether they own land (D240): land is what the king taxes, so it decides who pays and how they feel about the City.", "type": "boolean" },
+    "born": { "description": "The year they were born, on the game's calendar, whose first year is 1: someone 40 years old when a game starts was born in year -39. Their age is worked out from the calendar (D240).", "type": "integer" },
+    "yearsByLake": { "description": "How many years they have lived by the lake when a game starts: the well mellows anyone after about two (docs/ideas.md, \"The well\"). 0 for someone who lives elsewhere.", "type": "integer", "minimum": 0 },
+    "status": { "description": "Alive unless said otherwise (D240). Missing can later turn into any of the others; a hurt dwarf or ram shrinks the caravan.", "enum": ["alive", "hurt", "missing", "moved-away", "dead"] },
+    "named": { "description": "A hand-made person, never rerolled (D240). Everyone in content/people/ is; a person the sim rolls is not, until the player gets to know them and they are promoted.", "type": "boolean" },
+    "traits": {
+      "description": "Their personality: 2 or 3 traits, each one side of a pair in content/rules/personality.json, never both sides of one (D240).",
+      "type": "array",
+      "items": { "$ref": "common.schema.json#/definitions/id" },
+      "uniqueItems": true,
+      "minItems": 2,
+      "maxItems": 3
+    },
+    "mood": { "description": "Their mood when they come, one of the moods in content/rules/personality.json; it changes during a visit.", "$ref": "common.schema.json#/definitions/id" },
+    "goals": {
+      "description": "What they are after (D240), from the lists in content/rules/personality.json.",
+      "type": "object",
+      "properties": {
+        "visit": { "description": "What they want at the inn right now: what the game does with them. It can change in play.", "$ref": "common.schema.json#/definitions/id" },
+        "life": { "description": "The general aim that colours how they behave.", "$ref": "common.schema.json#/definitions/id" }
+      },
+      "required": ["visit", "life"],
+      "additionalProperties": false
+    },
+    "relationships": {
+      "description": "Who they are tied to (D240): a person or a whole group, each with a standing from content/rules/standings.json, the ladder the player's standing uses too; a person may also be kin. A person stands with their own group as an ordinary member (`member` there, Liked) unless a tie here says otherwise: write only the odd ones (the City wary of a City trader), each a story seed.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "person": { "description": "The other person, in content/people/. Either this or `group`.", "$ref": "common.schema.json#/definitions/id" },
+          "group": { "description": "A whole group, as in `group` above: how its people take to this one. Either this or `person`.", "enum": ["villagers", "townsfolk", "dwarves", "kingdom", "city", "settlers", "wildlands"] },
+          "role": { "description": "With `group` only: just those of the group with this role (as `role` above): Wild Folk.", "type": "string", "minLength": 1 },
+          "standing": { "description": "How this person stands with the other or the group: a step in content/rules/standings.json.", "$ref": "common.schema.json#/definitions/id" },
+          "relation": { "description": "For a person only: what kin the other is to this one, beside the standing (a brother can be hated), so the game can build a family tree.", "enum": ["spouse", "parent", "child", "sibling", "grandparent", "grandchild", "aunt-or-uncle", "niece-or-nephew", "cousin", "in-law"] },
+          "as": { "description": "What this person is to the other or to the group, beyond the standing: the Wild Folk's khan.", "$ref": "common.schema.json#/definitions/id" }
+        },
+        "required": ["standing"],
+        "additionalProperties": false
+      }
+    },
+    "events": {
+      "description": "Their own events, if they have any (D240): events in content/events/ that show their face.",
+      "type": "array",
+      "items": { "$ref": "common.schema.json#/definitions/id" },
+      "uniqueItems": true,
+      "minItems": 1
+    },
     "look": {
       "description": "Parts of their look written out, each winning over the roll (D187): head, skin, ears, eyes, eyeColour, brows, nose, mouth, beard, tusks, hair, hairColour, hat, clothes. The options per people are PARTS in src/engine/looks.js; `npm run content` checks them.",
       "type": "object",
@@ -19,6 +73,6 @@
       "additionalProperties": { "type": "string" }
     }
   },
-  "required": ["id", "people"],
+  "required": ["id", "people", "group", "home"],
   "additionalProperties": false
 }

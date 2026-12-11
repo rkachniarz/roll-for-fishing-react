@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schemas/personality.schema.json",
+  "id": "personality",
+  "placeholder": true,
+  "pairs": [
+    ["talkative", "quiet"],
+    ["bold", "shy"],
+    ["cheerful", "gloomy"],
+    ["warm", "cold"],
+    ["polite", "rude"],
+    ["gentle", "harsh"],
+    ["tidy", "messy"],
+    ["hardworking", "lazy"],
+    ["careful", "careless"],
+    ["thrifty", "wasteful"],
+    ["calm", "fretful"],
+    ["grateful", "envious"],
+    ["easygoing", "hot-tempered"],
+    ["curious", "dull"],
+    ["dreamy", "practical"],
+    ["wise", "foolish"],
+    ["generous", "greedy"],
+    ["honest", "sly"],
+    ["brave", "cowardly"],
+    ["trusting", "suspicious"],
+    ["humble", "proud"]
+  ],
+  "moods": ["content", "glad", "mellow", "tired", "bored", "worried", "sad", "angry", "impatient", "drunk"],
+  "visitGoals": ["trade", "quest", "news", "work", "eat", "drink", "rest", "company", "leave"],
+  "lifeGoals": ["wealth", "comfort", "family", "knowledge", "mastery", "fame", "adventure", "peace", "faith", "revenge"]
+}

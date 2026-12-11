@@ -3,5 +3,15 @@
   "id": "scrap-dealer",
   "placeholder": true,
   "people": "dwarf",
-  "role": "Tinker"
+  "group": "townsfolk",
+  "role": "Tinker",
+  "home": "town",
+  "land": false,
+  "born": -89,
+  "yearsByLake": 15,
+  "status": "alive",
+  "named": true,
+  "traits": ["hardworking", "sly", "curious"],
+  "mood": "content",
+  "goals": { "visit": "trade", "life": "mastery" }
 }

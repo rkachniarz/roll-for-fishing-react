@@ -4,5 +4,17 @@
   "placeholder": true,
   "people": "human",
   "sex": "f",
-  "role": "Ragpicker"
+  "group": "villagers",
+  "role": "Ragpicker",
+  "home": "farms",
+  "ring": 1,
+  "land": false,
+  "born": -54,
+  "yearsByLake": 55,
+  "status": "alive",
+  "named": true,
+  "traits": ["talkative", "rude", "generous"],
+  "mood": "glad",
+  "goals": { "visit": "trade", "life": "knowledge" },
+  "events": ["junk-collector"]
 }

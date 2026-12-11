@@ -3,5 +3,16 @@
   "id": "alchemist",
   "placeholder": true,
   "people": "orc",
-  "role": "Alchemist"
+  "group": "townsfolk",
+  "role": "Alchemist",
+  "home": "town",
+  "land": false,
+  "born": -51,
+  "yearsByLake": 6,
+  "status": "alive",
+  "named": true,
+  "traits": ["curious", "suspicious", "thrifty"],
+  "mood": "content",
+  "goals": { "visit": "trade", "life": "knowledge" },
+  "events": ["alchemist"]
 }

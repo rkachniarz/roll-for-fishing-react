@@ -65,8 +65,8 @@ export const AREAS = [
   },
   {
     name: 'People: faces and names',
-    about: "How people look and what they are called: the parts and colours of a face, portraits drawn from them, the peoples' names, the named townsfolk, strangers, the player's look.",
-    files: ['src/engine/looks.js', 'src/engine/people.js', 'src/scene/faces.js', 'tools/face-template.mjs', 'tools/names.mjs', 'content/names/', 'content/people/', 'schemas/name-list.schema.json', 'schemas/person.schema.json'],
+    about: "How people look and what they are called: the parts and colours of a face, portraits drawn from them, the peoples' names, the named people and what they hold (group, home, traits, goals: D240), strangers, the player's look.",
+    files: ['src/engine/looks.js', 'src/engine/people.js', 'src/scene/faces.js', 'tools/face-template.mjs', 'tools/names.mjs', 'content/names/', 'content/people/', 'content/rules/homes.json', 'content/rules/personality.json', 'content/rules/standings.json', 'schemas/name-list.schema.json', 'schemas/person.schema.json', 'schemas/homes.schema.json', 'schemas/personality.schema.json', 'schemas/standings.schema.json'],
   },
   {
     name: 'The page: layout, UI and text',

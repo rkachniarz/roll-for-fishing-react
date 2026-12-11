@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "The words a person's inside is written in (D240): traits, moods and goals, shared by every person in the game",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "const": "personality" },
+    "placeholder": { "$ref": "common.schema.json#/definitions/placeholder" },
+    "pairs": {
+      "description": "The traits, as opposite pairs (docs/ideas.md, \"What a person holds\"): a person holds 2 or 3, each one side of a pair, never both sides of one. Inherited, flipped to the other side only by a big event, and they set who gets on with whom. From Saucier's 40 adjectives in plain village words, plus honesty, greed and courage (docs/sources.md, \"NPC personality\").",
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": { "$ref": "common.schema.json#/definitions/id" },
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "minItems": 1
+    },
+    "moods": {
+      "description": "A person's mood, one word that changes during a visit.",
+      "type": "array",
+      "items": { "$ref": "common.schema.json#/definitions/id" },
+      "uniqueItems": true,
+      "minItems": 1
+    },
+    "visitGoals": {
+      "description": "What someone wants at the inn right now, so the game knows what to do with them (offer a quest, trade…). It starts from their role and group and can change in play: answered wrong, it may become `leave`.",
+      "type": "array",
+      "items": { "$ref": "common.schema.json#/definitions/id" },
+      "uniqueItems": true,
+      "minItems": 1
+    },
+    "lifeGoals": {
+      "description": "A general aim that colours how someone behaves, from their personality: a greedy one after `wealth` haggles hard.",
+      "type": "array",
+      "items": { "$ref": "common.schema.json#/definitions/id" },
+      "uniqueItems": true,
+      "minItems": 1
+    }
+  },
+  "required": ["id", "pairs", "moods", "visitGoals", "lifeGoals"],
+  "additionalProperties": false
+}

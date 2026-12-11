@@ -4,5 +4,16 @@
   "placeholder": true,
   "people": "human",
   "sex": "m",
-  "role": "Drunk"
+  "group": "townsfolk",
+  "role": "Drunk",
+  "home": "town",
+  "land": false,
+  "born": -46,
+  "yearsByLake": 30,
+  "status": "alive",
+  "named": true,
+  "traits": ["talkative", "careless", "cowardly"],
+  "mood": "drunk",
+  "goals": { "visit": "drink", "life": "peace" },
+  "events": ["the-drunk"]
 }

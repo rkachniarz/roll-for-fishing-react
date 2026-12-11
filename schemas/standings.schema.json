@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "How well someone stands with a person or a group (D240): one ladder for the player and every person, after WoW's reputations, cut to five",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "const": "standings" },
+    "standings": {
+      "description": "The steps, worst first (the owner, 2026-12-11): the player's standing with a group, and a person's with another person or a group (a relationship's `standing`).",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "$ref": "common.schema.json#/definitions/id" },
+          "name": { "description": "As shown.", "$ref": "common.schema.json#/definitions/text" }
+        },
+        "required": ["id", "name"],
+        "additionalProperties": false
+      },
+      "minItems": 2
+    },
+    "member": {
+      "description": "An ordinary member's standing with their own group, the one implied when no relationship says otherwise. Below it is a story seed.",
+      "$ref": "common.schema.json#/definitions/id"
+    },
+    "player": {
+      "description": "The player's standing with every group and every person when a game starts (the owner, 2026-12-11: neutral with everyone, for now).",
+      "$ref": "common.schema.json#/definitions/id"
+    }
+  },
+  "required": ["id", "standings", "member", "player"],
+  "additionalProperties": false
+}

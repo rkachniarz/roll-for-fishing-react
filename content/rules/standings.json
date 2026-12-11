@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/standings.schema.json",
+  "id": "standings",
+  "standings": [
+    { "id": "hated", "name": "Hated" },
+    { "id": "wary", "name": "Wary" },
+    { "id": "neutral", "name": "Neutral" },
+    { "id": "liked", "name": "Liked" },
+    { "id": "beloved", "name": "Beloved" }
+  ],
+  "member": "liked",
+  "player": "neutral"
+}

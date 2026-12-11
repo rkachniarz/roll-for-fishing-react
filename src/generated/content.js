@@ -16217,53 +16217,229 @@ export const content = {
       "id": "alchemist",
       "placeholder": true,
       "people": "orc",
-      "role": "person.alchemist.role"
+      "group": "townsfolk",
+      "role": "person.alchemist.role",
+      "home": "town",
+      "land": false,
+      "born": -51,
+      "yearsByLake": 6,
+      "status": "alive",
+      "named": true,
+      "traits": [
+        "curious",
+        "suspicious",
+        "thrifty"
+      ],
+      "mood": "content",
+      "goals": {
+        "visit": "trade",
+        "life": "knowledge"
+      },
+      "events": [
+        "alchemist"
+      ]
     },
     "drunk": {
       "id": "drunk",
       "placeholder": true,
       "people": "human",
       "sex": "m",
-      "role": "person.drunk.role"
+      "group": "townsfolk",
+      "role": "person.drunk.role",
+      "home": "town",
+      "land": false,
+      "born": -46,
+      "yearsByLake": 30,
+      "status": "alive",
+      "named": true,
+      "traits": [
+        "talkative",
+        "careless",
+        "cowardly"
+      ],
+      "mood": "drunk",
+      "goals": {
+        "visit": "drink",
+        "life": "peace"
+      },
+      "events": [
+        "the-drunk"
+      ]
     },
     "gourmet": {
       "id": "gourmet",
       "placeholder": true,
       "people": "dwarf",
       "sex": "m",
-      "role": "person.gourmet.role"
+      "group": "dwarves",
+      "role": "person.gourmet.role",
+      "home": "ferrstad",
+      "land": false,
+      "born": -139,
+      "yearsByLake": 0,
+      "status": "alive",
+      "named": true,
+      "traits": [
+        "curious",
+        "cheerful",
+        "proud"
+      ],
+      "mood": "impatient",
+      "goals": {
+        "visit": "quest",
+        "life": "comfort"
+      },
+      "events": [
+        "dwarf-gourmet"
+      ]
     },
     "innkeeper": {
       "id": "innkeeper",
       "placeholder": true,
       "people": "human",
-      "role": "person.innkeeper.role"
+      "group": "townsfolk",
+      "role": "person.innkeeper.role",
+      "home": "town",
+      "land": true,
+      "born": -44,
+      "yearsByLake": 20,
+      "status": "alive",
+      "named": true,
+      "traits": [
+        "warm",
+        "hardworking",
+        "thrifty"
+      ],
+      "mood": "content",
+      "goals": {
+        "visit": "trade",
+        "life": "wealth"
+      },
+      "events": [
+        "innkeeper-first",
+        "innkeeper-herb",
+        "the-inn"
+      ]
     },
     "junk-collector": {
       "id": "junk-collector",
       "placeholder": true,
       "people": "human",
       "sex": "f",
-      "role": "person.junk-collector.role"
+      "group": "villagers",
+      "role": "person.junk-collector.role",
+      "home": "farms",
+      "ring": 1,
+      "land": false,
+      "born": -54,
+      "yearsByLake": 55,
+      "status": "alive",
+      "named": true,
+      "traits": [
+        "talkative",
+        "rude",
+        "generous"
+      ],
+      "mood": "glad",
+      "goals": {
+        "visit": "trade",
+        "life": "knowledge"
+      },
+      "events": [
+        "junk-collector"
+      ]
     },
     "onion-grandma": {
       "id": "onion-grandma",
       "placeholder": true,
       "people": "human",
       "sex": "f",
-      "role": "person.onion-grandma.role"
+      "group": "villagers",
+      "role": "person.onion-grandma.role",
+      "home": "farms",
+      "ring": 1,
+      "land": false,
+      "born": -129,
+      "yearsByLake": 130,
+      "status": "alive",
+      "named": true,
+      "traits": [
+        "warm",
+        "calm",
+        "generous"
+      ],
+      "mood": "mellow",
+      "goals": {
+        "visit": "company",
+        "life": "family"
+      },
+      "relationships": [
+        {
+          "group": "wildlands",
+          "role": "Wild Folk",
+          "standing": "beloved",
+          "as": "khan"
+        }
+      ],
+      "events": [
+        "onion-grandma",
+        "grandma-madman"
+      ],
+      "look": {
+        "hair": "bun",
+        "hairColour": "white",
+        "brows": "raised",
+        "mouth": "smile"
+      }
     },
     "scholar": {
       "id": "scholar",
       "placeholder": true,
       "people": "human",
-      "role": "person.scholar.role"
+      "group": "wildlands",
+      "role": "person.scholar.role",
+      "home": "wildlands",
+      "land": false,
+      "born": -37,
+      "yearsByLake": 0,
+      "status": "alive",
+      "named": true,
+      "traits": [
+        "curious",
+        "quiet",
+        "dreamy"
+      ],
+      "mood": "worried",
+      "goals": {
+        "visit": "quest",
+        "life": "knowledge"
+      },
+      "events": [
+        "the-scholar"
+      ]
     },
     "scrap-dealer": {
       "id": "scrap-dealer",
       "placeholder": true,
       "people": "dwarf",
-      "role": "person.scrap-dealer.role"
+      "group": "townsfolk",
+      "role": "person.scrap-dealer.role",
+      "home": "town",
+      "land": false,
+      "born": -89,
+      "yearsByLake": 15,
+      "status": "alive",
+      "named": true,
+      "traits": [
+        "hardworking",
+        "sly",
+        "curious"
+      ],
+      "mood": "content",
+      "goals": {
+        "visit": "trade",
+        "life": "mastery"
+      }
     }
   },
   "chatter": {
@@ -17255,6 +17431,37 @@ export const content = {
         }
       ]
     },
+    "homes": {
+      "id": "homes",
+      "placeholder": true,
+      "places": {
+        "town": {
+          "days": 0
+        },
+        "farms": {},
+        "city": {
+          "days": 4
+        },
+        "ferrstad": {
+          "days": 5
+        },
+        "breadbasket": {
+          "days": 6
+        },
+        "forts": {
+          "days": 12
+        },
+        "wildlands": {
+          "days": 20
+        }
+      },
+      "rings": [
+        0,
+        0.5,
+        0.5,
+        1
+      ]
+    },
     "levels": {
       "id": "levels",
       "xp": [
@@ -17406,6 +17613,131 @@ export const content = {
         "disadvantage": false,
         "effects": []
       }
+    },
+    "personality": {
+      "id": "personality",
+      "placeholder": true,
+      "pairs": [
+        [
+          "talkative",
+          "quiet"
+        ],
+        [
+          "bold",
+          "shy"
+        ],
+        [
+          "cheerful",
+          "gloomy"
+        ],
+        [
+          "warm",
+          "cold"
+        ],
+        [
+          "polite",
+          "rude"
+        ],
+        [
+          "gentle",
+          "harsh"
+        ],
+        [
+          "tidy",
+          "messy"
+        ],
+        [
+          "hardworking",
+          "lazy"
+        ],
+        [
+          "careful",
+          "careless"
+        ],
+        [
+          "thrifty",
+          "wasteful"
+        ],
+        [
+          "calm",
+          "fretful"
+        ],
+        [
+          "grateful",
+          "envious"
+        ],
+        [
+          "easygoing",
+          "hot-tempered"
+        ],
+        [
+          "curious",
+          "dull"
+        ],
+        [
+          "dreamy",
+          "practical"
+        ],
+        [
+          "wise",
+          "foolish"
+        ],
+        [
+          "generous",
+          "greedy"
+        ],
+        [
+          "honest",
+          "sly"
+        ],
+        [
+          "brave",
+          "cowardly"
+        ],
+        [
+          "trusting",
+          "suspicious"
+        ],
+        [
+          "humble",
+          "proud"
+        ]
+      ],
+      "moods": [
+        "content",
+        "glad",
+        "mellow",
+        "tired",
+        "bored",
+        "worried",
+        "sad",
+        "angry",
+        "impatient",
+        "drunk"
+      ],
+      "visitGoals": [
+        "trade",
+        "quest",
+        "news",
+        "work",
+        "eat",
+        "drink",
+        "rest",
+        "company",
+        "leave"
+      ],
+      "lifeGoals": [
+        "wealth",
+        "comfort",
+        "family",
+        "knowledge",
+        "mastery",
+        "fame",
+        "adventure",
+        "peace",
+        "faith",
+        "revenge"
+      ]
     },
     "plants": {
       "id": "plants",
@@ -17991,6 +18323,33 @@ export const content = {
       "minWater": 1,
       "trendLag": 336,
       "gather": 3
+    },
+    "standings": {
+      "id": "standings",
+      "standings": [
+        {
+          "id": "hated",
+          "name": "rules.standings.standings.hated.name"
+        },
+        {
+          "id": "wary",
+          "name": "rules.standings.standings.wary.name"
+        },
+        {
+          "id": "neutral",
+          "name": "rules.standings.standings.neutral.name"
+        },
+        {
+          "id": "liked",
+          "name": "rules.standings.standings.liked.name"
+        },
+        {
+          "id": "beloved",
+          "name": "rules.standings.standings.beloved.name"
+        }
+      ],
+      "member": "liked",
+      "player": "neutral"
     },
     "stew": {
       "id": "stew",
@@ -26127,6 +26486,11 @@ export const strings = {
     "rules.size-bands.bands.large.name": "Large",
     "rules.size-bands.bands.gigantic.name": "Gigantic",
     "rules.size-bands.bands.humongous.name": "Humongous",
+    "rules.standings.standings.hated.name": "Hated",
+    "rules.standings.standings.wary.name": "Wary",
+    "rules.standings.standings.neutral.name": "Neutral",
+    "rules.standings.standings.liked.name": "Liked",
+    "rules.standings.standings.beloved.name": "Beloved",
     "rules.stew.name": "Perpetual stew",
     "rules.weather-scales.temperature.0.word": "Extremely cold",
     "rules.weather-scales.temperature.1.word": "Cold",

@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/homes.schema.json",
+  "id": "homes",
+  "placeholder": true,
+  "places": {
+    "town": { "days": 0 },
+    "farms": {},
+    "city": { "days": 4 },
+    "ferrstad": { "days": 5 },
+    "breadbasket": { "days": 6 },
+    "forts": { "days": 12 },
+    "wildlands": { "days": 20 }
+  },
+  "rings": [0, 0.5, 0.5, 1]
+}

@@ -4,5 +4,16 @@
   "placeholder": true,
   "people": "dwarf",
   "sex": "m",
-  "role": "Gourmet"
+  "group": "dwarves",
+  "role": "Gourmet",
+  "home": "ferrstad",
+  "land": false,
+  "born": -139,
+  "yearsByLake": 0,
+  "status": "alive",
+  "named": true,
+  "traits": ["curious", "cheerful", "proud"],
+  "mood": "impatient",
+  "goals": { "visit": "quest", "life": "comfort" },
+  "events": ["dwarf-gourmet"]
 }

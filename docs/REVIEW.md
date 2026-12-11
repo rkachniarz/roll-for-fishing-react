@@ -27,6 +27,50 @@ Items with no note are left alone.
 
 Newest first.
 
+## What a person holds: Claude's picks (D240)
+
+- **The 21 trait pairs** (`content/rules/personality.json`): Saucier's 40 in plain words, plus generous/greedy,
+  honest/sly, brave/cowardly, trusting/suspicious and humble/proud. Too many, too few, or a pair you'd rather word
+  differently?
+- **The 10 moods, 9 visit goals and 10 life goals** (same file): moods content, glad, mellow (the well), tired,
+  bored, worried, sad, angry, impatient, drunk; visit goals trade, quest, news, work, eat, drink, rest, company,
+  leave; life goals wealth, comfort, family, knowledge, mastery, fame, adventure, peace, faith, revenge. Anything
+  missing?
+- **The days of travel to the lake** (`content/rules/homes.json`): the City 4, Ferrstad 5, the Breadbasket 6, the
+  forts 12, the Wildlands 20; the farm rings 0, ½, ½ and 1. Right order and rough size?
+- **1 in 20 below Liked with their own group,** for the generator to roll (`docs/ideas.md`, "What a person holds"):
+  Claude's guess, to tune once the inn list runs.
+- **The Wild Folk's khan as data:** a relationship to the group `wildlands` narrowed to the role "Wild Folk",
+  Beloved `as: khan` (`content/people/onion-grandma.json`). The Wild Folk have no group of their own, only a role in
+  the Wildlands. Right shape?
+- **Where the eight belong:**
+  - **The Onion Grandma** is a villager from ring 1 (the vegetable farms by the lake), with no land, not a
+    townswoman: you listed her among the farm families, and ring 1 is close enough to the well for a lifetime of its
+    water.
+  - **The ragpicker** is a villager from ring 1 too, with no land: she comes along the shore and is never in town.
+  - **The scholar** belongs to the Wildlands and comes from there, as the group list puts scholars; the City was
+    the other choice.
+  - **The Tinker (scrap dealer)** is a dwarf, but counted as townsfolk, since she lives in town (her sex is rolled: female); the gourmet is
+    counted with the dwarves, from Ferrstad.
+  - **Land:** only the innkeeper owns any (the inn's plot). The Alchemist owns none, as they tell the tax collector.
+- **Ages and years by the lake** (game start): the Grandma 130 (much older than anyone believes, as you asked;
+  the number is Claude's), all of it by the lake; the ragpicker 55, all her
+  life; the Tinker 90 (a dwarf), 15 by the lake; the gourmet 140 (a dwarf), never lived here; the Alchemist 52, 6
+  here; the drunk 47, 30 here; the innkeeper 45, 20 here; the scholar 38, never lived here.
+- **Traits, moods and goals of the eight:**
+  - The Grandma: warm, calm, generous; mellow; wants company, lives for family (everyone as her family: settled).
+  - The innkeeper: warm, hardworking, thrifty; content; trade, wealth.
+  - The Alchemist: curious, suspicious, thrifty; content; trade, knowledge.
+  - The drunk: talkative, careless, cowardly (he helped roll the cheat into the swamp); drunk; drink, peace.
+  - The gourmet: curious, cheerful, proud; impatient; quest (his list of fish), comfort.
+  - The ragpicker: talkative, rude ("only a fool…"), generous (better things for rubbish); glad; trade, knowledge
+    (her lake tales).
+  - The scholar: curious, quiet, dreamy; worried; quest (the lorebook), knowledge.
+  - The Tinker: hardworking, sly, curious; content; trade, mastery.
+- **No relationships yet:** nothing written ties any of the eight to another, so none was made up. Should any be
+  family or friends (the innkeeper and the drunk, say)? The Grandma has none, as settled: her relatives are all
+  dead.
+
 ## The world sim's people: to check in text (2026-12-10)
 
 - **The Kashubian lore** (`docs/ideas/kashubian-lore.md`): the spellings, and which creatures are folk belief rather

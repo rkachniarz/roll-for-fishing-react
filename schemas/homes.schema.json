@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Where people come from, and how far it is to the lake (D240): a person's `home` names one of these",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "const": "homes" },
+    "placeholder": { "$ref": "common.schema.json#/definitions/placeholder" },
+    "places": {
+      "description": "Each home place, by id, with its days of travel to the lake (docs/ideas.md, \"What a person holds\"): news someone from there carries is that many days stale. `farms` is the villagers' rings round the lake, its days per ring in `rings`; `town` is the Old Crossroads itself.",
+      "type": "object",
+      "propertyNames": { "$ref": "common.schema.json#/definitions/id" },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "days": { "description": "Days of travel to the lake, in half days at the finest. Left out for `farms`, whose days are per ring.", "type": "number", "minimum": 0, "multipleOf": 0.5 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "rings": {
+      "description": "Days of travel to the lake from each ring of farms, nearest first (ring 1 to 4, docs/ideas.md, \"The villagers\"): everyone in them lives a day's walk from the inn or less.",
+      "type": "array",
+      "items": { "type": "number", "minimum": 0, "maximum": 1, "multipleOf": 0.5 },
+      "minItems": 4,
+      "maxItems": 4
+    }
+  },
+  "required": ["id", "places", "rings"],
+  "additionalProperties": false
+}

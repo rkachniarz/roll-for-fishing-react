@@ -94,6 +94,7 @@ const TEXT = {
     ['styles', '@', 'name'],
     ['styles', '@', 'journal'],
     ['styles', '@', 'manoeuvre'],
+    ['standings', '@', 'name'],
     ['name'],
   ],
 };
@@ -472,6 +473,7 @@ export async function buildContent(root = ROOT) {
     for (const [part, id] of Object.entries(person.look ?? {})) {
       if (!fits(part, person.people, /** @type {string} */ (id))) errors.push(`${where}: a ${person.people} has no ${part} "${id}" (PARTS in src/engine/looks.js)`);
     }
+    checkPerson(person, where, all, errors);
   }
 
   checkPerks(all, errors, warnings);
@@ -600,6 +602,58 @@ export function placeholdersMarkdown(/** @type {{ rows: { kind: string, id: stri
     out.push('');
   }
   return `${out.join('\n')}\n`;
+}
+
+/**
+ * A person's data (D240), against the words it is written in: a home with its
+ * days in rules/homes.json (and a ring for the farms), traits from
+ * rules/personality.json's pairs with never both sides of one, a mood and goals
+ * from its lists, relationships to people who exist or to a group, at a standing
+ * from rules/standings.json, and events that show
+ * this person's face.
+ * @param {Record<string, any>} person
+ * @param {string} where
+ * @param {Record<string, Record<string, any>>} all
+ * @param {string[]} errors
+ */
+function checkPerson(person, where, all, errors) {
+  const homes = all.rules.homes;
+  const words = all.rules.personality;
+  if (!homes) errors.push('content/rules/homes.json: missing');
+  else if (person.home && !homes.places[person.home]) errors.push(`${where}: no home "${person.home}" in content/rules/homes.json`);
+  if (person.home === 'farms' && person.ring === undefined) errors.push(`${where}: a home in the farms needs its ring (1-4)`);
+  if (person.home !== 'farms' && person.ring !== undefined) errors.push(`${where}: a ring is for a home in the farms only`);
+  if (!words) errors.push('content/rules/personality.json: missing');
+  else {
+    /** @type {Map<string, number>} */
+    const pairOf = new Map();
+    words.pairs.forEach((/** @type {string[]} */ pair, /** @type {number} */ i) => pair.forEach((trait) => pairOf.set(trait, i)));
+    const seen = new Set();
+    for (const trait of person.traits ?? []) {
+      if (!pairOf.has(trait)) errors.push(`${where}: no trait "${trait}" in content/rules/personality.json`);
+      else if (seen.has(pairOf.get(trait))) errors.push(`${where}: "${trait}" and its opposite on one person`);
+      seen.add(pairOf.get(trait));
+    }
+    if (person.mood && !words.moods.includes(person.mood)) errors.push(`${where}: no mood "${person.mood}" in content/rules/personality.json`);
+    if (person.goals && !words.visitGoals.includes(person.goals.visit)) errors.push(`${where}: no visit goal "${person.goals.visit}" in content/rules/personality.json`);
+    if (person.goals && !words.lifeGoals.includes(person.goals.life)) errors.push(`${where}: no life goal "${person.goals.life}" in content/rules/personality.json`);
+  }
+  const standings = all.rules.standings && new Set(all.rules.standings.standings.map((/** @type {{ id: string }} */ s) => s.id));
+  if (!standings) errors.push('content/rules/standings.json: missing');
+  else for (const key of ['member', 'player']) if (!standings.has(all.rules.standings[key])) errors.push(`content/rules/standings.json: ${key} "${all.rules.standings[key]}" is no standing`);
+  for (const r of person.relationships ?? []) {
+    const who = r.person ?? r.group;
+    if ((r.person === undefined) === (r.group === undefined)) errors.push(`${where}: a relationship names a person or a group, one of the two`);
+    if (r.person !== undefined && !all.people[r.person]) errors.push(`${where}: a relationship with "${r.person}", who isn't in content/people/`);
+    if (r.person === person.id) errors.push(`${where}: a relationship with themselves`);
+    if (r.group !== undefined && r.relation !== undefined) errors.push(`${where}: "${who}": a whole group can't be kin`);
+    if (standings && !standings.has(r.standing)) errors.push(`${where}: "${who}": no standing "${r.standing}" in content/rules/standings.json`);
+    if (r.role !== undefined && r.group === undefined) errors.push(`${where}: "${who}": a role narrows a group, not a person`);
+  }
+  for (const id of person.events ?? []) {
+    if (!all.events[id]) errors.push(`${where}: no event "${id}"`);
+    else if (all.events[id].face !== person.id) errors.push(`${where}: event "${id}" doesn't show their face (face: ${person.id})`);
+  }
 }
 
 /**

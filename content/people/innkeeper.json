@@ -3,5 +3,16 @@
   "id": "innkeeper",
   "placeholder": true,
   "people": "human",
-  "role": "Innkeeper"
+  "group": "townsfolk",
+  "role": "Innkeeper",
+  "home": "town",
+  "land": true,
+  "born": -44,
+  "yearsByLake": 20,
+  "status": "alive",
+  "named": true,
+  "traits": ["warm", "hardworking", "thrifty"],
+  "mood": "content",
+  "goals": { "visit": "trade", "life": "wealth" },
+  "events": ["innkeeper-first", "innkeeper-herb", "the-inn"]
 }

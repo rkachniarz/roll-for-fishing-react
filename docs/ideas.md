@@ -414,7 +414,8 @@ jigsaw": work out how all the pieces connect (beer, the well, the dwarves, the s
 
 The owner: extend the NPC with every kind of data the world-sim notes mention. Today a person
 (`schemas/person.schema.json`) has only id, people (human, dwarf, orc), sex, name, surname, role and look. Each field
-below has a shape; nothing is a requirement until the sim is built.
+below has a shape; nothing is a requirement until the sim is built. **Built as data** (D240):
+`schemas/person.schema.json`, `content/rules/homes.json` and `content/rules/personality.json`.
 
 **Where they belong** (answered, 2026-12-11):
 1. **Group and role:** the group is what the player has standing with: Villagers (the lake farms), Townsfolk,
@@ -451,9 +452,17 @@ Family is covered by relationships.
 - **Mood:** one word (content, tired, angry, drunk…), changing during the visit.
 - **Needs:** no field. Physical needs overlap the visit goal too much, and what they want from the player lives in the
   events tied to them (maybe revisited later).
-- **Relationships:** three tiers: family, friend, enemy. Family links name the exact relation (spouse, parent, child,
+- **Relationships:** three tiers: family, friend, enemy. **Since replaced** (2026-12-11, D240): a standing on the
+  five-step ladder below, with kin beside it. Family links name the exact relation (spouse, parent, child,
   sibling…), so the game can build a whole family tree.
+  - **To their own group** (2026-12-11): everyone belongs to theirs as an ordinary member unless a tie says
+    otherwise, so only the odd ones are written: a City person the City dislikes is a story seed by itself. The
+    generator rolls one below Liked with their own group about 1 in 20 (Claude's guess, to tune once the inn list runs).
 - **Years by the lake:** a plain number (the well, below).
+
+**Standings** (the owner, 2026-12-11): one ladder for the player and every person, after WoW's reputations but
+five steps with our own names: Hated, Wary, Neutral, Liked, Beloved (`content/rules/standings.json`). An ordinary
+member stands Liked with their own group; the player starts Neutral with everyone, for now.
 
 **Them and the player** (agreed):
 - **Standing:** inherited from their group's standing with the player (the dwarves, the City…), then nudged by their
@@ -472,7 +481,9 @@ Family is covered by relationships.
 - **News:** a few items from the sim (frontier unrest…), each carrying how far away it happened from that person. The
   distance sets how much they fumble the details: a soldier back from the forts tells frontier news fairly right; a
   City merchant passing it on third-hand muddles it.
-- **Chatter lines:** picked by group, mood and traits.
+- **Chatter lines:** picked by group, mood and traits, and by who else is there: a relationship's `as` (D240) is
+  for exactly that (the owner, 2026-12-11). With the Onion Grandma in the inn, the Wild Folk say "Ah, the khan is
+  here." Needs the inn list (who is in the inn) first.
 - **Their own event:** optional, a link to an event if they have one.
 
 **Testing NPCs by role-play** (the owner's idea): Claude plays an NPC from nothing but their data and talks to the
@@ -490,7 +501,8 @@ the onions, the soup), so generated NPCs need a few concrete hooks like that too
   already has.
 - **A mock first:** a few dice rolled against the NPC generator (how many arrive, when, and who) give a working inn
   list before the real sim exists.
-- **Before that:** extend the person data ("What a person holds", above).
+- **Before that:** extend the person data ("What a person holds", above). **Built:** D240, with the
+  vocabularies and the eight named people's values as placeholders.
 
 ### The Onion Grandma (2026-12-10)
 
@@ -499,6 +511,10 @@ the onions, the soup), so generated NPCs need a few concrete hooks like that too
   has onions, there will always be onions.
 - **Her onion soup:** nothing but onions, and it keeps you warm for three hours (an item; ties into the game's cold).
 - **A trinket idea:** a magic jar that keeps soup warm, so the player can eat their soup out at the lake.
+- **Alone in the world (2026-12-11):** all her relatives are dead, and no one knows exactly how old she is. Her life
+  goal is family because she wants everyone to be family.
+- **The Wild People love her** and treat her as the local khan. In her data (D240): much older than anyone believes
+  (born in year -129, Claude's number), a white bun and a smile, and the Wild Folk's friend `as: khan`.
 
 ### The well-water brewery (an event, to refine; 2026-12-10)
 

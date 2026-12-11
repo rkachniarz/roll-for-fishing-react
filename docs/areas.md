@@ -824,9 +824,9 @@ Small games an event switches to (`play:`, 14.1): what each rolls when it starts
 
 ## People: faces and names
 
-How people look and what they are called: the parts and colours of a face, portraits drawn from them, the peoples' names, the named townsfolk, strangers, the player's look.
+How people look and what they are called: the parts and colours of a face, portraits drawn from them, the peoples' names, the named people and what they hold (group, home, traits, goals: D240), strangers, the player's look.
 
-**Files:** `content/names/`, `content/people/`, `schemas/name-list.schema.json`, `schemas/person.schema.json`, `src/engine/looks.js`, `src/engine/people.js`, `src/scene/faces.js`, `tools/face-template.mjs`, `tools/names.mjs`.
+**Files:** `content/names/`, `content/people/`, `content/rules/homes.json`, `content/rules/personality.json`, `content/rules/standings.json`, `schemas/homes.schema.json`, `schemas/name-list.schema.json`, `schemas/person.schema.json`, `schemas/personality.schema.json`, `schemas/standings.schema.json`, `src/engine/looks.js`, `src/engine/people.js`, `src/scene/faces.js`, `tools/face-template.mjs`, `tools/names.mjs`.
 
 **Tests:** `test/people.test.js`, `test/swamp-ways.test.js`.
 
@@ -836,6 +836,7 @@ How people look and what they are called: the parts and colours of a face, portr
 
 - `docs/sources.md`: People's names (D187)
 - `docs/sources.md`: Faces (D187, D188)
+- `docs/sources.md`: Days of travel to the lake (D240, 2026-12-11)
 - `docs/ui.md`: WoW's patterns, copied so far (D29)
 - `docs/events.md`: Requirements: `needs:` (D195, D197, D200)
 - `docs/events.md`: Timers: `timer:` (D198, D200, D208)
@@ -861,6 +862,7 @@ How people look and what they are called: the parts and colours of a face, portr
 - D191 Faces are shaded on the lower left
 - D200 The junk collector _(refined by D204)_
 - D231 Three ways to the swamp, one per game
+- D240 What a person holds: where they belong, who they are inside, and links
 
 ## The page: layout, UI and text
 
@@ -1065,6 +1067,7 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - `docs/sources.md`: Taste (D138)
 - `docs/sources.md`: People's names (D187)
 - `docs/sources.md`: Faces (D187, D188)
+- `docs/sources.md`: Days of travel to the lake (D240, 2026-12-11)
 - `docs/ui.md`: Type (D132, D121)
 - `docs/ui.md`: Sizes and the page's scale (D121, D10, D119)
 - `docs/ui.md`: Touch and pointer (D10, D119, D163, D164)
@@ -1153,3 +1156,4 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D234 The fish race: fish-race, a held race in a view of its own
 - D236 One shape for every minigame, and the page in parts
 - D238 Quests are checked both ways, and a hook is marked `kept:`
+- D240 What a person holds: where they belong, who they are inside, and links

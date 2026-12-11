@@ -4,5 +4,31 @@
   "placeholder": true,
   "people": "human",
   "sex": "f",
-  "role": "Onion Grandma"
+  "group": "villagers",
+  "role": "Onion Grandma",
+  "home": "farms",
+  "ring": 1,
+  "land": false,
+  "born": -129,
+  "yearsByLake": 130,
+  "status": "alive",
+  "named": true,
+  "traits": ["warm", "calm", "generous"],
+  "mood": "mellow",
+  "goals": { "visit": "company", "life": "family" },
+  "relationships": [
+    {
+      "group": "wildlands",
+      "role": "Wild Folk",
+      "standing": "beloved",
+      "as": "khan"
+    }
+  ],
+  "events": ["onion-grandma", "grandma-madman"],
+  "look": {
+    "hair": "bun",
+    "hairColour": "white",
+    "brows": "raised",
+    "mouth": "smile"
+  }
 }
