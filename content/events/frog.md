@@ -1,24 +1,25 @@
 ---
 id: frog
-title: A froggy encounter
+title: A toad in the shallows
+art: frog
 ---
 
 ## start
-You see a frog in the shallow water, just outside your reach.
+A fat toad floats in the murky water by the bank, legs spread wide, only its warty back and two gold eyes above the surface. It is looking at you.
 
-- Observe it closely -> observe
-- Ignore it -> end
-- Attempt to catch the frog -> lunge
+- Look back at it -> observe
+- Leave it be -> end
+- Grab the toad -> lunge
   needs: class rogue-fisher
 
 ## observe
-After a moment, a wave of calm washes over you. Everything is going to be alright.
+You hold its gaze. The toad doesn't blink, and after a while neither do you. A slow calm settles over you. Everything is going to be alright.
 
-- Thank you, frog -> end
+- Thank you, toad -> end
   gain: 2 luck
 
 ## lunge
-You lunge forward and get wet, and it's like it was never there.
+You lunge. Your hand closes on cold mud, your sleeve fills with water, and the toad is floating a little further out, still watching you.
 
 - Well, shit. -> end
   lose: 1 luck

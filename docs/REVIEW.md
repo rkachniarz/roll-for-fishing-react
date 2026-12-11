@@ -39,6 +39,12 @@ Newest first.
 - **The mainland eel** (`fish/mainland-eel`): no photo; olive-brown in an S, a yellow belly. Its eye hardly shows
   against the dark back: worth a lighter ring?
 
+## The toad's picture and words: to look at on the art sheet (CR-6)
+
+- **The `frog` event is now a toad** (title, text, "Thank you, toad"), to match the owner's photo; the id stays
+  `frog` (D44). The new text is Claude's; "Well, shit." is the owner's, kept.
+- **The copper-gold eyes** in `event/frog` are Claude's: the photo shows them dark, real toads have them gold.
+
 ## The mechanical bird's picture: to look at on the art sheet (CR-6)
 
 - **The open chest hatch with a cog inside, the nostril pins and the wind-up key** in `event/mechanical-bird` are
