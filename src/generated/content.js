@@ -18951,6 +18951,7 @@ export const content = {
           ]
         }
       },
+      "art": "mechanical-bird",
       "placeholder": true
     },
     "blackscale-wakes": {
@@ -22926,6 +22927,7 @@ export const content = {
           ]
         }
       },
+      "art": "mechanical-bird",
       "placeholder": true
     },
     "mechanical-bird": {
@@ -22984,6 +22986,7 @@ export const content = {
           ]
         }
       },
+      "art": "mechanical-bird",
       "placeholder": true
     },
     "nightfall": {
@@ -24148,6 +24151,7 @@ export const content = {
           ]
         }
       },
+      "art": "mechanical-bird",
       "placeholder": true
     },
     "the-drunk": {

@@ -1,6 +1,7 @@
 ---
 id: the-bird
 title: The mechanical bird
+art: mechanical-bird
 trigger: tap
 once: false
 needs: location town

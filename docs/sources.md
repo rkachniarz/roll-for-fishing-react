@@ -145,6 +145,13 @@ Wikimedia Commons, used for shapes only, never traced or shipped. A contact shee
 
 ## Icons and painted spots
 
+### The mechanical bird's picture (CR-6)
+
+- **No photo:** drawn as code after the saker falcon (*Falco cherrug*), the falcon of the Eurasian steppe:
+  brown upperparts with rufous feather edges, a pale head with a pale brow and a thin dark malar stripe, a dark eye
+  with a yellow eye-ring, cream underparts streaked dark, a barred tail (Wikipedia, "Saker falcon"; falcons.co.uk,
+  "The saker falcon: description"). Sure of the markings; how they became brass, copper and iron is made up.
+
 ### Fish and item icons (D97, D98, D104)
 
 - **The pictures:** the best of up to 12 Commons candidates per fish (mostly old atlas plates and studio shots),

@@ -6818,6 +6818,99 @@ Object.assign(OWN_KEYS, {
   'ui/d20': { k: '#1b2b34', I: '#f6efdc', i: '#e4d8bb', e: '#b8a47c' },
 });
 
+// The mechanical bird (8.18, 8.22) for its four events: goblin clockwork after a saker falcon, face on and close,
+// the steppe falcon's malar stripes, pale brows and streaked breast as iron and brass plates, glass-lens eyes, a cog
+// in the chest hatch the orders go into, raised wing blades running out of the frame, a wind-up key. On the dusk
+// backdrop (docs/art.md, "Sizes"), the owner's pick for it. Drawn as code with no photo (CR-6).
+Object.assign(ICONS, {
+  'event/mechanical-bird': [
+    'sssrrrrrrrrrbrbbbbbbbbbbabbaabbaabbaabbbabbbbbbbbrbbbrrrrrrrrsss',
+    'srrrsrrrrbrrrbbbbbbbbaabbaaabaaabaaabaabbabbbbbbbbbbrbrrrrrrsrss',
+    'srrsrrrrrrbrbbbbbbabbaabaaaaaaaaaaaaaaabaaabbbbbbbbrbbbrrrrrrrrs',
+    'rssrrrrbrrrbbbbbbbbaaabaaaaaaaaaaaaaaaaaaabaabbbbbbbbbrbrrrrrrsr',
+    'rsrrrrrrbrbbbbbbabbaabaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbrrbbrrrrsrr',
+    'srrrrrrrrbbbbbbbbaaaaaaaakkkkkkkkkkkkkkaaaaabaabbbbbbbbrrbrrrrrs',
+    'rrrrrrbrbbbbbbabbaaaaaakkUUOOOUUNOOOUUUkkaaaaaabkkkkbbbrrrbrrrrs',
+    'rrrrrrrbbbbbbbbaaaaaakkOOOOOOOOONOOOOOOOOkkaaabkHHHHkbbbbrrrrrrr',
+    'rrrrbrrbbbbbabbaaaakkNNNOOONNNOQNNNNOOONNNOkkakHQJHJkbbbbrrrrrrr',
+    'rrrrrbbbbbbbbaaaaakOOUUUOOOUUUOONUUUOOOUUUOOOkHHHHHHkbbbrbbrrrrr',
+    'rrrrrbbbbbbbbaaaakNNNOOONNNOOONNNOOONNNOOONNNOJHHJHHkbbbbbbrrrrr',
+    'rrrbbrrbbbbaaabakOUUUOOOUUUOOOUUNOOOUUUOOOUUUOOHHHHHHkbkkbrbrrrr',
+    'rrrrbrbbbbbaabakOOOOOOOOOOOOOOOQNOOOOOOOOOOOOOOOJHHHHHkHJkbbbrrr',
+    'rrrrrbbbbbbbbakNNNOOONNNOOONNNOONNNNOOONNNOOONNNOkHHHQHHHHkrrbrr',
+    'rrbrrbbbbbabakOUUUOOOUUUOOOUUUOONUUUOOOUUUOOOUUUOOkHHJHHHHkrrrrr',
+    'rrrbbbbbbbbaakNOOONNNOOONNNOOONNNOOONNNOOONNNOOONNJkHHJHHkrbbrrr',
+    'rrrbbbbbbbbakUUGGGGGGGGGGGUOOOUQNOOOUUGGGGGGGGGGGUUHHJHJHkbbbrrr',
+    'rrrrrbbbbaaakOQQQQQQQQQQQQQOOOOONOOOOQQQQQQQQQQQQQOHHHHHkbbbrbrr',
+    'rrbrbbbbbbakOOONNNOOONNNOOONNNOONNNNOOONNNOOONNNOOONHHkkbbbrrrbr',
+    'rrrbbbbbbbbkOOOUUUkkQkkUOOOUUUOOOUUUOOOUUkkQkkUUOOOUkkbabbbbbrrr',
+    'rrrbbbbbabbkNNNOOkHHHHHkNNNOOONNNOOONNNOkHHHHHkONNNOkbbbbbbbbrrr',
+    'rbbrrbbbbaakUUUOkGHZEEGHkUUOOOUUUOOOUUUkGHZEEGHkUUUOkaabbbbbrbrr',
+    'rrbkkkbbbaakOOOkHHZZEEEHHkkkkkkkkkkkkkkHHZZEEEHHkOOOkaabbbkkkbbr',
+    'rrkLLLkkbbbkOOOkHEZEEEEEHkQQQQQQQQQQQQkHEZEEEEEHkOONkbbakkLLLkrr',
+    'rrkLLLLLkbkMOOOQHEEEEEEEQkGGGGGGGGGGGGQHEEEEEEEQkOOUMkbkLLLLLkrr',
+    'rbkLLLLLkakMNNNkHEEEEEEEHkGGGEGGGGGEGkkHEEEEEEEHkNNOMkbkLLLLLkrr',
+    'rkLLLLLLkbkMUQUkHHEEEEEHHkkGGLGGGGGLGkkHHEEEEEHHkUQOMkakLLLLLLkr',
+    'rrkLLLLLLkkMOOOOkHHEEEHHkGkGGGGGGGGGGkJkHHEEEHHkOOOOMkkLLLLLLkrr',
+    'rrkLLLLLLkkUOOONHkHHQHHkGGkJJJJJJJJJJkGGkHHQHHkHOOONUkkLLLLLLkrr',
+    'krkLLLLLLkkUOOOUHHkkkkkGGGkIIIIILLLLLkGGGkkkkkHHOOOUUkkLLLLLLkrk',
+    'MkbkULLLLLkUMNNOHMMMGGGGGGkIIIIILLLLkGGGGGGGMMMHNNNMUkLLLLLUkrkM',
+    'MkrkULLLLLkkUUUOHMLMGGGGGGJkIIIILLLLkGGGJGGGMLMHUUUUkkLLLLLUkrkM',
+    'MMkkUULLLLLkUMOOHHMMMGGGGGGkIIIILLLLkGGGGGGMMMHHOOMUkLLLLLUUkkMM',
+    'MMMkkULLLNNkUNONHHMMMGGGGGGkIIIILLLLkGGGGGGMMMHHOONUkNOLLLUkkMMM',
+    'MMMMkLUOOUUkUNNUHHGLMMGGGGGGkIIILLLkGGGGGGMMLGHHONNUkUOOOULkMMMM',
+    'MMMNNkUNNQOOUNNQOHGGMMGGGGGGkIIILLLkGGGGGGMMGGHOQNNUOOQNNUkNNMMM',
+    'MMNNNNUUUOOOUNNNQHGGGMMGGGGGkIIILLLkGGGGGMMGGGHQNNNUOOUUUUNNNNMM',
+    'UNNQNNNUOOOOUNNNNNGGGGMGGGGGGkIILLkGGGGGGMGGGGNNNNNUOOOOUNNNQNNM',
+    'UNNNNNNUONNNUNNQNNkGGGGGGGGGGkIMLMkGGGGGGGGGGkNNQNNUNNOOUNNNNNNU',
+    'kUNNNNNUOUQUUNNNNNkkGGGJGGGGGGkMMkGGGJGGGGGGkkNNNNNUUQOOUNNNNNUk',
+    'NkUNNNNNUOOOUNNNNNkakGGGGGGGGGkMMkGGGGGGGGGkakNNNNNUOONUNNNNNUkO',
+    'UUUUNNQNUOOOUUNNNNkbbkkGGGGGGGGkkGGGGGGGGkkbbkNNNNUOOOUUNQNNUUUO',
+    'OOONUNNNNUOOOUNNNNkkkkkkkkGGGGGGGGGGGGkkkkkkkkNNNNUOOOUNNNNUNOOO',
+    'OOONUNNNNUNNOUNNNNkLLLLLLLLLLLLLLLLLLLLLLLLLLLNNNNUNNNUNNNNUOOON',
+    'OOOUUUUNNNUUOUNNNNNIIIQIIIIQIIIIQIIIIQIIIIQIIINNNNUUUUNNNUUUOOOU',
+    'UNNQOOUNNNUONUNNNNNLLLLLLLLLLLLLLLLLLLLLLLLLLLNNNNUOOUNNNUOOQNNO',
+    'UUUOOOUUNNOUUUNNQNNMMMMMMMMMMMMMMMMMMMMMMMMMMMNQNNUOUONNUOOOUUUU',
+    'NOUONOOUNNNUNUNNNNNkkOOOGGGJGGGGGGJGGGGGNOOkkNNNNNUOUNNNUOOONUON',
+    'NNNUUNNNUUNUUULLLNNNUNNQJGJGGJGJGGJGJGGJGNNNUNNLLLUNUNUUUNNNUNNN',
+    'NQNNUUUUOUNNULLILLUUOUQQGGGGGGHQHHGGGGGGGGUUOULLILLUNNUUOUUUNNQN',
+    'NNNNNNUUNOUNLLIHILLNNJQQGGJGHHHEEHHHJGGGGJHNNLLIHILLNUNNUUNNNNNN',
+    'UNNNNNNUUOOULIHHHILUQQQQGGGHHEQEEQEHHGGGGGHHNLIHHHILUOUUNNNNNNNN',
+    'UUUUNNNNNUUNLLIHILLNQJQJGGJHEEQQQQGEHGJGGJHJULLIHILLUUUNNNNNUUUU',
+    'kkkkUUUNNNUUNLLILLUQQQQQGGHQQQQQQGEEEHGGGGHHHULLILLNUUNNNUUUkkkk',
+    'sssskkkUUUUNUOLLLUOQQQQJGGHEEQJJJGGGEHJGGGHJHUULLLOUNUUUUkkkssss',
+    'ssssssskkkkUUNNONOQQQQQQJGQEEQJJJGGGEQJGGGHHHHOONNNUUkkkksssssss',
+    'ssssssssssskUNNNUNJQJQQJGJHQQQGGGGEEEHJGJGHJHJNNUNNNksssssssssss',
+    'ssssssssssskOUUUOUQQQQQQGGHEEEGGGGGEEHGGGGHHHHUUOUUUksssssssssss',
+    'sssssssssskNOOONNQQQJQQQGJGHEEGEEGEEHGGGJGHHHJHNOOONNkssssssssss',
+    'sssssssssskUNOOUNQQQQQQQGGJHHEEEEEEHHGGGJGHHHHHUNOOUNkssssssssss',
+    'sssssssssskNUNNNUJQQJQJQGJGJHHHEEHHHGJGGJGJHHJHNUNNNUkssssssssss',
+    'sssssssssskUUUUUOQQQQQQQGGGGGGHQHHGGGGGGGGHHHHHUUUUUOkssssssssss',
+    'sssssssssskOOOOOOJQQQQJQGGGJGGGGJGGGGJGGGGJHHHHOOOOOOkssssssssss',
+    'sssssssssskNNOONNQQQQQQQGGGGJGGGGGGJGGGGGGHHHHHNNOONNkssssssssss',
+  ],
+});
+Object.assign(OWN_KEYS, {
+  'event/mechanical-bird': {
+    E: '#140c0c', // the eyes' dark glass lenses, the open hatch inside
+    G: '#d9ae52', // brass, the face plate and breast (the saker's pale front)
+    H: '#ab7c30', // brass in shade, the eye bezels
+    I: '#9aa1ab', // iron, lit: the beak
+    J: '#6f4b1c', // brass, deepest: breast streaks, seams
+    L: '#5e6470', // iron: beak in shade, hinges, neck rings
+    M: '#33363f', // iron, dark: moustache plates, wing tips, the beak's hook
+    N: '#7a3b24', // copper in shade, plate seams
+    O: '#b0623b', // copper, crown and wing plates (the saker's brown upperparts)
+    Q: '#f4dc8c', // brass, catch light, rivet heads, brows
+    U: '#d98a5b', // copper, lit plate edges (the saker's rufous feather edges)
+    Z: '#fff6d0', // the lenses' glint
+    a: '#8f9bb0', // backdrop, dusk, light behind the head (the owner's pick for this one)
+    b: '#7d89a0', // backdrop, dusk
+    r: '#6c778f', // backdrop, dusk, darker
+    s: '#5b657d', // backdrop, dusk, at the rim
+  },
+});
+
 // The old cat (8.9) for its events: an old tom, head on, heavy-lidded yellow eyes, the left ear torn and notched,
 // scruffy fur, a little white on the chest, lying in a loaf, on the warm backdrop that town event pictures share
 // (docs/art.md, "Sizes"). Drawn as code from the owner's photo of a real old cat they knew (CR-6).

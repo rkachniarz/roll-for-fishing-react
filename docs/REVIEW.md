@@ -27,6 +27,13 @@ Items with no note are left alone.
 
 Newest first.
 
+## The mechanical bird's picture: to look at on the art sheet (CR-6)
+
+- **The open chest hatch with a cog inside, the nostril pins and the wind-up key** in `event/mechanical-bird` are
+  Claude's; the event only says it ticks, has brass wings and a hatch in its chest.
+- **The saker falcon** as its model is Claude's pick (the steppe's falcon, flown by its nomads); the owner asked for
+  a steppe bird of prey and approved the look, not the species.
+
 ## The old cat's picture: to look at on the art sheet (CR-6)
 
 - **The grey scar beside the nose and the pale tuft on the forehead** in `event/old-cat` are Claude's, to make him look

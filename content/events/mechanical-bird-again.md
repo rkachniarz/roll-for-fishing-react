@@ -1,6 +1,7 @@
 ---
 id: mechanical-bird-again
 title: The bird is back
+art: mechanical-bird
 trigger: arrive
 once: false
 needs: location town
