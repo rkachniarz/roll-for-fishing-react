@@ -416,19 +416,24 @@ The owner: extend the NPC with every kind of data the world-sim notes mention. T
 (`schemas/person.schema.json`) has only id, people (human, dwarf, orc), sex, name, surname, role and look. Each field
 below has a shape; nothing is a requirement until the sim is built.
 
-**Where they belong** (Claude's guesses; the owner thinks they sound right, to check in text):
-1. **Group:** one value from a set list: villager, dwarven caravan, tax collector, soldier, officer, penal recruit,
-   military courier, travelling merchant, the four City traders, noble, settler, Wildlands visitor (trader,
-   adventurer, scholar, orc, goblin, Wild Folk).
+**Where they belong** (answered, 2026-12-11):
+1. **Group and role:** the group is what the player has standing with: Villagers (the lake farms), Townsfolk,
+   Dwarves (Ferrstad), the Kingdom (soldiers, officers, penal recruits, couriers, tax collectors, nobles), the City
+   (its traders and merchants), Settlers, the Wildlands (orcs, goblins, Wild Folk, adventurers, scholars). The role
+   (the person's existing `role` field, kept by that name) is their job, the subgroup under the group, shown as
+   `Name the Role` (Alchemist, Innkeeper). A person with no job to give is a `visitor`, the default.
 2. **Home:** a place. For villagers, the farm and its ring (1-4, by distance from the lake); for others where they
    come from (the City, Ferrstad, the Breadbasket, the forts, the Wildlands). Home sets what news they carry and how
-   stale it is ("Distance as a delay", below).
+   stale it is ("Distance as a delay", below), so each home place needs a distance: **days of travel to the
+   lake**, one number per place, in one rules file. News is that many days stale. The numbers are still to pick.
 3. **Land:** yes or no, since that decides who pays tax and how they feel about the City.
-4. **Age:** a plain number, next to years by the lake. (The game shows no children on screen.)
-5. **Status:** alive, dead or moved away, so the sim remembers people like the lost noble. A hurt dwarf or ram
-   shrinks the caravan.
+4. **Age:** stored as a birth year, the age worked out from the calendar, next to years by the lake. (The game shows
+   no children on screen.)
+5. **Status:** alive, hurt, missing, moved away or dead. The sim remembers people like the lost noble (missing, which
+   can later turn into any of the others); a hurt dwarf or ram shrinks the caravan.
 6. **Named or generated:** a flag, so hand-made characters like the Onion Grandma are never rerolled. Groups like the
-   caravan are rolled from a pool and may come again, so faces become familiar.
+   caravan are rolled from a pool and may come again, so faces become familiar. A generated person the player gets
+   to know can be promoted to named, and stays fixed from then on.
 
 Family is covered by relationships.
 
@@ -456,6 +461,9 @@ Family is covered by relationships.
   less.
 - **Trade:** mostly from their role and group (the herring seller brings herring), but at least some from whatever is
   unique about them. A brave hunter brings a wolf pelt; someone feuding with their brother sells his stolen nets.
+- **Inventory:** none for now (2026-12-11); to revisit once the inn list works. The options then: wares rolled on
+  each visit from role, group and what's unique about them, gone when they leave (Claude's pick); the same, but kept
+  between visits for named people; or a full inventory with counts that the sim moves around.
 - **Greeting:** from the player's people (human, dwarf, orc) and their standing, again inherited from the group.
 
 **Them in the scene** (agreed):
