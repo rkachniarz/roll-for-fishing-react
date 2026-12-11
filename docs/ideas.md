@@ -44,7 +44,11 @@ Loose notes from the owner on how the blood moon (D174, on the art sheet only so
 - **The fish:** predator fish hunt constantly until there is no prey left.
 - **The dwarves** are greatly inspired: everything they craft the next winter is of the highest quality.
 - **The Wildlands** take it as a sign from the gods to prepare for war: sometimes between the clans, sometimes on the
-  forts, depending on what's going on there. Far enough away that chance decides which.
+  forts, depending on what's going on there. Far enough away that chance decides which. Refined 2026-12-11 (under
+  "Frontier and Wildlands people"): to the steppe it is a night of truth before Kyzył Kagan, a time of gathering and
+  rituals that often ends in fighting among themselves, and they attack only when recent events give them a reason;
+  to humans it means the Wild Folk will fight, so it pushes the City's mood towards Tense. And the Wild Folk make a
+  pilgrimage east to bathe in the lake, which the kingdom tries to stop: kept out, or the town ringed with yurts.
 - **Monsters** in the lake and nearby are agitated, with events during the blood moon and after it.
 
 ## The green sun in the game (2026-12-06)
@@ -400,15 +404,126 @@ little tax and feel it less. To ordinary people, City folk turning up is an even
 and busy at once: always different faces passing, but in the end everyone cares about what they're actually doing, and
 everyone who has lived there long enough is mellow (the well, below).
 
-**Still open:** what news from the City the sim tracks (11); how the player helps the poorer villagers; how City
-people see the villagers.
+**News from the City (11, 2026-12-11):** a first version rolls on ranges, tabletop style, for a simple **City mood**
+that travellers' chatter reflects; real news tables can come later. The moods, with example reasons:
+- **Calm:** a good harvest; taxes collected without trouble.
+- **Tense:** rumours of war with Ferrstad, or tariff trouble with it; the road list cut.
+- **Celebrating:** a royal wedding; a victory at the frontier.
+- **Grieving:** a plague in the capital; a death blamed on a Wild Folk incursion.
 
-### Frontier and Wildlands people (open)
+A blood moon pushes the mood towards Tense (to humans it means the Wild Folk will fight). The university's mages
+could feed it too ("The last war", under "The town and the lands around it").
 
-Questions 13-23, postponed (2026-12-10): the group the owner knows least. The way in that worked for the City: Claude
-researches real parallels first (the steppe frontier, the Cossacks and the Wild Fields, frontier forts, how nomads
-and settlers got on) and offers best guesses for the owner to react to. After that, when the owner asks, "fill in the
-jigsaw": work out how all the pieces connect (beer, the well, the dwarves, the soldiers, taxes, the harvest, news).
+**How City people and villagers see each other (12, 2026-12-11):** friendly by default, as part of the same kingdom;
+like every group relationship, a dial the sim can move.
+
+**Still open:** how the player helps the poorer villagers.
+
+### Frontier and Wildlands people (2026-12-11)
+
+The owner's answers, given by voice while walking in a Claude Desktop chat (2026-12-10/11), with real Polish-lands
+parallels as the way in (`docs/sources.md`, "Real parallels for the frontier"). They fill the same slots as the City.
+Next, when the owner asks, "fill in the jigsaw": work out how all the pieces connect (beer, the well, the dwarves,
+the soldiers, taxes, the harvest, news, the list, the blood moon).
+
+**Ground rules for this group:**
+- **As Polish as possible.** Inspiration only from peoples who were once on today's Polish lands: Scythians,
+  Sarmatians, Huns, Avars, the Mongols of 1241, the Crimean Tatars and the Lipka Tatars who settled and served Polish
+  kings. This narrows the inspiration; the orc name lists already in the game draw on wider steppe names.
+- **Magic: The Gathering colours.** The owner thinks of factions in them: the Wild Folk are **green**, the kingdom's
+  order **white**, the head tax collector **white-black**.
+- **No combat in town, ever.** Conflict stays offstage: soldiers on the road, the road list, rumours at the inn.
+- **Cosy, not punishing.** Consequences are soft: a closed bounty board, side-eye in the chatter.
+
+**Who the Wild Folk are:**
+- **Wild Folk and orcs together** make up the tribes and the pilgrims. The only difference is where they came from;
+  for the game it's mostly the person's people (human or orc).
+- **Not bloodthirsty savages.** Kingdom people from the far frontier who met the nomads and joined them ("The
+  Breadbasket", below). They live by nature's rules (green): community kitchens, no taxes, living off the land.
+  Conflict happens because it's natural.
+- **The kingdom fears temptation, not attack:** that commoners like the Wild Folk's life better. The Wild Folk speak
+  to the heart first; no taxes comes second. So the kingdom is harsh on anyone who won't pay taxes they could afford:
+  it reads as leaning towards the Wild Folk.
+- **Several tribes,** which seldom fight each other. When they do, it's over love or a hard harvest (two bad years in
+  a row will get anyone fighting).
+- **Joining them:** come unarmed and you're welcome; come armed and you die. The player is never armed (bar trash
+  fished up), so the Wild Folk instinctively treat them as one of their own and talk to them as equals. "This is how
+  they get you."
+
+**Kyzył Kagan and the blood moon** (adds to "The blood moon in the game", above):
+- **The oath:** "We do not lie before Kyzył Kagan" (*kyzył*, Turkic for red; *kagan*, the Avar title, still Polish).
+  Chosen over Krasny Kagan and Krasnokan for its steppe flavour.
+- **A night of truth:** old grudges come out, and nobody lies before Kyzył Kagan.
+- **The pilgrimage.** In autumn the full moon rises in the east, over the far end of the lake and the crushed
+  mountains. At a blood moon the Wild Folk make a pilgrimage east: all they want is to bathe in the lake. The kingdom
+  doesn't want to let them in. The sim decides how it ends, with no fighting shown in town:
+  - **Kept out:** no Wild Folk at the inn for about two seasons.
+  - **They got in, one way or another:** the town is overwhelmed with Wild Folk, their yurts all around it (more art).
+- **It depends who's telling it,** an example of news read by each side ("News" under "What a person holds", below):
+  to humans a blood moon means "these wild bastards are gonna fight"; on the steppe it's a time of gathering and
+  rituals, which often ends in fighting among themselves. Sometimes they do decide to attack, especially when what has
+  happened since the last blood moon gives them a reason.
+
+**The road, the forts and the list:**
+- **The main road west is ancient and practically indestructible.** Some forts sit off it, in the middle of nowhere
+  (the owner thinks of the Wall in Game of Thrones). One forgotten fort is basically on the Wild Folk's side. A rumour:
+  a penal fort nobody has visited in years has turned into a whole city.
+- **The Wild Folk have no official way into the kingdom;** an incursion happens now and then, and the kingdom reacts.
+- **The list.** Travellers from the west reach the inn only if their name is on the list, which the head tax
+  collector keeps. Sometimes nobody gets in: the road closes. The player isn't on the list; it is for travellers.
+- **The messenger, a drama the player sees:** sometimes the collector demands a messenger from the keep, the big fort
+  on the road. A rider goes there, comes back with the current list, then races back as fast as the horse allows with
+  an updated one, cut to about three names. Why it was cut reaches the inn only if the news gets there naturally.
+
+**The head tax collector:**
+- **Inspired by Adolphus Murtry** (The Expanse, season 4; for inspiration only): polite, by the book, loyal to whoever
+  hired him, or mostly to himself, but the rules are the rules. White-black. A stereotype, but you can get a smile out
+  of him.
+- **1d6 minions** with him, seen as a necessary evil. The lesson: when people aren't too pushy, taxes aren't a problem.
+- **A named regular** (as the City answers have it), his first name generated from the name lists like everyone
+  else's.
+- **Someday, parked as scope creep:** a hidden event around him (getting that smile?).
+
+**Standing, a see-saw:**
+- **Gaining standing with the Wild Folk costs standing with the military** and those who work for the City.
+- **Low standing with the City's people costs little:** the bounty board is closed (as it already is if you hid the
+  runaway prisoner), and chatter like "watch where your hands are". They don't trust you; nothing worse.
+- **Being green,** the six player actions that raise standing with the Wild Folk (the game works out how to track
+  each):
+  1. **Unarmed:** never carrying a weapon (always true for the player; the baseline that gets you in).
+  2. **Releasing small fish:** throwing back undersized catches.
+  3. **Selling fresh, and fairly:** raw fish straight off the line, not salted or smoked, without haggling them down.
+  4. **Telling the truth:** the honest answer in dialogue when a lie would be easier (weightier around a blood moon).
+  5. **Helping runaways:** sparing or hiding the escaped prisoner (the same choice closes the bounty board, so it also
+     costs City standing).
+  6. **Bringing amber:** trading raw amber to them rather than to the City traders.
+
+  Dropped: not overfishing a spot, giving to their kitchens, keeping junk out of the lake.
+- **The reward:** at some point the Wild Folk take the player to a place to fish: a secret wild spot, maybe a new
+  biome beyond the road.
+
+**Who comes, bringing and wanting what:**
+- **The Wild Folk** want **raw fish** (and raw meat): they don't trust the inn's ways of preserving. They bring **the
+  best bait you can get,** want **raw amber**, and sell **amber jewellery and figurines.** Claude's guess, not
+  confirmed: amber washes up from water, so the player could fish it up.
+- **The horse trader,** "corrupted in reverse": no longer green at heart, he wants the wealth that comes with the
+  horses. The horse breeder's ranch among the farms ("The villagers", above) deals with him.
+- **Also:** the best leather anywhere; bee products (wild honey, beeswax); sheepskins, on purpose, so the villagers'
+  sheep people (the shepherd) can dislike these traders; wheat and rice (the exotic crops; rye is the local bread
+  grain), only in small amounts, never by the cartload. Not picked: felt, horse tack, furs.
+
+**Calendar or chance:** a trickle normally (whoever is on the list), then feast or famine after each blood moon: none
+for about two seasons, or the town full of yurts.
+
+**Named regular: the horse trader.** At the inn he wants to eat as much as possible, take as much food back as
+possible, and anything shiny.
+
+**Their own event: hawking for fish.** A Wild Folk hunter brings a bird of prey (an osprey or a falcon) and teaches
+the player; the player steers the bird down onto a fish, a minigame.
+
+**How the villagers feel about them:** like every relationship between groups, a dial the sim moves. It starts at
+mild curiosity, pushed up or down by the pilgrimage's outcome and the like. The kingdom always makes a big deal of
+anyone killed in an incursion: the collector's minions repeat it at the inn, and curiosity drops.
 
 ### What a person holds (2026-12-10)
 
@@ -595,7 +710,9 @@ road from town runs straight north; the City itself lies to the north-east, on t
 belongs to the kingdom's Territories, though most days you would be hard pressed to find any sign of it.
 
 **The lake and the forest.** The lake lies east of the town. A dense and dangerous forest begins on its northern
-shore; the Swamp is part of it.
+shore; the Swamp is part of it. The lake runs west to east, the town and the inn at its west end; at the east end
+stand the crushed mountains, and beyond them the Great Sea, with the City on it to the north-east (the owner,
+confirmed 2026-12-11).
 
 **Ferrstad.** South of the lake stands Ferrstad, the dwarven city state, carved wholly inside a mountain the dwarves
 call Eisernberg; to humans it is the tallest peak of the Iron Mountains. The Cassalan springs underground, and long
@@ -603,6 +720,24 @@ before it sees daylight it is the dwarves' water. They are miners and crafters: 
 and instruments to the Kolradians for timber and food. Not long ago the two kingdoms were at war, a war that began
 with a grudge over tariffs. Soon enough everyone saw that living side by side made more sense than endless squabbling.
 Still, a dwarven grudge does not simply fade, and that is a conversation best left unstarted.
+
+**The last war with Ferrstad** (the owner, 2026-12-11) was fought away from the town, on the Sea Road on the far side
+of the lake, which the dwarves built long ago through the crushed mountains. Fought with magic, it became a bloodbath
+on the scale of a nuclear war, until both sides saw their mages were now so powerful there was no point fighting any
+more: magical mutually assured destruction, and why nobody mentions the war. What it left behind:
+- **It feels like the 1960s after WW2:** people are used to how things are since, but it can still be felt.
+- **The Sea Road is ruined:** collapsed tunnels, and stretches that are a magical *zone rouge* (the French no-go zones
+  after WWI). Claude's note: so traffic between Ferrstad and the City goes the long way, past the town, which fits the
+  caravan's route.
+- **Veterans are rare:** the sheer number of soldiers killed on both sides is what started the peace talks.
+- **The mages are in universities on both sides.** The human one has great influence on the kingdom's diplomacy, a
+  grey eminence in the City (it could feed the City's mood). The dwarven one, as dwarves do, turned to great projects
+  inside and hardly deals with anyone, even in its own city.
+- **The dwarven caravan is mostly dwarves who want peaceful cooperation;** anti-human feeling is rare among them.
+- **Out of scope for now:** magic or war wreckage washed into the lake. Food for thought, but the demo covers only a
+  few spots (D228).
+
+The crushed mountains were crushed by the water dragons ("The story", below), not by the war.
 
 **The Breadbasket.** To the west lies the Breadbasket, where the kingdom's grain and livestock come from. Where it ends
 and the Wildlands begin is no easy question, but there is a clear line of forts and outposts, and beyond it only the

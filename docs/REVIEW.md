@@ -43,6 +43,9 @@ Newest first.
 - **The Wild Folk's khan as data:** a relationship to the group `wildlands` narrowed to the role "Wild Folk",
   Beloved `as: khan` (`content/people/onion-grandma.json`). The Wild Folk have no group of their own, only a role in
   the Wildlands. Right shape?
+  > **Claude:** The frontier answers (2026-12-11) say the tribes are Wild Folk and orcs together, told apart mostly
+  > by their people, and the see-saw is with "the Wild Folk" as one side. That reads to me as the whole Wildlands
+  > group being the side, which argues for widening the Grandma's tie to the group, with no role. Your call.
 - **Where the eight belong:**
   - **The Onion Grandma** is a villager from ring 1 (the vegetable farms by the lake), with no land, not a
     townswoman: you listed her among the farm families, and ring 1 is close enough to the well for a lifetime of its
@@ -70,6 +73,15 @@ Newest first.
 - **No relationships yet:** nothing written ties any of the eight to another, so none was made up. Should any be
   family or friends (the innkeeper and the drunk, say)? The Grandma has none, as settled: her relatives are all
   dead.
+
+## The frontier answers: Claude's guesses still open (2026-12-11)
+
+- **Amber fished up from the lake** (`docs/ideas.md`, "Who comes, bringing and wanting what" under the frontier):
+  Claude's bonus guess in the chat, never confirmed. In, or amber only from traders?
+- **The ruined Sea Road is why the caravan passes the town** (`docs/ideas.md`, "The last war with Ferrstad"):
+  Claude's note, never confirmed. Right?
+- **The real parallels** (`docs/sources.md`, "Real parallels for the frontier"): written from general knowledge, not
+  looked up; the Avars are the thinnest fit for "once on today's Polish lands". Keep them on the list?
 
 ## The world sim's people: to check in text (2026-12-10)
 

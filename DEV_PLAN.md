@@ -274,12 +274,33 @@ the person data (done: D240), then a dice mock against the NPC generator, then a
 is a fantasy Kashubia (`docs/ideas/kashubian-lore.md`).
 - **Next, the owner's ask of 2026-12-11:** make the scholar and his event (`content/events/the-scholar.md`) wilder,
   more "MTG Green", to fit him belonging to the Wildlands (D240), once the person data is in use.
+- **What the frontier answers ask of the sim** (2026-12-11; `docs/ideas.md`, "Frontier and Wildlands people", and
+  the City's news under "City and kingdom humans"). None of it is a task yet; each waits for the inn list:
+  - **The City's mood:** Calm, Tense, Celebrating or Grieving, rolled on ranges, pushed by the blood moon, read in
+    travellers' chatter. The first, simple form of news.
+  - **Dials between groups,** not only between a group and the player (D240's standings): villagers and Wild Folk
+    start at mild curiosity, the City and the villagers friendly. The sim moves them.
+  - **The road list:** who from the west may reach the inn, kept by the head tax collector; sometimes the road
+    closes. The messenger to the keep and back, seen by the player, cuts it to about three names.
+  - **The blood moon's pilgrimage:** kept out (no Wild Folk at the inn for about two seasons) or let in (the town
+    ringed with yurts: new art, a `CR-5` placeholder when it comes).
+  - **The standing see-saw:** the Wild Folk up means the Kingdom and the City down; low City standing closes the
+    bounty board and changes the chatter, nothing worse.
+  - **The six green actions** that raise Wild Folk standing, each needing a way to be counted: never armed,
+    releasing small fish, selling raw fish without haggling, the honest answer, helping runaways, bringing amber.
+    Their reward is a secret wild spot (a spot to add to `docs/locations.md` when it is written).
+  - **The horse trader,** a named regular, and the Wild Folk's wares (raw fish and amber wanted; the best bait,
+    amber jewellery, leather, honey and beeswax, sheepskins, a little wheat and rice brought).
+  - **Hawking for fish,** a minigame (Phase 14's shape): steer a bird of prey down onto a fish. The owner may
+    prototype it first (the minigame-prototype skill, D227).
+  - **The head tax collector,** a named regular with 1d6 minions, his first name generated.
 
 **The sky in the game.** The green sun and the blood moon came into the game in Phase 15 (D211); what's left:
 - **The special sky** (D173), the magic of the land: how the game brings it (a weather, an event, a place?), and how
   it looks by day.
 - **What the blood moon and the green sun do beyond the fishing** (`docs/ideas.md`, "The blood moon in the game",
-  "The green sun in the game"): the harvest, the dwarves' winter crafts, the Wildlands' war, the monsters' events,
+  "The green sun in the game"): the harvest, the dwarves' winter crafts, the Wildlands' war and pilgrimage, the
+  City's mood, the monsters' events,
   plants growing fast, and events that fire because one came (`omenThisYear` in `src/engine/omens.js` answers
   "this year"; an event word for it is still to make). Each waits for the system it acts on.
 - **Clouds lit orange from below at dusk** (left for later in 12.5; the tints do for now).

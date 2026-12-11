@@ -608,6 +608,29 @@ links not kept; general history, moderate.
   sugar and southern fruit.
 - **From the Kashubian lakes:** eel, pike and whitefish, traditionally smoked in a barrel.
 
+### Real parallels for the frontier (2026-12-11)
+
+The real history behind `docs/ideas.md`, "Frontier and Wildlands people" and "The last war with Ferrstad". Offered by
+Claude from general knowledge in the owner's Claude Desktop chat of 2026-12-10/11, as things to react to; no links
+kept, nothing looked up. General history, moderate; the Avars are the thinnest fit (their heartland was the
+Carpathian Basin, and how far onto today's Polish lands they reached is uncertain).
+- **The Wild Fields and the Cossacks:** the open steppe borderland of Poland-Lithuania, towards the Crimean Khanate.
+  Serfs who fled there became Cossacks, and the Commonwealth feared exactly that drain: the model for the kingdom
+  fearing temptation more than attack.
+- **The Tatars and the Lipka Tatars:** the Crimean Tatars raided the Commonwealth for centuries; the Lipka Tatars
+  settled in Lithuania and Poland from the 14th century and served the kings as light cavalry. The Mongol invasion of
+  1241 (Legnica) is the older memory. Scythians, Sarmatians and Huns complete the list of steppe peoples once on
+  today's Polish lands.
+- **The Amber Road:** the old trade route from the Baltic coast to the Mediterranean, through today's Poland; the
+  reason amber is what the Wild Folk want and work.
+- **Steppe falconry:** hunting with birds of prey, a steppe tradition (the Kazakh and Kyrgyz eagle hunters are its
+  best-known living form); behind the hawking-for-fish event. Ospreys are the fishing raptor of the Polish lakes.
+- **Kagan and kyzył:** *kagan* (khagan) was the ruler's title among the Avars and the Turkic peoples, and Polish keeps
+  the word; *kyzył* (qizil, kyzyl) is red in the Turkic languages.
+- **The *zone rouge*:** land in north-eastern France closed off after the First World War, too wrecked and full of
+  unexploded shells to resettle; the model for the ruined Sea Road.
+- **Adolphus Murtry** (The Expanse, season 4): the owner's inspiration for the head tax collector, a character only.
+
 ## Travel (the world sim, not built yet)
 
 ### Caravan pace (2026-11-26)
