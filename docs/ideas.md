@@ -8,9 +8,32 @@ talks".
 
 **Not here:** anything decided or built (`docs/decisions.md`, `docs/spec.md`), engine tasks (`DEV_PLAN.md`).
 
-Item ideas, a hundred cut to twenty, are in [ideas/items.md](ideas/items.md).
+Item ideas, a hundred cut to twenty, are in [ideas/items.md](ideas/items.md). Kashubian folklore to draw events,
+creatures and names from, with 18 game ideas, is in [ideas/kashubian-lore.md](ideas/kashubian-lore.md).
 
 Newest first.
+
+## The setting: a fantasy Kashubia (2026-12-10)
+
+The world is a fantasy version of Kashubia, the owner's own region: the humans the player meets most are Slavic (the
+idea of the owner's wife). Places and people are based on the real ones, never copies of them. The folklore, the
+calendar, the social history and the naming patterns are gathered in
+[ideas/kashubian-lore.md](ideas/kashubian-lore.md); read it before writing events, creatures or names.
+
+**The City** (Kolradia's capital) is on the coast: a mix of the Tricity (Gdańsk, Gdynia, Sopot) and a small Kashubian
+town like Kartuzy.
+- **A port, and a proper castle up on a hill.** If the castle is ever drawn or described, it is based on the owner's
+  hometown castle, the Ducal Castle in Oleśnica (Lower Silesia; the facts are in `docs/sources.md`, "The setting").
+  The owner, who grew up there: it was once ringed by a moat, since eroded and partly gone, so it now sits on a rise,
+  steep on one side. The owner can supply a photo when one is needed; no image search until then. The town's motto:
+  "A Town of Towers and Roses".
+- **The sea-fish trader brings only herring,** as Gdynia is famous for. One sea fish, one piece of art.
+- **Thread:** made, or once made, close to the Tricity, so the City trades thread, not only cloth. It fits the
+  villagers who make clothing.
+- **What else the City trades:** open, to be picked from what Pomerania traded over the last 500 years
+  (`docs/sources.md`, "Pomerania's trade"). Claude's first guess at how it fits: the Breadbasket's grain passes
+  through town on its way to the City; the City sends back herring, salt, spices, wine, cloth and metalwork; amber is
+  the City's own craft; the lake's smoked eel and whitefish are what a City buyer would want.
 
 ## The blood moon in the game (2026-12-06)
 
@@ -247,7 +270,8 @@ After the research (2026-11-28):
 - **Personality:** a global list of adjectives, about 40 ("NPC personality" in `docs/sources.md`: psychology's
   standard short list happens to be 40). Claude's suggestion, not yet settled: start from that list as about 20
   opposite pairs, plain village words in place of the stiff ones, plus pairs for honesty, greed and courage
-  (generous/greedy, honest/sly, brave/timid); 2 or 3 adjectives each.
+  (generous/greedy, honest/sly, brave/timid); 2 or 3 adjectives each. The owner agreed to the pairs on 2026-12-10
+  ("What a person holds", below); which pairs is still open.
   - **Opposite pairs,** never both halves on one person.
   - **They set who gets on with whom,** and they run in families: children take theirs mostly from their parents,
     with some wobble on top to mix things up.
@@ -330,6 +354,150 @@ to the Onion Grandma and she makes you winter clothes. It also shows the kind of
 leads to the better rewards.
 
 **Harvests and needs** follow farming on Earth (research needed), which should help give all this its shape.
+
+### City and kingdom humans (2026-12-10)
+
+The owner's answers to questions 1-12 of Claude Code's list, given by voice in a Claude Desktop chat. Names of
+particular people are placeholders: they come from the name generator.
+
+**Who comes:**
+- **Tax collectors,** around March and September (as in real medieval settings), and also whenever the king declares a
+  special need. A named regular, like the caravan master. Like the caravan, they stop at the inn both ways, to and
+  from the Breadbasket, so each trip is two visits.
+- **Soldiers** are not a common sight. Some years there are no army convoys; in others a request comes from the
+  frontier and the prisons are emptied to fill penal units. A common soldier coming back from the forts is rarer
+  still. Military couriers come 1-8 times a year. The sim tells the story: more unrest on the frontier, more
+  couriers, then a request for soldiers.
+- **Travelling merchants** who deal with cooks and bakers: they bring salt, herbs and spices, and want fish and
+  alchemical ingredients.
+- **City traders,** all four of Claude's suggestions:
+  1. A fishmonger's buyer: brings sea salt and dried sea fish (herring, see the setting above), wants smoked or salted
+     lake fish for the City market.
+  2. An apothecary's agent: brings glass vials and wax, wants rare lake weeds and fish organs, competing with the
+     town's own Alchemist.
+  3. A trophy hunter's servant: brings fine hooks or line, wants only record-sized fish.
+  4. A cloth trader: brings dyes, wool and thread, wants preserves for the road.
+- **An eccentric noble** who comes to fish (an event): ignores the stories of the cursed, dangerous lake and invites
+  the player to a friendly competition the next day, sunrise to sunset, most fish wins. A 50% chance they get lost,
+  and a follow-up event finds their body.
+
+**Calendar or chance:** the tax collectors on a calendar, everyone else by chance.
+
+**The tax collectors.** Tax comes with owning land, so the player is never taxed; it takes a share of the harvest. A
+bad harvest with the autumn collection is a chance for ugly scenes, and for the collector to end up dead in the lake
+or the swamp. **An event:** the collector confronts the Alchemist (who clearly has a house), who answers "I have
+nothing that is subject to the royal tax." The player may pay instead; there is no coin (barter, D86), so a valuable
+white item. In return, a favour from the Alchemist: standing that lowers prices, or no vials needed because the
+Alchemist supplies their own.
+
+**Soldiers.** Penal units bring events (one is already in the game: the escaped prisoner, 8.18). When a penal unit
+comes, the officers sit at the inn while foot soldiers guard the "recruits" in a camp by the town. Soldiers and
+officers want booze and preserves.
+
+**City people and villagers.** It depends on who you are. Only land is taxed, so the landowners, the richer families
+further out, resent the City. The villagers nearest the lake own next to no land, just a small hut, so they pay
+little tax and feel it less. To ordinary people, City folk turning up is an event in itself. The Old Crossroads is slow
+and busy at once: always different faces passing, but in the end everyone cares about what they're actually doing, and
+everyone who has lived there long enough is mellow (the well, below).
+
+**Still open:** what news from the City the sim tracks (11); how the player helps the poorer villagers; how City
+people see the villagers.
+
+### Frontier and Wildlands people (open)
+
+Questions 13-23, postponed (2026-12-10): the group the owner knows least. The way in that worked for the City: Claude
+researches real parallels first (the steppe frontier, the Cossacks and the Wild Fields, frontier forts, how nomads
+and settlers got on) and offers best guesses for the owner to react to. After that, when the owner asks, "fill in the
+jigsaw": work out how all the pieces connect (beer, the well, the dwarves, the soldiers, taxes, the harvest, news).
+
+### What a person holds (2026-12-10)
+
+The owner: extend the NPC with every kind of data the world-sim notes mention. Today a person
+(`schemas/person.schema.json`) has only id, people (human, dwarf, orc), sex, name, surname, role and look. Each field
+below has a shape; nothing is a requirement until the sim is built.
+
+**Where they belong** (Claude's guesses; the owner thinks they sound right, to check in text):
+1. **Group:** one value from a set list: villager, dwarven caravan, tax collector, soldier, officer, penal recruit,
+   military courier, travelling merchant, the four City traders, noble, settler, Wildlands visitor (trader,
+   adventurer, scholar, orc, goblin, Wild Folk).
+2. **Home:** a place. For villagers, the farm and its ring (1-4, by distance from the lake); for others where they
+   come from (the City, Ferrstad, the Breadbasket, the forts, the Wildlands). Home sets what news they carry and how
+   stale it is ("Distance as a delay", below).
+3. **Land:** yes or no, since that decides who pays tax and how they feel about the City.
+4. **Age:** a plain number, next to years by the lake. (The game shows no children on screen.)
+5. **Status:** alive, dead or moved away, so the sim remembers people like the lost noble. A hurt dwarf or ram
+   shrinks the caravan.
+6. **Named or generated:** a flag, so hand-made characters like the Onion Grandma are never rerolled. Groups like the
+   caravan are rolled from a pool and may come again, so faces become familiar.
+
+Family is covered by relationships.
+
+**Who they are inside** (agreed):
+- **Personality:** 2-3 traits, each one side of an opposite pair (brave or cowardly), not a position on a scale; a
+  scale can come later if ever needed. This takes up Claude's opposite-pairs idea under "The families, answered"
+  (above). Inherited, flipped only by a big event, and it sets who gets on with whom.
+- **Two goals:**
+  - **Visit goal:** what they want right now, at the inn; the game uses it to know what to do with this NPC (offer a
+    quest, trade, and so on). It starts from their role and group (a City merchant comes to trade; a Wildlands
+    villager may want work or news) and can change in play: answer them wrong and it may become "leave". They stay
+    only while the player is on that screen.
+  - **Life goal:** a general aim that colours how they behave ("make as much money as possible"), from their
+    personality. A greedy one selling fish haggles hard.
+- **Mood:** one word (content, tired, angry, drunk…), changing during the visit.
+- **Needs:** no field. Physical needs overlap the visit goal too much, and what they want from the player lives in the
+  events tied to them (maybe revisited later).
+- **Relationships:** three tiers: family, friend, enemy. Family links name the exact relation (spouse, parent, child,
+  sibling…), so the game can build a whole family tree.
+- **Years by the lake:** a plain number (the well, below).
+
+**Them and the player** (agreed):
+- **Standing:** inherited from their group's standing with the player (the dwarves, the City…), then nudged by their
+  own personality: a friendly villager likes the player a bit more than their group does, a greedy merchant a bit
+  less.
+- **Trade:** mostly from their role and group (the herring seller brings herring), but at least some from whatever is
+  unique about them. A brave hunter brings a wolf pelt; someone feuding with their brother sells his stolen nets.
+- **Greeting:** from the player's people (human, dwarf, orc) and their standing, again inherited from the group.
+
+**Them in the scene** (agreed):
+- **Arrival and leaving:** from the daily schedule (below), and where they stay: the inn, or the camp for a penal
+  unit's guards.
+- **News:** a few items from the sim (frontier unrest…), each carrying how far away it happened from that person. The
+  distance sets how much they fumble the details: a soldier back from the forts tells frontier news fairly right; a
+  City merchant passing it on third-hand muddles it.
+- **Chatter lines:** picked by group, mood and traits.
+- **Their own event:** optional, a link to an event if they have one.
+
+**Testing NPCs by role-play** (the owner's idea): Claude plays an NPC from nothing but their data and talks to the
+owner as them ("what drives you?"). Where the NPC feels flat, a field is missing or too vague, so the role-play both
+deepens the NPC and checks the data. The first try: the Onion Grandma came alive from her concrete details (the well,
+the onions, the soup), so generated NPCs need a few concrete hooks like that too.
+
+### The first deliverable: who is in the inn (2026-12-10)
+
+- **The first working version of the sim delivers a list of who is in the inn:** people who got there thanks to the
+  sim. Its requirements are written once it works.
+- **Run once a day, for the whole day:** the daily run writes a schedule of arrivals and departures, so the game knows
+  someone walks in at Night and leaves at Dawn; who is in the inn at any moment is read from it. Times use the game's
+  time-of-day words (Night, Dawn, Morning, Noon, Afternoon, Sunset, Evening): always the standards the project
+  already has.
+- **A mock first:** a few dice rolled against the NPC generator (how many arrive, when, and who) give a working inn
+  list before the real sim exists.
+- **Before that:** extend the person data ("What a person holds", above).
+
+### The Onion Grandma (2026-12-10)
+
+- **The oldest person around,** so the most mellow person you've ever talked to: a lifetime of well water.
+- **She waters her onions from the well,** and they always grow; she should say so. A fact of the game: she always
+  has onions, there will always be onions.
+- **Her onion soup:** nothing but onions, and it keeps you warm for three hours (an item; ties into the game's cold).
+- **A trinket idea:** a magic jar that keeps soup warm, so the player can eat their soup out at the lake.
+
+### The well-water brewery (an event, to refine; 2026-12-10)
+
+Once the player knows the well water changes people (mellows them, "makes people funny"), they can choose to help
+someone set up beer making with water from the well: the well is almost endless and the water tastes really good, so
+it makes great beer. It ties in with what's already wanted: the dwarves love human beer, the soldiers and officers
+want booze, and the innkeeper wishes for dwarven mead.
 
 ## Simulating who comes to town (2026-11-19)
 
@@ -441,7 +609,8 @@ The rest comes with whoever is passing:
 - **Fruit and vegetables** of every kind are traded, and go into the pot when they are in season.
 
 **The well.** Every drop of water in town comes from the well, and the well is fed by the lake. So the lake's magic
-works on anyone who lives here long enough.
+works on anyone who lives here long enough: it mellows them, after about two years (the owner, 2026-12-10; "The
+well-water brewery" and "The Onion Grandma", above).
 
 **What it gives the game:** a cast of visitors for the town's events, some tied to the seasons (the harvest, the
 settlers' trips, the caravan before and after winter), some passing once; a reason for the inn to stand on the old

@@ -59,6 +59,8 @@ by number:
   `git show legacy-prototype:src/Data/weather.js`) and the lessons it taught.
 - `docs/town-questions.md`, `docs/brainstorm-2026-11-14.md`, `docs/ideas/items.md`: dated records of questions and
   ideas, not requirements.
+- `docs/ideas/kashubian-lore.md`: Kashubian folklore, calendar, social history and names, for the setting (a
+  fantasy Kashubia); read it before writing events, creatures or names.
 - `OLD-CONCEPT.md`: the owner's original concept, the spec's first source; kept as they wrote it, not updated.
 - `art/README.md`: what the `art/` folder holds (drawings and exports for Paint); `assets/CREDITS.md`: the pictures
   the shipped art is drawn from, with their licences.

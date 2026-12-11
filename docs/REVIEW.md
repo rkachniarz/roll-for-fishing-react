@@ -27,6 +27,14 @@ Items with no note are left alone.
 
 Newest first.
 
+## The world sim's people: to check in text (2026-12-10)
+
+- **Where a person belongs** (`docs/ideas.md`, "What a person holds"): Claude's six guesses from the voice chat, which
+  you said sound right but wanted to read: group (one value from a set list), home (a place), land (yes or no), age
+  (a number), status (alive, dead, moved away), named or generated (a flag). Each fine as it is?
+- **The Kashubian lore** (`docs/ideas/kashubian-lore.md`): the spellings, and which creatures are folk belief rather
+  than a writer's invention. Worth asking your Kashubian friend?
+
 ## The pictures under the water, 64 pixels wider (D239)
 
 - **What fills the extra 64 columns** (seen only once something slides the picture, as fish-swim's drift will):

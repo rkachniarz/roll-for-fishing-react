@@ -579,6 +579,35 @@ All of 8.13's colours and shapes are Claude's, from memory, with no reference lo
   with a face of about 20. So the 64×64 portrait has room for that look: what sets it apart is the drawing (eyes
   in dark bands, two or three flat tones per colour, a dark outline, big plain silhouettes), not the resolution.
 
+## The setting: a fantasy Kashubia (the world sim, not built yet)
+
+For `docs/ideas.md`, "The setting: a fantasy Kashubia". Researched by Claude in the owner's Claude Desktop chat of
+2026-12-10; the folklore, with its own sources and a note on what is folk and what is literary, is in
+[ideas/kashubian-lore.md](ideas/kashubian-lore.md). Its Kashubian spellings, and which creatures are folk belief
+rather than a novelist's invention, are not yet checked by a native speaker.
+
+### The City's castle: Oleśnica (2026-12-10)
+
+The Ducal Castle in Oleśnica, Lower Silesia, the owner's hometown, the model for the City's castle. From Claude's
+research in that chat; its links were not kept. Moderate.
+- A Piast stronghold, mentioned before 1238; the castle first recorded in 1292.
+- Rebuilt in Gothic brick under Duke Konrad I from the 1320s-30s.
+- Turned Renaissance in 1542-1561 by the Poděbrady dukes, who added the east wing called the Widows' House.
+- Best known for its Renaissance arcaded inner courtyard; a tall tower with views; town walls with the Wrocław Gate
+  and shell bastions nearby.
+- The moat and the rise it left: the owner's own memory (`docs/ideas.md`).
+
+### Pomerania's trade (2026-12-10)
+
+What Pomerania traded over roughly the last 500 years, for the City's trade. From Claude's research in that chat,
+links not kept; general history, moderate.
+- **Out through Gdańsk:** grain above all (rye and wheat floated down the rivers from noble estates), timber, tar, ash
+  and potash, flax, linen and hemp, hides and furs, and amber, worked by the city's own guilds.
+- **From Pomerania's own ports:** food (flour, bread, butter, cheese, honey, lard), malt and beer, boards, wool.
+- **Coming in by sea:** salt and salted herring, spices, wine, English and Dutch cloth, metals (iron, copper, tin),
+  sugar and southern fruit.
+- **From the Kashubian lakes:** eel, pike and whitefish, traditionally smoked in a barrel.
+
 ## Travel (the world sim, not built yet)
 
 ### Caravan pace (2026-11-26)
