@@ -1,6 +1,7 @@
 ---
 id: mechanical-bird
 title: A bird on the fence
+art: mechanical-bird
 trigger: arrive
 needs: location town
 needs: spot square

@@ -1,6 +1,7 @@
 ---
 id: bird-returns
 title: A delivery
+art: mechanical-bird
 trigger: arrive
 once: false
 needs: location town

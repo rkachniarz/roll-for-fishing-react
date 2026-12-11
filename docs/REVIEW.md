@@ -27,6 +27,13 @@ Items with no note are left alone.
 
 Newest first.
 
+## The mechanical bird's picture: to look at on the art sheet (CR-6)
+
+- **The open chest hatch with a cog inside, the nostril pins and the wind-up key** in `event/mechanical-bird` are
+  Claude's; the event only says it ticks, has brass wings and a hatch in its chest.
+- **The saker falcon** as its model is Claude's pick (the steppe's falcon, flown by its nomads); the owner asked for
+  a steppe bird of prey and approved the look, not the species.
+
 ## The river mouth's placeholder: to look at on the art sheet (CR-1)
 
 - **Above the water** (`src/scene/river-pixels.js`; art sheet, "The river mouth", four seasons; in the game at
