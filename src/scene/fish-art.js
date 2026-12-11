@@ -186,6 +186,7 @@ export function levelIcon(name) {
  * @property {string} lower @property {string} belly @property {string} fin
  * @property {string} [gill]  The gill cover's edge, where a darker back wouldn't show (Blackscale's).
  * @property {string} [outline]  In place of the icons' dark outline (Blackscale's purple).
+ * @property {string} [ear] @property {string} [earInside] @property {string} [whisker]  The sewer ratfish's rat parts (`axolotlSide`).
  */
 
 /**
@@ -271,6 +272,7 @@ export function iconColours(name) {
  * @property {Pattern[]} [pattern]
  * @property {Partial<Colours>} [colours]
  * @property {'body' | 'eel' | 'stiff'} [swim]
+ * @property {'axolotl'} [body]  A body no preset can draw side on, drawn by its own function: `axolotlSide`.
  * @property {number} [wide]  Seen from above: how wide for how deep.
  * @property {boolean} [disc]  A ray: from above, a disc.
  * @property {boolean} [plain]  No band of darker rim along the back.
@@ -378,6 +380,7 @@ function finHeight(shape, t, x) {
  * @param {{ gulp?: boolean, outline?: boolean }} [opts]
  */
 export function sideGrid(s, k, { gulp = false, outline = true } = {}) {
+  if (s.body === 'axolotl') return axolotlSide(s, k, outline);
   const col = s.colours;
   const named = (/** @type {string | undefined} */ c, /** @type {string} */ or) => (!c ? or : c.startsWith('#') ? c : /** @type {any} */ (col)[c] ?? or);
   const T = s.tailLen;
@@ -628,6 +631,106 @@ function outlined(g, colour = OUTLINE) {
       return [g[y - 1]?.[x], g[y + 1]?.[x], row[x - 1], row[x + 1]].some(Boolean) ? colour : '';
     }),
   );
+}
+
+/**
+ * The sewer ratfish side on, the owner's idea (2026-12-11, from an axolotl at the Gdynia aquarium): an axolotl's
+ * body - a wide flat head, a small eye, a smile, legs folded back along the flank as an axolotl's are when it swims -
+ * with rat ears where the gill frills would be, whiskers, and only the solid part of the tail, tapering like a rat's.
+ * Drawn with the draw-sprite skill and agreed from its preview; measures in pixels at a length of 34, scaled to
+ * `s.len`. The views from the bank, above and behind still come from the shape's `top` and `bottom` as any fish's.
+ * @param {NonNullable<ReturnType<typeof shapeOf>>} s
+ * @param {number} k  The frame.
+ * @param {boolean} outline
+ */
+function axolotlSide(s, k, outline) {
+  const col = s.colours;
+  const q = s.len / 34;
+  const W = Math.ceil(s.len) + 8;
+  const H = Math.ceil(18 * q);
+  const x0 = 3 * q;
+  const cy = H / 2;
+  const L = s.len;
+  /** @type {string[][]} */
+  const g = Array.from({ length: H }, () => Array(W).fill(''));
+  const set = (/** @type {number} */ x, /** @type {number} */ y, /** @type {string} */ c) => {
+    x = Math.floor(x);
+    y = Math.floor(y);
+    if (x >= 0 && y >= 0 && x < W && y < H) g[y][x] = c;
+  };
+  const along = (/** @type {[number, number][]} */ pts) => (/** @type {number} */ t) => {
+    for (let i = 1; i < pts.length; i++) {
+      if (t > pts[i][0]) continue;
+      const [a, va] = pts[i - 1];
+      const [b, vb] = pts[i];
+      return (va + ((t - a) / (b - a)) * (vb - va)) * q;
+    }
+    return pts[pts.length - 1][1] * q;
+  };
+  const back = along([[0, 1.6], [0.06, 3], [0.16, 3.4], [0.22, 2.9], [0.4, 3.2], [0.55, 2.4], [0.75, 1.3], [0.92, 0.7], [1, 0.3]]);
+  const belly = along([[0, 1.8], [0.08, 2.8], [0.16, 2.8], [0.22, 2.6], [0.4, 3.4], [0.55, 2.4], [0.75, 1.1], [0.92, 0.6], [1, 0.3]]);
+  const phase = (2 * Math.PI * k) / SWIM_FRAMES;
+  // The tail's wave: nothing at the hips, growing to the tip.
+  const wave = (/** @type {number} */ t) => (t < 0.45 ? 0 : 1.6 * q * ((t - 0.45) / 0.55) ** 1.4 * Math.sin(phase - t * 7));
+  /** A filled four-sided leg, by pixel centres. @param {[number, number][]} pts @param {string} c */
+  const quad = (pts, c) => {
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      let inside = false;
+      for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+        const [xi, yi] = pts[i];
+        const [xj, yj] = pts[j];
+        if (yi > y + 0.5 !== yj > y + 0.5 && x + 0.5 < ((xj - xi) * (y + 0.5 - yi)) / (yj - yi) + xi) inside = !inside;
+      }
+      if (inside) g[y][x] = c;
+    }
+  };
+  const leg = (/** @type {number} */ u, /** @type {number} */ dv, /** @type {number} */ paddle, /** @type {string} */ c) =>
+    quad([[x0 + u - q, cy + 1.6 * q + dv], [x0 + u + q, cy + 1.6 * q + dv], [x0 + u + 4.4 * q, cy + 3.7 * q + dv + paddle], [x0 + u + 3.5 * q, cy + 4.6 * q + dv + paddle]], c);
+  const paddle = Math.sin(phase) * 0.6 * q;
+  // The far legs, darker, behind the body.
+  for (const u of [8.5, 17.5]) leg(u * q, -0.6 * q, -paddle, col.fin);
+  // The body, in bands from the back to the belly, mottled on the upper flank.
+  const bands = [col.back, col.upper, col.flank, col.belly, col.belly];
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const u = x + 0.5 - x0;
+    if (u < 0 || u > L) continue;
+    const t = u / L;
+    const v = y + 0.5 - cy;
+    const top = -back(t) + wave(t);
+    const bot = belly(t) + wave(t);
+    if (v < top || v > bot || bot - top < 0.5) continue;
+    const c = bands[Math.min(bands.length - 1, Math.floor(((v - top) / (bot - top)) * bands.length))];
+    g[y][x] = (c === col.upper || c === col.flank) && (x * 3 + y * 5) % 7 === 0 ? mix(col.back, '#000000', 0.2) : c;
+  }
+  // The near legs, and a toe.
+  for (const u of [7.5, 16.5]) {
+    leg(u * q, 0, paddle, col.lower);
+    set(x0 + (u + 5) * q, cy + 4.6 * q + paddle, col.lower);
+  }
+  // Rat ears, standing up from the back of the head.
+  const ear = (/** @type {number} */ u, /** @type {number} */ v, /** @type {number} */ r, /** @type {string} */ c) => {
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      if (((x + 0.5 - (x0 + u * q)) / (r * q)) ** 2 + ((y + 0.5 - (cy + v * q)) / (r * 0.9 * q)) ** 2 <= 1) g[y][x] = c;
+    }
+  };
+  ear(6.3, -4.2, 2.2, col.ear ?? col.upper);
+  ear(6.5, -4.1, 1.1, col.earInside ?? col.belly);
+  // The smile under the snout.
+  for (const u of [0.6, 1.6, 2.6]) set(x0 + u * q, cy + (1.4 - (u - 0.6) * 0.1) * q, mix(col.back, '#000000', 0.35));
+  const out = outline ? outlined(g, col.outline) : g;
+  // The eye and the whiskers after the outline, so they stay thin.
+  const put = (/** @type {number} */ x, /** @type {number} */ y, /** @type {string} */ c) => {
+    x = Math.floor(x);
+    y = Math.floor(y);
+    if (x >= 0 && y >= 0 && x < W && y < H) out[y][x] = c;
+  };
+  const ex = Math.floor(x0 + 3.8 * q);
+  const ey = Math.floor(cy - 1.4 * q);
+  put(ex, ey, '#141414');
+  put(ex + 1, ey, '#141414');
+  put(ex, ey - 1, '#e9e6de');
+  if (col.whisker) for (const [du, dv] of [[-1, -0.4], [-2, -0.9], [-1, 0.9], [-2, 1.5]]) put(x0 + du, cy + dv * q, col.whisker);
+  return out;
 }
 
 // ---------- Below the surface, from the bank ----------

@@ -501,6 +501,14 @@ export const SHAPES = {
   'golomyanka': { preset: 'sculpin', len: 22, pectoral: { at: 0.26, len: 0.35 }, colours: { back: '#c9a59a', upper: '#d9b8ad', flank: '#e6c9be', lower: '#efd8cf', belly: '#f4e4dc', fin: '#e0c2b6' }, pattern: [] },
   'grasslands-silverside': { preset: 'whitefish', deep: 0.8, dorsal: [{ from: 0.42, to: 0.5, h: 0.08, shape: 'front' }, { from: 0.62, to: 0.72, h: 0.08, shape: 'front' }], colours: { back: '#7a9a8a', upper: '#9fb8aa', flank: '#c9d6d0', lower: '#e0e8e4', belly: '#f2f5f3', fin: '#b9c8c0' }, pattern: [{ kind: 'stripe', colour: '#e8f0f0', v0: 0.42, v1: 0.52 }] },
   // A placeholder (8.20, CR-5): a bullhead's body in sewer browns, with a rat's long tail of a fin.
-  'sewer-ratfish': { preset: 'ictalurid', deep: 0.95, tail: 'point', tailLen: 0.22, colours: { back: '#4a3c2a', upper: '#5e4c34', flank: '#76623f', lower: '#93805a', belly: '#b3a27a', fin: '#5e4c34' }, pattern: [{ kind: 'blotches', n: 24 }] },
+  // The owner's idea (2026-12-11): an axolotl's body with rat ears, side on drawn by `axolotlSide`; this outline
+  // is what the views from the bank, above and behind are drawn from. Colours its icon's.
+  'sewer-ratfish': {
+    preset: 'ictalurid', body: 'axolotl', len: 34, tail: 'point', tailLen: 0.3, dorsal: [], anal: [], pelvic: null,
+    pectoral: { at: 0.22, len: 0.12 },
+    top: [[0, 0.05], [0.08, 0.09], [0.2, 0.1], [0.3, 0.085], [0.55, 0.095], [0.8, 0.07], [1, 0.04]],
+    bottom: [[0, 0.055], [0.1, 0.085], [0.3, 0.08], [0.55, 0.1], [0.8, 0.07], [1, 0.04]],
+    colours: { back: '#4a3c2a', upper: '#5e4c34', flank: '#76623f', lower: '#93805a', belly: '#a8966c', fin: '#6b5a3e', ear: '#8a6a5a', earInside: '#d99a9a', whisker: '#d8ccb0' },
+  },
   'wildlands-pejerrey': { preset: 'whitefish', deep: 0.85, dorsal: [{ from: 0.42, to: 0.5, h: 0.08, shape: 'front' }, { from: 0.62, to: 0.72, h: 0.08, shape: 'front' }], colours: { back: '#6a8a7f', upper: '#90ab9f', flank: '#c4d2cc', lower: '#dfe7e3', belly: '#f0f4f2', fin: '#aebfb6' }, pattern: [{ kind: 'stripe', colour: '#e8f0f0', v0: 0.42, v1: 0.52 }] },
 };

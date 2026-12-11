@@ -2,6 +2,7 @@
   "$schema": "../../schemas/fish.schema.json",
   "id": "golomyanka",
   "name": "Golomyanka",
+  "icon": "fish/golomyanka",
   "size": {
     "min": 10,
     "max": 21

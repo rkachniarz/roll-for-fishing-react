@@ -2885,6 +2885,7 @@ export const content = {
     "golomyanka": {
       "id": "golomyanka",
       "name": "fish.golomyanka.name",
+      "icon": "fish/golomyanka",
       "size": {
         "min": 10,
         "max": 21
@@ -4131,6 +4132,7 @@ export const content = {
     "mainland-eel": {
       "id": "mainland-eel",
       "name": "fish.mainland-eel.name",
+      "icon": "fish/mainland-eel",
       "size": {
         "min": 40,
         "max": 130
@@ -5998,6 +6000,7 @@ export const content = {
     "sewer-ratfish": {
       "id": "sewer-ratfish",
       "name": "fish.sewer-ratfish.name",
+      "icon": "fish/sewer-ratfish",
       "size": {
         "min": 15,
         "max": 35

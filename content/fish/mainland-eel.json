@@ -2,6 +2,7 @@
   "$schema": "../../schemas/fish.schema.json",
   "id": "mainland-eel",
   "name": "Mainland eel",
+  "icon": "fish/mainland-eel",
   "size": {
     "min": 40,
     "max": 130
