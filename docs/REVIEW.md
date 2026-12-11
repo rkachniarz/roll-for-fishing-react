@@ -27,6 +27,13 @@ Items with no note are left alone.
 
 Newest first.
 
+## The old cat's picture: to look at on the art sheet (CR-6)
+
+- **The grey scar beside the nose and the pale tuft on the forehead** in `event/old-cat` are Claude's, to make him look
+  battered; they stand in for the speckles on the muzzle in the photo.
+- **The cat's look now follows the photo** (black, yellow eyes), not the cat's first design draft ("a thin grey tabby,
+  one eye clouded"): the event text written for 8.9 should describe a black cat.
+
 ## What a person holds: Claude's picks (D240)
 
 - **The 21 trait pairs** (`content/rules/personality.json`): Saucier's 40 in plain words, plus generous/greedy,
