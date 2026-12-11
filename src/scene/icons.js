@@ -7002,6 +7002,97 @@ Object.assign(OWN_KEYS, {
   },
 });
 
+// The toad of the `frog` event, from the owner's photo of a common toad (Bufo bufo) floating in a water butt: seen
+// from above, head to the player, the warty orange-brown back, the swellings behind the eyes, copper-gold eyes with
+// flat pupils, the legs splayed out of the frame. On a murky water backdrop of its own, the owner's pick (CR-6).
+Object.assign(ICONS, {
+  'event/frog': [
+    'ssssssskYYYDFDkrrrrrrrrrbrrrbrrbbrrrbrrrbrrrrrrrrsrrrsssssssssss',
+    'sssssssskDYYFFFkrrrrrbrrrbbrrbbrrbbrrbbrrbrrrrrrrrrrsrrsssssssss',
+    'ssssssrskFFFDFFFkrbrrbbrrbbrbbbrbbbrbbbrrbbrrrrrrrrrrrrsssssssss',
+    'sssssssrrkFFFFDFFkrbbrrbbbbbbbbbbbbbbbrbbbrbbrrbrrrrrrsrrsssssss',
+    'ssssrssrrrkFFDFFFFkbbrbbbbbbbbbbbbbbbbbbbrbbbrrrbrrrrrrrrsssssss',
+    'sssssrrrrrkFFFFFFFFkbbbbbbbbbbbbbbbbbbbbbbbbrbbrrbrrrrrrsrrsssss',
+    'ssrssrrrrrrkFFDDFFFkbbbbbbbbbbabbbabbbbbbbbbbbbrrbbrrrrrrrrsssss',
+    'sssrrrrrrrrbkFFFFFFkbbbbbbbabbbaabbabbbabbbbbbbbbrrbrrrrrrsrrsss',
+    'sssrrrrrrrrrkFFDFFFkbbbbabbakkkkkkkkabbbabbbbbbbbrbbbrrrrrrrrsss',
+    'srrrsrrrrbrrkFFFDFFFkaabbkkkNNNNNNNNkkkbbabbbbbbbbbbrbrrrrrrsrss',
+    'srrsrrrrrrbrkFFFDFFFkaabkNNNBBBBBBBNNNNkaaabbbbbbbbrbbbrrrrrrrrs',
+    'rssrrrrbrrrbkFFFFFFFFkkkNBBBQQDBBBQBBBNNkkbaabbbbbbbbbrbrrrrrrsr',
+    'rsrrrrrrbrbbkFFFFDFFFkNNBBBBQODOOOBDBBBNNNkaabbbbbbbbrrbbrrrrsrr',
+    'srrrrrrrrbbbkDFFFFFFFNBBBQQDDDDQOOOQBBBBBNNkbaabbbbbbbbrrbrrrrrs',
+    'rrrrrrbrbbbbbkFFFFDFNBBBOQODOOOODOOODOBBBBNNkaabbbbbbbbrrrbrrrrs',
+    'rrrrrrrbbbbbbkFFFFDFNBQQDDDDQOOOOOOOOOOBBBNNkabaabbbbbbbbrrrrrrr',
+    'rrrrbrrbbbbbabkFFFFNBBQODOWWODOOOOOOOOOBBBBNNkaaabbbbbbbbrrrrrrr',
+    'rrrrrbbbbbbbbakFFFNBBBDDDOOOOOOQQDOOOQOOBBBBNNkakkkkkbbbrbbrrrrr',
+    'rrrrrbbbbbbbbaakFFNBBOOOOOOOOOOQODOOOODOOBBBQNkkFFYFFkbbbbbrrrrr',
+    'rrrbbrrbbbbaaabakNBBBOOOQQDOQQDDDDQOOOQOOBBBBDNFDYFYFFkbbbrbrrrr',
+    'rrrrbrbbbbbaabaakNBBQOOOQODOQODOOOODWOODOBBBBQNFYYDFFFDkbrbbbrrr',
+    'rrrrrbbbbbbbbaaakNBBBDOODDDODDDQOOOOOOOOOBBBBNDYYDYYFFFkbbbkkkkk',
+    'rrbrrbbbbbabaaaakNBBBOOOOOOOOOOODOOOOOOOOBBBBNNFFYYYYFFDkkkFYYYY',
+    'rrrbbbbbbbbaaaaakNBBBOOOOOOOOOOOOOQQDOOOQBBBBNNFFYDDYYYFYFYYYDYY',
+    'rrrbbbbbbbbaaaaakBBBBOOOOOOOOOOOOOQODOOOODBBBBNDFFYYYYYYDYYYDYYY',
+    'rrrrrbbbbaaaaaaakNBBBOOOOOOQQDOQQDDDDQOOOQBBBNNFFFFDYFFFDFFFFFDF',
+    'rrbrbbbbbbabaaaakNBBBOOQOOOQODOQODOOOODOOBDBBNNFFFFFDYFFFDFFFFFk',
+    'rrrbbbbbbbbaaaaakNBBBOOODOODDDODDDQOOOOOOBBBBNNkkkkFDFFFFFFFFkkr',
+    'rrrbbbbbabbaaaaakNBBBBOOOOOOOOOOOOODOOOOBBBBBNNkaaakFFFFFDDkkrrr',
+    'rbbrrbbbbaaaaaaakNBBBBBOOOOOOOOOOOOOOQQDBBBQBNNkaaaakDFFFkkbrbrr',
+    'rrbrbbbbbaabaaaakNNBBQBOOOOOOOOOOOOOOQWDBBBBDNNkaaaaakkkkbbrrbbr',
+    'rrrbbbbbbbbaaaaaakNBOODNOOOOOOQQDOQQDDDDQOONQNkaaaaaabbabbbbbrrr',
+    'rrrbbbbbabbaaaaaakDDOOONBBQOOOQOOOQODBBBODOODDkaaaaaabbbbbbbbrrr',
+    'rbrrrbbbbaaaaaaaaakNOQOONBBDOODDDODDDQBOQQOONkaaaaaababbbbbbrbrr',
+    'rrbrbbbbbbabaaaaaakNOQQONNBBBBBBBBBBBBDOQQOONkaaaaaaaaabbbbrrrrr',
+    'rrrbbbbbbbbaaaaaaakNOQQOONNBBBBBBBBBNNNOQOOONkaaaaaaabbbbbbbbrrr',
+    'rrrbbrbbbbbaaaaaaakDOOOOONBBOOOOOOOBBBNOOOONDkaaaaaaabbbbbbbbrrr',
+    'rrrrrbbbbabbbaaaaaakNOOOONOOOOOOOQQDOQQDOOONkaaaaaaababbbbbrrbrr',
+    'rrbrrbbbbbabaaaaaakkkkkkkNOONNNNNWNDNQOkkkkkaaaaaaabbbbbbbbrrrrr',
+    'rrrbbbrbbbbaaaaaakFkGGGGGkOOOOOOODDDODkGGGGGkkaaaabaabbbbbrbrrrr',
+    'rrrrbrbbbbbbabakkFkGWWGGGGkOOOOOOOOOOkGWWGGGGkkaabaaabbbbrrbbrrr',
+    'rrrrrbbbbbbbbkkDFFkGGGGGGGkOOOOOOOOOOkGGGGGGGkkaaaabbbbbbbbrrrrr',
+    'rrrrrbbrbbbbkFDFFFkGEEEEEGkOOOOOOOOOOkGEEEEEGkFkaaabbbbbbbbrrrrr',
+    'rrrrrrrbbbbkFYFFDFkGGEEEGGkOOOOOOOOOOkGGEEEGGkFFkbbabbbbbrrbrrrr',
+    'rrrrrrrbbbkDYFFFFFkGGGGGGGkOOOOOOOOOOkGGGGGGGkFFFkbbbbbbbrrrrrrr',
+    'srrrrbrrrkYYFFFDFDFkGGGGGkOOOOOOOOOOOOkGGGGGkYFYFFkbbbbbrbrrrrrr',
+    'srrrrrbrkYYDDFFFFFFBkkkkkOOOOOOOOOOOOOOkkkkkNDYYYFDkbbbrrrrrrrrs',
+    'rrsrrrrkFFFFFFFFFkkNBBBBBBOOOOOOOOOOOBBBBBBNNYDYYYFkbbrbrrrrrrsr',
+    'rsrrrrrkFFFFFDFkkbkNBBBBBBBBOOOOOOOBBBBBBBBNNFDYFYFFkrrrbrrrrssr',
+    'srrrkrkYDFFFDFkwwbbkNBBBBBBBBBBBBBBBBBBBBBNNkFFYYYFDkbrrrrrrsrrs',
+    'ssrkYkYYDFFFFkbbbbbbkNBBBBBBBBBBBBBBBBBBBNNkbkFDYFFFkrbrrrrsrrrs',
+    'sssrkYYYYDFFkbrbwwbbkNNBBBBBBDBBBBDBBBBBNNNkbbkFYYFFkrrrrrrrrsss',
+    'ssskDYYYYFFkbrrbbwwbbkkNNBBBBBBBBBBBBBNNNkkbbwkFDYFFDkrrrrrrrsss',
+    'sssskkYYYDkrrbbrrwwbbbbkDNNBBBBBBBBBNNNDkbbbbwwkDYFFFkrrrrrssrss',
+    'sssskDkYkkrrrrbrrbbrbbbbkkDDDDNNNNDDDDkkbbbbwwbkFDYYFkrrrrrsssss',
+    'ssssskYYkrrrrrrbrrrwwbrbbbkkkkkkkkkkkkbbbbrwwrrkFYYYFkrrrssrssss',
+    'sssssskkrsrrrrrrbrrbwwwbbrbbbbbbbbbbbbbbbwrbbrrrkDDYFkrrrsssssss',
+    'sssssssssrrrrrrrrrrrrwwwrbbbrbbbrbbbrbbrrbwrrbrrkFFYYYkssrssssss',
+    'sssssssssrrsrrrrrrrrrrbrwwwwrbbrrbbrrbbwwrbrrrrrrkYDYkDkssssssss',
+    'sssssssssssrrrsrrrrrrrrbrwwwwwwwwrrbwwwbrrrrrrrrkYDYYYkrssssssss',
+    'ssssssssssssrsrrrrrrrrrrrrrrbrrrbwrrrrrrrrrrrrrrrkkYkkssssssssss',
+    'sssssssssssssrrssrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrsrrkssssssssssss',
+    'ssssssssssssssrssrrsrrrrrrrrrrrrrrrrrrrrrrrsrrrsssrsssssssssssss',
+    'sssssssssssssssrsssrrrsrrrrrrrrrrrrrrrrrrrsrrssrssssssssssssssss',
+  ],
+});
+Object.assign(OWN_KEYS, {
+  'event/frog': {
+    B: '#a8622f', // the back, mid
+    D: '#4f2c1b', // dark spots on the legs, the warts' shadows, mouth and nostrils
+    E: '#140c0c', // the flat black pupils
+    F: '#8f6a3e', // legs in shade
+    G: '#d8952f', // the eyes' copper-gold iris
+    N: '#7c4527', // the back in shade, the flanks, the neck crease
+    O: '#c97a3e', // the back's orange-brown, lit
+    Q: '#e9b072', // warts, lit tops
+    W: '#f3ecdc', // wet glints on the skin
+    Y: '#bf9156', // legs, paler ochre
+    a: '#7f6c47', // backdrop, murky water, light behind the toad (its own, from the owner's photo)
+    b: '#71603e', // backdrop, murky water
+    r: '#635335', // backdrop, murky water, darker
+    s: '#55472d', // backdrop, murky water, at the rim
+    w: '#b9c4c4', // the water's shine round the snout
+  },
+});
+
 // The Crimson Dorado (14.5), the racing league's legend, a placeholder until CR-3's art: the golden dorado's icon
 // with every colour turned to forge reds, and its outline a red glow, as Blackscale's is purple (D233).
 Object.assign(ICONS, { 'fish/red-dorado': ICONS['fish/golden-dorado'] });

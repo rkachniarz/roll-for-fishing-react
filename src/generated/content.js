@@ -20882,7 +20882,8 @@ export const content = {
             }
           ]
         }
-      }
+      },
+      "art": "frog"
     },
     "grandma-madman": {
       "id": "grandma-madman",
@@ -26671,14 +26672,14 @@ export const strings = {
     "event.fish-cant-swim.landed.0": "Back to fishing",
     "event.fish-cant-swim.got-away.text": "It slips out of your grip and darts off between the reeds, swimming perfectly well, you can't help noticing.",
     "event.fish-cant-swim.got-away.0": "The cheek of it",
-    "event.frog.title": "A froggy encounter",
-    "event.frog.start.text": "You see a frog in the shallow water, just outside your reach.",
-    "event.frog.start.0": "Observe it closely",
-    "event.frog.start.1": "Ignore it",
-    "event.frog.start.2": "Attempt to catch the frog",
-    "event.frog.observe.text": "After a moment, a wave of calm washes over you. Everything is going to be alright.",
-    "event.frog.observe.0": "Thank you, frog",
-    "event.frog.lunge.text": "You lunge forward and get wet, and it's like it was never there.",
+    "event.frog.title": "A toad in the shallows",
+    "event.frog.start.text": "A fat toad floats in the murky water by the bank, legs spread wide, only its warty back and two gold eyes above the surface. It is looking at you.",
+    "event.frog.start.0": "Look back at it",
+    "event.frog.start.1": "Leave it be",
+    "event.frog.start.2": "Grab the toad",
+    "event.frog.observe.text": "You hold its gaze. The toad doesn't blink, and after a while neither do you. A slow calm settles over you. Everything is going to be alright.",
+    "event.frog.observe.0": "Thank you, toad",
+    "event.frog.lunge.text": "You lunge. Your hand closes on cold mud, your sleeve fills with water, and the toad is floating a little further out, still watching you.",
     "event.frog.lunge.0": "Well, shit.",
     "event.grandma-madman.title": "The Onion Grandma remembers",
     "event.grandma-madman.start.text": "The Onion Grandma waves you over to the hearth. \"You remind me of him, you know. The previous madman who fished here. Out on the lake in all weathers, talking to the fish, and the fish talking back, he said. Then one day he went off to the swamp and never came back. Go and look for him there, dearie, since you're so fond of water. And take an onion.\"",

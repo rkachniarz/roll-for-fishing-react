@@ -522,7 +522,8 @@ placeholder, it's added here.
   made from photos like the item icons. An event names its own with `art:`. *Replaces the default, an old scroll
   (`event/scroll`), that every event shows until it has its own; the scroll itself is a first draft for the owner's
   markup. Drawn as code with no photo, approved by the owner: `event/mechanical-bird` (the four bird events). Drawn,
-  waiting for its event: `event/old-cat` (8.9), from the owner's photo.*
+  waiting for its event: `event/old-cat` (8.9), from the owner's photo. From the owner's photo, approved:
+  `event/frog` (a common toad, on murky water).*
 - [ ] **CR-7** The map's marks (8.1, 12.1). *The paper and the outline are the owner's (D161). Still placeholders:
   the green and red circles (`src/ui/map.js`), until the owner's picture for each spot once it is discovered.*
 - [ ] **CR-8** Perk and ability icons (the action bar shows initials), and the look of a Greedy fish and a bent fish

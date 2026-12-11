@@ -145,6 +145,13 @@ Wikimedia Commons, used for shapes only, never traced or shipped. A contact shee
 
 ## Icons and painted spots
 
+### The toad's picture (CR-6)
+
+- **The owner's photo** of a toad floating in a water butt, seen from above (2026-12-11). Claude took it for a
+  common toad (*Bufo bufo*): warty orange-brown back, the big parotoid glands behind the eyes, a blunt snout
+  (fairly sure from the photo). The copper-gold iris with a flat pupil is the species' (Wikipedia, "Common toad"),
+  not seen in the photo.
+
 ### The mechanical bird's picture (CR-6)
 
 - **No photo:** drawn as code after the saker falcon (*Falco cherrug*), the falcon of the Eurasian steppe:
