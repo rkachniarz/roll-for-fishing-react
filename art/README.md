@@ -7,3 +7,6 @@ the art sheet and drawn over, and the templates for drawing face parts (`npm run
 **Not here:** how the art is made or why it looks so (`docs/art.md`, `docs/sources.md`).
 
 The game doesn't read this folder: a drawing becomes part of the game when Claude turns it into code.
+
+**Not here either:** minigame prototypes with the scripts that drew their art are in `prototypes/` (the old cat's
+petting game: `prototypes/cat-petting/`).
