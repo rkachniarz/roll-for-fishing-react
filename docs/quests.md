@@ -192,6 +192,43 @@ flowchart LR
   n_gourmet_wels_catfish["gourmet-wels-catfish"]
   u_dwarf_gourmet --> n_gourmet_wels_catfish
   n_gourmet_wels_catfish --> u_dwarf_gourmet
+  n_gourmet_supper["gourmet-supper"]
+  u_dwarf_gourmet --> n_gourmet_supper
+  n_gourmet_supper --> u_dwarf_gourmet
+  n_gourmet_supper --> u_chatter_gourmet
+  n_gourmet_supper_done["gourmet-supper-done"]
+  u_dwarf_gourmet --> n_gourmet_supper_done
+  n_gourmet_supper_done --> u_dwarf_gourmet
+  u_gourmet_walk(["gourmet-walk"])
+  n_gourmet_supper_done --> u_gourmet_walk
+  n_gourmet_supper_done --> u_chatter_gourmet
+  n_gourmet_lake_sturgeon["gourmet-lake-sturgeon"]
+  u_dwarf_gourmet --> n_gourmet_lake_sturgeon
+  n_gourmet_lake_sturgeon --> u_dwarf_gourmet
+  n_gourmet_sterlet["gourmet-sterlet"]
+  u_dwarf_gourmet --> n_gourmet_sterlet
+  n_gourmet_sterlet --> u_dwarf_gourmet
+  n_gourmet_sea_lamprey["gourmet-sea-lamprey"]
+  u_dwarf_gourmet --> n_gourmet_sea_lamprey
+  n_gourmet_sea_lamprey --> u_dwarf_gourmet
+  n_gourmet_walk["gourmet-walk"]
+  u_gourmet_walk --> n_gourmet_walk
+  u_gourmet_heads_home(["gourmet-heads-home"])
+  n_gourmet_walk --> u_gourmet_heads_home
+  u_gourmet_riverside(["gourmet-riverside"])
+  n_gourmet_walk --> u_gourmet_riverside
+  n_gourmet_walk --> u_chatter_gourmet
+  u_hotspot_river_upper_river_gourmet[/"hotspot river/upper-river/gourmet"/]
+  n_gourmet_walk --> u_hotspot_river_upper_river_gourmet
+  u_hotspot_town_inn_gourmet[/"hotspot town/inn/gourmet"/]
+  n_gourmet_walk --> u_hotspot_town_inn_gourmet
+  u_hotspot_town_inn_gourmet_table[/"hotspot town/inn/gourmet-table"/]
+  n_gourmet_walk --> u_hotspot_town_inn_gourmet_table
+  u_gourmet_heads_home -.-> n_gourmet_walk
+  n_gourmet_path["gourmet-path"]
+  u_gourmet_walk --> n_gourmet_path
+  n_gourmet_path --> u_gourmet_walk
+  n_gourmet_path --> u_chatter_gourmet
 ```
 
 | Name | Kind | Set by | Read by | Cleared by |
@@ -213,6 +250,7 @@ flowchart LR
 | `gourmet-grass-carp` | counter | [dwarf-gourmet](../content/events/dwarf-gourmet.md) (tally) | [dwarf-gourmet](../content/events/dwarf-gourmet.md) (count) |  |
 | `gourmet-grasslands-silverside` | counter | [dwarf-gourmet](../content/events/dwarf-gourmet.md) (tally) | [dwarf-gourmet](../content/events/dwarf-gourmet.md) (count) |  |
 | `gourmet-ide` | counter | [dwarf-gourmet](../content/events/dwarf-gourmet.md) (tally) | [dwarf-gourmet](../content/events/dwarf-gourmet.md) (count) |  |
+| `gourmet-lake-sturgeon` | counter | [dwarf-gourmet](../content/events/dwarf-gourmet.md) (tally) | [dwarf-gourmet](../content/events/dwarf-gourmet.md) (count) |  |
 | `gourmet-largemouth-bass` | counter | [dwarf-gourmet](../content/events/dwarf-gourmet.md) (tally) | [dwarf-gourmet](../content/events/dwarf-gourmet.md) (count) |  |
 | `gourmet-mainland-eel` | counter | [dwarf-gourmet](../content/events/dwarf-gourmet.md) (tally) | [dwarf-gourmet](../content/events/dwarf-gourmet.md) (count) |  |
 | `gourmet-mainland-mudminnow` | counter | [dwarf-gourmet](../content/events/dwarf-gourmet.md) (tally) | [dwarf-gourmet](../content/events/dwarf-gourmet.md) (count) |  |
@@ -220,13 +258,19 @@ flowchart LR
 | `gourmet-northern-pike` | counter | [dwarf-gourmet](../content/events/dwarf-gourmet.md) (tally) | [dwarf-gourmet](../content/events/dwarf-gourmet.md) (count) |  |
 | `gourmet-northern-snakehead` | counter | [dwarf-gourmet](../content/events/dwarf-gourmet.md) (tally) | [dwarf-gourmet](../content/events/dwarf-gourmet.md) (count) |  |
 | `gourmet-order` | flag | [dwarf-gourmet](../content/events/dwarf-gourmet.md) (set) | [dwarf-gourmet](../content/events/dwarf-gourmet.md) (no-flag), [dwarf-gourmet](../content/events/dwarf-gourmet.md) (flag), chatter gourmet (no-flag), chatter gourmet (flag) |  |
+| `gourmet-path` | flag | [gourmet-walk](../content/events/gourmet-walk.md) (set) | [gourmet-walk](../content/events/gourmet-walk.md) (no-flag), chatter gourmet (no-flag) |  |
 | `gourmet-perch` | counter | [dwarf-gourmet](../content/events/dwarf-gourmet.md) (tally) | [dwarf-gourmet](../content/events/dwarf-gourmet.md) (count) |  |
 | `gourmet-pumpkinseed` | counter | [dwarf-gourmet](../content/events/dwarf-gourmet.md) (tally) | [dwarf-gourmet](../content/events/dwarf-gourmet.md) (count) |  |
 | `gourmet-roach` | counter | [dwarf-gourmet](../content/events/dwarf-gourmet.md) (tally) | [dwarf-gourmet](../content/events/dwarf-gourmet.md) (count) |  |
 | `gourmet-rudd` | counter | [dwarf-gourmet](../content/events/dwarf-gourmet.md) (tally) | [dwarf-gourmet](../content/events/dwarf-gourmet.md) (count) |  |
+| `gourmet-sea-lamprey` | counter | [dwarf-gourmet](../content/events/dwarf-gourmet.md) (tally) | [dwarf-gourmet](../content/events/dwarf-gourmet.md) (count) |  |
 | `gourmet-silver-bream` | counter | [dwarf-gourmet](../content/events/dwarf-gourmet.md) (tally) | [dwarf-gourmet](../content/events/dwarf-gourmet.md) (count) |  |
+| `gourmet-sterlet` | counter | [dwarf-gourmet](../content/events/dwarf-gourmet.md) (tally) | [dwarf-gourmet](../content/events/dwarf-gourmet.md) (count) |  |
+| `gourmet-supper` | flag | [dwarf-gourmet](../content/events/dwarf-gourmet.md) (set) | [dwarf-gourmet](../content/events/dwarf-gourmet.md) (no-flag), [dwarf-gourmet](../content/events/dwarf-gourmet.md) (flag), chatter gourmet (flag) |  |
+| `gourmet-supper-done` | flag | [dwarf-gourmet](../content/events/dwarf-gourmet.md) (set) | [dwarf-gourmet](../content/events/dwarf-gourmet.md) (no-flag), [dwarf-gourmet](../content/events/dwarf-gourmet.md) (flag), [gourmet-walk](../content/events/gourmet-walk.md) (flag), chatter gourmet (no-flag) |  |
 | `gourmet-tench` | counter | [dwarf-gourmet](../content/events/dwarf-gourmet.md) (tally) | [dwarf-gourmet](../content/events/dwarf-gourmet.md) (count) |  |
 | `gourmet-trahira` | counter | [dwarf-gourmet](../content/events/dwarf-gourmet.md) (tally) | [dwarf-gourmet](../content/events/dwarf-gourmet.md) (count) |  |
+| `gourmet-walk` | timer | [gourmet-walk](../content/events/gourmet-walk.md) (timer) | [gourmet-heads-home](../content/events/gourmet-heads-home.md) (timer-done), [gourmet-riverside](../content/events/gourmet-riverside.md) (timer), chatter gourmet (timer), hotspot river/upper-river/gourmet (timer), hotspot town/inn/gourmet (no-timer), hotspot town/inn/gourmet-table (no-timer) | [gourmet-heads-home](../content/events/gourmet-heads-home.md) (clear) |
 | `gourmet-walleye` | counter | [dwarf-gourmet](../content/events/dwarf-gourmet.md) (tally) | [dwarf-gourmet](../content/events/dwarf-gourmet.md) (count) |  |
 | `gourmet-weatherfish` | counter | [dwarf-gourmet](../content/events/dwarf-gourmet.md) (tally) | [dwarf-gourmet](../content/events/dwarf-gourmet.md) (count) |  |
 | `gourmet-wels-catfish` | counter | [dwarf-gourmet](../content/events/dwarf-gourmet.md) (tally) | [dwarf-gourmet](../content/events/dwarf-gourmet.md) (count) |  |

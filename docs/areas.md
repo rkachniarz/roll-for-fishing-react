@@ -761,6 +761,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 - D236 One shape for every minigame, and the page in parts
 - D237 The racing league: a released roach, four spots in order, then the Crimson Dorado up the river
 - D238 Quests are checked both ways, and a hook is marked `kept:`
+- D242 The dwarf gourmet's supper, and his walk up the dwarves' path
 
 ## Minigames
 

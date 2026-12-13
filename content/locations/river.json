@@ -59,6 +59,7 @@
       "id": "upper-river",
       "name": "the upper river",
       "map": { "x": 195, "y": 291 },
+      "toldOnly": true,
       "placeholder": [
         "name"
       ],
@@ -182,6 +183,10 @@
           "id": "lace-plant",
           "weight": 2
         }
+      ],
+      "hotspots": [
+        { "id": "gourmet", "x": 196, "y": 96, "w": 14, "h": 30, "shape": "figure", "colour": "#5a3a2a", "person": "gourmet",
+          "needs": ["timer gourmet-walk"], "event": "gourmet-riverside", "chatter": "gourmet", "placeholder": true }
       ]
     },
     {

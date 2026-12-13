@@ -114,11 +114,12 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
 - [x] **8.29** The main questline's first step: from day 4, the innkeeper asks for three watershield for the stew
   and shows the still water, which is no longer noticed by casting (`toldOnly`); `needs: days` (D229). The steps
   after it need `main-herb-done`; the owner writes them.
-- [ ] **8.27** The dwarves' path to the upper river (D228): the dwarf gourmet's next quest, once his first order is
-  done, which points out the upper river (`learn: spot river upper-river`) and brings it back into the demo. Until
-  it exists he only says "another time". Questions for the owner before it starts: what he asks for, and how the path
-  is shown (a guide, a map, an escort?). Today the upper river is known as soon as the river opens, so it shows greyed
-  on the map from the dwarf's first reward on; the quest will want it `learnAfter` or behind a need.
+- [x] **8.27** The dwarves' path to the upper river (D228, D242): the dwarf gourmet's supper, four river-mouth fish
+  (lake sturgeon, sterlet, sea lamprey, mainland eel), then he meets the player at the river mouth and walks them up
+  to the upper river, fishing beside them a few casts (`dwarf-gourmet`, `gourmet-walk`, `gourmet-riverside`,
+  `gourmet-heads-home`). The upper river is `toldOnly` now. *Waiting:* the upper river stays off in the demo (the
+  owner, 2026-12-13), so the walk can't start until `content/rules/demo.json` switches it on. Never played in a
+  browser.
 - [ ] **8.28** The lower river, working differently (the owner, 2026-12-09, D228): how it is reached and what is
   there, still the owner's to say. Today it is noticed after 20 casts at the river, and the bottle quest sends the
   player there; both wait, out of play, while it is off.

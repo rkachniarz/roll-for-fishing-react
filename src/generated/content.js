@@ -10741,6 +10741,7 @@ export const content = {
             "x": 195,
             "y": 291
           },
+          "toldOnly": true,
           "placeholder": [
             "name"
           ],
@@ -10863,6 +10864,27 @@ export const content = {
             {
               "id": "lace-plant",
               "weight": 2
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "gourmet",
+              "x": 196,
+              "y": 96,
+              "w": 14,
+              "h": 30,
+              "shape": "figure",
+              "colour": "#5a3a2a",
+              "person": "gourmet",
+              "needs": [
+                {
+                  "kind": "timer",
+                  "name": "gourmet-walk"
+                }
+              ],
+              "event": "gourmet-riverside",
+              "chatter": "gourmet",
+              "placeholder": true
             }
           ]
         },
@@ -11529,10 +11551,15 @@ export const content = {
               "shape": "figure",
               "colour": "#5a3a2a",
               "person": "gourmet",
+              "needs": [
+                {
+                  "kind": "no-timer",
+                  "name": "gourmet-walk"
+                }
+              ],
               "event": "dwarf-gourmet",
               "chatter": "gourmet",
-              "placeholder": true,
-              "needs": []
+              "placeholder": true
             },
             {
               "id": "gourmet-table",
@@ -11542,8 +11569,13 @@ export const content = {
               "h": 22,
               "shape": "ellipse",
               "colour": "#7a5030",
-              "placeholder": true,
-              "needs": []
+              "needs": [
+                {
+                  "kind": "no-timer",
+                  "name": "gourmet-walk"
+                }
+              ],
+              "placeholder": true
             }
           ]
         },
@@ -16763,6 +16795,58 @@ export const content = {
             {
               "kind": "flag",
               "name": "gourmet-done"
+            },
+            {
+              "kind": "no-flag",
+              "name": "gourmet-path"
+            }
+          ]
+        },
+        {
+          "id": "supper",
+          "text": "chatter.gourmet.lines.supper.text",
+          "needs": [
+            {
+              "kind": "flag",
+              "name": "gourmet-supper"
+            },
+            {
+              "kind": "no-flag",
+              "name": "gourmet-supper-done"
+            }
+          ]
+        },
+        {
+          "id": "eel",
+          "text": "chatter.gourmet.lines.eel.text",
+          "needs": [
+            {
+              "kind": "flag",
+              "name": "gourmet-supper"
+            },
+            {
+              "kind": "no-flag",
+              "name": "gourmet-supper-done"
+            }
+          ]
+        },
+        {
+          "id": "rapids",
+          "text": "chatter.gourmet.lines.rapids.text",
+          "needs": [
+            {
+              "kind": "timer",
+              "name": "gourmet-walk"
+            }
+          ]
+        },
+        {
+          "id": "home",
+          "text": "chatter.gourmet.lines.home.text",
+          "needs": [
+            {
+              "kind": "timer",
+              "name": "gourmet-walk"
             }
           ]
         }
@@ -19927,9 +20011,101 @@ export const content = {
                 {
                   "kind": "flag",
                   "name": "gourmet-done"
+                },
+                {
+                  "kind": "no-flag",
+                  "name": "gourmet-supper"
                 }
               ],
               "text": "event.dwarf-gourmet.start.text.72"
+            },
+            "event.dwarf-gourmet.start.text.73",
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-supper"
+                },
+                {
+                  "kind": "no-flag",
+                  "name": "gourmet-supper-done"
+                }
+              ],
+              "text": "event.dwarf-gourmet.start.text.74"
+            },
+            "event.dwarf-gourmet.start.text.75",
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-supper"
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-lake-sturgeon",
+                  "min": 0,
+                  "max": 0
+                }
+              ],
+              "text": "event.dwarf-gourmet.start.text.76"
+            },
+            "event.dwarf-gourmet.start.text.77",
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-supper"
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-sterlet",
+                  "min": 0,
+                  "max": 0
+                }
+              ],
+              "text": "event.dwarf-gourmet.start.text.78"
+            },
+            "event.dwarf-gourmet.start.text.79",
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-supper"
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-sea-lamprey",
+                  "min": 0,
+                  "max": 0
+                }
+              ],
+              "text": "event.dwarf-gourmet.start.text.80"
+            },
+            "event.dwarf-gourmet.start.text.81",
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-supper"
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-mainland-eel",
+                  "min": 0,
+                  "max": 0
+                }
+              ],
+              "text": "event.dwarf-gourmet.start.text.82"
+            },
+            "event.dwarf-gourmet.start.text.83",
+            {
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-supper-done"
+                }
+              ],
+              "text": "event.dwarf-gourmet.start.text.84"
             }
           ],
           "choices": [
@@ -20528,6 +20704,124 @@ export const content = {
                 "event.dwarf-gourmet.start.3"
               ],
               "to": "end",
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-done"
+                },
+                {
+                  "kind": "no-flag",
+                  "name": "gourmet-supper"
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-supper",
+                  "set": true
+                }
+              ]
+            },
+            {
+              "text": [
+                "event.dwarf-gourmet.start.4"
+              ],
+              "to": "start",
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-supper"
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "fish",
+                  "which": "species",
+                  "species": "lake-sturgeon",
+                  "count": 1,
+                  "tally": {
+                    "name": "gourmet-lake-sturgeon",
+                    "to": 1
+                  }
+                },
+                {
+                  "kind": "fish",
+                  "which": "species",
+                  "species": "sterlet",
+                  "count": 1,
+                  "tally": {
+                    "name": "gourmet-sterlet",
+                    "to": 1
+                  }
+                },
+                {
+                  "kind": "fish",
+                  "which": "species",
+                  "species": "sea-lamprey",
+                  "count": 1,
+                  "tally": {
+                    "name": "gourmet-sea-lamprey",
+                    "to": 1
+                  }
+                },
+                {
+                  "kind": "fish",
+                  "which": "species",
+                  "species": "mainland-eel",
+                  "count": 1,
+                  "tally": {
+                    "name": "gourmet-mainland-eel",
+                    "to": 1
+                  }
+                }
+              ]
+            },
+            {
+              "text": [
+                "event.dwarf-gourmet.start.5"
+              ],
+              "to": "supper",
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-supper"
+                },
+                {
+                  "kind": "no-flag",
+                  "name": "gourmet-supper-done"
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-lake-sturgeon",
+                  "min": 1,
+                  "max": null
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-sterlet",
+                  "min": 1,
+                  "max": null
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-sea-lamprey",
+                  "min": 1,
+                  "max": null
+                },
+                {
+                  "kind": "count",
+                  "name": "gourmet-mainland-eel",
+                  "min": 1,
+                  "max": null
+                }
+              ],
+              "effects": []
+            },
+            {
+              "text": [
+                "event.dwarf-gourmet.start.6"
+              ],
+              "to": "end",
               "needs": [],
               "effects": []
             }
@@ -20564,6 +20858,31 @@ export const content = {
                   "what": "spot",
                   "location": "river",
                   "id": "river-mouth"
+                }
+              ]
+            }
+          ]
+        },
+        "supper": {
+          "text": [
+            "event.dwarf-gourmet.supper.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.dwarf-gourmet.supper.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-supper-done",
+                  "set": true
+                },
+                {
+                  "kind": "xp",
+                  "add": 250
                 }
               ]
             }
@@ -20884,6 +21203,151 @@ export const content = {
         }
       },
       "art": "frog"
+    },
+    "gourmet-heads-home": {
+      "id": "gourmet-heads-home",
+      "title": [
+        "event.gourmet-heads-home.title"
+      ],
+      "once": true,
+      "trigger": "needs",
+      "needs": [
+        {
+          "kind": "timer-done",
+          "name": "gourmet-walk"
+        }
+      ],
+      "first": "start",
+      "slides": {
+        "start": {
+          "text": [
+            "event.gourmet-heads-home.start.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.gourmet-heads-home.start.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-walk",
+                  "set": false
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "face": "gourmet",
+      "placeholder": true
+    },
+    "gourmet-riverside": {
+      "id": "gourmet-riverside",
+      "title": [
+        "event.gourmet-riverside.title"
+      ],
+      "once": false,
+      "trigger": "tap",
+      "needs": [
+        {
+          "kind": "spot",
+          "id": "upper-river"
+        },
+        {
+          "kind": "timer",
+          "name": "gourmet-walk"
+        }
+      ],
+      "first": "start",
+      "slides": {
+        "start": {
+          "text": [
+            "event.gourmet-riverside.start.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.gourmet-riverside.start.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        }
+      },
+      "face": "gourmet",
+      "placeholder": true
+    },
+    "gourmet-walk": {
+      "id": "gourmet-walk",
+      "title": [
+        "event.gourmet-walk.title"
+      ],
+      "once": true,
+      "trigger": "arrive",
+      "needs": [
+        {
+          "kind": "spot",
+          "id": "river-mouth"
+        },
+        {
+          "kind": "flag",
+          "name": "gourmet-supper-done"
+        },
+        {
+          "kind": "no-flag",
+          "name": "gourmet-path"
+        }
+      ],
+      "first": "start",
+      "slides": {
+        "start": {
+          "text": [
+            "event.gourmet-walk.start.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.gourmet-walk.start.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "flag",
+                  "name": "gourmet-path",
+                  "set": true
+                },
+                {
+                  "kind": "learn",
+                  "what": "spot",
+                  "location": "river",
+                  "id": "upper-river"
+                },
+                {
+                  "kind": "go",
+                  "location": "river",
+                  "spot": "upper-river"
+                },
+                {
+                  "kind": "timer",
+                  "name": "gourmet-walk",
+                  "die": "d4",
+                  "add": 2,
+                  "unit": "casts",
+                  "here": true
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "face": "gourmet",
+      "placeholder": true
     },
     "grandma-madman": {
       "id": "grandma-madman",
@@ -26415,6 +26879,10 @@ export const strings = {
     "chatter.gourmet.lines.cooks.text": "River fish, river fish. That's all the cooks ever talk about.",
     "chatter.gourmet.lines.napkin.text": "A good napkin is half the meal.",
     "chatter.gourmet.lines.upriver.text": "Upriver, now. That's where the real eating is.",
+    "chatter.gourmet.lines.supper.text": "A sturgeon. I'd give my second-best axe for a sturgeon.",
+    "chatter.gourmet.lines.eel.text": "Mud, they say. We'll see about that.",
+    "chatter.gourmet.lines.rapids.text": "Hear that? Proper water.",
+    "chatter.gourmet.lines.home.text": "Trout for breakfast. Like home.",
     "chatter.guild-man.lines.a-moment.text": "A moment of your time.",
     "chatter.guild-man.lines.rats-returned.text": "The rat problem has returned.",
     "chatter.guild-man.lines.not-nineteen.text": "Twenty ratfish. Not nineteen.",
@@ -26645,13 +27113,30 @@ export const strings = {
     "event.dwarf-gourmet.start.text.69": " ",
     "event.dwarf-gourmet.start.text.70": "· wels catfish",
     "event.dwarf-gourmet.start.text.71": " ",
-    "event.dwarf-gourmet.start.text.72": "The dwarf pats his belly. \"The river mouth suits you, I hope. Upriver, now, there's a path only my kin know. Another time, friend.\"",
+    "event.dwarf-gourmet.start.text.72": "The dwarf pats his belly. \"The river mouth suits you, I hope. Now, at home we eat trout and grayling till our beards smell of them. But some fish never swim up to Ferrstad: the sturgeon, the sterlet. And the lamprey and the eel, which my cousins swear taste of mud. Bring me one of each and I'll be the judge of that. They bite at night, mind, and mostly in spring.\"",
+    "event.dwarf-gourmet.start.text.73": " ",
+    "event.dwarf-gourmet.start.text.74": "The dwarf taps his empty plate. \"Supper isn't served yet.\" Still wanted:",
+    "event.dwarf-gourmet.start.text.75": " ",
+    "event.dwarf-gourmet.start.text.76": "· lake sturgeon",
+    "event.dwarf-gourmet.start.text.77": " ",
+    "event.dwarf-gourmet.start.text.78": "· sterlet",
+    "event.dwarf-gourmet.start.text.79": " ",
+    "event.dwarf-gourmet.start.text.80": "· sea lamprey",
+    "event.dwarf-gourmet.start.text.81": " ",
+    "event.dwarf-gourmet.start.text.82": "· mainland eel",
+    "event.dwarf-gourmet.start.text.83": " ",
+    "event.dwarf-gourmet.start.text.84": "The dwarf folds his napkin. \"Meet me at the river mouth, friend. My kin have a path upriver, and I'll walk you up it myself.\"",
     "event.dwarf-gourmet.start.0": "One of everything? I'll see what I can catch",
     "event.dwarf-gourmet.start.1": "Hand over what he still lacks",
     "event.dwarf-gourmet.start.2": "That is all of them",
-    "event.dwarf-gourmet.start.3": "Not now",
+    "event.dwarf-gourmet.start.3": "Sturgeon, sterlet, lamprey, eel. I'll see what bites",
+    "event.dwarf-gourmet.start.4": "Hand over the fish for his supper",
+    "event.dwarf-gourmet.start.5": "Supper is served",
+    "event.dwarf-gourmet.start.6": "Not now",
     "event.dwarf-gourmet.done.text": "The dwarf tastes the last of them, closes his eyes and sighs. \"The lake is not half bad. But the river, now...\" He draws you a map on his napkin: a path along the shore, down to where the river meets the lake. \"Go and see the river mouth. Tell me what bites.\"",
     "event.dwarf-gourmet.done.0": "I will",
+    "event.dwarf-gourmet.supper.text": "The dwarf eats in silence: the sturgeon first, then the sterlet, then, with a frown, the lamprey and the eel. At last he wipes his beard. \"My cousins are wrong about the eel. Don't tell them I said so.\" He pushes back his chair. \"You've earned the path. Meet me at the river mouth and I'll walk you up it.\"",
+    "event.dwarf-gourmet.supper.0": "I'll be there",
     "event.escaped-prisoner.title": "A man in the reeds",
     "event.escaped-prisoner.start.text": "The reeds thrash and part. A man crashes out of them, wild-eyed, his wrists in iron and a length of chain dragging in the mud. He sees you and goes still. Then he hisses:\n\n\"You haven't seen anything.\"\n\nHe sinks down among the reeds and is gone from sight, though not, you suspect, very far.",
     "event.escaped-prisoner.start.0": "Fish on",
@@ -26681,6 +27166,15 @@ export const strings = {
     "event.frog.observe.0": "Thank you, toad",
     "event.frog.lunge.text": "You lunge. Your hand closes on cold mud, your sleeve fills with water, and the toad is floating a little further out, still watching you.",
     "event.frog.lunge.0": "Well, shit.",
+    "event.gourmet-heads-home.title": "Back to the inn",
+    "event.gourmet-heads-home.start.text": "The dwarf reels in, empty-handed and content. \"That's my belly telling me it's time for the inn. You know the way now, friend. Mind the rune stone.\"",
+    "event.gourmet-heads-home.start.0": "Thank him",
+    "event.gourmet-riverside.title": "A dwarf on the bank",
+    "event.gourmet-riverside.start.text": "The dwarf doesn't look up from his line. \"Quiet water's for lake folk. Here the fish fight the river all their lives, and it makes them taste of something.\" He nods upstream. \"Further up, where the river comes out of the mountain, there are fish as long as I am. Not today, though.\"",
+    "event.gourmet-riverside.start.0": "Leave him to his line",
+    "event.gourmet-walk.title": "The dwarves' path",
+    "event.gourmet-walk.start.text": "The dwarf from the inn is sitting on a stone by the water, his napkin tucked into his belt. \"There you are. Come on, then.\" He leads you along the bank, past a stone with a dwarven rune cut into it, onto a path you would never have found yourself. It climbs beside the river for an hour or more, until the water runs fast and clear over the stones. \"My kin's water,\" he says. \"Trout, grayling, and the big ones further up. Let's see what bites.\"",
+    "event.gourmet-walk.start.0": "Cast beside him",
     "event.grandma-madman.title": "The Onion Grandma remembers",
     "event.grandma-madman.start.text": "The Onion Grandma waves you over to the hearth. \"You remind me of him, you know. The previous madman who fished here. Out on the lake in all weathers, talking to the fish, and the fish talking back, he said. Then one day he went off to the swamp and never came back. Go and look for him there, dearie, since you're so fond of water. And take an onion.\"",
     "event.grandma-madman.start.0": "The swamp. I'll go and look.",
@@ -27042,8 +27536,12 @@ export const placeholderKeys = [
   "chatter.drunk.lines.round.text",
   "chatter.gourmet.lines.bucket.text",
   "chatter.gourmet.lines.cooks.text",
+  "chatter.gourmet.lines.eel.text",
+  "chatter.gourmet.lines.home.text",
   "chatter.gourmet.lines.hungry.text",
   "chatter.gourmet.lines.napkin.text",
+  "chatter.gourmet.lines.rapids.text",
+  "chatter.gourmet.lines.supper.text",
   "chatter.gourmet.lines.upriver.text",
   "chatter.guild-man.lines.ladder.text",
   "chatter.guild-man.lines.not-nineteen.text",
@@ -27112,6 +27610,9 @@ export const placeholderKeys = [
   "event.dwarf-gourmet.start.1",
   "event.dwarf-gourmet.start.2",
   "event.dwarf-gourmet.start.3",
+  "event.dwarf-gourmet.start.4",
+  "event.dwarf-gourmet.start.5",
+  "event.dwarf-gourmet.start.6",
   "event.dwarf-gourmet.start.text.0",
   "event.dwarf-gourmet.start.text.1",
   "event.dwarf-gourmet.start.text.10",
@@ -27183,8 +27684,22 @@ export const placeholderKeys = [
   "event.dwarf-gourmet.start.text.70",
   "event.dwarf-gourmet.start.text.71",
   "event.dwarf-gourmet.start.text.72",
+  "event.dwarf-gourmet.start.text.73",
+  "event.dwarf-gourmet.start.text.74",
+  "event.dwarf-gourmet.start.text.75",
+  "event.dwarf-gourmet.start.text.76",
+  "event.dwarf-gourmet.start.text.77",
+  "event.dwarf-gourmet.start.text.78",
+  "event.dwarf-gourmet.start.text.79",
   "event.dwarf-gourmet.start.text.8",
+  "event.dwarf-gourmet.start.text.80",
+  "event.dwarf-gourmet.start.text.81",
+  "event.dwarf-gourmet.start.text.82",
+  "event.dwarf-gourmet.start.text.83",
+  "event.dwarf-gourmet.start.text.84",
   "event.dwarf-gourmet.start.text.9",
+  "event.dwarf-gourmet.supper.0",
+  "event.dwarf-gourmet.supper.text",
   "event.dwarf-gourmet.title",
   "event.escaped-prisoner.start.0",
   "event.escaped-prisoner.start.text",
@@ -27206,6 +27721,15 @@ export const placeholderKeys = [
   "event.fish-cant-swim.start.1",
   "event.fish-cant-swim.start.text",
   "event.fish-cant-swim.title",
+  "event.gourmet-heads-home.start.0",
+  "event.gourmet-heads-home.start.text",
+  "event.gourmet-heads-home.title",
+  "event.gourmet-riverside.start.0",
+  "event.gourmet-riverside.start.text",
+  "event.gourmet-riverside.title",
+  "event.gourmet-walk.start.0",
+  "event.gourmet-walk.start.text",
+  "event.gourmet-walk.title",
   "event.grandma-madman.start.0",
   "event.grandma-madman.start.text",
   "event.grandma-madman.title",

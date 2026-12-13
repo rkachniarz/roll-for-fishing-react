@@ -192,6 +192,7 @@
           "shape": "figure",
           "colour": "#5a3a2a",
           "person": "gourmet",
+          "needs": ["no-timer gourmet-walk"],
           "event": "dwarf-gourmet",
           "chatter": "gourmet",
           "placeholder": true
@@ -204,6 +205,7 @@
           "h": 22,
           "shape": "ellipse",
           "colour": "#7a5030",
+          "needs": ["no-timer gourmet-walk"],
           "placeholder": true
         }
       ]
