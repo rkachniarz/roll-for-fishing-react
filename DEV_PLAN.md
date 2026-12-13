@@ -22,9 +22,12 @@ D234, D236, D237), every minigame in one shape and `src/main.js` in parts in `sr
 starting stats and the three classes, is done (D213–D226) and measured: the Rogue levels as fast as the Fighter and
 the Wizard slowest, a question for the owner in REVIEW.md. The game plays as a demo with fewer spots, tracked in
 [docs/locations.md](docs/locations.md), and a dwarf at the inn shows the way to the river mouth (8.26, D228); the
-still water and the swamp are told of only, the swamp by one of three ways a game (8.29, 8.30, D229, D231). Quests are checked both ways and mapped in `docs/quests.md` (8.31, D238). Open next: the dwarves'
-path upriver and the lower river (8.27, 8.28), the rest of the town, supplies, companions, 3D figures and the peoples'
-differences (8.3, 8.8, 8.9, 8.14, 8.15), the dice's feel and the installable game (9.5, 9.6), the folklore events and
+still water and the swamp are told of only, the swamp by one of three ways a game (8.29, 8.30, D229, D231). Quests are checked both ways and mapped in `docs/quests.md` (8.31, D238). The dwarf gourmet's
+supper and walk up the dwarves' path are in, waiting on the upper river to come on in the demo (8.27, D247). The
+wider world has begun: what a person holds, who is in the inn as a dice mock on the art sheet, and guests who
+remember (D240–D244); next, the inn list in the game. The stew as the world sim's end result is designed, not
+planned (From our talks). Open next: the inn list, the lower river (8.28), the rest of the town, supplies, the old
+cat with its finished petting prototype to port, 3D figures and the peoples' differences (8.3, 8.8, 8.9, 8.14, 8.15), the dice's feel and the installable game (9.5, 9.6), the folklore events and
 balance by simulation (11.10, 11.15), the open question Q-40, and the creative track (`CR-n`). What is finished,
 task by task and with what was measured, is in [docs/history.md](docs/history.md).
 
@@ -104,6 +107,9 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
   consumables and gear as the reward (7.7 and 7.8 are built; town questions 26–29).
 - [ ] **8.9** Companions at the fishing spot: the cat, once it trusts the player (`docs/ideas.md`, town questions
   30–32). A placeholder cat until CR-5.
+  - [ ] Port the petting minigame (`prototypes/cat-petting/`, finished and approved by the owner 2026-12-12) with
+    the `minigame-port` skill: the old cat asleep by the inn's fire, tapped to pet, about 20 s of good petting gives
+    "Warm and Calm". Its "Needs from the game" are in the SPEC comment at the top of `cat-petting.html`.
 - [ ] **8.14** Town figures from a 3D stand-in (D187): a page in this repo (as `editor.html` is; three.js as an ES
   module, no build step) where a scene's painting sits behind a few boxes and sliders move the camera (height, angle,
   lens) and the light until the boxes sit on the painted floor, bar and table; blocky figures posed there with short
@@ -337,6 +343,9 @@ needs a little engine work of its own; none is scheduled.
 ## Ideas for later
 
 Not scheduled, and with less behind them than the above.
+
+- **Ice floes in winter** (the owner, 2026-12-13; `docs/ideas.md`): the water never freezes (D149), but winter could
+  bring floes drifting on it. Nothing more decided.
 
 - **A precision timing bar for the cast**: tap a spot, a bar appears with a marker running up and down; the target
   area depends on the rod's quality, the marker's speed on the wind. The scatter (D85) would carry over to it. The
