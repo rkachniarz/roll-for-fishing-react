@@ -195,9 +195,10 @@ and it's the way the spots will be made (CR-1).
     stumps, banks, rocks.
   - **The water stays open (D149)**: it turns a colder grey and mirrors a pale overcast, with fewer leaves on it and
     fewer glints.
-  - **Two winters look different.** Late November with no snow (the reedy shore's winter, D118) is dark and brown;
-    a snowy winter is pale and grey. Which one a spot shows is a choice to make per spot until the snow comes from the
-    weather.
+  - **Dead reeds stay pale straw all winter,** with or without snow. The owner's November photo showed them dark
+    brown, but that was the heavy cloud; their close-up shows them straw, and the reedy shore's winter follows the
+    close-up (D246). With no snow the rest of a winter spot is darker and browner than with snow, but the reeds
+    don't change.
 - **Reeds through the year** (CR-24, D246), for any painting with reeds:
   - **Cattails:** in summer (June, July) the head is a green-brown spike with a gold male spike of pollen above it;
     in autumn a velvet brown cigar, a few bursting; in winter near black and the strongest dark in the reed bed,

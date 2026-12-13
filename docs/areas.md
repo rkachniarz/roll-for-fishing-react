@@ -519,7 +519,7 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 - D115 The pond trial is the reedy shore's scene, as a trial _(refined by D116 and D117)_
 - D116 The pond is still water, not the reedy shore _(refined by D117)_
 - D117 The reedy shore painted
-- D118 The reedy shore in all four seasons; the original scene off the art sheet
+- D118 The reedy shore in all four seasons; the original scene off the art sheet _(refined by D246)_
 - D128 Jump In becomes the dive _(refined by D130, D139, D202, D218 and D225)_
 - D131 Every fish drawn to swim
 - D132 Alegreya Sans by default, Pixelify Sans as a setting

@@ -33,9 +33,8 @@ Newest first.
   Too many, too few, too bright?
 - **Spring's tattered heads** at the reedy shore: last year's, faded, mostly fluff. There are few of them (2% of the
   blades, as before), so they're easy to miss.
-- **Winter's heads** at the reedy shore are now near black, and their tufts of fluff show more. Your close-up has the
-  winter stalks pale straw; the reedy shore's are dark brown, from your November photo. Lighten them to match the
-  close-up, or keep the November look (a snowless winter is darker)?
+- **The reedy shore's winter reeds,** repainted pale straw from your close-up (your pick): the exact straw colours
+  (`REEDY_WINTER` in `src/scene/reedy.js`) are mine, matched by eye to the photo.
 - **The common reeds' plumes in winter** (the still water's front clump and lone reed): pale and fuller, on about
   half the stems.
 

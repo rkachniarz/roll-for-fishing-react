@@ -4,7 +4,8 @@
 // a photo of dense summer reeds (docs/design/photo-reeds-dense.jpg) and one of
 // the same reeds in late November (photo-reedy-shore-november.jpg), which is
 // how they look all winter. Four seasons (D118): spring's vivid green with last
-// year's stalks still standing, summer, autumn turning, winter's dark brown.
+// year's stalks still standing, summer, autumn turning, winter's pale straw with
+// near-black heads (D246, from photo-winter-cattails.jpg).
 //
 // Eye level, looking far out over the open lake: a bare horizon at row
 // 110 (no far shore), then water to the bottom of the view. Two banks of
@@ -141,10 +142,13 @@ export const REEDY_AUTUMN = {
 };
 
 /**
- * Winter, from the owner's November photo, a little lighter than it came out
- * under the cloud: the cattails dark brown-grey with their brown heads, some
- * gone to fluff, dry pale grass sweeping between, big grey-white clouds over
- * a cold blue sky, and the water silvery where it mirrors them.
+ * Winter, from the owner's November photo for the layout, the sky and the
+ * water: big grey-white clouds over a cold blue sky, the water silvery where it
+ * mirrors them. The reeds' colours are from the owner's close-up of winter
+ * cattails (photo-winter-cattails.jpg; the owner's pick, 2026-12-13, D246):
+ * stalks bleached pale straw, the heads near black against them, some gone to
+ * fluff, dry pale grass sweeping between. Only the shadows deep in the bank
+ * stay dark.
  */
 export const REEDY_WINTER = {
   ...REEDY,
@@ -154,18 +158,18 @@ export const REEDY_WINTER = {
   waterNear: '#647893',
   waterDeep: '#4a5c76',
   waterDark: '#33425a',
-  waterReed: '#2c261f',
+  waterReed: '#463c2d',
   waveLight: '#e2e7ec',
   waveDark: '#3d4b60',
-  reedDeep: '#211a14',
-  reedDark: '#372c22',
-  reedMid: '#4b3d30',
-  reedGreen: '#5f4e3d',
-  reedLight: '#7a6550',
-  reedSilver: '#a8977a',
-  reedPale: '#c9bba0',
-  dead: '#8a7558',
-  deadLight: '#ad9878',
+  reedDeep: '#3a3022',
+  reedDark: '#5b4a32',
+  reedMid: '#7d6644',
+  reedGreen: '#9a8056',
+  reedLight: '#b69a69',
+  reedSilver: '#ccb588',
+  reedPale: '#e0d2ae',
+  dead: '#6e5a3c',
+  deadLight: '#8f7650',
   // Near black, so they stand out from the stalks as in the owner's close-up
   // of winter cattails (photo-winter-cattails.jpg, CR-24).
   head: '#22170f',
