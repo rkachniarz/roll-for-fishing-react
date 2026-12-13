@@ -118,6 +118,15 @@ export const POND = {
   reedLeafPale: '#aebfa5',
   reedLeafYellow: '#a9a866',
   reedPlume: '#5c3f35',
+  // A plume's lit and shaded edges: the same brown in autumn and summer, the
+  // photo's plumes being thin; winter's are fluffed out and pale (POND_WINTER).
+  reedPlumeLight: '#5c3f35',
+  reedPlumeDark: '#5c3f35',
+  // The cattails' male spikes in flower, gold with pollen, above the green
+  // heads in summer (June and July; drawn whenever the summer painting shows).
+  pollen: '#c9a53a',
+  // A cattail's head bursting into seed fluff, from late autumn on.
+  fluff: '#d8cdbb',
   // The lone reed on the right, lit from behind.
   reedLimeDark: '#5b7a3f',
   reedLime: '#88a656',
@@ -237,7 +246,11 @@ export const POND_WINTER = {
   reedLeafLight: '#9c8459',
   reedLeafPale: '#b8a376',
   reedLeafYellow: '#a3895b',
-  reedPlume: '#46322a',
+  // Common reed's plumes in winter: gone to seed, silvery buff and feathery,
+  // standing all winter on the bleached stems.
+  reedPlume: '#b3a48a',
+  reedPlumeLight: '#d8cfbd',
+  reedPlumeDark: '#8a7b64',
   reedLimeDark: '#7b6442',
   reedLime: '#a98f60',
   reedLimePale: '#d0bb8c',
@@ -250,21 +263,27 @@ export const POND_WINTER = {
  * What changes with the season besides the colours. `heads`: how many of the
  * bed's brown blades carry a cattail's head; `bare`: how many of the beech's
  * leaves are gone; `broken`: how many of the bed's blades are snapped over;
- * `snow`: snow on the trees, the logs and the heads.
+ * `snow`: snow on the trees, the logs and the heads. The reeds through the
+ * year (CR-24): `bloom`, the cattails flowering, a gold male spike over each
+ * head (summer); `fluff`, how many heads are bursting into seed fluff;
+ * `plumes`, how many of the front common reeds carry a plume, and
+ * `plumeWidth` how full it is (thin when new, fluffed out by winter).
  * @typedef {{ palette: typeof POND, greenReeds: number, floating: number, glints: number, canopy: boolean,
- *   heads: number, bare: number, broken: number, snow: boolean }} PondSeason
+ *   heads: number, bare: number, broken: number, snow: boolean,
+ *   bloom: boolean, fluff: number, plumes: number, plumeWidth: number }} PondSeason
  * @type {Record<'autumn' | 'summer' | 'winter', PondSeason>}
  */
 export const POND_SEASONS = {
-  autumn: { palette: POND, greenReeds: 0.3, floating: 190, glints: 34, canopy: false, heads: 0.15, bare: 0.15, broken: 0, snow: false },
+  autumn: { palette: POND, greenReeds: 0.3, floating: 190, glints: 34, canopy: false, heads: 0.15, bare: 0.15, broken: 0, snow: false, bloom: false, fluff: 0.15, plumes: 0.2, plumeWidth: 1.4 },
   // Summer: a reed bed mostly green, few leaves on the water, the wind
   // catching the light in more places, and the trees in full leaf.
-  summer: { palette: POND_SUMMER, greenReeds: 0.85, floating: 24, glints: 70, canopy: true, heads: 0.15, bare: 0.15, broken: 0, snow: false },
+  summer: { palette: POND_SUMMER, greenReeds: 0.85, floating: 24, glints: 70, canopy: true, heads: 0.15, bare: 0.15, broken: 0, snow: false, bloom: true, fluff: 0, plumes: 0.2, plumeWidth: 1.4 },
   // Winter: no green left, about a third of the cattails with heads (the
   // close-up photo shows one stalk in three or four; a snapped one loses its
   // head, so 0.42 of them grow one), many snapped, a few dead leaves
-  // on the water, fewer glints under the overcast, the beech nearly bare.
-  winter: { palette: POND_WINTER, greenReeds: 0, floating: 10, glints: 26, canopy: false, heads: 0.42, bare: 0.8, broken: 0.25, snow: true },
+  // on the water, fewer glints under the overcast, the beech nearly bare;
+  // the common reeds' plumes gone to seed, on more stems and fuller.
+  winter: { palette: POND_WINTER, greenReeds: 0, floating: 10, glints: 26, canopy: false, heads: 0.42, bare: 0.8, broken: 0.25, snow: true, bloom: false, fluff: 0.2, plumes: 0.45, plumeWidth: 2.6 },
 };
 
 /** The beech's last leaves in winter: dead, brown, a shade side darker. */
@@ -474,7 +493,9 @@ function growReeds(rand) {
         lean: (rand() - 0.5) * 0.16,
         curve: green && rand() < 0.4 ? (rand() < 0.5 ? -1 : 1) * (0.6 + rand() * 1.2) : 0,
         color: green ? pick(rand, [P.reedGreen, P.reedGreenLight]) : pick(rand, [P.reedBrown, P.reedTan, P.reedTan, P.reedDry]),
-        cattail: !green && rand() < S.heads,
+        // In flower the green blades carry heads too, picked without a draw so
+        // the summer painting's other draws stay where they were.
+        cattail: (!green && rand() < S.heads) || (green && S.bloom && (x * 13 + n * 7) % 9 === 0),
         // Snapped over partway up, the top folding down to one side (winter).
         kink: S.broken > 0 && rand() < S.broken ? 0.35 + rand() * 0.4 : 0,
         side: S.broken > 0 && rand() < 0.5 ? -1 : 1,
@@ -522,8 +543,13 @@ function paintReeds(blades) {
           const x = left + Math.round(b.lean * top) + sway;
           for (let i = top - 4; i < top - 1; i++) dot(g, x, REED_H - (WL - b.base) - 1 - i, P.cattail);
           dot(g, x + 1, REED_H - (WL - b.base) - 1 - (top - 3), P.cattail);
-          // A cap of snow on most heads (the close-up photo).
-          if (S.snow && (b.x + b.base) % 4 !== 0) dot(g, x, REED_H - (WL - b.base) - 1 - (top - 1), SNOW);
+          // Above the head: the male spike gold with pollen in summer, a cap
+          // of snow on most heads in winter (the close-up photo). A few heads
+          // bursting, a pale tuft at one side.
+          const over = REED_H - (WL - b.base) - 1 - (top - 1);
+          if (S.bloom) dot(g, x, over, P.pollen);
+          else if (S.snow && (b.x + b.base) % 4 !== 0) dot(g, x, over, SNOW);
+          if (((b.x * 7 + b.base * 3) % 20) / 20 < S.fluff) dot(g, x - 1, over + 2, P.fluff);
         }
       }
       return canvas;
@@ -1010,7 +1036,7 @@ const tonesOf = (p) => ({
   lit: [p.reedLeafPale, p.reedLeafLight, p.reedLeaf],
   yellow: [p.reedLeafPale, p.reedLeafYellow, p.reedLeaf],
   lime: [p.reedLimePale, p.reedLime, p.reedLimeDark],
-  plume: [p.reedPlume, p.reedPlume, p.reedPlume],
+  plume: [p.reedPlumeLight, p.reedPlume, p.reedPlumeDark],
 });
 let TONES = tonesOf(POND);
 
@@ -1048,9 +1074,10 @@ function growStem(out, stem, rand) {
       tone: rand() < 0.1 && stem.tone !== TONES.shadow ? TONES.yellow : stem.tone,
     });
   }
-  // A thin brown plume hanging off the top, as a few of the photo's reeds have.
+  // A plume hanging off the top: thin and brown, as a few of the photo's reeds
+  // have, fuller and pale once gone to seed (\`S.plumeWidth\`).
   if (stem.plume) {
-    out.ribbons.push({ x, y, angle: angle + 0.4, len: 12 + rand() * 6, droop: 1.6, width: 1.4, f: stem.len, tone: TONES.plume });
+    out.ribbons.push({ x, y, angle: angle + 0.4, len: 12 + rand() * 6, droop: 1.6, width: S.plumeWidth, f: stem.len, tone: TONES.plume });
   }
 }
 
@@ -1083,7 +1110,7 @@ function growClump(rand) {
         width: tone === TONES.shadow ? 3 : 3.4,
         gap: 9,
         tone,
-        plume: tone !== TONES.lit && rand() < 0.2,
+        plume: tone !== TONES.lit && rand() < S.plumes,
       }, rand);
     }
   }
@@ -1094,9 +1121,10 @@ function growClump(rand) {
 function growLoneReed(rand) {
   /** @type {ReedPlant} */
   const out = { ribbons: [] };
+  // In winter the lone reed's tall stem stands with last summer's plume on it.
   const reed = { side: -1, width: 3, gap: 13, tone: TONES.lime, plume: false };
   growStem(out, { ...reed, x: 318, y: H + 2, angle: -Math.PI / 2 - 0.1, len: 34, bend: -0.1, reach: 30 }, rand);
-  growStem(out, { ...reed, x: 310, y: H + 2, angle: -Math.PI / 2 - 0.1, len: 60, bend: -0.08, reach: 40 }, rand);
+  growStem(out, { ...reed, x: 310, y: H + 2, angle: -Math.PI / 2 - 0.1, len: 60, bend: -0.08, reach: 40, plume: S.snow }, rand);
   return out;
 }
 

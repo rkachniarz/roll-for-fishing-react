@@ -198,6 +198,16 @@ and it's the way the spots will be made (CR-1).
   - **Two winters look different.** Late November with no snow (the reedy shore's winter, D118) is dark and brown;
     a snowy winter is pale and grey. Which one a spot shows is a choice to make per spot until the snow comes from the
     weather.
+- **Reeds through the year** (CR-24, D246), for any painting with reeds:
+  - **Cattails:** in summer (June, July) the head is a green-brown spike with a gold male spike of pollen above it;
+    in autumn a velvet brown cigar, a few bursting; in winter near black and the strongest dark in the reed bed,
+    more of them bursting, capped with snow when there is snow; in spring last year's heads stand faded among the new
+    green, mostly in tatters of white fluff.
+  - **Common reed:** plumes come in late summer, purple-brown and thin; by winter they're seed, pale silvery buff
+    and fuller, and they stand all winter on the bleached stems.
+  - **Sedge** has no showy heads at this size: leave it plain.
+  - At painting size a head is two or three pixels; what makes it read is contrast with the stalks behind it, not
+    its shape.
 - **No sky, and facing the spot's way.** A spot is painted down to its horizon only; the sky layer draws the sky,
   the sun, the moon and the clouds behind it (D169). It faces the compass way the spot has in its `look.facing`
   (D166), so the land and the light agree with where the sun and the moon stand.

@@ -216,6 +216,12 @@ Which photo gave what is in the comments at the head of `src/scene/pond.js`, `re
   overcast. Fairly sure of the land and the reeds, less of the water's colour (light and water are where a guess
   goes wrong, `docs/art.md`). The beech keeping its dead leaves in winter is marcescence, well known of beech and
   young oak, and the photo shows it.
+- **The reeds through the year** (D246): the cattails' and common reed's seasons are general botany (Typha
+  flowering June-July with the male spike above the female, heads ripening brown and bursting from late autumn
+  through spring; Phragmites plumes from late July, going to seed and standing over winter), from Claude's
+  knowledge, not looked up for this; fairly sure of the order, less of the exact months this far north. The winter
+  heads' look is from the owner's close-up, `photo-winter-cattails.jpg`. How many heads each season shows is a
+  guess.
 - **The reedy shore's spring has no photo:** it was worked out from summer and the owner's word ("vivid green, last
   year's brown stalks"). Autumn was worked out from the summer photo alone; in a blind test it read more like autumn
   than the painting from the autumn photo, which is why one-photo seasons are allowed (D116).

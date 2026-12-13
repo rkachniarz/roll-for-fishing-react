@@ -27,6 +27,18 @@ Items with no note are left alone.
 
 Newest first.
 
+## The reeds through the year: to look at on the art sheet (CR-24, D246)
+
+- **Summer's flowering cattails:** a gold spike over each head, at the reedy shore and in the still water's far bed.
+  Too many, too few, too bright?
+- **Spring's tattered heads** at the reedy shore: last year's, faded, mostly fluff. There are few of them (2% of the
+  blades, as before), so they're easy to miss.
+- **Winter's heads** at the reedy shore are now near black, and their tufts of fluff show more. Your close-up has the
+  winter stalks pale straw; the reedy shore's are dark brown, from your November photo. Lighten them to match the
+  close-up, or keep the November look (a snowless winter is darker)?
+- **The common reeds' plumes in winter** (the still water's front clump and lone reed): pale and fuller, on about
+  half the stems.
+
 ## Still water in winter: to look at on the art sheet (CR-23, D245)
 
 - **The painting as a whole** (art sheet, "Still water (the pond)", the winter row): does it read as your photo of

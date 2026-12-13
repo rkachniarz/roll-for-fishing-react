@@ -464,16 +464,17 @@ placeholder, it's added here.
 
 ## Art
 
-Next up (the owner, 2026-12-13): CR-24 (CR-23 is done).
+The owner's list of 2026-12-13, CR-23 and CR-24, is done.
 
 - [x] **CR-23** Still water in winter, and how to turn a spot to winter (the owner, 2026-12-13). Paint the still water's
   winter from `docs/design/photo-winter-pond.jpg` and `photo-winter-cattails.jpg`, keeping the water open (D149), and
   write down in `docs/art.md` what changes from autumn to winter, so spots with no winter photo can be worked out
   (the owner can't get a reference for every biome). *Done (D245):* `POND_WINTER` in `src/scene/pond.js`, the winter
   row on the art sheet, the lessons in `docs/art.md`; the owner's look is on REVIEW.md.
-- [ ] **CR-24** The reeds, everywhere they grow (the owner, 2026-12-13): their heads and plumes through the seasons,
+- [x] **CR-24** The reeds, everywhere they grow (the owner, 2026-12-13): their heads and plumes through the seasons,
   from the winter cattails photo and what the reeds really do; the still water, the reedy shore, the swamp and any
-  other painting with reeds.
+  other painting with reeds. *Done (D246):* cattail heads and common reed plumes change with the season in
+  `src/scene/pond.js` and `src/scene/reedy.js`; the swamp's sedge left plain; the owner's look is on REVIEW.md.
 - [ ] **CR-1** The spots painted from the owner's photos (D97, D100; was 8.10), working from the pond trial on the art
   sheet (`src/scene/pond.js`): a version per season for each of the nine spots, and the Mage Tower's pool. *Replaces
   4.2's placeholder looks (each spot's `look` in `content/locations/`).* Painted so far: still water (the pond, D115,

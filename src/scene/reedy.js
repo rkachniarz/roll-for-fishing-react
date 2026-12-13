@@ -79,8 +79,11 @@ export const REEDY = {
   deadDark: '#54462e',
   log: '#6f5f48',
   logLight: '#9c8a6c',
-  head: '#4a3423',
-  headLight: '#6e5038',
+  // Summer's heads are young: the female spike still green-brown, the male
+  // spike above it gold with pollen (June and July).
+  head: '#4d4a2a',
+  headLight: '#6c6838',
+  pollen: '#c9a53a',
   fluff: '#d8cdbb',
 };
 
@@ -103,6 +106,10 @@ export const REEDY_SPRING = {
   reedLight: '#8fcb4f',
   reedSilver: '#b9dc8e',
   reedPale: '#def0b8',
+  // Last year's heads, faded grey-brown, most of them bursting into fluff.
+  head: '#5e5043',
+  headLight: '#7d6e5f',
+  fluff: '#e2dccf',
 };
 
 /**
@@ -128,6 +135,9 @@ export const REEDY_AUTUMN = {
   reedLight: '#bba062',
   reedSilver: '#d3c08f',
   reedPale: '#e6dcb9',
+  // Ripe: the velvet brown cigar, a few starting to burst.
+  head: '#4a3423',
+  headLight: '#6e5038',
 };
 
 /**
@@ -156,8 +166,10 @@ export const REEDY_WINTER = {
   reedPale: '#c9bba0',
   dead: '#8a7558',
   deadLight: '#ad9878',
-  head: '#3b2a1c',
-  headLight: '#5c4430',
+  // Near black, so they stand out from the stalks as in the owner's close-up
+  // of winter cattails (photo-winter-cattails.jpg, CR-24).
+  head: '#22170f',
+  headLight: '#3a291b',
 };
 
 /** What's left green in winter: the dark clumps at the water's edge in the November photo. */
@@ -175,16 +187,19 @@ const WINTER_GREENS = {
 /**
  * What changes with the season besides the colours: how many blades are still green, drawn in `greens` rather than the season's
  * own reed colours; how many are dead stalks, and how many cattails show
- * their brown heads; glints on the water.
+ * their heads; glints on the water. The cattails through the year (CR-24):
+ * `bloom`, the male spike gold with pollen over the young heads (summer);
+ * `fluff`, how many heads are bursting into seed (from late autumn on, most
+ * of last year's in spring).
  * @typedef {{ palette: typeof REEDY, greens: typeof REEDY, green: number, dead: number, heads: number,
- *   glints: number }} ReedySeason
+ *   glints: number, bloom: boolean, fluff: number }} ReedySeason
  * @type {Record<'spring' | 'summer' | 'autumn' | 'winter', ReedySeason>}
  */
 export const REEDY_SEASONS = {
-  spring: { palette: REEDY_SPRING, greens: REEDY_SPRING, green: 1, dead: 0.12, heads: 0.02, glints: 60 },
-  summer: { palette: REEDY, greens: REEDY, green: 1, dead: 0.04, heads: 0.03, glints: 60 },
-  autumn: { palette: REEDY_AUTUMN, greens: REEDY, green: 0.3, dead: 0.06, heads: 0.12, glints: 30 },
-  winter: { palette: REEDY_WINTER, greens: WINTER_GREENS, green: 0.1, dead: 0.08, heads: 0.25, glints: 25 },
+  spring: { palette: REEDY_SPRING, greens: REEDY_SPRING, green: 1, dead: 0.12, heads: 0.02, glints: 60, bloom: false, fluff: 0.8 },
+  summer: { palette: REEDY, greens: REEDY, green: 1, dead: 0.04, heads: 0.03, glints: 60, bloom: true, fluff: 0 },
+  autumn: { palette: REEDY_AUTUMN, greens: REEDY, green: 0.3, dead: 0.06, heads: 0.12, glints: 30, bloom: false, fluff: 0.1 },
+  winter: { palette: REEDY_WINTER, greens: WINTER_GREENS, green: 0.1, dead: 0.08, heads: 0.25, glints: 25, bloom: false, fluff: 0.3 },
 };
 
 /**
@@ -422,12 +437,13 @@ function growBlades(P, S, rand) {
 
 /**
  * Draws a blade into g, moved `dx` and with its tip pushed `sway` pixels by the wind.
- * A cattail's head is a brown cigar two pixels wide a little below its tip,
- * lit down one side, now and then gone to fluff.
+ * A cattail's head is a cigar two pixels wide a little below its tip, lit
+ * down one side: in summer the male spike above it gold with pollen, and a
+ * season's share of them gone to fluff (`S.bloom`, `S.fluff`).
  * @param {CanvasRenderingContext2D} g @param {Blade} b @param {number} dx @param {number} sway
- * @param {typeof REEDY} P
+ * @param {typeof REEDY} P @param {ReedySeason} S
  */
-function paintBlade(g, b, dx, sway, P) {
+function paintBlade(g, b, dx, sway, P, S) {
   const steps = Math.max(4, Math.ceil(Math.hypot(b.tipX - b.x, b.tipY - b.y)));
   // A quadratic curve: up from the foot, over through the control point, down to the tip by `droop`.
   const cx = (b.x + b.tipX) / 2 + b.bend;
@@ -458,11 +474,22 @@ function paintBlade(g, b, dx, sway, P) {
     g.fillRect(hx, hy, 2, long);
     g.fillStyle = P.headLight;
     g.fillRect(hx, hy + 1, 1, long - 2);
-    // Gone to seed: a tuft of fluff bursting from one side.
-    if ((b.x + b.y) % 5 === 0) {
+    // In flower: the male spike over the head, gold with pollen.
+    if (S.bloom) {
+      g.fillStyle = P.pollen;
+      g.fillRect(hx, hy - 4, 1, 3);
+    }
+    // Gone to seed: a tuft of fluff bursting from one side, bigger the more
+    // of the season's heads are going (last year's, in spring, are tatters).
+    if (((b.x * 7 + b.y * 3) % 20) / 20 < S.fluff) {
       g.fillStyle = P.fluff;
       g.fillRect(hx + 2, hy + 1, 1, 2);
       g.fillRect(hx - 1, hy + 3, 1, 1);
+      if (S.fluff > 0.5) {
+        g.fillRect(hx + 2, hy + 4, 1, 2);
+        g.fillRect(hx - 1, hy + 1, 1, 1);
+        g.fillRect(hx, hy - 1, 2, 1);
+      }
     }
   }
 }
@@ -577,7 +604,7 @@ export function paintReedy(rand, season = 'summer', { reeds: withReeds = true } 
     return [0, 1, 2].map((frame) => {
       const canvas = makeCanvas(SECTION + 2 * MARGIN, H);
       const g = ctxOf(canvas);
-      for (const b of mine) paintBlade(g, b, MARGIN - s * SECTION, frame, P);
+      for (const b of mine) paintBlade(g, b, MARGIN - s * SECTION, frame, P, S);
       return tex(canvas);
     });
   });

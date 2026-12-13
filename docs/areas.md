@@ -563,6 +563,7 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 - D243 What changes about a person is remembered
 - D244 A day or a time is named as the time and weather panel names it
 - D245 Still water has a winter of its own
+- D246 The reeds follow the year
 
 ## The character, perks and items
 
