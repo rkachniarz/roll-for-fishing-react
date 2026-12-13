@@ -754,6 +754,104 @@ load, so the Crusader Kings and Sims facts rest on guides and forums.
   (https://dwarffortresswiki.org/index.php/Facet). High. About 30 values (beliefs) besides: moderate.
 - **The Sims:** opposite traits exclude each other; how many an adult has, the sources disagree. Low.
 
+## The stew's cooking times (the world sim, not built yet)
+
+For `docs/ideas.md`, "The stew as the world sim's end result" (2026-12-13). Typical home-cooking times in real
+minutes, Claude's research from common cookery references, taking the middle where they differ; not checked by the
+owner. Moderate: cooking times vary with cut size and heat, but the order (grated carrot fast, goat slow) is sure.
+Portions: a bowl of thick stew taken as about 350 g; a freshwater fish's edible flesh as 40-50% of its weight.
+
+### Columns
+
+- **Prep:** done before it goes into the pot (peel, grate, brown, soak). Happens off the pot: in the game it's the
+  delay between a guest arriving and the ingredient being in.
+- **To potency:** simmering until it's done and has given its taste to the pot. Before this: edible, not counted.
+- **Falls apart after:** roughly when it starts to break down into the broth (the taper). In a perpetual pot this is
+  where it stops being "an ingredient" and becomes the base: a natural end to its buff.
+- **Portion:** a typical amount in one bowl (a bowl of thick stew ~350 g), for working out how many portions a
+  delivery lasts.
+
+### Base (always there, the innkeeper's own)
+
+| Ingredient | Prep | To potency | Falls apart after | Portion |
+|---|---|---|---|---|
+| Onion, chopped, fried | 10 | 20 | 60 (melts into the base) | 30 g |
+| Potato, cubed | 10 | 20 | 45-60 (thickens the pot) | 100 g |
+| Water / broth | 0 | 0 | never | - |
+
+### Vegetables (come with guests, by season)
+
+| Ingredient | Prep | To potency | Falls apart after | Portion | Notes |
+|---|---|---|---|---|---|
+| Carrot, grated | 10 | 10 | 40 | 40 g | the photo's orange; grated cooks fast |
+| Carrot, chunks | 5 | 25 | 90 | 40 g | |
+| White cabbage, shredded | 10 | 30 | 90 | 60 g | the photo's pale shreds |
+| Sauerkraut | 5 (rinse) | 45 | 180+ | 60 g | winter staple, keeps for months; gets better with time |
+| Beetroot | 10 | 45 | 120 | 50 g | turns the pot red: a visible change |
+| Turnip / swede | 10 | 25 | 75 | 50 g | |
+| Parsnip / parsley root | 5 | 20 | 60 | 30 g | |
+| Celeriac | 10 | 25 | 75 | 30 g | |
+| Leek | 5 | 15 | 45 | 20 g | |
+| Garlic | 5 | 10 | 60 | 5 g | |
+| Fresh mushrooms | 10 | 15 | 60 | 40 g | dwarves; autumn |
+| Dried mushrooms | 30 (soak) | 30 | 120+ | 5 g | dwarves; keep all year |
+| Dried peas | 480 (soak overnight) | 60 | 120 (to mush, thickens) | 30 g | |
+| Dried beans | 600 (soak) | 90 | 180 | 40 g | |
+| Pearl barley (kasza) | 0 | 45 | 120 (thickens a lot) | 30 g | |
+| Buckwheat groats | 0 | 15 | 40 | 30 g | |
+| Dill, fresh | 2 | 0 (stir in) | 10 | 3 g | gone almost at once: the fastest taper |
+
+### Meat (sparse, rk: people do put some in)
+
+| Ingredient | Prep | To potency | Falls apart after | Portion | Notes |
+|---|---|---|---|---|---|
+| Chicken / fowl pieces, browned | 15 | 45 | 120 | 80 g | villagers |
+| Old hen (boiling fowl) | 15 | 150 | 240 | 80 g | the honest village bird |
+| Lamb / mutton, browned | 15 | 120 | 240 | 80 g | shepherds |
+| Goat, browned | 15 | 150 | 270 | 80 g | dwarves; tougher than lamb |
+| Smoked bacon / sausage | 5 | 15 | 240 (just keeps giving) | 20 g | travels well |
+| Eggs, hard-boiled, added | 12 | 0 | 60 | 1 egg | villagers |
+
+### Fish (the player's: almost all the protein)
+
+Fish in the photo's shape: **fish balls** (pulpety rybne), browned first. The time depends on how the fish is
+cooked, not much on the species; group the game's fish by how they're used.
+
+| How it goes in | Prep | To potency | Falls apart after | Notes |
+|---|---|---|---|---|
+| Fish balls, browned (most fish) | 30 (fillet, mince, roll, brown) | 15 | 60 | the photo's balls; bony fish (roach, bream) are minced, which takes the bones out |
+| Firm chunks (pike, zander, catfish, sturgeon, eel, burbot) | 15 | 15 | 45 | firm, white flesh holds |
+| Fatty chunks (salmon, trout, eel) | 10 | 10 | 30 | flakes fast |
+| Small fish whole / heads and frames (bleak, gudgeon, ruffe) | 5 | 40 (stock) | 90 | becomes the broth's taste, not lumps: base, not bowl |
+| Salted / dried fish | 720 (soak) | 20 | 60 | preserves from the villagers (ideas.md) |
+
+**Portions from a fish's weight:** the game already gives every caught fish a weight. Edible flesh is about 40-50%
+of a whole freshwater fish; a bowl's fish portion is about 100-150 g. So **portions ≈ 3 × weight in kg** (a 1 kg
+perch feeds 3 bowls, a 10 kg catfish 30). Small fish go to the stock instead (see above).
+
+### Spices (Wildlands folk: light to carry)
+
+| Spice | Prep | To potency | Falls apart after | Portion | Notes |
+|---|---|---|---|---|---|
+| Bay leaf, whole | 0 | 30-60 | keeps giving for hours; bitter if left very long | 1 leaf ≈ 8-10 bowls | |
+| Black peppercorns, whole | 0 | 30 | hours | 10 corns ≈ 10 bowls | |
+| Allspice (ziele angielskie), whole | 0 | 30-60 | hours | 4 berries ≈ 10 bowls | |
+
+Spices last by **time**, not portions: a handful flavours the whole pot for a day or two. A fit for "lasts N
+portions" is to give them a large N.
+
+### Sources
+
+- Dummies, "Soup making basics": https://www.dummies.com/article/soup-making-basics-145472
+- Tasting Table, individual cook times for vegetable soups: https://www.tastingtable.com/1165352/its-essential-to-consider-individual-cook-times-for-vegetable-heavy-soups
+- America's Test Kitchen, phases of cooking vegetables: https://www.americastestkitchen.com/lessons/articles/2249-the-phases-of-cooking-vegetables?classId=1552
+- America's Test Kitchen, fish stew: https://www.americastestkitchen.com/recipes/879-fish-stew
+- SBS Food, which seafood holds up in soups and stews: https://www.sbs.com.au/food/article/what-seafood-holds-up-the-best-in-braises-soups-and-stews/tqgtjpj84
+- MasterClass, lamb stew: https://www.masterclass.com/articles/lamb-stew
+- Goat stew cooking times: https://eathealthy365.com/cooking-times-for-a-goat-stew-recipe/
+- Cook's Illustrated, bay leaf: https://www.americastestkitchen.com/cooksillustrated/how-tos/6501-best-bang-for-your-bay-leaf
+- Kotanyi, timing spices: https://www.kotanyi.com/en/blog/the-perfect-timing
+
 ## Smaller numbers and their reasons
 
 - **The dice's timing** (`ROLL_MS` 700, `HOLD_MS` 550, `FADE_MS` 200 in `src/scene/dice.js`, D99): first guesses,

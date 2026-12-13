@@ -27,6 +27,15 @@ Items with no note are left alone.
 
 Newest first.
 
+## The stew as the world sim's end result: Claude's picks (2026-12-13)
+
+- **Cooking times, portions and how fast each thing falls apart** (`docs/sources.md`, "The stew's cooking times"):
+  Claude's research. Fish balls 30 minutes' prep and 15 to potency; goat 2½ hours; a cabbage 25 bowls; spices
+  about 10. Do they feel right?
+- **Building it** (`docs/ideas.md`, "Claude's guesses for building it"): the pot steps each 30 minutes; the bowl's
+  buff lasts by your own fish's potent portions; rarity counts only through a fish's own stew buff; thickness is
+  worked out from the list. Agree?
+
 ## Three fish icons drawn as code, and the sewer ratfish's new body (draw-sprite skill)
 
 - **The sewer ratfish** (`fish/sewer-ratfish` in `src/scene/icons.js`; swimming: `axolotlSide` in
