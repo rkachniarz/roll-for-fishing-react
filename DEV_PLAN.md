@@ -313,6 +313,9 @@ is a fantasy Kashubia (`docs/ideas/kashubian-lore.md`).
   the player is away (likely stepped with each part of the day, as the pools are).
 - **What goes into the pot** changes with who is in town and the season (the dwarves' goat and mushrooms, the
   villagers' eggs and fowl, fruit and vegetables in season).
+- **The stew as the world sim's end result** (`docs/ideas.md`, 2026-12-13): each ingredient tracked with its prep
+  time, potency and portions; guests give and take; the player's fish are the protein; a Hearty bonus for a thick,
+  varied pot; inn jobs touch the pot. Designed with the owner, not yet planned.
 - **Delayed effects** such as D165's cooking and morning greeting, taken back by D172 until the town is busier.
 - **The well**, fed by the lake: the lake's magic touching the townsfolk, and perhaps a player who stays long enough.
 - **Later vendors**, unlocked by events (R11.5, town question 35).

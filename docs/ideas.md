@@ -783,7 +783,75 @@ elven road, and so a way into the story. The stew's pot can change with who is i
 player who stays long enough. It fits the names the fish already use: the Great Sea, the Wildlands, the Grasslands,
 Cassalan, Ferrstad. Nothing the engine needs yet; the visitors would be events, as the junk collector is.
 
+## The stew as the world sim's end result (2026-12-13)
+
+The owner's design talk of 2026-12-13 (voice and decision cards). It takes up "Other guests at the stew" (below) and
+"The stew as a pantry" in "Simulating who comes to town" (above). What is in the stew, and how it looks, is the end
+result of the world sim (season, weather, harvests, who visits the inn, caravans, the farm rings, events) plus what
+the player does. Nothing here is built; marked *(Claude's guess)* where the owner hasn't said yes.
+
+**The rule: you have to give something to take something.** Every guest who eats puts something in. The innkeeper is
+green (in MTG terms).
+
+**Who puts what in:**
+- **Guests.** Every guest in the daily inn schedule ("The first deliverable: who is in the inn", above) eats a bowl
+  and brings one delivery from their home's list for the season, so vegetables come from all over the world.
+  Harvests and caravans shift those lists.
+- **Wildlands folk** bring spices, light to carry: bay leaves, peppercorns, allspice.
+- **Meat is sparse,** but people do put some in. **Everyone's protein is mostly the player's fish.**
+- **The Onion Grandma** gives an onion to anyone who has nothing, so sometimes people just add an onion: a poor day
+  makes an oniony pot.
+- **The base,** as now: onions and potatoes, and water to top the pot up ("What goes into the stew", above).
+- **The innkeeper's wife** is never seen, but she is there, behind the bar. She cooks the more complicated dishes;
+  they just appear on the table in the other section of the back rooms.
+
+**How an ingredient lives in the pot:**
+- **Each ingredient is tracked on its own,** and a fish is an ingredient too.
+- **What goes in changes the taste later, not at once.** A bowl can be eaten straight away, because other people's
+  ingredients are already in.
+- **Each has a prep time and a time to full potency,** in real minutes from a researched table of cooking times
+  (`docs/sources.md`, "The stew's cooking times"), on the game clock (a cast is 30 minutes). No 0-5 scale.
+- **Edible as soon as it is added** (meat browned in the pan first, vegetables cooked a little).
+- **Potency rises on a short ramp to full, then tapers slowly** as it melts into the base, each at its own speed:
+  fast for dill, fatty fish, grated carrot; slow for sauerkraut, spices, smoked meat, barley. It counts toward the
+  buff only near full potency.
+- **Each lasts a number of portions,** taken by the guests and the player; then it is gone. **A fish's portions come
+  from its weight** (about 3 bowls a kilogram), **the rest from a delivery's set size** (a cabbage about 25 bowls,
+  spices about 10).
+
+**What the pot does:**
+- **The bowl's buff** comes from the potent ingredients, each adding a small effect (cabbage, mushrooms, lamb…).
+- **A Hearty bonus for a perfect pot: thick and varied.** Potent solids outweigh the broth, with the player's fish and
+  at least three other kinds in. Any mix can get there; a thin pot gives less.
+- **A good pot puts the inn's guests in a good mood:** better gossip, better standing.
+
+**The player's part:**
+- **Their fish are the protein,** and they see the moment their fish "arrives" in the pot (at full potency).
+- **Each inn job touches one part of the pot:** filleting cuts their fish's prep time and adds portions; chopping
+  wood keeps the fire up, so things reach potency faster; saving the slop feeds the swineherd's pigs, so a little
+  pork comes.
+
+**What the player sees:** only what is in the pot now, edible and counting toward the buff; anything in prep or still
+building up stays hidden. A top-down picture of the pot drawn in layers (broth level, carrot orange, beet red, dill
+green, browned fish balls) above the list of potent ingredients. The owner's photo of the perfect state: thick grated
+carrot and cabbage over browned balls, little broth showing.
+
+**Claude's guesses for building it** *(not yet agreed)*:
+1. Game time moves only with casts, waits and sleep, so the pot steps with `stepTime`, each 30 minutes, as the pools
+   do; a fish put in shows up after the next cast or a wait.
+2. Today's rule (`content/rules/stew.json`: minutes by rarity, the three rarest fish as flavours, the pot emptied by
+   eating) becomes: the bowl's buff lasts by the potent portions of the player's own fish, their fish's stew buffs
+   are the flavours while potent, and the pot is shared and never emptied by the player. Rarity still matters,
+   through each fish's own stew buff.
+3. The pot's thickness (for Hearty and the picture's broth level) is worked out from the list, not kept as a number.
+4. This is the "one chain from end to end" to build first: weather, harvest, what the villagers bring, the pot, the
+   innkeeper's line.
+
+**Open:** each ingredient's own effect (CR-16); each home's list by season; how much the inn jobs change.
+
 ## Other guests at the stew (2026-11-18)
+
+Taken up by "The stew as the world sim's end result" (2026-12-13, above).
 
 The stew never spoils: it is perpetual (D127). What a player leaves in the pot runs out another way: other guests at
 the inn add their own catch and eat from it too, so a pot left for days isn't all the player's when they come back.
