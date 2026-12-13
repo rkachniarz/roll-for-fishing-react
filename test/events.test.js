@@ -668,8 +668,8 @@ test('a visitor comes back only after so many casts or days (7.10)', () => {
 test('an event can move the player and hold them there until another lets them go (7.6, R10.8)', () =>
   withAllSpots(() => {
     withEvent(eventFrom(`---\nid: test-portal\ntitle: x\nonce: false\n---\n\n## a\nx\n\n- In -> end\n  go: river lower-river\n  lock:\n- Out -> end\n  unlock:\n`), () => {
-      // The river is hidden until it is on the map (12.1): opened here.
-      const s = { ...game(), places: { river: 'open' } };
+      // The river is hidden until it is on the map (12.1): opened here, and the upper river, told of only (D247), learned.
+      const s = { ...game(), places: { river: 'open' }, known: { 'river:spot:upper-river': 'heard' } };
       const moved = choose(startEvent(s, 'test-portal'), 0);
       assert.equal(moved.state.location, 'river');
       assert.equal(moved.state.spot, 'lower-river');

@@ -57,7 +57,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 |---|---|
 | rogue-fisher | effects |
 
-## events (45)
+## events (48)
 
 | id | what is a placeholder |
 |---|---|
@@ -70,6 +70,9 @@ their `CR-n` task in `DEV_PLAN.md`.
 | escaped-prisoner | all of it |
 | fence | all of it |
 | fish-cant-swim | all of it |
+| gourmet-heads-home | all of it |
+| gourmet-riverside | all of it |
+| gourmet-walk | all of it |
 | grandma-madman | all of it |
 | guild-man-back | all of it |
 | guild-man | all of it |
@@ -297,7 +300,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | watershield | name, flavor, value |
 | waterwheel-plant | flavor |
 
-## locations (31)
+## locations (32)
 
 | id | what is a placeholder |
 |---|---|
@@ -309,6 +312,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | lake / deep-water | name |
 | mage-tower | all of it |
 | river / upper-river | name |
+| river / upper-river / hotspot gourmet | all of it |
 | river / lower-river | name |
 | river / river-mouth | name, look |
 | sewers | all of it |

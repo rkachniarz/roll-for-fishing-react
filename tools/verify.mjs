@@ -301,6 +301,7 @@ await check('the map on a wide screen: a mouse over a spot names it (12.1)', DES
     for (const spot of ['swamp', 'still-water', 'rocky-shore', 'open-water', 'deep-water']) save.known[`lake:spot:${spot}`] = 'heard';
     save.known['river:spot:river-mouth'] = 'heard';
     save.known['river:spot:lower-river'] = 'heard';
+    save.known['river:spot:upper-river'] = 'heard'; // told of only, by the dwarf gourmet (D247)
     save.places['mage-tower'] = 'open';
     localStorage.setItem('roll-for-fishing:save:1', JSON.stringify(save));
   });

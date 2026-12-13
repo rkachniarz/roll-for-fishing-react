@@ -50,7 +50,7 @@ flavour aimed at and what's left to do.
 | Rocky shore (`rocky-shore`) | Lake | Placeholder; the owner's two photos for under its water in `docs/design/` (see `docs/sources.md`); faces north-north-west (335°) | 9 (3 only here) | — | |
 | Open water (`open-water`) | Lake | Placeholder; faces west (270°) | 13 (8 only here) | `water-devil` | |
 | Deep water (`deep-water`) | Lake | Placeholder; faces south-west (210°) | 9 (2 only here) | — | |
-| Upper river (`upper-river`) | River | Placeholder; faces north-north-east (25°) | 12 (9 only here) | To come: the dwarf gourmet's next quest, the dwarves' path there (DEV_PLAN) | |
+| Upper river (`upper-river`) | River | Placeholder; faces north-north-east (25°) | 12 (9 only here) | Reached through `gourmet-walk`, the dwarf gourmet's walk after his supper (8.27, D247), once the spot is in the demo | |
 | Lower river (`lower-river`) | River | Placeholder; faces north-east (60°) | 15 (8 only here) | `quest-bottle`, `quest-bottle-river`, `quest-bottle-reward` (out of play while it is off); how it is reached is to change (DEV_PLAN) | |
 
 ### Special
