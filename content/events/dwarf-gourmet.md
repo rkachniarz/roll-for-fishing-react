@@ -23,7 +23,7 @@ home we eat trout and grayling till our beards smell of them. But some fish neve
 the sterlet. And the lamprey and the eel, which my cousins swear taste of mud. Bring me one of each and I'll be the
 judge of that. They bite at night, mind, and mostly in spring."]
 [flag gourmet-supper, no-flag gourmet-supper-done: The dwarf taps his empty plate. "Supper isn't served yet." Still
-wanted:] [flag gourmet-supper, count gourmet-lake-sturgeon 0: · lake sturgeon] [flag gourmet-supper, count gourmet-sterlet 0: · sterlet] [flag gourmet-supper, count gourmet-sea-lamprey 0: · sea lamprey] [flag gourmet-supper, count gourmet-mainland-eel 0: · mainland eel]
+wanted:] [flag gourmet-supper, count gourmet-supper-sturgeon 0: · lake sturgeon] [flag gourmet-supper, count gourmet-supper-sterlet 0: · sterlet] [flag gourmet-supper, count gourmet-supper-lamprey 0: · sea lamprey] [flag gourmet-supper, count gourmet-supper-eel 0: · mainland eel]
 [flag gourmet-supper-done: The dwarf folds his napkin. "Meet me at the river mouth, friend. My kin have a path
 upriver, and I'll walk you up it myself."]
 
@@ -108,17 +108,17 @@ upriver, and I'll walk you up it myself."]
   set: gourmet-supper
 - Hand over the fish for his supper -> start
   needs: flag gourmet-supper
-  lose: fish lake-sturgeon tally gourmet-lake-sturgeon to 1
-  lose: fish sterlet tally gourmet-sterlet to 1
-  lose: fish sea-lamprey tally gourmet-sea-lamprey to 1
-  lose: fish mainland-eel tally gourmet-mainland-eel to 1
+  lose: fish lake-sturgeon tally gourmet-supper-sturgeon to 1
+  lose: fish sterlet tally gourmet-supper-sterlet to 1
+  lose: fish sea-lamprey tally gourmet-supper-lamprey to 1
+  lose: fish mainland-eel tally gourmet-supper-eel to 1
 - Supper is served -> supper
   needs: flag gourmet-supper
   needs: no-flag gourmet-supper-done
-  needs: count gourmet-lake-sturgeon 1+
-  needs: count gourmet-sterlet 1+
-  needs: count gourmet-sea-lamprey 1+
-  needs: count gourmet-mainland-eel 1+
+  needs: count gourmet-supper-sturgeon 1+
+  needs: count gourmet-supper-sterlet 1+
+  needs: count gourmet-supper-lamprey 1+
+  needs: count gourmet-supper-eel 1+
 - Not now -> end
 
 ## done

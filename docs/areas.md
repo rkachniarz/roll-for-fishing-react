@@ -252,7 +252,7 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 - D223 How 16.8, 16.9 and 16.10 were built: perks off the old numbers, lighting after a full bucket, Summon Fish for 3 casts
 - D225 How 16.12 was built: Jump In waits in the save for its click; the dive is Deep Dive's
 - D226 How 16.13 was built: no XP for a fish caught again after being let go
-- D228 A demo with fewer spots, and a dwarf at the inn who shows the way to the river mouth _(refined by D229, D231)_
+- D228 A demo with fewer spots, and a dwarf at the inn who shows the way to the river mouth _(refined by D229, D231, D242)_
 - D232 Every fish has a speed from the real fish: `speed: { burst, cruise }`, whole steps 0-5
 
 ## Life under the surface
@@ -640,7 +640,7 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 - D221 How 16.3 and 16.4 were built: the fixed total on a d3, fish a point easier with XP one over the difficulty
 - D223 How 16.8, 16.9 and 16.10 were built: perks off the old numbers, lighting after a full bucket, Summon Fish for 3 casts
 - D224 How 16.11 was built: Look Underwater's Skill on the roll, Recall or Look Underwater at level 3, Rift Fishing for certain at level 4
-- D228 A demo with fewer spots, and a dwarf at the inn who shows the way to the river mouth _(refined by D229, D231)_
+- D228 A demo with fewer spots, and a dwarf at the inn who shows the way to the river mouth _(refined by D229, D231, D242)_
 - D229 The main questline begins with the innkeeper's watershield, which shows the still water _(refined by D231)_
 
 ## Places, events and the town
@@ -753,7 +753,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 - D210 Fixes from the code review of 2026-12-06
 - D213 Starting stats: a fixed total, rolled; every point worth 5%; the classes as first meant _(refined by D214, D215, D219 and D220)_
 - D215 Perks brought off the old numbers; Gut and Bend Reality after a full bucket _(refined by D219 and D223)_
-- D228 A demo with fewer spots, and a dwarf at the inn who shows the way to the river mouth _(refined by D229, D231)_
+- D228 A demo with fewer spots, and a dwarf at the inn who shows the way to the river mouth _(refined by D229, D231, D242)_
 - D229 The main questline begins with the innkeeper's watershield, which shows the still water _(refined by D231)_
 - D231 Three ways to the swamp, one per game
 - D234 The fish race: fish-race, a held race in a view of its own
@@ -1039,7 +1039,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D225 How 16.12 was built: Jump In waits in the save for its click; the dive is Deep Dive's
 - D226 How 16.13 was built: no XP for a fish caught again after being let go
 - D227 Minigames start as prototypes in Claude Desktop, already in the game's shape
-- D228 A demo with fewer spots, and a dwarf at the inn who shows the way to the river mouth _(refined by D229, D231)_
+- D228 A demo with fewer spots, and a dwarf at the inn who shows the way to the river mouth _(refined by D229, D231, D242)_
 - D231 Three ways to the swamp, one per game
 - D234 The fish race: fish-race, a held race in a view of its own
 - D235 The stack stays; three tidy-ups instead
@@ -1153,7 +1153,7 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D217 Look Underwater gives Skill against the fish it has shown; it is the Wizard's level-3 active _(refined by D224)_
 - D218 Jump In as first meant; the dive a level-5 upgrade; Overwhelm at level 7 _(refined by D219 and D225)_
 - D219 No XP for a fish caught again after being let go; the sim keeps every catch
-- D228 A demo with fewer spots, and a dwarf at the inn who shows the way to the river mouth _(refined by D229, D231)_
+- D228 A demo with fewer spots, and a dwarf at the inn who shows the way to the river mouth _(refined by D229, D231, D242)_
 - D230 Every fish seen from above and from behind
 - D231 Three ways to the swamp, one per game
 - D234 The fish race: fish-race, a held race in a view of its own

@@ -20042,7 +20042,7 @@ export const content = {
                 },
                 {
                   "kind": "count",
-                  "name": "gourmet-lake-sturgeon",
+                  "name": "gourmet-supper-sturgeon",
                   "min": 0,
                   "max": 0
                 }
@@ -20058,7 +20058,7 @@ export const content = {
                 },
                 {
                   "kind": "count",
-                  "name": "gourmet-sterlet",
+                  "name": "gourmet-supper-sterlet",
                   "min": 0,
                   "max": 0
                 }
@@ -20074,7 +20074,7 @@ export const content = {
                 },
                 {
                   "kind": "count",
-                  "name": "gourmet-sea-lamprey",
+                  "name": "gourmet-supper-lamprey",
                   "min": 0,
                   "max": 0
                 }
@@ -20090,7 +20090,7 @@ export const content = {
                 },
                 {
                   "kind": "count",
-                  "name": "gourmet-mainland-eel",
+                  "name": "gourmet-supper-eel",
                   "min": 0,
                   "max": 0
                 }
@@ -20740,7 +20740,7 @@ export const content = {
                   "species": "lake-sturgeon",
                   "count": 1,
                   "tally": {
-                    "name": "gourmet-lake-sturgeon",
+                    "name": "gourmet-supper-sturgeon",
                     "to": 1
                   }
                 },
@@ -20750,7 +20750,7 @@ export const content = {
                   "species": "sterlet",
                   "count": 1,
                   "tally": {
-                    "name": "gourmet-sterlet",
+                    "name": "gourmet-supper-sterlet",
                     "to": 1
                   }
                 },
@@ -20760,7 +20760,7 @@ export const content = {
                   "species": "sea-lamprey",
                   "count": 1,
                   "tally": {
-                    "name": "gourmet-sea-lamprey",
+                    "name": "gourmet-supper-lamprey",
                     "to": 1
                   }
                 },
@@ -20770,7 +20770,7 @@ export const content = {
                   "species": "mainland-eel",
                   "count": 1,
                   "tally": {
-                    "name": "gourmet-mainland-eel",
+                    "name": "gourmet-supper-eel",
                     "to": 1
                   }
                 }
@@ -20792,25 +20792,25 @@ export const content = {
                 },
                 {
                   "kind": "count",
-                  "name": "gourmet-lake-sturgeon",
+                  "name": "gourmet-supper-sturgeon",
                   "min": 1,
                   "max": null
                 },
                 {
                   "kind": "count",
-                  "name": "gourmet-sterlet",
+                  "name": "gourmet-supper-sterlet",
                   "min": 1,
                   "max": null
                 },
                 {
                   "kind": "count",
-                  "name": "gourmet-sea-lamprey",
+                  "name": "gourmet-supper-lamprey",
                   "min": 1,
                   "max": null
                 },
                 {
                   "kind": "count",
-                  "name": "gourmet-mainland-eel",
+                  "name": "gourmet-supper-eel",
                   "min": 1,
                   "max": null
                 }
