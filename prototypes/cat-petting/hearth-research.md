@@ -3,6 +3,8 @@
 For the cat petting minigame's fixed background (the old cat asleep by the inn fire, at night).
 Written 2026-12-12. Sources at the end; links go to museum pages with photos of the real objects.
 
+**Not here:** the minigame's spec (the SPEC comment in `cat-petting.html`), the game's art rules (`docs/art.md`).
+
 ## Short version
 
 A **wide, floor-level wall fireplace under a big smoke hood**, brick or stone, fire on a bed of ash held by two

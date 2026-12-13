@@ -64,6 +64,8 @@ by number:
 - `OLD-CONCEPT.md`: the owner's original concept, the spec's first source; kept as they wrote it, not updated.
 - `art/README.md`: what the `art/` folder holds (drawings and exports for Paint); `assets/CREDITS.md`: the pictures
   the shipped art is drawn from, with their licences.
+- `prototypes/cat-petting/README.md`: the old cat's petting minigame (8.9), a finished prototype waiting to be
+  ported with the minigame-port skill; `prototypes/cat-petting/hearth-research.md`: its background's art direction.
 
 Pushing `master` publishes the game to GitHub Pages once `npm test` passes (D91, D133):
 https://rkachniarz.github.io/roll-for-fishing-react/ (and `art.html`). Push only when the owner asks.

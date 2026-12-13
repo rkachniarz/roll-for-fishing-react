@@ -2230,15 +2230,15 @@ await check('events: the frog, from the event meter', PHONE, '?dev&seed=1&wait=6
   await page.waitForSelector('body[data-phase="bite"]', { timeout: 3000 });
   await tap();
   await page.waitForSelector('#event[open]', { timeout: 2000 });
-  report('events: a full meter brings the frog after the cast', (await page.textContent('#eventTitle')) === 'A froggy encounter');
+  report('events: a full meter brings the frog after the cast', (await page.textContent('#eventTitle')) === 'A toad in the shallows');
   const choices = await page.locator('#eventChoices button').allTextContents();
-  report('events: a rogue may try to catch it', choices.join('|') === 'Observe it closely|Ignore it|Attempt to catch the frog', choices.join('|'));
+  report('events: a rogue may try to catch it', choices.join('|') === 'Look back at it|Leave it be|Grab the toad', choices.join('|'));
   const box = await page.locator('#event').boundingBox();
   report('events: the dialog fits a phone', Boolean(box && box.x >= 0 && box.x + box.width <= 390), JSON.stringify(box));
   await page.screenshot({ path: 'dist/verify/event-frog.png' });
   await page.waitForTimeout(450);
   await page.click('#eventChoices button >> nth=2');
-  report('events: a choice leads to the next slide', ((await page.textContent('#eventText')) ?? '').startsWith('You lunge forward'));
+  report('events: a choice leads to the next slide', ((await page.textContent('#eventText')) ?? '').startsWith('You lunge. Your hand'));
   await page.waitForTimeout(450);
   await page.click('text=Well, shit.');
   report('events: the last choice closes it', !(await page.isVisible('#event')));
@@ -2257,13 +2257,13 @@ await check('events: a fighter only sees two choices, and a quick tap picks noth
   // Straight after it opens, a click is taken as the end of whatever opened it.
   if (!skipOnLaptop('events: a click as it opens picks nothing')) {
     await page.click('#eventChoices button >> nth=0', { delay: 0 });
-    report('events: a click as it opens picks nothing', ((await page.textContent('#eventText')) ?? '').startsWith('You see a frog'));
+    report('events: a click as it opens picks nothing', ((await page.textContent('#eventText')) ?? '').startsWith('A fat toad floats'));
   }
   await page.waitForTimeout(450);
   await page.click('#eventChoices button >> nth=0');
   await page.waitForTimeout(450);
-  await page.click('text=Thank you, frog');
-  report('events: Thank you, frog closes it', !(await page.isVisible('#event')));
+  await page.click('text=Thank you, toad');
+  report('events: Thank you, toad closes it', !(await page.isVisible('#event')));
 });
 
 await check("events: the slides and the choice in the log, Baldur's Gate style (13.2)", DESKTOP, '?dev&seed=1', async (page) => {
@@ -2273,17 +2273,17 @@ await check("events: the slides and the choice in the log, Baldur's Gate style (
   await page.click('#devBench button:text-is("Start")');
   await page.waitForSelector('#event[open]', { timeout: 2000 });
   await page.waitForTimeout(450);
-  await page.click('#eventChoices button:has-text("Observe it closely")');
-  await page.waitForFunction(() => (document.querySelector('#eventText')?.textContent ?? '').includes('wave of calm'), null, { timeout: 2000 });
+  await page.click('#eventChoices button:has-text("Look back at it")');
+  await page.waitForFunction(() => (document.querySelector('#eventText')?.textContent ?? '').includes('slow calm'), null, { timeout: 2000 });
   /** The log's event lines, in order, from the frog's title (the welcome is in the log before it). */
   const lines = async () => {
     const all = await page.locator('#log .line.event').allTextContents();
-    return all.slice(all.indexOf('A froggy encounter'));
+    return all.slice(all.indexOf('A toad in the shallows'));
   };
   const seen = await lines();
   report(
     'event log: the title, the slide, the choice, the next slide, in order',
-    seen.length === 4 && seen[0] === 'A froggy encounter' && seen[1].startsWith('You see a frog') && seen[2] === '> Observe it closely' && seen[3].startsWith('After a moment'),
+    seen.length === 4 && seen[0] === 'A toad in the shallows' && seen[1].startsWith('A fat toad floats') && seen[2] === '> Look back at it' && seen[3].startsWith('You hold its gaze'),
     JSON.stringify(seen),
   );
   const colours = await page.evaluate(() => {
@@ -2297,10 +2297,10 @@ await check("events: the slides and the choice in the log, Baldur's Gate style (
   });
   report('event log: in a colour of its own', Boolean(colours[0]) && colours[0] !== colours[1], JSON.stringify(colours));
   await page.waitForTimeout(450);
-  await page.click('#eventChoices button:has-text("Thank you, frog")');
+  await page.click('#eventChoices button:has-text("Thank you, toad")');
   await page.waitForFunction(() => !document.querySelector('#event[open]'), null, { timeout: 2000 });
   const after = await lines();
-  report('event log: the last choice too, nothing written twice', after.length === 5 && after[4] === '> Thank you, frog', JSON.stringify(after));
+  report('event log: the last choice too, nothing written twice', after.length === 5 && after[4] === '> Thank you, toad', JSON.stringify(after));
   // Both themes, the pop-up closed so the log shows.
   await page.screenshot({ path: 'dist/verify/event-log.png' });
   await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'light'));

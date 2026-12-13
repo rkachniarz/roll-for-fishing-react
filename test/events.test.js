@@ -63,7 +63,7 @@ test('the frog reads as three slides, with a class requirement and Luck', async 
   assert.equal(event.trigger, 'meter');
   assert.deepEqual(Object.keys(event.slides), ['start', 'observe', 'lunge']);
   const [observe, ignore, lunge] = event.slides.start.choices;
-  assert.deepEqual(observe, { text: ['Observe it closely'], to: 'observe', needs: [], effects: [] });
+  assert.deepEqual(observe, { text: ['Look back at it'], to: 'observe', needs: [], effects: [] });
   assert.equal(ignore.to, 'end');
   assert.deepEqual(lunge.needs, [{ kind: 'class', id: 'rogue-fisher' }]);
   assert.deepEqual(event.slides.observe.choices[0].effects, [{ kind: 'luck', add: 2 }]);
@@ -250,8 +250,8 @@ test('a tally counts up to at least 1 (the code review)', () => {
 
 test("the frog's text is in the string table", () => {
   assert.deepEqual(content.events.frog.title, ['event.frog.title']);
-  assert.equal(t(content.events.frog.title[0]), 'A froggy encounter');
-  assert.equal(t(content.events.frog.slides.start.text[0]), 'You see a frog in the shallow water, just outside your reach.');
+  assert.equal(t(content.events.frog.title[0]), 'A toad in the shallows');
+  assert.equal(t(content.events.frog.slides.start.text[0]), 'A fat toad floats in the murky water by the bank, legs spread wide, only its warty back and two gold eyes above the surface. It is looking at you.');
 });
 
 test('conditional text: needs, an otherwise, escapes, and mistakes (D88)', () => {
@@ -356,9 +356,9 @@ test('weather requirements: exactly, at least, at most, between', () => {
 
 test('the frog: a rogue may lunge, others only observe or ignore it (§C.6)', () => {
   const fighter = startEvent(game('fish-fighter'), 'frog');
-  assert.deepEqual(choices(fighter), ['Observe it closely', 'Ignore it']);
+  assert.deepEqual(choices(fighter), ['Look back at it', 'Leave it be']);
   const rogue = startEvent(game('rogue-fisher'), 'frog');
-  assert.deepEqual(choices(rogue), ['Observe it closely', 'Ignore it', 'Attempt to catch the frog']);
+  assert.deepEqual(choices(rogue), ['Look back at it', 'Leave it be', 'Grab the toad']);
 
   // Observe: +2 Luck, hidden, so nothing for the log.
   let s = choose(fighter, 0).state;
@@ -376,7 +376,7 @@ test('the frog: a rogue may lunge, others only observe or ignore it (§C.6)', ()
 
   // A fighter can't take the rogue's choice by its index either.
   assert.equal(choose(fighter, 2).state, fighter);
-  // Ignore it: nothing changes but the event ending.
+  // Leave it be: nothing changes but the event ending.
   assert.equal(choose(fighter, 1).state.character.luck, 0);
 });
 

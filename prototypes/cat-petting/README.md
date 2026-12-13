@@ -3,6 +3,9 @@
 A stand-alone minigame page made with the minigame-prototype skill (D227), ready to port with the `minigame-port`
 skill. The owner has approved it as finished (2026-12-12).
 
+**Not here:** the port's plan (`DEV_PLAN.md`, 8.9), the game's own art rules (`docs/art.md`), the background's art
+direction (`hearth-research.md` beside this file).
+
 The old cat (8.9) sleeps by the inn's fire. Tapping it opens this close-up. You hold and drag to pet: scritches on the
 cheeks, chin and behind the ears, long slow strokes along the back with the fur, and strokes or circles on the belly
 when it shows. About 20 s of good petting gives the buff "Warm and Calm". There's no score and no losing, and the
