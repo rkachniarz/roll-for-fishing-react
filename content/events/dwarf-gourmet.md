@@ -5,7 +5,9 @@ trigger: tap
 once: false
 # A dwarf at the inn's corner table (D228): one of each of the 34 species the reedy shore, the swamp and the
 # still water hold, handed in bit by bit (a tally each); the way to the river mouth for it. The list is every fish
-# those three spots list in content/locations/lake.json: change the two together.
+# those three spots list in content/locations/lake.json: change the two together. Then the supper (8.27): four
+# river-mouth fish the dwarves can't get at home, two of them thought to taste poor (docs/ideas.md, the dwarven
+# caravan); done, he walks the player up the upper river (`gourmet-walk`), once it is in the demo.
 face: gourmet
 placeholder: true
 ---
@@ -16,8 +18,14 @@ plate before him. "Every cook in Ferrstad swears the finest fish come from the r
 But first, bring me everything these shores have to offer!"]
 [flag gourmet-order, no-flag gourmet-done: The dwarf sets down his fork. "Well? What have you brought me?" He runs a
 thick finger down his list. Still wanted:] [flag gourmet-order, count gourmet-roach 0: · roach] [flag gourmet-order, count gourmet-rudd 0: · rudd] [flag gourmet-order, count gourmet-perch 0: · perch] [flag gourmet-order, count gourmet-yellow-perch 0: · yellow perch] [flag gourmet-order, count gourmet-pumpkinseed 0: · pumpkinseed] [flag gourmet-order, count gourmet-bluegill 0: · bluegill] [flag gourmet-order, count gourmet-golden-shiner 0: · golden shiner] [flag gourmet-order, count gourmet-tench 0: · tench] [flag gourmet-order, count gourmet-northern-pike 0: · northern pike] [flag gourmet-order, count gourmet-largemouth-bass 0: · largemouth bass] [flag gourmet-order, count gourmet-common-carp 0: · common carp] [flag gourmet-order, count gourmet-chain-pickerel 0: · chain pickerel] [flag gourmet-order, count gourmet-cassalan-pike 0: · Cassalan pike] [flag gourmet-order, count gourmet-muskellunge 0: · muskellunge] [flag gourmet-order, count gourmet-crucian-carp 0: · crucian carp] [flag gourmet-order, count gourmet-ferrstad-carp 0: · Ferrstad carp] [flag gourmet-order, count gourmet-central-mudminnow 0: · central mudminnow] [flag gourmet-order, count gourmet-weatherfish 0: · weatherfish] [flag gourmet-order, count gourmet-brown-bullhead 0: · brown bullhead] [flag gourmet-order, count gourmet-cassalan-sleeper 0: · Cassalan sleeper] [flag gourmet-order, count gourmet-mainland-eel 0: · mainland eel] [flag gourmet-order, count gourmet-bowfin 0: · bowfin] [flag gourmet-order, count gourmet-northern-snakehead 0: · northern snakehead] [flag gourmet-order, count gourmet-trahira 0: · trahira] [flag gourmet-order, count gourmet-mainland-mudminnow 0: · mainland mudminnow] [flag gourmet-order, count gourmet-common-bream 0: · common bream] [flag gourmet-order, count gourmet-silver-bream 0: · silver bream] [flag gourmet-order, count gourmet-black-crappie 0: · black crappie] [flag gourmet-order, count gourmet-ide 0: · ide] [flag gourmet-order, count gourmet-grasslands-silverside 0: · grasslands silverside] [flag gourmet-order, count gourmet-zander 0: · zander] [flag gourmet-order, count gourmet-walleye 0: · walleye] [flag gourmet-order, count gourmet-grass-carp 0: · grass carp] [flag gourmet-order, count gourmet-wels-catfish 0: · wels catfish]
-[flag gourmet-done: The dwarf pats his belly. "The river mouth suits you, I hope. Upriver, now, there's a path only
-my kin know. Another time, friend."]
+[flag gourmet-done, no-flag gourmet-supper: The dwarf pats his belly. "The river mouth suits you, I hope. Now, at
+home we eat trout and grayling till our beards smell of them. But some fish never swim up to Ferrstad: the sturgeon,
+the sterlet. And the lamprey and the eel, which my cousins swear taste of mud. Bring me one of each and I'll be the
+judge of that. They bite at night, mind, and mostly in spring."]
+[flag gourmet-supper, no-flag gourmet-supper-done: The dwarf taps his empty plate. "Supper isn't served yet." Still
+wanted:] [flag gourmet-supper, count gourmet-supper-sturgeon 0: · lake sturgeon] [flag gourmet-supper, count gourmet-supper-sterlet 0: · sterlet] [flag gourmet-supper, count gourmet-supper-lamprey 0: · sea lamprey] [flag gourmet-supper, count gourmet-supper-eel 0: · mainland eel]
+[flag gourmet-supper-done: The dwarf folds his napkin. "Meet me at the river mouth, friend. My kin have a path
+upriver, and I'll walk you up it myself."]
 
 - One of everything? I'll see what I can catch -> end
   needs: no-flag gourmet-order
@@ -94,6 +102,23 @@ my kin know. Another time, friend."]
   needs: count gourmet-walleye 1+
   needs: count gourmet-grass-carp 1+
   needs: count gourmet-wels-catfish 1+
+- Sturgeon, sterlet, lamprey, eel. I'll see what bites -> end
+  needs: flag gourmet-done
+  needs: no-flag gourmet-supper
+  set: gourmet-supper
+- Hand over the fish for his supper -> start
+  needs: flag gourmet-supper
+  lose: fish lake-sturgeon tally gourmet-supper-sturgeon to 1
+  lose: fish sterlet tally gourmet-supper-sterlet to 1
+  lose: fish sea-lamprey tally gourmet-supper-lamprey to 1
+  lose: fish mainland-eel tally gourmet-supper-eel to 1
+- Supper is served -> supper
+  needs: flag gourmet-supper
+  needs: no-flag gourmet-supper-done
+  needs: count gourmet-supper-sturgeon 1+
+  needs: count gourmet-supper-sterlet 1+
+  needs: count gourmet-supper-lamprey 1+
+  needs: count gourmet-supper-eel 1+
 - Not now -> end
 
 ## done
@@ -106,3 +131,12 @@ river mouth. Tell me what bites."
   gain: 250 xp
   open: river
   learn: spot river river-mouth
+
+## supper
+The dwarf eats in silence: the sturgeon first, then the sterlet, then, with a frown, the lamprey and the eel. At last
+he wipes his beard. "My cousins are wrong about the eel. Don't tell them I said so." He pushes back his chair. "You've
+earned the path. Meet me at the river mouth and I'll walk you up it."
+
+- I'll be there -> end
+  set: gourmet-supper-done
+  gain: 250 xp

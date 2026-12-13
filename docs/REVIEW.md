@@ -289,6 +289,19 @@ Try it in the game (`?dev` and the bench's event list: `roach-race`, retired in 
 
 - **A game saved before today counts as having played 3 days**, so the innkeeper asks on the next visit to the inn.
 
+## The dwarf gourmet's supper and walk: Claude's calls (8.27, D242)
+
+- **His words are Claude's** (`dwarf-gourmet`'s supper slides, `gourmet-walk`, `gourmet-riverside`,
+  `gourmet-heads-home`, four new chatter lines): the trout-and-grayling complaint, "my cousins are wrong about the
+  eel", the rune stone by the path, "fish as long as I am" further up. Keep, change?
+
+- **250 XP for the supper**, the same as the first order, though it is four fish, not 34. Less?
+
+- **The walk lasts d4+2 casts** at the upper river, ending early if the player leaves; he stands at x 196, y 96 in
+  the placeholder scene. The rune stone is only in the words; does it want to be a hotspot, or a mark on the map?
+
+- **He waits at the river mouth whenever the player next arrives there**, at any hour, not at a set time.
+
 ## The demo and the dwarf gourmet: Claude's calls (8.26, D228)
 
 - **The dwarf's opening line, edited from yours:** "Every cook in Ferrstad swears the finest fish come from the
@@ -311,9 +324,6 @@ Try it in the game (`?dev` and the bench's event list: `roach-race`, retired in 
 
 - **The dev bench still goes anywhere**, spots out of the demo included, so they can be looked at while being worked
   on. Or should it obey the demo too?
-
-- **Once the dwarf opens the river, the upper river shows on the map at once, greyed**, since it has always been
-  known as soon as the river is. It hints at more to come; it could stay hidden until 8.27 instead.
 
 - **Nightfall's three choices no longer say `open: river`**, so the river now comes only from the dwarf, even with
   the demo switched off. Was that what you meant by "dwarves need to show you a path there first"?

@@ -713,7 +713,7 @@ test("a spot's own schools and big fish come up there, and the location's glint 
   withAllSpots(() => {
     const upper = content.locations.river.spots[0];
     const allowed = new Set([...upper.features, ...content.locations.river.features].map((/** @type {{ id: string }} */ f) => f.id));
-    let state = travel({ ...game(24), places: { river: 'open' } }, 'river', 'upper-river').state;
+    let state = travel({ ...game(24), places: { river: 'open' }, known: { 'river:spot:upper-river': 'heard' } }, 'river', 'upper-river').state;
     const seen = new Set();
     for (let n = 0; n < 400; n++) {
       const out = castLine(state, 0);
@@ -833,7 +833,8 @@ test('a game saved to a file reads back, migrated; anything else is refused (9.3
 test('spots are noticed by fishing there; a spot not known of is out of reach (R11.8, 8.1)', async () => {
   const { spotKnown, completion, locationList } = await import('../src/engine/knowledge.js');
   let s = game(20);
-  assert.ok(spotKnown(s, 'lake', 'reedy-shore') && spotKnown(s, 'river', 'upper-river'), 'the first spots');
+  assert.ok(spotKnown(s, 'lake', 'reedy-shore'), 'the first spot');
+  assert.ok(!spotKnown({ ...s, places: { river: 'open' } }, 'river', 'upper-river'), 'the upper river is told of only, by the dwarf gourmet (D242)');
   assert.ok(!spotKnown(s, 'lake', 'swamp'));
   assert.equal(travel(s, 'lake', 'swamp').error, 'unknownSpot');
   assert.equal(travel(s, 'lake', 'swamp', { force: true }).state.spot, 'swamp', 'the bench goes anywhere');
@@ -908,8 +909,9 @@ test('the map: a mark per known spot with a place on it, the town as one, the on
   assert.deepEqual(at({ ...town, location: 'town', spot: 'inn' }), ['lake:reedy-shore', 'town:square*'], 'anywhere in town is there');
   const noticed = { ...s, known: { 'lake:spot:swamp': 'heard' } };
   assert.deepEqual(at(noticed), ['lake:reedy-shore*', 'lake:swamp'], 'a spot learned shows');
-  assert.deepEqual(at({ ...s, places: { river: 'open' }, known: { 'river:spot:lower-river': 'heard' } }), ['lake:reedy-shore*', 'river:upper-river', 'river:lower-river']);
-  assert.deepEqual(at({ ...s, places: { river: 'open' } }), ['lake:reedy-shore*', 'river:upper-river'], 'the river, once open');
+  assert.deepEqual(at({ ...s, places: { river: 'open' }, known: { 'river:spot:lower-river': 'heard' } }), ['lake:reedy-shore*', 'river:lower-river']);
+  assert.deepEqual(at({ ...s, places: { river: 'open' } }), ['lake:reedy-shore*'], 'the river, once open, shows only the spots learned there (D242)');
+  assert.deepEqual(at({ ...s, places: { river: 'open' }, known: { 'river:spot:upper-river': 'heard' } }), ['lake:reedy-shore*', 'river:upper-river'], 'the upper river, once the dwarf shows it');
   for (const loc of Object.values(content.locations)) {
     // Every spot can be reached from the map: a town as a whole, every other spot on its own.
     if (!loc.retired) assert.ok(loc.town ? loc.map : loc.spots.every((/** @type {any} */ sp) => sp.retired || sp.map), `${loc.id}: every spot on the map`);
