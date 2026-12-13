@@ -42,6 +42,9 @@ import { DEEP_BANDS, paintDeep } from './scene/deep.js';
 import { paintFace } from './scene/faces.js';
 import { CLOTHES, EYES, HAIR, PEOPLES, SKIN } from './engine/looks.js';
 import { personName, rollPerson, townsperson } from './engine/people.js';
+import { dayParts, memoryKey, remember, rollInnDay, standingWithPlayer, visitor } from './engine/inn.js';
+import { diceFor } from './dice.js';
+import { whenWords } from './ui/event-words.js';
 import { FISH_BOMBS, bombStart, bombStep, bombTap } from './engine/fish-bombs.js';
 import { drawBombRun } from './scene/fish-bombs.js';
 import { FISH_RACE, RACE_LEVELS, RACE_SPOTS, raceCourse, raceRelease, raceStart, raceStep, raceTap } from './engine/fish-race.js';
@@ -1476,6 +1479,81 @@ section(
     body.append(el('p', {}, [pick, ' ', reroll, ' ', seedLabel]), grid);
     draw();
     body.append(el('h3', {}, ['The named townsfolk (content/people/)']), el('div', { class: 'row faces' }, Object.keys(content.people).map((id) => faceCard(townsperson(id)))));
+  },
+);
+
+// ---------- The inn, day by day (D242) ----------
+
+section(
+  'The inn, day by day',
+  'The world sim’s first deliverable as a dice mock (D242): each day, from sunrise to the next sunrise (D241), a d4 ' +
+    'guests from a pool of sixty faces, each in a mood rolled for the visit, the Onion Grandma every day and a few other regulars by chance; a d12 for the ' +
+    'part of the day each walks in, a d4 parts for how long they stay, out by dawn at the latest. Each guest is rolled ' +
+    'whole by the NPC generator (D240: group, home, traits, mood, goals), and what changes is remembered from the first day on (D243): visits, when first seen, standing with the player. Not in the game yet. The dice here are the ' +
+    'sheet’s own, seeded by the day; the game will roll them from a stream of its own.',
+  (body) => {
+    let day = 0;
+    const out = el('div');
+    const label = el('span', { class: 'size' });
+    const draw = () => {
+      const noon = day * 24 * 60 + 12 * 60;
+      const c = clock(noon);
+      label.textContent = `${whenWords(noon).day}, from sunrise to the next (D241)`;
+      const rollDay = (/** @type {number} */ d) => rollInnDay(d * 24 * 60 + 12 * 60, diceFor(createRng(deriveSeed(seed, `art/inn/${d}`))));
+      // Remembered from the first day to this one, as the game will (D243).
+      /** @type {import('./engine/inn.js').Memories} */
+      let memories = {};
+      for (let d = 0; d < day; d++) memories = remember(memories, rollDay(d));
+      const inn = rollDay(day);
+      memories = remember(memories, inn);
+      // As the time and weather panel words it (D244).
+      const when = (/** @type {number} */ m) => {
+        const w = whenWords(m);
+        return `${w.day}, ${w.time}`;
+      };
+      const parts = dayParts(noon).map((s) => {
+        const names = inn.visits.filter((v) => v.arrive < s.to && v.leave > s.from).map((v) => personName(visitor(seed, v, memories)));
+        return el('li', {}, [el('b', {}, [when(s.from)]), ': ', names.length ? names.join(', ') : el('span', { class: 'size' }, ['empty'])]);
+      });
+      out.replaceChildren(
+        el('h3', {}, ['Who is in, part by part (in at any time during it)']),
+        el('ul', {}, parts),
+        el('h3', {}, ['The visits']),
+        el('div', { class: 'row faces' }, inn.visits.map((v) => {
+          const p = visitor(seed, v, memories);
+          const m = memories[memoryKey(v)];
+          const card = faceCard(p);
+          card.querySelector('figcaption')?.append(
+            el('br'),
+            el('span', { class: 'size' }, [
+              `${v.id ? 'named' : `guest ${v.guest}`}, ${p.group} from ${p.home}${p.ring ? ` (ring ${p.ring})` : ''}`,
+              el('br'),
+              `in ${when(v.arrive)}, out ${when(v.leave)}`,
+              el('br'),
+              `${p.traits.join(', ')}; ${p.mood}`,
+              el('br'),
+              `here to ${p.goals.visit}; in life: ${p.goals.life}`,
+              el('br'),
+              `visit ${m.visits}, first seen ${when(m.first)}; ${standingWithPlayer(m)} with the player`,
+              el('br'),
+              `age ${c.year - p.born}${p.land ? ', owns land' : ''}${p.yearsByLake ? `, ${p.yearsByLake} years by the lake` : ''}`,
+              ...(p.relationships?.some((r) => r.group === p.group) ? [el('br'), `odd one out: ${p.relationships.find((r) => r.group === p.group)?.standing} with their own`] : []),
+            ]),
+          );
+          return card;
+        })),
+      );
+    };
+    const step = (/** @type {number} */ by, /** @type {string} */ text) => {
+      const b = /** @type {HTMLButtonElement} */ (el('button', { type: 'button', class: 'save' }, [text]));
+      b.addEventListener('click', () => {
+        day = Math.max(0, day + by);
+        draw();
+      });
+      return b;
+    };
+    body.append(el('p', {}, [step(-1, 'Day before'), ' ', step(1, 'Next day'), ' ', label]), out);
+    draw();
   },
 );
 

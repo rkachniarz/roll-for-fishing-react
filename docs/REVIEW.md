@@ -27,6 +27,31 @@ Items with no note are left alone.
 
 Newest first.
 
+## Who is in the inn, the dice mock: to look at on the art sheet (D242)
+
+On the art sheet, "The inn, day by day"; every number is a `@knob` in `src/engine/inn.js` or `src/engine/people.js`.
+
+- **How many and how often:** a d4 guests a day from outside, plus the Onion Grandma and the Drunk every day, the
+  Alchemist and the Tinker one day in six. Busy enough for the inn, or too quiet?
+- **When:** a d12 for the part of the day someone walks in: evening the busiest (3 in 12), morning, afternoon and
+  night 2 each, dawn, noon and sunset 1. They stay a d4 parts of the day, and everyone is out by the next dawn, so
+  nobody stays overnight. Should some stay for days?
+- **Who stays out:** the innkeeper (they are the inn), and the gourmet, the scholar and the junk collector, whose own
+  events bring them. Right, or should they show up on the list too?
+- **Sixty faces:** each game's guests come from a pool of 60, so faces come again. More, fewer?
+- **Who the guests are:** villagers 4 in 12, the kingdom and the City 2 each, townsfolk, dwarves, settlers and the
+  Wildlands 1 each. The Wildlands' guests are half orcs, half human; a soldier comes from the forts twice as often as
+  from the City; settlers come from the Breadbasket.
+- **The rest of a guest:** ages (humans 19–55, orcs 20–50, dwarves 38–110), land (villagers one in 2, townsfolk and
+  the City one in 4, the kingdom one in 6), a visit goal by group, and a life goal from the first trait that names
+  one (greedy for wealth, curious for knowledge, proud for fame, bold or brave for adventure, calm for peace,
+  hardworking for mastery, lazy for comfort, warm for family), else rolled. Generated guests have no role (job) yet:
+  they show as `Name Surname`.
+- **What is remembered (D243):** visits, first and last seen, the last mood, and the standing with the player once
+  something moves it. Nothing moves it yet. A guest's mood is rolled afresh each visit from every mood, `drunk`
+  included; a named person always comes in their file's mood (the Drunk drunk, the Grandma mellow). Should the
+  named people's moods vary too, or the guests' lean on their traits?
+
 ## Three fish icons drawn as code, and the sewer ratfish's new body (draw-sprite skill)
 
 - **The sewer ratfish** (`fish/sewer-ratfish` in `src/scene/icons.js`; swimming: `axolotlSide` in

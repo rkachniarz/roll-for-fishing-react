@@ -615,7 +615,7 @@ the onions, the soup), so generated NPCs need a few concrete hooks like that too
   time-of-day words (Night, Dawn, Morning, Noon, Afternoon, Sunset, Evening): always the standards the project
   already has.
 - **A mock first:** a few dice rolled against the NPC generator (how many arrive, when, and who) give a working inn
-  list before the real sim exists.
+  list before the real sim exists. **Built:** D242, on the art sheet ("The inn, day by day"); not in the game yet.
 - **Before that:** extend the person data ("What a person holds", above). **Built:** D240, with the
   vocabularies and the eight named people's values as placeholders.
 

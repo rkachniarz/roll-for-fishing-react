@@ -17,6 +17,7 @@ import { shown } from './desk-dice.js';
 import { $, state } from './page.js';
 import { toggleBag, togglePane } from './panes.js';
 import { bindTip } from './tooltip.js';
+import { whenWords } from './event-words.js';
 
 /** @typedef {import('./page.js').Pane} Pane */
 
@@ -64,9 +65,10 @@ export function renderHud() {
     player.dataset.face = face;
   }
   const now = clock(state.time);
-  $('timeOfDay').textContent = t(`time.${now.partOfDay}`);
+  const when = whenWords(state.time);
+  $('timeOfDay').textContent = when.time;
   // No weekday (D202): the game keeps one, and the player learns the Alchemist's days by visiting.
-  $('seasonDay').textContent = t('hud.seasonDay', { season: t(content.weather[now.season].name), day: now.day });
+  $('seasonDay').textContent = when.day;
   // The exact time isn't shown (R16.4); the checks read it from here.
   $('world').dataset.clock = `${String(now.hour).padStart(2, '0')}:${String(now.minute).padStart(2, '0')}`;
   const icon = weatherIcon(state.weather, now.partOfDay === 'night' || now.partOfDay === 'evening');

@@ -11,6 +11,19 @@ import { clock } from '../engine/time.js';
 import { className } from '../engine/character.js';
 import { personName, stranger } from '../engine/people.js';
 
+/**
+ * A moment in the words the time and weather panel shows (D244): the season and its day, `Spring 21`, and the part
+ * of the day, `Morning`. No year, no clock, no weekday, as the panel has none (R16.4, D202). Anything that names a
+ * day or a time to the player or the owner uses this, so it reads as the panel does; the calendar day turns at
+ * midnight, as the panel's does, even where a day of the world starts at sunrise (D241).
+ * @param {number} minutes  Game minutes.
+ * @returns {{ day: string, time: string }}
+ */
+export function whenWords(minutes) {
+  const now = clock(minutes);
+  return { day: t('hud.seasonDay', { season: t(content.weather[now.season].name), day: now.day }), time: t(`time.${now.partOfDay}`) };
+}
+
 /** @param {string} s */
 const lowerFirst = (s) => s.charAt(0).toLowerCase() + s.slice(1);
 /** @param {string} s */

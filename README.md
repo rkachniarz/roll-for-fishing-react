@@ -98,7 +98,8 @@ and the art sheet at `/art.html` there.
 | `src/engine/fish-bombs.js` | fish-bombs' rules (14.3, D209): the water devil's game, drawn from its seed, its numbers the `@knob` object `FISH_BOMBS` |
 | `src/engine/fish-race.js` | The fish race's rules (14.4, D234), ported from the owner's prototype: the course built from the seed, both fish's physics, the rival that learns the course; the fish's speeds and a spot's predators read from content; its numbers the `@knob` object `FISH_RACE` |
 | `src/engine/looks.js` | How a person looks (D187, D188): the parts of a face and their options per people, the skin, hair, eye and clothes colours, a look rolled part by part from a seed |
-| `src/engine/people.js` | Who someone is: a look with a name from their people's lists, the named townsfolk (`content/people/`), strangers, the player's look; `Name the Role` or `Name Surname` on screen |
+| `src/engine/people.js` | Who someone is: a look with a name from their people's lists, the named townsfolk (`content/people/`), what a person holds inside (D240) and the generator that rolls it (`rollNpc`), strangers, the player's look; `Name the Role` or `Name Surname` on screen |
+| `src/engine/inn.js` | Who is in the inn (D242): the dice mock of the day's visits, sunrise to sunrise (D241), who is in at a moment, and what is remembered of each person (D243) |
 | `src/engine/time.js` | Game time: minutes per cast, days, seasons, part of the day |
 | `src/engine/sky.js` | Which way each spot looks (`look.facing`) and the shared 60° width of view; where a compass bearing falls in the picture (D166); the sun's and the moon's height and bearing, and the moon's 14-day phase (D167) |
 | `src/engine/moon.js` | The moon and the fish (D168): moon words, the moonlight at night, the anglers' moon tables (solunar periods) |

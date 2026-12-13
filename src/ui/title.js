@@ -10,7 +10,6 @@ import { endDive, landJump } from '../engine/dive.js';
 import { finishMinigame, leaveDemo } from '../engine/events.js';
 import { owedLevels, settlePerks } from '../engine/perks.js';
 import { levelFor } from '../engine/state.js';
-import { clock } from '../engine/time.js';
 import { content } from '../generated/content.js';
 import { exportGame, importGame, lastSlot, listSlots, saveGame } from '../save.js';
 import { t } from '../strings.js';
@@ -23,6 +22,7 @@ import { $, castInProgress, log, save, scenery, setBagOpen, setCast, setPane, se
 import { finishDive } from './places.js';
 import { render } from './render.js';
 import { resetMinigamePage } from './minigame-page.js';
+import { whenWords } from './event-words.js';
 
 /** @typedef {import('../engine/game.js').GameCast} GameCast */
 
@@ -139,13 +139,12 @@ export function openTitle(view = 'main', imported) {
       const line = document.createElement('span');
       if (saved.state) {
         const c = saved.state.character;
-        const when = clock(saved.state.time);
+        // The day as the time and weather panel shows it (D244).
         line.textContent = t('title.game', {
           name: c.name,
           level: levelFor(c.xp),
           className: t(className(c.classId, c.gender)),
-          season: t(content.weather[when.season].name),
-          day: when.day,
+          day: whenWords(saved.state.time).day,
         });
       } else line.textContent = saved.error ? t('title.broken', { error: saved.error }) : t('title.empty');
       b.append(head, line);

@@ -12,10 +12,15 @@
 // way from the game's seed, then picked over in the creator, and saved with
 // the character.
 //
+// Beyond the face and name, what a person holds inside (D240): the named people's files write it out
+// (`namedNpc`), and `rollNpc` rolls it for anyone else, the NPC generator the inn's dice mock draws its guests
+// from (D242, src/engine/inn.js).
+//
 // Trap: The seed never comes from the name (D187).
 //  Renaming someone would change their face. Townsfolk use their content id, which is permanent (D44).
 
 import { content } from '../generated/content.js';
+import { diceFor } from '../dice.js';
 import { createRng, deriveSeed } from '../rng.js';
 import { t } from '../strings.js';
 import { PEOPLES, rollLook } from './looks.js';
@@ -63,6 +68,175 @@ export function rollPerson(seed, given = {}) {
     ...rollLook(seed, people, sex),
     name: first[draw(seed, 'name').int(first.length)],
     surname: names.surnames[draw(seed, 'surname').int(names.surnames.length)],
+  };
+}
+
+/**
+ * @typedef {'villagers' | 'townsfolk' | 'dwarves' | 'kingdom' | 'city' | 'settlers' | 'wildlands'} Group
+ *
+ * @typedef {Object} Inside  What a person holds beyond their look and name (D240), as schemas/person.schema.json
+ *   describes it for the named people.
+ * @property {Group} group
+ * @property {string} home  A place in content/rules/homes.json.
+ * @property {number} [ring]  For a home in `farms`: 1 to 4.
+ * @property {boolean} land
+ * @property {number} born  A year on the game's calendar: 1 is the first year of a game.
+ * @property {number} yearsByLake
+ * @property {'alive' | 'hurt' | 'missing' | 'moved-away' | 'dead'} status
+ * @property {boolean} named
+ * @property {string[]} traits
+ * @property {string} mood
+ * @property {{ visit: string, life: string }} goals
+ * @property {{ group?: Group, person?: string, role?: string, standing: string, relation?: string, as?: string }[]} [relationships]
+ *
+ * @typedef {Person & Inside} Npc
+ */
+
+/**
+ * Who comes to the inn from outside, by group (the dice mock, D242): mostly the lake's own villagers, then the
+ * kingdom's soldiers and the City's traders. Claude's guess, to tune once the real sim says who is about.
+ * @type {[Group, number][]}
+ * @knob
+ */
+export const GUEST_GROUPS = [['villagers', 4], ['kingdom', 2], ['city', 2], ['townsfolk', 1], ['dwarves', 1], ['settlers', 1], ['wildlands', 1]];
+
+/**
+ * What a generated person wants at the inn when they come (D240's visit goal), by group, weighted. Claude's guess.
+ * @type {Record<Group, [string, number][]>}
+ * @knob
+ */
+export const VISIT_GOALS = {
+  villagers: [['trade', 2], ['eat', 1], ['company', 1], ['news', 1]],
+  townsfolk: [['drink', 2], ['eat', 1], ['company', 2]],
+  dwarves: [['trade', 2], ['drink', 2]],
+  kingdom: [['drink', 2], ['rest', 2], ['news', 1]],
+  city: [['trade', 3], ['news', 1]],
+  settlers: [['work', 2], ['rest', 1], ['news', 1]],
+  wildlands: [['trade', 1], ['news', 2], ['work', 1]],
+};
+
+/**
+ * A life goal that follows from a trait (D240: the life goal comes from the personality); the first trait found here
+ * decides it, and a person with none of these rolls one from the list. Claude's guess.
+ * @type {Record<string, string>}
+ * @knob
+ */
+export const LIFE_FROM_TRAIT = {
+  greedy: 'wealth',
+  curious: 'knowledge',
+  proud: 'fame',
+  bold: 'adventure',
+  brave: 'adventure',
+  calm: 'peace',
+  hardworking: 'mastery',
+  lazy: 'comfort',
+  warm: 'family',
+};
+
+/** Where a group comes from: a place in content/rules/homes.json, or a few, weighted. @type {Record<Group, [string, number][]>} */
+const HOMES = {
+  villagers: [['farms', 1]],
+  townsfolk: [['town', 1]],
+  dwarves: [['ferrstad', 1]],
+  kingdom: [['forts', 2], ['city', 1]],
+  city: [['city', 1]],
+  settlers: [['breadbasket', 1]],
+  wildlands: [['wildlands', 1]],
+};
+
+/** A group's peoples (D188): the dwarves are dwarves, the Wildlands half orcs, the townsfolk the town's mix. @type {Partial<Record<Group, [People, number][]>>} */
+const GROUP_PEOPLES = { dwarves: [['dwarf', 1]], wildlands: [['orc', 1], ['human', 1]], townsfolk: TOWN_PEOPLES };
+
+/**
+ * Age when a game starts, by people: Claude's guess, dwarves living longest.
+ * @param {People} people @param {ReturnType<typeof diceFor>} dice
+ */
+function rollAge(people, dice) {
+  if (people === 'dwarf') return 30 + 2 * dice.roll4d10();
+  if (people === 'orc') return 14 + 3 * dice.roll2d6();
+  return 15 + dice.roll4d10();
+}
+
+/** One in so many own land, by group (D240: land is what the king taxes). Claude's guess. @type {Partial<Record<Group, number>>} */
+const LAND_ONE_IN = { villagers: 2, townsfolk: 4, city: 4, kingdom: 6 };
+
+/** The dice on a seed's own stream for one label. @param {number} seed @param {string} label */
+const diceOn = (seed, label) => diceFor(draw(seed, label));
+
+/**
+ * A whole generated person (D240, the dice mock D242): a rolled person (`rollPerson`) and everything inside them,
+ * each on a label of its own (`group`, `home`, `ring`, `land`, `age`, `years`, `traits`, `mood`, `visit`, `life`,
+ * `own-group`), so a field added later never reshuffles the others (D187's rule). Their people follow their group.
+ * One in 20 stands below Liked with their own group (`docs/ideas.md`, "What a person holds": a story seed).
+ * @param {number} seed
+ * @param {{ group?: Group }} [given]
+ * @returns {Npc}
+ */
+export function rollNpc(seed, given = {}) {
+  const group = given.group ?? /** @type {Group} */ (weighted(GUEST_GROUPS, draw(seed, 'group')));
+  const peoples = GROUP_PEOPLES[group];
+  const person = rollPerson(seed, peoples ? { people: /** @type {People} */ (weighted(peoples, draw(seed, 'people'))) } : { people: 'human' });
+  const home = weighted(HOMES[group], draw(seed, 'home'));
+  const age = rollAge(person.people, diceOn(seed, 'age'));
+  const localish = group === 'villagers' || group === 'townsfolk';
+  const { pairs, moods, lifeGoals } = content.rules.personality;
+  const roll = diceOn(seed, 'traits');
+  const picked = new Set();
+  /** @type {string[]} */
+  const traits = [];
+  const count = roll.roll2() + 1;
+  while (traits.length < count) {
+    const pair = roll.getRandomNumber(0, pairs.length - 1);
+    if (picked.has(pair)) continue;
+    picked.add(pair);
+    traits.push(pairs[pair][roll.roll2() - 1]);
+  }
+  const fromTrait = traits.map((x) => LIFE_FROM_TRAIT[x]).find(Boolean);
+  const landOneIn = LAND_ONE_IN[group];
+  /** @type {Npc} */
+  const npc = {
+    ...person,
+    group,
+    home,
+    ...(home === 'farms' ? { ring: diceOn(seed, 'ring').roll4() } : {}),
+    land: landOneIn ? diceOn(seed, 'land').getRandomNumber(1, landOneIn) === 1 : false,
+    born: 1 - age,
+    yearsByLake: localish ? diceOn(seed, 'years').getRandomNumber(0, age) : 0,
+    status: 'alive',
+    named: false,
+    traits,
+    mood: moods[diceOn(seed, 'mood').getRandomNumber(0, moods.length - 1)],
+    goals: {
+      visit: weighted(VISIT_GOALS[group], draw(seed, 'visit')),
+      life: fromTrait ?? lifeGoals[diceOn(seed, 'life').getRandomNumber(0, lifeGoals.length - 1)],
+    },
+  };
+  if (diceOn(seed, 'own-group').roll20() === 1) npc.relationships = [{ group, standing: 'wary' }];
+  return npc;
+}
+
+/**
+ * A named person (content/people/) whole: their face and name (`townsperson`) and what their file says is inside
+ * them (D240).
+ * @param {string} id
+ * @returns {Npc}
+ */
+export function namedNpc(id) {
+  const { group, home, ring, land, born, yearsByLake, status, named, traits, mood, goals, relationships } = content.people[id];
+  return {
+    ...townsperson(id),
+    group,
+    home,
+    ...(ring ? { ring } : {}),
+    land: land ?? false,
+    born: born ?? 1,
+    yearsByLake: yearsByLake ?? 0,
+    status: status ?? 'alive',
+    named: named ?? true,
+    traits: traits ?? [],
+    mood: mood ?? 'content',
+    goals: goals ?? { visit: 'company', life: 'peace' },
+    ...(relationships ? { relationships } : {}),
   };
 }
 

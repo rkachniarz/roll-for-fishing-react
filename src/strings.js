@@ -329,7 +329,7 @@ const UI_STRINGS = {
   'title.pickLoad': 'Which game?',
   'title.slot': 'Slot {slot}',
   'title.empty': 'Empty',
-  'title.game': '{name}, level {level} {className} · {season}, day {day}',
+  'title.game': '{name}, level {level} {className} · {day}',
   'title.broken': "Can't be read: {error}",
   'title.overwrite': 'Slot {slot} holds {name}. Start a new game there? {name} will be lost for good.',
   'title.overwriteBroken': "Slot {slot} can't be read. Start a new game there? What's in it will be lost.",
