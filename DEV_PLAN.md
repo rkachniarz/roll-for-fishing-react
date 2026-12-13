@@ -110,6 +110,9 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
   - [ ] Port the petting minigame (`prototypes/cat-petting/`, finished and approved by the owner 2026-12-12) with
     the `minigame-port` skill: the old cat asleep by the inn's fire, tapped to pet, about 20 s of good petting gives
     "Warm and Calm". Its "Needs from the game" are in the SPEC comment at the top of `cat-petting.html`.
+    *The owner's answers (2026-12-13):* the cat sleeps by the inn's fire as a hotspot that can be tapped any time;
+    only the first good petting of a day gives Warm and Calm (the prototype's assumption, now confirmed), later
+    visits are for comfort.
 - [ ] **8.14** Town figures from a 3D stand-in (D187): a page in this repo (as `editor.html` is; three.js as an ES
   module, no build step) where a scene's painting sits behind a few boxes and sliders move the camera (height, angle,
   lens) and the light until the boxes sit on the painted floor, bar and table; blocky figures posed there with short
@@ -278,7 +281,8 @@ the town's visitors, kingdoms and peoples that live beyond the town (Kolradia, F
 Wildlands), simulated as the pools are, their doings reaching the town and the lake. Growing in `docs/ideas.md`.
 The owner's first deliverable (2026-12-10; `docs/ideas.md`, "The first deliverable: who is in the inn"): extend
 the person data (done: D240), then a dice mock against the NPC generator (done: D242, on the art sheet as "The inn, day by day"), with what changes about a person remembered (done: D243), then a daily schedule of who is in the inn, rolled at sunrise for the day ahead (D241): next, `rollInnDay` (`src/engine/inn.js`) called from `stepTime` as a step crosses sunrise, from a new `inn` stream (a new `SAVE_VERSION`), the day's schedule and the memories (D243) kept in the save, and the list shown at the inn. The setting
-is a fantasy Kashubia (`docs/ideas/kashubian-lore.md`).
+is a fantasy Kashubia (`docs/ideas/kashubian-lore.md`). *The owner's answers (2026-12-13):* the list is shown as a
+plain list panel of names and roles, opened from the inn (like the art sheet's mock), not as figures in the room.
 - **Next, the owner's ask of 2026-12-11:** make the scholar and his event (`content/events/the-scholar.md`) wilder,
   more "MTG Green", to fit him belonging to the Wildlands (D240), once the person data is in use.
 - **What the frontier answers ask of the sim** (2026-12-11; `docs/ideas.md`, "Frontier and Wildlands people", and
