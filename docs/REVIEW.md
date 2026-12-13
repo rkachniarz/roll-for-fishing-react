@@ -59,6 +59,12 @@ Newest first.
 - **The cat's look now follows the photo** (black, yellow eyes), not the cat's first design draft ("a thin grey tabby,
   one eye clouded"): the event text written for 8.9 should describe a black cat.
 
+## The old cat's trust arc: Claude's numbers and lines (8.9, ideas.md)
+
+- **Trust from fish:** +1 for any fish, +2 uncommon, +3 rare, and 14 to be trusted; epic and legendary never asked for.
+- **The five stages** and their thresholds (0, 3, 6, 10, 14), and where the cat sits at each on the square.
+- **The rat scene's lines,** the innkeeper's "Fine. It can have the hearth. Not the stew." included.
+
 ## What a person holds: Claude's picks (D240)
 
 - **The 21 trait pairs** (`content/rules/personality.json`): Saucier's 40 in plain words, plus generous/greedy,

@@ -810,6 +810,43 @@ bucket, or scratching you for a debuff to your fishing.
 the bucket, including "the rarest one" (7.8); a debuff as an event effect (`buff:`, built);
 the town (8.3); a companion at the fishing spot (8.9).
 
+### The trust arc (the owner, 2026-12-13)
+
+Settled in a design talk with the owner; the numbers and the rat scene's lines are Claude's guesses (REVIEW.md). For
+the demo, the cat never comes to the water: the eye-level spots have no room for it. Trust ends at the inn instead.
+
+**Its nature.** An old black tom, yellow-eyed, one ear torn (`event/old-cat`). It never eats anything of people's
+that it isn't given. It hunts, so the larder rat is fair game; only a cat that hates the player steals from them (the
+hostile branch above stays).
+
+1. **First meeting.** The first time the player walks into town with fish in the bucket, the cat has smelled it and
+   trails them onto the square at a distance: an `arrive` event with `needs: fish`, once.
+2. **Where it is.** Always somewhere on the main square, in any weather, until it is let into the inn. Its exact
+   spots are chosen when the square is designed, as the inn was.
+3. **Feeding.** One fish a day (`timer: cat-fed 1 days`), and rarer fish count for more: any fish +1 (`lose: fish`,
+   the least valuable), an uncommon one +2, a rare one +3, on a counter `cat-trust`. Epic and legendary fish are never
+   asked for. Trust never drops on its own; missed days cost nothing. About two weeks with ordinary fish, four or five
+   days with rare ones (the owner confirmed the two weeks).
+4. **Seeing trust grow.** Each stage the cat sits nearer the inn's door, and its words change: Stranger (0 to 2,
+   the far side of the square, eats only once you've stepped back), Wary (3 to 5, midway, eats in front of you a
+   tail's length away), Curious (6 to 9, nearer the inn, waits for you and meows while not fed today), Friend (10 to
+   13, by the inn's door looking in at the fire, purrs), and at 14 it trusts you.
+5. **The rat, planted early.** From the start the innkeeper's chatter grumbles about a rat in the larder, under the
+   stairs (the inn has no cellar).
+6. **The naming.** At full trust, in the owner's words: "The cat looks in your eyes and blinks slowly. You can feel
+   what it asks of you. >>Name me, {race}<<" The player types a name, kept in the save and shown from then on.
+7. **Into the inn.** The cat follows the player through the door and makes straight for the larder; it comes out
+   with the rat. The innkeeper gives in: "Fine. It can have the hearth. Not the stew." A flag `cat-at-inn`: the cat
+   leaves the square and sleeps by the fire for good. Tapping it there starts the petting minigame
+   (`prototypes/cat-petting/`), whose "Warm and Calm" buff, a wider strike window for the rest of the day, is the
+   arc's reward.
+
+**New code it needs:** a choice where the player types a name, saved, with a text word for it (such as `{cat}`); the
+petting minigame ported (the minigame-port skill). The rest is content in words the event format already has.
+
+**Later, not the demo:** the cat at the fishing spot, watching the bobber (the owner's pick: a kinder strike window
+and now and then a gift; the small fish it would have taken as a toll is dropped, by its nature above).
+
 ## Raid supplies
 
 A wink at WoW: the town has quests where a raid needs 10, 25 or 40 of a specific fish ("Raid team looking for
