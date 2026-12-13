@@ -16,7 +16,7 @@
 
 import { Graphics, Rectangle } from 'pixi.js';
 import { SIZE, createScene } from './scene/scene.js';
-import { POND, POND_SUMMER, createPondScene, paintPond, pondSeason } from './scene/pond.js';
+import { POND, POND_SUMMER, POND_WINTER, createPondScene, paintPond, pondSeason } from './scene/pond.js';
 import { REEDY, REEDY_AUTUMN, REEDY_SPRING, REEDY_WINTER, paintOpen, paintReedy, reedySeason } from './scene/reedy.js';
 import { SKY_DAY, SKY_LAYER, SKY_LOW } from './scene/sky-layer.js';
 import { MOON, facingOf } from './engine/sky.js';
@@ -504,7 +504,12 @@ section(
     const pondBig = el('div', { class: 'row' });
     const pondLights = el('div', { class: 'row' });
     const pondSummer = el('div', { class: 'row' });
-    pond.append(pondBig, pondLights, el('h3', {}, ['The same spot in summer (docs/design/photo-summer-pond.png)']), pondSummer);
+    const pondWinter = el('div', { class: 'row' });
+    pond.append(
+      pondBig, pondLights,
+      el('h3', {}, ['The same spot in summer (docs/design/photo-summer-pond.png)']), pondSummer,
+      el('h3', {}, ['And in winter (docs/design/photo-winter-pond.jpg, photo-winter-cattails.jpg), the water open as it always is (D149)']), pondWinter,
+    );
     await pondCard(pondBig, 'Pond, as drawn, breezy', AS_DRAWN, 640, 320);
     await pondCard(pondBig, 'Pond, 256 wide', AS_DRAWN, 384, 256);
     for (const [caption, world] of /** @type {const} */ ([
@@ -515,7 +520,8 @@ section(
       await pondCard(pondLights, caption, world, 300, 320);
     }
     await pondCard(pondSummer, 'Pond in summer, breezy', SUMMER_DAY, 640, 320, 'summer');
-    await pondCard(pondSummer, 'Pond in summer, 256 wide', SUMMER_DAY, 384, 256, 'summer');
+    // One card here, not two: the sheet keeps at most 16 live scenes (docs/art.md).
+    await pondCard(pondWinter, 'Pond in winter, breezy', { ...NOON, season: 'winter', hour: 12, weather: { temperature: -2, wind: 2, clouds: 4, precipitation: 0 } }, 640, 320, 'winter');
     // Under its water (D159): what Look Underwater and the dive show here.
     const under = el('div', { class: 'row' });
     pond.append(el('h3', {}, ['Under the water (src/scene/pond-under.js), from the owner’s aquarium photo: the mossy sunk trunk, sand, ribbon weed']), under);
@@ -1584,6 +1590,7 @@ section('Palettes', 'Every colour the art uses. A new colour gets a name here be
   palette('Scene sprite keys', bobberKeys(null)),
   palette('Still water, the pond (POND in src/scene/pond.js)', POND),
   palette('Still water in summer (POND_SUMMER in src/scene/pond.js)', POND_SUMMER),
+  palette('Still water in winter (POND_WINTER in src/scene/pond.js)', POND_WINTER),
   palette('Under the still water (POND_UNDER in src/scene/pond-under.js)', POND_UNDER),
   palette('Under the reedy shore (REEDY_UNDER in src/scene/reedy-under.js)', REEDY_UNDER),
   palette('The river mouth in summer (RIVER in src/scene/river-pixels.js)', RIVER),

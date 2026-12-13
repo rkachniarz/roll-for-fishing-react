@@ -562,6 +562,7 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 - D242 Who is in the inn, first as a dice mock
 - D243 What changes about a person is remembered
 - D244 A day or a time is named as the time and weather panel names it
+- D245 Still water has a winter of its own
 
 ## The character, perks and items
 

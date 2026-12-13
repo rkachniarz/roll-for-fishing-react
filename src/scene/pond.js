@@ -16,7 +16,9 @@
 //
 // A summer version of the same spot, from a third photo
 // (docs/design/photo-summer-pond.png): its own palette and a few shape changes
-// (POND_SEASONS), on the same layout.
+// (POND_SEASONS), on the same layout. A winter one from the owner's photos of
+// the place under snow (photo-winter-pond.jpg, photo-winter-cattails.jpg), its
+// water open since the water never freezes (D149).
 //
 // Moves in whole pixels and a few frames (docs/art.md): the reflection wobbles,
 // glints flick on the water, rings spread now and then (often, in rain), and
@@ -176,16 +178,104 @@ export const POND_SUMMER = {
 };
 
 /**
- * What changes with the season besides the colours.
- * @typedef {{ palette: typeof POND, greenReeds: number, floating: number, glints: number, canopy: boolean }} PondSeason
- * @type {Record<'autumn' | 'summer', PondSeason>}
+ * The same spot in winter, from the owner's photos of it under snow
+ * (docs/design/photo-winter-pond.jpg, photo-winter-cattails.jpg), but with
+ * the water open, as it always is (D149). A pale overcast; the pines the
+ * darkest thing, snow on their tops; the broadleaves and the scrub bare, a
+ * grey and reddish-purple lace of twigs flecked with snow; the cattails
+ * bleached to pale straw with their heads near black; the beech holding a
+ * few dead brown leaves. The names stay autumn's, so a "gold" here is a
+ * frosted twig and "leafGreen" a dead beech leaf.
+ */
+export const POND_WINTER = {
+  ...POND,
+  skyTop: '#b8bcc1',
+  sky: '#c8cbcf',
+  skyLow: '#d9dbde',
+  pineDark: '#1d2924',
+  pine: '#2f4037',
+  forest: '#4b4548',
+  olive: '#5f5558',
+  bush: '#6d5a58',
+  bushLight: '#8a7a78',
+  gold: '#a39d9f',
+  ochre: '#8e8280',
+  rust: '#58453f',
+  hillBirch: '#dddcd8',
+  reedBrown: '#7c6644',
+  reedTan: '#a68a5a',
+  reedDry: '#c1a673',
+  cattail: '#2b201a',
+  waterDeep: '#3c3f46',
+  waterDark: '#494c54',
+  waterMid: '#575b63',
+  waterLight: '#686c75',
+  waterSheen: '#7a7e87',
+  waterSky: '#8f939c',
+  waterPale: '#acb0b8',
+  glint: '#d6d9de',
+  reflectDark: '#3c393d',
+  reflectOlive: '#4b4648',
+  reflectLight: '#5d5755',
+  reflectGold: '#736b5c',
+  reflectLog: '#2a2b30',
+  leafOrange: '#8c4f2b',
+  leafGold: '#a8683b',
+  leafBrown: '#5c3822',
+  leafPale: '#b98b5f',
+  leafGreen: '#8c4f2b',
+  leafLime: '#a8683b',
+  leafShade: '#5c3822',
+  moss: '#3e4436',
+  logLight: '#8d8a84',
+  twig: '#3d3735',
+  twigFine: '#5b5452',
+  // The front reeds, dead and bleached as the cattails are.
+  reedLeafShadow: '#3b3022',
+  reedLeafDark: '#5c4930',
+  reedLeaf: '#7a6442',
+  reedLeafLight: '#9c8459',
+  reedLeafPale: '#b8a376',
+  reedLeafYellow: '#a3895b',
+  reedPlume: '#46322a',
+  reedLimeDark: '#7b6442',
+  reedLime: '#a98f60',
+  reedLimePale: '#d0bb8c',
+  // Only winter has these: the snow in sun and in shade.
+  snow: '#eef0f2',
+  snowShade: '#c9cdd4',
+};
+
+/**
+ * What changes with the season besides the colours. `heads`: how many of the
+ * bed's brown blades carry a cattail's head; `bare`: how many of the beech's
+ * leaves are gone; `broken`: how many of the bed's blades are snapped over;
+ * `snow`: snow on the trees, the logs and the heads.
+ * @typedef {{ palette: typeof POND, greenReeds: number, floating: number, glints: number, canopy: boolean,
+ *   heads: number, bare: number, broken: number, snow: boolean }} PondSeason
+ * @type {Record<'autumn' | 'summer' | 'winter', PondSeason>}
  */
 export const POND_SEASONS = {
-  autumn: { palette: POND, greenReeds: 0.3, floating: 190, glints: 34, canopy: false },
+  autumn: { palette: POND, greenReeds: 0.3, floating: 190, glints: 34, canopy: false, heads: 0.15, bare: 0.15, broken: 0, snow: false },
   // Summer: a reed bed mostly green, few leaves on the water, the wind
   // catching the light in more places, and the trees in full leaf.
-  summer: { palette: POND_SUMMER, greenReeds: 0.85, floating: 24, glints: 70, canopy: true },
+  summer: { palette: POND_SUMMER, greenReeds: 0.85, floating: 24, glints: 70, canopy: true, heads: 0.15, bare: 0.15, broken: 0, snow: false },
+  // Winter: no green left, about a third of the cattails with heads (the
+  // close-up photo shows one stalk in three or four; a snapped one loses its
+  // head, so 0.42 of them grow one), many snapped, a few dead leaves
+  // on the water, fewer glints under the overcast, the beech nearly bare.
+  winter: { palette: POND_WINTER, greenReeds: 0, floating: 10, glints: 26, canopy: false, heads: 0.42, bare: 0.8, broken: 0.25, snow: true },
 };
+
+/** The beech's last leaves in winter: dead, brown, a shade side darker. */
+const WINTER_BEECH = /** @type {const} */ ([
+  ['leafOrange', 'leafBrown'],
+  ['leafGold', 'leafOrange'],
+  ['leafPale', 'leafOrange'],
+]);
+/** Snow in sun and in shade: only winter has any (`S.snow`). */
+const SNOW = POND_WINTER.snow;
+const SNOW_SHADE = POND_WINTER.snowShade;
 
 /**
  * The palette and season being painted. Set by paintPond just before it
@@ -291,6 +381,8 @@ function paintLand(rand) {
       for (let r = 0; r < tall; r++) {
         const half = Math.min(2, Math.floor(r / 2));
         for (let dx = -half; dx <= half; dx++) dot(g, x + dx, top + r, dx === half && r % 2 ? P.pine : rand() < 0.15 ? P.pine : P.pineDark);
+        // Snow lying on the tiers: the tip, and the top of each tier's left half.
+        if (S.snow && (r === 0 || (r % 2 === 0 && rand() < 0.6))) dot(g, x - half, top + r, r === 0 || rand() < 0.6 ? SNOW : SNOW_SHADE);
       }
     }
   }
@@ -305,6 +397,8 @@ function paintLand(rand) {
         dot(g, x + dx, top + dy, rand() < 0.15 ? P.pine : color);
       }
     }
+    // Snow caught in the bare crowns.
+    if (S.snow && rand() < 0.5) dot(g, x - radius + Math.floor(rand() * (radius * 2 + 1)), top - radius + 1, rand() < 0.5 ? SNOW : SNOW_SHADE);
   }
   for (let i = 0; i < 5; i++) {
     const x = 186 + Math.floor(rand() * 60);
@@ -340,6 +434,15 @@ function paintLand(rand) {
         }
       }
     }
+    // Snow on the twigs: flecks all through the scrub, most along the top.
+    if (S.snow) {
+      for (let x = x0; x < x1; x++) {
+        const top = Math.round(topAt(x));
+        for (let y = top - 1; y < WL; y++) {
+          if (rand() < (y < top + 2 ? 0.16 : 0.025)) dot(g, x, y, rand() < 0.5 ? SNOW : SNOW_SHADE);
+        }
+      }
+    }
   };
   bushes(0, 100, (x) => up(84 + 5 * Math.sin(x / 11) + (x > 60 ? (x - 60) * 0.3 : 0)), [P.olive, P.bush, P.forest, P.gold]);
   bushes(80, 190, (x) => up(98 + 4 * Math.sin(x / 7)), [P.bush, P.bushLight, P.gold, P.olive]);
@@ -350,7 +453,7 @@ function paintLand(rand) {
 // ---------- Reeds ----------
 
 /**
- * @typedef {{ x: number, base: number, h: number, lean: number, curve: number, color: string, cattail: boolean }} Blade
+ * @typedef {{ x: number, base: number, h: number, lean: number, curve: number, color: string, cattail: boolean, kink: number, side: number }} Blade
  */
 
 /** @param {() => number} rand @returns {Blade[]} */
@@ -371,7 +474,10 @@ function growReeds(rand) {
         lean: (rand() - 0.5) * 0.16,
         curve: green && rand() < 0.4 ? (rand() < 0.5 ? -1 : 1) * (0.6 + rand() * 1.2) : 0,
         color: green ? pick(rand, [P.reedGreen, P.reedGreenLight]) : pick(rand, [P.reedBrown, P.reedTan, P.reedTan, P.reedDry]),
-        cattail: !green && rand() < 0.15,
+        cattail: !green && rand() < S.heads,
+        // Snapped over partway up, the top folding down to one side (winter).
+        kink: S.broken > 0 && rand() < S.broken ? 0.35 + rand() * 0.4 : 0,
+        side: S.broken > 0 && rand() < 0.5 ? -1 : 1,
       });
     }
   }
@@ -393,21 +499,31 @@ function paintReeds(blades) {
       for (const b of blades) {
         if (Math.floor(b.x / SECTION) !== s) continue;
         const left = b.x - s * SECTION + 2;
+        const kinkAt = b.kink ? Math.max(2, Math.round(b.h * b.kink)) : b.h;
         for (let i = 0; i < b.h; i++) {
           const t = i / b.h;
           const sway = t > 0.5 ? Math.round((frame * (t - 0.5)) / 0.5) : 0;
           const x = left + Math.round(b.lean * i + (b.curve * i * i) / (b.h * b.h)) + sway;
           // Darker low down, where the bed shades itself.
           const color = i < 2 ? P.cattail : t < 0.35 ? (b.color === P.reedGreenLight ? P.reedGreen : P.reedBrown) : b.color;
-          dot(g, x, REED_H - (WL - b.base) - 1 - i, color);
+          if (i <= kinkAt) {
+            dot(g, x, REED_H - (WL - b.base) - 1 - i, color);
+            continue;
+          }
+          // Past the snap the blade folds over: out to one side, rising a little, then hanging.
+          const j = i - kinkAt;
+          const rise = Math.round(j * 0.7 - j * j * 0.09);
+          dot(g, x - Math.round(b.lean * i) + Math.round(b.lean * kinkAt) + b.side * j, REED_H - (WL - b.base) - 1 - kinkAt - rise, color);
         }
-        if (b.cattail) {
+        if (b.cattail && !b.kink) {
           // A dark brown head below the tip, the spike above it.
           const top = b.h - 1;
           const sway = frame;
           const x = left + Math.round(b.lean * top) + sway;
           for (let i = top - 4; i < top - 1; i++) dot(g, x, REED_H - (WL - b.base) - 1 - i, P.cattail);
           dot(g, x + 1, REED_H - (WL - b.base) - 1 - (top - 3), P.cattail);
+          // A cap of snow on most heads (the close-up photo).
+          if (S.snow && (b.x + b.base) % 4 !== 0) dot(g, x, REED_H - (WL - b.base) - 1 - (top - 1), SNOW);
         }
       }
       return canvas;
@@ -578,6 +694,11 @@ function paintDebris(rand) {
           const color = r === 0 ? P.logLight : r >= thick - 2 ? P.logDark : P.log;
           dot(g, x, y - thick + 1 + r, mossy && r > 0 && rand() < 0.25 && x < 70 ? P.moss : color);
         }
+        // A rounded cap of snow along the top, a pixel or two deep, its lower edge in shade.
+        if (S.snow) {
+          const cap = 1 + Math.round(1 + Math.sin(x / 9) * 0.8);
+          for (let r = 0; r < cap; r++) dot(g, x, y - thick + 1 - cap + r, r === cap - 1 ? SNOW_SHADE : SNOW);
+        }
         // Lying in the water: mirrored below its underside.
         for (let r = 0; r < thick - 1; r++) mirrored.push({ x, y: y + 1 + r });
       }
@@ -626,7 +747,7 @@ function paintDebris(rand) {
 /**
  * A branch as a list of segments: each end knows how far it is along the
  * branch from where it's fixed (`flex`), which is how far it moves.
- * @typedef {{ x0: number, y0: number, x1: number, y1: number, f0: number, f1: number, thick: number, color: string }} Segment
+ * @typedef {{ x0: number, y0: number, x1: number, y1: number, f0: number, f1: number, thick: number, color: string, snowy?: boolean }} Segment
  * @typedef {{ x: number, y: number, f: number, color: string, shade: string, angle: number, len: number, width: number }} Leaf
  */
 
@@ -648,6 +769,8 @@ function grow(out, x, y, angle, len, depth, flex, leafy, rand) {
       x0: x, y0: y, x1: nx, y1: ny, f0: flex, f1: flex + l,
       thick: depth >= 3 && s === 0 ? 2 : 1,
       color: depth >= 2 ? P.barkBlack : depth === 1 ? P.twig : P.twigFine,
+      // Snow lies along the boughs that run more across than up.
+      snowy: S.snow && depth >= 2 && Math.abs(Math.sin(angle)) < 0.7 && rand() < 0.75,
     });
     if (depth > 0 && rand() < 0.8) grow(out, nx, ny, angle + (rand() < 0.5 ? -1 : 1) * (0.5 + rand() * 0.6), len * 0.62, depth - 1, flex + l, leafy, rand);
     if (S.canopy && depth <= 2 && rand() < 0.95) {
@@ -661,7 +784,7 @@ function grow(out, x, y, angle, len, depth, flex, leafy, rand) {
           shade: P.leafBrown, angle: rand() * Math.PI * 2, len: 4 + Math.floor(rand() * 2), width: 3,
         });
       }
-    } else if (!S.canopy && depth <= 1 && rand() < leafy) {
+    } else if (!S.canopy && !S.snow && depth <= 1 && rand() < leafy) {
       const n = 1 + Math.floor(rand() * 3);
       for (let i = 0; i < n; i++) {
         out.leaves.push({
@@ -733,12 +856,12 @@ function growBeech(rand) {
       const l = 9 + rand() * 4;
       const nx = x + Math.cos(angle) * l;
       const ny = y + Math.sin(angle) * l;
-      out.segments.push({ x0: x, y0: y, x1: nx, y1: ny, f0: flex, f1: flex + l, thick: 1, color: P.twig });
+      out.segments.push({ x0: x, y0: y, x1: nx, y1: ny, f0: flex, f1: flex + l, thick: 1, color: P.twig, snowy: S.snow && rand() < 0.6 });
       flex += l;
       // A leaf either side of each node, hanging and pointing outwards.
       for (const side of [-1, 1]) {
-        if (rand() < 0.15) continue;
-        const colour = pick(rand, [
+        if (rand() < S.bare) continue;
+        const colour = S.snow ? WINTER_BEECH[Math.floor(rand() * WINTER_BEECH.length)].map((k) => P[k]) : pick(rand, [
           [P.leafGreen, P.leafShade],
           [P.leafLime, P.leafGreen],
           [P.leafGold, P.ochre],
@@ -813,6 +936,15 @@ function paintPlant(plant, reach, trunk) {
       line(g, s.x0 + a, s.y0, s.x1 + b, s.y1, s.color);
       if (s.thick > 1) line(g, s.x0 + a, s.y0 + 1, s.x1 + b, s.y1 + 1, s.color);
     }
+    // Snow along the top of the boughs it settled on, over the bark.
+    for (const s of plant.segments) {
+      if (!s.snowy) continue;
+      const a = bend(s.f0, frame, reach);
+      const b = bend(s.f1, frame, reach);
+      const mx = (s.x0 + a + s.x1 + b) / 2;
+      const my = (s.y0 + s.y1) / 2;
+      line(g, (s.x0 + a + mx) / 2, (s.y0 + my) / 2 - 1, s.x1 + b - (s.x1 + b - mx) / 3, s.y1 - (s.y1 - my) / 3 - 1, SNOW);
+    }
     trunk?.(g);
     for (const leaf of plant.leaves) paintLeaf(g, leaf, bend(leaf.f, frame, reach));
     return canvas;
@@ -847,6 +979,12 @@ function trunkPainter(rand) {
       const len = 2 + Math.floor(rand() * 3);
       const start = left + 1 + Math.floor(rand() * Math.max(1, right - left - len));
       for (let x = start; x < start + len; x++) pixels.push({ x, y, color: P.barkBlack });
+    }
+    // Snow stuck to the leaning trunk's upper side, in patches, thickest low
+    // down where it lies on the bark, and heaped round its foot.
+    if (S.snow && y > 40 && rand() < 0.25 + low * 0.5) {
+      const deep = y > 222 ? 4 : 1 + Math.floor(rand() * 2 + low);
+      for (let x = right - deep + 1; x <= right; x++) pixels.push({ x, y, color: x === right - deep + 1 ? SNOW_SHADE : SNOW });
     }
   }
   return (/** @type {CanvasRenderingContext2D} */ g) => {
@@ -1036,7 +1174,7 @@ function paintReedPlant(plant, reach) {
 
 /**
  * @param {() => number} rand  Uniform [0, 1), the scenery stream.
- * @param {keyof typeof POND_SEASONS} [season]  Autumn as in the first photo, or summer.
+ * @param {keyof typeof POND_SEASONS} [season]  Autumn as in the first photo, summer, or winter.
  * @returns {Pond}
  */
 export function paintPond(rand, season = 'autumn') {
@@ -1203,12 +1341,12 @@ export function paintPond(rand, season = 'autumn') {
 
 /**
  * Which of the pond's seasons shows in the game's: spring looks like summer
- * and winter like autumn until they're painted.
+ * until it's painted.
  * @param {string} season
  * @returns {keyof typeof POND_SEASONS}
  */
 export function pondSeason(season) {
-  return season === 'spring' || season === 'summer' ? 'summer' : 'autumn';
+  return season === 'spring' || season === 'summer' ? 'summer' : season === 'winter' ? 'winter' : 'autumn';
 }
 
 // ---------- The scene, for the art sheet ----------

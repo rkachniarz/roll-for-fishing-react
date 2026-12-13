@@ -210,6 +210,12 @@ Wikimedia Commons, used for shapes only, never traced or shipped. A contact shee
 Which photo gave what is in the comments at the head of `src/scene/pond.js`, `reedy.js`, `swamp-pixels.js`,
 `swamp-under.js` and `swamp-roots.js`. What they leave out:
 
+- **The still water's winter** (D245) is from the owner's photos of the place under snow, 2026-12-13
+  (`photo-winter-pond.jpg` for the layout and the light, `photo-winter-cattails.jpg` for the reed bed up close). The
+  photo's pond is frozen; the painting's water is a guess, autumn's water made colder and greyer to match the
+  overcast. Fairly sure of the land and the reeds, less of the water's colour (light and water are where a guess
+  goes wrong, `docs/art.md`). The beech keeping its dead leaves in winter is marcescence, well known of beech and
+  young oak, and the photo shows it.
 - **The reedy shore's spring has no photo:** it was worked out from summer and the owner's word ("vivid green, last
   year's brown stalks"). Autumn was worked out from the summer photo alone; in a blind test it read more like autumn
   than the painting from the autumn photo, which is why one-photo seasons are allowed (D116).

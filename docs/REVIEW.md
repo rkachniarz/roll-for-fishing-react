@@ -27,6 +27,20 @@ Items with no note are left alone.
 
 Newest first.
 
+## Still water in winter: to look at on the art sheet (CR-23, D245)
+
+- **The painting as a whole** (art sheet, "Still water (the pond)", the winter row): does it read as your photo of
+  the place, with the water open?
+- **The water's colour:** autumn's grey made colder and a little darker, a guess since your photo shows ice.
+- **How much snow:** on the pines' tiers, flecked through the scrub and the bare crowns, on the logs (a cap two or
+  three pixels deep), on the boughs, along the birch's upper side and on most cattail heads.
+- **The reed bed:** straw stalks, about a third with dark heads, a quarter snapped over. CR-24 is next for the reeds,
+  so a note here feeds straight into it.
+- **The front reeds** (the clump bottom left, the lone reed bottom right) are kept, dead and straw-coloured, though
+  your photo has none there under the snow. Keep them, or leave the corners bare in winter?
+- **On the art sheet** the winter card took the place of "Pond in summer, 256 wide" (the sheet keeps at most 16 live
+  scenes).
+
 ## Who is in the inn, the dice mock: to look at on the art sheet (D242)
 
 On the art sheet, "The inn, day by day"; every number is a `@knob` in `src/engine/inn.js` or `src/engine/people.js`.

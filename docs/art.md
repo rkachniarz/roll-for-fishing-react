@@ -175,6 +175,29 @@ and it's the way the spots will be made (CR-1).
   from one photo per scene, so they agree.
 - **A photo of the same place in another season beats working it out:** the reedy shore's winter comes from the
   owner's November photo (D118). Photos taken under heavy cloud come out darker than the place looks; lighten them.
+- **Turning a spot to winter without a photo** (CR-23). Learned from setting the owner's winter photos of the still
+  water (`docs/design/photo-winter-pond.jpg`, `photo-winter-cattails.jpg`) beside the autumn one (D245), for the
+  spots that will never have a winter photo:
+  - **Winter is lighter and greyer than autumn, not darker.** Colour drains out, but snow and a pale overcast lift
+    everything. The contrast comes from dark things against white: the evergreens, the cattails' heads, wet bark.
+  - **Evergreens become the darkest thing in the picture,** a cold blue-green, with snow on the tip and along the top
+    of each tier on its lit side.
+  - **Broadleaf crowns and scrub lose their colour, not their mass.** Seen from a distance a bare crown is still a
+    shape: a lace of twigs in grey, mauve and the reddish purple of willow and alder shoots, flecked with snow. Keep
+    the autumn shapes and repaint them; don't hollow them out. Too many flecks reads as noise: a few along the top,
+    very few inside.
+  - **Dead reeds and cattails bleach to pale straw,** lighter than their autumn tan, while the cattails' heads stay
+    near black and often wear a cap of snow. The leaves snap partway up and fold over at sharp angles.
+  - **Beech and young oak keep their dead leaves** (marcescence): the only warm colour left, a rusty brown.
+  - **Birch bark stays white;** snow sticks along the upper side of leaning trunks and lies on boughs that run more
+    across than up.
+  - **Anything flat and facing up gets a rounded white cap,** a pixel or two deep, shaded along its lower edge: logs,
+    stumps, banks, rocks.
+  - **The water stays open (D149)**: it turns a colder grey and mirrors a pale overcast, with fewer leaves on it and
+    fewer glints.
+  - **Two winters look different.** Late November with no snow (the reedy shore's winter, D118) is dark and brown;
+    a snowy winter is pale and grey. Which one a spot shows is a choice to make per spot until the snow comes from the
+    weather.
 - **No sky, and facing the spot's way.** A spot is painted down to its horizon only; the sky layer draws the sky,
   the sun, the moon and the clouds behind it (D169). It faces the compass way the spot has in its `look.facing`
   (D166), so the land and the light agree with where the sun and the moon stand.

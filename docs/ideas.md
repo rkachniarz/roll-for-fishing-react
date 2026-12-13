@@ -13,6 +13,11 @@ creatures and names from, with 18 game ideas, is in [ideas/kashubian-lore.md](id
 
 Newest first.
 
+## Ice floes in winter (2026-12-13)
+
+The water never freezes (D149), but some time later winter could bring **ice floes** (Polish *kry*) drifting on it.
+Nothing more decided yet.
+
 ## The setting: a fantasy Kashubia (2026-12-10)
 
 The world is a fantasy version of Kashubia, the owner's own region: the humans the player meets most are Slavic (the
