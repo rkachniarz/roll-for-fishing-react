@@ -74,9 +74,9 @@ given once, for freeing a fish of the kind named; a visit offers any charm not y
 Conservationist and can feed a predator. A Conservationist is greeted as "ONE OF US!", and an endangered fish freed in
 front of them gets a line of pure joy. Freeing is always a choice; "Keep my fish" ends the visit with the sayings told.
 
-**The trinket sack (the owner, 2026-12-14).** Besides the charms, the fish lover sells plain aquarium decorations
+**Fish tank decorations for fish (the owner, 2026-12-14).** Besides the charms, the fish lover sells plain aquarium decorations
 that do nothing at all, paid for in fish. They let the fish go afterwards, but those fish don't rejoin the pool.
-*Claude's guesses:* every visit has "Show me your trinkets" (`shop: fish-lover`), a vendor with no place in town,
+*Claude's guesses:* every visit has "Show me your decorations" (`shop: fish-lover`), a vendor with no place in town,
 opened only by their events. The fish they take vanish from the lake because they carry them off in a bucket to
 the pond behind grandma's house, "WHERE THE BIG ONES CAN'T BULLY THEM". A vendor's fish costs already take fish from
 the bucket for good, so nothing new is needed there. The goods and prices:

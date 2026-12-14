@@ -35,7 +35,7 @@ Newest first.
   the day's first cast, the juniper sprig keeping the bait after one lost fight a day.
 - **What to free for each charm:** any fish for the carp scale, a Tiny fish for the holey stone, a predator for the
   juniper sprig.
-- **The trinket sack:** six decorations, their fish prices, and why the fish don't rejoin the pool (grandma's pond):
+- **Fish tank decorations for fish:** six decorations, their fish prices, and why the fish don't rejoin the pool (grandma's pond):
   the table in ideas.md.
 
 ## The player's room as a block-out: Claude's calls (2026-12-14, `src/scene/blockout.js`)
