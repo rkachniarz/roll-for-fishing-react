@@ -16,9 +16,8 @@ listed under the creative task that will replace it, so nothing is forgotten; a 
 new one.
 
 **Resume here (2026-12-14):** the night queue is built and pushed (the inn list D248, the old cat's arc and its
-petting D249–D252, PR #10 merged). Next, with the owner: draft the stew as the world sim's end result (PR #9,
-`docs/ideas.md`) as a plan task, its open questions asked as multiple choice; then delete this note. Not queued: 9.5
-(skipped by the owner) and the laptop checks' real fix (not picked).
+petting D249–D252, PR #10 merged). Now building 8.32, the stew's shared pot, by a fresh subagent: then `npm run
+check`, commit, push, and delete this note. On a new session: `git status`, finish or reset a half-done 8.32, carry on.
 
 **Where things stand:** Phases 1 to 7, 10, 12 and 13 are done, with the testers' fixes (T.1–T.4). Phase 14, minigames
 from events, is done: fish-swim, the helped fish coming back, the water devil with fish-bombs, the fish race, and
@@ -156,6 +155,22 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
 - [x] **8.31** Quests checked (D235, D238): `npm run content` errors on a flag, counter or timer read and never
   set, warns of one set and never read unless the setting event says `kept:`, and generates `docs/quests.md`, each
   chain as a map. The 12 found unread were records or hooks, now `kept:` (history.md).
+
+- [ ] **8.32** The stew's shared pot, the first part of the stew as the world sim's end result (`docs/ideas.md`,
+  "The stew as the world sim's end result"; the owner's answers of 2026-12-14). Each ingredient tracked on its own
+  with its prep time, time to full potency, slow taper and portions (`docs/sources.md`, "The stew's cooking times");
+  a fish's portions from its weight (about 3 bowls a kilogram). The day's inn guests (D248) each eat a bowl and add
+  one item from their home's list for the season; the Onion Grandma gives an onion to a guest with nothing; the base
+  of onions, potatoes and water as now. The pot steps with `stepTime` every 30 minutes, as the pools do. **Today's
+  rule is replaced** (`content/rules/stew.json`): the pot is shared and never emptied by the player, the bowl's buff
+  lasts by the potent portions of the player's own fish, their stew buffs are the flavours while potent, rarity
+  counts only through each fish's own stew buff. Each other ingredient adds one small placeholder effect from the
+  game's existing buff stats, by a simple rule (CR-16 replaces them); a Hearty bonus when potent solids outweigh the
+  broth with the player's fish and at least three other kinds in, thickness worked out from the list. The player
+  sees only what is potent now, as a plain list; the moment their fish reaches the pot is shown. Each home's list by
+  season drafted by Claude from what grows and is eaten in Kashubia and the region (sources in `docs/sources.md`),
+  marked placeholder. *Not in this task:* the inn jobs, the layered picture of the pot, the guests' mood, harvests
+  and caravans shifting the lists.
 
 - [ ] **8.15** The peoples in play (D188): what being a dwarf, a human or an orc changes for the player beyond looks,
   and an event branching on the player's people (`{race}` in event text came with 8.30, D231). Questions for
@@ -343,7 +358,8 @@ plain list panel of names and roles, opened from the inn (like the art sheet's m
   villagers' eggs and fowl, fruit and vegetables in season).
 - **The stew as the world sim's end result** (`docs/ideas.md`, 2026-12-13): each ingredient tracked with its prep
   time, potency and portions; guests give and take; the player's fish are the protein; a Hearty bonus for a thick,
-  varied pot; inn jobs touch the pot. Designed with the owner, not yet planned.
+  varied pot; inn jobs touch the pot. The shared pot is planned as 8.32; the inn jobs, the pot's picture and the
+  guests' mood come after it.
 - **Delayed effects** such as D165's cooking and morning greeting, taken back by D172 until the town is busier.
 - **The well**, fed by the lake: the lake's magic touching the townsfolk, and perhaps a player who stays long enough.
 - **Later vendors**, unlocked by events (R11.5, town question 35).
