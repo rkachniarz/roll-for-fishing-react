@@ -27,6 +27,15 @@ Items with no note are left alone.
 
 Newest first.
 
+## The player's room as a block-out: Claude's calls (2026-12-14, `src/scene/blockout.js`)
+
+- **The chest of drawers stands against the far wall's right half,** not along the right wall as on your plan, so
+  the aquarium on it faces you and the fish can swim in a flat tank. Fine, or should it go back to the right wall?
+- **Sizes and colours:** the room 3.4 m wide and 3.6 m deep, the bed's red duvet, the chest painted dark green with
+  yellow lines (after Pomeranian painted chests), the main beam near the door.
+- **The room's text** now names the chest instead of a chair: "A narrow bed, a painted chest of drawers, a window
+  over the lake," and the aquarium "bubbles away on the chest." Fine?
+
 ## The elven valley's signs and sets: Claude's guesses (2026-12-13, ideas.md)
 
 - **The linden stands by the inn,** where the old road began, and can't burn.
