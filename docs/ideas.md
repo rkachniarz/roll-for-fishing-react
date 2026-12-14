@@ -927,17 +927,26 @@ cat are placeholders. **Still open:** the hostile branch, and the cat at the spo
 
 Settled in a design talk with the owner; the numbers are Claude's guesses (REVIEW.md).
 
-- **Making an enemy.** Every meeting on the square offers "Shoo it away". Each shoo takes trust (−1), and three from a
-  stranger make it an enemy (`cat-trust` −3 or less). Shoos take trust at any stage while the cat lives on the
-  square; once it sleeps by the inn's fire it is safe for good.
-- **Theft.** Walking onto the square with fish in the bucket, at most every 3 days (`again: 3 days`), it snatches the
-  rarest fish. The player gets one grab, `roll: d20 + luck 15+`: made, the cat drops it; missed, `lose: rarest fish`.
-  An epic fish can go (the owner).
-- **Scratching,** on a timer of its own, apart from the theft: now and then at the inn (at most every 5 days) it
-  drops onto the player and scratches. A debuff, Fishing Skill −1 for 10 casts.
+- **Making an enemy: a mirror of the trust stages.** Every meeting on the square offers "Shoo it away", once a day
+  (as feeding is). Each shoo takes 1 from `cat-trust`, at any stage while the cat lives on the square; once it
+  sleeps by the inn's fire it is safe for good. Below 0 the stages mirror trust's, each one worse, down to −14 (as
+  long a road as to full trust):
+
+  | Stage | `cat-trust` | What it does |
+  | --- | --- | --- |
+  | Aloof | −1 to −2 | Keeps away, turns its back on you. |
+  | Hostile | −3 to −5 | Hisses; steals now and then (at most every 5 days). |
+  | Spiteful | −6 to −9 | Steals more often (every 3 days); starts scratching (every 5 days). |
+  | Nemesis | −10 to −14 | Steals every other day, scratches every 3 days, and lies in wait on the square. |
+
+- **Theft.** Walking onto the square with fish in the bucket, as often as its stage allows, it snatches the rarest
+  fish. The player gets one grab, `roll: d20 + luck 15+`: made, the cat drops it; missed, `lose: rarest fish`. An epic
+  fish can go (the owner).
+- **Scratching,** on a timer of its own, apart from the theft (the owner): from Spiteful on, now and then at the inn
+  it drops onto the player and scratches. A debuff, Fishing Skill −1 for 10 casts.
 - **Winning it back, with a grudge.** An enemy won't eat in front of the player, so the choice is "Leave a fish by
   its spot and walk away": uncommon or better, +1, once a day. Back at 0 it is a stranger again, but it remembers:
-  it trusts the player only at 20, not 14.
+  it trusts the player only at 20, not 14. Climbing back from Nemesis is as long as falling there.
 
 **Later, not the demo:** the cat at the fishing spot, watching the bobber (the owner's pick: a kinder strike window
 and now and then a gift; the small fish it would have taken as a toll is dropped, by its nature above).
