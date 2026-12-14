@@ -154,7 +154,8 @@ export function viewFor(s) {
   viewHotspots = here;
   noteHotspots(here);
   const hotspots = here.map(viewHotspot);
-  if (insideHere(s)) return { kind: 'inside', hotspots, night };
+  const inside = insideHere(s);
+  if (inside) return { kind: 'inside', place: inside.id, hotspots, night };
   const buildings = Object.entries(BUILDINGS)
     .filter(([id]) => spotKnown(s, s.location, id) && spotInDemo(s.location, id))
     .map(([id, b]) => ({ id, ...b }));

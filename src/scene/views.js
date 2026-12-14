@@ -25,15 +25,15 @@ import { POND_SILT_DRIFT, paintPondUnder, pondUnderFloor } from './pond-under.js
 import { REEDY_SILT_DRIFT, paintReedyUnder, reedyUnderFloor } from './reedy-under.js';
 import { RIVER_SILT_DRIFT, paintRiverUnder, riverUnderFloor } from './river-under.js';
 import { createTarget, cross } from './target.js';
-import { ROOM, TANK, drawBlockout } from './blockout.js';
+import { INN, ROOM, TANK, drawBlockout } from './blockout.js';
 
 /**
  * @typedef {{ id: string, x: number, w: number, h: number, colour: string, roof: string }} Building
- * @typedef {{ id: string, x: number, y: number, w: number, h: number, shape: 'rect' | 'ellipse' | 'triangle' | 'figure' | 'fence' | 'stairs' | 'ladder',
+ * @typedef {{ id: string, x: number, y: number, w: number, h: number, shape: 'rect' | 'ellipse' | 'triangle' | 'figure' | 'fence' | 'stairs' | 'ladder' | 'none',
  *   colour: string, skin?: string, hair?: string, clothes?: string }} ViewHotspot  A hotspot's placeholder look (D194,
  *   src/engine/hotspots.js), in the play area's pixels; a figure in its townsperson's colours.
  * @typedef {{ kind: 'town', buildings: Building[], here: string | null, night?: boolean, hotspots?: ViewHotspot[] }
- *   | { kind: 'inside', hotspots: ViewHotspot[], night?: boolean }
+ *   | { kind: 'inside', place?: string, hotspots: ViewHotspot[], night?: boolean }  `place`, which inside: the inn's is a block-out.
  *   | { kind: 'room', tank: { key: string, species: string, size?: number }[] | null }
  *   | { kind: 'dive', fish: { key: string, species: string, size?: number }[], under?: string }
  *   | { kind: 'jump', fish: { key: string, species: string, size?: number }[], under?: string }  Jump In (D218): the
@@ -158,6 +158,8 @@ export function drawHotspots(g, list, offset, night) {
   const c = (/** @type {string} */ hex) => (night ? shade(hex) : hex);
   for (const h of list) {
     const x = offset + h.x;
+    // Only a place to tap: the block-out under it draws the thing.
+    if (h.shape === 'none') continue;
     if (h.shape === 'ellipse') g.ellipse(x + h.w / 2, h.y + h.h / 2, h.w / 2, h.h / 2).fill(c(h.colour));
     else if (h.shape === 'triangle') g.poly([x, h.y + h.h, x + h.w, h.y + h.h, x + Math.round(h.w / 2), h.y]).fill(c(h.colour));
     else if (h.shape === 'fence') {
@@ -325,6 +327,16 @@ export function createViews(parent, rand) {
       // A place's inside (D194): a wall of planks, a floor, a beam; dimmer at night, lit by the fire. A
       // placeholder until CR-5, with its hotspots drawn over it.
       const night = Boolean(view.night);
+      if (view.place === 'inn') {
+        // The inn's block-out (src/scene/blockout.js): hearth, bar, stairs, the tables' ends, in 3D boxes, a shade
+        // over it at night. Its hotspots are tap areas on the boxes (shape none),
+        // the people and the cat drawn over it.
+        back.rect(0, 0, width, SIZE).fill(INN.room.left);
+        drawBlockout(back, INN, offset);
+        if (night) back.rect(0, 0, width, SIZE).fill({ color: '#0a0610', alpha: 0.35 });
+        paintHotspots(view.hotspots, night);
+        return;
+      }
       const wall = night ? '#4e3626' : '#7a563a';
       back.rect(0, 0, width, 150).fill(wall);
       for (let x = 0; x < width; x += 20) back.rect(x, 0, 1, 150).fill(night ? '#3e2a1d' : '#694a31');

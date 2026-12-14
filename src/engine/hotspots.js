@@ -46,7 +46,8 @@ import { quietCalls } from './chatter.js';
  * @property {number} y
  * @property {number} w
  * @property {number} h
- * @property {'rect' | 'ellipse' | 'triangle' | 'figure' | 'fence' | 'stairs' | 'ladder'} [shape]  Its placeholder look; a box by default.
+ * @property {'rect' | 'ellipse' | 'triangle' | 'figure' | 'fence' | 'stairs' | 'ladder' | 'none'} [shape]  Its placeholder look; a box by default;
+ *   none where the place's block-out draws it (the inn).
  * @property {string} colour
  * @property {string} [person]  A figure's townsperson (content/people/), for their colours (D187).
  * @property {import('../../tools/event-text.mjs').Need[]} [needs]

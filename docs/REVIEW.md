@@ -27,6 +27,17 @@ Items with no note are left alone.
 
 Newest first.
 
+## The inn as a block-out: Claude's calls (2026-12-14, `src/scene/blockout.js` INN and INN_TABLE)
+
+- **Both tables are pulled inwards** in the main view (the big table's far end shows at the left edge, the dice table
+  at the bottom right), since from two steps in they're really beside you. Enough of each to read as tappable?
+- **Where the people stand:** the drunk at the big table's end, the scholar on the stool left of the fire, the Onion
+  Grandma on the stool right of it, the dwarf gourmet at the dice table, the slate high on the wall right of the
+  bottles. The drunk and the scholar overlap when both are in. Fine?
+- **Leaving:** the door is a strip along the bottom edge (your call); nothing marks it yet (edge arrows later?).
+- **Sizes and colours:** the room 8.8 by 4.7 m and 2.6 m high from the plan's proportions; cobbles shown as lines
+  across the floor; at night a plain shade over everything.
+
 ## The player's room as a block-out: Claude's calls (2026-12-14, `src/scene/blockout.js`)
 
 - **The chest of drawers stands against the far wall's right half,** not along the right wall as on your plan, so
