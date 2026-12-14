@@ -665,11 +665,11 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 
 Locations and spots, the map, events and their words, the town and its people, their chatter.
 
-**Files:** `content/chatter/`, `content/events/`, `content/locations/`, `content/rules/demo.json`, `docs/quests.md`, `schemas/chatter.schema.json`, `schemas/demo.schema.json`, `schemas/location.schema.json`, `src/engine/chatter.js`, `src/engine/events.js`, `src/engine/hotspots.js`, `src/ui/event-words.js`, `src/ui/map.js`, `tools/event-text.mjs`, `tools/map.py`, `tools/quests.mjs`.
+**Files:** `content/chatter/`, `content/events/`, `content/locations/`, `content/rules/demo.json`, `docs/quests.md`, `schemas/chatter.schema.json`, `schemas/demo.schema.json`, `schemas/location.schema.json`, `src/engine/chatter.js`, `src/engine/events.js`, `src/engine/hotspots.js`, `src/scene/blockout.js`, `src/ui/event-words.js`, `src/ui/map.js`, `tools/event-text.mjs`, `tools/map.py`, `tools/quests.mjs`.
 
-**Tests:** `test/chatter.test.js`, `test/demo.test.js`, `test/docs.test.js`, `test/events.test.js`, `test/fish-race.test.js`, `test/game.test.js`, `test/inn.test.js`, `test/league.test.js`, `test/main-quest.test.js`, `test/minigames.test.js`, `test/old-cat.test.js`, `test/swamp-ways.test.js`, `test/town.test.js`.
+**Tests:** `test/blockout.test.js`, `test/chatter.test.js`, `test/demo.test.js`, `test/docs.test.js`, `test/events.test.js`, `test/fish-race.test.js`, `test/game.test.js`, `test/inn.test.js`, `test/league.test.js`, `test/main-quest.test.js`, `test/minigames.test.js`, `test/old-cat.test.js`, `test/swamp-ways.test.js`, `test/town.test.js`.
 
-**Requirements** (`docs/spec.md`): R2.8, R3.1, R3.4, R4.2, R4.5, R6.7, R8.10, R10, R10.2, R10.7, R10.8, R11.1, R11.2, R11.8, R12, R14, R15.2, R16.4, R17.1, R17.2, R17.3, R17.4, R17.6, R18.2, R18.4, R19.1.
+**Requirements** (`docs/spec.md`): R2.8, R3.1, R3.4, R4.2, R4.5, R6.7, R7.3, R8.10, R10, R10.2, R10.7, R10.8, R11.1, R11.2, R11.8, R12, R14, R15.2, R16.4, R17.1, R17.2, R17.3, R17.4, R17.6, R18.2, R18.4, R19.1.
 
 **Read also:**
 
@@ -703,6 +703,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 - `src/engine/chatter.js`: The clocks are kept by the speakers' keys, which carry where the player is: a speaker in a
 - `src/engine/events.js`: Unit tests, the sim and `tools/verify.mjs` take an event's *last* choice, since a first choice may be a trip to town; a new game opens with the welcome, which the checks pass with `passWelcome`.
 - `src/engine/hotspots.js`: A later hotspot is drawn over an earlier one and is tapped first (`hotspotAt` looks from the end of the list): put what sits on something after it (8.18's bird after the fence).
+- `src/scene/blockout.js`: points are rounded to whole pixels (R7.3) before they're drawn, so a face's edges don't smear; a box that reaches behind the camera (z at or before the camera's) is skipped, never drawn inside out.
 - `src/ui/map.js`: A spot without `map` (a town's, for the whole town) can't be gone to from the map; a test wants every spot placed.
 - `tools/event-text.mjs`: This file owns the event vocabulary and `docs/events.md` is the author's guide: a new word goes in both. A new placeholder goes in `PLACEHOLDERS` here and in `src/ui/event-words.js` (a test checks the two agree).
 - `tools/quests.mjs`: A word that sets or reads a name (docs/events.md, tools/event-text.mjs) must be walked here too, or its

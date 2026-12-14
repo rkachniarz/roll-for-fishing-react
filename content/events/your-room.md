@@ -9,8 +9,8 @@ placeholder: true
 ---
 
 ## start
-A narrow bed, a chair, a window over the lake. It's yours, apparently.[perk aquarium: The aquarium bubbles away in
-the corner.]
+A narrow bed, a painted chest of drawers, a window over the lake. It's yours, apparently. [perk aquarium: The
+aquarium bubbles away on the chest.]
 
 - Sleep until morning -> end
   sleep:

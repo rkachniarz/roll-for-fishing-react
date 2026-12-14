@@ -558,7 +558,8 @@ The owner's list of 2026-12-13, CR-23 and CR-24, is done.
   fish scales, Mysterious resin and the Old torn doll, all on default icons. From Phase 11: the Warm woolen hat,
   Heavyweight heavy weights, the Paralysing rod and the Adjustable line.*
 - [ ] **CR-5** The town and its people (8.3, 8.6, 8.9): the inn, the scrap dealer, the Alchemist, the cat, and the
-  portraits. *Replaces the squares and triangles: the town's buildings, the room and the aquarium, the dive's water
+  portraits. *Replaces the squares and triangles: the town's buildings, the room and the aquarium (the room now a 3D
+  box block-out after the owner's plan, `src/scene/blockout.js`, still a placeholder), the dive's water
   (`src/scene/views.js`), and the dive's dice as labels; the hotspots' shapes (8.19, D194: the street's fence; the
   inn's inside, its walls, door, stairs (8.21), hearth, fire, bar, table, the slate that opens who is in (D248) and the innkeeper as a figure, in `content/locations/town.json`;
   the mechanical bird on the fence, a brass ellipse, 8.18; the Guild's man in the shade outside the inn, a dark
