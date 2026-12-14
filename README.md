@@ -120,6 +120,7 @@ and the art sheet at `/art.html` there.
 | `src/scene/fish-art.js` | Every fish drawn to swim, as code: side on and from the bank below the surface, its colours from its icon (D131) |
 | `src/scene/fish-shapes.js` | Each fish's shape for swimming: presets for kinds of body, and each fish's own fins, tail and pattern |
 | `src/scene/views.js` | What takes the water's place: the town, the room and its aquarium, the dive and Jump In (placeholders, CR-5; D218), the title screen's water (D134), Look Underwater (D139) |
+| `src/scene/blockout.js` | Block-outs: a place as plain boxes in a simple 3D view, between the squares and the painting (CR-5); the player's room is the first |
 | `src/scene/target.js` | Jump In's target (D218, D225): four red pieces fly in from the screen's edges and lock on the fish that got away (placeholders, CR-22) |
 | `src/scene/minigames.js` | Minigames on the scene (14.1): the layers a game draws in, every game's drawing by name, and the shape a drawing has (`MinigameDrawing`: create, say, report; D235) |
 | `src/scene/fish-swim.js` | fish-swim's drawing (14.1, D206): the water, the obstacles and the fish (placeholders, CR-21) |
