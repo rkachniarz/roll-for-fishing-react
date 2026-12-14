@@ -912,3 +912,13 @@ portions" is to give them a large N.
   and icon borrowed with it until his own art; 110–150 cm (bigger than any bowfin, as "a big one" and a legend),
   difficulty 12 (a hard fish's, so his XP, difficulty + 1, is among the most a catch gives), a bottom-hugger
   (D141), +3 Fishing Skill in the stew (the bowfin's +2 and one for the legend), poor taste.
+
+## The elven valley's signs (2026-12-13)
+
+For `docs/ideas.md`, "What's left of the elven valley".
+- **Lightning spares the linden:** a Slavic folk belief, from Claude's memory, not checked: the linden was sacred
+  and said never to be struck, so people sheltered under it in storms. A web search (2026-12-14) turned up pages on
+  it (English Wikipedia, "Lime tree in culture"; National Geographic Polska on the Slavic thunder god) that weren't
+  opened. Low until read.
+- **Sunken bells:** [ideas/kashubian-lore.md](ideas/kashubian-lore.md), section 2 (Wineta and the inland versions),
+  with its sources.

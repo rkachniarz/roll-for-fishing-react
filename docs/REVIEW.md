@@ -27,6 +27,17 @@ Items with no note are left alone.
 
 Newest first.
 
+## The elven valley's signs and sets: Claude's guesses (2026-12-13, ideas.md)
+
+- **The linden stands by the inn,** where the old road began, and can't burn.
+- **The chess set's pieces:** one of each kind, pawn at the reedy shore, queen and (rarer) king at the still water,
+  bishop in the swamp, knight at the river mouth, rook at the outflow.
+- **The chess collector:** a travelling chess player from the City who has never lost a game.
+- **How the Sunken King is met:** at the deep water, only on the Last Bobber.
+- **The other signs:** the paving at the reedy shore, low fires, water that never freezes, warm hands from the well,
+  bells after the demo.
+- **The five other sets, the rune beads and the Last Bobber:** a first draft, all of it.
+
 ## The old cat in town and its petting: Claude's calls (8.9, D249–D252)
 
 - **The cat's five places on the street** (`content/locations/town.json`, a dark ellipse until CR-5): the far right
