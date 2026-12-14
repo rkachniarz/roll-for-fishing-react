@@ -13,6 +13,72 @@ creatures and names from, with 18 game ideas, is in [ideas/kashubian-lore.md](id
 
 Newest first.
 
+## The fish lover (the owner, 2026-12-14)
+
+A person in a homemade carp suit, met now and then at the lake's spots, who tells fishing superstitions, some of
+them true. **THEY OFTEN SPEAK IN CAPITALS BECAUSE THEY JUST LOVE FISH SO MUCH.** Nobody knows if they are a he or a
+she: the text always says "they". They learned it all from their own grandma, never seen (not the Onion Grandma).
+
+**The owner's picks:**
+
+- **Meter events at the lake, rare:** a few times a year, about once a season, telling two or three sayings a visit.
+  A couple of events, not one.
+- **The true sayings** hint at rules already in the game, and **two or three new small charms** are made true with
+  a hidden buff. The false sayings do nothing.
+- **The charms are aquarium decorations,** and they are earned by **freeing fish** in front of the fish lover: the
+  fish lover asks to see a fish from the bucket, admires it, and the two of you let it go.
+- **The charms are Polish folk charms:** a carp scale, a holey stone, a juniper sprig (below).
+- **Players with the Conservationist perk get their own lines.**
+- **One costume:** a homemade sackcloth carp suit with painted scales and a hood with a mouth, the same every visit
+  (one 64×64 event picture, CR-6).
+
+**The example is true already:** "let every Tiny fish go and you'll catch bigger fish". A fish let go goes back into
+the spot's pool (R3.6), and a predator that eats it grows a size band (D212).
+
+**Claude's guesses, not yet confirmed:**
+
+*The visits.* The first meeting can come in any season; then one visit per season, each once (`needs: season`),
+spaced by a timer of 3d6+18 days (about a season). Five events: `fish-lover` (first), `fish-lover-spring`,
+`-summer`, `-autumn`, `-winter`, all in the lake location's `events` list at weight 1, as the toad is.
+
+*The sayings,* three a visit; T = true through a rule already in, C = true through a new charm, F = does nothing.
+
+| Visit | Saying | Kind | Where it comes from |
+|---|---|---|---|
+| First | "LET EVERY TINY FISH GO AND THE BIG ONES COME!" | T (D212) | the owner |
+| First | Spit on the worm before you cast. | F | Polish anglers' custom (*pluć na robaka*) |
+| First | When someone wishes you "break a rod!", never say thank you. | F | Polish anglers' custom (*połamania kija*) |
+| Spring | Fish bite when the moon stands over the lake, or right under it. | T (D168, moon tables) | solunar tables |
+| Spring | A stone with a hole, found on the shore, brings the first fish of the day. | C (holey stone) | the Slavic *kurzy bóg* ("chicken god") amulet |
+| Spring | Wind from the east, fish bite least. | F | English and Polish anglers' rhyme |
+| Summer | On a grey day the big ones feed. | T (carp, tench, bream, pike, zander prefer overcast) | anglers' lore |
+| Summer | Carp love a full moon. | T (common carp `moon: full`) | anglers' lore |
+| Summer | Never step over a rod. | F | anglers' custom |
+| Autumn | The pike bites when the leaves fall. | T (pike prefers autumn) | anglers' lore |
+| Autumn | Juniper by the bait keeps it on the hook. | C (juniper sprig) | juniper is protective in Kashubian custom |
+| Autumn | Don't count your fish out loud. | F | anglers' custom |
+| Winter | Keep a carp scale from Christmas Eve and you'll never go short. | C (carp scale) | Polish Christmas Eve custom |
+| Winter | The burbot bites in snow, on the darkest nights. | T (burbot: winter, snow, night, dark moon) | anglers' lore |
+| Winter | Whistling on the water calls up the wind. | F | sailors' and fishers' custom |
+
+*The charms,* items that work only while in the aquarium (the Aquarium perk); in the bags they do nothing. Each is
+given once, for freeing a fish of the kind named; a visit offers any charm not yet earned, so one missed comes back.
+
+| Charm | Freed to earn it | While in the tank |
+|---|---|---|
+| Carp scale | any fish (the first visit) | +1 Luck, as the marimo (D150) |
+| Holey stone | a Tiny fish | +5 Fish Find on the first cast of each game day |
+| Juniper sprig | a predator | once a game day, a lost fight keeps its bait |
+
+*The freeing.* The fish goes back into the spot's pool as a release from the bucket does, so it counts for the
+Conservationist and can feed a predator. A Conservationist is greeted as "ONE OF US!", and an endangered fish freed in
+front of them gets a line of pure joy. Freeing is always a choice; "Keep my fish" ends the visit with the sayings told.
+
+**Needs:** an event word to free a bucket fish into the pool as the player's release, by band, species or
+`predator` (`release: fish` only lets a `trigger: catch` fish go for good); `needs: fish tiny` and
+`needs: fish predator`; decorations in the aquarium (R17.5 names them, none exist) with buffs while placed; the three
+charms' buffs (the first cast of the day, a lost fight keeping its bait).
+
 ## What's left of the elven valley (2026-12-13)
 
 The answer to "what are the signs that the story happened?" (the story is below). Agreed with the owner in the
