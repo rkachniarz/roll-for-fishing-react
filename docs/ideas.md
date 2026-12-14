@@ -49,6 +49,13 @@ where the water dragons breathed (the frostfin grayling fits); people who drink 
 hands and are slow to burn; after the demo, bells ring under the lake on still nights, as in the Kashubian sunken-bell
 tales ([ideas/kashubian-lore.md](ideas/kashubian-lore.md), section 2).
 
+**The innkeeper's ending** (the owner's brainstorm, 2026-12-13, not developed yet). After two or more game years the
+innkeeper, thinking of retiring, offers the player the inn; other triggers talked of were holding the right standing
+with him for two game years, or a "worthiness" checklist. He then builds a boat and leaves to join the fishmen.
+Standing with him grows through errands, helping around the inn, its minigames (saving the slop, chopping wood,
+filleting fish) and collecting debts from troublesome customers; it falls when the player plays dice, which he
+hates, though powerful people play there.
+
 **Open:** does joining the King end the save for good, or play on under the water?
 
 ## Ice floes in winter (2026-12-13)
