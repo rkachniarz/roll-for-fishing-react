@@ -79,7 +79,6 @@
           "event": { "description": "The event a tap starts: one with trigger: tap.", "$ref": "common.schema.json#/definitions/id" },
           "chatter": { "description": "What it says now and then, floating over its head (8.23, D199): a file in content/chatter/.", "$ref": "common.schema.json#/definitions/id" },
           "go": { "description": "A spot of this location a tap walks to, as a building does (the inn's door). Not shown while the player doesn't know of that spot, unless it has otherwise.", "$ref": "common.schema.json#/definitions/id" },
-          "pane": { "description": "A pane of the page a tap opens (D248): guests, the list of who is in the inn now (the inn's slate).", "enum": ["guests"] },
           "otherwise": { "description": "With go: the event (trigger: tap) a tap starts while the player doesn't know of that spot; the hotspot is then always there (the inn's stairs before the room is theirs, 8.22).", "$ref": "common.schema.json#/definitions/id" },
           "placeholder": { "$ref": "common.schema.json#/definitions/placeholder" }
         },
@@ -163,10 +162,11 @@
             "minimum": 1
           },
           "inside": {
-            "description": "A town's place drawn as its own inside (8.19, D194), with its own hotspots, in place of the street: the inn. Placeholder walls and floor until CR-5.",
+            "description": "A town's place drawn as its own inside (8.19, D194), with its own hotspots, in place of the street: the inn, and its big table (D253). Placeholder walls and floor until CR-5, or a block-out (src/scene/blockout.js).",
             "type": "boolean"
           },
           "hotspots": { "$ref": "#/properties/hotspots" },
+          "pane": { "description": "A pane of the page that opens on arriving here and closes on leaving (D253): guests, the list of who is in the inn now (D248), at the inn's big table.", "enum": ["guests"] },
           "needs": {
             "description": "A place that comes and goes (8.17): the spot is there only while these are met, in the event words (docs/events.md): \"flag bird-waiting\". Hidden, it isn't on the map or in town, and can't be gone to.",
             "type": "array", "items": { "type": "string" }

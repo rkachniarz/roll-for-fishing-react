@@ -11553,6 +11553,18 @@ export const content = {
               "needs": []
             },
             {
+              "id": "bar",
+              "x": 137,
+              "y": 114,
+              "w": 119,
+              "h": 68,
+              "shape": "none",
+              "colour": "#6b4226",
+              "event": "the-inn",
+              "placeholder": true,
+              "needs": []
+            },
+            {
               "id": "stairs",
               "x": 222,
               "y": 82,
@@ -11605,17 +11617,6 @@ export const content = {
               "placeholder": true
             },
             {
-              "id": "slate",
-              "x": 200,
-              "y": 70,
-              "w": 18,
-              "h": 14,
-              "colour": "#2e3430",
-              "pane": "guests",
-              "placeholder": true,
-              "needs": []
-            },
-            {
               "id": "scholar",
               "x": 14,
               "y": 103,
@@ -11654,17 +11655,6 @@ export const content = {
               "needs": []
             },
             {
-              "id": "bar",
-              "x": 137,
-              "y": 114,
-              "w": 119,
-              "h": 68,
-              "shape": "none",
-              "colour": "#6b4226",
-              "placeholder": true,
-              "needs": []
-            },
-            {
               "id": "drunk",
               "x": 0,
               "y": 79,
@@ -11695,6 +11685,7 @@ export const content = {
               "h": 46,
               "shape": "none",
               "colour": "#7a5030",
+              "go": "inn-table",
               "placeholder": true,
               "needs": []
             },
@@ -11746,6 +11737,27 @@ export const content = {
                 }
               ],
               "placeholder": true
+            }
+          ]
+        },
+        {
+          "id": "inn-table",
+          "name": "location.town.spots.inn-table.name",
+          "placeholder": true,
+          "inside": true,
+          "pane": "guests",
+          "hotspots": [
+            {
+              "id": "stand-up",
+              "x": 0,
+              "y": 240,
+              "w": 256,
+              "h": 16,
+              "shape": "none",
+              "colour": "#4a3020",
+              "go": "inn",
+              "placeholder": true,
+              "needs": []
             }
           ]
         },
@@ -27173,6 +27185,7 @@ export const strings = {
     "location.town.name": "The town",
     "location.town.spots.square.name": "the square",
     "location.town.spots.inn.name": "the inn",
+    "location.town.spots.inn-table.name": "the big table",
     "location.town.spots.room.name": "your room",
     "location.town.spots.alchemist.name": "the Alchemist's shop",
     "weather.autumn.name": "Autumn",
@@ -29424,6 +29437,7 @@ export const placeholderKeys = [
   "location.sewers.spots.outflow.name",
   "location.town.name",
   "location.town.spots.alchemist.name",
+  "location.town.spots.inn-table.name",
   "location.town.spots.inn.name",
   "location.town.spots.room.name",
   "location.town.spots.square.name",

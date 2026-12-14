@@ -17,6 +17,7 @@ import { useItem } from '../engine/buffs.js';
 import { useEventItem } from '../engine/events.js';
 import { equip, EQUIPMENT_SLOTS, fits, hookFish, moveEquipped, moveInBags, quickEquip, unequip } from '../engine/equipment.js';
 import { travel, valuesFor } from '../engine/game.js';
+import { paneHere } from '../engine/hotspots.js';
 import { completionShown } from '../engine/knowledge.js';
 import { settlePerks } from '../engine/perks.js';
 import { content } from '../generated/content.js';
@@ -137,8 +138,8 @@ export function renderPane() {
     body.dataset.shown = pane;
     queueMicrotask(() => (body.scrollTop = 0));
   }
-  // The barter window stays with its vendor (R18.2), the list of who is in with the inn (D248).
-  if ((pane === 'shop' && !s.shop) || (pane === 'guests' && !(s.location === 'town' && s.spot === 'inn'))) {
+  // The barter window stays with its vendor (R18.2), the list of who is in with the big table (D248, D253).
+  if ((pane === 'shop' && !s.shop) || (pane === 'guests' && paneHere(s) !== 'guests')) {
     setPane(null);
     box.hidden = true;
     return;
@@ -241,6 +242,9 @@ export function travelTo(location, spot) {
   log.add(t('log.travel', { spot: t(where.name) }));
   logEvents(out.events);
   save(state);
+  // A spot's own pane opens on arriving (D253): the big table's list of who is in the inn.
+  const opens = paneHere(state);
+  if (opens) setPane(opens);
   render();
   promptPlayer();
 }

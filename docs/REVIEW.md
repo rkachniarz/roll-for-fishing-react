@@ -27,13 +27,21 @@ Items with no note are left alone.
 
 Newest first.
 
+## The inn's big table, its own spot: Claude's calls (D253)
+
+To try in the game: in the inn, tap the big table's end at the left edge; the bottom edge takes you back.
+
+- **Where the table is tapped:** only its far end at the left edge shows in the main room; the drunk and the
+  scholar stand at it, and a tap on the table's end goes to the table, above it to them. Enough of the table to find?
+- **The spot's name** in the log is "the big table" (a placeholder).
+- **The list doesn't open when a saved game loads at the table,** only when you walk there. Open it on loading too?
+
 ## The inn as a block-out: Claude's calls (2026-12-14, `src/scene/blockout.js` INN and INN_TABLE)
 
 - **Both tables are pulled inwards** in the main view (the big table's far end shows at the left edge, the dice table
   at the bottom right), since from two steps in they're really beside you. Enough of each to read as tappable?
 - **Where the people stand:** the drunk at the big table's end, the scholar on the stool left of the fire, the Onion
-  Grandma on the stool right of it, the dwarf gourmet at the dice table, the slate high on the wall right of the
-  bottles. The drunk and the scholar overlap when both are in. Fine?
+  Grandma on the stool right of it, the dwarf gourmet at the dice table. The drunk and the scholar overlap when both are in. Fine?
 - **Leaving:** the door is a strip along the bottom edge (your call); nothing marks it yet (edge arrows later?).
 - **Sizes and colours:** the room 8.8 by 4.7 m and 2.6 m high from the plan's proportions; cobbles shown as lines
   across the floor; at night a plain shade over everything.
@@ -88,10 +96,8 @@ Newest first.
 
 ## Who is in the inn, in the game: Claude's calls (D248)
 
-To try in the game: in the inn, tap the dark slate on the wall left of the bar.
+To try in the game: in the inn, sit at the big table (D253: the slate is gone).
 
-- **Opened from a slate on the wall** (a dark placeholder box): is a slate where you'd look for who is in, or
-  should it be the innkeeper's talk, a button, or something else?
 - **The list shows only who is in now**, with the part of the day each came in (`In since`). Should it also show
   who has been and gone today, or who is expected?
 - **A guest's role** is their group, as `Villager`, `Townsperson`, `Dwarf`, `From the Kingdom`, `From the City`,

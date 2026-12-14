@@ -183,7 +183,7 @@ export const INN = {
     { x0: 6.4, x1: 7.0, y0: 0, y1: 0.95, z0: 3.9, z1: 4.5, top: '#8a6a40', front: '#9a7448', side: '#7a5a38' },
     { x0: 5.0, x1: 7.0, y0: 0, y1: 1.05, z0: 3.3, z1: 3.75, top: '#9a6a40', front: '#6b4226', side: '#5a3620' },
     // The big common table's far end, pulled in from the left wall so it shows (a painter's cheat): tapping it
-    // will lead to the table's own view (INN_TABLE). Its bench, legs and top.
+    // leads to the table's own view (INN_TABLE, D253). Its bench, legs and top.
     { x0: 1.3, x1: 1.56, y0: 0, y1: 0.45, z0: 1.5, z1: 3.4, top: '#a07c52', front: '#8a6a44', side: '#7a5a3a' },
     // Only the far legs, ending where the top ends: the painter sorts by the far edge (z1), so the top is laid
     // over them; near legs would be drawn over the top.
@@ -213,7 +213,7 @@ export const INN = {
  * The big common table, from the player's own seat on its near bench (the owner's plan, 2026-12-12): people sit
  * across on the far bench facing the player, never with their backs turned (the theatre's rule). Looking at the
  * main room's left wall, so here x runs from the front wall (left) to the back wall (right) and z from the stairs'
- * end of the room to the left wall. Not yet shown in the game; the owner connects it.
+ * end of the room to the left wall. Shown at the inn's big table, its own spot (D253): the inn's table hotspot leads there.
  * @type {Blockout}
  */
 export const INN_TABLE = {

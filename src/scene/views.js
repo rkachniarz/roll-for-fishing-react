@@ -1,7 +1,7 @@
 // @ts-check
 // Views that take the scene's place (R17.1, R17.5, R20.3): the town, its
 // places drawn as squares and triangles (a placeholder until CR-5), with its
-// hotspots (D194); a place's inside, the inn's, with its own; the
+// hotspots (D194); a place's inside, the inn's and its big table's (D253), with their own; the
 // player's room with the aquarium, as a block-out (src/scene/blockout.js);
 // and under the water, for the Fighter's dive and for Jump In, with its target on the fish that got away (D218,
 // src/scene/target.js); and the title screen's water, after the art sheet's tank. Each covers
@@ -25,7 +25,7 @@ import { POND_SILT_DRIFT, paintPondUnder, pondUnderFloor } from './pond-under.js
 import { REEDY_SILT_DRIFT, paintReedyUnder, reedyUnderFloor } from './reedy-under.js';
 import { RIVER_SILT_DRIFT, paintRiverUnder, riverUnderFloor } from './river-under.js';
 import { createTarget, cross } from './target.js';
-import { INN, ROOM, TANK, drawBlockout } from './blockout.js';
+import { INN, INN_TABLE, ROOM, TANK, drawBlockout } from './blockout.js';
 
 /**
  * @typedef {{ id: string, x: number, w: number, h: number, colour: string, roof: string }} Building
@@ -33,7 +33,7 @@ import { INN, ROOM, TANK, drawBlockout } from './blockout.js';
  *   colour: string, skin?: string, hair?: string, clothes?: string }} ViewHotspot  A hotspot's placeholder look (D194,
  *   src/engine/hotspots.js), in the play area's pixels; a figure in its townsperson's colours.
  * @typedef {{ kind: 'town', buildings: Building[], here: string | null, night?: boolean, hotspots?: ViewHotspot[] }
- *   | { kind: 'inside', place?: string, hotspots: ViewHotspot[], night?: boolean }  `place`, which inside: the inn's is a block-out.
+ *   | { kind: 'inside', place?: string, hotspots: ViewHotspot[], night?: boolean }  `place`, which inside: the inn's and its table's are block-outs.
  *   | { kind: 'room', tank: { key: string, species: string, size?: number }[] | null }
  *   | { kind: 'dive', fish: { key: string, species: string, size?: number }[], under?: string }
  *   | { kind: 'jump', fish: { key: string, species: string, size?: number }[], under?: string }  Jump In (D218): the
@@ -327,12 +327,13 @@ export function createViews(parent, rand) {
       // A place's inside (D194): a wall of planks, a floor, a beam; dimmer at night, lit by the fire. A
       // placeholder until CR-5, with its hotspots drawn over it.
       const night = Boolean(view.night);
-      if (view.place === 'inn') {
-        // The inn's block-out (src/scene/blockout.js): hearth, bar, stairs, the tables' ends, in 3D boxes, a shade
-        // over it at night. Its hotspots are tap areas on the boxes (shape none),
-        // the people and the cat drawn over it.
-        back.rect(0, 0, width, SIZE).fill(INN.room.left);
-        drawBlockout(back, INN, offset);
+      const blockout = view.place === 'inn' ? INN : view.place === 'inn-table' ? INN_TABLE : null;
+      if (blockout) {
+        // The inn's block-out (src/scene/blockout.js): hearth, bar, stairs, the tables' ends, in 3D boxes; or its big
+        // table from the player's seat (D253); a shade over it at night. Their hotspots are tap areas on the boxes
+        // (shape none), the people and the cat drawn over them.
+        back.rect(0, 0, width, SIZE).fill(blockout.room.left);
+        drawBlockout(back, blockout, offset);
         if (night) back.rect(0, 0, width, SIZE).fill({ color: '#0a0610', alpha: 0.35 });
         paintHotspots(view.hotspots, night);
         return;

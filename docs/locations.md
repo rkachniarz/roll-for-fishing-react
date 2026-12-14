@@ -37,7 +37,8 @@ flavour aimed at and what's left to do.
 |---|---|---|---|---|---|
 | The outflow (`outflow`) | Sewers | Painted in flat shapes (8.20); no sky | 3 (1 only here) | `guild-offer` sends the player here; `sewer-ladder`, `guild-rats` | |
 | The square (`square`) | Town | Placeholder squares (CR-5) | — | `nightfall`, `guild-man`, `guild-man-back`, `guild-offer`, `mechanical-bird`, `mechanical-bird-again`, `bird-returns`, `sewer-ladder` | |
-| The inn (`inn`) | Town | A box block-out after the owner's plan (CR-5, `src/scene/blockout.js`); its table view drawn, not yet shown | — | `the-inn`, `innkeeper-first`, `inn-morning`, `inn-stairs`, `your-room`, `nightfall`, `the-scholar`, `dwarf-gourmet`, `onion-grandma`, `grandma-madman`, `the-drunk` | |
+| The inn (`inn`) | Town | A box block-out after the owner's plan (CR-5, `src/scene/blockout.js`); the bar talks as the innkeeper, the table leads to the big table (D253) | — | `the-inn`, `innkeeper-first`, `inn-morning`, `inn-stairs`, `your-room`, `nightfall`, `the-scholar`, `dwarf-gourmet`, `onion-grandma`, `grandma-madman`, `the-drunk` | |
+| The big table (`inn-table`) | Town | The table's block-out from the player's seat (CR-5, `INN_TABLE`); the list of who is in opens here (D248, D253); the bottom edge back to the inn | — | none yet | The name is a placeholder |
 | Your room (`room`) | Town | Placeholder squares (CR-5) | — | `your-room`, `the-inn`, `innkeeper-first` | |
 | The Alchemist's shop (`alchemist`) | Town | Placeholder squares (CR-5) | — | `alchemist` | |
 

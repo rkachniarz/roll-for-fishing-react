@@ -21,7 +21,7 @@ import { addToStew, bowlOf, costStatus, eatFish, eatStew, eats, feedTank, letGo,
 import { coldLevel, coldPoints, conditionBuffs } from '../src/engine/conditions.js';
 import { passTime } from '../src/engine/passage.js';
 import { placeOpen, spotKnown } from '../src/engine/knowledge.js';
-import { hotspotAt, hotspotsHere, insideHere, tapHotspot } from '../src/engine/hotspots.js';
+import { hotspotAt, hotspotsHere, insideHere, paneHere, tapHotspot } from '../src/engine/hotspots.js';
 import { createRng } from '../src/rng.js';
 import { diceFor } from '../src/dice.js';
 
@@ -188,7 +188,7 @@ test('night sends the player to town; arriving at the inn the first time, the in
   assert.equal(s.event?.id, 'your-room');
 });
 
-test("hotspots: the street's silent fence, the inn drawn inside, the innkeeper tapped to talk, the stairs (8.19, 8.21, 8.22, D194)", () => {
+test("hotspots: the street's silent fence, the inn drawn inside, the innkeeper and the bar tapped to talk, the stairs (8.19, 8.21, 8.22, D194, D253)", () => {
   const street = /** @type {GameState} */ ({ ...game(), location: 'town', spot: 'square', flags: { 'met-innkeeper': true } });
   assert.equal(insideHere(street), null);
   assert.deepEqual(hotspotsHere(street).map((h) => h.id), ['fence'], 'the fence, always there');
@@ -206,19 +206,42 @@ test("hotspots: the street's silent fence, the inn drawn inside, the innkeeper t
   const keeper = /** @type {import('../src/engine/hotspots.js').Hotspot} */ (hotspotsHere(inn).find((h) => h.id === 'innkeeper'));
   assert.equal(hotspotAt(inn, { x: keeper.x + keeper.w / 2, y: keeper.y + 4 })?.id, 'innkeeper');
   const bar = /** @type {import('../src/engine/hotspots.js').Hotspot} */ (hotspotsHere(inn).find((h) => h.id === 'bar'));
-  assert.equal(hotspotAt(inn, { x: bar.x + 2, y: bar.y + bar.h - 2 }), null, 'the bar is scenery');
+  assert.equal(hotspotAt(inn, { x: bar.x + 2, y: bar.y + bar.h - 2 })?.id, 'bar', 'the bar stands in for the innkeeper (D253)');
   const talk = tapHotspot(inn, 'innkeeper');
   assert.equal(talk.state.event?.id, 'the-inn');
   assert.deepEqual(talk.events, [{ type: 'event-started', event: 'the-inn' }]);
   assert.equal(tapHotspot(talk.state, 'innkeeper').state, talk.state, 'not while an event is open');
   assert.deepEqual(tapHotspot(inn, 'door'), { state: inn, events: [], go: 'square' }, 'the door walks out');
-  assert.equal(tapHotspot(inn, 'bar').state, inn);
+  assert.equal(tapHotspot(inn, 'bar').state.event?.id, 'the-inn', 'the bar talks as the innkeeper');
   assert.equal(tapHotspot(inn, 'fence').state, inn, "the street's hotspots aren't inside");
   // The stairs up to the room (8.21), beside the door: the room is always the player's (13.20, D204), so up they go.
   assert.ok(here.includes('stairs'));
   const stairs = /** @type {import('../src/engine/hotspots.js').Hotspot} */ (hotspotsHere(inn).find((h) => h.id === 'stairs'));
   assert.equal(hotspotAt(inn, { x: stairs.x + stairs.w - 2, y: stairs.y + stairs.h - 2 })?.id, 'stairs');
   assert.deepEqual(tapHotspot(inn, 'stairs'), { state: inn, events: [], go: 'room' }, 'up to the room');
+});
+
+test("the inn's big table: its own spot, the list of who is in opening there, back to the room along the bottom (D253)", () => {
+  // The town on the map, as it is once the player has been sent there.
+  const inn = /** @type {GameState} */ ({ ...game(), location: 'town', spot: 'inn', places: { town: 'open' }, flags: { 'met-innkeeper': true } });
+  assert.equal(paneHere(inn), null, 'no pane in the main room');
+  assert.ok(!hotspotsHere(inn).some((h) => h.id === 'slate'), 'the slate is gone: the table has the list');
+  // The drunk stands at the table's end, his box all over it: the small table is tapped first, the drunk above it.
+  const drunk = /** @type {GameState} */ ({ ...inn, time: 19 * 60 });
+  assert.ok(hotspotsHere(drunk).some((h) => h.id === 'drunk'), 'the drunk is in at evening');
+  assert.equal(hotspotAt(drunk, { x: 5, y: 150 })?.id, 'table', 'the table, with the drunk at it');
+  assert.equal(hotspotAt(drunk, { x: 5, y: 100 })?.id, 'drunk', 'the drunk above it');
+  const sit = tapHotspot(inn, 'table');
+  assert.deepEqual(sit, { state: inn, events: [], go: 'inn-table' }, 'the table is walked to');
+  assert.ok(spotKnown(inn, 'town', 'inn-table'), 'known from the start');
+  const table = travel(inn, 'town', 'inn-table');
+  assert.equal(table.state.spot, 'inn-table');
+  assert.equal(table.state.time, inn.time, 'no time to cross the room');
+  assert.equal(insideHere(table.state)?.id, 'inn-table', 'drawn as an inside');
+  assert.equal(paneHere(table.state), 'guests', 'who is in opens at the table');
+  assert.deepEqual(hotspotsHere(table.state).map((h) => h.id), ['stand-up']);
+  assert.equal(hotspotAt(table.state, { x: 128, y: 250 })?.id, 'stand-up', 'the bottom edge');
+  assert.deepEqual(tapHotspot(table.state, 'stand-up'), { state: table.state, events: [], go: 'inn' }, 'back to the main room');
 });
 
 test("the room is the player's from the start: up the stairs before talking to the innkeeper (13.20, D204)", () => {

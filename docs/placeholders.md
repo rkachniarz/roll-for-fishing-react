@@ -309,7 +309,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | watershield | name, flavor, value |
 | waterwheel-plant | flavor |
 
-## locations (39)
+## locations (40)
 
 | id | what is a placeholder |
 |---|---|
@@ -330,19 +330,20 @@ their `CR-n` task in `DEV_PLAN.md`.
 | sewers / outflow / hotspot guild-man | all of it |
 | town | all of it |
 | town / inn / hotspot door | all of it |
+| town / inn / hotspot bar | all of it |
 | town / inn / hotspot stairs | all of it |
 | town / inn / hotspot hearth | all of it |
 | town / inn / hotspot fire | all of it |
 | town / inn / hotspot cat-asleep | all of it |
-| town / inn / hotspot slate | all of it |
 | town / inn / hotspot scholar | all of it |
 | town / inn / hotspot innkeeper | all of it |
-| town / inn / hotspot bar | all of it |
 | town / inn / hotspot drunk | all of it |
 | town / inn / hotspot table | all of it |
 | town / inn / hotspot onion-grandma | all of it |
 | town / inn / hotspot gourmet | all of it |
 | town / inn / hotspot gourmet-table | all of it |
+| town / inn-table | all of it |
+| town / inn-table / hotspot stand-up | all of it |
 | town / hotspot fence | all of it |
 | town / hotspot bird | all of it |
 | town / hotspot shade | all of it |
