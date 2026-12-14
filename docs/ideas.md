@@ -945,8 +945,11 @@ hostile branch above stays).
 
 1. **First meeting.** The first time the player walks into town with fish in the bucket, the cat has smelled it and
    trails them onto the square at a distance: an `arrive` event with `needs: fish`, once.
-2. **Where it is.** Always somewhere on the main square, in any weather, until it is let into the inn. Its exact
-   spots are chosen when the square is designed, as the inn was.
+2. **Where it is** (the owner, 2026-12-14). Until trust is full, each day the cat is somewhere in town, on the main
+   square or at the inn, in any weather, or it is gone, doing cat things, and can't be met that day. Its exact spots
+   are chosen when the square is designed, as the inn was. Once trust is full, each day it is either by the hearth or
+   in the player's room. Which, each day, is a roll (Claude's guess at the odds: square, inn or away a third each
+   before; hearth or room half each after); nothing in the event words rolls a place per day yet.
 3. **Feeding.** One fish a day, the day starting at sunrise (D241; `timer: cat-fed 1 days` would count 24 hours from the
    feeding instead, so a timer that runs out at the next sunrise is needed), and rarer fish count for more: any fish +1 (`lose: fish`,
    the least valuable), an uncommon one +2, a rare one +3, on a counter `cat-trust`. Epic and legendary fish are never
@@ -962,9 +965,9 @@ hostile branch above stays).
    what it asks of you. >>Name me, {race}<<" The player types a name, kept in the save and shown from then on.
 7. **Into the inn.** The cat follows the player through the door and makes straight for the larder; it comes out
    with the rat. The innkeeper gives in: "Fine. It can have the hearth. Not the stew." A flag `cat-at-inn`: the cat
-   leaves the square and sleeps by the fire for good. Tapping it there starts the petting minigame
-   (`prototypes/cat-petting/`), whose "Warm and Calm" buff, a wider strike window for the rest of the day, is the
-   arc's reward.
+   leaves the square for good, and from then on is by the hearth or in the player's room (step 2). Tapping it
+   starts the petting minigame (`prototypes/cat-petting/`), whose "Warm and Calm" buff, a wider strike window for
+   the rest of the day, is the arc's reward.
 
 **New code it needs:** a timer that runs out at the next sunrise (D241), for the feeding and the petting's
 once-a-day buff; a choice where the player types a name, saved, with a text word for it (such as `{cat}`); the

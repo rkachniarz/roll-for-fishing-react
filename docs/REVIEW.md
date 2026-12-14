@@ -190,6 +190,7 @@ On the art sheet, "The inn, day by day"; every number is a `@knob` in `src/engin
   Nemesis −10, down to −14) and how often each steals (5, 3, 2 days) and scratches (5, 3 days); the grab a d20 + Luck
   of 15; the scratch Fishing Skill −1 for 10 casts; looking the other way +1; a fish thrown to a hated cat counting
   as feeding does (+1/+2/+3); junk thrown −2; one of these a day; a won-back cat trusts at 20.
+- **Where the cat is each day:** square, inn or away a third each before full trust; hearth or room half each after.
 - **The rat scene's lines,** the innkeeper's "Fine. It can have the hearth. Not the stew." included.
 
 ## What a person holds: Claude's picks (D240)
