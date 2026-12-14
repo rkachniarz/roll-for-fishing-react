@@ -1495,8 +1495,8 @@ section(
   'The world sim’s first deliverable as a dice mock (D242): each day, from sunrise to the next sunrise (D241), a d4 ' +
     'guests from a pool of sixty faces, each in a mood rolled for the visit, the Onion Grandma every day and a few other regulars by chance; a d12 for the ' +
     'part of the day each walks in, a d4 parts for how long they stay, out by dawn at the latest. Each guest is rolled ' +
-    'whole by the NPC generator (D240: group, home, traits, mood, goals), and what changes is remembered from the first day on (D243): visits, when first seen, standing with the player. Not in the game yet. The dice here are the ' +
-    'sheet’s own, seeded by the day; the game will roll them from a stream of its own.',
+    'whole by the NPC generator (D240: group, home, traits, mood, goals), and what changes is remembered from the first day on (D243): visits, when first seen, standing with the player. In the game it is rolled at each sunrise from a stream of its own and listed from the inn’s slate (D248); the dice here are the ' +
+    'sheet’s own, seeded by the day.',
   (body) => {
     let day = 0;
     const out = el('div');

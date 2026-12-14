@@ -1,6 +1,6 @@
 // @ts-check
 // What the panes over the scene show (docs/spec.md, R16.4): the character,
-// the journal, the map, the bucket, the bag and the menu. Each is drawn afresh
+// the journal, the map, the bucket, the bag, the menu, and who is in the inn (D248). Each is drawn afresh
 // from the state; none changes it except through the callbacks it is given.
 //
 // Trap: The bag pane sits over the log, not over the scene (D83), so it can be open with the
@@ -20,6 +20,8 @@ import { EQUIPMENT_SLOTS, fits } from '../engine/equipment.js';
 import { offers, owedLevels } from '../engine/perks.js';
 import { completion, knownKey, locationList } from '../engine/knowledge.js';
 import { setPieces } from '../engine/events.js';
+import { inTheInn, visitor } from '../engine/inn.js';
+import { whenWords } from './event-words.js';
 
 /** @typedef {import('../engine/state.js').GameState} GameState */
 
@@ -518,6 +520,32 @@ export function bagPane(state, tab, onTab) {
         node.dataset.drop = 'bag:end';
         return node;
       }),
+    ]),
+  ];
+}
+
+/**
+ * Who is in the inn now (D248), opened from the inn's slate: a plain list of names and roles, as WoW's Who list
+ * (D29), with the part of the day each came in, named as the time and weather panel names it (D244). A guest from
+ * outside has no role (D240): their group stands in for one.
+ * @param {GameState} state
+ */
+export function guestsPane(state) {
+  const now = whenWords(state.time);
+  const here = state.inn ? inTheInn(state.inn.day, state.time) : [];
+  const head = el('p', { className: 'muted', textContent: t('guests.now', { day: now.day, time: now.time }) });
+  if (!here.length) return [head, el('p', { className: 'muted', id: 'guestsNone', textContent: t('guests.none') })];
+  const rows = here.map((v) => {
+    const p = visitor(state.seed, v, state.inn.memories);
+    const name = t('person.fullName', { name: t(p.name), surname: p.surname ? t(p.surname) : '' }).trim();
+    const role = p.role ? t(p.role) : t(`guests.group.${p.group}`);
+    return el('tr', {}, [el('td', { className: 'guest-name', textContent: name }), el('td', { textContent: role }), el('td', { className: 'muted', textContent: whenWords(v.arrive).time })]);
+  });
+  return [
+    head,
+    el('table', { className: 'guests', id: 'guestList' }, [
+      el('thead', {}, [el('tr', {}, [el('th', { textContent: t('guests.name') }), el('th', { textContent: t('guests.role') }), el('th', { textContent: t('guests.since') })])]),
+      el('tbody', {}, rows),
     ]),
   ];
 }

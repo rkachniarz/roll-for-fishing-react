@@ -27,6 +27,22 @@ Items with no note are left alone.
 
 Newest first.
 
+## Who is in the inn, in the game: Claude's calls (D248)
+
+To try in the game: in the inn, tap the dark slate on the wall left of the bar.
+
+- **Opened from a slate on the wall** (a dark placeholder box): is a slate where you'd look for who is in, or
+  should it be the innkeeper's talk, a button, or something else?
+- **The list shows only who is in now**, with the part of the day each came in (`In since`). Should it also show
+  who has been and gone today, or who is expected?
+- **A guest's role** is their group, as `Villager`, `Townsperson`, `Dwarf`, `From the Kingdom`, `From the City`,
+  `Settler`, `From the Wildlands` (placeholders marked °). Better words, or a real job rolled for each guest?
+- **The first day is rolled at once** when a game starts (and when an old save loads), so the inn isn't empty until
+  the first sunrise. Agree?
+- **The figures in the room don't follow the list yet:** the list can show the Drunk at noon while his figure only
+  stands there in the evening, and the Onion Grandma's figure is always there. Fine for now (it's in DEV_PLAN.md,
+  "The wider world")?
+
 ## The stew as the world sim's end result: Claude's picks (2026-12-13)
 
 - **Cooking times, portions and how fast each thing falls apart** (`docs/sources.md`, "The stew's cooking times"):

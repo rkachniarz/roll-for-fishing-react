@@ -24,7 +24,7 @@ import { finishDice, setHeldState, showThrow } from './desk-dice.js';
 import { promptPlayer } from './dialogs.js';
 import { logEvents } from './log-lines.js';
 import { $, audio, canvas, castInProgress, looking, reducedMotion, save, scene, setState, settings, state } from './page.js';
-import { travelTo } from './panes.js';
+import { togglePane, travelTo } from './panes.js';
 import { render } from './render.js';
 
 /** @typedef {import('../engine/state.js').GameState} GameState */
@@ -224,6 +224,11 @@ export function tapSpot(id) {
   // The dice still rolling land now, so what is drawn next is the state acted on (R7.6, D202).
   finishDice();
   const out = tapHotspot(state, id);
+  // The inn's slate opens who is in (D248): a pane of the page, the state untouched.
+  if (out.pane) {
+    togglePane(out.pane);
+    return;
+  }
   if (out.go) {
     setState(out.state);
     travelTo(state.location, out.go);

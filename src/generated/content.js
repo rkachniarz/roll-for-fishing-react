@@ -11447,6 +11447,17 @@ export const content = {
               "needs": []
             },
             {
+              "id": "slate",
+              "x": 128,
+              "y": 100,
+              "w": 24,
+              "h": 18,
+              "colour": "#2e3430",
+              "pane": "guests",
+              "placeholder": true,
+              "needs": []
+            },
+            {
               "id": "scholar",
               "x": 50,
               "y": 152,

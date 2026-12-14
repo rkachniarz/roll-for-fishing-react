@@ -161,7 +161,7 @@ export const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
 
 // ---------- What is open over the scene (R16.4) ----------
 
-/** @typedef {'player' | 'journal' | 'map' | 'bucket' | 'menu' | 'settings' | 'dev' | 'shop'} Pane */
+/** @typedef {'player' | 'journal' | 'map' | 'bucket' | 'menu' | 'settings' | 'dev' | 'shop' | 'guests'} Pane */
 /** The pane over the scene, if any (panes.js). @type {Pane | null} */
 export let pane = null;
 /** @param {Pane | null} value */

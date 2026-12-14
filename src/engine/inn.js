@@ -15,11 +15,15 @@
 // in, and their standing with the player once something moves it. A guest's mood is rolled afresh for each visit;
 // a named person keeps their file's. At most `GUEST_POOL` guests and the named people, so it never grows past that.
 //
-// Nothing here is in the game yet: the art sheet shows it ("The inn, day by day"). The next step (DEV_PLAN.md) rolls
-// it in `stepTime` at sunrise from a stream of its own, kept in the save.
+// In the game (D248): `stepInn` rolls the day in `stepTime` (passage.js) as a step crosses sunrise, from the `inn`
+// stream, and keeps it and the memories in `state.inn`; a new game (and an old save, migrated) rolls the day it
+// starts in, so the inn is never empty for want of a sunrise. The page lists who is in now (`src/ui/panels.js`,
+// `guestsPane`), opened from the inn's slate. The art sheet still shows the mock day by day ("The inn, day by day").
 //
 // Trap: A day here starts at sunrise, not midnight (D241). The hours before dawn belong to the day before, so
 //   the schedule for a moment before sunrise is the previous day's (`dayParts` steps back a day for it).
+// Trap: Draw only from the `inn` stream here, and only when a day is rolled (D4, D53): the save holds its
+//   position, and a roll from any other stream would shift that stream's dice.
 
 import { content } from '../generated/content.js';
 import { clock } from './time.js';
@@ -50,6 +54,9 @@ import { namedNpc, rollNpc } from './people.js';
  *   moves it; until then the player's starting standing.
  *
  * @typedef {Record<string, Memory>} Memories  By `memoryKey`: a named person's id, or `guest/<n>`.
+ *
+ * @typedef {{ day: InnDay, memories: Memories }} Inn  What the save keeps of the inn (D248): today's schedule and
+ *   what is remembered of everyone who has come.
  */
 
 const DAY = 24 * 60;
@@ -153,6 +160,32 @@ export function rollInnDay(minutes, dice) {
   }
   visits.sort((a, b) => a.arrive - b.arrive);
   return { from: parts[0].from, to: parts[parts.length - 1].to, visits };
+}
+
+/**
+ * The inn as a game starts (D248): the day the moment falls in, rolled at once, so the first day has guests too.
+ * @param {number} minutes
+ * @param {Dice} dice  The `inn` stream.
+ * @returns {Inn}
+ */
+export function startInn(minutes, dice) {
+  const day = rollInnDay(minutes, dice);
+  return { day, memories: remember({}, day) };
+}
+
+/**
+ * A half-hour step's part (passage.js, D241): past a sunrise, the day ahead is rolled and remembered. A step never
+ * crosses two sunrises, but a state whose day is not today's (one from the dev bench) is caught up the same way, with
+ * one roll for today. Changes `state` in place.
+ * @param {{ time: number, inn?: Inn }} state
+ * @param {Dice} dice  The `inn` stream.
+ * @returns {boolean}  Whether a day was rolled.
+ */
+export function stepInn(state, dice) {
+  if (state.inn && state.inn.day.from === dayParts(state.time)[0].from) return false;
+  const day = rollInnDay(state.time, dice);
+  state.inn = { day, memories: remember(state.inn?.memories ?? {}, day) };
+  return true;
 }
 
 /**

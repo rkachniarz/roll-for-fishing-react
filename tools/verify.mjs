@@ -1577,6 +1577,51 @@ await check("the scholar: at the inn's round table with the pages, calling; tapp
   report('the scholar: gone after the hand-in', !after.scholar && Boolean(after.innkeeper), Object.keys(after).join());
 });
 
+await check("who is in the inn: the slate opens the list of names and roles, the day named as the panel names it (D248)", DESKTOP, '?seed=1', async (page) => {
+  // The saved game, in the inn at the moment the day's first guest walks in, and loaded again: the day is the
+  // save's own, so nothing is rolled on loading.
+  const first = await page.evaluate(() => {
+    const save = JSON.parse(localStorage.getItem('roll-for-fishing:save:1') ?? '{}');
+    const visit = save.inn?.day?.visits?.[0];
+    if (!visit) return 0;
+    save.location = 'town';
+    save.spot = 'inn';
+    save.time = visit.arrive;
+    save.flags = { ...save.flags, 'met-innkeeper': true };
+    localStorage.setItem('roll-for-fishing:save:1', JSON.stringify(save));
+    return save.inn.day.visits.filter((/** @type {{ arrive: number, leave: number }} */ v) => v.arrive <= visit.arrive && visit.arrive < v.leave).length;
+  });
+  report('who is in the inn: the save holds the day', first > 0, String(first));
+  if (!first) return;
+  await page.reload();
+  await loadFrom(page, 1);
+  await page.waitForSelector('body[data-phase="idle"]', { timeout: 15000 });
+  if (await page.isVisible('#event[open]')) {
+    await page.waitForTimeout(450);
+    await page.click('#eventChoices button:last-child');
+    await page.waitForFunction(() => !document.querySelector('#event[open]'), null, { timeout: 2000 });
+  }
+  const here = /** @type {Record<string, { x: number, y: number }>} */ (JSON.parse((await page.getAttribute('body', 'data-hotspots')) ?? '{}'));
+  report('who is in the inn: the slate on the wall', Boolean(here.slate), Object.keys(here).join());
+  if (!here.slate) return;
+  await page.mouse.move(here.slate.x, here.slate.y);
+  report('who is in the inn: a hand over the slate', (await page.evaluate(() => document.getElementById('scene')?.style.cursor)) === 'pointer');
+  await page.mouse.click(here.slate.x, here.slate.y);
+  await page.waitForSelector('#guestList', { timeout: 2000 }).catch(() => {});
+  const list = await page.evaluate(() => ({
+    title: document.getElementById('paneTitle')?.textContent ?? '',
+    rows: [...document.querySelectorAll('#guestList tbody tr')].map((r) => [...r.querySelectorAll('td')].map((d) => d.textContent ?? '')),
+    head: document.querySelector('#paneBody p')?.textContent ?? '',
+  }));
+  report('who is in the inn: the pane, titled', /^Who is in the inn°?$/.test(list.title), list.title);
+  report('who is in the inn: a row per guest in now, each with a name, a role and when they came', list.rows.length === first && list.rows.every((r) => r.length === 3 && r.every(Boolean)), JSON.stringify(list.rows));
+  report('who is in the inn: the day and time in the panel\'s words (D244)', /^[A-Z][a-z]+ \d+, [A-Z][a-z]+$/.test(list.head), list.head);
+  await page.screenshot({ path: 'dist/verify/inn-guests.png' });
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('#pane', { state: 'hidden', timeout: 2000 }).catch(() => {});
+  report('who is in the inn: Escape closes the list', await page.isHidden('#pane'));
+});
+
 /** A made-up event with a roll that can't miss (D192), put into the content as the page loads it. */
 const DIE_EVENT = `
 content.events['verify-die'] = { id: 'verify-die', title: ['A die'], once: false, trigger: 'meter', needs: [], first: 'a', slides: {

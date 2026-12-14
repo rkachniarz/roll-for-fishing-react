@@ -18,6 +18,7 @@ import { stepWater } from './spawning.js';
 import { stepWind, windStart } from './wind.js';
 import { partKey, stepPools } from './pool.js';
 import { omenNow, rollOmens } from './omens.js';
+import { stepInn } from './inn.js';
 import { content } from '../generated/content.js';
 
 /** @typedef {import('./state.js').GameState} GameState */
@@ -28,7 +29,7 @@ import { content } from '../generated/content.js';
  * One half-hour step. Changes `state` in place (a copy the caller owns).
  * @param {GameState} state
  * @param {Record<string, Dice>} dice  The state's dice (diceFrom): the weather from `weather`, its direction from
- *   `wind`, the pools from `pool` and `condition`.
+ *   `wind`, the pools from `pool` and `condition`, the inn's day from `inn`.
  * @param {{ asleep?: boolean }} [how]  Asleep, buffs that hold (D172) don't run down, wherever the player is.
  * @returns {GameEvent[]}
  */
@@ -62,6 +63,8 @@ export function stepTime(state, dice, how = {}) {
   }
   // The green sun at sunrise, the blood moon at sunset (D211), after the weather moved.
   events.push(...rollOmens(state, before, dice.omens));
+  // Who is in the inn, rolled at sunrise for the day ahead (D241, D248), from its own stream.
+  stepInn(state, dice.inn);
   // The wind veers and backs on its own flower (D176).
   state.wind = stepWind(state.wind ?? windStart(), clock(state.time).season, dice.wind);
   // The water follows the air, a day behind (D149).

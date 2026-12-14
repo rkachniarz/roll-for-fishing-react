@@ -22,9 +22,10 @@ import { WATER } from './features.js';
 import { windStart } from './wind.js';
 import { PLAYER_FIXED, playerLook } from './people.js';
 import { rollStats } from './character.js';
+import { startInn } from './inn.js';
 
 /** Bump with a migration below whenever the shape changes. */
-export const SAVE_VERSION = 39;
+export const SAVE_VERSION = 40;
 
 /**
  * One stream per consumer (D4): drawing more from one never shifts another.
@@ -38,9 +39,9 @@ export const SAVE_VERSION = 39;
  * condition: how fat or thin each fish is, for its weight (D146) · tank: who eats whom in the aquarium (D152) ·
  * wind: which way the wind blows (D176) · gear: goblin gear's dice, rolled as the line goes out (D193) ·
  * minigames: what a minigame rolls when an event starts it (14.1) ·
- * omens: the green sun and the blood moon (D211).
+ * omens: the green sun and the blood moon (D211) · inn: who is in the inn, rolled at sunrise (D248).
  */
-export const STREAMS = ['cast-timing', 'fishing', 'line', 'effects', 'weather', 'scatter', 'bait', 'features', 'events', 'abilities', 'champions', 'taste', 'pool', 'fight', 'condition', 'tank', 'wind', 'gear', 'minigames', 'omens'];
+export const STREAMS = ['cast-timing', 'fishing', 'line', 'effects', 'weather', 'scatter', 'bait', 'features', 'events', 'abilities', 'champions', 'taste', 'pool', 'fight', 'condition', 'tank', 'wind', 'gear', 'minigames', 'omens', 'inn'];
 
 /**
  * @typedef {import('./fish.js').FishInstance & { tries?: number, wild?: boolean, looks?: number, since?: number,
@@ -156,6 +157,8 @@ export const STREAMS = ['cast-timing', 'fishing', 'line', 'effects', 'weather', 
  * @property {number} fullMoonAt  The game minute of the first full moon (D167), rolled once at a new game from
  *   its own stream, `moon`, which isn't kept; the moon's phase and place are worked out from it and the clock (sky.js).
  * @property {import('./omens.js').Omens} omens  The green sun and the blood moon that came, last of each (D211).
+ * @property {import('./inn.js').Inn} inn  Who is in the inn today, rolled at sunrise from the `inn` stream, and what
+ *   is remembered of everyone who has come (D242, D243, D248).
  * @property {Record<string, true>} tasted  Species the player has eaten, raw or in a bowl, and so
  *   knows the taste of (D138).
  */
@@ -198,6 +201,10 @@ export function newGame({ seed, character, month }) {
   const weatherRng = createRng(streams.weather);
   const weather = weatherAt(clock(time).season, start.weather.cell, diceFor(weatherRng));
   streams.weather = weatherRng.state;
+  // The inn's first day, rolled at once (D248): the first sunrise may be a day away.
+  const innRng = createRng(streams.inn);
+  const inn = startInn(time, diceFor(innRng));
+  streams.inn = innRng.state;
   return {
     version: SAVE_VERSION,
     seed,
@@ -259,6 +266,7 @@ export function newGame({ seed, character, month }) {
     firstWeekday,
     startedAt: time,
     omens: {},
+    inn,
   };
 }
 
@@ -318,6 +326,14 @@ const easier = (fish) => (typeof fish?.difficulty === 'number' ? { ...fish, diff
  * @type {Record<number, (save: any) => any>}
  */
 const MIGRATIONS = {
+  // 39 -> 40 (D248): who is in the inn, with its own stream; the day the save is in rolled at once, as a new game's.
+  39: (save) => {
+    // Not a game at all (no seed): left for the loader to refuse.
+    if (typeof save.seed !== 'number') return save;
+    const rng = createRng(deriveSeed(save.seed, 'inn'));
+    const inn = startInn(save.time ?? 0, diceFor(rng));
+    return { ...save, inn, streams: { ...save.streams, inn: rng.state } };
+  },
   // 38 -> 39 (14.4, D234): the last seeded minigame, for a race on the same course again; none yet.
   38: (save) => ({ ...save, lastMinigame: null }),
   // 37 -> 38 (16.12, D218, D225): Jump In lands the fish that got away with a click under the water; none under way.

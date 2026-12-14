@@ -226,6 +226,7 @@ gets a white ring, a slot it may go to an `--accent` ring.
 | The gossip and quest windows | Events: a title beside a round portrait, text, choices in gold | D84, D123, D142 |
 | Right-click menus | A fish's options in the bucket (`src/ui/menu.js`) | R21.1 |
 | Character creation | One row per face part, arrows either side | D188, D189 |
+| The Who list | Who is in the inn, opened from its slate: a plain table of name, role and when each came in, under the day and time (`guestsPane`, `src/ui/panels.js`) | D248, D244 |
 | The book frame | A readable item opens in a window of its own on right-click or a long press: its name as the title, a parchment page, Prev and Next once the text is longer than a page (`src/ui/book.js`, 13.8) | D202, D111 |
 
 **From elsewhere:** the dice thrown across the scene as on a table (D99); an event's lines in the log in a colour of

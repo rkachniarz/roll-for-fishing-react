@@ -15,10 +15,16 @@ a plain generic sentence, a stand-in rule. A town of placeholder squares is bett
 listed under the creative task that will replace it, so nothing is forgotten; a placeholder that fits no task gets a
 new one.
 
-**Resume here (night queue, 2026-12-14):** two tasks, built in this order, each by its own fresh subagent, then
-`npm run check` and a local commit per task; push to GitHub (Pages) once, after both. (1) The inn list in the game
-(From our talks, "The wider world", with the owner's answers: a list panel). (2) Port the cat petting (8.9's
-sub-task, with the owner's answers). On a new session: `git status`, finish or reset a half-done task, `npm run
+**Resume here (night queue, 2026-12-14):** in this order, each build by its own fresh subagent, then
+`npm run check` and a local commit per step; push to GitHub (Pages) once, after (3). (1) The inn list in the game
+(From our talks, "The wider world", with the owner's answers: a list panel). (2) Merge PR #10 (the old cat's trust arc,
+docs) locally, then a refinement commit: "one fish a day" and the petting's "once a day" run to the next sunrise
+(D241), a new timer form, since `timer: x 1 days` counts 24 hours; `event/old-cat` named as the event picture's
+icon; 8.9 rewritten as the trust arc in town plus the port, the cat at the fishing spot moved to later. (3) Build the
+whole old cat arc (the owner, 2026-12-14, replacing "pet any time"): `docs/ideas.md`, "The trust arc", feeding,
+stages, the larder rat, the typed name, then the petting minigame ported, gated on `cat-at-inn`; the square's spots
+as placeholders. (4) Then, with the owner: draft the stew as the world sim's end result (PR #9, `docs/ideas.md`) as
+a plan task, its open questions asked as multiple choice. On a new session: `git status`, finish or reset a half-done task, `npm run
 check`, carry on with the queue, and delete this note when the queue is done. Not queued: 9.5 (skipped by the owner)
 and the laptop checks' real fix (not picked).
 
@@ -32,8 +38,8 @@ the Wizard slowest, a question for the owner in REVIEW.md. The game plays as a d
 still water and the swamp are told of only, the swamp by one of three ways a game (8.29, 8.30, D229, D231). Quests are checked both ways and mapped in `docs/quests.md` (8.31, D238). The dwarf gourmet's
 supper and walk up the dwarves' path are in, waiting on the upper river to come on in the demo (8.27, D247). The
 wider world has begun: what a person holds, who is in the inn as a dice mock on the art sheet, and guests who
-remember (D240–D244); next, the inn list in the game. The stew as the world sim's end result is designed, not
-planned (From our talks). Open next: the inn list, the lower river (8.28), the rest of the town, supplies, the old
+remember (D240–D244), and the inn list in the game, rolled at sunrise and opened from the inn's slate (D248). The stew as the world sim's end result is designed, not
+planned (From our talks). Open next: the lower river (8.28), the rest of the town, supplies, the old
 cat with its finished petting prototype to port, 3D figures and the peoples' differences (8.3, 8.8, 8.9, 8.14, 8.15), the dice's feel and the installable game (9.5, 9.6), the folklore events and
 balance by simulation (11.10, 11.15), the open question Q-40, and the creative track (`CR-n`). What is finished,
 task by task and with what was measured, is in [docs/history.md](docs/history.md).
@@ -287,13 +293,16 @@ uses which?) is still the owner's to say; the perk does nothing until then.
 the town's visitors, kingdoms and peoples that live beyond the town (Kolradia, Ferrstad, the Breadbasket, the
 Wildlands), simulated as the pools are, their doings reaching the town and the lake. Growing in `docs/ideas.md`.
 The owner's first deliverable (2026-12-10; `docs/ideas.md`, "The first deliverable: who is in the inn"): extend
-the person data (done: D240), then a dice mock against the NPC generator (done: D242, on the art sheet as "The inn, day by day"), with what changes about a person remembered (done: D243), then a daily schedule of who is in the inn, rolled at sunrise for the day ahead (D241): next, `rollInnDay` (`src/engine/inn.js`) called from `stepTime` as a step crosses sunrise, from a new `inn` stream (a new `SAVE_VERSION`), the day's schedule and the memories (D243) kept in the save, and the list shown at the inn. The setting
+the person data (done: D240), then a dice mock against the NPC generator (done: D242, on the art sheet as "The inn, day by day"), with what changes about a person remembered (done: D243), then a daily schedule of who is in the inn, rolled at sunrise for the day ahead (D241): done (D248), `rollInnDay` (`src/engine/inn.js`) called from `stepTime` as a step crosses sunrise, from a new `inn` stream (save version 40), the day's schedule and the memories (D243) kept in the save, and the list shown at the inn from a slate on its wall. The setting
 is a fantasy Kashubia (`docs/ideas/kashubian-lore.md`). *The owner's answers (2026-12-13):* the list is shown as a
 plain list panel of names and roles, opened from the inn (like the art sheet's mock), not as figures in the room.
 - **Next, the owner's ask of 2026-12-11:** make the scholar and his event (`content/events/the-scholar.md`) wilder,
   more "MTG Green", to fit him belonging to the Wildlands (D240), once the person data is in use.
 - **What the frontier answers ask of the sim** (2026-12-11; `docs/ideas.md`, "Frontier and Wildlands people", and
   the City's news under "City and kingdom humans"). None of it is a task yet; each waits for the inn list:
+  - **The figures in the inn follow the list** (D248 left them on their own `needs`): the drunk, the Onion Grandma
+    and the regulars drawn in the room while the list has them in, and the events that bring the gourmet, the
+    scholar and the junk collector putting them on it (D242).
   - **The City's mood:** Calm, Tense, Celebrating or Grieving, rolled on ranges, pushed by the blood moon, read in
     travellers' chatter. The first, simple form of news.
   - **Dials between groups,** not only between a group and the player (D240's standings): villagers and Wild Folk
@@ -544,7 +553,7 @@ The owner's list of 2026-12-13, CR-23 and CR-24, is done.
 - [ ] **CR-5** The town and its people (8.3, 8.6, 8.9): the inn, the scrap dealer, the Alchemist, the cat, and the
   portraits. *Replaces the squares and triangles: the town's buildings, the room and the aquarium, the dive's water
   (`src/scene/views.js`), and the dive's dice as labels; the hotspots' shapes (8.19, D194: the street's fence; the
-  inn's inside, its walls, door, stairs (8.21), hearth, fire, bar, table and the innkeeper as a figure, in `content/locations/town.json`;
+  inn's inside, its walls, door, stairs (8.21), hearth, fire, bar, table, the slate that opens who is in (D248) and the innkeeper as a figure, in `content/locations/town.json`;
   the mechanical bird on the fence, a brass ellipse, 8.18; the Guild's man in the shade outside the inn, a dark
   figure on a dark patch, 8.20). The sewers' painting (8.20, `src/scene/sewers.js`): the brick wall, pillars,
   arched outflow, dripping pipe, lamp, cobbled ledge and brown water in flat shapes after the owner's reference

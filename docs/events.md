@@ -410,6 +410,7 @@ at the water can have its own `"hotspots"` too, drawn over its scene (the sewers
 | `go` | a spot id | Where a tap walks to, a spot of the same location (the inn's door goes to the square, its stairs up to the room). Not shown while the player doesn't know of that spot, unless it has `otherwise`. |
 | `otherwise` | an event id | With `go`: what a tap starts while the player doesn't know of that spot, an event with `trigger: tap`; the hotspot is then always there (8.22). None uses it since the room became the player's from the start (13.20). |
 | `chatter` | a file in `content/chatter/` | What it says now and then over its head (below, 8.23). |
+| `pane` | `guests` | A pane of the page a tap opens, the state untouched: `guests`, the list of who is in the inn now (the inn's slate, D248). |
 | `placeholder` | `true` | Listed in `docs/placeholders.md` (D124). |
 
 With neither `event` nor `go`, a hotspot is scenery: drawn, never tapped (the inn's bar, the street's fence: only the

@@ -122,6 +122,9 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - D229 The main questline begins with the innkeeper's watershield, which shows the still water _(refined by D231)_
 - D234 The fish race: fish-race, a held race in a view of its own
 - D241 Anything that happens once a day happens at sunrise
+- D242 Who is in the inn, first as a dice mock _(refined by D248)_
+- D243 What changes about a person is remembered _(refined by D248)_
+- D248 Who is in the inn, in the game: rolled at sunrise, kept in the save, listed from the inn's slate
 
 ## The cast, the bite and the catch
 
@@ -404,6 +407,7 @@ The clock and the seasons, the weather hexflower, the wind, the water temperatur
 - D202 The owner's answers on REVIEW.md, first batch _(refined by D205 and D208)_
 - D211 The green sun and the blood moon come into the game
 - D241 Anything that happens once a day happens at sunrise
+- D248 Who is in the inn, in the game: rolled at sunrise, kept in the save, listed from the inn's slate
 
 ## The sky, the light and the waves on screen
 
@@ -559,11 +563,12 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 - D235 The stack stays; three tidy-ups instead
 - D240 What a person holds: where they belong, who they are inside, and links
 - D241 Anything that happens once a day happens at sunrise
-- D242 Who is in the inn, first as a dice mock
-- D243 What changes about a person is remembered
+- D242 Who is in the inn, first as a dice mock _(refined by D248)_
+- D243 What changes about a person is remembered _(refined by D248)_
 - D244 A day or a time is named as the time and weather panel names it
 - D245 Still water has a winter of its own
 - D246 The reeds follow the year
+- D248 Who is in the inn, in the game: rolled at sunrise, kept in the save, listed from the inn's slate
 
 ## The character, perks and items
 
@@ -657,7 +662,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 
 **Files:** `content/chatter/`, `content/events/`, `content/locations/`, `content/rules/demo.json`, `docs/quests.md`, `schemas/chatter.schema.json`, `schemas/demo.schema.json`, `schemas/location.schema.json`, `src/engine/chatter.js`, `src/engine/events.js`, `src/engine/hotspots.js`, `src/ui/event-words.js`, `src/ui/map.js`, `tools/event-text.mjs`, `tools/map.py`, `tools/quests.mjs`.
 
-**Tests:** `test/chatter.test.js`, `test/demo.test.js`, `test/docs.test.js`, `test/events.test.js`, `test/fish-race.test.js`, `test/game.test.js`, `test/league.test.js`, `test/main-quest.test.js`, `test/minigames.test.js`, `test/swamp-ways.test.js`, `test/town.test.js`.
+**Tests:** `test/chatter.test.js`, `test/demo.test.js`, `test/docs.test.js`, `test/events.test.js`, `test/fish-race.test.js`, `test/game.test.js`, `test/inn.test.js`, `test/league.test.js`, `test/main-quest.test.js`, `test/minigames.test.js`, `test/swamp-ways.test.js`, `test/town.test.js`.
 
 **Requirements** (`docs/spec.md`): R2.8, R3.1, R3.4, R4.2, R4.5, R6.7, R8.10, R10, R10.2, R10.7, R10.8, R11.1, R11.2, R11.8, R12, R14, R15.2, R16.4, R17.1, R17.2, R17.3, R17.4, R17.6, R18.2, R18.4, R19.1.
 
@@ -772,6 +777,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 - D241 Anything that happens once a day happens at sunrise
 - D244 A day or a time is named as the time and weather panel names it
 - D247 The dwarf gourmet's supper, and his walk up the dwarves' path
+- D248 Who is in the inn, in the game: rolled at sunrise, kept in the save, listed from the inn's slate
 
 ## Minigames
 
@@ -857,6 +863,7 @@ How people look and what they are called: the parts and colours of a face, portr
 **Traps** (each file's `Trap:` lines; the file has the detail):
 
 - `src/engine/inn.js`: A day here starts at sunrise, not midnight (D241). The hours before dawn belong to the day before, so
+- `src/engine/inn.js`: Draw only from the `inn` stream here, and only when a day is rolled (D4, D53): the save holds its
 - `src/engine/looks.js`: Each part is rolled on its own label of the person's seed (`face.<part>`, D187), never one stream for the whole face.
 - `src/engine/looks.js`: An option's id is what a save and a content recipe store: rename one and every look that named it falls back to a roll.
 - `src/engine/people.js`: The seed never comes from the name (D187).
@@ -864,10 +871,12 @@ How people look and what they are called: the parts and colours of a face, portr
 
 **Decisions:**
 
+- D4 Seeded randomness, one stream per consumer
 - D19 Class names are the prototype's
 - D29 UI: when in doubt, copy World of Warcraft
 - D44 Saves outlive content changes _(refined by D101)_
 - D46 Player-facing text goes through a string table from the start
+- D53 The save holds the position of every random stream
 - D142 Event pictures are icons, in a round portrait
 - D187 Faces from parts, and town figures from a 3D stand-in fitted to the painting _(refined by D190, D191)_
 - D188 The three peoples: how they look, what they are called, and the player's pick _(refined by D189)_
@@ -878,8 +887,9 @@ How people look and what they are called: the parts and colours of a face, portr
 - D231 Three ways to the swamp, one per game
 - D240 What a person holds: where they belong, who they are inside, and links
 - D241 Anything that happens once a day happens at sunrise
-- D242 Who is in the inn, first as a dice mock
-- D243 What changes about a person is remembered
+- D242 Who is in the inn, first as a dice mock _(refined by D248)_
+- D243 What changes about a person is remembered _(refined by D248)_
+- D248 Who is in the inn, in the game: rolled at sunrise, kept in the save, listed from the inn's slate
 
 ## The page: layout, UI and text
 
@@ -909,6 +919,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - `docs/sources.md`: Taste (D138)
 - `docs/sources.md`: People's names (D187)
 - `docs/sources.md`: Faces (D187, D188)
+- `docs/sources.md`: Days of travel to the lake (D240, 2026-12-11)
 - `docs/ui.md`: Colours (D81)
 - `docs/ui.md`: Rarity (D49, D81)
 - `docs/ui.md`: Colours that ignore the theme (D81)
@@ -1058,8 +1069,10 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D234 The fish race: fish-race, a held race in a view of its own
 - D235 The stack stays; three tidy-ups instead
 - D236 One shape for every minigame, and the page in parts
+- D240 What a person holds: where they belong, who they are inside, and links
 - D241 Anything that happens once a day happens at sunrise
 - D244 A day or a time is named as the time and weather panel names it
+- D248 Who is in the inn, in the game: rolled at sunrise, kept in the save, listed from the inn's slate
 
 ## Tools, checks and publishing
 
@@ -1176,5 +1189,7 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D236 One shape for every minigame, and the page in parts
 - D238 Quests are checked both ways, and a hook is marked `kept:`
 - D240 What a person holds: where they belong, who they are inside, and links
-- D242 Who is in the inn, first as a dice mock
+- D242 Who is in the inn, first as a dice mock _(refined by D248)_
+- D244 A day or a time is named as the time and weather panel names it
 - D247 The dwarf gourmet's supper, and his walk up the dwarves' path
+- D248 Who is in the inn, in the game: rolled at sunrise, kept in the save, listed from the inn's slate

@@ -1,6 +1,6 @@
 // @ts-check
-// The panes over the scene (R16.4): the character, the journal, the bucket, the barter window, the
-// menu, the settings and the dev bench, one at a time, and the bag beside them over the log (D83); the
+// The panes over the scene (R16.4): the character, the journal, the bucket, the barter window, who is in
+// the inn (D248), the menu, the settings and the dev bench, one at a time, and the bag beside them over the log (D83); the
 // map over the whole screen (12.1). What each pane holds is drawn by panels.js; this opens and closes
 // them, goes where the map says, and moves items: drag and drop and right-click (R8.1, R8.7, D83, D163),
 // and a paper-doll slot's list, WoW's flyout (T.3, D164).
@@ -32,7 +32,7 @@ import { bagTab, rarityColour } from './links.js';
 import { fishLink, logEvents } from './log-lines.js';
 import { createMap } from './map.js';
 import { $, audio, bagOpen, castInProgress, DEV, devOverrides, extraSources, isWide, lineOut, log, pane, reducedMotion, save, setBagOpen, setPane, setSettings, setState, settings, state, storage } from './page.js';
-import { bagPane, bucketPane, journalPane, menuPane, playerPane, settingsPane, shopPane, slotFlyout } from './panels.js';
+import { bagPane, bucketPane, guestsPane, journalPane, menuPane, playerPane, settingsPane, shopPane, slotFlyout } from './panels.js';
 import { changeState, learnPerk, render } from './render.js';
 import { exportSave, toTitle } from './title.js';
 import { hideTip } from './tooltip.js';
@@ -137,7 +137,8 @@ export function renderPane() {
     body.dataset.shown = pane;
     queueMicrotask(() => (body.scrollTop = 0));
   }
-  if (pane === 'shop' && !s.shop) {
+  // The barter window stays with its vendor (R18.2), the list of who is in with the inn (D248).
+  if ((pane === 'shop' && !s.shop) || (pane === 'guests' && !(s.location === 'town' && s.spot === 'inn'))) {
     setPane(null);
     box.hidden = true;
     return;
@@ -167,6 +168,9 @@ export function renderPane() {
           feed: () => changeState(feedTank(/** @type {GameState} */ (state))),
         }),
       );
+      break;
+    case 'guests':
+      body.replaceChildren(...guestsPane(s));
       break;
     case 'menu':
       body.replaceChildren(

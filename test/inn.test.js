@@ -1,4 +1,4 @@
-// Who is in the inn: the dice mock (D242) and the NPC generator it draws on (D240).
+// Who is in the inn: the dice mock (D242), the NPC generator it draws on (D240), and the day rolled in the game (D248).
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -6,8 +6,11 @@ import { GUEST_POOL, REGULARS, changeMemory, dayParts, inTheInn, memoryKey, reme
 import { GUEST_GROUPS, namedNpc, rollNpc, rollPerson } from '../src/engine/people.js';
 import { clock } from '../src/engine/time.js';
 import { diceFor } from '../src/dice.js';
-import { createRng } from '../src/rng.js';
+import { createRng, deriveSeed } from '../src/rng.js';
 import { content } from '../src/generated/content.js';
+import { SAVE_VERSION, deserialize, diceFrom, newGame, serialize } from '../src/engine/state.js';
+import { stepTime } from '../src/engine/passage.js';
+import { tapHotspot } from '../src/engine/hotspots.js';
 
 const DAY = 24 * 60;
 const dice = (/** @type {number} */ seed) => diceFor(createRng(seed));
@@ -191,4 +194,87 @@ test('what changes sticks: a mood or a standing moved stays, and the rest is reb
 test('memories are plain data, ready for the save (D243)', () => {
   const { memories } = run(10);
   assert.deepEqual(JSON.parse(JSON.stringify(memories)), memories);
+});
+
+// ---------- In the game (D248): rolled at sunrise from the `inn` stream, kept in the save ----------
+
+const character = { name: 'Testek', gender: /** @type {'f'} */ ('f'), classId: 'rogue', stats: { fishingSkill: 3, fishFind: 5, lootFind: 7 }, luck: 0, xp: 0 };
+
+/** Half-hour steps until the inn's day changes, at most two days' worth. @param {import('../src/engine/state.js').GameState} s */
+function toNextDay(s) {
+  const { dice, commit } = diceFrom(s);
+  const from = s.inn.day.from;
+  let steps = 0;
+  while (s.inn.day.from === from && steps < 96) {
+    stepTime(s, dice);
+    steps++;
+  }
+  s.streams = commit();
+  return steps;
+}
+
+test('a new game has the day it starts in rolled already, from the inn stream (D248)', () => {
+  const s = newGame({ seed: 3, character });
+  assert.ok(s.inn.day.visits.length > 0, 'the Onion Grandma comes every day, if no one else');
+  assert.equal(s.inn.day.from, dayParts(s.time)[0].from);
+  assert.notEqual(s.streams.inn, deriveSeed(3, 'inn'), 'the inn stream drew');
+  for (const v of s.inn.day.visits) assert.ok(s.inn.memories[memoryKey(v)], 'everyone today is remembered');
+});
+
+test('a step that crosses sunrise rolls the day ahead, and only then (D241, D248)', () => {
+  const s = newGame({ seed: 4, character });
+  const first = s.inn.day;
+  const steps = toNextDay(s);
+  assert.ok(steps < 96, 'a new day came within two days');
+  const c = clock(s.time);
+  const rise = c.dayIndex * DAY + Math.ceil(c.sun.rise * 60);
+  assert.ok(s.time >= rise && s.time - 30 < rise, 'the step that changed it crossed sunrise');
+  assert.equal(s.inn.day.from, first.to, 'the new day starts where the last ended');
+  // Another step the same morning rolls nothing.
+  const before = s.streams.inn;
+  const { dice, commit } = diceFrom(s);
+  const day = s.inn.day;
+  stepTime(s, dice);
+  assert.equal(s.inn.day, day);
+  assert.equal(commit().inn, before, 'no draw from the inn stream between sunrises');
+});
+
+test('the same seed gives the same days at the inn (D4, D248)', () => {
+  const a = newGame({ seed: 9, character });
+  const b = newGame({ seed: 9, character });
+  assert.deepEqual(a.inn, b.inn);
+  toNextDay(a);
+  toNextDay(b);
+  assert.deepEqual(a.inn, b.inn);
+  assert.equal(a.streams.inn, b.streams.inn);
+});
+
+test("the inn's day and memories round-trip through the save, and the next day rolls the same after a reload (D53, D248)", () => {
+  const s = newGame({ seed: 12, character });
+  toNextDay(s);
+  const loaded = deserialize(serialize(s));
+  assert.deepEqual(loaded.inn, s.inn);
+  toNextDay(s);
+  toNextDay(loaded);
+  assert.deepEqual(loaded.inn, s.inn);
+  const counted = Object.values(s.inn.memories).reduce((n, m) => n + m.visits, 0);
+  assert.ok(counted >= 3, 'three days of visits are remembered');
+});
+
+test('an old save gets the inn with its own stream, the day it is in rolled at once (D248)', () => {
+  const g = newGame({ seed: 21, character });
+  const { inn: _i, ...old } = g;
+  const { inn: _s, ...streams } = g.streams;
+  const migrated = deserialize(JSON.stringify({ ...old, version: 39, streams }));
+  assert.equal(migrated.version, SAVE_VERSION);
+  assert.equal(migrated.inn.day.from, dayParts(g.time)[0].from);
+  assert.deepEqual(migrated.inn, g.inn, 'rolled from the stream a new game rolls it from');
+  assert.equal(migrated.streams.inn, g.streams.inn);
+});
+
+test("the inn's slate opens the list of who is in, and changes nothing (D248)", () => {
+  const s = { ...newGame({ seed: 2, character }), location: 'town', spot: 'inn' };
+  const out = tapHotspot(s, 'slate');
+  assert.equal(out.pane, 'guests');
+  assert.equal(out.state, s);
 });

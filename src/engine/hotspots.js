@@ -19,8 +19,10 @@
 //   chatter what it says now and then, floating over its head: a file in
 //           content/chatter/ (8.23, D199; src/engine/chatter.js); a tap
 //           quiets its calls until it asks for something new (8.25, D201)
+//   pane    a pane of the page a tap opens: `guests`, who is in the inn
+//           (the inn's slate, D248); the page opens it, the state is untouched
 //
-// With neither `event` nor `go` it is scenery: drawn, never tapped (the bar,
+// With none of `event`, `go` or `pane` it is scenery: drawn, never tapped (the bar,
 // and the street's fence, silent since 8.21: only the bird on it does anything).
 // Which show for a state and what a tap does is here, so the tests can play it
 // without a page; src/scene/views.js draws them and src/ui/places.js taps them,
@@ -52,6 +54,7 @@ import { quietCalls } from './chatter.js';
  * @property {string} [go]
  * @property {string} [otherwise]  With `go`: the event a tap starts while that spot isn't known (8.22).
  * @property {string} [chatter]  What it says now and then over its head, a file in content/chatter/ (8.23; chatter.js).
+ * @property {'guests'} [pane]  A pane of the page a tap opens (D248): `guests`, who is in the inn.
  * @property {boolean | string[]} [placeholder]
  */
 
@@ -86,7 +89,7 @@ export function hotspotsHere(state) {
  * @param {Hotspot} h
  */
 export function tappable(h) {
-  return Boolean(h.event || h.go);
+  return Boolean(h.event || h.go || h.pane);
 }
 
 /**
@@ -111,7 +114,8 @@ export function hotspotAt(state, p) {
  * A speaker's calls go quiet (8.25), even when nothing else happens.
  * @param {GameState} state
  * @param {string} id
- * @returns {{ state: GameState, events: GameEvent[], go?: string }}  The same state if nothing happens.
+ * @returns {{ state: GameState, events: GameEvent[], go?: string, pane?: 'guests' }}  The same state if nothing
+ *   happens; `pane`, a pane for the page to open (D248).
  */
 export function tapHotspot(state, id) {
   const h = hotspotsHere(state).find((x) => x.id === id);
@@ -121,5 +125,6 @@ export function tapHotspot(state, id) {
   if (h.event) return tapEvent(state, h.event);
   if (h.go && h.otherwise && !spotKnown(state, state.location, h.go)) return tapEvent(state, h.otherwise);
   if (h.go && h.go !== state.spot) return { state, events: [], go: h.go };
+  if (h.pane) return { state, events: [], pane: h.pane };
   return { state, events: [] };
 }

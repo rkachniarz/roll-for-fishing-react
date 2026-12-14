@@ -388,6 +388,21 @@ const UI_STRINGS = {
   // Someone's name on screen (D188): with a role, or with their surname.
   'person.withRole': '{name} the {role}',
   'person.fullName': '{name} {surname}',
+  // Who is in the inn (D248): the slate's list, as WoW's Who list. A guest's group stands in for the role they
+  // haven't got (D240).
+  'hud.guests': 'Who is in the inn',
+  'guests.now': '{day}, {time}',
+  'guests.none': 'No one is in just now.',
+  'guests.name': 'Name',
+  'guests.role': 'Role',
+  'guests.since': 'In since',
+  'guests.group.villagers': 'Villager',
+  'guests.group.townsfolk': 'Townsperson',
+  'guests.group.dwarves': 'Dwarf',
+  'guests.group.kingdom': 'From the Kingdom',
+  'guests.group.city': 'From the City',
+  'guests.group.settlers': 'Settler',
+  'guests.group.wildlands': 'From the Wildlands',
 
   // ---- The night, the town and the stew (R17-R21, D123) ----
   // The HUD hides the weekday (D202); these stay for later use, and the dev bench shows them.
@@ -595,6 +610,16 @@ const UI_STRINGS = {
  * owner's (CR-13 and the like). Content marks its own with "placeholder".
  */
 export const PLACEHOLDER_UI = new Set([
+  // Who is in the inn (D248): plain words until the owner's.
+  'hud.guests',
+  'guests.none',
+  'guests.group.villagers',
+  'guests.group.townsfolk',
+  'guests.group.dwarves',
+  'guests.group.kingdom',
+  'guests.group.city',
+  'guests.group.settlers',
+  'guests.group.wildlands',
   // The demo's switched-off spots (D228): plain words until the demo has its own.
   'error.notInDemo',
   'map.notInDemo',

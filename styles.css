@@ -1147,6 +1147,29 @@ body {
   text-align: right;
 }
 
+/* Who is in the inn (D248), as WoW's Who list: a plain table of names and roles. */
+.guests {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.guests th {
+  text-align: left;
+  font-weight: 400;
+  color: var(--muted);
+  border-bottom: 1px solid var(--panel-edge);
+  padding: 0 8px 2px 0;
+}
+
+.guests td {
+  padding: 2px 8px 2px 0;
+  vertical-align: top;
+}
+
+.guests .guest-name {
+  font-weight: 600;
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(4, var(--slot));
