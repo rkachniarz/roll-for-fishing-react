@@ -921,7 +921,39 @@ once-a-day buff; a choice where the player types a name, saved, with a text word
 petting minigame ported (the minigame-port skill). The rest is content in words the event format already has.
 
 **Built:** 8.9 (D249–D252): the whole arc in town, steps 1 to 7, and the petting ported; the square's places for the
-cat are placeholders. **Still open:** the hostile branch, and the cat at the spot below.
+cat are placeholders. **Still open:** the hostile branch (designed below, not built), and the cat at the spot below.
+
+### The enemy branch (the owner, 2026-12-14)
+
+Settled in a design talk with the owner; the numbers are Claude's guesses (REVIEW.md).
+
+- **Making an enemy: a mirror of the trust stages.** Every meeting on the square offers "Shoo it away", once a day
+  (as feeding is). Each shoo takes 1 from `cat-trust`, at any stage while the cat lives on the square; once it
+  sleeps by the inn's fire it is safe for good. Below 0 the stages mirror trust's, each one worse, down to −14 (as
+  long a road as to full trust):
+
+  | Stage | `cat-trust` | What it does |
+  | --- | --- | --- |
+  | Aloof | −1 to −2 | Keeps away, turns its back on you. |
+  | Hostile | −3 to −5 | Hisses; steals now and then (at most every 5 days). |
+  | Spiteful | −6 to −9 | Steals more often (every 3 days); starts scratching (every 5 days). |
+  | Nemesis | −10 to −14 | Steals every other day, scratches every 3 days, and lies in wait on the square. |
+
+- **Theft.** Walking onto the square with fish in the bucket, as often as its stage allows, it snatches the rarest
+  fish. The player can grab for it, `roll: d20 + luck 15+`: made, the cat drops it; missed, `lose: rarest fish`. Or they
+  can look the other way (the owner): the fish goes, and the cat thinks a little better of them, +1 trust. An epic
+  fish can go (the owner).
+- **Scratching,** on a timer of its own, apart from the theft (the owner): from Spiteful on, now and then at the inn
+  it drops onto the player and scratches. A debuff, Fishing Skill −1 for 10 casts.
+- **A hated cat is still in town** (the owner): tapping it opens its event, as at any other stage. The player can
+  throw a fish its way, which wins trust back as feeding does (+1, +2, +3 by rarity); or shoo it, or throw a piece of
+  junk at it (−2), to deepen the grudge on purpose. One of these a day, as with feeding.
+- **Winning it back, with a grudge.** Back at 0 it is a stranger again, but it remembers: it trusts the player only
+  at 20, not 14. Climbing back from Nemesis is as long as falling there.
+- **New word it needs:** throwing one piece of junk (`lose: 1 junk`, the least valuable grey item); today only
+  `trade: junk` takes junk, and it takes all of it. The rest is in the format already: counters go below 0 and
+  `needs: count cat-trust -14..-10` reads the stages; the floor at −14 is a `needs: count cat-trust -13+` on the
+  shoo; the theft is `lose: rarest fish`, the grab `roll:`, the scratch a buff lasting 10 casts, the waits timers.
 
 **Later, not the demo:** the cat at the fishing spot, watching the bobber (the owner's pick: a kinder strike window
 and now and then a gift; the small fish it would have taken as a toll is dropped, by its nature above).

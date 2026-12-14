@@ -166,6 +166,10 @@ On the art sheet, "The inn, day by day"; every number is a `@knob` in `src/engin
 
 - **Trust from fish:** +1 for any fish, +2 uncommon, +3 rare, and 14 to be trusted; epic and legendary never asked for.
 - **The five stages** and their thresholds (0, 3, 6, 10, 14), and where the cat sits at each on the square.
+- **The enemy branch's numbers:** one shoo a day, −1 each; the stages below 0 (Aloof −1, Hostile −3, Spiteful −6,
+  Nemesis −10, down to −14) and how often each steals (5, 3, 2 days) and scratches (5, 3 days); the grab a d20 + Luck
+  of 15; the scratch Fishing Skill −1 for 10 casts; looking the other way +1; a fish thrown to a hated cat counting
+  as feeding does (+1/+2/+3); junk thrown −2; one of these a day; a won-back cat trusts at 20.
 - **The rat scene's lines,** the innkeeper's "Fine. It can have the hearth. Not the stew." included.
 
 ## What a person holds: Claude's picks (D240)
