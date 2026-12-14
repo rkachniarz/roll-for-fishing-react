@@ -96,6 +96,7 @@ and the art sheet at `/art.html` there.
 | `src/engine/minigames.js` | Minigames an event starts (14.1, D206): their names, what each rolls, and the shape every game's rules have (`MinigameRules`: start, tap, release, step, status, setup; D235) |
 | `src/engine/fish-swim.js` | fish-swim's rules (14.1, D206): the fish that can't swim, its physics and its `@knob` object `FISH_SWIM` |
 | `src/engine/fish-bombs.js` | fish-bombs' rules (14.3, D209): the water devil's game, drawn from its seed, its numbers the `@knob` object `FISH_BOMBS` |
+| `src/engine/cat-petting.js` | cat-petting's rules (8.9, D252): the old cat petted by the inn's fire, dragged rather than tapped, a hidden meter, the pose and chatter drawn from its seed; its numbers the `@knob` object `CAT_PETTING` |
 | `src/engine/fish-race.js` | The fish race's rules (14.4, D234), ported from the owner's prototype: the course built from the seed, both fish's physics, the rival that learns the course; the fish's speeds and a spot's predators read from content; its numbers the `@knob` object `FISH_RACE` |
 | `src/engine/looks.js` | How a person looks (D187, D188): the parts of a face and their options per people, the skin, hair, eye and clothes colours, a look rolled part by part from a seed |
 | `src/engine/people.js` | Who someone is: a look with a name from their people's lists, the named townsfolk (`content/people/`), what a person holds inside (D240) and the generator that rolls it (`rollNpc`), strangers, the player's look; `Name the Role` or `Name Surname` on screen |
@@ -123,6 +124,8 @@ and the art sheet at `/art.html` there.
 | `src/scene/minigames.js` | Minigames on the scene (14.1): the layers a game draws in, every game's drawing by name, and the shape a drawing has (`MinigameDrawing`: create, say, report; D235) |
 | `src/scene/fish-swim.js` | fish-swim's drawing (14.1, D206): the water, the obstacles and the fish (placeholders, CR-21) |
 | `src/scene/fish-bombs.js` | fish-bombs' drawing (14.3, D209), over the spot's painting: the devil, the fish in five sizes, the hearts, the bursts (placeholders, CR-21), and its words |
+| `src/scene/cat-petting.js` | cat-petting's drawing (8.9, D252), a view of its own: the hearth by day or night with its flames, the cat in its four poses, the sparkles and the hand (placeholders, CR-21), and its words |
+| `src/scene/cat-petting-art.js` | cat-petting's art as data (D252): the cat's poses run-length coded and the hearth's pictures, from the prototype (CR-21) |
 | `src/scene/fish-race.js` | The fish race's view (14.4, D234): the lakebed from above following the player's fish, the course and all on it, the game's fish from above and behind, the map, the porthole; drawn into a canvas, a pixel at a time; and its words |
 | `src/scene/race-sprites.js` | The fish race's pictures: the game's plant and junk icons without outlines at half and a quarter size, and placeholder junk (CR-21) |
 | `src/scene/logo.js` | The title's logo: ROLL with the d20 as its O, "for fishing" under it (D135, CR-18) |

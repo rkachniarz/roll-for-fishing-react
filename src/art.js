@@ -47,6 +47,8 @@ import { diceFor } from './dice.js';
 import { whenWords } from './ui/event-words.js';
 import { FISH_BOMBS, bombStart, bombStep, bombTap } from './engine/fish-bombs.js';
 import { drawBombRun } from './scene/fish-bombs.js';
+import { CAT_PETTING, POSES as CAT_POSES, catLeave, catMove, catPress, catRelease, catStart, catStep, catTap } from './engine/cat-petting.js';
+import { canvasPx, drawCatRun, drawHearth } from './scene/cat-petting.js';
 import { FISH_RACE, RACE_LEVELS, RACE_SPOTS, raceCourse, raceRelease, raceStart, raceStep, raceTap } from './engine/fish-race.js';
 import { drawRaceFrame } from './scene/fish-race.js';
 
@@ -1304,6 +1306,128 @@ section(
         const where = C.loop ? `lap ${Math.min(run.laps, run.me.lap + 1)} of ${run.laps}` : `${Math.round(Math.min(1, run.me.prog / (C.finish * C.pt)) * 100)}% of the way`;
         const state = run.over ? `${run.over === 'won' ? 'Won' : 'Lost'} in ${run.t.toFixed(2)} s` : run.racing ? `${run.t.toFixed(1)} s, ${where}` : run.started ? 'Get ready…' : 'Press to start';
         status.textContent = `${state}. Crashes ${run.me.hits}, eaten ${run.me.deaths}. Seed ${raceSeed}.`;
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  },
+);
+
+// The old cat's petting (8.9, D252), playable: the hearth and the cat drawn on a plain canvas as in the game, and
+// sliders for its numbers (CAT_PETTING) from the owner's prototype, the same ranges, changed as it plays.
+section(
+  'The old cat (cat-petting)',
+  'The fourth minigame (8.9, src/engine/cat-petting.js and src/scene/cat-petting.js), ported from the owner’s prototype: hold and drag on the picture to pet the old cat, scritches back and forth on the cheeks, chin and behind the ears, long slow strokes along the back with the fur, circles on the belly where it shows. About 20 s of good petting fills the hidden meter (the buff, Warm and Calm). Leave ends the visit; New visit starts another with the next seed (another pose). Show spots draws where petting counts. The sliders change CAT_PETTING as it plays; “The numbers” are what to put back. The cat, the hearth and the hand are a first draft drawn as code (CR-21).',
+  async (body) => {
+    const startButton = /** @type {HTMLButtonElement} */ (el('button', { type: 'button', class: 'save' }, ['Start the testbed']));
+    body.append(el('p', {}, [startButton]));
+    startButton.addEventListener('click', () => {
+      startButton.remove();
+      const numbers = el('code', { style: 'word-break: break-all' }, [JSON.stringify(CAT_PETTING)]);
+      /** @param {string} name @param {keyof typeof CAT_PETTING} key @param {number} min @param {number} max @param {number} step */
+      const slider = (name, key, min, max, step) => {
+        const input = /** @type {HTMLInputElement} */ (el('input', { type: 'range', min: String(min), max: String(max), step: String(step), value: String(CAT_PETTING[key]) }));
+        const shown = el('span', { class: 'size' }, [String(CAT_PETTING[key])]);
+        input.addEventListener('input', () => {
+          /** @type {any} */ (CAT_PETTING)[key] = Number(input.value);
+          shown.textContent = input.value;
+          numbers.textContent = JSON.stringify(CAT_PETTING);
+        });
+        return el('label', { class: 'control' }, [el('span', { class: 'name' }, [name]), input, shown]);
+      };
+      // The prototype's Knobs panel's sliders, the same ranges.
+      const controls = el('div', { class: 'controls' }, [
+        slider('Seconds to fill', 'fill', 3, 60, 1),
+        slider('Grace after a good move', 'grace', 0, 1, 0.05),
+        slider('Fat fingers', 'margin', 0, 16, 1),
+        slider('Reach either side of a stroke', 'reach', 0.5, 3, 0.1),
+        slider('Slowest stroke', 'strokeMin', 0, 60, 1),
+        slider('Fastest stroke', 'strokeMax', 40, 600, 5),
+        slider('Along the fur', 'strokeAlign', 0, 1, 0.05),
+        slider('Stroke length', 'strokeLen', 0, 40, 1),
+        slider('Scritch size', 'scritchAmp', 1, 10, 1),
+        slider('Scritch turns', 'scritchTurns', 1, 8, 1),
+        slider('Scritch window', 'scritchWindow', 0.3, 3, 0.1),
+        slider('Circle turn', 'circleTurn', 1, 12, 0.5),
+        slider('Circle window', 'circleWindow', 0.3, 3, 0.1),
+        slider('Purrs', 'purrChance', 0, 3, 0.1),
+        slider('Between lines', 'chatterGap', 0.5, 5, 0.1),
+        slider('Meh after', 'mehAfter', 0.5, 5, 0.1),
+        slider('Mehs', 'mehChance', 0, 2, 0.05),
+        slider('Z z z after', 'zzzAfter', 1, 15, 0.5),
+        slider('Z z z every', 'zzzEvery', 1, 10, 0.5),
+        slider('Pleased for', 'pleased', 0.2, 3, 0.1),
+        slider('A breath', 'breath', 1, 6, 0.1),
+      ]);
+      const canvas = /** @type {HTMLCanvasElement} */ (el('canvas', { width: String(SIZE), height: String(SIZE), style: 'image-rendering: pixelated; touch-action: none; user-select: none; cursor: none' }));
+      const scale = Math.max(1, Math.floor(Math.min(640, document.documentElement.clientWidth - 32) / SIZE));
+      canvas.style.width = canvas.style.height = `${SIZE * scale}px`;
+      const ctx = /** @type {CanvasRenderingContext2D} */ (canvas.getContext('2d'));
+      ctx.imageSmoothingEnabled = false;
+      const px = canvasPx(ctx);
+      const status = el('span');
+      const button = (/** @type {string} */ label) => /** @type {HTMLButtonElement} */ (el('button', { type: 'button', class: 'save' }, [label]));
+      const again = button('New visit');
+      const leave = button('Leave');
+      const light = button('Day');
+      const spots = button('Show spots');
+      body.append(controls, el('div', { class: 'row' }, [el('figure', {}, [canvas, el('figcaption', {}, [status, ' ', leave, ' ', again, ' ', light, ' ', spots])])]), el('p', { class: 'note' }, ['The numbers: ', numbers]));
+      let visits = 0;
+      /** @type {'day' | 'night'} */
+      let lighting = 'night';
+      let showSpots = false;
+      let catSeed = deriveSeed(seed, 'cat-petting-0');
+      let run = catStart(catSeed, lighting);
+      const sceneryRand = createRng(deriveSeed(seed, 'scenery'));
+      let last = 0;
+      const toPlay = (/** @type {PointerEvent} */ e) => {
+        const r = canvas.getBoundingClientRect();
+        return { x: ((e.clientX - r.left) / r.width) * SIZE, y: ((e.clientY - r.top) / r.height) * SIZE };
+      };
+      again.addEventListener('click', () => {
+        catSeed = deriveSeed(seed, `cat-petting-${++visits}`);
+        run = catStart(catSeed, lighting);
+      });
+      leave.addEventListener('click', () => (run = catLeave(run)));
+      light.addEventListener('click', () => {
+        lighting = lighting === 'day' ? 'night' : 'day';
+        light.textContent = lighting === 'day' ? 'Night' : 'Day';
+        run = { ...run, lighting };
+      });
+      spots.addEventListener('click', () => {
+        showSpots = !showSpots;
+        spots.textContent = showSpots ? 'Hide spots' : 'Show spots';
+      });
+      canvas.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        canvas.setPointerCapture(e.pointerId);
+        run = catPress(run, toPlay(e));
+      });
+      canvas.addEventListener('pointermove', (e) => (run = catMove(run, toPlay(e), e.buttons > 0 || e.pointerType === 'touch')));
+      for (const type of ['pointerup', 'pointercancel']) canvas.addEventListener(type, () => (run = catRelease(run)));
+      canvas.addEventListener('pointerleave', (e) => {
+        if (e.pointerType === 'mouse') run = { ...catRelease(run), hand: { ...run.hand, seen: false, down: false } };
+      });
+      window.addEventListener('keydown', (e) => {
+        if (e.code !== 'Space' || !canvas.isConnected || !canvas.matches(':hover')) return;
+        e.preventDefault();
+        run = catTap(run);
+      });
+      /** @param {number} now */
+      const tick = (now) => {
+        if (!canvas.isConnected) return;
+        let left = last ? Math.min(0.1, (now - last) / 1000) : 0;
+        last = now;
+        while (left > 0 && !run.over) {
+          run = catStep(run, Math.min(left, 1 / 120));
+          left -= 1 / 120;
+        }
+        ctx.clearRect(0, 0, SIZE, SIZE);
+        drawHearth(ctx, px, lighting, now / 1000);
+        drawCatRun(px, () => sceneryRand.next(), run, { spots: showSpots });
+        const pose = CAT_POSES[run.pose].id;
+        const state = run.over ? `${run.over === 'won' ? 'Left warm and calm' : 'Left before the meter filled'}` : run.started ? `Meter ${run.meter.toFixed(1)} of ${CAT_PETTING.fill} s${run.buffed ? ', the buff given' : ''}` : 'Waiting for a touch';
+        status.textContent = `Pose: ${pose}. ${state}. Seed ${catSeed}.`;
         requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);

@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/chatter.schema.json",
+  "id": "old-cat",
+  "placeholder": true,
+  "lines": [
+    { "id": "meow", "text": "Mrrow?", "needs": ["count cat-trust 6..9", "no-timer cat-fed"] },
+    { "id": "purr", "text": "Prrrr…", "needs": ["count cat-trust 10+", "no-flag cat-at-inn"] },
+    { "id": "asleep", "text": "Z z z", "needs": ["flag cat-at-inn"] }
+  ]
+}

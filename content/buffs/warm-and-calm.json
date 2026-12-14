@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/buff.schema.json",
+  "id": "warm-and-calm",
+  "placeholder": ["text"],
+  "name": "Warm and Calm",
+  "text": "The old cat's purr is still in your hands: a little more time to strike.",
+  "effects": [
+    { "value": "reactionOk", "add": 150 }
+  ],
+  "duration": { "sunrise": true }
+}

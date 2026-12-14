@@ -13,7 +13,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 
 **Files:** `content/rules/new-game.json`, `schemas/common.schema.json`, `schemas/game-values.schema.json`, `schemas/new-game.schema.json`, `src/dice.js`, `src/engine/schedule.js`, `src/engine/state.js`, `src/engine/values.js`, `src/rng.js`, `src/save.js`, `src/settings.js`.
 
-**Tests:** `test/abilities.test.js`, `test/audio.test.js`, `test/buffbar.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/clouds.test.js`, `test/content.test.js`, `test/demo.test.js`, `test/dice.test.js`, `test/effects.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/fish-race.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/inn.test.js`, `test/league.test.js`, `test/main-quest.test.js`, `test/minigame-skill.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/omens.test.js`, `test/people.test.js`, `test/perks.test.js`, `test/rng.test.js`, `test/sky.test.js`, `test/swamp-ways.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
+**Tests:** `test/abilities.test.js`, `test/audio.test.js`, `test/buffbar.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/clouds.test.js`, `test/content.test.js`, `test/demo.test.js`, `test/dice.test.js`, `test/effects.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/fish-race.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/inn.test.js`, `test/league.test.js`, `test/main-quest.test.js`, `test/minigame-skill.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/old-cat.test.js`, `test/omens.test.js`, `test/people.test.js`, `test/perks.test.js`, `test/rng.test.js`, `test/sky.test.js`, `test/swamp-ways.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
 
 **Requirements** (`docs/spec.md`): R1, R2.2, R2.3, R2.4, R3.1, R3.3, R3.4, R3.5, R3.6, R4.2, R5.1, R5.2, R5.3, R6.1, R6.6, R8.5, R8.6, R9.1, R10, R10.8, R11.1, R11.8, R12, R13.1, R14, R15.5, R17.3, R17.5, R17.6, R18.2, R19.1, R19.2, R19.4, R19.5, R20.3.
 
@@ -125,6 +125,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - D242 Who is in the inn, first as a dice mock _(refined by D248)_
 - D243 What changes about a person is remembered _(refined by D248)_
 - D248 Who is in the inn, in the game: rolled at sunrise, kept in the save, listed from the inn's slate
+- D250 A name the player types: `name: <word>`, read as `{<word>}`
 
 ## The cast, the bite and the catch
 
@@ -132,7 +133,7 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 
 **Files:** `content/fish/`, `content/features/`, `content/tables/`, `content/rules/depth.json`, `content/rules/fight-styles.json`, `content/rules/fish-preferences.json`, `content/rules/size-bands.json`, `content/rules/weight.json`, `schemas/depth.schema.json`, `schemas/feature.schema.json`, `schemas/fight-styles.schema.json`, `schemas/fish-preferences.schema.json`, `schemas/fish.schema.json`, `schemas/size-bands.schema.json`, `schemas/table.schema.json`, `schemas/weight.schema.json`, `src/engine/cast.js`, `src/engine/features.js`, `src/engine/fish.js`, `src/engine/game.js`, `src/engine/tables.js`.
 
-**Tests:** `test/abilities.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/demo.test.js`, `test/docs.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/omens.test.js`, `test/perks.test.js`, `test/town.test.js`.
+**Tests:** `test/abilities.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/demo.test.js`, `test/docs.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/old-cat.test.js`, `test/omens.test.js`, `test/perks.test.js`, `test/town.test.js`.
 
 **Requirements** (`docs/spec.md`): R1.5, R2, R2.3, R2.4, R3, R3.1, R3.2, R3.3, R3.4, R3.5, R3.6, R4.1, R4.2, R4.5, R5.1, R5.2, R8.10, R10.8, R11.4, R11.8, R12, R12.7, R14, R14.3, R15.2, R17.1, R19.1, R19.2, R19.3, R19.4, R19.5, R20.3, R21.1.
 
@@ -354,7 +355,7 @@ The clock and the seasons, the weather hexflower, the wind, the water temperatur
 
 **Files:** `content/weather/`, `content/rules/cold.json`, `content/rules/moon.json`, `content/rules/omens.json`, `content/rules/weather-scales.json`, `content/rules/wind.json`, `schemas/cold.schema.json`, `schemas/moon.schema.json`, `schemas/omens.schema.json`, `schemas/season.schema.json`, `schemas/weather-scales.schema.json`, `schemas/wind.schema.json`, `src/engine/conditions.js`, `src/engine/hexmap.js`, `src/engine/moon.js`, `src/engine/omens.js`, `src/engine/passage.js`, `src/engine/sky.js`, `src/engine/time.js`, `src/engine/weather.js`, `src/engine/wind.js`.
 
-**Tests:** `test/events.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/inn.test.js`, `test/moon.test.js`, `test/omens.test.js`, `test/sky.test.js`, `test/swamp-ways.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
+**Tests:** `test/events.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/inn.test.js`, `test/moon.test.js`, `test/old-cat.test.js`, `test/omens.test.js`, `test/sky.test.js`, `test/swamp-ways.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
 
 **Requirements** (`docs/spec.md`): R11.3, R11.4, R12.3, R16.4, R17.1, R17.2, R17.6, R19.2, R19.3, R19.5.
 
@@ -408,6 +409,7 @@ The clock and the seasons, the weather hexflower, the wind, the water temperatur
 - D211 The green sun and the blood moon come into the game
 - D241 Anything that happens once a day happens at sunrise
 - D248 Who is in the inn, in the game: rolled at sunrise, kept in the save, listed from the inn's slate
+- D249 A timer to the next sunrise: `timer: <name> till sunrise`
 
 ## The sky, the light and the waves on screen
 
@@ -569,6 +571,7 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 - D245 Still water has a winter of its own
 - D246 The reeds follow the year
 - D248 Who is in the inn, in the game: rolled at sunrise, kept in the save, listed from the inn's slate
+- D252 The old cat's petting, ported: `play: cat-petting`
 
 ## The character, perks and items
 
@@ -655,6 +658,8 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 - D224 How 16.11 was built: Look Underwater's Skill on the roll, Recall or Look Underwater at level 3, Rift Fishing for certain at level 4
 - D228 A demo with fewer spots, and a dwarf at the inn who shows the way to the river mouth _(refined by D229, D231, D247)_
 - D229 The main questline begins with the innkeeper's watershield, which shows the still water _(refined by D231)_
+- D241 Anything that happens once a day happens at sunrise
+- D252 The old cat's petting, ported: `play: cat-petting`
 
 ## Places, events and the town
 
@@ -662,7 +667,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 
 **Files:** `content/chatter/`, `content/events/`, `content/locations/`, `content/rules/demo.json`, `docs/quests.md`, `schemas/chatter.schema.json`, `schemas/demo.schema.json`, `schemas/location.schema.json`, `src/engine/chatter.js`, `src/engine/events.js`, `src/engine/hotspots.js`, `src/ui/event-words.js`, `src/ui/map.js`, `tools/event-text.mjs`, `tools/map.py`, `tools/quests.mjs`.
 
-**Tests:** `test/chatter.test.js`, `test/demo.test.js`, `test/docs.test.js`, `test/events.test.js`, `test/fish-race.test.js`, `test/game.test.js`, `test/inn.test.js`, `test/league.test.js`, `test/main-quest.test.js`, `test/minigames.test.js`, `test/swamp-ways.test.js`, `test/town.test.js`.
+**Tests:** `test/chatter.test.js`, `test/demo.test.js`, `test/docs.test.js`, `test/events.test.js`, `test/fish-race.test.js`, `test/game.test.js`, `test/inn.test.js`, `test/league.test.js`, `test/main-quest.test.js`, `test/minigames.test.js`, `test/old-cat.test.js`, `test/swamp-ways.test.js`, `test/town.test.js`.
 
 **Requirements** (`docs/spec.md`): R2.8, R3.1, R3.4, R4.2, R4.5, R6.7, R8.10, R10, R10.2, R10.7, R10.8, R11.1, R11.2, R11.8, R12, R14, R15.2, R16.4, R17.1, R17.2, R17.3, R17.4, R17.6, R18.2, R18.4, R19.1.
 
@@ -778,14 +783,18 @@ Locations and spots, the map, events and their words, the town and its people, t
 - D244 A day or a time is named as the time and weather panel names it
 - D247 The dwarf gourmet's supper, and his walk up the dwarves' path
 - D248 Who is in the inn, in the game: rolled at sunrise, kept in the save, listed from the inn's slate
+- D249 A timer to the next sunrise: `timer: <name> till sunrise`
+- D250 A name the player types: `name: <word>`, read as `{<word>}`
+- D251 The old cat's trust arc in town, as content
+- D252 The old cat's petting, ported: `play: cat-petting`
 
 ## Minigames
 
 Small games an event switches to (`play:`, 14.1): what each rolls when it starts, its physics, and its view.
 
-**Files:** `tools/minigame-skill/`, `src/engine/fish-bombs.js`, `src/engine/fish-race.js`, `src/engine/fish-swim.js`, `src/engine/minigames.js`, `src/scene/fish-bombs.js`, `src/scene/fish-race.js`, `src/scene/fish-swim.js`, `src/scene/minigames.js`, `src/scene/race-sprites.js`, `src/ui/minigame-page.js`, `tools/minigame-skill.mjs`.
+**Files:** `tools/minigame-skill/`, `src/engine/cat-petting.js`, `src/engine/fish-bombs.js`, `src/engine/fish-race.js`, `src/engine/fish-swim.js`, `src/engine/minigames.js`, `src/scene/cat-petting-art.js`, `src/scene/cat-petting.js`, `src/scene/fish-bombs.js`, `src/scene/fish-race.js`, `src/scene/fish-swim.js`, `src/scene/minigames.js`, `src/scene/race-sprites.js`, `src/ui/minigame-page.js`, `tools/minigame-skill.mjs`.
 
-**Tests:** `test/fish-race.test.js`, `test/league.test.js`, `test/minigame-skill.test.js`, `test/minigames.test.js`.
+**Tests:** `test/fish-race.test.js`, `test/league.test.js`, `test/minigame-skill.test.js`, `test/minigames.test.js`, `test/old-cat.test.js`.
 
 **Requirements** (`docs/spec.md`): R7.3.
 
@@ -802,11 +811,14 @@ Small games an event switches to (`play:`, 14.1): what each rolls when it starts
 
 **Traps** (each file's `Trap:` lines; the file has the detail):
 
+- `src/engine/cat-petting.js`: Nothing that decides a win may draw from Math.random or the scenery stream: the run draws from its seed,
+- `src/engine/cat-petting.js`: `PURRS` and `MEHS` are how many lines the chatter has (`minigame.cat-petting.purr-1`…, src/strings.js): a
 - `src/engine/fish-bombs.js`: Nothing that decides a win may draw from Math.random or the scenery stream: the run draws
 - `src/engine/fish-race.js`: The course draws only from the seed's own `course` and `wind` streams (deriveSeed), never
 - `src/engine/fish-race.js`: Nothing here reads a clock (D7): `raceStep` takes the time gone by, played in fixed ticks
 - `src/engine/minigames.js`: This file imports no game's rules: tools/event-text.mjs imports it for MINIGAMES, and
 - `src/engine/minigames.js`: Nothing that decides a win may draw from Math.random or the scenery stream: the gaps and
+- `src/scene/cat-petting.js`: Positions are rounded (R7.3, D10); the canvas is never smoothed. Flames, steam, glow and sparkles are looks
 - `src/scene/fish-bombs.js`: Positions are rounded every frame (R7.3, D10); the shake is whole pixels.
 - `src/scene/fish-race.js`: Everything random here is looks only, from the course's own `scenery` stream: the rules never read
 - `src/scene/fish-race.js`: The porthole and the hold button stand in the bottom left and bottom middle of the visible scene: a
@@ -818,11 +830,24 @@ Small games an event switches to (`play:`, 14.1): what each rolls when it starts
 
 **Decisions:**
 
+- D2 Stack as in SuperRollies: no framework, no build step to run
+- D3 JavaScript with `// @ts-check` and JSDoc types
 - D4 Seeded randomness, one stream per consumer
 - D5 The dice stay named functions:
+- D6 Tests:
 - D7 The engine is pure
+- D8 PixiJS v8 for the scene; plain DOM for the UI _(settled by D179)_
 - D10 Phone and desktop are both first-class _(refined by D93 and D98)_
 - D53 The save holds the position of every random stream
+- D56 The effect vocabulary comes in Phase 2, and content covers more kinds
+- D58 Spots stay, chosen on a map
+- D59 A full bucket makes the player release a fish _(refined by D60 and D139)_
+- D61 A fish that gets away has a small chance to take the bait
+- D62 Surface features are never hidden
+- D64 Every cast ends in a splash, and missing it costs time, not a recast
+- D66 Time: a cast is 30 game minutes, a day 48 casts, a season 28 days
+- D67 The screen layout follows WoW's _(refined by D71 and D79)_
+- D73 Rarity by size band, corrected
 - D91 GitHub Pages, now
 - D93 A wider scene on a phone
 - D99 Dice rolled over the scene _(refined by D202)_
@@ -840,6 +865,7 @@ Small games an event switches to (`play:`, 14.1): what each rolls when it starts
 - D235 The stack stays; three tidy-ups instead
 - D236 One shape for every minigame, and the page in parts
 - D237 The racing league: a released roach, four spots in order, then the Crimson Dorado up the river
+- D252 The old cat's petting, ported: `play: cat-petting`
 
 ## People: faces and names
 
@@ -897,7 +923,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 
 **Files:** `src/ui/`, `index.html`, `src/audio.js`, `src/dev.js`, `src/main.js`, `src/strings.js`, `styles.css`, `tools/obsidian.py`, `tools/planks.py`.
 
-**Tests:** `test/audio.test.js`, `test/buffbar.test.js`, `test/content.test.js`, `test/demo.test.js`, `test/effects.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/gear.test.js`, `test/hud.test.js`, `test/people.test.js`, `test/swamp-ways.test.js`, `test/weather.test.js`.
+**Tests:** `test/audio.test.js`, `test/buffbar.test.js`, `test/content.test.js`, `test/demo.test.js`, `test/effects.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/gear.test.js`, `test/hud.test.js`, `test/old-cat.test.js`, `test/people.test.js`, `test/swamp-ways.test.js`, `test/weather.test.js`.
 
 **Requirements** (`docs/spec.md`): R2.1, R2.6, R4.2, R4.3, R4.4, R4.5, R5, R5.2, R5.3, R6.6, R6.7, R7.3, R7.6, R8.1, R8.6, R8.7, R9.5, R10, R10.8, R12.3, R12.4, R13.4, R15.5, R16.2, R16.3, R16.4, R16.5, R17, R17.1, R17.5, R18.2, R18.7, R18.8, R19.2, R19.3, R19.4, R19.5, R20.2, R20.3, R20.4, R21.1.
 
@@ -1073,6 +1099,9 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D241 Anything that happens once a day happens at sunrise
 - D244 A day or a time is named as the time and weather panel names it
 - D248 Who is in the inn, in the game: rolled at sunrise, kept in the save, listed from the inn's slate
+- D250 A name the player types: `name: <word>`, read as `{<word>}`
+- D251 The old cat's trust arc in town, as content
+- D252 The old cat's petting, ported: `play: cat-petting`
 
 ## Tools, checks and publishing
 
@@ -1193,3 +1222,4 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D244 A day or a time is named as the time and weather panel names it
 - D247 The dwarf gourmet's supper, and his walk up the dwarves' path
 - D248 Who is in the inn, in the game: rolled at sunrise, kept in the save, listed from the inn's slate
+- D250 A name the player types: `name: <word>`, read as `{<word>}`

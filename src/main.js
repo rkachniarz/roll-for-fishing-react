@@ -49,7 +49,7 @@ import { openTitle } from './ui/title.js';
 import { showError } from './ui/errors.js';
 import { flyIcon } from './ui/flight.js';
 import { floatText } from './ui/floater.js';
-import { kickMinigame, releaseMinigame, updateMinigame } from './ui/minigame-page.js';
+import { kickMinigame, leaveMinigame, moveMinigame, releaseMinigame, updateMinigame } from './ui/minigame-page.js';
 
 /** @typedef {import('./engine/state.js').GameState} GameState */
 /** @typedef {import('./engine/game.js').GameCast} GameCast */
@@ -265,8 +265,19 @@ canvas.addEventListener('pointerdown', (e) => {
   e.preventDefault();
   // A minigame takes every tap (14.1); no pane is open to close during one (D210).
   if (!state?.minigame && closedByTap()) return;
+  // A drag stays the minigame's when it leaves the scene (cat-petting, D252).
+  if (state?.minigame) canvas.setPointerCapture?.(e.pointerId);
   act(e.timeStamp, scene.toScene(e.clientX, e.clientY));
 });
+
+// The pointer's moves, for a minigame that is dragged (cat-petting, D252): a mouse hovering shows the hand too.
+canvas.addEventListener('pointermove', (e) => {
+  if (state?.minigame) moveMinigame(scene.toScene(e.clientX, e.clientY), e.buttons > 0 || e.pointerType === 'touch');
+});
+canvas.addEventListener('pointerleave', (e) => {
+  if (state?.minigame && e.pointerType === 'mouse') moveMinigame(null, false);
+});
+$('minigameLeave').addEventListener('click', () => leaveMinigame());
 
 // fish-race is held (14.4, D234): letting go of the press, the tap or Space, slows the fish.
 for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) canvas.addEventListener(type, releaseMinigame);
@@ -278,6 +289,8 @@ window.addEventListener('blur', releaseMinigame);
 window.addEventListener('keydown', (e) => {
   if (document.querySelector('dialog[open]')) return;
   if (e.key === 'Escape') {
+    // Escape leaves a minigame that has a Leave button (cat-petting, D252).
+    if (state?.minigame && leaveMinigame()) return;
     closePane();
     return;
   }

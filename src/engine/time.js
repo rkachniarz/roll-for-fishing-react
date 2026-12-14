@@ -150,6 +150,22 @@ export function minutesToMorning(minutes, time = TIME) {
 }
 
 /**
+ * The next sunrise after `minutes`, as a game minute (D241: anything that happens once a day happens at sunrise):
+ * the first whole minute the clock calls past the sun's rise, as the inn's day (`dayParts`, inn.js) starts. At a
+ * sunrise exactly, the one after it. A timer `till sunrise` runs out then (events.js, D249).
+ * @param {number} minutes
+ * @param {typeof TIME} [time]
+ */
+export function nextSunrise(minutes, time = TIME) {
+  const dayIndex = Math.floor(minutes / DAY);
+  for (const d of [dayIndex, dayIndex + 1]) {
+    const rise = d * DAY + Math.ceil(clock(d * DAY, time).sun.rise * 60);
+    if (rise > minutes) return rise;
+  }
+  return (dayIndex + 2) * DAY + Math.ceil(clock((dayIndex + 2) * DAY, time).sun.rise * 60);
+}
+
+/**
  * The season outside, in the northern hemisphere, by the month (0 for
  * January): spring is March to May, as the game's year (D85).
  * @param {number} month

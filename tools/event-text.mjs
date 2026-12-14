@@ -119,7 +119,7 @@ export const EFFECTS = {
   set: 'set: <flag name>',
   clear: 'clear: <flag name>   (a counter or a timer too)',
   roll: 'roll: <die> [+ luck] [+ n] <target>+ else <slide id>: the choice goes to its arrow if the total reaches the target, else to that slide (8.17, D192)',
-  timer: 'timer: <name> <n | die [+ n]> casts | days [while here]: runs out after that many casts or game days; "while here" ends it when the player leaves the spot (8.17); or timer: <name> next half-year: runs out on a day of the next half of the year, drawn at random (8.20)',
+  timer: 'timer: <name> <n | die [+ n]> casts | days [while here]: runs out after that many casts or game days; "while here" ends it when the player leaves the spot (8.17); or timer: <name> next half-year: runs out on a day of the next half of the year, drawn at random (8.20); or timer: <name> till sunrise: runs out at the next sunrise, once a day (D249)',
   add: 'add: <counter name> <n>: the counter goes up by n, or down with -n (7.7)',
   go: 'go: <location id> [spot id]: the player is moved there (7.6)',
   lock: "lock: the player can't leave the location they are at (R10.8, 7.6)",
@@ -136,6 +136,7 @@ export const EFFECTS = {
   pool: 'pool: <fish id> [biggest] [event <event id>]: a fish of the species joins the pool here, met, as one let go; "biggest" at the most the species grows; with an event (trigger: catch), catching it starts that event (14.2)',
   release: 'release: fish: the fish a "trigger: catch" event is about goes from the bucket, back to the water for good (14.2)',
   play: 'play: <minigame> [fish id] [race words] else <slide id>: the event switches to the minigame; a win goes to the arrow, a loss to that slide (14.1). fish-race (D234) also takes: loop | run, easy | medium | hard | very-hard, <n> laps, extra-long, ghost, rival <fish id>, speed <0-6> (the fish raced as, this fast for this race: the league roach getting faster, 14.5), upstream, seed <n> (always the same course, 14.5), and again (the last course again)',
+  name: 'name: <word>: the player types a name for it as they take the choice, kept in the save; the text word {<word>} reads it from then on (D250)',
   catch: "catch: <fish id> else <slide id>: a catch roll at once, d20 + Fishing Skill against the fish's d20 + difficulty; caught, it goes in the bucket and the choice to its arrow, else to that slide (14.1)",
 };
 
@@ -176,8 +177,8 @@ const INT = /^-?\d+$/;
  *   | { kind: 'buff', id: string } | { kind: 'wait', hours: number | 'morning' } | { kind: 'sleep' }
  *   | { kind: 'shop', id: string } | { kind: 'table', table: string }
  *   | { kind: 'roll', die: string, luck: boolean, add: number, target: number, else: string }
- *   | { kind: 'timer', name: string, die: string | null, add: number, unit: 'casts' | 'days' | 'half-year', here: boolean }
- *   | { kind: 'pick', name: string, of: number }
+ *   | { kind: 'timer', name: string, die: string | null, add: number, unit: 'casts' | 'days' | 'half-year' | 'sunrise', here: boolean }
+ *   | { kind: 'pick', name: string, of: number } | { kind: 'name', id: string }
  *   | { kind: 'pool', species: string, biggest: boolean, event: string | null } | { kind: 'release' }
  *   | { kind: 'play', game: string, species: string | null, setup: Record<string, any> | null, again: boolean, seed?: number, else: string } | { kind: 'catch', species: string, else: string }} Effect
  * @typedef {string | { needs: Need[], text: string, otherwise?: string }} Part  Plain text, or text
@@ -406,6 +407,13 @@ function parseEffect(verb, words) {
     return { kind: verb, id: args[0] };
   }
   if (verb === 'sleep') return words.trim() ? '"sleep" takes nothing after it' : { kind: 'sleep' };
+  if (verb === 'name') {
+    // name: cat (D250): the player types a name for it, kept in the save, read in text as {cat}.
+    // One word with no dashes: a text word is \w+ (strings.js, t).
+    if (args.length !== 1 || !/^[a-z][a-z0-9]*$/.test(args[0])) return '"name" takes what is named, one word with no dashes: name: cat';
+    if (args[0] in PLACEHOLDERS) return `"name: ${args[0]}" would hide the text word {${args[0]}}: pick another`;
+    return { kind: 'name', id: args[0] };
+  }
   if (verb === 'wait') {
     if (args.length === 1 && args[0] === 'morning') return { kind: 'wait', hours: 'morning' };
     if (args.length === 2 && INT.test(args[0]) && Number(args[0]) > 0 && /^hours?$/.test(args[1])) return { kind: 'wait', hours: Number(args[0]) };
@@ -470,13 +478,16 @@ function parseEffect(verb, words) {
     // timer: guild-call next half-year: a day of the next half of the year, at random (8.20)
     const half = /^(\S+)\s+next\s+half-year$/.exec(words.trim());
     if (half && ID.test(half[1])) return { kind: 'timer', name: half[1], die: null, add: 0, unit: 'half-year', here: false };
+    // timer: cat-fed till sunrise: runs out at the next sunrise, the day's start (D241, D249): once a day.
+    const dawn = /^(\S+)\s+till\s+sunrise$/.exec(words.trim());
+    if (dawn && ID.test(dawn[1])) return { kind: 'timer', name: dawn[1], die: null, add: 0, unit: 'sunrise', here: false };
     const m = /^(\S+)\s+(\d+|\S+?(?:\s*[+-]\s*\d+)*)\s+(casts?|days?)(\s+while\s+here)?$/.exec(words.trim());
     const fixed = Boolean(m && INT.test(m[2]));
     const dm = m && !fixed ? /^(\S+?)((?:\s*[+-]\s*\d+)*)$/.exec(m[2]) : null;
     const mods = dm ? parseMods(dm[2]) : null;
     const length = fixed ? Number(m?.[2]) : null;
     if (!m || !ID.test(m[1]) || (fixed ? Number(length) < 1 : !dm || !DIE_WORDS.includes(dm[1]) || !mods)) {
-      return `"timer" takes a name, a length (a number, or a die: ${DIE_WORDS.join(', ')}, with + n if you like), casts or days, and "while here" if you like: timer: guard d6+3 casts while here; or "next half-year": timer: guild-call next half-year`;
+      return `"timer" takes a name, a length (a number, or a die: ${DIE_WORDS.join(', ')}, with + n if you like), casts or days, and "while here" if you like: timer: guard d6+3 casts while here; or "next half-year": timer: guild-call next half-year; or "till sunrise": timer: cat-fed till sunrise`;
     }
     return {
       kind: 'timer',
@@ -743,6 +754,7 @@ export function parseEvent(text) {
         const effect = parseEffect(m[1], m[2]);
         if (typeof effect === 'string') fail(i, effect);
         else if (FORKS.includes(effect.kind) && choice.effects.some((e) => FORKS.includes(e.kind))) fail(i, `one of ${FORKS.map((w) => `"${w}"`).join(', ')} per choice`);
+        else if (effect.kind === 'name' && choice.effects.some((e) => e.kind === 'name')) fail(i, 'one "name" per choice: the player types one name');
         else {
           choice.effects.push(effect);
           // A miss or a loss goes to its own slide (D192, 14.1).

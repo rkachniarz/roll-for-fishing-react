@@ -12,6 +12,7 @@
 //   fish-swim    src/engine/fish-swim.js   src/scene/fish-swim.js   (14.1, D206)
 //   fish-bombs   src/engine/fish-bombs.js  src/scene/fish-bombs.js  (14.3, D209)
 //   fish-race    src/engine/fish-race.js   src/scene/fish-race.js   (14.4, D234)
+//   cat-petting  src/engine/cat-petting.js src/scene/cat-petting.js (8.9, D252)
 //
 // The rules (`MinigameRules`) start, tap, release and step a run, say how it stands, and set it up from
 // the game; the drawing (`MinigameDrawing`, src/scene/minigames.js) draws a run and says its moments in
@@ -32,7 +33,7 @@ import { FISH_SWIM } from './fish-swim.js';
 /** @typedef {import('./state.js').GameState} GameState */
 
 /** The games there are, by the name a `play:` gives. */
-export const MINIGAMES = ['fish-swim', 'fish-bombs', 'fish-race'];
+export const MINIGAMES = ['fish-swim', 'fish-bombs', 'fish-race', 'cat-petting'];
 
 /**
  * @typedef {{ game: string, species: string | null, gaps: number[], seed?: number, setup?: Record<string, any> | null,
@@ -61,6 +62,10 @@ export const MINIGAMES = ['fish-swim', 'fish-bombs', 'fish-race'];
  *   than the page's step at once.
  * @property {(run: any) => PlayStatus} status  How it stands: the hint shows while it waits, the page ends the
  *   event once it's won or lost, and tools/verify.mjs reads it.
+ * @property {(run: any, point: { x: number, y: number } | null, down: boolean) => any} [move]  The pointer moved over
+ *   the scene (cat-petting's drag, D252): down while pressed; null, it left the scene. Only a game that is dragged.
+ * @property {(run: any) => any} [leave]  The Leave button or Escape (cat-petting, D252): a game that never ends by
+ *   itself ends here. With it, the page shows the button.
  * @property {(state: GameState, game: Minigame, options: { guided: boolean }) => Record<string, any>} [setup]
  *   What the game sets for a run beyond its roll: the event's words, the spot, the weather, the player's
  *   options. Read once, when the run starts.
@@ -75,7 +80,8 @@ export const MINIGAMES = ['fish-swim', 'fish-bombs', 'fish-race'];
 export function rollMinigame(game, dice) {
   // fish-bombs (14.3): one seed, everything else drawn from it as the run goes.
   // fish-race (14.4) the same: the course is built from the seed.
-  if (game === 'fish-bombs' || game === 'fish-race') return { gaps: [], seed: dice.getRandomNumber(1, 0xffffffff) };
+  // cat-petting (8.9) the same: the pose and the chatter are drawn from the seed.
+  if (game === 'fish-bombs' || game === 'fish-race' || game === 'cat-petting') return { gaps: [], seed: dice.getRandomNumber(1, 0xffffffff) };
   if (game !== 'fish-swim') return { gaps: [] };
   const s = FISH_SWIM;
   // The middle of each gap, with room above and below it.

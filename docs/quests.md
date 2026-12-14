@@ -364,6 +364,61 @@ flowchart LR
   n_main_herb_asked --> u_the_inn
   n_town_open["town-open (kept)"]
   u_nightfall --> n_town_open
+  n_cat_at_inn["cat-at-inn"]
+  u_old_cat_trusts(["old-cat-trusts"])
+  u_old_cat_trusts --> n_cat_at_inn
+  u_old_cat_hearth(["old-cat-hearth"])
+  n_cat_at_inn --> u_old_cat_hearth
+  n_cat_at_inn --> u_old_cat_trusts
+  u_old_cat(["old-cat"])
+  n_cat_at_inn --> u_old_cat
+  n_cat_at_inn --> u_chatter_innkeeper
+  u_chatter_old_cat[/"chatter old-cat"/]
+  n_cat_at_inn --> u_chatter_old_cat
+  u_hotspot_town_cat_stranger[/"hotspot town/cat-stranger"/]
+  n_cat_at_inn --> u_hotspot_town_cat_stranger
+  u_hotspot_town_cat_wary[/"hotspot town/cat-wary"/]
+  n_cat_at_inn --> u_hotspot_town_cat_wary
+  u_hotspot_town_cat_curious[/"hotspot town/cat-curious"/]
+  n_cat_at_inn --> u_hotspot_town_cat_curious
+  u_hotspot_town_cat_friend[/"hotspot town/cat-friend"/]
+  n_cat_at_inn --> u_hotspot_town_cat_friend
+  u_hotspot_town_cat_trusted[/"hotspot town/cat-trusted"/]
+  n_cat_at_inn --> u_hotspot_town_cat_trusted
+  u_hotspot_town_inn_cat_asleep[/"hotspot town/inn/cat-asleep"/]
+  n_cat_at_inn --> u_hotspot_town_inn_cat_asleep
+  n_cat_petted["cat-petted"]
+  u_old_cat_hearth --> n_cat_petted
+  n_cat_petted --> u_old_cat_hearth
+  n_cat_petted --> u_chatter_innkeeper
+  n_cat_met["cat-met"]
+  u_old_cat_meets(["old-cat-meets"])
+  u_old_cat_meets --> n_cat_met
+  n_cat_met --> u_old_cat
+  n_cat_met --> u_hotspot_town_cat_stranger
+  n_cat_met --> u_hotspot_town_cat_wary
+  n_cat_met --> u_hotspot_town_cat_curious
+  n_cat_met --> u_hotspot_town_cat_friend
+  n_cat_met --> u_hotspot_town_cat_trusted
+  n_cat_trust["cat-trust"]
+  u_old_cat_meets --> n_cat_trust
+  u_old_cat --> n_cat_trust
+  n_cat_trust --> u_old_cat_trusts
+  n_cat_trust --> u_old_cat
+  n_cat_trust --> u_chatter_old_cat
+  n_cat_trust --> u_hotspot_town_cat_stranger
+  n_cat_trust --> u_hotspot_town_cat_wary
+  n_cat_trust --> u_hotspot_town_cat_curious
+  n_cat_trust --> u_hotspot_town_cat_friend
+  n_cat_trust --> u_hotspot_town_cat_trusted
+  n_cat_fed["cat-fed"]
+  u_old_cat_meets --> n_cat_fed
+  u_old_cat --> n_cat_fed
+  n_cat_fed --> u_old_cat
+  n_cat_fed --> u_chatter_old_cat
+  n_cat_named["cat-named"]
+  u_old_cat_trusts --> n_cat_named
+  n_cat_named --> u_old_cat_trusts
   n_guard_rep["guard-rep (kept)"]
   u_prisoner_guard --> n_guard_rep
   n_bounty_board["bounty-board (kept)"]
@@ -386,6 +441,12 @@ flowchart LR
 | Name | Kind | Set by | Read by | Cleared by |
 |---|---|---|---|---|
 | `bounty-board` | flag | [prisoner-guard](../content/events/prisoner-guard.md) (set) | *kept* |  |
+| `cat-at-inn` | flag | [old-cat-trusts](../content/events/old-cat-trusts.md) (set) | [old-cat-hearth](../content/events/old-cat-hearth.md) (flag), [old-cat-trusts](../content/events/old-cat-trusts.md) (no-flag), [old-cat](../content/events/old-cat.md) (no-flag), chatter innkeeper (no-flag), chatter innkeeper (flag), chatter old-cat (no-flag), chatter old-cat (flag), hotspot town/cat-stranger (no-flag), hotspot town/cat-wary (no-flag), hotspot town/cat-curious (no-flag), hotspot town/cat-friend (no-flag), hotspot town/cat-trusted (no-flag), hotspot town/inn/cat-asleep (flag) |  |
+| `cat-fed` | timer | [old-cat-meets](../content/events/old-cat-meets.md) (timer), [old-cat](../content/events/old-cat.md) (timer) | [old-cat](../content/events/old-cat.md) (no-timer), [old-cat](../content/events/old-cat.md) (timer), chatter old-cat (no-timer) |  |
+| `cat-met` | flag | [old-cat-meets](../content/events/old-cat-meets.md) (set) | [old-cat](../content/events/old-cat.md) (flag), hotspot town/cat-stranger (flag), hotspot town/cat-wary (flag), hotspot town/cat-curious (flag), hotspot town/cat-friend (flag), hotspot town/cat-trusted (flag) |  |
+| `cat-named` | flag | [old-cat-trusts](../content/events/old-cat-trusts.md) (set) | [old-cat-trusts](../content/events/old-cat-trusts.md) (no-flag), [old-cat-trusts](../content/events/old-cat-trusts.md) (flag) |  |
+| `cat-petted` | timer | [old-cat-hearth](../content/events/old-cat-hearth.md) (timer) | [old-cat-hearth](../content/events/old-cat-hearth.md) (timer), [old-cat-hearth](../content/events/old-cat-hearth.md) (no-timer), chatter innkeeper (timer) |  |
+| `cat-trust` | counter | [old-cat-meets](../content/events/old-cat-meets.md) (add), [old-cat](../content/events/old-cat.md) (add) | [old-cat-trusts](../content/events/old-cat-trusts.md) (count), [old-cat](../content/events/old-cat.md) (count), chatter old-cat (count), hotspot town/cat-stranger (count), hotspot town/cat-wary (count), hotspot town/cat-curious (count), hotspot town/cat-friend (count), hotspot town/cat-trusted (count) |  |
 | `guard` | timer | [escaped-prisoner](../content/events/escaped-prisoner.md) (timer) | [prisoner-guard](../content/events/prisoner-guard.md) (timer-done) | [prisoner-guard](../content/events/prisoner-guard.md) (clear) |
 | `guard-rep` | counter | [prisoner-guard](../content/events/prisoner-guard.md) (add) | *kept* |  |
 | `guild-call` | timer | [guild-offer](../content/events/guild-offer.md) (timer), the engine | [guild-man-back](../content/events/guild-man-back.md) (timer-done), the engine | [guild-man-back](../content/events/guild-man-back.md) (clear) |

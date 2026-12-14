@@ -119,6 +119,7 @@ Slide text, choices and the title can use these; they're filled in when the slid
 | `{weather}` / `{Weather}` | the weather's name: clear and nippy / Clear and nippy |
 | `{race}` / `{Race}` | the player's people, as picked in the creator: dwarf / Dwarf (8.30) |
 | `{stranger}` | the full name of the event's stranger, the person its front matter's `stranger:` names (8.30); `npm run content` refuses it in an event with no `stranger:` |
+| `{cat}` | a name the player typed (D250): any word a choice's `name:` names, in every event; before it is named, the word itself, capitalised (`Cat`) |
 
 The capitalised ones are for the start of a sentence. `npm run content` reports any other `{word}`, so a typo can't
 slip through. More can be added (code work, D42); say which.
@@ -167,7 +168,8 @@ They are checked when the slide opens. If a condition shows nothing, the spaces 
 | `pool: pumpkinseed biggest event swimmer-caught` | a fish of the species joins the pool here, met (it stays its days, as one let go); `biggest` at the most the species grows; with `event`, catching it starts that event, a `trigger: catch` one (14.2) |
 | `release: fish` | in a `trigger: catch` event: the fish caught goes from the bucket back to the water for good, not into the pool (14.2) |
 | `catch: pumpkinseed else got-away` | a catch roll at once: landed, the fish goes in the bucket and the choice to its arrow; else to the slide named (below) |
-| `timer: bird-away d6 days` / `timer: guard d6+3 casts while here` / `timer: guild-call next half-year` | starts a timer, see below; `clear: bird-away` stops it |
+| `timer: bird-away d6 days` / `timer: guard d6+3 casts while here` / `timer: guild-call next half-year` / `timer: cat-fed till sunrise` | starts a timer, see below; `clear: bird-away` stops it |
+| `name: cat` | the player types a name as they take the choice (D250): a field above its button, which stays greyed until something is typed; Enter takes it. Kept in the save, cleaned (spaces tidied, at most 20 characters), and read as `{cat}` in any event from then on. One word, no dashes, not a text word already there (`name`, `race`…); one per choice |
 | `go: river` / `go: river upper-river` | moves the player there, to the first spot if none is named; the log says so. A spot out of the demo (D228) lands them where a new game starts instead |
 | `lock:` / `unlock:` | the player can't leave the location they're at (other spots there are fine) until an event says `unlock:`. The event should say why (R10.8) |
 | `learn: spot river lower-river` / `learn: fish lake wels-catfish` / `learn: item lake iron-key` | the player learns it's there: a spot shows on the map (the log says so), a fish or item in the journal as not yet found. An event that tells of a spot out of the demo, or needs one, can't start while it is off (D228) |
@@ -286,6 +288,14 @@ and a reload mid-game counts as a loss. One `play:`, `roll:` or `catch:` per cho
     play: fish-race roach run easy again else lost
   ```
 
+- **`cat-petting`** (8.9, D252): the old cat asleep on the rug by the inn's fire, a close-up of its own, lit for
+  day or night by the time of day. The player holds and drags to pet it: scritches back and forth on the cheeks,
+  chin and behind the ears, long slow strokes along the back with the fur, circles on the belly where it shows.
+  About 20 s of good petting fills a hidden meter. It never ends by itself: a Leave button, bottom right (or
+  Escape), ends it, a win once the meter has filled, a loss before. One seed is rolled when the choice is taken (the
+  pose and the chatter). Takes no fish id. The once-a-day buff is the event's to give, on the win's slide
+  (`content/events/old-cat-hearth.md`).
+
 Another minigame is code work (`src/engine/minigames.js` and `src/scene/minigames.js`).
 
 ## Catching a fish: `catch:` (D206)
@@ -312,6 +322,7 @@ A timer starts now and runs out after a number of casts or game days, fixed or r
 | `timer: junk-away 4d10+10 days` | after four d10s and 10 more game days (8.12) |
 | `timer: guard d6+3 casts while here` | after a d6 + 3 casts; `while here` ends it once the player is anywhere but the spot they were at when it started |
 | `timer: guild-call next half-year` | at the start of a random day of the next half of the year (8.20): the calendar's halves, spring and summer or autumn and winter, 56 days each, drawn from the `events` stream. Set again on every visit, a visitor comes at most once a half: the Guild's man, twice a year |
+| `timer: cat-fed till sunrise` | at the next sunrise, however near (D249): the world's day starts at sunrise (D241), so this is "once a day". `1 days` would count 24 hours from now instead. The old cat's one fish a day, and its petting's buff |
 
 `needs: timer bird-away` is met while it runs, `needs: timer-done bird-away` once it has run out, until something
 says `clear: bird-away`. Setting a timer again starts it over. Casts are only counted at the water: a timer in casts

@@ -1441,3 +1441,19 @@ and D219 (the last with all of the phase stood in on the engine before it); what
   lookup agents found measured figures for about a dozen species; the rest are Claude's judgement from the fish's
   way of life (`docs/sources.md`). Spread: burst 1-5 for 11, 37, 44, 25 and 7 fish; cruise 25, 42, 48, 8 and 1 (the great sea salmon). No engine change, no save
   version change.
+
+## The old cat in town (2026-12-14)
+
+- **8.9** The old cat's whole trust arc, and its petting ported (D249–D252). Two new event words: `timer: <name>
+  till sunrise` (runs out at the next sunrise, `nextSunrise` in `src/engine/time.js`) and `name: <word>`, a name the
+  player types, kept in the save's new `names` (save version 41), read as `{<word>}`; a buff can now last
+  `{ "sunrise": true }`. Four events (`old-cat-meets`, `old-cat`, `old-cat-trusts`, `old-cat-hearth`), the cat's
+  chatter and the innkeeper's rat lines, five placeholder places for the cat on the street and one by the inn's
+  hearth. The petting minigame (`play: cat-petting`) ported from the owner's prototype with its numbers and order of
+  draws; the minigames' shape gained `move` and `leave`, and the page a Leave button. Measured in
+  `test/old-cat.test.js`: a whole arc from the first meeting to the cat by the fire, seven days of feeding with one
+  fish a day (14 trust from 1 + 1 + 2 + 1 + 3 + 3 + 2 + 1), the feeding refused until the next sunrise even 23 hours
+  on, never an epic or legendary fish; the buff only from the first won visit of a day; every pose coming up over
+  200 seeds; 10 s of scritching leaves the meter short, 22 s fills it. `tools/verify.mjs` checks the cat on the
+  square, the naming's field, and the petting opening and leaving at the hearth. The art sheet has a testbed with the
+  prototype's sliders ("The old cat (cat-petting)").

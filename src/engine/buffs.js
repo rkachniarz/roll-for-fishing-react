@@ -4,16 +4,18 @@
 // stacking.
 
 import { content } from '../generated/content.js';
+import { nextSunrise } from './time.js';
 
 /** @typedef {import('./state.js').GameState} GameState */
 /** @typedef {import('./state.js').Buff} Buff */
 
 /**
  * A buff as the state keeps it, from its definition: `duration` becomes
- * casts, attempts, an end in game minutes (`until`) or real milliseconds.
+ * casts, attempts, an end in game minutes (`until`: a number of minutes on, or the next sunrise) or real
+ * milliseconds.
  * @param {GameState} state
  * @param {{ id: string, debuff?: boolean, effects: import('./values.js').Effect[],
- *   duration: { casts?: number, attempts?: number, minutes?: number, ms?: number } }} def
+ *   duration: { casts?: number, attempts?: number, minutes?: number, ms?: number, sunrise?: boolean } }} def
  * @param {{ source?: string, label?: string[], holds?: boolean }} [extra]  `holds`: a buff in game minutes that
  *   doesn't run down in town or asleep (D172).
  * @returns {Buff}
@@ -28,6 +30,8 @@ export function buffFrom(state, def, extra = {}) {
     ...(d.casts !== undefined ? { casts: d.casts } : {}),
     ...(d.attempts !== undefined ? { attempts: d.attempts } : {}),
     ...(d.minutes !== undefined ? { until: state.time + d.minutes } : {}),
+    // For the rest of the day (D252): to the next sunrise, the world's day's start (D241).
+    ...(d.sunrise ? { until: nextSunrise(state.time) } : {}),
     ...(d.ms !== undefined ? { ms: d.ms } : {}),
     ...(extra.label ? { label: extra.label } : {}),
     ...(extra.holds && d.minutes !== undefined ? { holds: true } : {}),

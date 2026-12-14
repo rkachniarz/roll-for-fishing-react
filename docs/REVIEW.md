@@ -27,6 +27,34 @@ Items with no note are left alone.
 
 Newest first.
 
+## The old cat in town and its petting: Claude's calls (8.9, D249–D252)
+
+- **The cat's five places on the street** (`content/locations/town.json`, a dark ellipse until CR-5): the far right
+  of the road (Stranger), in front of the Alchemist's (Wary), by the fence (Curious), and beside the inn's door
+  (Friend and trusted). Do they read as coming nearer?
+- **The first meeting is also the first day's feeding**, with the same choices as on the square. Fine, or should
+  the first meeting only show the cat?
+- **The feeding choices are one per rarity** ("Toss it a scrawny fish", "Toss it a fish", "Give it a good fish",
+  "Give it a rare fish"), so the player picks which fish, and an epic or legendary fish never shows as one. Fine,
+  or one choice that takes the least valuable fish?
+- **All the cat's words but the naming are Claude's:** the first meeting, each stage's line, how it eats at each
+  stage, "It has eaten today", the naming's slides after the owner's words, the larder and the hearth, "{cat} by the
+  fire". Do they read right?
+- **The cat's chatter on the square** (`content/chatter/old-cat.json`): "Mrrow?" while Curious and not fed today,
+  "Prrrr…" from Friend on, "Z z z" by the fire.
+- **The innkeeper's rat lines:** "There's a rat in my larder, under the stairs. Big as a boot." and "That rat's been
+  at the cheese again.", until the cat is in; then "The hearth, yes. The stew, no."
+- **The innkeeper's leaving line** (yours) is said now and then on any day the cat was petted well, not right after
+  leaving it: chatter can't follow a single moment. Fine?
+- **"Not yet" at the naming:** the player can walk away and come back to name it later. Fine, or must it be named
+  then?
+- **A name of at most 20 characters,** and before the cat is named, `{cat}` would read "Cat" (never seen in the arc).
+- **The log line when naming:** "Named: Smudge."
+- **Warm and Calm:** +150 ms on the strike window (`reactionOk`), until the next sunrise; its line on the bar, "The old
+  cat's purr is still in your hands: a little more time to strike."
+- **The petting's Z z z** floats up as one line "Z z z", where the prototype floated three letters one after another.
+- **The Leave button** is a plain small button bottom right of the scene, as in the prototype; Escape leaves too.
+
 ## Who is in the inn, in the game: Claude's calls (D248)
 
 To try in the game: in the inn, tap the dark slate on the wall left of the bar.

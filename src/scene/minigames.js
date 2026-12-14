@@ -15,6 +15,7 @@ import { Container } from 'pixi.js';
 import { fishSwimDrawing } from './fish-swim.js';
 import { fishBombsDrawing } from './fish-bombs.js';
 import { fishRaceDrawing } from './fish-race.js';
+import { catPettingDrawing } from './cat-petting.js';
 
 /**
  * @typedef {{ back: Container, play: Container, width: number, offset: number, species: string | null,
@@ -40,6 +41,7 @@ export const DRAWINGS = {
   'fish-swim': fishSwimDrawing,
   'fish-bombs': fishBombsDrawing,
   'fish-race': fishRaceDrawing,
+  'cat-petting': catPettingDrawing,
 };
 
 /** The scene's width before the first `setSize`: the play area's. */

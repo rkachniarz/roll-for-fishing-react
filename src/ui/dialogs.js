@@ -6,7 +6,7 @@
 // Trap: The event dialog ignores clicks for 400 ms after it opens (`openedAt`), so the Space press
 // or tap that ended the cast can't pick a choice.
 
-import { choose, openSlide } from '../engine/events.js';
+import { choose, cleanName, NAME_MAX, openSlide } from '../engine/events.js';
 import { chooseFind, releaseFish } from '../engine/game.js';
 import { personName, townsperson } from '../engine/people.js';
 import { content } from '../generated/content.js';
@@ -160,12 +160,16 @@ function openEvent() {
       const b = document.createElement('button');
       b.type = 'button';
       b.textContent = say(c.text);
+      // A choice that asks for a name (D250): a field above its button, which stays greyed until a name is typed.
+      const field = c.asks ? nameField(b) : null;
       b.addEventListener('click', () => {
         if (!state || performance.now() - openedAt < 400) return;
+        const typed = field?.value;
+        if (field && !cleanName(typed)) return field.focus();
         // The choice goes in before its roll and what came of it (13.2); the next slide is written again, even the same one.
         logEventLine([t('log.event-choice', { choice: say(c.text) })]);
         if (eventLogged) eventLogged.key = null;
-        const out = choose(state, c.index);
+        const out = choose(state, c.index, { typed });
         setState(out.state);
         save(state);
         const next = () => {
@@ -190,12 +194,44 @@ function openEvent() {
         if (roll) showEventDie(roll, next);
         else next();
       });
-      return b;
+      return field ? field.parentElement ?? b : b;
     }),
   );
   if (!dialog.open) {
       dialog.showModal();
   }
+}
+
+/**
+ * The field a choice that asks for a name shows above its button (`name:`, D250): at most `NAME_MAX` characters,
+ * Enter takes the choice, and the button is greyed while nothing but spaces is typed.
+ * @param {HTMLButtonElement} button
+ * @returns {HTMLInputElement}  In a box with the button, which takes the button's place.
+ */
+function nameField(button) {
+  const input = Object.assign(document.createElement('input'), {
+    type: 'text',
+    className: 'event-name',
+    maxLength: NAME_MAX,
+    autocomplete: 'off',
+    spellcheck: false,
+    placeholder: t('event.name-placeholder'),
+  });
+  input.setAttribute('aria-label', t('event.name-placeholder'));
+  const sync = () => {
+    button.disabled = !cleanName(input.value);
+  };
+  input.addEventListener('input', sync);
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !button.disabled) {
+      e.preventDefault();
+      button.click();
+    }
+  });
+  sync();
+  const box = Object.assign(document.createElement('div'), { className: 'event-naming' });
+  box.append(input, button);
+  return input;
 }
 
 /**

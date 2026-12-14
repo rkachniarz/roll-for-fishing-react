@@ -15,18 +15,10 @@ a plain generic sentence, a stand-in rule. A town of placeholder squares is bett
 listed under the creative task that will replace it, so nothing is forgotten; a placeholder that fits no task gets a
 new one.
 
-**Resume here (night queue, 2026-12-14):** in this order, each build by its own fresh subagent, then
-`npm run check` and a local commit per step; push to GitHub (Pages) once, after (3). (1) The inn list in the game
-(From our talks, "The wider world", with the owner's answers: a list panel). (2) Merge PR #10 (the old cat's trust arc,
-docs) locally, then a refinement commit: "one fish a day" and the petting's "once a day" run to the next sunrise
-(D241), a new timer form, since `timer: x 1 days` counts 24 hours; `event/old-cat` named as the event picture's
-icon; 8.9 rewritten as the trust arc in town plus the port, the cat at the fishing spot moved to later. (3) Build the
-whole old cat arc (the owner, 2026-12-14, replacing "pet any time"): `docs/ideas.md`, "The trust arc", feeding,
-stages, the larder rat, the typed name, then the petting minigame ported, gated on `cat-at-inn`; the square's spots
-as placeholders. (4) Then, with the owner: draft the stew as the world sim's end result (PR #9, `docs/ideas.md`) as
-a plan task, its open questions asked as multiple choice. On a new session: `git status`, finish or reset a half-done task, `npm run
-check`, carry on with the queue, and delete this note when the queue is done. Not queued: 9.5 (skipped by the owner)
-and the laptop checks' real fix (not picked).
+**Resume here (2026-12-14):** the night queue is built and pushed (the inn list D248, the old cat's arc and its
+petting D249–D252, PR #10 merged). Next, with the owner: draft the stew as the world sim's end result (PR #9,
+`docs/ideas.md`) as a plan task, its open questions asked as multiple choice; then delete this note. Not queued: 9.5
+(skipped by the owner) and the laptop checks' real fix (not picked).
 
 **Where things stand:** Phases 1 to 7, 10, 12 and 13 are done, with the testers' fixes (T.1–T.4). Phase 14, minigames
 from events, is done: fish-swim, the helped fish coming back, the water devil with fish-bombs, the fish race, and
@@ -38,9 +30,9 @@ the Wizard slowest, a question for the owner in REVIEW.md. The game plays as a d
 still water and the swamp are told of only, the swamp by one of three ways a game (8.29, 8.30, D229, D231). Quests are checked both ways and mapped in `docs/quests.md` (8.31, D238). The dwarf gourmet's
 supper and walk up the dwarves' path are in, waiting on the upper river to come on in the demo (8.27, D247). The
 wider world has begun: what a person holds, who is in the inn as a dice mock on the art sheet, and guests who
-remember (D240–D244), and the inn list in the game, rolled at sunrise and opened from the inn's slate (D248). The stew as the world sim's end result is designed, not
-planned (From our talks). Open next: the lower river (8.28), the rest of the town, supplies, the old
-cat with its finished petting prototype to port, 3D figures and the peoples' differences (8.3, 8.8, 8.9, 8.14, 8.15), the dice's feel and the installable game (9.5, 9.6), the folklore events and
+remember (D240–D244), and the inn list in the game, rolled at sunrise and opened from the inn's slate (D248). The old cat's whole trust arc is in town, from the first meeting to its
+naming and its place by the inn's fire, with the petting minigame ported (8.9, D249–D252). The stew as the world sim's end result is designed, not
+planned (From our talks). Open next: the lower river (8.28), the rest of the town, supplies, 3D figures and the peoples' differences (8.3, 8.8, 8.14, 8.15), the dice's feel and the installable game (9.5, 9.6), the folklore events and
 balance by simulation (11.10, 11.15), the open question Q-40, and the creative track (`CR-n`). What is finished,
 task by task and with what was measured, is in [docs/history.md](docs/history.md).
 
@@ -118,19 +110,22 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
   - [ ] Bought knowledge, R4.5's tip at the inn: what it costs and what it reveals (town question 14).
 - [ ] **8.8** Raid supply orders in town: 10, 25 or 40 of one fish over several hand-ins, the progress shown,
   consumables and gear as the reward (7.7 and 7.8 are built; town questions 26–29).
-- [ ] **8.9** The old cat's trust arc, in town (`docs/ideas.md`, "The old cat" and "The trust arc", the owner
+- [x] **8.9** The old cat's trust arc, in town (`docs/ideas.md`, "The old cat" and "The trust arc", the owner
   2026-12-13; town questions 30–32). A placeholder cat on the square until CR-5. *The owner (2026-12-14):* build the
   whole arc, not the petting alone.
-  - [ ] The arc: first met on arriving in town with fish; on the square, nearer the inn's door at each of five
+  - [x] The arc: first met on arriving in town with fish; on the square, nearer the inn's door at each of five
     stages; fed one fish a day on `cat-trust` (+1, +2 uncommon, +3 rare); the larder rat in the innkeeper's chatter
     from the start; the naming at full trust; the rat caught and `cat-at-inn` set. New code: a timer that runs out
     at the next sunrise (D241), and a choice where the player types a name, saved, with a text word for it. The
     square's spots for the cat are placeholders until the square is designed.
-  - [ ] Port the petting minigame (`prototypes/cat-petting/`, finished and approved by the owner 2026-12-12) with
+  - [x] Port the petting minigame (`prototypes/cat-petting/`, finished and approved by the owner 2026-12-12) with
     the `minigame-port` skill: the cat asleep by the inn's fire once `cat-at-inn` is set, tapped to pet any time,
     about 20 s of good petting gives "Warm and Calm"; only the first good petting of a day (from sunrise) gives it,
     later visits are for comfort. Its "Needs from the game" are in the SPEC comment at the top of
     `cat-petting.html`.
+  - *Built (2026-12-14, D249–D252):* `timer: <name> till sunrise` and `name: <word>` / `{<word>}`; the four events
+    (`old-cat-meets`, `old-cat`, `old-cat-trusts`, `old-cat-hearth`), the cat's chatter and the innkeeper's rat lines;
+    `play: cat-petting` with the buff `warm-and-calm`. The hostile branch stays an idea.
   - *Later, not the demo:* the cat at the fishing spot, watching the bobber (a kinder strike window, now and then a
     gift); the eye-level spots have no room for it yet.
 - [ ] **8.14** Town figures from a 3D stand-in (D187): a page in this repo (as `editor.html` is; three.js as an ES
@@ -391,6 +386,11 @@ Not scheduled, and with less behind them than the above.
 Loose ends, limits and things never seen working, found along the way (D182). Not tasks yet; each wants a word from
 the owner or a place in a phase.
 
+- **The old cat's petting on a phone (8.9, D252):** the drag, the pointer capture and the Leave button are seen
+  only on the desktop and in headless Chromium; and the whole 256 × 256 canvas is painted and uploaded each frame,
+  the cat a few thousand rects. Seen working with a mouse; the 20 s of good petting never played through in a browser.
+- **A name the player types (D250)** is cleaned, but not checked for words the owner might not want shown; the
+  field has no on-screen keyboard tweaks for phones.
 - **The fish race on a phone (14.4, D234, D235):** its view draws every pixel of the visible scene each frame into a
   canvas uploaded as a texture; seen only on the desktop and in headless Chromium. The owner tries the roach's dare
   on their phone; made faster only if it stutters.
@@ -566,7 +566,10 @@ The owner's list of 2026-12-13, CR-23 and CR-24, is done.
   arched outflow, dripping pipe, lamp, cobbled ledge and brown water in flat shapes after the owner's reference
   (`docs/design/sewers/reference-sewers.jpg`), with the ladder and the Guild's man as hotspots
   (`content/locations/sewers.json`). The dwarf gourmet at the inn's corner table, a figure behind a second table
-  (D228). The Onion Grandma by the hearth and the drunk at the front table, figures (8.30, D231). The Elven cogwheel, the Guild pouch, the goblin gear and the Guild token are on
+  (D228). The Onion Grandma by the hearth and the drunk at the front table, figures (8.30, D231). The old cat (8.9, D251): a
+  dark ellipse on the street at five placeholder places, one per stage of its trust, stepping from the far side
+  towards the inn's door (`cat-stranger`… `cat-trusted` in `content/locations/town.json`), until the square is
+  designed; and asleep on the rug by the inn's hearth (`cat-asleep`). The Elven cogwheel, the Guild pouch, the goblin gear and the Guild token are on
   default icons, and the Sewer ratfish swims in a bullhead's shape in sewer browns, with no icon (8.20).* The interiors are painted from photos like the spots;
   the owner looks for interior photos with simple, consistent perspective, so the 3D figures of 8.14 fit them
   (D187). The people in them are drawn over 8.14's renders, their scale found by trial.
@@ -627,6 +630,12 @@ The owner's list of 2026-12-13, CR-23 and CR-24, is done.
   would become icons of the game's junk table too; the plants at half and a quarter size; the bones where a predator
   hunts; the map, the progress bar, the hold button and the porthole's rim; the race's floating words and the hint
   "Tap to start, then hold to swim fast" (`minigame.fish-race.*`, `PLACEHOLDER_UI`).
+  *From 8.9, cat-petting (`src/scene/cat-petting.js`, `src/scene/cat-petting-art.js`, D252):* the prototype's art
+  drawn as code: the old cat's four poses (curled, loaf, rolling, side), each normal and pleased, breathing in and
+  out, after the owner's photos, awaiting the owner's markup; the inn's hearth with the stew pot, day and night, each
+  a picture and a front layer, with flames, steam and glow drawn by code (`prototypes/cat-petting/hearth-research.md`),
+  standing in for the owner's own picture; the pixel hand and the sparkles; the Leave button; the purr, "meh" and
+  Z z z lines, the hint "Stroke the old cat" and the buff's line (`minigame.cat-petting.*`, `PLACEHOLDER_UI`).
 
 - [ ] **CR-22** Jump In's target indicators (16.12, D218). The owner's reference: four red pieces, each a trapezoid
   glowing red at its inner edge and fading to black, one for each side (top, bottom, left, right), as Half-Life's

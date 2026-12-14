@@ -11390,6 +11390,144 @@ export const content = {
           "event": "guild-offer",
           "chatter": "guild-man",
           "placeholder": true
+        },
+        {
+          "id": "cat-stranger",
+          "x": 228,
+          "y": 192,
+          "w": 13,
+          "h": 9,
+          "shape": "ellipse",
+          "colour": "#1c1c22",
+          "needs": [
+            {
+              "kind": "flag",
+              "name": "cat-met"
+            },
+            {
+              "kind": "no-flag",
+              "name": "cat-at-inn"
+            },
+            {
+              "kind": "count",
+              "name": "cat-trust",
+              "min": 0,
+              "max": 2
+            }
+          ],
+          "event": "old-cat",
+          "placeholder": true
+        },
+        {
+          "id": "cat-wary",
+          "x": 184,
+          "y": 188,
+          "w": 13,
+          "h": 9,
+          "shape": "ellipse",
+          "colour": "#1c1c22",
+          "needs": [
+            {
+              "kind": "flag",
+              "name": "cat-met"
+            },
+            {
+              "kind": "no-flag",
+              "name": "cat-at-inn"
+            },
+            {
+              "kind": "count",
+              "name": "cat-trust",
+              "min": 3,
+              "max": 5
+            }
+          ],
+          "event": "old-cat",
+          "placeholder": true
+        },
+        {
+          "id": "cat-curious",
+          "x": 128,
+          "y": 186,
+          "w": 13,
+          "h": 9,
+          "shape": "ellipse",
+          "colour": "#1c1c22",
+          "needs": [
+            {
+              "kind": "flag",
+              "name": "cat-met"
+            },
+            {
+              "kind": "no-flag",
+              "name": "cat-at-inn"
+            },
+            {
+              "kind": "count",
+              "name": "cat-trust",
+              "min": 6,
+              "max": 9
+            }
+          ],
+          "event": "old-cat",
+          "chatter": "old-cat",
+          "placeholder": true
+        },
+        {
+          "id": "cat-friend",
+          "x": 72,
+          "y": 171,
+          "w": 13,
+          "h": 9,
+          "shape": "ellipse",
+          "colour": "#1c1c22",
+          "needs": [
+            {
+              "kind": "flag",
+              "name": "cat-met"
+            },
+            {
+              "kind": "no-flag",
+              "name": "cat-at-inn"
+            },
+            {
+              "kind": "count",
+              "name": "cat-trust",
+              "min": 10,
+              "max": 13
+            }
+          ],
+          "event": "old-cat",
+          "chatter": "old-cat",
+          "placeholder": true
+        },
+        {
+          "id": "cat-trusted",
+          "x": 72,
+          "y": 171,
+          "w": 13,
+          "h": 9,
+          "shape": "ellipse",
+          "colour": "#1c1c22",
+          "needs": [
+            {
+              "kind": "flag",
+              "name": "cat-met"
+            },
+            {
+              "kind": "no-flag",
+              "name": "cat-at-inn"
+            },
+            {
+              "kind": "count",
+              "name": "cat-trust",
+              "min": 14,
+              "max": null
+            }
+          ],
+          "event": "old-cat-trusts",
+          "chatter": "old-cat",
+          "placeholder": true
         }
       ],
       "spots": [
@@ -11445,6 +11583,24 @@ export const content = {
               "colour": "#e07a2a",
               "placeholder": true,
               "needs": []
+            },
+            {
+              "id": "cat-asleep",
+              "x": 80,
+              "y": 144,
+              "w": 18,
+              "h": 7,
+              "shape": "ellipse",
+              "colour": "#1c1c22",
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "cat-at-inn"
+                }
+              ],
+              "event": "old-cat-hearth",
+              "chatter": "old-cat",
+              "placeholder": true
             },
             {
               "id": "slate",
@@ -15381,6 +15537,23 @@ export const content = {
       "duration": {
         "casts": 10
       }
+    },
+    "warm-and-calm": {
+      "id": "warm-and-calm",
+      "placeholder": [
+        "text"
+      ],
+      "name": "buff.warm-and-calm.name",
+      "text": "buff.warm-and-calm.text",
+      "effects": [
+        {
+          "value": "reactionOk",
+          "add": 150
+        }
+      ],
+      "duration": {
+        "sunrise": true
+      }
     }
   },
   "vendors": {
@@ -16995,6 +17168,101 @@ export const content = {
             }
           ],
           "placeholder": true
+        },
+        {
+          "id": "larder-rat",
+          "text": "chatter.innkeeper.lines.larder-rat.text",
+          "needs": [
+            {
+              "kind": "no-flag",
+              "name": "cat-at-inn"
+            }
+          ],
+          "placeholder": true
+        },
+        {
+          "id": "rat-cheese",
+          "text": "chatter.innkeeper.lines.rat-cheese.text",
+          "needs": [
+            {
+              "kind": "no-flag",
+              "name": "cat-at-inn"
+            }
+          ],
+          "placeholder": true
+        },
+        {
+          "id": "not-the-stew",
+          "text": "chatter.innkeeper.lines.not-the-stew.text",
+          "needs": [
+            {
+              "kind": "flag",
+              "name": "cat-at-inn"
+            }
+          ],
+          "placeholder": true
+        },
+        {
+          "id": "cat-hand",
+          "text": "chatter.innkeeper.lines.cat-hand.text",
+          "needs": [
+            {
+              "kind": "flag",
+              "name": "cat-at-inn"
+            },
+            {
+              "kind": "timer",
+              "name": "cat-petted"
+            }
+          ]
+        }
+      ]
+    },
+    "old-cat": {
+      "id": "old-cat",
+      "placeholder": true,
+      "lines": [
+        {
+          "id": "meow",
+          "text": "chatter.old-cat.lines.meow.text",
+          "needs": [
+            {
+              "kind": "count",
+              "name": "cat-trust",
+              "min": 6,
+              "max": 9
+            },
+            {
+              "kind": "no-timer",
+              "name": "cat-fed"
+            }
+          ]
+        },
+        {
+          "id": "purr",
+          "text": "chatter.old-cat.lines.purr.text",
+          "needs": [
+            {
+              "kind": "count",
+              "name": "cat-trust",
+              "min": 10,
+              "max": null
+            },
+            {
+              "kind": "no-flag",
+              "name": "cat-at-inn"
+            }
+          ]
+        },
+        {
+          "id": "asleep",
+          "text": "chatter.old-cat.lines.asleep.text",
+          "needs": [
+            {
+              "kind": "flag",
+              "name": "cat-at-inn"
+            }
+          ]
         }
       ]
     },
@@ -23570,6 +23838,870 @@ export const content = {
         "days": 1
       }
     },
+    "old-cat-hearth": {
+      "id": "old-cat-hearth",
+      "title": [
+        "event.old-cat-hearth.title"
+      ],
+      "once": false,
+      "trigger": "tap",
+      "needs": [
+        {
+          "kind": "location",
+          "id": "town"
+        },
+        {
+          "kind": "spot",
+          "id": "inn"
+        },
+        {
+          "kind": "flag",
+          "name": "cat-at-inn"
+        }
+      ],
+      "first": "start",
+      "slides": {
+        "start": {
+          "text": [
+            "event.old-cat-hearth.start.text.0",
+            {
+              "needs": [
+                {
+                  "kind": "timer",
+                  "name": "cat-petted"
+                }
+              ],
+              "text": "event.old-cat-hearth.start.text.1"
+            }
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.old-cat-hearth.start.0"
+              ],
+              "to": "warm",
+              "needs": [
+                {
+                  "kind": "no-timer",
+                  "name": "cat-petted"
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "play",
+                  "game": "cat-petting",
+                  "species": null,
+                  "setup": null,
+                  "again": false,
+                  "else": "dreams"
+                }
+              ]
+            },
+            {
+              "text": [
+                "event.old-cat-hearth.start.1"
+              ],
+              "to": "purring",
+              "needs": [
+                {
+                  "kind": "timer",
+                  "name": "cat-petted"
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "play",
+                  "game": "cat-petting",
+                  "species": null,
+                  "setup": null,
+                  "again": false,
+                  "else": "dreams"
+                }
+              ]
+            },
+            {
+              "text": [
+                "event.old-cat-hearth.start.2"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        },
+        "warm": {
+          "text": [
+            "event.old-cat-hearth.warm.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.old-cat-hearth.warm.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "buff",
+                  "id": "warm-and-calm"
+                },
+                {
+                  "kind": "timer",
+                  "name": "cat-petted",
+                  "die": null,
+                  "add": 0,
+                  "unit": "sunrise",
+                  "here": false
+                }
+              ]
+            }
+          ]
+        },
+        "purring": {
+          "text": [
+            "event.old-cat-hearth.purring.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.old-cat-hearth.purring.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        },
+        "dreams": {
+          "text": [
+            "event.old-cat-hearth.dreams.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.old-cat-hearth.dreams.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        }
+      },
+      "art": "old-cat",
+      "placeholder": true
+    },
+    "old-cat-meets": {
+      "id": "old-cat-meets",
+      "title": [
+        "event.old-cat-meets.title"
+      ],
+      "once": true,
+      "trigger": "arrive",
+      "needs": [
+        {
+          "kind": "location",
+          "id": "town"
+        },
+        {
+          "kind": "spot",
+          "id": "square"
+        },
+        {
+          "kind": "fish",
+          "species": null,
+          "count": 1
+        }
+      ],
+      "first": "start",
+      "slides": {
+        "start": {
+          "text": [
+            "event.old-cat-meets.start.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.old-cat-meets.start.0"
+              ],
+              "to": "fed",
+              "needs": [
+                {
+                  "kind": "fish",
+                  "species": null,
+                  "rarity": "poor",
+                  "count": 1
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "flag",
+                  "name": "cat-met",
+                  "set": true
+                },
+                {
+                  "kind": "fish",
+                  "which": "rarity",
+                  "species": null,
+                  "rarity": "poor",
+                  "count": 1
+                },
+                {
+                  "kind": "count",
+                  "name": "cat-trust",
+                  "add": 1
+                },
+                {
+                  "kind": "timer",
+                  "name": "cat-fed",
+                  "die": null,
+                  "add": 0,
+                  "unit": "sunrise",
+                  "here": false
+                }
+              ]
+            },
+            {
+              "text": [
+                "event.old-cat-meets.start.1"
+              ],
+              "to": "fed",
+              "needs": [
+                {
+                  "kind": "fish",
+                  "species": null,
+                  "rarity": "common",
+                  "count": 1
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "flag",
+                  "name": "cat-met",
+                  "set": true
+                },
+                {
+                  "kind": "fish",
+                  "which": "rarity",
+                  "species": null,
+                  "rarity": "common",
+                  "count": 1
+                },
+                {
+                  "kind": "count",
+                  "name": "cat-trust",
+                  "add": 1
+                },
+                {
+                  "kind": "timer",
+                  "name": "cat-fed",
+                  "die": null,
+                  "add": 0,
+                  "unit": "sunrise",
+                  "here": false
+                }
+              ]
+            },
+            {
+              "text": [
+                "event.old-cat-meets.start.2"
+              ],
+              "to": "fed",
+              "needs": [
+                {
+                  "kind": "fish",
+                  "species": null,
+                  "rarity": "uncommon",
+                  "count": 1
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "flag",
+                  "name": "cat-met",
+                  "set": true
+                },
+                {
+                  "kind": "fish",
+                  "which": "rarity",
+                  "species": null,
+                  "rarity": "uncommon",
+                  "count": 1
+                },
+                {
+                  "kind": "count",
+                  "name": "cat-trust",
+                  "add": 2
+                },
+                {
+                  "kind": "timer",
+                  "name": "cat-fed",
+                  "die": null,
+                  "add": 0,
+                  "unit": "sunrise",
+                  "here": false
+                }
+              ]
+            },
+            {
+              "text": [
+                "event.old-cat-meets.start.3"
+              ],
+              "to": "fed",
+              "needs": [
+                {
+                  "kind": "fish",
+                  "species": null,
+                  "rarity": "rare",
+                  "count": 1
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "flag",
+                  "name": "cat-met",
+                  "set": true
+                },
+                {
+                  "kind": "fish",
+                  "which": "rarity",
+                  "species": null,
+                  "rarity": "rare",
+                  "count": 1
+                },
+                {
+                  "kind": "count",
+                  "name": "cat-trust",
+                  "add": 3
+                },
+                {
+                  "kind": "timer",
+                  "name": "cat-fed",
+                  "die": null,
+                  "add": 0,
+                  "unit": "sunrise",
+                  "here": false
+                }
+              ]
+            },
+            {
+              "text": [
+                "event.old-cat-meets.start.4"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "flag",
+                  "name": "cat-met",
+                  "set": true
+                }
+              ]
+            }
+          ]
+        },
+        "fed": {
+          "text": [
+            "event.old-cat-meets.fed.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.old-cat-meets.fed.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        }
+      },
+      "art": "old-cat",
+      "placeholder": true
+    },
+    "old-cat-trusts": {
+      "id": "old-cat-trusts",
+      "title": [
+        "event.old-cat-trusts.title"
+      ],
+      "once": false,
+      "trigger": "tap",
+      "needs": [
+        {
+          "kind": "location",
+          "id": "town"
+        },
+        {
+          "kind": "count",
+          "name": "cat-trust",
+          "min": 14,
+          "max": null
+        },
+        {
+          "kind": "no-flag",
+          "name": "cat-at-inn"
+        }
+      ],
+      "first": "start",
+      "slides": {
+        "start": {
+          "text": [
+            "event.old-cat-trusts.start.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.old-cat-trusts.start.0"
+              ],
+              "to": "named",
+              "needs": [
+                {
+                  "kind": "no-flag",
+                  "name": "cat-named"
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "name",
+                  "id": "cat"
+                },
+                {
+                  "kind": "flag",
+                  "name": "cat-named",
+                  "set": true
+                }
+              ]
+            },
+            {
+              "text": [
+                "event.old-cat-trusts.start.1"
+              ],
+              "to": "named",
+              "needs": [
+                {
+                  "kind": "flag",
+                  "name": "cat-named"
+                }
+              ],
+              "effects": []
+            },
+            {
+              "text": [
+                "event.old-cat-trusts.start.2"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        },
+        "named": {
+          "text": [
+            "event.old-cat-trusts.named.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.old-cat-trusts.named.0"
+              ],
+              "to": "larder",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        },
+        "larder": {
+          "text": [
+            "event.old-cat-trusts.larder.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.old-cat-trusts.larder.0"
+              ],
+              "to": "hearth",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        },
+        "hearth": {
+          "text": [
+            "event.old-cat-trusts.hearth.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.old-cat-trusts.hearth.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "flag",
+                  "name": "cat-at-inn",
+                  "set": true
+                },
+                {
+                  "kind": "go",
+                  "location": "town",
+                  "spot": "inn"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "art": "old-cat",
+      "placeholder": true
+    },
+    "old-cat": {
+      "id": "old-cat",
+      "title": [
+        "event.old-cat.title"
+      ],
+      "once": false,
+      "trigger": "tap",
+      "needs": [
+        {
+          "kind": "location",
+          "id": "town"
+        },
+        {
+          "kind": "flag",
+          "name": "cat-met"
+        },
+        {
+          "kind": "no-flag",
+          "name": "cat-at-inn"
+        }
+      ],
+      "first": "start",
+      "slides": {
+        "start": {
+          "text": [
+            {
+              "needs": [
+                {
+                  "kind": "count",
+                  "name": "cat-trust",
+                  "min": 0,
+                  "max": 2
+                }
+              ],
+              "text": "event.old-cat.start.text.0"
+            },
+            "event.old-cat.start.text.1",
+            {
+              "needs": [
+                {
+                  "kind": "count",
+                  "name": "cat-trust",
+                  "min": 3,
+                  "max": 5
+                }
+              ],
+              "text": "event.old-cat.start.text.2"
+            },
+            "event.old-cat.start.text.3",
+            {
+              "needs": [
+                {
+                  "kind": "count",
+                  "name": "cat-trust",
+                  "min": 6,
+                  "max": 9
+                }
+              ],
+              "text": "event.old-cat.start.text.4"
+            },
+            "event.old-cat.start.text.5",
+            {
+              "needs": [
+                {
+                  "kind": "count",
+                  "name": "cat-trust",
+                  "min": 6,
+                  "max": 9
+                },
+                {
+                  "kind": "no-timer",
+                  "name": "cat-fed"
+                }
+              ],
+              "text": "event.old-cat.start.text.6"
+            },
+            "event.old-cat.start.text.7",
+            {
+              "needs": [
+                {
+                  "kind": "count",
+                  "name": "cat-trust",
+                  "min": 10,
+                  "max": 13
+                }
+              ],
+              "text": "event.old-cat.start.text.8"
+            },
+            "event.old-cat.start.text.9",
+            {
+              "needs": [
+                {
+                  "kind": "timer",
+                  "name": "cat-fed"
+                }
+              ],
+              "text": "event.old-cat.start.text.10"
+            }
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.old-cat.start.0"
+              ],
+              "to": "fed",
+              "needs": [
+                {
+                  "kind": "no-timer",
+                  "name": "cat-fed"
+                },
+                {
+                  "kind": "fish",
+                  "species": null,
+                  "rarity": "poor",
+                  "count": 1
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "fish",
+                  "which": "rarity",
+                  "species": null,
+                  "rarity": "poor",
+                  "count": 1
+                },
+                {
+                  "kind": "count",
+                  "name": "cat-trust",
+                  "add": 1
+                },
+                {
+                  "kind": "timer",
+                  "name": "cat-fed",
+                  "die": null,
+                  "add": 0,
+                  "unit": "sunrise",
+                  "here": false
+                }
+              ]
+            },
+            {
+              "text": [
+                "event.old-cat.start.1"
+              ],
+              "to": "fed",
+              "needs": [
+                {
+                  "kind": "no-timer",
+                  "name": "cat-fed"
+                },
+                {
+                  "kind": "fish",
+                  "species": null,
+                  "rarity": "common",
+                  "count": 1
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "fish",
+                  "which": "rarity",
+                  "species": null,
+                  "rarity": "common",
+                  "count": 1
+                },
+                {
+                  "kind": "count",
+                  "name": "cat-trust",
+                  "add": 1
+                },
+                {
+                  "kind": "timer",
+                  "name": "cat-fed",
+                  "die": null,
+                  "add": 0,
+                  "unit": "sunrise",
+                  "here": false
+                }
+              ]
+            },
+            {
+              "text": [
+                "event.old-cat.start.2"
+              ],
+              "to": "fed",
+              "needs": [
+                {
+                  "kind": "no-timer",
+                  "name": "cat-fed"
+                },
+                {
+                  "kind": "fish",
+                  "species": null,
+                  "rarity": "uncommon",
+                  "count": 1
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "fish",
+                  "which": "rarity",
+                  "species": null,
+                  "rarity": "uncommon",
+                  "count": 1
+                },
+                {
+                  "kind": "count",
+                  "name": "cat-trust",
+                  "add": 2
+                },
+                {
+                  "kind": "timer",
+                  "name": "cat-fed",
+                  "die": null,
+                  "add": 0,
+                  "unit": "sunrise",
+                  "here": false
+                }
+              ]
+            },
+            {
+              "text": [
+                "event.old-cat.start.3"
+              ],
+              "to": "fed",
+              "needs": [
+                {
+                  "kind": "no-timer",
+                  "name": "cat-fed"
+                },
+                {
+                  "kind": "fish",
+                  "species": null,
+                  "rarity": "rare",
+                  "count": 1
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "fish",
+                  "which": "rarity",
+                  "species": null,
+                  "rarity": "rare",
+                  "count": 1
+                },
+                {
+                  "kind": "count",
+                  "name": "cat-trust",
+                  "add": 3
+                },
+                {
+                  "kind": "timer",
+                  "name": "cat-fed",
+                  "die": null,
+                  "add": 0,
+                  "unit": "sunrise",
+                  "here": false
+                }
+              ]
+            },
+            {
+              "text": [
+                "event.old-cat.start.4"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        },
+        "fed": {
+          "text": [
+            {
+              "needs": [
+                {
+                  "kind": "count",
+                  "name": "cat-trust",
+                  "min": 1,
+                  "max": 2
+                }
+              ],
+              "text": "event.old-cat.fed.text.0"
+            },
+            "event.old-cat.fed.text.1",
+            {
+              "needs": [
+                {
+                  "kind": "count",
+                  "name": "cat-trust",
+                  "min": 3,
+                  "max": 5
+                }
+              ],
+              "text": "event.old-cat.fed.text.2"
+            },
+            "event.old-cat.fed.text.3",
+            {
+              "needs": [
+                {
+                  "kind": "count",
+                  "name": "cat-trust",
+                  "min": 6,
+                  "max": 9
+                }
+              ],
+              "text": "event.old-cat.fed.text.4"
+            },
+            "event.old-cat.fed.text.5",
+            {
+              "needs": [
+                {
+                  "kind": "count",
+                  "name": "cat-trust",
+                  "min": 10,
+                  "max": 13
+                }
+              ],
+              "text": "event.old-cat.fed.text.6"
+            },
+            "event.old-cat.fed.text.7",
+            {
+              "needs": [
+                {
+                  "kind": "count",
+                  "name": "cat-trust",
+                  "min": 14,
+                  "max": null
+                }
+              ],
+              "text": "event.old-cat.fed.text.8"
+            }
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.old-cat.fed.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        }
+      },
+      "art": "old-cat",
+      "placeholder": true
+    },
     "onion-grandma": {
       "id": "onion-grandma",
       "title": [
@@ -26335,6 +27467,8 @@ export const strings = {
     "buff.singed-hat.name": "Singed hat",
     "buff.snap-elixir.name": "Snap elixir",
     "buff.veil-elixir.name": "Veil elixir",
+    "buff.warm-and-calm.name": "Warm and Calm",
+    "buff.warm-and-calm.text": "The old cat's purr is still in your hands: a little more time to strike.",
     "vendor.alchemist.name": "The Alchemist",
     "vendor.aquarium.name": "Your aquarium",
     "vendor.innkeeper.name": "The innkeeper",
@@ -26903,6 +28037,13 @@ export const strings = {
     "chatter.innkeeper.lines.late.text": "Another log on the fire, then.",
     "chatter.innkeeper.lines.alchemist-owes.text": "That Alchemist owes me for three bowls of stew.",
     "chatter.innkeeper.lines.shade.text": "Some odd sorts about at night, lately.",
+    "chatter.innkeeper.lines.larder-rat.text": "There's a rat in my larder, under the stairs. Big as a boot.",
+    "chatter.innkeeper.lines.rat-cheese.text": "That rat's been at the cheese again.",
+    "chatter.innkeeper.lines.not-the-stew.text": "The hearth, yes. The stew, no.",
+    "chatter.innkeeper.lines.cat-hand.text": "If I ever tried that, the old bastard would leave my hand in pieces.",
+    "chatter.old-cat.lines.meow.text": "Mrrow?",
+    "chatter.old-cat.lines.purr.text": "Prrrr…",
+    "chatter.old-cat.lines.asleep.text": "Z z z",
     "chatter.onion-grandma.lines.dearie.text": "Come here, dearie, let me look at you!",
     "chatter.onion-grandma.lines.onions.text": "Onions! Good for the blood, good for the stew.",
     "chatter.onion-grandma.lines.cry.text": "Nobody cries over my onions. Not since the war.",
@@ -27351,6 +28492,65 @@ export const strings = {
     "event.nightfall.start.0": "Head into town",
     "event.nightfall.start.1": "Go straight to the inn",
     "event.nightfall.start.2": "Stay out here and fish",
+    "event.old-cat-hearth.title": "{cat} by the fire",
+    "event.old-cat-hearth.start.text.0": "{cat} is asleep on the rug before the fire, a black heap breathing slow.",
+    "event.old-cat-hearth.start.text.1": "It has had its fuss today, but it won't say no to more.",
+    "event.old-cat-hearth.start.0": "Pet {cat}",
+    "event.old-cat-hearth.start.1": "Pet {cat}",
+    "event.old-cat-hearth.start.2": "Let it sleep",
+    "event.old-cat-hearth.warm.text": "You leave {cat} to its dreams, its purr still in your hands. Warm and Calm.",
+    "event.old-cat-hearth.warm.0": "Get up quietly",
+    "event.old-cat-hearth.purring.text": "You leave {cat} to its dreams, its purr still in your hands.",
+    "event.old-cat-hearth.purring.0": "Get up quietly",
+    "event.old-cat-hearth.dreams.text": "You leave {cat} to its dreams.",
+    "event.old-cat-hearth.dreams.0": "Get up quietly",
+    "event.old-cat-meets.title": "An old cat",
+    "event.old-cat-meets.start.text": "Something has followed you onto the square: an old black tom, ragged, one ear torn, its yellow eyes on your bucket. It keeps its distance. When you stop, it stops.",
+    "event.old-cat-meets.start.0": "Toss it a scrawny fish",
+    "event.old-cat-meets.start.1": "Toss it a fish",
+    "event.old-cat-meets.start.2": "Toss it a good fish",
+    "event.old-cat-meets.start.3": "Toss it a rare fish",
+    "event.old-cat-meets.start.4": "Leave it be",
+    "event.old-cat-meets.fed.text": "The fish lands on the cobbles between you. The cat doesn't move until you have stepped well back; then it creeps up, takes the fish and carries it off behind the well.",
+    "event.old-cat-meets.fed.0": "Off you go, then",
+    "event.old-cat-trusts.title": "The old cat",
+    "event.old-cat-trusts.start.text": "The cat looks in your eyes and blinks slowly. You can feel what it asks of you. >>Name me, {race}<<",
+    "event.old-cat-trusts.start.0": "Name it",
+    "event.old-cat-trusts.start.1": "Go on",
+    "event.old-cat-trusts.start.2": "Not yet",
+    "event.old-cat-trusts.named.text": "\"{cat}.\" The cat blinks again, slow, as if to say it will do. Then it gets up, stretches each back leg in turn, and walks to the inn's door. It looks back at you once.",
+    "event.old-cat-trusts.named.0": "Open the door for {cat}",
+    "event.old-cat-trusts.larder.text": "{cat} slips past your legs, under the tables, past the bar, and straight to the little door under the stairs.\n\n\"Oi! Not in my larder, you...\" the innkeeper starts. A crash of pans, a squeal, then quiet. {cat} comes out with the larder rat in its jaws, a fat one with a tail as long as the cat's own, and lays it at the innkeeper's feet.",
+    "event.old-cat-trusts.larder.0": "Look at the innkeeper",
+    "event.old-cat-trusts.hearth.text": "The innkeeper looks at the rat, then at the cat, then at you, for a long time. \"Fine. It can have the hearth. Not the stew.\"\n\n{cat} is already curled up on the rug by the fire.",
+    "event.old-cat-trusts.hearth.0": "Thank you",
+    "event.old-cat.title": "The old cat",
+    "event.old-cat.start.text.0": "The old black tom sits on the far side of the square, by the wall, and watches you with its yellow eyes. It doesn't come any nearer.",
+    "event.old-cat.start.text.1": " ",
+    "event.old-cat.start.text.2": "The old cat sits midway across the square. When you look at it, it looks away, but it doesn't leave.",
+    "event.old-cat.start.text.3": " ",
+    "event.old-cat.start.text.4": "The old cat sits nearer the inn now, waiting for you.",
+    "event.old-cat.start.text.5": " ",
+    "event.old-cat.start.text.6": "It meows once, low and cracked.",
+    "event.old-cat.start.text.7": " ",
+    "event.old-cat.start.text.8": "The old cat sits by the inn's door, looking in at the fire. It purrs when you come near.",
+    "event.old-cat.start.text.9": " ",
+    "event.old-cat.start.text.10": "It has eaten today. It licks its torn ear clean and pays you no mind.",
+    "event.old-cat.start.0": "Toss it a scrawny fish",
+    "event.old-cat.start.1": "Toss it a fish",
+    "event.old-cat.start.2": "Give it a good fish",
+    "event.old-cat.start.3": "Give it a rare fish",
+    "event.old-cat.start.4": "Leave it be",
+    "event.old-cat.fed.text.0": "You step back. Only when you are well away does it creep up, snatch the fish and carry it off behind the well.",
+    "event.old-cat.fed.text.1": " ",
+    "event.old-cat.fed.text.2": "It eats in front of you, a tail's length away, one eye on you the whole time.",
+    "event.old-cat.fed.text.3": " ",
+    "event.old-cat.fed.text.4": "It eats at your feet, then sits and washes its face.",
+    "event.old-cat.fed.text.5": " ",
+    "event.old-cat.fed.text.6": "It eats, then rubs its scarred head once against your boot, purring.",
+    "event.old-cat.fed.text.7": " ",
+    "event.old-cat.fed.text.8": "It eats, and then it doesn't walk off. It sits by the inn's door, looks up at you, and waits.",
+    "event.old-cat.fed.0": "See you tomorrow",
     "event.onion-grandma.title": "The Onion Grandma",
     "event.onion-grandma.start.text.0": "An old woman sits by the hearth with a basket of onions on her knees, peeling one without looking at it. \"Sit, sit, dearie. You're the new one who fishes, aren't you? Have an onion. Good for the blood.\"",
     "event.onion-grandma.start.text.1": " ",
@@ -27522,6 +28722,7 @@ export const placeholderKeys = [
   "buff.singed-hat.name",
   "buff.snap-elixir.name",
   "buff.veil-elixir.name",
+  "buff.warm-and-calm.text",
   "chatter.bird.lines.delivery.text",
   "chatter.bird.lines.in-progress.text",
   "chatter.bird.lines.valued.text",
@@ -27558,8 +28759,14 @@ export const placeholderKeys = [
   "chatter.guild-man.lines.not-nineteen.text",
   "chatter.guild-man.lines.remembers.text",
   "chatter.innkeeper.lines.alchemist-owes.text",
+  "chatter.innkeeper.lines.larder-rat.text",
   "chatter.innkeeper.lines.late.text",
+  "chatter.innkeeper.lines.not-the-stew.text",
+  "chatter.innkeeper.lines.rat-cheese.text",
   "chatter.innkeeper.lines.shade.text",
+  "chatter.old-cat.lines.asleep.text",
+  "chatter.old-cat.lines.meow.text",
+  "chatter.old-cat.lines.purr.text",
   "chatter.onion-grandma.lines.basket.text",
   "chatter.onion-grandma.lines.cry.text",
   "chatter.onion-grandma.lines.dearie.text",
@@ -27900,6 +29107,65 @@ export const placeholderKeys = [
   "event.nightfall.start.2",
   "event.nightfall.start.text",
   "event.nightfall.title",
+  "event.old-cat-hearth.dreams.0",
+  "event.old-cat-hearth.dreams.text",
+  "event.old-cat-hearth.purring.0",
+  "event.old-cat-hearth.purring.text",
+  "event.old-cat-hearth.start.0",
+  "event.old-cat-hearth.start.1",
+  "event.old-cat-hearth.start.2",
+  "event.old-cat-hearth.start.text.0",
+  "event.old-cat-hearth.start.text.1",
+  "event.old-cat-hearth.title",
+  "event.old-cat-hearth.warm.0",
+  "event.old-cat-hearth.warm.text",
+  "event.old-cat-meets.fed.0",
+  "event.old-cat-meets.fed.text",
+  "event.old-cat-meets.start.0",
+  "event.old-cat-meets.start.1",
+  "event.old-cat-meets.start.2",
+  "event.old-cat-meets.start.3",
+  "event.old-cat-meets.start.4",
+  "event.old-cat-meets.start.text",
+  "event.old-cat-meets.title",
+  "event.old-cat-trusts.hearth.0",
+  "event.old-cat-trusts.hearth.text",
+  "event.old-cat-trusts.larder.0",
+  "event.old-cat-trusts.larder.text",
+  "event.old-cat-trusts.named.0",
+  "event.old-cat-trusts.named.text",
+  "event.old-cat-trusts.start.0",
+  "event.old-cat-trusts.start.1",
+  "event.old-cat-trusts.start.2",
+  "event.old-cat-trusts.start.text",
+  "event.old-cat-trusts.title",
+  "event.old-cat.fed.0",
+  "event.old-cat.fed.text.0",
+  "event.old-cat.fed.text.1",
+  "event.old-cat.fed.text.2",
+  "event.old-cat.fed.text.3",
+  "event.old-cat.fed.text.4",
+  "event.old-cat.fed.text.5",
+  "event.old-cat.fed.text.6",
+  "event.old-cat.fed.text.7",
+  "event.old-cat.fed.text.8",
+  "event.old-cat.start.0",
+  "event.old-cat.start.1",
+  "event.old-cat.start.2",
+  "event.old-cat.start.3",
+  "event.old-cat.start.4",
+  "event.old-cat.start.text.0",
+  "event.old-cat.start.text.1",
+  "event.old-cat.start.text.10",
+  "event.old-cat.start.text.2",
+  "event.old-cat.start.text.3",
+  "event.old-cat.start.text.4",
+  "event.old-cat.start.text.5",
+  "event.old-cat.start.text.6",
+  "event.old-cat.start.text.7",
+  "event.old-cat.start.text.8",
+  "event.old-cat.start.text.9",
+  "event.old-cat.title",
   "event.onion-grandma.start.0",
   "event.onion-grandma.start.1",
   "event.onion-grandma.start.text.0",

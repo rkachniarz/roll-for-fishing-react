@@ -5,6 +5,10 @@
     { "id": "dwarven-mead", "text": "I wish I had some dwarven mead." },
     { "id": "late", "text": "Another log on the fire, then.", "needs": ["time night"], "placeholder": true },
     { "id": "alchemist-owes", "text": "That Alchemist owes me for three bowls of stew.", "needs": ["flag knows-alchemist"], "placeholder": true },
-    { "id": "shade", "text": "Some odd sorts about at night, lately.", "needs": ["flag guild-trust"], "placeholder": true }
+    { "id": "shade", "text": "Some odd sorts about at night, lately.", "needs": ["flag guild-trust"], "placeholder": true },
+    { "id": "larder-rat", "text": "There's a rat in my larder, under the stairs. Big as a boot.", "needs": ["no-flag cat-at-inn"], "placeholder": true },
+    { "id": "rat-cheese", "text": "That rat's been at the cheese again.", "needs": ["no-flag cat-at-inn"], "placeholder": true },
+    { "id": "not-the-stew", "text": "The hearth, yes. The stew, no.", "needs": ["flag cat-at-inn"], "placeholder": true },
+    { "id": "cat-hand", "text": "If I ever tried that, the old bastard would leave my hand in pieces.", "needs": ["flag cat-at-inn", "timer cat-petted"] }
   ]
 }

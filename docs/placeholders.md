@@ -8,7 +8,7 @@ placeholder, then take its mark away (or the field's name from the list). The ga
 **Not here:** anything written by hand; this file is rebuilt from `content/`. The art's placeholders are listed under
 their `CR-n` task in `DEV_PLAN.md`.
 
-## buffs (15)
+## buffs (16)
 
 | id | what is a placeholder |
 |---|---|
@@ -27,8 +27,9 @@ their `CR-n` task in `DEV_PLAN.md`.
 | singed-hat | all of it |
 | snap-elixir | all of it |
 | veil-elixir | all of it |
+| warm-and-calm | text |
 
-## chatter (18)
+## chatter (22)
 
 | id | what is a placeholder |
 |---|---|
@@ -48,6 +49,10 @@ their `CR-n` task in `DEV_PLAN.md`.
 | innkeeper / late | the line |
 | innkeeper / alchemist-owes | the line |
 | innkeeper / shade | the line |
+| innkeeper / larder-rat | the line |
+| innkeeper / rat-cheese | the line |
+| innkeeper / not-the-stew | the line |
+| old-cat | all of it |
 | onion-grandma | all of it |
 | scholar | all of it |
 
@@ -57,7 +62,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 |---|---|
 | rogue-fisher | effects |
 
-## events (48)
+## events (52)
 
 | id | what is a placeholder |
 |---|---|
@@ -92,6 +97,10 @@ their `CR-n` task in `DEV_PLAN.md`.
 | mechanical-bird-again | all of it |
 | mechanical-bird | all of it |
 | nightfall | all of it |
+| old-cat-hearth | all of it |
+| old-cat-meets | all of it |
+| old-cat-trusts | all of it |
+| old-cat | all of it |
 | onion-grandma | all of it |
 | prisoner-guard | all of it |
 | quest-bottle-reward | all of it |
@@ -300,7 +309,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | watershield | name, flavor, value |
 | waterwheel-plant | flavor |
 
-## locations (33)
+## locations (39)
 
 | id | what is a placeholder |
 |---|---|
@@ -324,6 +333,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | town / inn / hotspot stairs | all of it |
 | town / inn / hotspot hearth | all of it |
 | town / inn / hotspot fire | all of it |
+| town / inn / hotspot cat-asleep | all of it |
 | town / inn / hotspot slate | all of it |
 | town / inn / hotspot scholar | all of it |
 | town / inn / hotspot innkeeper | all of it |
@@ -337,6 +347,11 @@ their `CR-n` task in `DEV_PLAN.md`.
 | town / hotspot bird | all of it |
 | town / hotspot shade | all of it |
 | town / hotspot thief | all of it |
+| town / hotspot cat-stranger | all of it |
+| town / hotspot cat-wary | all of it |
+| town / hotspot cat-curious | all of it |
+| town / hotspot cat-friend | all of it |
+| town / hotspot cat-trusted | all of it |
 
 ## people (8)
 

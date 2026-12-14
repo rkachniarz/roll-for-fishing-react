@@ -257,9 +257,10 @@ export function hoursText(minutes) {
 
 /**
  * A buff's duration as words.
- * @param {{ casts?: number, attempts?: number, minutes?: number, ms?: number }} d
+ * @param {{ casts?: number, attempts?: number, minutes?: number, ms?: number, sunrise?: boolean }} d
  */
 export function durationText(d) {
+  if (d.sunrise) return t('duration.sunrise');
   if (d.casts !== undefined) return t('duration.casts', { n: d.casts });
   if (d.attempts !== undefined) return t('duration.attempts', { n: d.attempts });
   if (d.minutes !== undefined) return t('duration.minutes', { hours: hoursText(d.minutes) });

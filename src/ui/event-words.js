@@ -10,6 +10,17 @@ import { levelFor } from '../engine/state.js';
 import { clock } from '../engine/time.js';
 import { className } from '../engine/character.js';
 import { personName, stranger } from '../engine/people.js';
+import { nameOf } from '../engine/events.js';
+
+/** Every word an event's `name:` names (D250), each a text word as `{cat}`. */
+const NAMED = (() => {
+  /** @type {Set<string>} */
+  const named = new Set();
+  for (const e of Object.values(content.events)) {
+    for (const sl of Object.values(e.slides)) for (const c of sl.choices) for (const f of c.effects) if (f.kind === 'name') named.add(f.id);
+  }
+  return [...named];
+})();
 
 /**
  * A moment in the words the time and weather panel shows (D244): the season and its day, `Spring 21`, and the part
@@ -60,6 +71,8 @@ export function eventWords(state) {
     race: lowerFirst(race),
     Race: upperFirst(race),
     stranger: who ? personName(stranger(state.seed, who.label, { people: who.people, sex: who.sex })) : '',
+    // What the player has named (D250): `{cat}`, the word itself until it is named.
+    ...Object.fromEntries(NAMED.map((id) => [id, nameOf(state, id)])),
   };
 }
 

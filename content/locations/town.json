@@ -58,6 +58,69 @@
       "event": "guild-offer",
       "chatter": "guild-man",
       "placeholder": true
+    },
+    {
+      "id": "cat-stranger",
+      "x": 228,
+      "y": 192,
+      "w": 13,
+      "h": 9,
+      "shape": "ellipse",
+      "colour": "#1c1c22",
+      "needs": ["flag cat-met", "no-flag cat-at-inn", "count cat-trust 0..2"],
+      "event": "old-cat",
+      "placeholder": true
+    },
+    {
+      "id": "cat-wary",
+      "x": 184,
+      "y": 188,
+      "w": 13,
+      "h": 9,
+      "shape": "ellipse",
+      "colour": "#1c1c22",
+      "needs": ["flag cat-met", "no-flag cat-at-inn", "count cat-trust 3..5"],
+      "event": "old-cat",
+      "placeholder": true
+    },
+    {
+      "id": "cat-curious",
+      "x": 128,
+      "y": 186,
+      "w": 13,
+      "h": 9,
+      "shape": "ellipse",
+      "colour": "#1c1c22",
+      "needs": ["flag cat-met", "no-flag cat-at-inn", "count cat-trust 6..9"],
+      "event": "old-cat",
+      "chatter": "old-cat",
+      "placeholder": true
+    },
+    {
+      "id": "cat-friend",
+      "x": 72,
+      "y": 171,
+      "w": 13,
+      "h": 9,
+      "shape": "ellipse",
+      "colour": "#1c1c22",
+      "needs": ["flag cat-met", "no-flag cat-at-inn", "count cat-trust 10..13"],
+      "event": "old-cat",
+      "chatter": "old-cat",
+      "placeholder": true
+    },
+    {
+      "id": "cat-trusted",
+      "x": 72,
+      "y": 171,
+      "w": 13,
+      "h": 9,
+      "shape": "ellipse",
+      "colour": "#1c1c22",
+      "needs": ["flag cat-met", "no-flag cat-at-inn", "count cat-trust 14+"],
+      "event": "old-cat-trusts",
+      "chatter": "old-cat",
+      "placeholder": true
     }
   ],
   "spots": [
@@ -108,6 +171,19 @@
           "h": 14,
           "shape": "triangle",
           "colour": "#e07a2a",
+          "placeholder": true
+        },
+        {
+          "id": "cat-asleep",
+          "x": 80,
+          "y": 144,
+          "w": 18,
+          "h": 7,
+          "shape": "ellipse",
+          "colour": "#1c1c22",
+          "needs": ["flag cat-at-inn"],
+          "event": "old-cat-hearth",
+          "chatter": "old-cat",
           "placeholder": true
         },
         {

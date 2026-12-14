@@ -219,6 +219,8 @@ function describeEvent(e) {
     }
     case 'event-xp':
       return [t('log.event-xp', { xp: e.xp })];
+    case 'event-named':
+      return [t('log.event-named', { name: e.name })];
     case 'event-roll':
       return [t(e.made ? 'log.event-roll-made' : 'log.event-roll-missed', { die: e.die, result: e.result })];
     case 'event-lost-fish': {

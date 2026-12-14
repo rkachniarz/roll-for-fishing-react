@@ -367,6 +367,18 @@ export function createBench(root, { getState, setState, overrides, extraSources,
         button('Forget seen events', () => edit((s) => ({ ...s, eventsSeen: {} }))),
         button('Clear flags and timers', () => edit((s) => ({ ...s, flags: {}, timers: {} }))),
       ]),
+      // The old cat's arc (8.9, D251): its trust, the stages on the square, and the cat at the inn's hearth.
+      el('div', { className: 'dev-row' }, [
+        'Old cat ',
+        ...[0, 3, 6, 10, 14].map((n) => button(`trust ${n}`, () => edit((s) => ({ ...s, flags: { ...s.flags, 'cat-met': true, 'cat-trust': n } })))),
+        button('at the inn', () => edit((s) => ({ ...s, flags: { ...s.flags, 'cat-met': true, 'cat-trust': 14, 'cat-named': true, 'cat-at-inn': true }, names: { ...s.names, cat: s.names?.cat ?? 'Cat' } }))),
+        button('a new day for it', () =>
+          edit((s) => {
+            const { 'cat-fed': _fed, 'cat-petted': _petted, ...timers } = s.timers ?? {};
+            return { ...s, timers };
+          }),
+        ),
+      ]),
       eventsLine,
     ]),
     section('Buffs', [el('div', { className: 'dev-row' }, [button('+ Fish Find buff, 3 casts', () => addBuff('casts')), button('+ Fish Find buff, 2 min', () => addBuff('ms')), button('+ debuff, 90 s', () => addBuff('debuff'))]), buffsLine]),

@@ -920,6 +920,9 @@ hostile branch above stays).
 once-a-day buff; a choice where the player types a name, saved, with a text word for it (such as `{cat}`); the
 petting minigame ported (the minigame-port skill). The rest is content in words the event format already has.
 
+**Built:** 8.9 (D249–D252): the whole arc in town, steps 1 to 7, and the petting ported; the square's places for the
+cat are placeholders. **Still open:** the hostile branch, and the cat at the spot below.
+
 **Later, not the demo:** the cat at the fishing spot, watching the bobber (the owner's pick: a kinder strike window
 and now and then a gift; the small fish it would have taken as a toll is dropped, by its nature above).
 

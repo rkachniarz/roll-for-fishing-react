@@ -25,7 +25,7 @@ import { rollStats } from './character.js';
 import { startInn } from './inn.js';
 
 /** Bump with a migration below whenever the shape changes. */
-export const SAVE_VERSION = 40;
+export const SAVE_VERSION = 41;
 
 /**
  * One stream per consumer (D4): drawing more from one never shifts another.
@@ -159,6 +159,8 @@ export const STREAMS = ['cast-timing', 'fishing', 'line', 'effects', 'weather', 
  * @property {import('./omens.js').Omens} omens  The green sun and the blood moon that came, last of each (D211).
  * @property {import('./inn.js').Inn} inn  Who is in the inn today, rolled at sunrise from the `inn` stream, and what
  *   is remembered of everyone who has come (D242, D243, D248).
+ * @property {Record<string, string>} names  What the player has named, by the word an event's `name:` gives it
+ *   (D250): `{ cat: 'Smudge' }`, read in event text as `{cat}`.
  * @property {Record<string, true>} tasted  Species the player has eaten, raw or in a bowl, and so
  *   knows the taste of (D138).
  */
@@ -258,6 +260,7 @@ export function newGame({ seed, character, month }) {
     minigame: null,
     lastMinigame: null,
     tasted: {},
+    names: {},
     lineDepth: null,
     water: weather.temperature,
     waterSlow: weather.temperature,
@@ -326,6 +329,8 @@ const easier = (fish) => (typeof fish?.difficulty === 'number' ? { ...fish, diff
  * @type {Record<number, (save: any) => any>}
  */
 const MIGRATIONS = {
+  // 40 -> 41 (D250): names the player types for things (the old cat's); none yet.
+  40: (save) => ({ ...save, names: {} }),
   // 39 -> 40 (D248): who is in the inn, with its own stream; the day the save is in rolled at once, as a new game's.
   39: (save) => {
     // Not a game at all (no seed): left for the loader to refuse.

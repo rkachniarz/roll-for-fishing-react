@@ -11,13 +11,14 @@
     "debuff": { "description": "Red, and can't be cancelled (R12.7).", "type": "boolean" },
     "effects": { "type": "array", "items": { "$ref": "common.schema.json#/definitions/effect" } },
     "duration": {
-      "description": "One of: casts (spent when the line goes out, R1.5), attempts at a catch (D96), game minutes (R19.5), or real milliseconds while the game is open (D32).",
+      "description": "One of: casts (spent when the line goes out, R1.5), attempts at a catch (D96), game minutes (R19.5), real milliseconds while the game is open (D32), or until the next sunrise, the rest of the day (D241, D252).",
       "type": "object",
       "properties": {
         "casts": { "type": "integer", "minimum": 1 },
         "attempts": { "type": "integer", "minimum": 1 },
         "minutes": { "type": "integer", "minimum": 1 },
-        "ms": { "type": "integer", "minimum": 1 }
+        "ms": { "type": "integer", "minimum": 1 },
+        "sunrise": { "description": "Until the next sunrise: the rest of the world's day (D241, D252).", "const": true }
       },
       "minProperties": 1,
       "maxProperties": 1,

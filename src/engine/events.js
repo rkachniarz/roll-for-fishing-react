@@ -32,7 +32,8 @@
 // out at. One set "while here" is bound to the location and spot it was set
 // at, and goes when the player is anywhere else (`tendTimers`, on arriving and
 // after every cast). One set for the `next half-year` (8.20) runs out on a
-// random day of the half of the year after the one it was set in.
+// random day of the half of the year after the one it was set in. One set `till sunrise` (D249) runs out at the
+// next sunrise, the start of the world's day (D241): once a day, as the old cat's feeding.
 //
 // A choice that hands things in by tally (`lose: fish epic tally bird-epic to
 // bird-order`, 8.22) takes only what the counter still lacks and counts it in;
@@ -57,7 +58,7 @@
 import { content } from '../generated/content.js';
 import { pick } from './tables.js';
 import { diceFrom, levelFor } from './state.js';
-import { clock, clockOf } from './time.js';
+import { clock, clockOf, nextSunrise } from './time.js';
 import { RARITIES, rollFish, sameFish, sizeBands, unstackFish } from './fish.js';
 import { eventInDemo, learn, placeOpen, spotInDemo, spotKnown } from './knowledge.js';
 import { hasPerk, levelUp } from './perks.js';
@@ -297,7 +298,8 @@ export function textNow(state, parts) {
  * requirements aren't met is hidden (the prototype's rule).
  * @param {GameState} state
  * @returns {{ id: string, title: string[], art?: string, face?: string, text: string[],
- *   choices: { index: number, text: string[] }[] } | null}
+ *   choices: { index: number, text: string[], asks?: string }[] } | null}  `asks`: the choice wants a name typed
+ *   for that (`name:`, D250).
  */
 export function openSlide(state) {
   // Hidden while a minigame it started is played (14.1, D206).
@@ -313,10 +315,45 @@ export function openSlide(state) {
     ...(event.face ? { face: event.face } : {}),
     text: textNow(state, slide.text),
     choices: slide.choices
-      .map((/** @type {Choice} */ c, /** @type {number} */ index) => ({ index, text: textNow(state, c.text), ok: choiceOpen(state, c) }))
+      .map((/** @type {Choice} */ c, /** @type {number} */ index) => ({ index, text: textNow(state, c.text), ok: choiceOpen(state, c), asks: asksName(c) }))
       .filter((/** @type {{ ok: boolean }} */ c) => c.ok)
-      .map(({ index, text }) => ({ index, text })),
+      .map(({ index, text, asks }) => ({ index, text, ...(asks ? { asks } : {}) })),
   };
+}
+
+/**
+ * What a choice asks the player to name (`name: cat`, D250), if anything.
+ * @param {Choice} choice
+ */
+function asksName(choice) {
+  const naming = choice.effects.find((e) => e.kind === 'name');
+  return naming?.kind === 'name' ? naming.id : null;
+}
+
+/**
+ * The longest name the player can type (D250), in characters: room on one line of a pop-up and in chatter.
+ * @knob
+ */
+export const NAME_MAX = 20;
+
+/**
+ * A typed name made safe to keep (D250): control characters out, runs of spaces as one, trimmed, at most
+ * `NAME_MAX` characters (whole characters, so an emoji is never cut in half). Empty if nothing is left.
+ * @param {unknown} typed
+ */
+export function cleanName(typed) {
+  if (typeof typed !== 'string') return '';
+  const flat = typed.normalize('NFC').replace(/\p{C}/gu, '').replace(/\s+/g, ' ').trim();
+  return [...flat].slice(0, NAME_MAX).join('').trim();
+}
+
+/**
+ * What the player named something (D250), or before then the word itself, capitalised: `Cat`.
+ * @param {{ names?: Record<string, string> }} state
+ * @param {string} id
+ */
+export function nameOf(state, id) {
+  return state.names?.[id] ?? id.charAt(0).toUpperCase() + id.slice(1);
 }
 
 /**
@@ -597,14 +634,19 @@ export function afterCast(state, dice, { found, caught, empty = false, fill = 10
  * slide or the end.
  * @param {GameState} state
  * @param {number} index  The choice's place on the slide (openSlide's `index`).
+ * @param {{ typed?: string }} [options]  The name the player typed, for a choice that asks one (`name:`, D250).
  * @returns {{ state: GameState, events: GameEvent[] }}
  */
-export function choose(state, index) {
+export function choose(state, index, { typed } = {}) {
   if (!state.event) return { state, events: [] };
   const event = content.events[state.event.id];
   /** @type {Choice | undefined} */
   const choice = event?.slides[state.event.slide]?.choices[index];
   if (!choice || !choiceOpen(state, choice)) return { state, events: [] };
+  // A choice that names something (D250) is taken only with a name typed.
+  const naming = choice.effects.find((e) => e.kind === 'name');
+  const name = cleanName(typed);
+  if (naming && !name) return { state, events: [] };
 
   const next = structuredClone(state);
   const levelBefore = levelFor(next.character.xp);
@@ -633,6 +675,10 @@ export function choose(state, index) {
       const rolled = effect.seed !== undefined ? { gaps: [], seed: effect.seed }
         : effect.again && last?.game === effect.game ? { gaps: [], seed: last.seed } : rollMinigame(effect.game, dice.minigames);
       game = { game: effect.game, species: effect.species, ...rolled, setup: effect.setup ?? null, win: to, lose: effect.else, moved: false };
+    } else if (effect.kind === 'name') {
+      // The name the player typed (D250), kept in the save from now on.
+      next.names = { ...(next.names ?? {}), [effect.id]: name };
+      events.push({ type: 'event-named', id: effect.id, name });
     } else events.push(...applyEffect(next, effect, dice));
   }
   next.streams = commit();
@@ -777,6 +823,11 @@ function applyEffect(state, effect, dice) {
       // A day of the next half of the year (8.20), from the `events` stream: so at most one a half.
       if (effect.unit === 'half-year') {
         state.timers = { ...state.timers, [effect.name]: { time: nextHalfYear(state.time, dice.events) } };
+        return [];
+      }
+      // Once a day (D241, D249): it runs out at the next sunrise, however near, not 24 hours on.
+      if (effect.unit === 'sunrise') {
+        state.timers = { ...state.timers, [effect.name]: { time: nextSunrise(state.time) } };
         return [];
       }
       // From now (8.17): a fixed length, or a die from the `events` stream and what it adds; at least 1.

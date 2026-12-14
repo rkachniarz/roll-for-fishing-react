@@ -19,6 +19,7 @@ import { finishMinigame } from '../engine/events.js';
 import { fishBombs } from '../engine/fish-bombs.js';
 import { fishRace } from '../engine/fish-race.js';
 import { fishSwim } from '../engine/fish-swim.js';
+import { catPetting } from '../engine/cat-petting.js';
 import { ROLL_MS } from '../scene/dice.js';
 import { DRAWINGS } from '../scene/minigames.js';
 import { showDice } from '../settings.js';
@@ -38,6 +39,7 @@ const RULES = {
   'fish-swim': fishSwim,
   'fish-bombs': fishBombs,
   'fish-race': fishRace,
+  'cat-petting': catPetting,
 };
 
 /** How long a run's end stays on screen, won or lost, before the event goes on. @knob */
@@ -90,6 +92,25 @@ export function kickMinigame(point) {
   run = now.rules.tap(current(now.game, now.rules), point);
 }
 
+/**
+ * The pointer moved over the scene (cat-petting's drag, D252): only a game with `move` takes it.
+ * @param {{ x: number, y: number } | null} point  In the play area's pixels; null, it left the scene.
+ * @param {boolean} down  Pressed (a mouse button, or a finger).
+ */
+export function moveMinigame(point, down) {
+  const now = playing();
+  if (!now?.rules.move || doneAt || (!run && !point)) return;
+  run = now.rules.move(current(now.game, now.rules), point, down);
+}
+
+/** The Leave button or Escape (cat-petting, D252): a game that never ends by itself ends. @returns {boolean} Taken. */
+export function leaveMinigame() {
+  const now = playing();
+  if (!now?.rules.leave || doneAt) return false;
+  run = now.rules.leave(current(now.game, now.rules));
+  return true;
+}
+
 /** A press let go: in fish-race (14.4) the fish slows. */
 export function releaseMinigame() {
   const now = playing();
@@ -125,6 +146,10 @@ export function updateMinigame(now) {
   const hint = $('minigameHint');
   hint.hidden = status !== 'waiting';
   hint.textContent = t(`minigame.${game.game}.hint`);
+  // A game that never ends by itself shows Leave, bottom right, until it's over (cat-petting, D252).
+  const leave = $('minigameLeave');
+  leave.hidden = !rules.leave || isOver(status);
+  leave.textContent = t('minigame.leave');
   // How it's going, for tools/verify.mjs.
   document.body.dataset.minigame = status;
   for (const [key, value] of Object.entries(drawing?.report?.(run, scene.toClient) ?? {})) {
@@ -195,4 +220,5 @@ export function resetMinigamePage() {
   for (const key of reported) delete document.body.dataset[key];
   reported.clear();
   $('minigameHint').hidden = true;
+  $('minigameLeave').hidden = true;
 }

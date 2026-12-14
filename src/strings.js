@@ -150,6 +150,9 @@ const UI_STRINGS = {
   // A choice's roll (D192): the die and whether it was enough, never the total, which would show Luck (R6.7).
   // The choice taken in an event, in the log (13.2, D202).
   'log.event-choice': '> {choice}',
+  // A name the player typed for something (D250).
+  'log.event-named': 'Named: {name}.',
+  'event.name-placeholder': 'Type a name',
   'log.event-roll-made': 'You roll a {die}: {result}. It is enough.',
   'log.event-roll-missed': 'You roll a {die}: {result}. It is not enough.',
 
@@ -529,9 +532,28 @@ const UI_STRINGS = {
   'duration.casts': '{n} casts',
   'duration.attempts': '{n} attempts',
   'duration.minutes': '{hours}',
+  // A buff for the rest of the day (D252): until the next sunrise (D241).
+  'duration.sunrise': 'until sunrise',
   'duration.ms': '{n} min',
   'dive.time': '{seconds}s',
   'minigame.fish-swim.hint': 'Tap to swim',
+  // Leave, for a minigame that never ends by itself (cat-petting, D252).
+  'minigame.leave': 'Leave',
+  // The old cat's petting (8.9, D252): the prototype's words; the purrs and the "meh" lines are its chatter.
+  'minigame.cat-petting.hint': 'Stroke the old cat',
+  'minigame.cat-petting.purr-1': 'Prrrrr…',
+  'minigame.cat-petting.purr-2': 'Prrt.',
+  'minigame.cat-petting.purr-3': 'Mrrrp.',
+  'minigame.cat-petting.purr-4': 'Rrrrrrr…',
+  'minigame.cat-petting.purr-5': '*a slow blink*',
+  'minigame.cat-petting.purr-6': '*kneads the rug*',
+  'minigame.cat-petting.purr-7': 'Mrrm.',
+  'minigame.cat-petting.meh-1': '*an ear flicks*',
+  'minigame.cat-petting.meh-2': 'Mm?',
+  'minigame.cat-petting.meh-3': '*a tail twitch*',
+  'minigame.cat-petting.zzz': 'Z z z',
+  'minigame.cat-petting.buff': 'Warm and Calm',
+  'minigame.cat-petting.buffLine': 'The old cat purrs like a cart on cobbles.',
   'minigame.fish-bombs.hint': 'Tap a fish to throw it back',
   'minigame.fish-bombs.need': '{need}+',
   'minigame.fish-bombs.hit': '{value} Hit!',
@@ -610,6 +632,24 @@ const UI_STRINGS = {
  * owner's (CR-13 and the like). Content marks its own with "placeholder".
  */
 export const PLACEHOLDER_UI = new Set([
+  // The old cat's petting (8.9, D252): the prototype's words, Claude's, until the owner's.
+  'minigame.leave',
+  'minigame.cat-petting.hint',
+  'minigame.cat-petting.purr-1',
+  'minigame.cat-petting.purr-2',
+  'minigame.cat-petting.purr-3',
+  'minigame.cat-petting.purr-4',
+  'minigame.cat-petting.purr-5',
+  'minigame.cat-petting.purr-6',
+  'minigame.cat-petting.purr-7',
+  'minigame.cat-petting.meh-1',
+  'minigame.cat-petting.meh-2',
+  'minigame.cat-petting.meh-3',
+  'minigame.cat-petting.zzz',
+  'minigame.cat-petting.buffLine',
+  // A name the player types (D250): plain words until the owner's.
+  'log.event-named',
+  'event.name-placeholder',
   // Who is in the inn (D248): plain words until the owner's.
   'hud.guests',
   'guests.none',

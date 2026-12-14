@@ -1261,7 +1261,8 @@ needs: caught epic 1
 test('the mechanical bird: it comes after the first epic fish, takes its order in one hand-in, flies off, and brings goblin gear (8.18, 8.22)', () => {
   const square = (/** @type {Record<string, number>} */ rarities) => {
     const g = game();
-    return /** @type {GameState} */ ({ ...g, location: 'town', spot: 'square', book: { ...g.book, rarities }, flags: { 'town-open': true, 'met-innkeeper': true } });
+    // The old cat met already (8.9): its first meeting would open on arriving with fish.
+    return /** @type {GameState} */ ({ ...g, location: 'town', spot: 'square', book: { ...g.book, rarities }, flags: { 'town-open': true, 'met-innkeeper': true }, eventsSeen: { ...g.eventsSeen, 'old-cat-meets': 1 } });
   };
   assert.deepEqual(arrive(structuredClone(square({ rare: 9, legendary: 1 }))), [], 'no epic fish caught yet: not yet');
   let s = structuredClone(square({ epic: 1 }));

@@ -2103,3 +2103,25 @@ button.perk[aria-pressed='true'] {
   color: #f3ead2;
   text-shadow: 1px 1px 0 #000, -1px 1px 0 #000, 1px -1px 0 #000, -1px -1px 0 #000, 0 1px 0 #000, 0 -1px 0 #000, 1px 0 0 #000, -1px 0 0 #000;
 }
+
+/* A choice that asks for a name (D250): the field above its button. */
+.event-naming {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Leave, bottom right of the scene, for a minigame that never ends by itself (the old cat's petting, D252). */
+.minigame-leave {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  z-index: 3;
+  padding: 2px 10px;
+  font-size: calc(14px * var(--type));
+  opacity: 0.85;
+}
+
+.minigame-leave[hidden] {
+  display: none;
+}

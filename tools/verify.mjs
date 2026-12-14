@@ -1485,7 +1485,7 @@ await check('chatter: the innkeeper says a line over their head, pale and outlin
     return { text: el.textContent ?? '', speaker: el.dataset.speaker, colour: style.color, background: style.backgroundColor, left: el.style.left, top: el.style.top, bottom: box.bottom, middle: box.left + box.width / 2 };
   });
   const keeper = JSON.parse((await page.getAttribute('body', 'data-hotspots')) ?? '{}').innkeeper;
-  const lines = ['I wish I had some dwarven mead.', 'Another log on the fire, then.', 'Some odd sorts about at night, lately.', 'That Alchemist owes me for three bowls of stew.'];
+  const lines = ['I wish I had some dwarven mead.', 'Another log on the fire, then.', 'Some odd sorts about at night, lately.', 'That Alchemist owes me for three bowls of stew.', "There's a rat in my larder, under the stairs. Big as a boot.", "That rat's been at the cheese again."];
   report('chatter: an innkeeper line', lines.includes(line.text) && /innkeeper$/.test(line.speaker ?? ''), JSON.stringify(line));
   report('chatter: over their head', Boolean(keeper) && line.bottom < keeper.y && Math.abs(line.middle - keeper.x) < 4, JSON.stringify({ line, keeper }));
   report('chatter: pale, no box, on whole pixels', line.colour === 'rgb(243, 234, 210)' && line.background === 'rgba(0, 0, 0, 0)' && /^-?\d+px$/.test(line.left) && /^-?\d+px$/.test(line.top), JSON.stringify(line));
@@ -1620,6 +1620,99 @@ await check("who is in the inn: the slate opens the list of names and roles, the
   await page.keyboard.press('Escape');
   await page.waitForSelector('#pane', { state: 'hidden', timeout: 2000 }).catch(() => {});
   report('who is in the inn: Escape closes the list', await page.isHidden('#pane'));
+});
+
+await check("the old cat: on the square by its stage, fed from a tap; asleep by the inn's fire, the petting opens, Leave ends it (8.9)", DESKTOP, '?seed=1', async (page) => {
+  /**
+   * The saved game, changed and loaded again: in town by day, the old cat met, with these flags and names.
+   * @param {string} spot @param {Record<string, any>} flags @param {Record<string, string>} names
+   */
+  const loadWith = async (spot, flags, names) => {
+    await page.evaluate(([spot, flags, names]) => {
+      const save = JSON.parse(localStorage.getItem('roll-for-fishing:save:1') ?? '{}');
+      save.location = 'town';
+      save.spot = spot;
+      save.time = Math.floor(save.time / 1440) * 1440 + 11 * 60;
+      save.places = { ...save.places, town: 'open' };
+      save.flags = { ...save.flags, 'town-open': true, 'met-innkeeper': true, 'cat-met': true, ...flags };
+      save.names = { ...save.names, ...names };
+      save.eventsSeen = { ...save.eventsSeen, 'old-cat-meets': 1 };
+      save.event = null;
+      localStorage.setItem('roll-for-fishing:save:1', JSON.stringify(save));
+    }, /** @type {const} */ ([spot, flags, names]));
+    await page.reload();
+    await loadFrom(page, 1);
+    await page.waitForSelector('body[data-phase="idle"]', { timeout: 15000 });
+    if (await page.isVisible('#event[open]')) {
+      await page.waitForTimeout(450);
+      await page.click('#eventChoices button:last-child');
+      await page.waitForFunction(() => !document.querySelector('#event[open]'), null, { timeout: 2000 });
+    }
+    return /** @type {Record<string, { x: number, y: number }>} */ (JSON.parse((await page.getAttribute('body', 'data-hotspots')) ?? '{}'));
+  };
+
+  // Curious (6 to 9): nearer the inn, waiting; a tap opens its event, with nothing to give it.
+  let here = await loadWith('square', { 'cat-trust': 7 }, {});
+  report('the old cat: on the square, at its Curious place', Boolean(here['cat-curious']) && !here['cat-stranger'] && !here['cat-friend'], Object.keys(here).join());
+  if (!here['cat-curious']) return;
+  await page.mouse.click(here['cat-curious'].x, here['cat-curious'].y);
+  await page.waitForSelector('#event[open]', { timeout: 2000 });
+  const square = await page.evaluate(() => ({ title: document.getElementById('eventTitle')?.textContent ?? '', text: document.getElementById('eventText')?.textContent ?? '' }));
+  report('the old cat: a tap opens it, waiting for you nearer the inn and meowing', /^The old cat/.test(square.title) && /meows once/.test(square.text), JSON.stringify(square));
+  await page.screenshot({ path: 'dist/verify/old-cat-square.png' });
+  await page.waitForTimeout(450);
+  await page.click('#eventChoices button:has-text("Leave it be")');
+  await page.waitForFunction(() => !document.querySelector('#event[open]'), null, { timeout: 2000 });
+
+  // Trusted (14): by the inn's door, and the naming asks for a name.
+  here = await loadWith('square', { 'cat-trust': 14 }, {});
+  report('the old cat: trusted, by the inn\'s door', Boolean(here['cat-trusted']), Object.keys(here).join());
+  if (here['cat-trusted']) {
+    await page.mouse.click(here['cat-trusted'].x, here['cat-trusted'].y);
+    await page.waitForSelector('#event[open]', { timeout: 2000 });
+    const naming = await page.evaluate(() => ({
+      text: document.getElementById('eventText')?.textContent ?? '',
+      field: Boolean(document.querySelector('#eventChoices input.event-name')),
+      greyed: /** @type {HTMLButtonElement | null} */ (document.querySelector('.event-naming button'))?.disabled,
+    }));
+    report('the old cat: the naming, in the owner\'s words, a field for the name and its button greyed until one is typed', /Name me, /.test(naming.text) && naming.field && naming.greyed === true, JSON.stringify(naming));
+    await page.waitForTimeout(450);
+    await page.fill('#eventChoices input.event-name', 'Smudge');
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => /Smudge/.test(document.getElementById('eventText')?.textContent ?? ''), null, { timeout: 2000 }).catch(() => {});
+    report('the old cat: Enter names it, and the next slide says its name', /^"Smudge\./.test((await page.textContent('#eventText')) ?? ''));
+    await page.screenshot({ path: 'dist/verify/old-cat-named.png' });
+  }
+
+  // At the inn: asleep by the fire; a tap opens the petting, Leave ends it before the meter fills.
+  here = await loadWith('inn', { 'cat-trust': 14, 'cat-named': true, 'cat-at-inn': true }, { cat: 'Smudge' });
+  report('the old cat: asleep by the inn\'s fire', Boolean(here['cat-asleep']), Object.keys(here).join());
+  if (!here['cat-asleep']) return;
+  await page.mouse.click(here['cat-asleep'].x, here['cat-asleep'].y);
+  await page.waitForSelector('#event[open]', { timeout: 2000 });
+  report('the old cat: its event, by its name', ((await page.textContent('#eventTitle')) ?? '').startsWith('Smudge by the fire'));
+  await page.waitForTimeout(450);
+  await page.click('#eventChoices button:has-text("Pet Smudge")');
+  await page.waitForSelector('body[data-minigame="waiting"]', { timeout: 2000 });
+  report(
+    'the old cat: the petting opens, the hint and Leave showing',
+    !(await page.isVisible('#event')) && (await page.isVisible('#minigameHint')) && (await page.isVisible('#minigameLeave')) && Boolean(await page.getAttribute('body', 'data-cat-pose')),
+    String(await page.getAttribute('body', 'data-cat-pose')),
+  );
+  // A drag across the middle of the picture: the first press starts it.
+  const box = /** @type {{ x: number, y: number, width: number, height: number }} */ (await page.locator('#scene').boundingBox());
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  for (let i = 0; i < 10; i++) await page.mouse.move(box.x + box.width / 2 + (i % 2 ? 12 : -12), box.y + box.height / 2);
+  await page.mouse.up();
+  await page.waitForSelector('body[data-minigame="playing"]', { timeout: 2000 }).catch(() => {});
+  report('the old cat: a press starts the visit, the hint goes', (await page.getAttribute('body', 'data-minigame')) === 'playing' && !(await page.isVisible('#minigameHint')));
+  await page.screenshot({ path: 'dist/verify/old-cat-petting.png' });
+  await page.click('#minigameLeave');
+  await page.waitForSelector('#event[open]', { timeout: 4000 }).catch(() => {});
+  report('the old cat: Leave before the meter fills ends it, no buff, the event goes on', ((await page.textContent('#eventText')) ?? '') === 'You leave Smudge to its dreams.' && (await page.isHidden('#minigameLeave')));
+  await page.click('#eventChoices button:has-text("Get up quietly")');
+  await page.waitForFunction(() => !document.querySelector('#event[open]'), null, { timeout: 2000 });
 });
 
 /** A made-up event with a roll that can't miss (D192), put into the content as the page loads it. */

@@ -957,6 +957,11 @@ function checkEvents(all, errors, warnings, root) {
     }
   }
 
+  // What the player names (D250): `name: cat` anywhere makes {cat} a text word in every event.
+  const named = new Set();
+  for (const e of /** @type {any[]} */ (Object.values(all.events))) {
+    for (const sl of /** @type {any[]} */ (Object.values(e.slides))) for (const c of sl.choices) for (const f of c.effects) if (f.kind === 'name') named.add(f.id);
+  }
   for (const event of Object.values(all.events)) {
     const where = `content/events/${event.id}.md`;
     for (const need of event.needs) checkNeed(where, need);
@@ -974,7 +979,7 @@ function checkEvents(all, errors, warnings, root) {
         if (typeof part !== 'string') for (const need of part.needs) checkNeed(at, need);
         for (const s of strings) {
           for (const m of s.matchAll(/\{(\w+)\}/g)) {
-            if (!(m[1] in PLACEHOLDERS)) errors.push(`${at}: no placeholder {${m[1]}} (known: ${Object.keys(PLACEHOLDERS).join(', ')})`);
+            if (!(m[1] in PLACEHOLDERS) && !named.has(m[1])) errors.push(`${at}: no placeholder {${m[1]}} (known: ${[...Object.keys(PLACEHOLDERS), ...named].join(', ')}; a name the player types is "name: ${m[1]}" in a choice)`);
             // Whose name {stranger} is, the front matter says (8.30, D231).
             if (m[1] === 'stranger' && !event.stranger) errors.push(`${at}: {stranger} with no "stranger:" in the front matter to say who`);
           }
