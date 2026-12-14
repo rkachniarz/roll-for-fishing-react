@@ -15,6 +15,13 @@ a plain generic sentence, a stand-in rule. A town of placeholder squares is bett
 listed under the creative task that will replace it, so nothing is forgotten; a placeholder that fits no task gets a
 new one.
 
+**Resume here (night queue, 2026-12-14):** two tasks, built in this order, each by its own fresh subagent, then
+`npm run check` and a local commit per task; push to GitHub (Pages) once, after both. (1) The inn list in the game
+(From our talks, "The wider world", with the owner's answers: a list panel). (2) Port the cat petting (8.9's
+sub-task, with the owner's answers). On a new session: `git status`, finish or reset a half-done task, `npm run
+check`, carry on with the queue, and delete this note when the queue is done. Not queued: 9.5 (skipped by the owner)
+and the laptop checks' real fix (not picked).
+
 **Where things stand:** Phases 1 to 7, 10, 12 and 13 are done, with the testers' fixes (T.1–T.4). Phase 14, minigames
 from events, is done: fish-swim, the helped fish coming back, the water devil with fish-bombs, the fish race, and
 the racing league, five races from the reedy shore to the Crimson Dorado up the river (14.1–14.5, D206–D209,
