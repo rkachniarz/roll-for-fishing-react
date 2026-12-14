@@ -2,7 +2,7 @@
 // Views that take the scene's place (R17.1, R17.5, R20.3): the town, its
 // places drawn as squares and triangles (a placeholder until CR-5), with its
 // hotspots (D194); a place's inside, the inn's, with its own; the
-// player's room with the aquarium; and under the water, for the Fighter's
+// player's room with the aquarium, as a block-out (src/scene/blockout.js); and under the water, for the Fighter's
 // dive and for Jump In, with its target on the fish that got away (D218,
 // src/scene/target.js); and the title screen's water, after the art sheet's tank. Each covers
 // the whole width, under the dice. Placeholder art (D105), all but the title's
@@ -25,6 +25,7 @@ import { POND_SILT_DRIFT, paintPondUnder, pondUnderFloor } from './pond-under.js
 import { REEDY_SILT_DRIFT, paintReedyUnder, reedyUnderFloor } from './reedy-under.js';
 import { RIVER_SILT_DRIFT, paintRiverUnder, riverUnderFloor } from './river-under.js';
 import { createTarget, cross } from './target.js';
+import { ROOM, drawBlockout } from './blockout.js';
 
 /**
  * @typedef {{ id: string, x: number, w: number, h: number, colour: string, roof: string }} Building
@@ -43,8 +44,8 @@ import { createTarget, cross } from './target.js';
 
 /** The scene's height and the play area's width (scene.js). */
 const SIZE = 256;
-/** The aquarium's tank in the room, in the play area's pixels. */
-export const TANK = { x0: 140, y0: 120, x1: 236, y1: 186 };
+/** The aquarium's tank in the room, in the play area's pixels: on the chest of drawers in ROOM (src/scene/blockout.js). */
+export const TANK = { x0: 154, y0: 98, x1: 230, y1: 142 };
 /** Where fish swim in the dive. */
 export const DEEP = { x0: 20, y0: 40, x1: 236, y1: 210 };
 /** The town's ground line. */
@@ -334,18 +335,11 @@ export function createViews(parent, rand) {
     } else if (view.kind === 'room') {
       // The tank's own bubbles, made in update: none carried in from the title or a dive.
       bubbles = [];
-      back.rect(0, 0, width, SIZE).fill('#6b4a33');
-      back.rect(0, 190, width, SIZE - 190).fill('#4e3424');
-      for (let x = 0; x < width; x += 24) back.rect(x, 0, 2, 190).fill('#5d3f2b');
-      // The window over the lake, the bed.
-      back.rect(offset + 24, 40, 60, 44).fill('#9cc7d9');
-      back.rect(offset + 24, 62, 60, 2).fill('#5d3f2b');
-      back.rect(offset + 53, 40, 2, 44).fill('#5d3f2b');
-      back.rect(offset + 16, 150, 90, 40).fill('#8a3b3b');
-      back.rect(offset + 16, 146, 26, 14).fill('#e8e0d0');
+      // The room's block-out (src/scene/blockout.js): window, bed, chest of drawers, in 3D boxes.
+      back.rect(0, 0, width, SIZE).fill(ROOM.room.left);
+      drawBlockout(back, ROOM, offset);
       if (view.tank) {
-        // The tank: a stand, the water, the glass's edge, weed and gravel.
-        back.rect(offset + TANK.x0 - 6, TANK.y1 + 4, TANK.x1 - TANK.x0 + 12, 30).fill('#3a2618');
+        // The tank on the chest of drawers: the water, the glass's edge, weed and gravel.
         back.rect(offset + TANK.x0 - 4, TANK.y0 - 6, TANK.x1 - TANK.x0 + 8, TANK.y1 - TANK.y0 + 12).fill('#c9d6d6');
         back.rect(offset + TANK.x0 - 2, TANK.y0 - 4, TANK.x1 - TANK.x0 + 4, TANK.y1 - TANK.y0 + 8).fill('#2f7d8c');
         back.rect(offset + TANK.x0 - 2, TANK.y1, TANK.x1 - TANK.x0 + 4, 4).fill('#b8a070');
