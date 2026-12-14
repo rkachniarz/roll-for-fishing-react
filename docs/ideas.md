@@ -889,7 +889,7 @@ the town (8.3); a companion at the fishing spot (8.9).
 Settled in a design talk with the owner; the numbers and the rat scene's lines are Claude's guesses (REVIEW.md). For
 the demo, the cat never comes to the water: the eye-level spots have no room for it. Trust ends at the inn instead.
 
-**Its nature.** An old black tom, yellow-eyed, one ear torn (`event/old-cat`). It never eats anything of people's
+**Its nature.** An old black tom, yellow-eyed, one ear torn (its event picture, the icon `event/old-cat`). It never eats anything of people's
 that it isn't given. It hunts, so the larder rat is fair game; only a cat that hates the player steals from them (the
 hostile branch above stays).
 
@@ -897,7 +897,8 @@ hostile branch above stays).
    trails them onto the square at a distance: an `arrive` event with `needs: fish`, once.
 2. **Where it is.** Always somewhere on the main square, in any weather, until it is let into the inn. Its exact
    spots are chosen when the square is designed, as the inn was.
-3. **Feeding.** One fish a day (`timer: cat-fed 1 days`), and rarer fish count for more: any fish +1 (`lose: fish`,
+3. **Feeding.** One fish a day, the day starting at sunrise (D241; `timer: cat-fed 1 days` would count 24 hours from the
+   feeding instead, so a timer that runs out at the next sunrise is needed), and rarer fish count for more: any fish +1 (`lose: fish`,
    the least valuable), an uncommon one +2, a rare one +3, on a counter `cat-trust`. Epic and legendary fish are never
    asked for. Trust never drops on its own; missed days cost nothing. About two weeks with ordinary fish, four or five
    days with rare ones (the owner confirmed the two weeks).
@@ -915,7 +916,8 @@ hostile branch above stays).
    (`prototypes/cat-petting/`), whose "Warm and Calm" buff, a wider strike window for the rest of the day, is the
    arc's reward.
 
-**New code it needs:** a choice where the player types a name, saved, with a text word for it (such as `{cat}`); the
+**New code it needs:** a timer that runs out at the next sunrise (D241), for the feeding and the petting's
+once-a-day buff; a choice where the player types a name, saved, with a text word for it (such as `{cat}`); the
 petting minigame ported (the minigame-port skill). The rest is content in words the event format already has.
 
 **Later, not the demo:** the cat at the fishing spot, watching the bobber (the owner's pick: a kinder strike window

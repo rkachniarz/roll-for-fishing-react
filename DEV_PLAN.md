@@ -118,14 +118,21 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
   - [ ] Bought knowledge, R4.5's tip at the inn: what it costs and what it reveals (town question 14).
 - [ ] **8.8** Raid supply orders in town: 10, 25 or 40 of one fish over several hand-ins, the progress shown,
   consumables and gear as the reward (7.7 and 7.8 are built; town questions 26–29).
-- [ ] **8.9** Companions at the fishing spot: the cat, once it trusts the player (`docs/ideas.md`, town questions
-  30–32). A placeholder cat until CR-5.
+- [ ] **8.9** The old cat's trust arc, in town (`docs/ideas.md`, "The old cat" and "The trust arc", the owner
+  2026-12-13; town questions 30–32). A placeholder cat on the square until CR-5. *The owner (2026-12-14):* build the
+  whole arc, not the petting alone.
+  - [ ] The arc: first met on arriving in town with fish; on the square, nearer the inn's door at each of five
+    stages; fed one fish a day on `cat-trust` (+1, +2 uncommon, +3 rare); the larder rat in the innkeeper's chatter
+    from the start; the naming at full trust; the rat caught and `cat-at-inn` set. New code: a timer that runs out
+    at the next sunrise (D241), and a choice where the player types a name, saved, with a text word for it. The
+    square's spots for the cat are placeholders until the square is designed.
   - [ ] Port the petting minigame (`prototypes/cat-petting/`, finished and approved by the owner 2026-12-12) with
-    the `minigame-port` skill: the old cat asleep by the inn's fire, tapped to pet, about 20 s of good petting gives
-    "Warm and Calm". Its "Needs from the game" are in the SPEC comment at the top of `cat-petting.html`.
-    *The owner's answers (2026-12-13):* the cat sleeps by the inn's fire as a hotspot that can be tapped any time;
-    only the first good petting of a day gives Warm and Calm (the prototype's assumption, now confirmed), later
-    visits are for comfort.
+    the `minigame-port` skill: the cat asleep by the inn's fire once `cat-at-inn` is set, tapped to pet any time,
+    about 20 s of good petting gives "Warm and Calm"; only the first good petting of a day (from sunrise) gives it,
+    later visits are for comfort. Its "Needs from the game" are in the SPEC comment at the top of
+    `cat-petting.html`.
+  - *Later, not the demo:* the cat at the fishing spot, watching the bobber (a kinder strike window, now and then a
+    gift); the eye-level spots have no room for it yet.
 - [ ] **8.14** Town figures from a 3D stand-in (D187): a page in this repo (as `editor.html` is; three.js as an ES
   module, no build step) where a scene's painting sits behind a few boxes and sliders move the camera (height, angle,
   lens) and the light until the boxes sit on the painted floor, bar and table; blocky figures posed there with short
