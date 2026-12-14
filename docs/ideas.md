@@ -940,13 +940,18 @@ Settled in a design talk with the owner; the numbers are Claude's guesses (REVIE
   | Nemesis | −10 to −14 | Steals every other day, scratches every 3 days, and lies in wait on the square. |
 
 - **Theft.** Walking onto the square with fish in the bucket, as often as its stage allows, it snatches the rarest
-  fish. The player gets one grab, `roll: d20 + luck 15+`: made, the cat drops it; missed, `lose: rarest fish`. An epic
+  fish. The player can grab for it, `roll: d20 + luck 15+`: made, the cat drops it; missed, `lose: rarest fish`. Or they
+  can look the other way (the owner): the fish goes, and the cat thinks a little better of them, +1 trust. An epic
   fish can go (the owner).
 - **Scratching,** on a timer of its own, apart from the theft (the owner): from Spiteful on, now and then at the inn
   it drops onto the player and scratches. A debuff, Fishing Skill −1 for 10 casts.
-- **Winning it back, with a grudge.** An enemy won't eat in front of the player, so the choice is "Leave a fish by
-  its spot and walk away": uncommon or better, +1, once a day. Back at 0 it is a stranger again, but it remembers:
-  it trusts the player only at 20, not 14. Climbing back from Nemesis is as long as falling there.
+- **A hated cat is still in town** (the owner): tapping it opens its event, as at any other stage. The player can
+  throw a fish its way, which wins trust back as feeding does (+1, +2, +3 by rarity); or shoo it, or throw a piece of
+  junk at it (−2), to deepen the grudge on purpose. One of these a day, as with feeding.
+- **Winning it back, with a grudge.** Back at 0 it is a stranger again, but it remembers: it trusts the player only
+  at 20, not 14. Climbing back from Nemesis is as long as falling there.
+- **New word it needs:** throwing one piece of junk (`lose: 1 junk`, the least valuable grey item); today only
+  `trade: junk` takes junk, and it takes all of it.
 
 **Later, not the demo:** the cat at the fishing spot, watching the bobber (the owner's pick: a kinder strike window
 and now and then a gift; the small fish it would have taken as a toll is dropped, by its nature above).
