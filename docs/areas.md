@@ -667,7 +667,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 
 **Files:** `content/chatter/`, `content/events/`, `content/locations/`, `content/rules/demo.json`, `docs/quests.md`, `schemas/chatter.schema.json`, `schemas/demo.schema.json`, `schemas/location.schema.json`, `src/engine/chatter.js`, `src/engine/events.js`, `src/engine/hotspots.js`, `src/scene/blockout.js`, `src/ui/event-words.js`, `src/ui/map.js`, `tools/event-text.mjs`, `tools/map.py`, `tools/quests.mjs`.
 
-**Tests:** `test/chatter.test.js`, `test/demo.test.js`, `test/docs.test.js`, `test/events.test.js`, `test/fish-race.test.js`, `test/game.test.js`, `test/inn.test.js`, `test/league.test.js`, `test/main-quest.test.js`, `test/minigames.test.js`, `test/old-cat.test.js`, `test/swamp-ways.test.js`, `test/town.test.js`.
+**Tests:** `test/blockout.test.js`, `test/chatter.test.js`, `test/demo.test.js`, `test/docs.test.js`, `test/events.test.js`, `test/fish-race.test.js`, `test/game.test.js`, `test/inn.test.js`, `test/league.test.js`, `test/main-quest.test.js`, `test/minigames.test.js`, `test/old-cat.test.js`, `test/swamp-ways.test.js`, `test/town.test.js`.
 
 **Requirements** (`docs/spec.md`): R2.8, R3.1, R3.4, R4.2, R4.5, R6.7, R7.3, R8.10, R10, R10.2, R10.7, R10.8, R11.1, R11.2, R11.8, R12, R14, R15.2, R16.4, R17.1, R17.2, R17.3, R17.4, R17.6, R18.2, R18.4, R19.1.
 

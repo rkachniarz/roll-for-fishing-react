@@ -2,8 +2,8 @@
 // Views that take the scene's place (R17.1, R17.5, R20.3): the town, its
 // places drawn as squares and triangles (a placeholder until CR-5), with its
 // hotspots (D194); a place's inside, the inn's, with its own; the
-// player's room with the aquarium, as a block-out (src/scene/blockout.js); and under the water, for the Fighter's
-// dive and for Jump In, with its target on the fish that got away (D218,
+// player's room with the aquarium, as a block-out (src/scene/blockout.js);
+// and under the water, for the Fighter's dive and for Jump In, with its target on the fish that got away (D218,
 // src/scene/target.js); and the title screen's water, after the art sheet's tank. Each covers
 // the whole width, under the dice. Placeholder art (D105), all but the title's
 // and the water under a painted spot (D159): a spot with its own picture under
@@ -25,7 +25,7 @@ import { POND_SILT_DRIFT, paintPondUnder, pondUnderFloor } from './pond-under.js
 import { REEDY_SILT_DRIFT, paintReedyUnder, reedyUnderFloor } from './reedy-under.js';
 import { RIVER_SILT_DRIFT, paintRiverUnder, riverUnderFloor } from './river-under.js';
 import { createTarget, cross } from './target.js';
-import { ROOM, drawBlockout } from './blockout.js';
+import { ROOM, TANK, drawBlockout } from './blockout.js';
 
 /**
  * @typedef {{ id: string, x: number, w: number, h: number, colour: string, roof: string }} Building
@@ -44,8 +44,8 @@ import { ROOM, drawBlockout } from './blockout.js';
 
 /** The scene's height and the play area's width (scene.js). */
 const SIZE = 256;
-/** The aquarium's tank in the room, in the play area's pixels: on the chest of drawers in ROOM (src/scene/blockout.js). */
-export const TANK = { x0: 154, y0: 98, x1: 230, y1: 142 };
+/** The aquarium's tank in the room: on the chest of drawers, beside ROOM in src/scene/blockout.js. */
+export { TANK };
 /** Where fish swim in the dive. */
 export const DEEP = { x0: 20, y0: 40, x1: 236, y1: 210 };
 /** The town's ground line. */

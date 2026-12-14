@@ -33,6 +33,8 @@ Newest first.
   the aquarium on it faces you and the fish can swim in a flat tank. Fine, or should it go back to the right wall?
 - **Sizes and colours:** the room 3.4 m wide and 3.6 m deep, the bed's red duvet, the chest painted dark green with
   yellow lines (after Pomeranian painted chests), the main beam near the door.
+- **The room's text** now names the chest instead of a chair: "A narrow bed, a painted chest of drawers, a window
+  over the lake," and the aquarium "bubbles away on the chest." Fine?
 
 ## The elven valley's signs and sets: Claude's guesses (2026-12-13, ideas.md)
 

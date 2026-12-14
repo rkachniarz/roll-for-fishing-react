@@ -84,7 +84,7 @@ export function drawBlockout(g, b, offset) {
  * The player's room at the inn (owner's plan, project thread 2026-12-14): one view from the door, the window
  * onto the Reedy Shore ahead, the bed on the left against the warm chimney wall, the painted chest of drawers
  * (the bank, later) on the right. The chest stands against the far wall's right half, not the right wall as
- * on the plan, so the aquarium on it faces the viewer: the fish swim in a flat rectangle (TANK in views.js),
+ * on the plan, so the aquarium on it faces the viewer: the fish swim in a flat rectangle (TANK, below),
  * which a tank seen side-on can't hold. Sizes are guesses. The aquarium itself is drawn by views.js.
  * @type {Blockout}
  */
@@ -118,3 +118,10 @@ export const ROOM = {
     { x0: 2.08, x1: 3.27, y0: 0.55, y1: 0.57, z0: 3.04, z1: 3.05, top: '#d8b84a', front: '#d8b84a', side: '#d8b84a' },
   ],
 };
+
+/**
+ * The aquarium's tank in the room, in the play area's pixels, where the fish swim; views.js draws its glass,
+ * water and gravel around it. It stands on the chest of drawers in ROOM: move the chest or the camera, and
+ * move this with it (test/blockout.test.js checks the two meet).
+ */
+export const TANK = { x0: 154, y0: 98, x1: 230, y1: 142 };
