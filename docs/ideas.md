@@ -665,7 +665,7 @@ the onions, the soup), so generated NPCs need a few concrete hooks like that too
   sim. Its requirements are written once it works.
 - **Run once a day, for the whole day, at sunrise (D241):** the daily run writes a schedule of arrivals and departures, so the game knows
   someone walks in at Night and leaves at Dawn; who is in the inn at any moment is read from it. **Built:** D248,
-  in the game and the save, listed from a slate on the inn's wall. Times use the game's
+  in the game and the save, listed at the inn's big table (D253). Times use the game's
   time-of-day words (Night, Dawn, Morning, Noon, Afternoon, Sunset, Evening): always the standards the project
   already has.
 - **A mock first:** a few dice rolled against the NPC generator (how many arrive, when, and who) give a working inn

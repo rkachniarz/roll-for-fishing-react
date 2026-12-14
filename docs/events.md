@@ -414,17 +414,16 @@ at the water can have its own `"hotspots"` too, drawn over its scene (the sewers
 | `id` | required | lowercase-with-dashes, once per view. |
 | `x`, `y`, `w`, `h` | required | Its box in the play area's 256×256 pixels: what is drawn, and where a tap counts. |
 | `colour` | required | `#rrggbb`. |
-| `shape` | `rect` / `ellipse` / `triangle` / `figure` / `fence` / `stairs` / `ladder` | Its placeholder look until CR-5; a box by default. A `figure` is a person, in `person`'s colours; `stairs` rise to the right; a `ladder` is two rails and rungs (8.20). |
+| `shape` | `rect` / `ellipse` / `triangle` / `figure` / `fence` / `stairs` / `ladder` / `none` | Its placeholder look until CR-5; a box by default. A `figure` is a person, in `person`'s colours; `stairs` rise to the right; a `ladder` is two rails and rungs (8.20); `none` is only a place to tap, where the place's block-out already draws the thing (the inn). |
 | `person` | a person's id | A figure's townsperson in `content/people/`: their skin, hair and clothes (D187). |
 | `needs` | a list | Shown only while these are met, in the words above: `["flag bird-waiting"]`. Left out, always there. |
 | `event` | an event id | What a tap starts: an event with `trigger: tap`. |
-| `go` | a spot id | Where a tap walks to, a spot of the same location (the inn's door goes to the square, its stairs up to the room). Not shown while the player doesn't know of that spot, unless it has `otherwise`. |
+| `go` | a spot id | Where a tap walks to, a spot of the same location (the inn's door goes to the square, its stairs up to the room, its table to the big table, D253). Not shown while the player doesn't know of that spot, unless it has `otherwise`. |
 | `otherwise` | an event id | With `go`: what a tap starts while the player doesn't know of that spot, an event with `trigger: tap`; the hotspot is then always there (8.22). None uses it since the room became the player's from the start (13.20). |
 | `chatter` | a file in `content/chatter/` | What it says now and then over its head (below, 8.23). |
-| `pane` | `guests` | A pane of the page a tap opens, the state untouched: `guests`, the list of who is in the inn now (the inn's slate, D248). |
 | `placeholder` | `true` | Listed in `docs/placeholders.md` (D124). |
 
-With neither `event` nor `go`, a hotspot is scenery: drawn, never tapped (the inn's bar, the street's fence: only the
+With neither `event` nor `go`, a hotspot is scenery: drawn, never tapped (the inn's hearth, the street's fence: only the
 bird on it does anything, 8.21). They are drawn in order, so
 a later one is drawn over an earlier one, and a tap takes the topmost: put what sits on something after it (the bird
 after the fence). On a desktop the pointer is a hand over one that can be tapped.

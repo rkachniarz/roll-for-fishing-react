@@ -10,7 +10,7 @@ import { createRng, deriveSeed } from '../src/rng.js';
 import { content } from '../src/generated/content.js';
 import { SAVE_VERSION, deserialize, diceFrom, newGame, serialize } from '../src/engine/state.js';
 import { stepTime } from '../src/engine/passage.js';
-import { tapHotspot } from '../src/engine/hotspots.js';
+import { paneHere } from '../src/engine/hotspots.js';
 
 const DAY = 24 * 60;
 const dice = (/** @type {number} */ seed) => diceFor(createRng(seed));
@@ -272,9 +272,8 @@ test('an old save gets the inn with its own stream, the day it is in rolled at o
   assert.equal(migrated.streams.inn, g.streams.inn);
 });
 
-test("the inn's slate opens the list of who is in, and changes nothing (D248)", () => {
-  const s = { ...newGame({ seed: 2, character }), location: 'town', spot: 'inn' };
-  const out = tapHotspot(s, 'slate');
-  assert.equal(out.pane, 'guests');
-  assert.equal(out.state, s);
+test("the list of who is in belongs to the inn's big table, not its main room (D248, D253)", () => {
+  const s = { ...newGame({ seed: 2, character }), location: 'town' };
+  assert.equal(paneHere({ ...s, spot: 'inn-table' }), 'guests');
+  assert.equal(paneHere({ ...s, spot: 'inn' }), null);
 });

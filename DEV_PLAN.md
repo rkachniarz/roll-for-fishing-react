@@ -29,7 +29,7 @@ the Wizard slowest, a question for the owner in REVIEW.md. The game plays as a d
 still water and the swamp are told of only, the swamp by one of three ways a game (8.29, 8.30, D229, D231). Quests are checked both ways and mapped in `docs/quests.md` (8.31, D238). The dwarf gourmet's
 supper and walk up the dwarves' path are in, waiting on the upper river to come on in the demo (8.27, D247). The
 wider world has begun: what a person holds, who is in the inn as a dice mock on the art sheet, and guests who
-remember (D240–D244), and the inn list in the game, rolled at sunrise and opened from the inn's slate (D248). The old cat's whole trust arc is in town, from the first meeting to its
+remember (D240–D244), and the inn list in the game, rolled at sunrise and opened at the inn's big table (D248, D253). The old cat's whole trust arc is in town, from the first meeting to its
 naming and its place by the inn's fire, with the petting minigame ported (8.9, D249–D252). The stew as the world sim's end result is designed, not
 planned (From our talks). Open next: the lower river (8.28), the rest of the town, supplies, 3D figures and the peoples' differences (8.3, 8.8, 8.14, 8.15), the dice's feel and the installable game (9.5, 9.6), the folklore events and
 balance by simulation (11.10, 11.15), the open question Q-40, and the creative track (`CR-n`). What is finished,
@@ -310,7 +310,7 @@ uses which?) is still the owner's to say; the perk does nothing until then.
 the town's visitors, kingdoms and peoples that live beyond the town (Kolradia, Ferrstad, the Breadbasket, the
 Wildlands), simulated as the pools are, their doings reaching the town and the lake. Growing in `docs/ideas.md`.
 The owner's first deliverable (2026-12-10; `docs/ideas.md`, "The first deliverable: who is in the inn"): extend
-the person data (done: D240), then a dice mock against the NPC generator (done: D242, on the art sheet as "The inn, day by day"), with what changes about a person remembered (done: D243), then a daily schedule of who is in the inn, rolled at sunrise for the day ahead (D241): done (D248), `rollInnDay` (`src/engine/inn.js`) called from `stepTime` as a step crosses sunrise, from a new `inn` stream (save version 40), the day's schedule and the memories (D243) kept in the save, and the list shown at the inn from a slate on its wall. The setting
+the person data (done: D240), then a dice mock against the NPC generator (done: D242, on the art sheet as "The inn, day by day"), with what changes about a person remembered (done: D243), then a daily schedule of who is in the inn, rolled at sunrise for the day ahead (D241): done (D248), `rollInnDay` (`src/engine/inn.js`) called from `stepTime` as a step crosses sunrise, from a new `inn` stream (save version 40), the day's schedule and the memories (D243) kept in the save, and the list shown at the inn's big table (D253). The setting
 is a fantasy Kashubia (`docs/ideas/kashubian-lore.md`). *The owner's answers (2026-12-13):* the list is shown as a
 plain list panel of names and roles, opened from the inn (like the art sheet's mock), not as figures in the room.
 - **Next, the owner's ask of 2026-12-11:** make the scholar and his event (`content/events/the-scholar.md`) wilder,
@@ -574,10 +574,11 @@ The owner's list of 2026-12-13, CR-23 and CR-24, is done.
   fish scales, Mysterious resin and the Old torn doll, all on default icons. From Phase 11: the Warm woolen hat,
   Heavyweight heavy weights, the Paralysing rod and the Adjustable line.*
 - [ ] **CR-5** The town and its people (8.3, 8.6, 8.9): the inn, the scrap dealer, the Alchemist, the cat, and the
-  portraits. *Replaces the squares and triangles: the town's buildings, the room and the aquarium (the room now a 3D
-  box block-out after the owner's plan, `src/scene/blockout.js`, still a placeholder), the dive's water
+  portraits. *Replaces the squares and triangles: the town's buildings, the room and the aquarium (the room and the inn's main room now 3D
+  box block-outs after the owner's plans, `src/scene/blockout.js`, still placeholders; the inn's big table, its own spot,
+  `INN_TABLE`, D253), the dive's water
   (`src/scene/views.js`), and the dive's dice as labels; the hotspots' shapes (8.19, D194: the street's fence; the
-  inn's inside, its walls, door, stairs (8.21), hearth, fire, bar, table, the slate that opens who is in (D248) and the innkeeper as a figure, in `content/locations/town.json`;
+  inn's inside, its walls, door, stairs (8.21), hearth, fire, bar (the innkeeper's stand-in, D253), table (to the big table, where who is in is listed, D253) and the innkeeper as a figure, in `content/locations/town.json`;
   the mechanical bird on the fence, a brass ellipse, 8.18; the Guild's man in the shade outside the inn, a dark
   figure on a dark patch, 8.20). The sewers' painting (8.20, `src/scene/sewers.js`): the brick wall, pillars,
   arched outflow, dripping pipe, lamp, cobbled ledge and brown water in flat shapes after the owner's reference

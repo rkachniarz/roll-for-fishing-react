@@ -24,7 +24,7 @@ import { finishDice, setHeldState, showThrow } from './desk-dice.js';
 import { promptPlayer } from './dialogs.js';
 import { logEvents } from './log-lines.js';
 import { $, audio, canvas, castInProgress, looking, reducedMotion, save, scene, setState, settings, state } from './page.js';
-import { togglePane, travelTo } from './panes.js';
+import { travelTo } from './panes.js';
 import { render } from './render.js';
 
 /** @typedef {import('../engine/state.js').GameState} GameState */
@@ -132,7 +132,7 @@ export function viewFor(s) {
   if (!content.locations[s.location]?.town) {
     // A fishing spot's own hotspots (8.20, the sewers' ladder): drawn by the scene over its painting.
     viewHotspots = hotspotsHere(s);
-    noteHotspots(viewHotspots);
+    noteHotspots(s, viewHotspots);
     return null;
   }
   if (s.spot === 'room') {
@@ -152,9 +152,10 @@ export function viewFor(s) {
   // Hotspots (8.19, D194): an inside's own, or the street's; where the tappable ones are, for tools/verify.mjs.
   const here = hotspotsHere(s);
   viewHotspots = here;
-  noteHotspots(here);
+  noteHotspots(s, here);
   const hotspots = here.map(viewHotspot);
-  if (insideHere(s)) return { kind: 'inside', hotspots, night };
+  const inside = insideHere(s);
+  if (inside) return { kind: 'inside', place: inside.id, hotspots, night };
   const buildings = Object.entries(BUILDINGS)
     .filter(([id]) => spotKnown(s, s.location, id) && spotInDemo(s.location, id))
     .map(([id, b]) => ({ id, ...b }));
@@ -162,13 +163,26 @@ export function viewFor(s) {
 }
 
 /**
- * Where the tappable hotspots are on the page, for tools/verify.mjs.
+ * Where the tappable hotspots are on the page, for tools/verify.mjs: each one's middle, or, where something drawn
+ * later covers that (a figure over the inn's stairs), the first point of its box a tap reaches; left out if none does.
+ * @param {GameState} s
  * @param {import('../engine/hotspots.js').Hotspot[]} here
  */
-function noteHotspots(here) {
-  document.body.dataset.hotspots = JSON.stringify(
-    Object.fromEntries(here.filter(tappable).map((h) => [h.id, scene.toClient({ x: h.x + h.w / 2, y: h.y + h.h / 2 })])),
-  );
+function noteHotspots(s, here) {
+  /** @param {import('../engine/hotspots.js').Hotspot} h */
+  const reached = (h) => {
+    const middle = { x: Math.floor(h.x + h.w / 2), y: Math.floor(h.y + h.h / 2) };
+    if (hotspotAt(s, middle)?.id === h.id) return middle;
+    for (let y = h.y; y < h.y + h.h; y += 2) for (let x = h.x; x < h.x + h.w; x += 2) if (hotspotAt(s, { x, y })?.id === h.id) return { x, y };
+    return null;
+  };
+  /** @type {[string, { x: number, y: number }][]} */
+  const at = [];
+  for (const h of here.filter(tappable)) {
+    const p = reached(h);
+    if (p) at.push([h.id, scene.toClient({ x: p.x + 0.5, y: p.y + 0.5 })]);
+  }
+  document.body.dataset.hotspots = JSON.stringify(Object.fromEntries(at));
 }
 
 /**
@@ -224,11 +238,6 @@ export function tapSpot(id) {
   // The dice still rolling land now, so what is drawn next is the state acted on (R7.6, D202).
   finishDice();
   const out = tapHotspot(state, id);
-  // The inn's slate opens who is in (D248): a pane of the page, the state untouched.
-  if (out.pane) {
-    togglePane(out.pane);
-    return;
-  }
   if (out.go) {
     setState(out.state);
     travelTo(state.location, out.go);
