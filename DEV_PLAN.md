@@ -16,8 +16,8 @@ listed under the creative task that will replace it, so nothing is forgotten; a 
 new one.
 
 **Resume here (2026-12-14):** the night queue is built and pushed (the inn list D248, the old cat's arc and its
-petting D249–D252, PR #10 merged). Now building 8.32, the stew's shared pot, by a fresh subagent: then `npm run
-check`, commit, push, and delete this note. On a new session: `git status`, finish or reset a half-done 8.32, carry on.
+petting D249–D252, PR #10 merged). Next: build 8.32, the stew's shared pot (planned from the owner's answers, not started; held back for the usage
+limit), by a fresh subagent: then `npm run check`, commit, push, and delete this note.
 
 **Where things stand:** Phases 1 to 7, 10, 12 and 13 are done, with the testers' fixes (T.1–T.4). Phase 14, minigames
 from events, is done: fish-swim, the helped fish coming back, the water devil with fish-bombs, the fish race, and
