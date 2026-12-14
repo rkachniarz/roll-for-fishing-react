@@ -13,6 +13,51 @@ creatures and names from, with 18 game ideas, is in [ideas/kashubian-lore.md](id
 
 Newest first.
 
+## What's left of the elven valley (2026-12-13)
+
+The answer to "what are the signs that the story happened?" (the story is below). Agreed with the owner in the
+project chat, by voice and yes/no answers; Claude's guesses are marked.
+
+**The elves live on.** Very deep under the water, every elf of the valley lives on as a **fishman**, cursed never to
+leave the valley they prized so much: the water that once saved them from dragonfire now keeps them. Their ruler is
+**the Sunken King**. In Magic: The Gathering colours the fishmen are Sultai (black, green, blue).
+
+- **The Sunken King is the lake's legendary fish** (see "Legendary fish"). Claude's guess at how: he lives at the deep
+  water and bites only on the Last Bobber (`ideas/items.md`, 20), and meeting him is where the ending is offered.
+- **One ending of the game is joining the Sunken King's ranks,** by the player's own choice. Beyond the demo: the
+  deepest water is at spots the demo switches off (D228), which suits it.
+- **The fishmen stay hidden for the whole demo.** It shows only signs, and no bells ring under the lake in it.
+- **The demo's spots still show signs:** the elven cogwheel is one (8.18), and the sets' pieces are more
+  ("Strange people and their collections").
+- **The townsfolk know the story only as superstitions;** the junk collector alone knows all of it.
+- **The valley's old edge** is the line of fallen mountains on the north-east shore, towards the sea: where the
+  storm sealed the valley off.
+
+**The linden.** A big, very old linden (*lipa*) stands in town, made magical by the lake's water. It is an elven tree,
+the last of their orchards. The Onion Grandma waters it from the well every day, as she waters her onions, and the tree
+wishes it was an onion. *Claude's guesses:* it stands by the inn, where the old road began (asked, not answered); it
+can't burn, after the Slavic belief that lightning spares a linden (`docs/sources.md`, "The elven valley's signs").
+
+**The old folks,** a hidden faction: the Onion Grandma, the junk collector and the innkeeper. Standing gained with one
+of them gives some standing with all of them (D240's standings). The junk collector trades for the fishmen: she buys
+the player's junk for them under a bargain, and her "better things" come from below. She may visit the inn; when she
+does, everyone leaves but the staff and the Onion Grandma, who stay and talk about the old days.
+
+**More signs, Claude's guesses** (not agreed): the old road's pale paving under the inn shows at the reedy shore in a
+dry year; fire burns low and bluish by the lake, and dwarves won't forge here; patches of open water never freeze
+where the water dragons breathed (the frostfin grayling fits); people who drink from the well a long time have warm
+hands and are slow to burn; after the demo, bells ring under the lake on still nights, as in the Kashubian sunken-bell
+tales ([ideas/kashubian-lore.md](ideas/kashubian-lore.md), section 2).
+
+**The innkeeper's ending** (the owner's brainstorm, 2026-12-13, not developed yet). After two or more game years the
+innkeeper, thinking of retiring, offers the player the inn; other triggers talked of were holding the right standing
+with him for two game years, or a "worthiness" checklist. He then builds a boat and leaves to join the fishmen.
+Standing with him grows through errands, helping around the inn, its minigames (saving the slop, chopping wood,
+filleting fish) and collecting debts from troublesome customers; it falls when the player plays dice, which he
+hates, though powerful people play there.
+
+**Open:** does joining the King end the save for good, or play on under the water?
+
 ## Ice floes in winter (2026-12-13)
 
 The water never freezes (D149), but some time later winter could bring **ice floes** (Polish *kry*) drifting on it.
@@ -168,6 +213,9 @@ ratfish and no further reward.
 
 Not a rarer kind of epic: each legendary fish is one of a kind, with its own events or rules for catching it. Some
 give a perk when eaten, others are objectives. All of them are intelligent, like the class fish.
+
+The lake's own legendary is the Sunken King, king of the fishmen (the owner, 2026-12-13; "What's left of the elven
+valley").
 
 ## The world sim, group by group (2026-11-26)
 
@@ -870,6 +918,8 @@ lot about the lake and the area. They welcome the player with:
 
 They are also the one person who knows the story (below).
 
+She trades for the fishmen, and belongs to the old folks ("What's left of the elven valley", 2026-12-13).
+
 **Built:** 8.12 (D200, D204), on 7.9 (giving up all the junk for a reward from a table) and a rolled wait: she comes
 only at the swamp, the reedy shore and the pond, tells a tale about the lake each trade, and is away 4d10 + 10 days.
 
@@ -921,7 +971,39 @@ once-a-day buff; a choice where the player types a name, saved, with a text word
 petting minigame ported (the minigame-port skill). The rest is content in words the event format already has.
 
 **Built:** 8.9 (D249–D252): the whole arc in town, steps 1 to 7, and the petting ported; the square's places for the
-cat are placeholders. **Still open:** the hostile branch, and the cat at the spot below.
+cat are placeholders. **Still open:** the hostile branch (designed below, not built), and the cat at the spot below.
+
+### The enemy branch (the owner, 2026-12-14)
+
+Settled in a design talk with the owner; the numbers are Claude's guesses (REVIEW.md).
+
+- **Making an enemy: a mirror of the trust stages.** Every meeting on the square offers "Shoo it away", once a day
+  (as feeding is). Each shoo takes 1 from `cat-trust`, at any stage while the cat lives on the square; once it
+  sleeps by the inn's fire it is safe for good. Below 0 the stages mirror trust's, each one worse, down to −14 (as
+  long a road as to full trust):
+
+  | Stage | `cat-trust` | What it does |
+  | --- | --- | --- |
+  | Aloof | −1 to −2 | Keeps away, turns its back on you. |
+  | Hostile | −3 to −5 | Hisses; steals now and then (at most every 5 days). |
+  | Spiteful | −6 to −9 | Steals more often (every 3 days); starts scratching (every 5 days). |
+  | Nemesis | −10 to −14 | Steals every other day, scratches every 3 days, and lies in wait on the square. |
+
+- **Theft.** Walking onto the square with fish in the bucket, as often as its stage allows, it snatches the rarest
+  fish. The player can grab for it, `roll: d20 + luck 15+`: made, the cat drops it; missed, `lose: rarest fish`. Or they
+  can look the other way (the owner): the fish goes, and the cat thinks a little better of them, +1 trust. An epic
+  fish can go (the owner).
+- **Scratching,** on a timer of its own, apart from the theft (the owner): from Spiteful on, now and then at the inn
+  it drops onto the player and scratches. A debuff, Fishing Skill −1 for 10 casts.
+- **A hated cat is still in town** (the owner): tapping it opens its event, as at any other stage. The player can
+  throw a fish its way, which wins trust back as feeding does (+1, +2, +3 by rarity); or shoo it, or throw a piece of
+  junk at it (−2), to deepen the grudge on purpose. One of these a day, as with feeding.
+- **Winning it back, with a grudge.** Back at 0 it is a stranger again, but it remembers: it trusts the player only
+  at 20, not 14. Climbing back from Nemesis is as long as falling there.
+- **New word it needs:** throwing one piece of junk (`lose: 1 junk`, the least valuable grey item); today only
+  `trade: junk` takes junk, and it takes all of it. The rest is in the format already: counters go below 0 and
+  `needs: count cat-trust -14..-10` reads the stages; the floor at −14 is a `needs: count cat-trust -13+` on the
+  shoo; the theft is `lose: rarest fish`, the grab `roll:`, the scratch a buff lasting 10 casts, the waits timers.
 
 **Later, not the demo:** the cat at the fishing spot, watching the bobber (the owner's pick: a kinder strike window
 and now and then a gift; the small fish it would have taken as a toll is dropped, by its nature above).
@@ -944,6 +1026,27 @@ specific, unique items scattered across the spots.
 **Needs:** item sets (a set id on each piece, progress per set, a reward for the whole set); unique pieces spread over
 the spot tables (unique items exist already, R8.10); a visitor who appears when the player holds a piece; a page that
 can be read (8.7).
+
+**Built:** 8.7 (D111, D203): the old lorebook and the scholar, the first set. Its pages 1 and 3 lie at the deep water
+and the first pool, both off in the demo (D228), so it can't be finished there.
+
+### The elven chess set (the owner, 2026-12-13)
+
+A chess set for sure, its pieces scattered across the demo spots, all six findable in the demo. Its collector is a
+new stranger who turns up at the inn while the player holds a piece, as the scholar does. *Claude's guesses:* one
+piece of each kind in pale elven stone, a pawn at the reedy shore, the queen and (rarer) the king at the still water,
+a bishop (an elven mage) in the swamp, a knight at the river mouth, a rook at the outflow; the stranger a travelling
+chess player from the City who has never lost a game.
+
+### More sets, Claude's draft (2026-12-11, not agreed)
+
+One small set per demo spot, each telling one act of the story, each with a visitor who wants it; every hand-in also
+gives a rune bead, and five beads make the Last Bobber, the bait the Sunken King takes. Seed jars from the valley
+(reedy shore; a Wild Folk seed-keeper), the vain mirror (still water; a Ferrstad glassmith), relics of the fire years
+(swamp; a dragonslayer who never saw a dragon), the great work (river mouth; the goblin engineer behind the
+mechanical bird), coins of the hundred years (the outflow; the tax collector or the Guild's fence). After the demo,
+water dragon relics (open water) and the drowned capital (deep water, given back to the King). Written up in the
+owner's Claude Doc "Elven valley lore as fishable sets".
 
 ## The story
 

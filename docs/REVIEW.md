@@ -27,6 +27,17 @@ Items with no note are left alone.
 
 Newest first.
 
+## The elven valley's signs and sets: Claude's guesses (2026-12-13, ideas.md)
+
+- **The linden stands by the inn,** where the old road began, and can't burn.
+- **The chess set's pieces:** one of each kind, pawn at the reedy shore, queen and (rarer) king at the still water,
+  bishop in the swamp, knight at the river mouth, rook at the outflow.
+- **The chess collector:** a travelling chess player from the City who has never lost a game.
+- **How the Sunken King is met:** at the deep water, only on the Last Bobber.
+- **The other signs:** the paving at the reedy shore, low fires, water that never freezes, warm hands from the well,
+  bells after the demo.
+- **The five other sets, the rune beads and the Last Bobber:** a first draft, all of it.
+
 ## The old cat in town and its petting: Claude's calls (8.9, D249–D252)
 
 - **The cat's five places on the street** (`content/locations/town.json`, a dark ellipse until CR-5): the far right
@@ -166,6 +177,10 @@ On the art sheet, "The inn, day by day"; every number is a `@knob` in `src/engin
 
 - **Trust from fish:** +1 for any fish, +2 uncommon, +3 rare, and 14 to be trusted; epic and legendary never asked for.
 - **The five stages** and their thresholds (0, 3, 6, 10, 14), and where the cat sits at each on the square.
+- **The enemy branch's numbers:** one shoo a day, −1 each; the stages below 0 (Aloof −1, Hostile −3, Spiteful −6,
+  Nemesis −10, down to −14) and how often each steals (5, 3, 2 days) and scratches (5, 3 days); the grab a d20 + Luck
+  of 15; the scratch Fishing Skill −1 for 10 casts; looking the other way +1; a fish thrown to a hated cat counting
+  as feeding does (+1/+2/+3); junk thrown −2; one of these a day; a won-back cat trusts at 20.
 - **The rat scene's lines,** the innkeeper's "Fine. It can have the hearth. Not the stew." included.
 
 ## What a person holds: Claude's picks (D240)
