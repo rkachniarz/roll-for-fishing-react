@@ -921,7 +921,7 @@ once-a-day buff; a choice where the player types a name, saved, with a text word
 petting minigame ported (the minigame-port skill). The rest is content in words the event format already has.
 
 **Built:** 8.9 (D249–D252): the whole arc in town, steps 1 to 7, and the petting ported; the square's places for the
-cat are placeholders. **Still open:** the hostile branch, and the cat at the spot below.
+cat are placeholders. **Still open:** the hostile branch (designed below, not built), and the cat at the spot below.
 
 ### The enemy branch (the owner, 2026-12-14)
 
@@ -951,7 +951,9 @@ Settled in a design talk with the owner; the numbers are Claude's guesses (REVIE
 - **Winning it back, with a grudge.** Back at 0 it is a stranger again, but it remembers: it trusts the player only
   at 20, not 14. Climbing back from Nemesis is as long as falling there.
 - **New word it needs:** throwing one piece of junk (`lose: 1 junk`, the least valuable grey item); today only
-  `trade: junk` takes junk, and it takes all of it.
+  `trade: junk` takes junk, and it takes all of it. The rest is in the format already: counters go below 0 and
+  `needs: count cat-trust -14..-10` reads the stages; the floor at −14 is a `needs: count cat-trust -13+` on the
+  shoo; the theft is `lose: rarest fish`, the grab `roll:`, the scratch a buff lasting 10 casts, the waits timers.
 
 **Later, not the demo:** the cat at the fishing spot, watching the bobber (the owner's pick: a kinder strike window
 and now and then a gift; the small fish it would have taken as a toll is dropped, by its nature above).
