@@ -27,13 +27,6 @@ Items with no note are left alone.
 
 Newest first.
 
-## Progress kept across characters: Claude's calls (2026-12-15, `docs/ideas.md`, "The player, not the character")
-
-- **A hated cat follows every character:** the enemy branch uses the same `cat-trust`, so a Nemesis made in one slot
-  is a Nemesis in all of them, grudge included. Fine, or should only trust carry over?
-- **An exported save doesn't take the cat along;** the player record would be exported on its own, later. Fine?
-- **Feeding stays once a day per slot,** so two slots played side by side could feed the shared cat twice a day. Fine?
-
 ## The inn's big table, its own spot: Claude's calls (D253)
 
 To try in the game: in the inn, tap the big table's end at the left edge; the bottom edge takes you back.
