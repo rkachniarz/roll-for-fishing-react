@@ -58,6 +58,56 @@ hates, though powerful people play there.
 
 **Open:** does joining the King end the save for good, or play on under the water?
 
+## The lost fishers (2026-12-15)
+
+The owner's design talk of 2026-12-15 (decision cards). It answers "what happened to everyone else who tried to fish
+the lake, and why does nobody we know have the idea?" and makes the answer a quest. Nothing here is built; marked
+*(Claude's guess)* where the owner hasn't said yes.
+
+**Taken, then forgotten.** People did fish the lake, and the lake took them: some joined the Sunken King's ranks
+(the same road as the player's ending, "What's left of the elven valley" above), others died to its hazards. The
+townsfolk don't remember them, and the idea of fishing the lake no longer occurs to them: the well, fed by the lake,
+mellows whoever drinks from it for about two years ("The town and the lands around it"), and this is part of it. The
+player is new, so not yet. This is why the junk collector greets them with "Only a fool would fish in these waters!",
+why the eccentric noble ignores "the stories" ("City and kingdom humans"), and why the stew's fish are mostly the
+player's.
+
+**The inn's guest book** ties the stories together. Every lodger signs it; beside some names is "came to fish". The
+player is already in it, the last line, and doesn't remember signing, just as they don't remember giving the
+innkeeper all their money (the `welcome` event's forgotten past). The innkeeper can't say what became of the others.
+When a story is solved, the fisher's fate is written in beside their name.
+
+- **More names than stories:** the book lists about a dozen fishers; the demo solves four, and the rest wait for
+  spots beyond the demo (D228), so the book itself says the lake has taken many.
+- **Each story is told its own way,** so they don't get samey: one in pieces found in any order, one a chain, one a
+  single find, one in talk (below).
+- **The reward is the fisher's gear, restored:** each solved story gives that fisher's own item as usable gear, with
+  an upside and a cost like every item. *(The items below are Claude's guesses; their numbers are not set.)*
+- **Past characters join the book:** a character of the player's who reaches an ending shows up in a later game's
+  guest book. That needs progress kept across characters, planned in its own talk (the owner, 2026-12-15).
+- **Player death** will become possible too, later (the owner); the lost fishers' hazards are where it would come from.
+
+**The four in the demo** *(Claude's guesses: names, spots, fates, signs and gear; the owner picked the drunk)*:
+
+1. **Wojtek Sadura**, a coast fisher who brought his own boat (reedy shore). Rowed to the deep water on a still night
+   and joined the Sunken King. *Pieces in any order:* his boat's ribs in the reeds, his net fished up, the innkeeper's
+   vague memory of a man who mended nets by the fire. The last piece comes from below: the junk collector brings his
+   knife with his greetings. *Gear:* his net.
+2. **Halvar**, a dwarf from Ferrstad (river mouth). The spring flood took him. *A chain:* a dwarven reel fished up at
+   the river mouth; the dwarf gourmet knows the maker's mark and sends the player to ask the caravan; a caravan dwarf
+   remembers Halvar going out in flood season; his rune is carved on a tree above the old flood line. *Gear:* his reel.
+3. **Agata Mrozek** (the swamp). Fished through the ice in winter and went through a patch that never freezes (the
+   water dragons' breath). *A single find:* at the spring thaw the bog gives her up, preserved, with her ice rod.
+   *Gear:* her ice rod, good in winter.
+4. **The drunk** (the inn's `the-drunk`, picked by the owner): once a lake fisher himself, he drank the well for two
+   years and forgot. He leaves the inn after the bog (`drunk-gone`) and comes back a season later (the owner); his
+   story goes on from there. *In talk:* the player shows him his own name in the book and he laughs it off; over later
+   visits, bringing him the fish he used to catch brings it back bit by bit, until he digs his old rod out from under
+   the inn's stairs. *Gear:* his old rod.
+
+**Needs:** a guest book the player can read (a lorebook-like page that fills in), the drunk's return a season after
+`drunk-gone`, a thaw event at the swamp, and kept-across-characters progress for the ending names.
+
 ## Ice floes in winter (2026-12-13)
 
 The water never freezes (D149), but some time later winter could bring **ice floes** (Polish *kry*) drifting on it.
