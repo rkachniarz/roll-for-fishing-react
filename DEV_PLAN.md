@@ -270,6 +270,11 @@ year each came, so events can test it ("since the green sun, X happens at Y").
 Ideas the owner and Claude have talked over, written down so they have a place, but not yet a task or an order. A
 line becomes a task once the owner picks it and answers its questions.
 
+**Progress kept across characters** (the owner, 2026-12-15; `docs/ideas.md`, "The player, not the character"): the
+old cat's trust, achievements and the guest book's ended characters belong to the player, in a record shared by all
+three slots; every other standing stays per character. An ending frees its slot. Needs a player record beside the
+slots and a way for events to read and write it.
+
 **Laptop mode for the browser checks** (the owner, 2026-12-09): `npm run verify` on the owner's laptop (weaker than
 the main PC), run after 8.30 on top of D230, failed 12 checks, all of them waiting on time rather than on what the
 game does (my reading of the failures; not yet rerun on the main PC). **Landed as a stopgap, 2026-12-09:**
