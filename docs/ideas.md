@@ -90,8 +90,10 @@ the spot's pool (R3.6), and a predator that eats it grows a size band (D212).
 
 **Claude's guesses, not yet confirmed:**
 
-*The visits.* The first meeting can come in any season; then one visit per season, each once (`needs: season`),
-spaced by a timer of 3d6+18 days (about a season). Five events: `fish-lover` (first), `fish-lover-spring`,
+*The visits.* The first meeting can come in any season; then one visit per season, each once (`needs: season`).
+The 3d6+18-day timer only lets the next visit **join the event pool** (the owner, 2026-12-16: these special events
+must not always happen); it comes when the pool's roll picks it, which may be a long while once there are many
+metered events. Five events: `fish-lover` (first), `fish-lover-spring`,
 `-summer`, `-autumn`, `-winter`, all in the lake location's `events` list at weight 1, as the toad is.
 
 *The sayings,* three a visit; T = true through a rule already in, C = true through a new charm, F = does nothing.
@@ -114,14 +116,14 @@ spaced by a timer of 3d6+18 days (about a season). Five events: `fish-lover` (fi
 | Winter | The burbot bites in snow, on the darkest nights. | T (burbot: winter, snow, night, dark moon) | anglers' lore |
 | Winter | Whistling on the water calls up the wind. | F | sailors' and fishers' custom |
 
-*The charms,* items that work only while in the aquarium (the Aquarium perk); in the bags they do nothing. Each is
+*The charms* (kept by the owner, 2026-12-16), items that work only while in the aquarium (the Aquarium perk); in the bags they do nothing. Each is
 given once, for freeing a fish of the kind named; a visit offers any charm not yet earned, so one missed comes back.
 
 | Charm | Freed to earn it | While in the tank |
 |---|---|---|
-| Carp scale | any fish (the first visit) | +1 Luck, as the marimo (D150) |
+| Carp scale | a Big fish (the first visit; the owner, 2026-12-16: pricier) | +1 Luck, as the marimo (D150) |
 | Holey stone | a Tiny fish | +5 Fish Find on the first cast of each game day |
-| Juniper sprig | a predator | once a game day, a lost fight keeps its bait |
+| Juniper sprig | a rare fish (the owner, 2026-12-16: pricier) | once a game day, a lost fight keeps its bait |
 
 *The freeing.* The fish goes back into the spot's pool as a release from the bucket does, so it counts for the
 Conservationist and can feed a predator. A Conservationist is greeted as "ONE OF US!", and an endangered fish freed in
@@ -242,8 +244,8 @@ gear** (the owner, 2026-12-16) is items like any other, with benefits and drawba
    years and forgot. He leaves the inn after the bog (`drunk-gone`) and comes back a season later (the owner); his
    story goes on from there. *In talk* (the owner, 2026-12-16): once the player has read the guest book, they can
    talk to the drunk and confront him with his name in it. Complicated feelings cross his face; he drinks what is
-   left in his cup and leaves for the night. End of story: no memory coming back, and no gear from him (Claude's
-   reading of "end of story").
+   left in his cup and leaves for the night. End of story: no memory coming back. *Gear:* his old rod, found the
+   next morning (or the next time the player goes there) on arriving at the reedy shore (the owner, 2026-12-16).
 
 **Needs:** a guest book the player can read (a lorebook-like page that fills in), the drunk's return a season after
 `drunk-gone`, a thaw event at the swamp, and kept-across-characters progress for the ending names.

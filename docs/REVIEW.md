@@ -70,12 +70,7 @@ To try in the game: in the inn, tap the big table's end at the left edge; the bo
 
 ## The fish lover: Claude's guesses (2026-12-14, ideas.md)
 
-- **Five visits:** a first meeting in any season, then one per season, each once, a 3d6+18-day wait between them.
 - **The fifteen sayings** and which are true, false or a charm: the table in ideas.md. Fine, or swap any?
-- **The charms work only in the aquarium,** not from the bags. The carp scale +1 Luck, the holey stone +5 Fish Find on
-  the day's first cast, the juniper sprig keeping the bait after one lost fight a day.
-- **What to free for each charm:** any fish for the carp scale, a Tiny fish for the holey stone, a predator for the
-  juniper sprig.
 - **Fish tank decorations for fish:** six decorations, their fish prices, and why the fish don't rejoin the pool (grandma's pond):
   the table in ideas.md.
 
