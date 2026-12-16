@@ -147,29 +147,6 @@ To try in the game: in the inn, tap the big table's end at the left edge; the bo
 - **The petting's Z z z** floats up as one line "Z z z", where the prototype floated three letters one after another.
 - **The Leave button** is a plain small button bottom right of the scene, as in the prototype; Escape leaves too.
 
-## Who is in the inn, in the game: Claude's calls (D248)
-
-To try in the game: in the inn, sit at the big table (D253: the slate is gone).
-
-- **The list shows only who is in now**, with the part of the day each came in (`In since`). Should it also show
-  who has been and gone today, or who is expected?
-- **A guest's role** is their group, as `Villager`, `Townsperson`, `Dwarf`, `From the Kingdom`, `From the City`,
-  `Settler`, `From the Wildlands` (placeholders marked °). Better words, or a real job rolled for each guest?
-- **The first day is rolled at once** when a game starts (and when an old save loads), so the inn isn't empty until
-  the first sunrise. Agree?
-- **The figures in the room don't follow the list yet:** the list can show the Drunk at noon while his figure only
-  stands there in the evening, and the Onion Grandma's figure is always there. Fine for now (it's in DEV_PLAN.md,
-  "The wider world")?
-
-## The stew as the world sim's end result: Claude's picks (2026-12-13)
-
-- **Cooking times, portions and how fast each thing falls apart** (`docs/sources.md`, "The stew's cooking times"):
-  Claude's research. Fish balls 30 minutes' prep and 15 to potency; goat 2½ hours; a cabbage 25 bowls; spices
-  about 10. Do they feel right?
-- **Building it** (`docs/ideas.md`, "Claude's guesses for building it"): the pot steps each 30 minutes; the bowl's
-  buff lasts by your own fish's potent portions; rarity counts only through a fish's own stew buff; thickness is
-  worked out from the list. Agree?
-
 ## The reeds through the year: to look at on the art sheet (CR-24, D246)
 
 - **Summer's flowering cattails:** a gold spike over each head, at the reedy shore and in the still water's far bed.

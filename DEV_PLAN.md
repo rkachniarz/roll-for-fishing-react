@@ -196,6 +196,24 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
   season drafted by Claude from what grows and is eaten in Kashubia and the region (sources in `docs/sources.md`),
   marked placeholder. *Not in this task:* the inn jobs, the layered picture of the pot, the guests' mood, harvests
   and caravans shifting the lists.
+  **The owner's answers of 2026-12-16 refine the above** (`docs/ideas.md`, "What each home brings, by season" and
+  "The owner's answers (2026-12-16)"): the lists drafted there (research the * items into `docs/sources.md` first);
+  a few traits nudge what a guest brings (generous two, greedy or thrifty sometimes nothing and the Grandma's onion,
+  wasteful sometimes from another list); the cooking times ×6 on the game clock; **guests' protein counts fully**
+  (salted herring, lamb, goat, fowl count like the player's fish for the bowl's length and Hearty), but protein
+  guests are rare; the player may eat once they've put a fish in since the last sunrise (give to take); prunes in
+  ring 1's winter; the innkeeper's wife adds something from her larder now and then. Since 8.33 (D254) the inn
+  sees far more guests a day than the d4 did: each eating a bowl must be tuned to that.
+
+- [ ] **8.34** The inn's figures follow the list (the owner's answers of 2026-12-16; D248's open items). The
+  regulars' figures (the Drunk, the Onion Grandma, the Alchemist, the scrap dealer) stand in the room only while the
+  list has them in, and the events that bring the gourmet, the scholar and the junk collector put them on it
+  (D242). **The Drunk arrives in the evening** (or late afternoon) only, so the list and his figure agree and his
+  tale still comes at night. **A real job for each guest,** rolled from their group and home (a ring-3 shepherd, a
+  City fishmonger's buyer, a Kingdom courier, a dwarf carter, a Wildlands horse trader; placeholder job lists,
+  marked), shown in the Who list in place of the group, and later read by chatter and the stew. **The Who list
+  shows only who is in now** (it will be what the room is drawn from), and the first day is still rolled at once
+  when a game starts. Generated guests drawn as figures: to refine.
 
 - [ ] **8.15** The peoples in play (D188): what being a dwarf, a human or an orc changes for the player beyond looks,
   and an event branching on the player's people (`{race}` in event text came with 8.30, D231). Questions for
@@ -347,9 +365,7 @@ plain list panel of names and roles, opened from the inn (like the art sheet's m
   more "MTG Green", to fit him belonging to the Wildlands (D240), once the person data is in use.
 - **What the frontier answers ask of the sim** (2026-12-11; `docs/ideas.md`, "Frontier and Wildlands people", and
   the City's news under "City and kingdom humans"). None of it is a task yet; each waits for the inn list:
-  - **The figures in the inn follow the list** (D248 left them on their own `needs`): the drunk, the Onion Grandma
-    and the regulars drawn in the room while the list has them in, and the events that bring the gourmet, the
-    scholar and the junk collector putting them on it (D242).
+  - **The figures in the inn follow the list:** now task 8.34.
   - **The City's mood:** Calm, Tense, Celebrating or Grieving, rolled on ranges, pushed by the blood moon, read in
     travellers' chatter. The first, simple form of news.
   - **Dials between groups,** not only between a group and the player (D240's standings): villagers and Wild Folk
