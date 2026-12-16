@@ -1404,6 +1404,63 @@ await check('the town: the inn, the innkeeper, the room (R17)', DESKTOP, '?dev&s
   await page.screenshot({ path: 'dist/verify/town-street.png' });
 });
 
+await check("the stew's second part: help out at the inn, a job, the pot's picture (8.37)", DESKTOP, '?seed=1', async (page) => {
+  // The saved game at the inn, the innkeeper met, a bream just put in the pot (in prep: filleting is open) and the pot
+  // otherwise as the game had it.
+  await page.evaluate(() => {
+    const save = JSON.parse(localStorage.getItem('roll-for-fishing:save:1') ?? '{}');
+    const bream = { species: 'common-bream', subname: -1, band: 2, size: 45, difficulty: 1, xp: 1, rarity: 'common' };
+    save.location = 'town';
+    save.spot = 'inn';
+    save.flags = { ...save.flags, 'met-innkeeper': true };
+    save.eventsSeen = { ...save.eventsSeen, welcome: 1, 'innkeeper-first': 1 };
+    save.stew = { ...save.stew, pot: [...save.stew.pot, { id: 'fish', fish: bream, by: 'player', added: save.time, portions: 4 }], gave: save.time };
+    localStorage.setItem('roll-for-fishing:save:1', JSON.stringify(save));
+  });
+  await page.reload();
+  await loadFrom(page, 1);
+  await page.waitForSelector('body[data-phase="idle"]', { timeout: 15000 });
+  if (await page.isVisible('#event[open]')) await page.keyboard.press('Escape');
+  const innkeeper = /** @type {Record<string, { x: number, y: number }>} */ (JSON.parse((await page.getAttribute('body', 'data-hotspots')) ?? '{}')).innkeeper;
+  report('the inn jobs: the innkeeper is there to ask', Boolean(innkeeper));
+  if (!innkeeper) return;
+  /** Tap the innkeeper and pick a choice on the inn's page. @param {string} choice */
+  const ask = async (choice) => {
+    await page.mouse.click(innkeeper.x, innkeeper.y);
+    await page.waitForSelector('#event[open]', { timeout: 2000 });
+    await page.waitForTimeout(450);
+    await page.click(`#eventChoices button:has-text("${choice}")`);
+  };
+  await ask('Help out');
+  await page.waitForSelector('#paneBody [data-job]', { timeout: 2000 });
+  report('the inn jobs: "Help out" opens the jobs window', ((await page.textContent('#paneTitle')) ?? '').startsWith('Helping out'));
+  const jobs = await page.evaluate(() => [...document.querySelectorAll('#paneBody [data-job]')].map((b) => `${/** @type {HTMLElement} */ (b).dataset.job}${/** @type {HTMLButtonElement} */ (b).disabled ? '-' : '+'}`));
+  report('the inn jobs: filleting and the dishes open, a people\'s job only on its days', jobs[0] === 'fillet+' && jobs[1] === 'dishes+' && jobs.length <= 3, jobs.join());
+  await page.screenshot({ path: 'dist/verify/inn-jobs.png' });
+  await page.click('#paneBody [data-job="fillet"]');
+  await page.waitForFunction(() => document.querySelector('#log')?.textContent?.includes('You fillet your fish'), null, { timeout: 2000 }).catch(() => {});
+  report('the inn jobs: filleting is told, half an hour passing', /You fillet your fish for the pot\. Half an hour passes/.test(await logText(page)));
+  await page.click('#paneBody [data-job="dishes"]');
+  await page.waitForFunction(() => document.querySelector('#log')?.textContent?.includes('You wash the dishes'), null, { timeout: 2000 }).catch(() => {});
+  const after = await page.evaluate(() => [...document.querySelectorAll('#paneBody [data-job]')].map((b) => `${/** @type {HTMLElement} */ (b).dataset.job}${/** @type {HTMLButtonElement} */ (b).disabled ? '-' : '+'}`));
+  report('the inn jobs: the dishes done, and done for today', (await logText(page)).includes('You wash the dishes') && after[0] === 'fillet-' && after[1] === 'dishes-', after.join());
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('roll-for-fishing:save:1') ?? '{}').stew);
+  report('the inn jobs: the fish filleted, the pork coming', saved?.pot?.some((/** @type {any} */ i) => i.fish && i.skip > 0) && saved?.pork?.length === 1, JSON.stringify(saved?.pork));
+  await page.screenshot({ path: 'dist/verify/inn-jobs-done.png' });
+  await page.keyboard.press('Escape');
+  await ask('The perpetual stew');
+  await page.waitForSelector('#potPicture', { timeout: 2000 });
+  const picture = await page.evaluate(() => {
+    const c = /** @type {HTMLCanvasElement} */ (document.querySelector('#potPicture'));
+    const ctx = c.getContext('2d');
+    const at = (/** @type {number} */ x, /** @type {number} */ y) => [...(ctx?.getImageData(x, y, 1, 1).data ?? [])];
+    const list = document.querySelector('#paneBody .stew-list, #paneBody p.muted:nth-of-type(3)');
+    return { width: c.width, shown: c.getBoundingClientRect().width, corner: at(0, 0)[3], middle: at(c.width >> 1, c.height >> 1)[3], above: Boolean(list && c.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING) };
+  });
+  report("the stew: the pot's picture above the list, a circle on whole pixels", picture.width === 48 && picture.shown === 144 && picture.corner === 0 && picture.middle === 255 && picture.above, JSON.stringify(picture));
+  await page.screenshot({ path: 'dist/verify/stew-pot-picture.png' });
+});
+
 await check('the aquarium: Feed takes live bait, then the smallest fish a hunter could eat, then is refused (13.14)', DESKTOP, '?seed=1', async (page) => {
   // The saved game, in the room with the aquarium, a pike in the tank, worms in the bags and two fish in the bucket.
   await page.evaluate(() => {
@@ -2834,6 +2891,18 @@ if (!ONLY || 'art sheet'.includes(ONLY)) {
   report('art sheet: no page errors', errors.length === 0, errors.join(' | '));
   await context.close();
 }
+
+// The stew's pot testbed (8.37, D258): by hand and a new game's suppers, each a picture.
+await check("art sheet: the stew's pot testbed (8.37)", DESKTOP, null, async (page) => {
+  await page.goto(BASE + 'art.html');
+  await page.waitForSelector('body[data-ready="true"]', { timeout: 20000 });
+  await page.click('summary:has-text("The stew’s pot")');
+  const section = 'details[data-section="the-stew-s-pot"]';
+  await page.waitForSelector(`${section} canvas`, { timeout: 20000 });
+  const counts = await page.evaluate((sel) => ({ canvases: document.querySelectorAll(`${sel} canvas`).length, sliders: document.querySelectorAll(`${sel} input[type="range"]`).length, boxes: document.querySelectorAll(`${sel} input[type="checkbox"]`).length }), section);
+  report("art sheet: the stew's pot by hand and at six suppers", counts.canvases === 9 && counts.sliders === 2 && counts.boxes > 40, JSON.stringify(counts));
+  await page.locator(section).screenshot({ path: 'dist/verify/art-stew-pot.png' });
+});
 
 // The water devil's testbed (14.3): its scene starts on its button, and plays.
 await check('art sheet: the water devil testbed plays (14.3)', DESKTOP, null, async (page) => {

@@ -56,6 +56,8 @@ import { CAT_PETTING, POSES as CAT_POSES, catLeave, catMove, catPress, catReleas
 import { canvasPx, drawCatRun, drawHearth } from './scene/cat-petting.js';
 import { FISH_RACE, RACE_LEVELS, RACE_SPOTS, raceCourse, raceRelease, raceStart, raceStep, raceTap } from './engine/fish-race.js';
 import { drawRaceFrame } from './scene/fish-race.js';
+import { bowlOf, potPicture, putFish, stepStew } from './engine/stew.js';
+import { POT_SCALE, POT_SIZE, drawPot } from './ui/pot-picture.js';
 
 /** The sheet's options, from after the # or the ? (see above). */
 const options = new URLSearchParams(location.hash.slice(1) || location.search);
@@ -1857,6 +1859,81 @@ function faceCard(person) {
   canvas.style.background = '#22343c';
   return el('figure', { class: 'face' }, [canvas, el('figcaption', {}, [personName(person), el('br'), el('span', { class: 'size' }, [`${person.people}, ${person.sex}`])])]);
 }
+
+// ---------- The stew's pot (8.37, D258) ----------
+
+section(
+  'The stew’s pot',
+  'The pot’s picture in the stew window (src/ui/pot-picture.js, from potPicture in src/engine/stew.js, D258), a placeholder until CR-25: the iron rim, the broth showing as much as the potent solids leave it (all covered at picture.covers grams a bowl, content/rules/stew.json), browned balls for the player’s fish, and over them a fleck in each potent ingredient’s colour, by its grams (what dissolves, a few specks). By hand: pick what is potent, its grams in a bowl and the fish balls. Below, a new game’s pot as the game cooks it, at supper (20:00) day by day, with a 45 cm bream put in at 15:00 and the list the window shows under it.',
+  (body) => {
+    const picks = content.rules.pantry.ingredients.filter((/** @type {any} */ i) => !i.retired);
+    const chosen = new Set(['carrots', 'white-cabbage', 'dill', 'beetroot']);
+    /** @param {string} name @param {number} min @param {number} max @param {number} value */
+    const slider = (name, min, max, value) => {
+      const input = /** @type {HTMLInputElement} */ (el('input', { type: 'range', min: String(min), max: String(max), step: '1', value: String(value) }));
+      const shown = el('span', { class: 'size' });
+      return { input, shown, row: el('label', { class: 'control' }, [el('span', { class: 'name' }, [name]), input, shown]) };
+    };
+    const grams = slider('Solids, g a bowl', 0, 300, 160);
+    const balls = slider('Fish balls', 0, 16, 4);
+    const out = el('div', { class: 'row' });
+    const boxes = el('div', { class: 'row' }, picks.map((/** @type {any} */ i) => {
+      const box = /** @type {HTMLInputElement} */ (el('input', { type: 'checkbox' }));
+      box.checked = chosen.has(i.id);
+      box.addEventListener('change', () => {
+        if (box.checked) chosen.add(i.id);
+        else chosen.delete(i.id);
+        draw();
+      });
+      return el('label', { class: 'size' }, [box, ` ${t(i.name)} `]);
+    }));
+    const canvasOf = (/** @type {import('./ui/pot-picture.js').PotPicture} */ picture, /** @type {number} */ s) => {
+      const c = /** @type {HTMLCanvasElement} */ (el('canvas'));
+      drawPot(c, picture, s);
+      c.style.width = c.style.height = `${POT_SIZE * POT_SCALE}px`;
+      c.style.imageRendering = 'pixelated';
+      return c;
+    };
+    const draw = () => {
+      const g = Number(grams.input.value);
+      grams.shown.textContent = `${g} (broth ${Math.round(100 * Math.max(0, 1 - g / content.rules.stew.picture.covers))}%)`;
+      balls.shown.textContent = balls.input.value;
+      const solid = picks.filter((/** @type {any} */ i) => chosen.has(i.id));
+      const weight = solid.reduce((sum, /** @type {any} */ i) => sum + i.grams, 0);
+      const flecks = solid.map((/** @type {any} */ i) => ({ id: i.id, colour: i.colour ?? content.rules.stew.kinds[i.kind].colour, share: weight ? i.grams / weight : 0 }));
+      const picture = { broth: Math.max(0, 1 - g / content.rules.stew.picture.covers), flecks, balls: Number(balls.input.value) };
+      out.replaceChildren(...[seed, seed + 1, seed + 2].map((s) => el('figure', {}, [canvasOf(picture, s), el('figcaption', { class: 'size' }, [`seed ${s}`])])));
+    };
+    grams.input.addEventListener('input', draw);
+    balls.input.addEventListener('input', draw);
+    // A new game's pot, cooked as the game does: the inn's day and the pot stepped every half hour, a bream at 15:00.
+    const start = newGame({ seed, character: { name: 'Art', gender: 'f', classId: 'fish-fighter', stats: { fishingSkill: 3, fishFind: 5, lootFind: 7 }, luck: 0, xp: 0, look: /** @type {any} */ ({ people: 'human' }) } });
+    const state = structuredClone(start);
+    state.time = Math.floor(state.time / (24 * 60)) * 24 * 60 + 6 * 60;
+    const { dice } = diceFrom(state);
+    const bream = { species: 'common-bream', subname: -1, band: 2, size: 45, difficulty: 1, xp: 1, rarity: 'common' };
+    /** @type {HTMLElement[]} */
+    const suppers = [];
+    while (suppers.length < 6) {
+      const before = state.time;
+      const day = state.inn.day;
+      state.time += 30;
+      stepInn(state, dice.inn);
+      stepStew(state, before, [day, state.inn.day], dice.stew);
+      const c = clock(state.time);
+      if (c.hour === 15 && c.minute === 0) state.stew = putFish(state.stew, bream, state.time);
+      if (c.hour === 20 && c.minute === 0) {
+        const bowl = bowlOf(state.stew.pot, state.time);
+        suppers.push(el('figure', {}, [
+          canvasOf(potPicture(state.stew.pot, state.time), deriveSeed(seed, 'pot-picture')),
+          el('figcaption', { class: 'size' }, [`${whenWords(state.time).day}${bowl.hearty ? ', Hearty' : ''}`, el('br'), bowl.potent.map((n) => t(n)).join(', ') || 'only the broth']),
+        ]));
+      }
+    }
+    body.append(grams.row, balls.row, boxes, out, el('h3', {}, ['A new game’s pot at supper']), el('div', { class: 'row' }, suppers));
+    draw();
+  },
+);
 
 // ---------- Palettes ----------
 
