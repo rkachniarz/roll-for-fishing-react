@@ -283,6 +283,18 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
   player hears of it from the innkeeper's line about the pot and the villagers' chatter** by their ring's grade; no
   numbers shown. Builds on 8.32.
 
+- [ ] **8.38** The City's mood, the first simple form of news (`docs/ideas.md`, "News from the City" under "City and
+  kingdom humans"; the owner's answers of 2026-12-16). **Calm, Tense, Celebrating or Grieving, rolled once a game
+  week** on tabletop ranges: most rolls keep the mood, some shift it, so a mood lasts a few weeks; each comes with a
+  reason rolled from that mood's list (a royal wedding, war rumours with Ferrstad, a plague…; placeholders).
+  **Pushed by:** a blood moon (Tense), a bad harvest (Tense) and a good one (Calm) once 8.35 grades them, the green
+  sun (Celebrating). **The inn hears it late, with travellers:** each carries the mood as it was when they left
+  home (`content/rules/homes.json`'s days: the City 4), so a soldier from the forts may not know at all. **It
+  changes:** travellers' and the innkeeper's chatter by mood and reason; who travels (Tense: fewer City folk, more
+  of the Kingdom's soldiers; Celebrating: more City folk; Grieving: fewer travellers in all, through D254's
+  arrival weights); and City guests' moods as they arrive (glad when Celebrating, worried when Tense). Its own
+  stream or the `inn` stream, by CLAUDE.md's rules.
+
 - [ ] **8.15** The peoples in play (D188): what being a dwarf, a human or an orc changes for the player beyond looks,
   and an event branching on the player's people (`{race}` in event text came with 8.30, D231). Questions for
   the owner before it starts: which differences (stats, perks, prices, how townsfolk greet them), and how big.
@@ -434,8 +446,7 @@ plain list panel of names and roles, opened from the inn (like the art sheet's m
 - **What the frontier answers ask of the sim** (2026-12-11; `docs/ideas.md`, "Frontier and Wildlands people", and
   the City's news under "City and kingdom humans"). None of it is a task yet; each waits for the inn list:
   - **The figures in the inn follow the list:** now task 8.34.
-  - **The City's mood:** Calm, Tense, Celebrating or Grieving, rolled on ranges, pushed by the blood moon, read in
-    travellers' chatter. The first, simple form of news.
+  - **The City's mood:** now task 8.38.
   - **Dials between groups,** not only between a group and the player (D240's standings): villagers and Wild Folk
     start at mild curiosity, the City and the villagers friendly. The sim moves them.
   - **The road list:** who from the west may reach the inn, kept by the head tax collector; sometimes the road
