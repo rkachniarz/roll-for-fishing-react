@@ -16,10 +16,9 @@ listed under the creative task that will replace it, so nothing is forgotten; a 
 new one.
 
 **Resume here (2026-12-16):** the order agreed with the owner: the world sim and the stew first, then mechanics,
-then new threads. Next: build 8.33, the people pool (planned from the owner's answers), by a fresh subagent; while
-it builds, refine 8.32 (open: whether a guest's traits change what they bring, how fast ingredients melt away on
-the game clock, the home lists' open points: `docs/ideas.md`, "What each home brings, by season"). Delete this note
-when both are in.
+then new threads. 8.33, the people pool, is built (D254; its numbers on REVIEW.md). Next: refine 8.32 (open: whether a guest's traits change what they bring, how fast ingredients melt away on
+the game clock, the home lists' open points: `docs/ideas.md`, "What each home brings, by season"), then build it. Delete this
+note when the stew is in.
 
 **Where things stand:** Phases 1 to 7, 10, 12 and 13 are done, with the testers' fixes (T.1–T.4). Phase 14, minigames
 from events, is done: fish-swim, the helped fish coming back, the water devil with fish-bombs, the fish race, and
@@ -31,7 +30,8 @@ the Wizard slowest, a question for the owner in REVIEW.md. The game plays as a d
 still water and the swamp are told of only, the swamp by one of three ways a game (8.29, 8.30, D229, D231). Quests are checked both ways and mapped in `docs/quests.md` (8.31, D238). The dwarf gourmet's
 supper and walk up the dwarves' path are in, waiting on the upper river to come on in the demo (8.27, D247). The
 wider world has begun: what a person holds, who is in the inn as a dice mock on the art sheet, and guests who
-remember (D240–D244), and the inn list in the game, rolled at sunrise and opened at the inn's big table (D248, D253). The old cat's whole trust arc is in town, from the first meeting to its
+remember (D240–D244), and the inn list in the game, rolled at sunrise and opened at the inn's big table (D248, D253), its guests from a
+pool of people about who come and go by the season (8.33, D254). The old cat's whole trust arc is in town, from the first meeting to its
 naming and its place by the inn's fire, with the petting minigame ported (8.9, D249–D252). The stew as the world sim's end result is designed, not
 planned (From our talks). Open next: the lower river (8.28), the rest of the town, supplies, 3D figures and the peoples' differences (8.3, 8.8, 8.14, 8.15), the dice's feel and the installable game (9.5, 9.6), the folklore events and
 balance by simulation (11.10, 11.15), the open question Q-40, and the creative track (`CR-n`). What is finished,
@@ -158,7 +158,7 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
   set, warns of one set and never read unless the setting event says `kept:`, and generates `docs/quests.md`, each
   chain as a map. The 12 found unread were records or hooks, now `kept:` (history.md).
 
-- [ ] **8.33** The people pool: guests come and go like the fish (the owner's answers of 2026-12-16). Today the inn
+- [x] **8.33** The people pool: guests come and go like the fish (the owner's answers of 2026-12-16). Today the inn
   draws 1d4 a day from 60 fixed faces (D242, D248), so after about a game year nobody new ever comes. Instead, one
   pool with a normal size of about 60, tended at each sunrise as a fish pool is (D157):
   - **Leaving by how far home is:** villagers and townsfolk stay for years (a few leave a year), settlers a season
@@ -177,6 +177,9 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
   - **Old saves and new games:** the 60 faces become the first pool, every memory kept; from the next sunrise they
     come and go like anyone, so day one plays as now. A new save version and a migration (D53 if a stream is added).
   - The numbers (stays, weights, how often each kind walks in) are Claude's, `@knob`s, listed in REVIEW.md.
+  - **Built** (2026-12-16, D254): `tendPeople`, `firstFolk`, `forget` and the walk-ins in `src/engine/inn.js`, kept in
+    `state.inn.folk` (save version 42), from the `inn` stream; the art sheet's inn shows the pool's make-up. Measured
+    in `test/inn.test.js` and history.md.
 
 - [ ] **8.32** The stew's shared pot, the first part of the stew as the world sim's end result (`docs/ideas.md`,
   "The stew as the world sim's end result"; the owner's answers of 2026-12-14). Each ingredient tracked on its own
@@ -429,6 +432,10 @@ Not scheduled, and with less behind them than the above.
 Loose ends, limits and things never seen working, found along the way (D182). Not tasks yet; each wants a word from
 the owner or a place in a phase.
 
+- **The people pool (8.33, D254):** the art sheet's "The inn, day by day" (the pool's line, "Next season") and the Who
+  list with a pool that has moved on are seen in no browser, only in node. A new face's age is rolled as at a game's
+  start (`born` from `rollNpc`), so one who arrives in year three reads two years older than they should. The art
+  sheet replays every day from the first to the one shown, so many seasons ahead it is slow to step.
 - **The old cat's petting on a phone (8.9, D252):** the drag, the pointer capture and the Leave button are seen
   only on the desktop and in headless Chromium; and the whole 256 × 256 canvas is painted and uploaded each frame,
   the cat a few thousand rects. Seen working with a mouse; the 20 s of good petting never played through in a browser.
