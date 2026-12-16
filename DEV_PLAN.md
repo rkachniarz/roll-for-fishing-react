@@ -217,7 +217,11 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
   City fishmonger's buyer, a Kingdom courier, a dwarf carter, a Wildlands horse trader; placeholder job lists,
   marked), shown in the Who list in place of the group, and later read by chatter and the stew. **The Who list
   shows only who is in now** (it will be what the room is drawn from), and the first day is still rolled at once
-  when a game starts. Generated guests drawn as figures: to refine.
+  when a game starts. **Generated guests are drawn as placeholder figures** (the block-out's shapes, tinted by
+  group) until CR-5 and 8.14: **mostly at the big table** (the owner), otherwise by what they came for (drink: the
+  bar, trade or news: the dice table, rest: by the fire), overflowing to the next free place; **about 6 figures at
+  most** besides the innkeeper, the rest in the list only; **a tap shows their name and job and a chatter line**
+  by group and mood (their own events come later).
 
 - [ ] **8.15** The peoples in play (D188): what being a dwarf, a human or an orc changes for the player beyond looks,
   and an event branching on the player's people (`{race}` in event text came with 8.30, D231). Questions for
