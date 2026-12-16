@@ -20367,7 +20367,7 @@ export const content = {
       "name": "rules.stew.name",
       "hearty": {
         "name": "rules.stew.hearty.name",
-        "solids": 150,
+        "solids": 130,
         "kinds": 3,
         "effects": [
           {
@@ -20382,7 +20382,7 @@ export const content = {
       },
       "timeScale": 6,
       "prepMost": 1440,
-      "potent": 75,
+      "potent": 85,
       "bowlsPerKg": 3,
       "length": {
         "perPortion": 40,
@@ -20456,6 +20456,10 @@ export const content = {
         }
       },
       "kindCap": 2,
+      "items": [
+        1,
+        2
+      ],
       "traits": {
         "generous": {
           "more": 1

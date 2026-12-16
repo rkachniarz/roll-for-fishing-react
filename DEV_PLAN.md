@@ -563,11 +563,11 @@ the owner or a place in a phase.
   game's pot starts with the base only, so the first hours' bowls are thin until guests have brought things. Guests
   bring by their home and traits only: their job (8.34, now rolled, not yet read), the harvests and caravans don't touch the lists yet, and the
   dev bench and the art sheet can't show or jump the pot. A named regular brings from their home's list like a guest
-  (the Drunk the town's), which nothing has decided.
+  (the Drunk the town's), which nothing has decided. Those whose events put them on the Who list (the scholar, the
+  gourmet, `listed`) neither eat nor bring: the stew reads the day's visits, which never hold them.
 - **The inn's crowd (8.34, D256):** the figures, their places, the tap's name and line, and the art sheet's "The inn's
   crowd" are seen in no browser, only in node; `tools/verify.mjs` taps a guest at the big table only when one sits
-  there. The places were set by eye on the block-outs. The stew still feeds the Drunk once the bog has him (it reads
-  the day's visits, not `whoIsIn`), and a named figure who walks in to a full room makes it seven or eight for a
+  there. The places were set by eye on the block-outs. A named figure who walks in to a full room makes it seven or eight for a
   while. The Alchemist, the scrap dealer and the caravan master and his child stand among the crowd until they have
   places of their own; the junk collector is never at the inn.
 - **The people pool (8.33, D254):** the art sheet's "The inn, day by day" (the line of who is about, "Next season") and

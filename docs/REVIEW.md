@@ -74,13 +74,10 @@ None of it has been seen in a browser yet.
 Every number is a knob in `content/rules/stew.json` or `content/rules/pantry.json` (`docs/knobs.md`), marked
 placeholder; the cooking times and their sources are in `docs/sources.md`, the measurements in `docs/history.md`.
 
-- **The pot is thinner with fewer guests:** with about 6 guests a day (not 9) and lodgers bringing only on their first
-  day, about 7 things come in a day (it was 12) and the innkeeper's wife about twice a day (it was 1.4). Of an evening
-  about 2 kinds are potent (it was 3.6); with a 1.2 kg bream put in at 15:00 the pot is Hearty on 1 evening in 9 (it
-  was 3 in 10). Fine as the guests' share, or should the guests bring more (a lodger something on a later day now and
-  then, the wife more often)?
-- **The prep cap is a full game day** (`prepMost`, 24 hours): the long soaks go in a day after they are brought.
-  "About a game day": exactly that, or less?
+- **Each guest brings one or two items** (`items`, as often one as two), about 10 things a day from guests and 1.7
+  from the innkeeper's wife. To bring Hearty with a 1.2 kg bream back to 1 evening in 4 (it was 1 in 5 with two
+  items alone) I also let an ingredient count for 85 in 100 of its time from full to gone (was 75) and lowered
+  Hearty's solids to 130 g a bowl (was 150). Without your fish it is Hearty on about 4 evenings in 100. Right?
 - **Delivery sizes, in bowls:** a cabbage 25, potatoes 30, a bird 10 (a goose 20), lamb or goat 12, mutton 15,
   herring 8, eggs 10, herbs 10, groats and pulses 15, spices 10, salt 30, the Grandma's onion 5. Right sizes?
 - **The wording** of the innkeeper waving you off, the line when your fish cooks into the stew, and the stew window's
@@ -93,17 +90,10 @@ who is about, and "Next season" jumps ahead. Measured over the year: about 6.6 g
 summer 5.7, spring 7.1, autumn 9.2), about 3.8 in at supper on an evening without the caravan, about 11 while it
 lodges, with the Onion Grandma and the other regulars on top.
 
-- **Travellers on a d6:** most sunrises none or one, now and then two (0, 0, 1, 1, 1, 2), about 0.8 a day; winter 0,
-  0, 0, 1, 1, 1. The tax rounds still add none or one from the Kingdom in spring and autumn. Spring is now about
-  5 at supper, summer 3.5, winter 2.5. Right shape?
 - **The caravan master and his child** are named people now (`content/people/caravan-master.json`,
   `caravan-child.json`): faces and names rolled from their ids, traits, moods and goals Claude's (the master
   practical, honest and hardworking, a landed dwarf of 120; the child curious, talkative and bold, 38), marked
   placeholder. The child's sex is rolled. Right people?
-- **The caravan at the inn:** the master, his child and 2–5 dwarves in spring, 4–9 in autumn (the notes' d4+3 and d12+8
-  are the whole caravan; I let the rest sleep by the carts). It comes on days 1–4 of spring and 14–17 of autumn, and
-  back eight days after it leaves (four days to the City, four back, no market days), so the autumn caravan is home
-  by day 28. Three in four of the other places are dwarves who have travelled with it before.
 - **The locals' newcomers:** about 25 locals, kept up by a newcomer for each who moves away, three villagers to one
   townsperson (three times as many villagers in autumn). The first sixty faces give a game its first locals, so one
   game may start with 30 and stay above 25 for years.

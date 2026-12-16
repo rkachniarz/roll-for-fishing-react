@@ -10,6 +10,7 @@ import { SAVE_VERSION, deserialize, diceFrom, newGame, serialize } from '../src/
 import { addToStew, eatStew } from '../src/engine/barter.js';
 import { passTime } from '../src/engine/passage.js';
 import { dayParts, guestNpc, stepInn } from '../src/engine/inn.js';
+import { whoIsIn } from '../src/engine/crowd.js';
 import { fishWeight } from '../src/engine/fish.js';
 import { clock } from '../src/engine/time.js';
 import {
@@ -151,13 +152,15 @@ test("what a guest brings: their home's list for the season, the farms by ring; 
   const dice = diceOf(9);
   /** @type {Record<string, number>} */
   const got = {};
+  let total = 0;
   for (let n = 0; n < 2000; n++) {
     const { items } = delivery({ home: 'farms', ring: 3, traits: [] }, 'summer', dice);
-    assert.equal(items.length, 1, 'one item, without a trait');
+    assert.ok(items.length >= rules.items[0] && items.length <= rules.items[1], 'one or two, without a trait');
+    total += items.length;
     for (const id of items) got[id] = (got[id] ?? 0) + 1;
   }
   assert.deepEqual(Object.keys(got).sort(), ['goat', 'lamb', 'sorrel']);
-  const protein = (got.lamb + got.goat) / 2000;
+  const protein = (got.lamb + got.goat) / total;
   const w = rules.kinds.protein.weight;
   const want = (2 * w) / (2 * w + rules.kinds.green.weight);
   assert.ok(Math.abs(protein - want) < 0.04, `ring 3's summer protein ${protein}: weight ${w} each against sorrel's ${rules.kinds.green.weight}`);
@@ -172,8 +175,12 @@ test('traits nudge a delivery: generous brings two, greedy or thrifty sometimes 
     return n / runs;
   };
   const own = new Set(listFor('breadbasket', 'autumn'));
-  assert.equal(count(['generous'], (d) => d.items.length === 2), 1, 'generous: always two');
-  assert.equal(count(['calm'], (d) => d.items.length === 1 && own.has(d.items[0])), 1, 'a trait with no nudge: one from their own list');
+  const [fewest, most] = rules.items;
+  assert.equal(count(['generous'], (d) => d.items.length >= fewest + 1 && d.items.length <= most + 1), 1, 'generous: one more');
+  assert.ok(count(['generous'], (d) => d.items.length === most + 1) > 0.4, 'often three');
+  assert.equal(count(['calm'], (d) => d.items.length >= fewest && d.items.length <= most && d.items.every((i) => own.has(i))), 1, 'a trait with no nudge: one or two from their own list');
+  const two = count(['calm'], (d) => d.items.length === 2);
+  assert.ok(two > 0.45 && two < 0.55, `as often two as one: ${two}`);
   for (const trait of ['greedy', 'thrifty']) {
     const nothing = count([trait], (d) => d.onion);
     const want = rules.traits[trait].nothing / 100;
@@ -278,7 +285,7 @@ test('the player sees only what is potent now, each kind once; the moment their 
     item({ id: 'white-cabbage' }, now),
     item({ id: 'carrots' }, now, 0), // building up
     { id: 'beetroot', by: 'guest/2', added: now, portions: 15 }, // in prep
-    item({ id: 'leek' }, now, 240), // tapering
+    item({ id: 'leek' }, now, 260), // tapering
     item({ fish: fish('perch', 30) }, now),
   ];
   assert.equal(stageOf(pot[4], now), 'tapering');
@@ -381,6 +388,26 @@ test("the Onion Grandma's onion goes to a guest with nothing only while she is i
   assert.equal(withHer.nothing, 0);
   assert.ok(without.nothing > 20, `with her away, nothing: ${without.nothing}`);
   assert.ok(without.onions <= withHer.onions - without.nothing + 5, 'no onion of hers while she is away');
+});
+
+test('only who is really in eats and brings: the Drunk not once the bog has him, as the Who list agrees (D255, D256)', () => {
+  const s = game({ hour: 8 });
+  const parts = dayParts(s.time);
+  const supper = /** @type {number} */ (parts.find((p) => p.part === rules.supper)?.from);
+  const drunk = { id: 'drunk', arrive: supper - 45, leave: supper + 120 };
+  const day = { from: parts[0].from, to: parts[parts.length - 1].to, visits: [drunk] };
+  /** @param {Record<string, boolean>} flags */
+  const evening = (flags) => {
+    const cabbage = item({ id: 'white-cabbage', portions: 25 }, supper);
+    const state = /** @type {GameState} */ ({ ...s, flags, time: supper - 30, stew: { pot: [cabbage], gave: null }, inn: { ...s.inn, day } });
+    stepStew(state, supper - 60, [day], diceOf(7));
+    const listed = whoIsIn(state).some((v) => v.id === 'drunk');
+    state.time = supper;
+    stepStew(state, supper - 30, [day], diceOf(7));
+    return { listed, brought: state.stew.pot.some((i) => i.by === 'drunk'), cabbage: state.stew.pot.find((i) => i.id === 'white-cabbage')?.portions };
+  };
+  assert.deepEqual(evening({}), { listed: true, brought: true, cabbage: 24 }, 'in: he brings, and eats at supper');
+  assert.deepEqual(evening({ 'drunk-gone': true }), { listed: false, brought: false, cabbage: 25 }, 'the bog has him: off the list, neither eats nor brings');
 });
 
 test("a player's fish always reaches the pot: bowls never take from what is still building up (D255)", () => {
@@ -512,5 +539,5 @@ test('over two seasons the pot stays bounded and varied; Hearty comes mostly wit
   assert.ok(without.protein < 0.12, `protein is rare: ${(100 * without.protein).toFixed(0)}% of deliveries`);
   assert.ok(without.hearty < 0.1, `Hearty without the player's fish: ${without.hearty}`);
   // About 1 in 8 since the Drunk keeps his own hours and is in at every supper (8.34, D256); about 1 in 6 before.
-  assert.ok(withFish.hearty > 0.1 && withFish.hearty < 0.6, `Hearty with it: ${withFish.hearty}`); console.log("MEASURE", JSON.stringify({ without, withFish }));
+  assert.ok(withFish.hearty > 0.15 && withFish.hearty < 0.6, `Hearty with it: ${withFish.hearty}`);
 });

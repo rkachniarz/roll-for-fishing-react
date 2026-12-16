@@ -132,6 +132,21 @@ function guestFigures() {
 const standsAt = (state, h, time) => !h.needs?.length || meetsAll(time === state.time ? state : { ...state, time }, h.needs);
 
 /**
+ * Whether someone on the day's list is really in at a moment (8.34, D256, D255): a named person with a figure of
+ * their own only while its needs other than being on the list hold (the Drunk not once the bog has him, `no-flag
+ * drunk-gone`); anyone else always. The same rule `whoIsIn` reads, for the stew's eaters and deliverers too.
+ * @param {{ time: number, flags?: Record<string, unknown> }} state
+ * @param {Visit} visit
+ * @param {number} time
+ */
+export function reallyIn(state, visit, time) {
+  if (!visit.id) return true;
+  const h = guestFigures().find((f) => f.person === visit.id);
+  const other = (h?.needs ?? []).filter((n) => n.kind !== 'in-inn');
+  return !other.length || meetsAll(/** @type {GameState} */ (/** @type {unknown} */ ({ flags: {}, ...state, time })), other);
+}
+
+/**
  * Who is in the inn now (8.34, D256), as the Who list shows them and the room draws them: the day's visits in now,
  * without a named person whose figure isn't standing, and with those whose events bring them (`listed`) while it is.
  * @param {GameState} state

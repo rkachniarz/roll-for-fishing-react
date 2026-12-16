@@ -3,10 +3,10 @@
   "id": "stew",
   "placeholder": true,
   "name": "Perpetual stew",
-  "hearty": { "name": "Hearty", "solids": 150, "kinds": 3, "effects": [{ "value": "fishingSkill", "add": 1 }, { "value": "warmth", "add": 1 }] },
+  "hearty": { "name": "Hearty", "solids": 130, "kinds": 3, "effects": [{ "value": "fishingSkill", "add": 1 }, { "value": "warmth", "add": 1 }] },
   "timeScale": 6,
   "prepMost": 1440,
-  "potent": 75,
+  "potent": 85,
   "bowlsPerKg": 3,
   "length": { "perPortion": 40, "least": 30, "most": 720 },
   "kinds": {
@@ -21,6 +21,7 @@
     "sweet": { "effect": { "value": "twinChance", "add": 3 }, "weight": 5 }
   },
   "kindCap": 2,
+  "items": [1, 2],
   "traits": {
     "generous": { "more": 1 },
     "greedy": { "nothing": 30 },

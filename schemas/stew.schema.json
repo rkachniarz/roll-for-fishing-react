@@ -120,6 +120,16 @@
       "type": "integer",
       "minimum": 1
     },
+    "items": {
+      "description": "How many items an arriving guest brings, fewest and most, before a trait's nudge (the owner, 2026-12-16: a cabbage and a leek).",
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
     "traits": {
       "description": "Traits that nudge what a guest brings (rules/personality.json): `more` items, a `nothing` chance in a hundred of bringing nothing (and the Onion Grandma's onion), an `other` chance in a hundred of bringing from another home's list.",
       "type": "object",
@@ -273,7 +283,8 @@
     "kindCap",
     "traits",
     "wife",
-    "supper"
+    "supper",
+    "items"
   ],
   "additionalProperties": false
 }

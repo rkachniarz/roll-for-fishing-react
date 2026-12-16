@@ -1533,6 +1533,17 @@ and D219 (the last with all of the phase stood in on the engine before it); what
   the big bream; Hearty on 1% and 34%; at most 23 items. Before that first tuning (a kind counting for half its
   stretch from full to gone, Hearty over 175 g, 10 minutes a portion): 2.3 kinds potent of an evening, Hearty on 11%
   with the player's fish and never without; so `potent` went to 75, Hearty's solids to 150 g.
+  **After the people pool's rework (8.36) and the inn's crowd (8.34)** fewer guests came and lodgers brought only on
+  their first day: about 7 things a day, Hearty with the 1.2 kg bream on 1 evening in 9 (12% once D256 made the Drunk
+  eat every supper). The owner chose more per guest: **each arriving guest brings one or two items** (`items`). With
+  that alone Hearty with the bream came back to 20%; so `potent` went to 85 and Hearty's solids to 130 g. The stew now
+  also feeds and takes from only who is really in (`reallyIn`, D256), so the Drunk stops once the bog has him.
+  **Measured** after it (the same method: three seeds, two seasons each, evenings at 20:00, the player's fish put in
+  at 15:00): 9.9 things a day from guests and 1.7 from the innkeeper's wife (11.7 in all), 8% protein, 9% the
+  Grandma's onion. Without the player's fish: 5.2 items in the pot, 2.5 kinds potent, protein potent on 20% of
+  evenings, bowls of 113 minutes, Hearty on 4%. With it: a 1.2 kg bream 3.5 kinds potent, bowls of 232 minutes,
+  Hearty on 25%; a 0.7 kg bream 171 minutes, 27%; a 25 cm perch 139 minutes, 25%, and it reached the pot every
+  time. At most 31 items in the pot.
 
 ## The inn's crowd (2026-12-16)
 

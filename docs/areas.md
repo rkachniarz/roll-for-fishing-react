@@ -677,6 +677,7 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 - D252 The old cat's petting, ported: `play: cat-petting`
 - D254 The people pool: guests come and go like the fish
 - D255 The stew's shared pot
+- D256 The inn's figures follow the list, and the crowd sits mostly at the big table
 
 ## Places, events and the town
 

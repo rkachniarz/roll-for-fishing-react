@@ -28,6 +28,7 @@ import { content } from '../generated/content.js';
 import { RARITIES, fishWeight } from './fish.js';
 import { clock } from './time.js';
 import { dayParts, isLocal, visitor } from './inn.js';
+import { reallyIn } from './crowd.js';
 
 /** @typedef {import('./fish.js').FishInstance} FishInstance */
 /** @typedef {import('./values.js').Effect} Effect */
@@ -311,12 +312,13 @@ function pick(list, dice) {
 }
 
 /**
- * What a guest brings (D255): from their home's list for the season (the farms by ring), one item by weight. Traits
+ * What a guest brings (D255): from their home's list for the season (the farms by ring), `items` (1 to 2: a cabbage and
+ * a leek, the owner, 2026-12-16), each by weight. Traits
  * nudge it (`traits`, rules/stew.json): a generous guest brings `more`; a greedy or thrifty one, a `nothing` chance in
  * a hundred of bringing nothing, and gets the Onion Grandma's onion; a wasteful one, an `other` chance of bringing from
  * another home's list. A guest whose list is empty brings the onion too. The Onion Grandma brings her own onion.
- * Draws, in order: the `nothing` roll if a trait has one, the `other` roll if a trait has one (and which list), then
- * each item.
+ * Draws, in order: the `nothing` roll if a trait has one, the `other` roll if a trait has one (and which list), how
+ * many, then each item.
  * @param {{ id?: string, home: string, ring?: number, traits: string[] }} npc
  * @param {string} season
  * @param {Dice} dice  The `stew` stream.
@@ -337,7 +339,8 @@ export function delivery(npc, season, dice) {
   }
   const list = listFor(key, season);
   if (!list.length) return { items: [onion], onion: true };
-  const count = 1 + nudges.reduce((sum, n) => sum + (n.more ?? 0), 0);
+  const [fewest, most] = content.rules.stew.items;
+  const count = dice.getRandomNumber(fewest, most) + nudges.reduce((sum, n) => sum + (n.more ?? 0), 0);
   return { items: Array.from({ length: count }, () => pick(list, dice)), onion: false };
 }
 
@@ -362,7 +365,7 @@ export function eatsAt(visit) {
  * (`eatsAt`) eats a bowl; on a slow day (fewer than `wife.below` kinds of food in the pot) the innkeeper's wife may add
  * from her larder; a player's fish that turns potent in the
  * step is told (`stew-ready`); what is gone is taken out. Changes `state` in place.
- * @param {{ seed: number, time: number, stew?: Stew, inn?: import('./inn.js').Inn }} state
+ * @param {{ seed: number, time: number, stew?: Stew, inn?: import('./inn.js').Inn, flags?: Record<string, unknown> }} state
  * @param {number} before
  * @param {(InnDay | undefined)[]} days  The days whose visits may fall in the step: the one before the step and the
  *   one after (the same at any step but a sunrise's).
@@ -388,6 +391,8 @@ export function stepStew(state, before, days, dice) {
   // In time order; at the same moment the delivery before the bowl, as one walking in.
   happenings.sort((a, b) => a.at - b.at || Number(a.eats) - Number(b.eats));
   for (const { at, eats, visit } of happenings) {
+    // Only who is really in (D256), as the Who list has them: the Drunk once the bog has him neither eats nor brings.
+    if (!reallyIn(state, visit, at)) continue;
     if (eats) {
       pot = ladle(pot, at);
       continue;
