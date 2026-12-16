@@ -13,7 +13,8 @@ import { spawn, spawnSync } from 'node:child_process';
 import { mkdir, readFile } from 'node:fs/promises';
 import { decodePng } from './sprite-png.mjs';
 
-const PORT = 8123;
+/** The port the checks serve on: `VERIFY_PORT` when set (some machines allow only certain ports), else 8123. */
+const PORT = Number(process.env.VERIFY_PORT) || 8123;
 const BASE = `http://localhost:${PORT}/`;
 const ARGS = process.argv.slice(2);
 /**
