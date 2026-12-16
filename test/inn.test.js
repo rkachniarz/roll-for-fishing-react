@@ -1,8 +1,13 @@
-// Who is in the inn: the dice mock (D242), the NPC generator it draws on (D240), and the day rolled in the game (D248).
+// Who is in the inn: the dice mock (D242), the NPC generator it draws on (D240), the day rolled in the game (D248),
+// and the people about, who come and go (D254).
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { GUEST_POOL, REGULARS, changeMemory, dayParts, inTheInn, memoryKey, remember, rollInnDay, standingWithPlayer, visitor } from '../src/engine/inn.js';
+import {
+  ARRIVAL_SEASONS, ARRIVAL_WEIGHTS, AWAY_KEPT, CARAVAN, CARAVAN_DRAW, GATHERING, LEAVE_ONE_IN, POOL_SIZE, REGULARS, WALK_IN,
+  arrivalWeights, caravanAbout, changeMemory, dayParts, firstFolk, forget, guestNpc, inTheInn, memoryKey, remember, rollInnDay,
+  standingWithPlayer, tendPeople, visitor,
+} from '../src/engine/inn.js';
 import { GUEST_GROUPS, namedNpc, rollNpc, rollPerson } from '../src/engine/people.js';
 import { clock } from '../src/engine/time.js';
 import { diceFor } from '../src/dice.js';
@@ -16,6 +21,8 @@ const DAY = 24 * 60;
 const dice = (/** @type {number} */ seed) => diceFor(createRng(seed));
 /** Days through a whole year, at noon. */
 const NOONS = Array.from({ length: 112 }, (_, d) => d * DAY + 12 * 60);
+/** A first pool of people about, for days rolled on their own. */
+const FOLK = firstFolk(1, 12 * 60);
 
 test('a day at the inn runs from a sunrise to the next, its parts named as the clock names them (D241)', () => {
   for (const noon of NOONS) {
@@ -40,15 +47,15 @@ test('before sunrise is still the day before (D241)', () => {
 });
 
 test('the same dice give the same day, and every visit fits inside it', () => {
-  assert.deepEqual(rollInnDay(NOONS[5], dice(9)), rollInnDay(NOONS[5], dice(9)));
+  assert.deepEqual(rollInnDay(NOONS[5], dice(9), FOLK), rollInnDay(NOONS[5], dice(9), FOLK));
   for (const [n, noon] of NOONS.entries()) {
-    const day = rollInnDay(noon, dice(n));
+    const day = rollInnDay(noon, dice(n), FOLK);
     const guests = day.visits.filter((v) => v.guest);
-    assert.ok(guests.length >= 1 && guests.length <= 4, `${guests.length} guests`);
     assert.equal(new Set(guests.map((v) => v.guest)).size, guests.length, 'a guest twice in one day');
     for (const v of day.visits) {
       assert.ok(day.from <= v.arrive && v.arrive < v.leave && v.leave < day.to, JSON.stringify(v));
-      assert.ok(v.id ? v.id in REGULARS : v.guest >= 1 && v.guest <= GUEST_POOL);
+      if (v.id) assert.ok(v.id in REGULARS);
+      else assert.equal(v.group, FOLK.faces.find((f) => f.n === v.guest)?.group, 'a guest is someone about, of their group');
     }
     // The inn is empty at sunrise, both ends.
     assert.deepEqual(inTheInn(day, day.from - 1), []);
@@ -57,11 +64,11 @@ test('the same dice give the same day, and every visit fits inside it', () => {
 });
 
 test('the Onion Grandma is there every day (docs/ideas.md, "The named people")', () => {
-  for (const [n, noon] of NOONS.entries()) assert.ok(rollInnDay(noon, dice(n)).visits.some((v) => v.id === 'onion-grandma'));
+  for (const [n, noon] of NOONS.entries()) assert.ok(rollInnDay(noon, dice(n), FOLK).visits.some((v) => v.id === 'onion-grandma'));
 });
 
 test('who is in follows the visits', () => {
-  const day = rollInnDay(NOONS[3], dice(3));
+  const day = rollInnDay(NOONS[3], dice(3), FOLK);
   const v = day.visits[0];
   assert.ok(inTheInn(day, v.arrive).includes(v));
   assert.ok(!inTheInn(day, v.leave).includes(v));
@@ -126,16 +133,26 @@ test('every named person reads whole', () => {
   }
 });
 
-/** A run of days, remembered one after another, as the game will. */
-function run(days) {
+/**
+ * A run of days, the people about tended and each day remembered one after another, as the game does (D254).
+ * @param {number} days
+ * @param {{ seed?: number, each?: (d: number, folk: import('../src/engine/inn.js').Folk, day: import('../src/engine/inn.js').InnDay) => void }} [how]
+ */
+function run(days, { seed = 1, each } = {}) {
+  let folk = firstFolk(seed, 12 * 60);
+  /** @type {import('../src/engine/inn.js').Memories} */
   let memories = {};
   const rolled = [];
+  const d6 = dice(seed * 1000 + 7);
   for (let d = 0; d < days; d++) {
-    const day = rollInnDay(NOONS[d % NOONS.length] + Math.floor(d / NOONS.length) * 112 * DAY, dice(1000 + d));
-    memories = remember(memories, day);
+    const noon = d * DAY + 12 * 60;
+    if (d) folk = tendPeople(folk, noon, d6);
+    const day = rollInnDay(noon, d6, folk);
+    memories = remember(forget(memories, folk), day);
     rolled.push(day);
+    each?.(d, folk, day);
   }
-  return { memories, rolled };
+  return { memories, rolled, folk };
 }
 
 test('who has come is remembered: visits counted, first and last seen (D243)', () => {
@@ -148,8 +165,8 @@ test('who has come is remembered: visits counted, first and last seen (D243)', (
     assert.equal(m.last, mine.at(-1)?.leave);
   }
   assert.equal(memories['onion-grandma'].visits, 40);
-  // Bounded: the pool and the regulars, never more.
-  assert.ok(Object.keys(memories).length <= GUEST_POOL + Object.keys(REGULARS).length);
+  // Bounded: the pool, those gone home and the regulars, never more.
+  assert.ok(Object.keys(memories).length <= POOL_SIZE + AWAY_KEPT + Object.keys(REGULARS).length);
   // Faces come again.
   assert.ok(Object.values(memories).some((m) => m.visits > 1 && m !== memories['onion-grandma']));
 });
@@ -194,6 +211,169 @@ test('what changes sticks: a mood or a standing moved stays, and the rest is reb
 test('memories are plain data, ready for the save (D243)', () => {
   const { memories } = run(10);
   assert.deepEqual(JSON.parse(JSON.stringify(memories)), memories);
+});
+
+// ---------- The people about (D254): one pool, tended at each sunrise ----------
+
+const TRAVELLERS = ['settlers', 'city', 'kingdom', 'wildlands', 'dwarves'];
+/** A day's clock as the weights read it. @param {string} season @param {number} day */
+const on = (season, day) => ({ season, day });
+
+test('the first people about are the sixty faces the inn always drew from, each of the group their seed gives (D254)', () => {
+  const folk = firstFolk(7, 12 * 60, 60);
+  assert.deepEqual(folk.faces.map((f) => f.n), Array.from({ length: 60 }, (_, i) => i + 1));
+  for (const f of folk.faces) assert.equal(f.group, rollNpc(deriveSeed(7, `guest/${f.n}`)).group);
+  assert.equal(folk.next, 61);
+  assert.deepEqual(folk.away, []);
+  assert.equal(firstFolk(7, 12 * 60).faces.length, POOL_SIZE);
+});
+
+test("a guest is rebuilt with the pool's group, and the first faces' group changes nothing about them (D254)", () => {
+  for (const n of [1, 17, 60]) assert.deepEqual(guestNpc(5, n, rollNpc(deriveSeed(5, `guest/${n}`)).group), guestNpc(5, n));
+  const dwarf = visitor(5, { guest: 99, group: 'dwarves', arrive: 0, leave: 1 });
+  assert.equal(dwarf.group, 'dwarves');
+  assert.equal(dwarf.people, 'dwarf');
+  assert.deepEqual(visitor(5, { guest: 99, group: 'dwarves', arrive: 0, leave: 1 }), guestNpc(5, 99, 'dwarves'));
+});
+
+test('tending: the same dice tend the same, and the pool is topped back up to its size (D254)', () => {
+  const folk = firstFolk(3, 12 * 60);
+  const a = tendPeople(folk, DAY + 12 * 60, dice(4));
+  assert.deepEqual(a, tendPeople(folk, DAY + 12 * 60, dice(4)));
+  assert.equal(folk.faces.length, POOL_SIZE, 'the old folk are left as they were');
+  assert.equal(a.faces.length, POOL_SIZE);
+  assert.equal(new Set(a.faces.map((f) => f.n)).size, POOL_SIZE, 'nobody twice');
+  const sunrise = dayParts(DAY + 12 * 60)[0].from;
+  for (const f of a.faces) if (f.n >= folk.next) assert.equal(f.since, sunrise);
+});
+
+test('tending over three years: who leaves, who comes back, and numbers never used twice (D254)', () => {
+  let folk = firstFolk(11, 12 * 60);
+  const d6 = dice(77);
+  const ever = new Set(folk.faces.map((f) => f.n));
+  /** @type {Map<number, string>} */
+  const groupOf = new Map(folk.faces.map((f) => [f.n, f.group]));
+  let returned = 0;
+  let fresh = 0;
+  for (let d = 1; d <= 3 * 112; d++) {
+    const before = folk;
+    folk = tendPeople(folk, d * DAY + 12 * 60, d6);
+    const sunrise = dayParts(d * DAY + 12 * 60)[0].from;
+    const was = new Set(before.faces.map((f) => f.n));
+    const wasAway = new Set(before.away.map((a) => a.n));
+    assert.equal(folk.faces.length, POOL_SIZE);
+    assert.ok(folk.away.length <= AWAY_KEPT);
+    for (const a of folk.away) assert.ok(TRAVELLERS.includes(a.group), `${a.group} went home: locals move away for good`);
+    for (const f of folk.faces) {
+      if (was.has(f.n)) continue;
+      if (ever.has(f.n)) {
+        returned++;
+        assert.ok(wasAway.has(f.n), 'only someone gone home comes back');
+        assert.ok(before.away.find((a) => a.n === f.n)?.left < sunrise, 'not the same morning they left');
+        assert.equal(f.group, groupOf.get(f.n), 'a face keeps their group');
+      } else {
+        fresh++;
+        assert.ok(f.n >= before.next && f.n < folk.next, 'a new face gets a new number');
+        ever.add(f.n);
+        groupOf.set(f.n, f.group);
+      }
+    }
+  }
+  assert.ok(fresh > 300, `${fresh} new faces in three years`);
+  assert.ok(returned > 50, `${returned} came back`);
+});
+
+test('leaving by how far home is: villagers stay years, the Kingdom a few weeks (D254)', () => {
+  const start = firstFolk(13, 12 * 60);
+  /** @type {Record<string, number>} */
+  const stays = {};
+  let folk = start;
+  const d6 = dice(5);
+  for (let d = 1; d <= 112; d++) folk = tendPeople(folk, d * DAY + 12 * 60, d6);
+  const still = new Set(folk.faces.map((f) => f.n));
+  for (const f of start.faces) stays[f.group] = (stays[f.group] ?? 0) + (still.has(f.n) ? 1 : 0);
+  const count = (/** @type {string} */ g) => start.faces.filter((f) => f.group === g).length;
+  assert.ok(stays.villagers >= count('villagers') * 0.7, `${stays.villagers} of ${count('villagers')} villagers after a year`);
+  assert.equal(stays.kingdom ?? 0, 0, "the Kingdom's are all gone after a year");
+  assert.ok((stays.city ?? 0) <= count('city') / 4, "the City's nearly all gone");
+  assert.ok(LEAVE_ONE_IN.villagers > 112 * 5 && LEAVE_ONE_IN.kingdom < 28);
+});
+
+test('the season shifts who arrives: the caravan, the tax collectors, the gathering (D254)', () => {
+  assert.ok(caravanAbout(on('spring', CARAVAN.spring[0])) && caravanAbout(on('autumn', CARAVAN.autumn[1])));
+  assert.ok(!caravanAbout(on('summer', 5)) && !caravanAbout(on('winter', 20)));
+  const w = (/** @type {{ season: string, day: number }} */ c) => Object.fromEntries(arrivalWeights(c));
+  assert.equal(w(on('spring', 3)).dwarves, ARRIVAL_WEIGHTS.dwarves * CARAVAN_DRAW);
+  assert.equal(w(on('summer', 3)).dwarves, ARRIVAL_WEIGHTS.dwarves);
+  assert.equal(w(on('spring', 20)).kingdom, ARRIVAL_WEIGHTS.kingdom * (ARRIVAL_SEASONS.kingdom?.spring ?? 1));
+  assert.ok(w(on('spring', 20)).kingdom > w(on('summer', 20)).kingdom);
+  assert.ok(w(on('autumn', 5)).villagers > w(on('summer', 5)).villagers);
+  // Over a few years, dwarves in the pool mostly while the caravan is about.
+  /** @type {{ in: number[], out: number[] }} */
+  const dwarves = { in: [], out: [] };
+  run(3 * 112, {
+    seed: 2,
+    each: (d, folk) => {
+      const c = clock(d * DAY + 12 * 60);
+      // The caravan's last week, when its dwarves have gathered, against summer and winter.
+      const end = CARAVAN[c.season] && c.day >= CARAVAN[c.season][1] - 6 && c.day <= CARAVAN[c.season][1];
+      const n = folk.faces.filter((f) => f.group === 'dwarves').length;
+      if (end) dwarves.in.push(n);
+      else if (c.season === 'summer' || c.season === 'winter') dwarves.out.push(n);
+    },
+  });
+  const mean = (/** @type {number[]} */ xs) => xs.reduce((a, b) => a + b, 0) / xs.length;
+  assert.ok(mean(dwarves.in) > 3 * Math.max(0.5, mean(dwarves.out)), `${mean(dwarves.in)} dwarves with the caravan, ${mean(dwarves.out)} without`);
+});
+
+test('who walks in: travellers most days, townsfolk often, villagers now and then, more at the gathering (D254)', () => {
+  const groups = /** @type {import('../src/engine/people.js').Group[]} */ (Object.keys(WALK_IN));
+  const folk = { faces: groups.flatMap((group, g) => Array.from({ length: 50 }, (_, i) => ({ n: g * 50 + i + 1, group, since: 0 }))), away: [], next: 1000 };
+  for (const [season, noons] of [['spring', NOONS.slice(0, 28)], ['autumn', NOONS.slice(56, 84)]]) {
+    /** @type {Record<string, number>} */
+    const came = {};
+    for (const [i, noon] of noons.entries()) for (const v of rollInnDay(noon, dice(500 + i), folk).visits) if (v.group) came[v.group] = (came[v.group] ?? 0) + 1;
+    for (const g of groups) {
+      const expected = (WALK_IN[g] * (g === 'villagers' && season === 'autumn' ? GATHERING : 1)) / 100;
+      const share = (came[g] ?? 0) / (50 * noons.length);
+      assert.ok(Math.abs(share - expected) < 0.06, `${g} in ${season}: ${share.toFixed(2)}, expected ${expected}`);
+    }
+  }
+  assert.ok(WALK_IN.kingdom > 50 && WALK_IN.townsfolk > WALK_IN.villagers);
+});
+
+test('memories are kept for the pool, those gone home, the named and anyone whose standing moved; the rest forgotten (D254)', () => {
+  const folk = { faces: [{ n: 1, group: /** @type {const} */ ('villagers'), since: 0 }], away: [{ n: 2, group: /** @type {const} */ ('city'), left: 0 }], next: 5 };
+  const m = { visits: 1, first: 0, last: 1 };
+  const kept = forget({ 'guest/1': m, 'guest/2': m, 'guest/3': m, 'guest/4': { ...m, standing: 'liked' }, drunk: m }, folk);
+  assert.deepEqual(Object.keys(kept).sort(), ['drunk', 'guest/1', 'guest/2', 'guest/4']);
+});
+
+test('the long run: three years of sunrises, the pool near its size, new faces still coming, the memories bounded (D254)', () => {
+  /** @type {number[]} */
+  const nextBySeason = [];
+  /** @type {number[]} */
+  const villagers = [];
+  let guests = 0;
+  const { memories, folk } = run(3 * 112, {
+    seed: 4,
+    each: (d, f, day) => {
+      assert.equal(f.faces.length, POOL_SIZE);
+      if (d % 28 === 0) nextBySeason.push(f.next);
+      villagers.push(f.faces.filter((x) => x.group === 'villagers').length);
+      guests += day.visits.filter((v) => v.guest).length;
+    },
+  });
+  for (let i = 1; i < nextBySeason.length; i++) assert.ok(nextBySeason[i] > nextBySeason[i - 1] + 10, `new faces in season ${i}: ${nextBySeason}`);
+  assert.ok(Math.min(...villagers) >= 10 && Math.max(...villagers) <= 30, `villagers from ${Math.min(...villagers)} to ${Math.max(...villagers)}`);
+  const perDay = guests / (3 * 112);
+  assert.ok(perDay > 10 && perDay < 40, `${perDay.toFixed(1)} guests a day`);
+  assert.ok(Object.keys(memories).length <= POOL_SIZE + AWAY_KEPT + Object.keys(REGULARS).length, `${Object.keys(memories).length} memories`);
+  for (const key of Object.keys(memories)) {
+    if (!key.startsWith('guest/')) continue;
+    const n = Number(key.slice(6));
+    assert.ok(folk.faces.some((f) => f.n === n) || folk.away.some((a) => a.n === n), `${key} is neither about nor gone home`);
+  }
 });
 
 // ---------- In the game (D248): rolled at sunrise from the `inn` stream, kept in the save ----------
@@ -270,6 +450,43 @@ test('an old save gets the inn with its own stream, the day it is in rolled at o
   assert.equal(migrated.inn.day.from, dayParts(g.time)[0].from);
   assert.deepEqual(migrated.inn, g.inn, 'rolled from the stream a new game rolls it from');
   assert.equal(migrated.streams.inn, g.streams.inn);
+});
+
+test('an old save keeps its sixty faces as the first people about, every memory and today as rolled (D254)', () => {
+  const g = newGame({ seed: 23, character });
+  // A save from before the pool (its guests one of the sixty): today's guests have no group, and some memories hold a moved standing.
+  const { folk: _f, ...inn } = g.inn;
+  const day = { ...inn.day, visits: inn.day.visits.map(({ group: _g, ...v }) => v) };
+  const memories = { ...inn.memories, 'guest/7': { visits: 2, first: 10, last: 20, standing: 'liked' } };
+  const old = { ...g, version: 41, inn: { day, memories } };
+  const migrated = deserialize(JSON.stringify(old));
+  assert.equal(migrated.version, SAVE_VERSION);
+  assert.deepEqual(migrated.inn.day, day, 'today plays on as rolled');
+  assert.deepEqual(migrated.inn.memories, memories, 'every memory kept');
+  assert.deepEqual(migrated.inn.folk, firstFolk(23, day.from, 60));
+  assert.deepEqual(migrated.streams, g.streams, 'no dice drawn');
+  // Today's guests read as they did: the group their seed gives is the pool's.
+  for (const v of day.visits.filter((x) => x.guest)) {
+    const face = migrated.inn.folk.faces.find((f) => f.n === v.guest);
+    assert.equal(visitor(23, v).group, face?.group);
+  }
+  // From the next sunrise they come and go like anyone.
+  toNextDay(migrated);
+  assert.equal(migrated.inn.folk.faces.length, POOL_SIZE);
+  assert.ok(migrated.inn.memories['guest/7'], 'a moved standing is never forgotten');
+});
+
+test('in the game, a sunrise tends the people about from the inn stream, and the next day rolls the same after a reload (D53, D254)', () => {
+  const s = newGame({ seed: 31, character });
+  assert.equal(s.inn.folk.faces.length, POOL_SIZE);
+  assert.equal(s.inn.folk.next, POOL_SIZE + 1);
+  for (let d = 0; d < 20; d++) toNextDay(s);
+  assert.ok(s.inn.folk.next > POOL_SIZE + 1, 'new faces came within twenty days');
+  for (const v of s.inn.day.visits.filter((x) => x.guest)) assert.ok(s.inn.folk.faces.some((f) => f.n === v.guest && f.group === v.group));
+  const loaded = deserialize(serialize(s));
+  toNextDay(s);
+  toNextDay(loaded);
+  assert.deepEqual(loaded.inn, s.inn);
 });
 
 test("the list of who is in belongs to the inn's big table, not its main room (D248, D253)", () => {

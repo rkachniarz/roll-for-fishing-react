@@ -93,8 +93,10 @@ export function rollPerson(seed, given = {}) {
  */
 
 /**
- * Who comes to the inn from outside, by group (the dice mock, D242): mostly the lake's own villagers, then the
- * kingdom's soldiers and the City's traders. Claude's guess, to tune once the real sim says who is about.
+ * A generated person's group when none is given (the dice mock, D242): mostly the lake's own villagers, then the
+ * kingdom's soldiers and the City's traders. Since the people pool (D254) it gives the first sixty faces their groups
+ * (`firstFolk`, inn.js); later arrivals come by the inn's `ARRIVAL_WEIGHTS`. Changing it changes who an old save's
+ * first faces become as it migrates, never after (the pool keeps each face's group). Claude's guess.
  * @type {[Group, number][]}
  * @knob
  */
@@ -164,16 +166,24 @@ const LAND_ONE_IN = { villagers: 2, townsfolk: 4, city: 4, kingdom: 6 };
 const diceOn = (seed, label) => diceFor(draw(seed, label));
 
 /**
+ * The group a person's seed rolls when none is given (`GUEST_GROUPS`), on the label `rollNpc` rolls it on.
+ * @param {number} seed
+ * @returns {Group}
+ */
+export const rolledGroup = (seed) => /** @type {Group} */ (weighted(GUEST_GROUPS, draw(seed, 'group')));
+
+/**
  * A whole generated person (D240, the dice mock D242): a rolled person (`rollPerson`) and everything inside them,
  * each on a label of its own (`group`, `home`, `ring`, `land`, `age`, `years`, `traits`, `mood`, `visit`, `life`,
- * `own-group`), so a field added later never reshuffles the others (D187's rule). Their people follow their group.
+ * `own-group`), so a field added later never reshuffles the others (D187's rule), and a group given (the people
+ * pool's, D254) leaves the rest as the seed rolls them. Their people follow their group.
  * One in 20 stands below Liked with their own group (`docs/ideas.md`, "What a person holds": a story seed).
  * @param {number} seed
  * @param {{ group?: Group }} [given]
  * @returns {Npc}
  */
 export function rollNpc(seed, given = {}) {
-  const group = given.group ?? /** @type {Group} */ (weighted(GUEST_GROUPS, draw(seed, 'group')));
+  const group = given.group ?? rolledGroup(seed);
   const peoples = GROUP_PEOPLES[group];
   const person = rollPerson(seed, peoples ? { people: /** @type {People} */ (weighted(peoples, draw(seed, 'people'))) } : { people: 'human' });
   const home = weighted(HOMES[group], draw(seed, 'home'));

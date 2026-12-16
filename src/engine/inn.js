@@ -4,39 +4,52 @@
 // sunrise (D241), give a schedule of visits (who comes, when, and when they leave); who is in the inn at any moment
 // is read from it.
 //
-//   How many: a d4 guests from outside, plus the named regulars, each by their own chance (`REGULARS`).
-//   When: a d12 on `ARRIVALS` for the part of the day they walk in, then a minute in that part.
-//   How long: a d4 parts of the day; whoever stays past the night leaves at dawn, so the inn is empty at sunrise.
-//   Who: a guest is one of a pool of `GUEST_POOL` faces from the game's seed (`rollNpc`, people.js), so faces come
-//   again and grow familiar (docs/ideas.md, "Named or generated"); never the same one twice in a day.
+// The people about (D254): one pool of faces from outside, about `POOL_SIZE`, tended at each sunrise as a fish pool
+//   is (D157, `tendPeople`). Each face leaves by how far home is (`LEAVE_ONE_IN`): villagers and townsfolk move away
+//   for good, travellers go home and may come back. Arrivals top the pool back up, their group drawn by weights that
+//   follow the season (`ARRIVAL_WEIGHTS`, `ARRIVAL_SEASONS`, `CARAVAN`); a traveller's arrival is sometimes a face
+//   already met (`RETURN_ONE_IN`). A new face gets the next number, never one used before (`guest/61`…).
+// Who walks in on a day: each face in the pool by its kind's chance (`WALK_IN`), plus the named regulars, each by
+//   their own chance (`REGULARS`).
+// When: a d12 on `ARRIVALS` for the part of the day they walk in, then a minute in that part.
+// How long: a d4 parts of the day; whoever stays past the night leaves at dawn, so the inn is empty at sunrise.
+// Who: a guest is rebuilt from the game's seed and their number (`rollNpc`, people.js), with the group the pool
+//   keeps for them (a face's group is chosen as they arrive, so it is stored, not rolled).
 //
 // What changes about a person is remembered (D243): a guest is rebuilt from the seed whenever needed, so a small
 // record per person (`Memory`) keeps what the seed can't: how often they came, when last, the mood they were last
 // in, and their standing with the player once something moves it. A guest's mood is rolled afresh for each visit;
-// a named person keeps their file's. At most `GUEST_POOL` guests and the named people, so it never grows past that.
+// a named person keeps their file's. Memories are kept for the faces in the pool, those gone home, the named people,
+// and anyone whose standing moved; the rest are forgotten at sunrise (`forget`), so the save stays bounded.
 //
-// In the game (D248): `stepInn` rolls the day in `stepTime` (passage.js) as a step crosses sunrise, from the `inn`
-// stream, and keeps it and the memories in `state.inn`; a new game (and an old save, migrated) rolls the day it
-// starts in, so the inn is never empty for want of a sunrise. The page lists who is in now (`src/ui/panels.js`,
-// `guestsPane`), opened from the inn's slate. The art sheet still shows the mock day by day ("The inn, day by day").
+// In the game (D248): `stepInn` tends the pool and rolls the day in `stepTime` (passage.js) as a step crosses
+// sunrise, from the `inn` stream, and keeps them and the memories in `state.inn`; a new game (and an old save,
+// migrated) rolls the day it starts in, so the inn is never empty for want of a sunrise. The page lists who is in
+// now (`src/ui/panels.js`, `guestsPane`) at the inn's big table (D253). The art sheet still shows the mock day by
+// day ("The inn, day by day").
 //
 // Trap: A day here starts at sunrise, not midnight (D241). The hours before dawn belong to the day before, so
 //   the schedule for a moment before sunrise is the previous day's (`dayParts` steps back a day for it).
 // Trap: Draw only from the `inn` stream here, and only when a day is rolled (D4, D53): the save holds its
 //   position, and a roll from any other stream would shift that stream's dice.
+// Trap: A guest's group comes from the pool (`Face.group`, `Visit.group`), not from their seed (D254): a face that
+//   arrived as a dwarf would roll as anyone without it. Pass it to `rollNpc` (`guestNpc` does).
 
 import { content } from '../generated/content.js';
 import { clock } from './time.js';
 import { deriveSeed } from '../rng.js';
-import { namedNpc, rollNpc } from './people.js';
+import { namedNpc, rolledGroup, rollNpc } from './people.js';
 
 /** @typedef {import('./time.js').PartOfDay} PartOfDay */
 /** @typedef {ReturnType<import('../dice.js').diceFor>} Dice */
 /** @typedef {import('./people.js').Npc} Npc */
+/** @typedef {import('./people.js').Group} Group */
 /**
  * @typedef {Object} Visit  One person's stay, in game minutes; `leave` not included.
  * @property {string} [id]  A named person (content/people/).
- * @property {number} [guest]  A guest from outside: their number in the game's pool of faces.
+ * @property {number} [guest]  A guest from outside: their number among the game's faces (D254).
+ * @property {Group} [group]  A guest's group, as the pool keeps it (D254); a day rolled before the pool has none, and
+ *   those guests (1 to 60) roll it from their seed, as they always did.
  * @property {string} [mood]  A guest's mood as they walk in, rolled for this visit (D243).
  * @property {number} arrive
  * @property {number} leave
@@ -55,18 +68,152 @@ import { namedNpc, rollNpc } from './people.js';
  *
  * @typedef {Record<string, Memory>} Memories  By `memoryKey`: a named person's id, or `guest/<n>`.
  *
- * @typedef {{ day: InnDay, memories: Memories }} Inn  What the save keeps of the inn (D248): today's schedule and
- *   what is remembered of everyone who has come.
+ * @typedef {Object} Face  Someone from outside who is about (D254), by their number.
+ * @property {number} n
+ * @property {Group} group
+ * @property {number} since  When they came, in game minutes: the sunrise they joined the pool at.
+ *
+ * @typedef {Object} Away  A traveller gone home, who may come back (D254).
+ * @property {number} n
+ * @property {Group} group
+ * @property {number} left  The sunrise they left at.
+ *
+ * @typedef {Object} Folk  The people about (D254): who is in the pool, who has gone home and may return, and the
+ *   number the next new face gets.
+ * @property {Face[]} faces  In the order they came.
+ * @property {Away[]} away  In the order they left; at most `AWAY_KEPT`, the oldest forgotten.
+ * @property {number} next
+ *
+ * @typedef {{ day: InnDay, memories: Memories, folk: Folk }} Inn  What the save keeps of the inn (D248, D254):
+ *   today's schedule, what is remembered of everyone who has come, and the people about.
  */
 
 const DAY = 24 * 60;
 
 /**
- * How many different guests from outside a game has: each guest is one of these, so faces come again. Claude's
- * guess, to tune once the real sim says who is about.
+ * The people about's normal size (D254): arrivals top the pool back up to it at each sunrise. The old fixed pool's
+ * sixty faces, kept as the size. Claude's guess.
  * @knob
  */
-export const GUEST_POOL = 60;
+export const POOL_SIZE = 60;
+
+/**
+ * At each sunrise, one in how many of a group leaves the pool (D254), so the average stay is about that many days.
+ * A year is 112 days (four seasons of 28), a week 7. Claude's guesses from the owner's words of 2026-12-16.
+ * @type {Record<Group, number>}
+ * @knob
+ */
+export const LEAVE_ONE_IN = {
+  // They live here: about one in nine moves away in a year (112 / 1000), "a few a year" from twenty.
+  villagers: 1000,
+  // The same as the villagers: the town is home.
+  townsfolk: 1000,
+  // A season or two on the new fields: a season and a half on average.
+  settlers: 42,
+  // A season's trading.
+  city: 28,
+  // A few weeks: a patrol, a tax round.
+  kingdom: 18,
+  // A few weeks: the long road back is twenty days.
+  wildlands: 18,
+  // While the caravan is about (`CARAVAN`), three weeks; out of it, `DWARVES_OFF_SEASON`.
+  dwarves: 21,
+};
+
+/**
+ * One in how many dwarves leaves at a sunrise out of the caravan's time (D254): they head home within days once it
+ * has gone. Claude's guess.
+ * @knob
+ */
+export const DWARVES_OFF_SEASON = 4;
+
+/**
+ * When the dwarves' caravan is about (D254): the days of a season, early spring as the roads dry and late autumn
+ * before the snow (the owner, 2026-12-16). Claude's guess at the days.
+ * @type {Record<string, [number, number]>}
+ * @knob
+ */
+export const CARAVAN = { spring: [1, 14], autumn: [15, 28] };
+
+/**
+ * Who an arrival is, by group, weighted (D254), before the season's multipliers. Mostly travellers: the locals
+ * hardly ever leave, so a share for them as big as their place in the pool would fill it with villagers in a few
+ * years. Set so the pool holds about 20 villagers, 5 to 10 townsfolk and 30 travellers in the long run (measured by
+ * `test/inn.test.js`, the long run; docs/history.md). Claude's guess.
+ * @type {Record<Group, number>}
+ * @knob
+ */
+export const ARRIVAL_WEIGHTS = {
+  // About one of every hundred arrivals: a family moving to the farms.
+  villagers: 1,
+  // Fewer still: a newcomer to the town.
+  townsfolk: 1,
+  // Settlers stay longest of the travellers, so fewer arrive to keep their number.
+  settlers: 14,
+  city: 28,
+  kingdom: 24,
+  wildlands: 27,
+  // Few out of the caravan's time; `CARAVAN_DRAW` times as many in it.
+  dwarves: 4,
+};
+
+/**
+ * The season's multipliers on `ARRIVAL_WEIGHTS` (D254): the Kingdom's tax collectors come in spring and autumn, and
+ * more villagers at the autumn gathering (the owner, 2026-12-16). Claude's guess at how much.
+ * @type {Partial<Record<Group, Record<string, number>>>}
+ * @knob
+ */
+export const ARRIVAL_SEASONS = { kingdom: { spring: 2, autumn: 2 }, villagers: { autumn: 3 } };
+
+/**
+ * How many times the dwarves' arrival weight is while the caravan is about (`CARAVAN`, D254). Claude's guess: about
+ * half of all arrivals then, about six dwarves in the pool by the caravan's end (measured, docs/history.md).
+ * @knob
+ */
+export const CARAVAN_DRAW = 24;
+
+/**
+ * One in how many arrivals of a traveller's group is a face already met, when someone of the group has gone home
+ * (D254): the caravan's faces become familiar fastest. Villagers and townsfolk who move away are gone for good.
+ * Claude's guess.
+ * @type {Partial<Record<Group, number>>}
+ * @knob
+ */
+export const RETURN_ONE_IN = { dwarves: 2, settlers: 3, city: 3, kingdom: 3, wildlands: 3 };
+
+/**
+ * How many travellers gone home are remembered, the latest (D254): an older one is gone for good, and so is what is
+ * remembered of them unless their standing with the player moved. Keeps the save bounded. Claude's guess: about
+ * one and a half go home a sunrise, so this is about the last season's.
+ * @knob
+ */
+export const AWAY_KEPT = 60;
+
+/**
+ * In how many days of a hundred someone in the pool walks into the inn (D254): travellers lodge there, so most
+ * days; townsfolk often; villagers now and then, a day's walk away. Claude's guess.
+ * @type {Record<Group, number>}
+ * @knob
+ */
+export const WALK_IN = {
+  villagers: 8,
+  townsfolk: 30,
+  settlers: 60,
+  city: 60,
+  kingdom: 60,
+  wildlands: 60,
+  dwarves: 60,
+};
+
+/**
+ * How many times as often villagers walk in during autumn, the gathering (D254): the arrivals' multiplier alone
+ * hardly moves who is in, since villagers stay for years. Claude's guess.
+ * @knob
+ */
+export const GATHERING = 2;
+
+/** The groups who live by the lake: they leave by moving away, for good (D254). */
+const LOCALS = new Set(['villagers', 'townsfolk']);
 
 /**
  * The named people who come to the inn by the mock, and one day in how many each comes: the Onion Grandma every day
@@ -137,54 +284,153 @@ function rollStay(parts, dice) {
 }
 
 /**
- * The day's schedule at the inn, rolled at the sunrise that `minutes` falls after (D241).
+ * The day's schedule at the inn, rolled at the sunrise that `minutes` falls after (D241): the regulars by their
+ * chances, then each face in the pool by their kind's (D254), in the order they came.
  * @param {number} minutes  Any moment of the day; the day starts at its sunrise.
  * @param {Dice} dice
+ * @param {Folk} folk  The people about, tended for this day.
  * @returns {InnDay}
  */
-export function rollInnDay(minutes, dice) {
+export function rollInnDay(minutes, dice, folk) {
   const parts = dayParts(minutes);
+  const c = clock(parts[0].from);
   /** @type {Visit[]} */
   const visits = [];
   for (const [id, oneIn] of Object.entries(REGULARS)) {
     if (dice.getRandomNumber(1, oneIn) === 1) visits.push({ id, ...rollStay(parts, dice) });
   }
-  const count = dice.roll4();
-  const seen = new Set();
-  while (seen.size < count) {
-    const guest = dice.getRandomNumber(1, GUEST_POOL);
-    if (seen.has(guest)) continue;
-    seen.add(guest);
-    const { moods } = content.rules.personality;
-    visits.push({ guest, ...rollStay(parts, dice), mood: moods[dice.getRandomNumber(0, moods.length - 1)] });
+  const { moods } = content.rules.personality;
+  for (const { n, group } of folk.faces) {
+    if (dice.getRandomNumber(1, 100) > walkIn(group, c.season)) continue;
+    visits.push({ guest: n, group, ...rollStay(parts, dice), mood: moods[dice.getRandomNumber(0, moods.length - 1)] });
   }
   visits.sort((a, b) => a.arrive - b.arrive);
   return { from: parts[0].from, to: parts[parts.length - 1].to, visits };
 }
 
+/** In how many days of a hundred someone of a group walks in, in a season (D254). @param {Group} group @param {string} season */
+export const walkIn = (group, season) => WALK_IN[group] * (group === 'villagers' && season === 'autumn' ? GATHERING : 1);
+
+/** Whether the dwarves' caravan is about on a day (D254). @param {{ season: string, day: number }} c */
+export const caravanAbout = (c) => {
+  const days = CARAVAN[c.season];
+  return !!days && c.day >= days[0] && c.day <= days[1];
+};
+
 /**
- * The inn as a game starts (D248): the day the moment falls in, rolled at once, so the first day has guests too.
+ * The arrival weights on a day (D254): `ARRIVAL_WEIGHTS` times the season's multipliers and the caravan's.
+ * @param {{ season: string, day: number }} c  The day's clock.
+ * @returns {[Group, number][]}
+ */
+export function arrivalWeights(c) {
+  return /** @type {[Group, number][]} */ (Object.entries(ARRIVAL_WEIGHTS)).map(([group, w]) => [
+    group,
+    w * (ARRIVAL_SEASONS[group]?.[c.season] ?? 1) * (group === 'dwarves' && caravanAbout(c) ? CARAVAN_DRAW : 1),
+  ]);
+}
+
+/** One in how many of a group leaves at a sunrise on a day (D254). @param {Group} group @param {{ season: string, day: number }} c */
+export const leaveOneIn = (group, c) => (group === 'dwarves' && !caravanAbout(c) ? DWARVES_OFF_SEASON : LEAVE_ONE_IN[group]);
+
+/** One of a weighted list, on whole-number weights. @param {[Group, number][]} list @param {Dice} dice */
+function pickWeighted(list, dice) {
+  let n = dice.getRandomNumber(1, list.reduce((sum, [, w]) => sum + w, 0));
+  for (const [group, w] of list) if ((n -= w) <= 0) return group;
+  return list[list.length - 1][0];
+}
+
+/**
+ * The first people about (D254): faces 1 to `count`, each of the group their seed rolls (`rolledGroup`, the shares
+ * of `GUEST_GROUPS`), as the fixed pool of sixty had them, so an old save's faces stay who they were. No dice drawn.
+ * @param {number} seed  The game's.
+ * @param {number} minutes  When the game (or the pool) starts; they all count as come at that day's sunrise.
+ * @param {number} [count]
+ * @returns {Folk}
+ */
+export function firstFolk(seed, minutes, count = POOL_SIZE) {
+  const since = dayParts(minutes)[0].from;
+  /** @type {Face[]} */
+  const faces = [];
+  for (let n = 1; n <= count; n++) faces.push({ n, group: rolledGroup(guestSeed(seed, n)), since });
+  return { faces, away: [], next: count + 1 };
+}
+
+/**
+ * The people about, tended at the sunrise `minutes` falls after (D254), as a fish pool is (D157): each face in turn
+ * may leave, by their group (`leaveOneIn`): a villager or townsperson moves away for good, a traveller goes home and
+ * may come back. Then arrivals top the pool back up to `POOL_SIZE`, each a group drawn by the day's weights
+ * (`arrivalWeights`); a traveller's group with someone gone home (not this morning) brings one of them back one time
+ * in `RETURN_ONE_IN`, else a new face with the next number. Returns new folk; the old are left as they were.
+ * @param {Folk} folk
+ * @param {number} minutes
+ * @param {Dice} dice  The `inn` stream.
+ * @returns {Folk}
+ */
+export function tendPeople(folk, minutes, dice) {
+  const now = dayParts(minutes)[0].from;
+  const c = clock(now);
+  /** @type {Face[]} */
+  const faces = [];
+  const away = [...folk.away];
+  for (const face of folk.faces) {
+    if (dice.getRandomNumber(1, leaveOneIn(face.group, c)) !== 1) faces.push(face);
+    else if (!LOCALS.has(face.group)) away.push({ n: face.n, group: face.group, left: now });
+  }
+  let next = folk.next;
+  const weights = arrivalWeights(c);
+  while (faces.length < POOL_SIZE) {
+    const group = pickWeighted(weights, dice);
+    const home = away.filter((a) => a.group === group && a.left < now);
+    const oneIn = RETURN_ONE_IN[group];
+    if (home.length && oneIn && dice.getRandomNumber(1, oneIn) === 1) {
+      const back = home[dice.getRandomNumber(0, home.length - 1)];
+      away.splice(away.indexOf(back), 1);
+      faces.push({ n: back.n, group, since: now });
+    } else faces.push({ n: next++, group, since: now });
+  }
+  return { faces, away: away.slice(Math.max(0, away.length - AWAY_KEPT)), next };
+}
+
+/**
+ * The memories worth keeping (D254): the named people's, the faces in the pool's, those gone home's (they may come
+ * back), and anyone's whose standing with the player has moved. Returns new memories.
+ * @param {Memories} memories
+ * @param {Folk} folk
+ * @returns {Memories}
+ */
+export function forget(memories, folk) {
+  const known = new Set([...folk.faces, ...folk.away].map((f) => `guest/${f.n}`));
+  return Object.fromEntries(Object.entries(memories).filter(([key, m]) => !key.startsWith('guest/') || known.has(key) || m.standing));
+}
+
+/**
+ * The inn as a game starts (D248): the first people about (D254) and the day the moment falls in, rolled at once, so
+ * the first day has guests too.
+ * @param {number} seed  The game's.
  * @param {number} minutes
  * @param {Dice} dice  The `inn` stream.
  * @returns {Inn}
  */
-export function startInn(minutes, dice) {
-  const day = rollInnDay(minutes, dice);
-  return { day, memories: remember({}, day) };
+export function startInn(seed, minutes, dice) {
+  const folk = firstFolk(seed, minutes);
+  const day = rollInnDay(minutes, dice, folk);
+  return { day, memories: remember({}, day), folk };
 }
 
 /**
- * A half-hour step's part (passage.js, D241): past a sunrise, the day ahead is rolled and remembered. A step never
- * crosses two sunrises, but a state whose day is not today's (one from the dev bench) is caught up the same way, with
- * one roll for today. Changes `state` in place.
- * @param {{ time: number, inn?: Inn }} state
+ * A half-hour step's part (passage.js, D241): past a sunrise, the people about are tended and the day ahead is rolled
+ * and remembered (D254), the memories no longer worth keeping forgotten. A step never crosses two sunrises, but a
+ * state whose day is not today's (one from the dev bench) is caught up the same way, with one tending and one roll
+ * for today. Changes `state` in place.
+ * @param {{ time: number, seed: number, inn?: Inn }} state
  * @param {Dice} dice  The `inn` stream.
  * @returns {boolean}  Whether a day was rolled.
  */
 export function stepInn(state, dice) {
   if (state.inn && state.inn.day.from === dayParts(state.time)[0].from) return false;
-  const day = rollInnDay(state.time, dice);
-  state.inn = { day, memories: remember(state.inn?.memories ?? {}, day) };
+  const folk = tendPeople(state.inn?.folk ?? firstFolk(state.seed, state.time), state.time, dice);
+  const day = rollInnDay(state.time, dice, folk);
+  state.inn = { day, memories: remember(forget(state.inn?.memories ?? {}, folk), day), folk };
   return true;
 }
 
@@ -209,10 +455,25 @@ export const memoryKey = (visit) => visit.id ?? `guest/${visit.guest}`;
  * @returns {Npc & { memory?: Memory }}
  */
 export function visitor(seed, visit, memories = {}) {
-  const npc = visit.id ? namedNpc(visit.id) : rollNpc(deriveSeed(seed, `guest/${visit.guest}`));
+  const npc = visit.id ? namedNpc(visit.id) : guestNpc(seed, /** @type {number} */ (visit.guest), visit.group);
   const memory = memories[memoryKey(visit)];
   const mood = memory?.mood ?? visit.mood;
   return { ...npc, ...(mood ? { mood } : {}), ...(memory ? { memory } : {}) };
+}
+
+/** A guest's seed: the game's and their number (D242). @param {number} seed @param {number} n */
+const guestSeed = (seed, n) => deriveSeed(seed, `guest/${n}`);
+
+/**
+ * A guest from outside, whole (D242, D254): rebuilt from the game's seed and their number, of the group the pool
+ * keeps for them. Without a group, the one their seed rolls (the first sixty faces' own).
+ * @param {number} seed  The game's.
+ * @param {number} n
+ * @param {Group} [group]
+ * @returns {Npc}
+ */
+export function guestNpc(seed, n, group) {
+  return rollNpc(guestSeed(seed, n), group ? { group } : {});
 }
 
 /**

@@ -22,10 +22,10 @@ import { WATER } from './features.js';
 import { windStart } from './wind.js';
 import { PLAYER_FIXED, playerLook } from './people.js';
 import { rollStats } from './character.js';
-import { startInn } from './inn.js';
+import { firstFolk, startInn } from './inn.js';
 
 /** Bump with a migration below whenever the shape changes. */
-export const SAVE_VERSION = 41;
+export const SAVE_VERSION = 42;
 
 /**
  * One stream per consumer (D4): drawing more from one never shifts another.
@@ -157,8 +157,8 @@ export const STREAMS = ['cast-timing', 'fishing', 'line', 'effects', 'weather', 
  * @property {number} fullMoonAt  The game minute of the first full moon (D167), rolled once at a new game from
  *   its own stream, `moon`, which isn't kept; the moon's phase and place are worked out from it and the clock (sky.js).
  * @property {import('./omens.js').Omens} omens  The green sun and the blood moon that came, last of each (D211).
- * @property {import('./inn.js').Inn} inn  Who is in the inn today, rolled at sunrise from the `inn` stream, and what
- *   is remembered of everyone who has come (D242, D243, D248).
+ * @property {import('./inn.js').Inn} inn  Who is in the inn today, rolled at sunrise from the `inn` stream, what
+ *   is remembered of everyone who has come, and the people about, who come and go (D242, D243, D248, D254).
  * @property {Record<string, string>} names  What the player has named, by the word an event's `name:` gives it
  *   (D250): `{ cat: 'Smudge' }`, read in event text as `{cat}`.
  * @property {Record<string, true>} tasted  Species the player has eaten, raw or in a bowl, and so
@@ -203,9 +203,9 @@ export function newGame({ seed, character, month }) {
   const weatherRng = createRng(streams.weather);
   const weather = weatherAt(clock(time).season, start.weather.cell, diceFor(weatherRng));
   streams.weather = weatherRng.state;
-  // The inn's first day, rolled at once (D248): the first sunrise may be a day away.
+  // The inn's first people about (D254) and first day, rolled at once (D248): the first sunrise may be a day away.
   const innRng = createRng(streams.inn);
-  const inn = startInn(time, diceFor(innRng));
+  const inn = startInn(seed, time, diceFor(innRng));
   streams.inn = innRng.state;
   return {
     version: SAVE_VERSION,
@@ -329,6 +329,13 @@ const easier = (fish) => (typeof fish?.difficulty === 'number' ? { ...fish, diff
  * @type {Record<number, (save: any) => any>}
  */
 const MIGRATIONS = {
+  // 41 -> 42 (D254): the people about. The sixty faces the inn drew from become the first pool, each of the group
+  // their seed gave them, every memory kept; today's schedule stays as it was rolled, so the day plays on as before.
+  // No dice drawn, so no stream moves. A save migrated from before 40 has its pool already (startInn).
+  41: (save) => {
+    if (typeof save.seed !== 'number' || !save.inn || save.inn.folk) return save;
+    return { ...save, inn: { ...save.inn, folk: firstFolk(save.seed, save.inn.day.from, 60) } };
+  },
   // 40 -> 41 (D250): names the player types for things (the old cat's); none yet.
   40: (save) => ({ ...save, names: {} }),
   // 39 -> 40 (D248): who is in the inn, with its own stream; the day the save is in rolled at once, as a new game's.
@@ -336,7 +343,7 @@ const MIGRATIONS = {
     // Not a game at all (no seed): left for the loader to refuse.
     if (typeof save.seed !== 'number') return save;
     const rng = createRng(deriveSeed(save.seed, 'inn'));
-    const inn = startInn(save.time ?? 0, diceFor(rng));
+    const inn = startInn(save.seed, save.time ?? 0, diceFor(rng));
     return { ...save, inn, streams: { ...save.streams, inn: rng.state } };
   },
   // 38 -> 39 (14.4, D234): the last seeded minigame, for a race on the same course again; none yet.

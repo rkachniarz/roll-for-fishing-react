@@ -42,7 +42,7 @@ import { DEEP_BANDS, paintDeep } from './scene/deep.js';
 import { paintFace } from './scene/faces.js';
 import { CLOTHES, EYES, HAIR, PEOPLES, SKIN } from './engine/looks.js';
 import { personName, rollPerson, townsperson } from './engine/people.js';
-import { dayParts, memoryKey, remember, rollInnDay, standingWithPlayer, visitor } from './engine/inn.js';
+import { dayParts, firstFolk, forget, memoryKey, remember, rollInnDay, standingWithPlayer, tendPeople, visitor } from './engine/inn.js';
 import { diceFor } from './dice.js';
 import { whenWords } from './ui/event-words.js';
 import { FISH_BOMBS, bombStart, bombStep, bombTap } from './engine/fish-bombs.js';
@@ -1612,12 +1612,13 @@ section(
   },
 );
 
-// ---------- The inn, day by day (D242) ----------
+// ---------- The inn, day by day (D242, D254) ----------
 
 section(
   'The inn, day by day',
-  'The world sim’s first deliverable as a dice mock (D242): each day, from sunrise to the next sunrise (D241), a d4 ' +
-    'guests from a pool of sixty faces, each in a mood rolled for the visit, the Onion Grandma every day and a few other regulars by chance; a d12 for the ' +
+  'The world sim’s first deliverable as a dice mock (D242): each day, from sunrise to the next sunrise (D241), the people ' +
+    'about are tended (D254: some leave by how far home is, arrivals top the pool back up to sixty by the season’s weights, a traveller sometimes a face met before) ' +
+    'and each of them walks in by their kind’s chance, in a mood rolled for the visit, the Onion Grandma every day and a few other regulars by chance; a d12 for the ' +
     'part of the day each walks in, a d4 parts for how long they stay, out by dawn at the latest. Each guest is rolled ' +
     'whole by the NPC generator (D240: group, home, traits, mood, goals), and what changes is remembered from the first day on (D243): visits, when first seen, standing with the player. In the game it is rolled at each sunrise from a stream of its own and listed from the inn’s slate (D248); the dice here are the ' +
     'sheet’s own, seeded by the day.',
@@ -1629,13 +1630,23 @@ section(
       const noon = day * 24 * 60 + 12 * 60;
       const c = clock(noon);
       label.textContent = `${whenWords(noon).day}, from sunrise to the next (D241)`;
-      const rollDay = (/** @type {number} */ d) => rollInnDay(d * 24 * 60 + 12 * 60, diceFor(createRng(deriveSeed(seed, `art/inn/${d}`))));
-      // Remembered from the first day to this one, as the game will (D243).
+      // The people about tended and the day rolled, from the first day to this one, as the game does (D243, D254).
+      let folk = firstFolk(seed, 12 * 60);
       /** @type {import('./engine/inn.js').Memories} */
       let memories = {};
-      for (let d = 0; d < day; d++) memories = remember(memories, rollDay(d));
-      const inn = rollDay(day);
-      memories = remember(memories, inn);
+      /** @type {import('./engine/inn.js').InnDay} */
+      let inn = { from: 0, to: 0, visits: [] };
+      for (let d = 0; d <= day; d++) {
+        const dice = diceFor(createRng(deriveSeed(seed, `art/inn/${d}`)));
+        const noonOf = d * 24 * 60 + 12 * 60;
+        if (d) folk = tendPeople(folk, noonOf, dice);
+        inn = rollInnDay(noonOf, dice, folk);
+        memories = remember(forget(memories, folk), inn);
+      }
+      /** @type {Record<string, number>} */
+      const groups = {};
+      for (const f of folk.faces) groups[f.group] = (groups[f.group] ?? 0) + 1;
+      const back = inn.visits.filter((v) => v.guest && (memories[memoryKey(v)]?.visits ?? 0) > 1).length;
       // As the time and weather panel words it (D244).
       const when = (/** @type {number} */ m) => {
         const w = whenWords(m);
@@ -1646,6 +1657,11 @@ section(
         return el('li', {}, [el('b', {}, [when(s.from)]), ': ', names.length ? names.join(', ') : el('span', { class: 'size' }, ['empty'])]);
       });
       out.replaceChildren(
+        el('h3', {}, ['The people about (D254)']),
+        el('p', { class: 'size' }, [
+          `${folk.faces.length} in the pool: ${Object.entries(groups).map(([g, n]) => `${g} ${n}`).join(', ')}; ${folk.away.length} gone home who may come back; ` +
+            `${folk.next - 1} faces so far. ${inn.visits.filter((v) => v.guest).length} guests today, ${back} of them seen before.`,
+        ]),
         el('h3', {}, ['Who is in, part by part (in at any time during it)']),
         el('ul', {}, parts),
         el('h3', {}, ['The visits']),
@@ -1682,7 +1698,7 @@ section(
       });
       return b;
     };
-    body.append(el('p', {}, [step(-1, 'Day before'), ' ', step(1, 'Next day'), ' ', label]), out);
+    body.append(el('p', {}, [step(-28, 'Season before'), ' ', step(-1, 'Day before'), ' ', step(1, 'Next day'), ' ', step(28, 'Next season'), ' ', label]), out);
     draw();
   },
 );
