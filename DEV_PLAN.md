@@ -20,7 +20,8 @@ first, then mechanics (8.40, the event words the threads need, the laptop-mode v
 (the Mage Tower, the fish lover, the lost fishers). **Built today** (each reviewed by an independent Opus agent and
 fixed): 8.33 + 8.36, the people pool (D254); 8.32, the stew's shared pot (D255); 8.34, the inn's figures and crowd
 (D256). **The full `npm run verify` passed** at the end of the session, on the main PC (`VERIFY_PORT=8420`, since only
-8080 and 8400–8499 work as ports there); the owner hasn't looked at the new inn and stew in a browser yet. **Next, in order:** 8.41 (built, D257), 8.37, 8.35, 8.38, 8.39,
+8080 and 8400–8499 work as ports there); the owner hasn't looked at the new inn and stew in a browser yet. **Next, in order:** 8.41 (built, D257; not yet read by an independent reviewer, skipped near the usage limit: review the seating in
+`seatDay` and the hover tooltip first), 8.37, 8.35, 8.38, 8.39,
 8.40, all refined with the owner. **How we work:** refine a task with the owner in multiple-choice rounds (bring
 its REVIEW.md items too), write the answers into the task, then a fresh Opus subagent builds it (tests, decision,
 REVIEW items, history, no push); an independent Opus reviewer reads big changes; the builder fixes, the owner
