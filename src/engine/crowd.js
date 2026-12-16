@@ -140,8 +140,9 @@ const standsAt = (state, h, time) => !h.needs?.length || meetsAll(time === state
 /**
  * Whether someone on the day's list is really in at a moment (8.34, D256, D255): a named person with a figure of
  * their own only while its needs other than being on the list hold (the Drunk not once the bog has him, `no-flag
- * drunk-gone`); anyone else always. The same rule `whoIsIn` reads, for the stew's eaters and deliverers too.
- * @param {{ time: number, flags?: Record<string, unknown> }} state
+ * drunk-gone`), and the people their events bring (`listedVisits`) only while their figures stand (8.41); anyone else
+ * always. The same rule `whoIsIn` reads, for the stew's eaters and deliverers too.
+ * @param {{ time: number, flags?: Record<string, unknown>, bags?: unknown[] }} state
  * @param {Visit} visit
  * @param {number} time
  */
@@ -149,7 +150,19 @@ export function reallyIn(state, visit, time) {
   if (!visit.id) return true;
   const h = guestFigures().find((f) => f.person === visit.id);
   const other = (h?.needs ?? []).filter((n) => n.kind !== 'in-inn');
-  return !other.length || meetsAll(/** @type {GameState} */ (/** @type {unknown} */ ({ flags: {}, ...state, time })), other);
+  return !other.length || meetsAll(/** @type {GameState} */ (/** @type {unknown} */ ({ flags: {}, bags: [], timers: {}, ...state, time })), other);
+}
+
+/**
+ * The people whose own events bring them (`listed`: the scholar, the dwarf gourmet) as a day's visits (8.34, 8.41):
+ * in from the day's sunrise to the next while their figures stand, which `reallyIn` asks at each moment. So the list,
+ * the room and the stew (8.41) see them by one rule with everyone else in: they bring as the day starts if in then,
+ * and eat at supper if in then.
+ * @param {{ from: number, to: number }} day
+ * @returns {Visit[]}
+ */
+export function listedVisits(day) {
+  return guestFigures().filter((h) => h.listed).map((h) => ({ id: /** @type {string} */ (h.person), listed: true, arrive: day.from, leave: day.to }));
 }
 
 /**
@@ -164,10 +177,8 @@ export function whoIsIn(state) {
   const day = state.inn?.day;
   const now = day ? inTheInn(day, state.time).filter((v) => !v.id || !own.has(v.id) || standsAt(state, /** @type {Hotspot} */ (own.get(v.id)), state.time)) : [];
   const parts = dayParts(state.time);
-  const from = parts[0].from;
-  const to = parts[parts.length - 1].to;
-  for (const h of figures) {
-    if (h.listed && standsAt(state, h, state.time) && !now.some((v) => v.id === h.person)) now.push({ id: h.person, listed: true, arrive: from, leave: to });
+  for (const v of listedVisits({ from: parts[0].from, to: parts[parts.length - 1].to })) {
+    if (reallyIn(state, v, state.time) && !now.some((x) => x.id === v.id)) now.push(v);
   }
   return now;
 }

@@ -9,7 +9,8 @@
 // every bowl ladled takes one portion of everything potent or tapering (`ladle`), so a fish always reaches the pot.
 //
 // The pot steps with `stepTime` every half hour (passage.js), as the pools do (D157): each guest who walks into the
-// inn in the step (the day's schedule, D248, D254) brings an item from their home's list for the
+// inn in the step (the day's schedule, D248, D254; and the scholar and the gourmet, in from sunrise while their figures
+// stand, 8.41: everyone the Who list shows, by one rule) brings an item from their home's list for the
 // season as they come, nudged by a few traits (`traits` in rules/stew.json), and eats a bowl at supper if lodging or
 // still in then, else as they come (`eatsAt`); a lodger brings only on the first day of their stay; a guest with
 // nothing gets the Onion Grandma's onion while she is in, else brings nothing; on a slow day
@@ -28,7 +29,7 @@ import { content } from '../generated/content.js';
 import { RARITIES, fishWeight } from './fish.js';
 import { clock } from './time.js';
 import { dayParts, isLocal, visitor } from './inn.js';
-import { reallyIn } from './crowd.js';
+import { listedVisits, reallyIn } from './crowd.js';
 
 /** @typedef {import('./fish.js').FishInstance} FishInstance */
 /** @typedef {import('./values.js').Effect} Effect */
@@ -365,7 +366,7 @@ export function eatsAt(visit) {
  * (`eatsAt`) eats a bowl; on a slow day (fewer than `wife.below` kinds of food in the pot) the innkeeper's wife may add
  * from her larder; a player's fish that turns potent in the
  * step is told (`stew-ready`); what is gone is taken out. Changes `state` in place.
- * @param {{ seed: number, time: number, stew?: Stew, inn?: import('./inn.js').Inn, flags?: Record<string, unknown> }} state
+ * @param {{ seed: number, time: number, stew?: Stew, inn?: import('./inn.js').Inn, flags?: Record<string, unknown>, bags?: unknown[] }} state
  * @param {number} before
  * @param {(InnDay | undefined)[]} days  The days whose visits may fall in the step: the one before the step and the
  *   one after (the same at any step but a sunrise's).
@@ -379,7 +380,9 @@ export function stepStew(state, before, days, dice) {
   const within = (/** @type {number} */ t) => t > before && t <= now;
   /** @type {{ at: number, eats: boolean, visit: import('./inn.js').Visit }[]} */
   const happenings = [];
-  const visits = [...new Set(days.filter(Boolean))].flatMap((d) => /** @type {InnDay} */ (d).visits);
+  // Everyone the Who list shows, by one rule (8.41): the day's visits, and the people their events bring (the scholar,
+  // the dwarf gourmet), in from sunrise while their figures stand, so they bring as the day starts and eat at supper.
+  const visits = [...new Set(days.filter(Boolean))].flatMap((d) => [.../** @type {InnDay} */ (d).visits, ...listedVisits(/** @type {InnDay} */ (d))]);
   // The Onion Grandma gives her onion only while she is in (the owner, 2026-12-16).
   const grandmaIn = (/** @type {number} */ t) => visits.some((v) => v.id === 'onion-grandma' && v.arrive <= t && t < v.leave);
   for (const visit of visits) {

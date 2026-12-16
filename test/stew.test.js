@@ -52,6 +52,13 @@ function game({ seed = 1, hour = 10 } = {}) {
   return /** @type {GameState} */ ({ ...s, time, location: 'town', spot: 'inn', eventsSeen: { welcome: 1 } });
 }
 
+/**
+ * The dwarf gourmet off on his walk for days, so a test counts only the bowls of the guests it puts in: he is in
+ * otherwise, and eats and brings like anyone the Who list shows (8.41).
+ * @param {GameState} s
+ */
+const away = (s) => ({ ...s.timers, 'gourmet-walk': { time: s.time + 10 * DAY } });
+
 /** @param {string} species @param {number} size @param {string} [rarity] */
 const fish = (species, size, rarity = 'common') => ({ species, subname: -1, band: 2, size, difficulty: 1, xp: 1, rarity });
 
@@ -322,7 +329,7 @@ test('guests bring on arrival but eat at supper: lodgers and those still in then
   // In the pot: the lodger's delivery comes in the morning, the bowl at supper.
   const cabbage = item({ id: 'white-cabbage', portions: 25 }, supper);
   const day = { from: parts[0].from, to: parts[parts.length - 1].to, visits: [lodger] };
-  const state = { seed: s.seed, time: at('morning'), stew: { pot: [cabbage], gave: null }, inn: { ...s.inn, day } };
+  const state = { seed: s.seed, time: at('morning'), timers: away(s), stew: { pot: [cabbage], gave: null }, inn: { ...s.inn, day } };
   stepStew(state, at('morning') - 10, [day], diceOf(3));
   assert.ok(state.stew.pot.some((i) => i.by === 'guest/80'), 'brought as they walk in');
   assert.equal(state.stew.pot.find((i) => i.id === 'white-cabbage')?.portions, 25, 'not eaten yet');
@@ -340,7 +347,7 @@ test('a lodger brings on the first day of their stay only, and eats every day of
   const later = { guest: 91, group: /** @type {const} */ ('settlers'), lodging: true, arrive: noon + 1, leave: parts.at(-1).from + 5 };
   const day = { from: parts[0].from, to: /** @type {number} */ (parts.at(-1)?.to), visits: [first, later] };
   const cabbage = item({ id: 'white-cabbage', portions: 25 }, supper);
-  const state = { seed: s.seed, time: noon + 10, stew: { pot: [cabbage], gave: null }, inn: { ...s.inn, day } };
+  const state = { seed: s.seed, time: noon + 10, timers: away(s), stew: { pot: [cabbage], gave: null }, inn: { ...s.inn, day } };
   stepStew(state, noon - 10, [day], diceOf(4));
   assert.ok(state.stew.pot.some((i) => i.by === 'guest/90'), 'the first day: brought');
   assert.ok(!state.stew.pot.some((i) => i.by === 'guest/91'), 'a later day of the stay: nothing brought');
@@ -399,7 +406,7 @@ test('only who is really in eats and brings: the Drunk not once the bog has him,
   /** @param {Record<string, boolean>} flags */
   const evening = (flags) => {
     const cabbage = item({ id: 'white-cabbage', portions: 25 }, supper);
-    const state = /** @type {GameState} */ ({ ...s, flags, time: supper - 30, stew: { pot: [cabbage], gave: null }, inn: { ...s.inn, day } });
+    const state = /** @type {GameState} */ ({ ...s, flags, timers: away(s), time: supper - 30, stew: { pot: [cabbage], gave: null }, inn: { ...s.inn, day } });
     stepStew(state, supper - 60, [day], diceOf(7));
     const listed = whoIsIn(state).some((v) => v.id === 'drunk');
     state.time = supper;
@@ -408,6 +415,36 @@ test('only who is really in eats and brings: the Drunk not once the bog has him,
   };
   assert.deepEqual(evening({}), { listed: true, brought: true, cabbage: 24 }, 'in: he brings, and eats at supper');
   assert.deepEqual(evening({ 'drunk-gone': true }), { listed: false, brought: false, cabbage: 25 }, 'the bog has him: off the list, neither eats nor brings');
+});
+
+test('the scholar and the gourmet eat and bring like anyone the Who list shows: in at sunrise, they bring; in at supper, they eat (8.41)', () => {
+  const s = game({ hour: 8 });
+  const parts = dayParts(s.time);
+  const supper = /** @type {number} */ (parts.find((p) => p.part === rules.supper)?.from);
+  const day = { from: parts[0].from, to: /** @type {number} */ (parts.at(-1)?.to), visits: [] };
+  /** @param {Partial<GameState>} more */
+  const dayOf = (more) => {
+    const cabbage = item({ id: 'white-cabbage', portions: 25 }, supper);
+    const state = /** @type {GameState} */ ({ ...s, ...more, time: day.from + 30, stew: { pot: [cabbage], gave: null }, inn: { ...s.inn, day } });
+    stepStew(state, day.from - 1, [day], diceOf(11));
+    const listed = whoIsIn(state).map((v) => v.id).filter((id) => id === 'scholar' || id === 'gourmet').sort();
+    state.time = supper;
+    stepStew(state, supper - 30, [day], diceOf(11));
+    const by = new Set(state.stew.pot.map((i) => i.by));
+    return { listed, brought: ['gourmet', 'scholar'].filter((id) => by.has(id)), cabbage: state.stew.pot.find((i) => i.id === 'white-cabbage')?.portions };
+  };
+  // The gourmet at his corner table every day but while he walks the dwarves' path: from Ferrstad's list.
+  assert.deepEqual(dayOf({}), { listed: ['gourmet'], brought: ['gourmet'], cabbage: 24 });
+  assert.deepEqual(dayOf({ timers: away(s) }), { listed: [], brought: [], cabbage: 25 }, 'off on his walk: neither');
+  // The scholar while the player holds his page: from the Wildlands' list.
+  const page = { bags: [...s.bags, { id: 'lorebook-page-1', count: 1 }] };
+  assert.deepEqual(dayOf(page), { listed: ['gourmet', 'scholar'], brought: ['gourmet', 'scholar'], cabbage: 23 });
+  const wild = new Set(Object.values(content.rules.pantry.lists.wildlands).flat());
+  const cabbage = item({ id: 'white-cabbage', portions: 25 }, supper);
+  const state = /** @type {GameState} */ ({ ...s, ...page, timers: away(s), time: day.from + 30, stew: { pot: [cabbage], gave: null }, inn: { ...s.inn, day } });
+  stepStew(state, day.from - 1, [day], diceOf(12));
+  const his = state.stew.pot.filter((i) => i.by === 'scholar');
+  assert.ok(his.length && his.every((i) => wild.has(i.id) || i.id === content.rules.pantry.nothing), his.map((i) => i.id).join());
 });
 
 test("a player's fish always reaches the pot: bowls never take from what is still building up (D255)", () => {
