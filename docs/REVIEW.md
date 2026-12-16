@@ -42,7 +42,7 @@ game: at the inn, tap the innkeeper, "Help out".
 - **Once a day:** the dishes and the people's job once a day each; filleting whenever a fish of yours waits in prep.
   Is that how you want them, or should a job be done as often as you like (each half an hour)?
 - **The people's job one day in two** (`oneIn`). More, fewer?
-- **Filleting** halves what is left of your fish's prep (a fish ball in at 16:30 instead of 18:00) and adds one bowl.
+- **Filleting** cuts your fish's whole prep by half, never into the past (a fish ball in at 16:30 instead of 18:00) and adds one bowl.
   It makes more guests eat your fish at supper, so Hearty at 20:00 is a little rarer. Fine?
 - **The pork** comes 2 to 4 days later at sunrise, 4 bowls, from one wash. It doubles as protein for anyone, so a
   daily wash alone made the pot Hearty on 16% of evenings without your fish (4% before). Too much?

@@ -20,8 +20,17 @@ import { createRng } from '../rng.js';
  */
 export const POT_SIZE = 48;
 
-/** How many screen pixels each of its pixels takes in the stew window, a whole number (D10). @knob */
+/**
+ * About how many CSS pixels each of its pixels takes in the stew window; rounded to a whole number of device pixels
+ * on the page (`potCssSize`, D10). @knob
+ */
 export const POT_SCALE = 3;
+
+/** The pot's width and height on the page in CSS pixels: a whole number of device pixels per pot pixel (D10). */
+export function potCssSize() {
+  const ratio = globalThis.devicePixelRatio || 1;
+  return (POT_SIZE * Math.max(1, Math.round(POT_SCALE * ratio))) / ratio;
+}
 
 /** A colour lighter (f > 0) or darker (f < 0), by so much of the way to white or black. @param {string} hex @param {number} f */
 function shade(hex, f) {

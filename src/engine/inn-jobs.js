@@ -18,7 +18,7 @@
 //   its migration, and rolls the day's offer from it at once.
 
 import { content } from '../generated/content.js';
-import { clock } from './time.js';
+import { clock, nextSunrise } from './time.js';
 import { brought, emptyStew, lastSunrise, lifeOf, quicken, stageOf, weightOf } from './stew.js';
 
 /** @typedef {import('./stew.js').Stew} Stew */
@@ -124,7 +124,10 @@ export const JOB_EFFECTS = {
   // way out with the pigs, so it is potent by supper (pork in the evening would be ready only after midnight).
   dishes: (stew, now, dice) => {
     const [fewest, most] = content.rules.stew.jobs.dishes.days;
-    const due = lastSunrise(now + dice.getRandomNumber(fewest, most) * 24 * 60);
+    // Counted in sunrises from today's, so washing before dawn or as the sunrise drifts later neither brings it early
+    // nor sets it at a sunrise already past (which would lose it).
+    let due = lastSunrise(now);
+    for (let d = dice.getRandomNumber(fewest, most); d > 0; d--) due = nextSunrise(due);
     return { stew: { ...stew, pork: [...(stew.pork ?? []), due] }, told: { type: 'helped', job: 'dishes' } };
   },
   // The fire hot for `hours`: what is cooking now, and whatever goes in meanwhile, reaches potency sooner.

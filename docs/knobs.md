@@ -324,7 +324,7 @@ the `?dev` bench can change (`src/engine/values.js`), the content itself (fish, 
 **`src/ui/pot-picture.js`**:
 
 - `POT_SIZE` = `48`: The picture's size in its own pixels, a square (8.37): big enough for a few dozen flecks and a handful of balls. Claude's placeholder until CR-25.
-- `POT_SCALE` = `3`: How many screen pixels each of its pixels takes in the stew window, a whole number (D10).
+- `POT_SCALE` = `3`: About how many CSS pixels each of its pixels takes in the stew window; rounded to a whole number of device pixels on the page (`potCssSize`, D10).
 
 ## Places, events and the town
 

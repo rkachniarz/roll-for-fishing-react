@@ -1631,3 +1631,8 @@ and D219 (the last with all of the phase stood in on the engine before it); what
   half the evenings (44 to 51%). With the fish alone the first guests reached Liked from day 12. Filleting makes Hearty
   at 20:00 a little rarer: the fish is in by 18:00, so more of the supper's guests eat it (more glad, more Liked) and
   it runs out sooner.
+  **An independent review** (Opus) found no engine bug; after it, the pot's picture is sized to a whole number of
+  device pixels (`potCssSize`, D10: at devicePixelRatio 2.625 its 3 CSS pixels smeared), the pork's day is counted in
+  sunrises from today's (washing before dawn brought it a day early, and a `days` of 0 or 1 could set it at a sunrise
+  already past, so it never came; the schema's least is now 1), and save migration 44 derives the `jobs` stream even
+  for a save without a pot.

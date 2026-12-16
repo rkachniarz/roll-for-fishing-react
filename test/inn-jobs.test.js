@@ -197,6 +197,16 @@ test("the dishes: the slop feeds the swineherd's pigs, and a few days later, at 
   assert.equal(pork?.portions, ingredient('pork').portions);
   assert.ok(events.some((e) => e.type === 'stew-pork'));
   assert.deepEqual(state.stew.pork, [due + DAY], 'the next still to come');
+
+  // Counted in sunrises from today's: washing before dawn doesn't bring it a day early, and the soonest is always a
+  // sunrise still to come (never one already past, which the pot would skip).
+  const dawn = game({ hour: 3 });
+  for (let seed = 1; seed < 40; seed++) {
+    const [early] = /** @type {number[]} */ (JOB_EFFECTS.dishes(emptyStew(), dawn.time, diceOf(seed)).stew.pork);
+    assert.ok(early > dawn.time, 'still to come');
+    const days = Math.round((early - lastSunrise(dawn.time)) / DAY);
+    assert.ok(days >= jobs.dishes.days[0] && days <= jobs.dishes.days[1], `${days} sunrises on`);
+  }
 });
 
 test('chopping wood: the fire hot for a while, so what is cooking and what goes in meanwhile reaches potency sooner (8.37, D258)', () => {

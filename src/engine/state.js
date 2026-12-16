@@ -342,8 +342,9 @@ const MIGRATIONS = {
   // 44 -> 45 (D258): the inn jobs, with their own stream, derived; today's offer rolled from it at once, as a new
   // game's is. The pot's items and fields stay as they were.
   44: (save) => {
-    if (typeof save.seed !== 'number' || !save.stew) return save;
+    if (typeof save.seed !== 'number') return save;
     const rng = createRng(deriveSeed(save.seed, 'jobs'));
+    if (!save.stew) return { ...save, streams: { ...save.streams, jobs: rng.state } };
     const jobs = rollJobsDay({ time: save.time ?? 0, character: save.character ?? {} }, diceFor(rng));
     return { ...save, stew: { ...save.stew, jobs }, streams: { ...save.streams, jobs: rng.state } };
   },

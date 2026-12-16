@@ -17,7 +17,7 @@ import { bowlOf, canTrade, costStatus, offersFor } from '../engine/barter.js';
 import { canEat, potPicture } from '../engine/stew.js';
 import { PEOPLES_JOBS, jobsHere } from '../engine/inn-jobs.js';
 import { deriveSeed } from '../rng.js';
-import { POT_SCALE, POT_SIZE, drawPot } from './pot-picture.js';
+import { drawPot, potCssSize } from './pot-picture.js';
 import { vendorStatus } from '../engine/schedule.js';
 import { bindTip, usingTouch } from './tooltip.js';
 import { EQUIPMENT_SLOTS, fits } from '../engine/equipment.js';
@@ -458,7 +458,7 @@ function stewPane(state, on) {
 function potCanvas(state) {
   const canvas = /** @type {HTMLCanvasElement} */ (el('canvas', { className: 'pot-picture', id: 'potPicture' }));
   drawPot(canvas, potPicture(state.stew?.pot ?? [], state.time), deriveSeed(state.seed, 'pot-picture'));
-  canvas.style.width = canvas.style.height = `${POT_SIZE * POT_SCALE}px`;
+  canvas.style.width = canvas.style.height = `${potCssSize()}px`;
   return canvas;
 }
 

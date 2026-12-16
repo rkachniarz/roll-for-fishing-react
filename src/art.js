@@ -57,7 +57,7 @@ import { canvasPx, drawCatRun, drawHearth } from './scene/cat-petting.js';
 import { FISH_RACE, RACE_LEVELS, RACE_SPOTS, raceCourse, raceRelease, raceStart, raceStep, raceTap } from './engine/fish-race.js';
 import { drawRaceFrame } from './scene/fish-race.js';
 import { bowlOf, potPicture, putFish, stepStew } from './engine/stew.js';
-import { POT_SCALE, POT_SIZE, drawPot } from './ui/pot-picture.js';
+import { drawPot, potCssSize } from './ui/pot-picture.js';
 
 /** The sheet's options, from after the # or the ? (see above). */
 const options = new URLSearchParams(location.hash.slice(1) || location.search);
@@ -1890,7 +1890,7 @@ section(
     const canvasOf = (/** @type {import('./ui/pot-picture.js').PotPicture} */ picture, /** @type {number} */ s) => {
       const c = /** @type {HTMLCanvasElement} */ (el('canvas'));
       drawPot(c, picture, s);
-      c.style.width = c.style.height = `${POT_SIZE * POT_SCALE}px`;
+      c.style.width = c.style.height = `${potCssSize()}px`;
       c.style.imageRendering = 'pixelated';
       return c;
     };
