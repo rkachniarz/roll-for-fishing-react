@@ -49,26 +49,6 @@ placeholder; the cooking times and their sources are in `docs/sources.md`, the m
 - **The wording** of the innkeeper waving you off, the line when your fish cooks into the stew, and the stew window's
   lines are placeholders (`?ph`).
 
-## The people pool: Claude's numbers and calls (8.33, 8.36, D254)
-
-Every number is a `@knob` in `src/engine/inn.js`, with its reason beside it; the art sheet's "The inn, day by day" shows
-who is about, and "Next season" jumps ahead. Measured over the year: about 6.6 guests from outside a day (winter 4.7,
-summer 5.7, spring 7.1, autumn 9.2), about 3.8 in at supper on an evening without the caravan, about 11 while it
-lodges, with the Onion Grandma and the other regulars on top.
-
-- **The caravan master and his child** are named people now (`content/people/caravan-master.json`,
-  `caravan-child.json`): faces and names rolled from their ids, traits, moods and goals Claude's (the master
-  practical, honest and hardworking, a landed dwarf of 120; the child curious, talkative and bold, 38), marked
-  placeholder. The child's sex is rolled. Right people?
-- **The locals' newcomers:** about 25 locals, kept up by a newcomer for each who moves away, three villagers to one
-  townsperson (three times as many villagers in autumn). The first sixty faces give a game its first locals, so one
-  game may start with 30 and stay above 25 for years.
-- **The first sixty's travellers count as gone home** at the start, so they may come back from the first sunrise, as
-  anyone gone home: the familiar faces of the old list return over the first seasons.
-- **A new game tends the people once at its start,** so a traveller or two may be lodging on the first day.
-- **Coming back:** half the dwarves travelling alone who arrive are faces met before (when one is at home), a third
-  of the other travellers. The last 60 gone home (about a season's) are remembered; older ones never return.
-
 ## The Mage Tower and its pool: Claude's guesses (docs/ideas.md, 2026-12-16)
 
 - **The lake sits on a huge crossing of magic lines,** which is why its water is magic and the elves built their
