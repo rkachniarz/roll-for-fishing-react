@@ -16,9 +16,8 @@ listed under the creative task that will replace it, so nothing is forgotten; a 
 new one.
 
 **Resume here (2026-12-16):** the order agreed with the owner: the world sim and the stew first, then mechanics,
-then new threads. 8.33, the people pool, is built (D254; its numbers on REVIEW.md). Next: refine 8.32 (open: whether a guest's traits change what they bring, how fast ingredients melt away on
-the game clock, the home lists' open points: `docs/ideas.md`, "What each home brings, by season"), then build it. Delete this
-note when the stew is in.
+then new threads. 8.33, the people pool (D254), and 8.32, the stew's shared pot (D255), are built; their numbers are
+on REVIEW.md. Next: 8.34, the inn's figures follow the list (refined, ready to build). Delete this note when 8.34 is in.
 
 **Where things stand:** Phases 1 to 7, 10, 12 and 13 are done, with the testers' fixes (T.1–T.4). Phase 14, minigames
 from events, is done: fish-swim, the helped fish coming back, the water devil with fish-bombs, the fish race, and
@@ -31,9 +30,10 @@ still water and the swamp are told of only, the swamp by one of three ways a gam
 supper and walk up the dwarves' path are in, waiting on the upper river to come on in the demo (8.27, D247). The
 wider world has begun: what a person holds, who is in the inn as a dice mock on the art sheet, and guests who
 remember (D240–D244), and the inn list in the game, rolled at sunrise and opened at the inn's big table (D248, D253), its guests from a
-pool of people about who come and go by the season (8.33, D254). The old cat's whole trust arc is in town, from the first meeting to its
-naming and its place by the inn's fire, with the petting minigame ported (8.9, D249–D252). The stew as the world sim's end result is designed, not
-planned (From our talks). Open next: the lower river (8.28), the rest of the town, supplies, 3D figures and the peoples' differences (8.3, 8.8, 8.14, 8.15), the dice's feel and the installable game (9.5, 9.6), the folklore events and
+pool of people about who come and go by the season (8.33, D254), and each of them eats from and adds to the stew's
+shared pot, where the player gives a fish to take a bowl (8.32, D255). The old cat's whole trust arc is in town, from the first meeting to its
+naming and its place by the inn's fire, with the petting minigame ported (8.9, D249–D252). The rest of the stew as the world sim's end result (the inn jobs, the pot's picture, the guests' mood) is
+designed, not planned (From our talks). Open next: the lower river (8.28), the rest of the town, supplies, 3D figures and the peoples' differences (8.3, 8.8, 8.14, 8.15), the dice's feel and the installable game (9.5, 9.6), the folklore events and
 balance by simulation (11.10, 11.15), the open question Q-40, and the creative track (`CR-n`). What is finished,
 task by task and with what was measured, is in [docs/history.md](docs/history.md).
 
@@ -184,7 +184,7 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
     their nights (`LODGING`). The art sheet's inn shows who is about. Measured in `test/inn.test.js` and history.md:
     about 8 guests a day, about 3 at once in the evening.
 
-- [ ] **8.32** The stew's shared pot, the first part of the stew as the world sim's end result (`docs/ideas.md`,
+- [x] **8.32** The stew's shared pot, the first part of the stew as the world sim's end result (`docs/ideas.md`,
   "The stew as the world sim's end result"; the owner's answers of 2026-12-14). Each ingredient tracked on its own
   with its prep time, time to full potency, slow taper and portions (`docs/sources.md`, "The stew's cooking times");
   a fish's portions from its weight (about 3 bowls a kilogram). The day's inn guests (D248) each eat a bowl and add
@@ -208,6 +208,11 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
   ring 1's winter; the innkeeper's wife adds something from her larder now and then. Since 8.33 (D254) the inn
   sees about 6–10 guests from outside a day (about 8 on average, against the d4's 2.5): each eating a bowl must be
   tuned to that.
+  - **Built** (2026-12-16, D255): `src/engine/stew.js`, `state.stew` (save version 43, a new stream, `stew`); the
+    ingredients and each home's lists in `content/rules/pantry.json`, the rules in `content/rules/stew.json`, all
+    placeholder; the * items researched into `docs/sources.md`. Measured in `test/stew.test.js` and history.md: about
+    11 things brought a day, 4% protein; about 3 kinds potent of an evening; Hearty on about 1 evening in 3 with the
+    player's fish, hardly ever without.
 
 - [ ] **8.34** The inn's figures follow the list (the owner's answers of 2026-12-16; D248's open items). The
   regulars' figures (the Drunk, the Onion Grandma, the Alchemist, the scrap dealer) stand in the room only while the
@@ -432,7 +437,7 @@ plain list panel of names and roles, opened from the inn (like the art sheet's m
   villagers' eggs and fowl, fruit and vegetables in season).
 - **The stew as the world sim's end result** (`docs/ideas.md`, 2026-12-13): each ingredient tracked with its prep
   time, potency and portions; guests give and take; the player's fish are the protein; a Hearty bonus for a thick,
-  varied pot; inn jobs touch the pot. The shared pot is planned as 8.32; the inn jobs, the pot's picture and the
+  varied pot; inn jobs touch the pot. The shared pot is built (8.32, D255); the inn jobs, the pot's picture and the
   guests' mood come after it.
 - **Delayed effects** such as D165's cooking and morning greeting, taken back by D172 until the town is busier.
 - **The well**, fed by the lake: the lake's magic touching the townsfolk, and perhaps a player who stays long enough.
@@ -476,6 +481,12 @@ Not scheduled, and with less behind them than the above.
 Loose ends, limits and things never seen working, found along the way (D182). Not tasks yet; each wants a word from
 the owner or a place in a phase.
 
+- **The stew's shared pot (8.32, D255):** the stew window's new list, the Hearty line, the give line and the
+  innkeeper's refusal are seen in no browser, only in node; `tools/verify.mjs` has no check of eating a bowl. A new
+  game's pot starts with the base only, so the first hours' bowls are thin until guests have brought things. Guests
+  bring by their home and traits only: their job (8.34), the harvests and caravans don't touch the lists yet, and the
+  dev bench and the art sheet can't show or jump the pot. A named regular brings from their home's list like a guest
+  (the Drunk the town's), which nothing has decided.
 - **The people pool (8.33, D254):** the art sheet's "The inn, day by day" (the line of who is about, "Next season") and
   the Who list with people who have come and gone are seen in no browser, only in node. A traveller lodging comes in
   and leaves like any guest (a d12 and a d4 parts), not for the evening and the night they sleep there. A new face's age is rolled as at a game's
@@ -792,7 +803,9 @@ The owner's list of 2026-12-13, CR-23 and CR-24, is done.
   piece at a time; her trade table (`content/tables/junk-collector.json`).* *From 13.12: the scholar at the inn: his event's
   words (`content/events/the-scholar.md`) and his chatter (`content/chatter/scholar.json`), calls and life lines.*
 - [ ] **CR-16** Stew buffs and potions (R19.4): every fish's stew buff was set by rule (D127), the potions' by the
-  plants' rarity; the owner's own, fish by fish, where they matter. *Listed in `docs/placeholders.md`.*
+  plants' rarity; the owner's own, fish by fish, where they matter. Since 8.32 (D255) also each stew ingredient's
+  effect, set by its kind (`kinds` in `content/rules/stew.json`), and the pot's lists and words (`content/rules/pantry.json`,
+  the stew's lines in `src/strings.js`). *Listed in `docs/placeholders.md`.*
 - [ ] **CR-17** Swimming fish drawn for swimming (R20.1): each fish its own side view, in its icon's colours, with a
   real swim. *Done as code for all 122 after the owner liked the carp trial (D131); the owner's markup, fish by fish,
   is what's left: `npm run sprite export swim-<fish>`. The stingray (a disc from above) is the roughest.*

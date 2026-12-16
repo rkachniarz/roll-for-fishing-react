@@ -766,12 +766,20 @@ load, so the Crusader Kings and Sims facts rest on guides and forums.
   (https://dwarffortresswiki.org/index.php/Facet). High. About 30 values (beliefs) besides: moderate.
 - **The Sims:** opposite traits exclude each other; how many an adult has, the sources disagree. Low.
 
-## The stew's cooking times (the world sim, not built yet)
+## The stew's cooking times (8.32, D255)
 
 For `docs/ideas.md`, "The stew as the world sim's end result" (2026-12-13). Typical home-cooking times in real
 minutes, Claude's research from common cookery references, taking the middle where they differ; not checked by the
 owner. Moderate: cooking times vary with cut size and heat, but the order (grated carrot fast, goat slow) is sure.
 Portions: a bowl of thick stew taken as about 350 g; a freshwater fish's edible flesh as 40-50% of its weight.
+
+**In the game** (`content/rules/pantry.json`): each number here, ×6 on the game clock (`timeScale`, the owner's
+answer of 2026-12-16). Where a row gives a range or "+", the game takes: sauerkraut 240, bay leaf, peppercorns and
+allspice potent at 45, 30 and 45 and gone at 480 (a day or two ×6), dill and chives 0 and 10, smoked bacon and
+sausage 240, onion and potato as the base's row. **Delivery sizes** (how many bowls one guest's item makes) are
+Claude's guesses from a typical household amount over the portion here: a cabbage 25, a sack of potatoes 30, a bird
+10 (a goose 20), a joint of lamb or goat 12, a dozen eggs 10, a bunch of herbs 10, a bag of groats or dried pulses
+15, a twist of spice 10 (salt 30), a fish by its weight. Not checked by the owner (REVIEW.md).
 
 ### Columns
 
@@ -812,6 +820,14 @@ Portions: a bowl of thick stew taken as about 350 g; a freshwater fish's edible 
 | Pearl barley (kasza) | 0 | 45 | 120 (thickens a lot) | 30 g | |
 | Buckwheat groats | 0 | 15 | 40 | 30 g | |
 | Dill, fresh | 2 | 0 (stir in) | 10 | 3 g | gone almost at once: the fastest taper |
+| Sorrel, fresh leaves* | 5 | 5-10 | 15 (wilts to olive mush at once) | 20 g | spring greens; the game takes 8 to potency |
+| Chives* | 2 | 0 (stir in) | 10 (loses colour and bite) | 3 g | as dill |
+| Nettle, young leaves* | 6 (gloves, wash) | 3-5 | 10 | 18 g | |
+| Kohlrabi, diced* | 6 | 15-20 | 50 | 50 g | Claude's estimate: no source found |
+| Green peas, fresh* | 5 (shell) | 5-8 | 40 | 35 g | |
+| Millet groats* | 3 (rinse, scald) | 15-20 | 35 (thickens) | 25 g | |
+| Rice* | 2 (rinse) | 15-18 | 40 | 22 g | |
+| Prunes* | 3 (halve, pit) | 15-20 | 50 (jammy) | 25 g | as in *bigos*: added late, 15 min; 1-2 h if simmered with the whole pot |
 
 ### Meat (sparse, rk: people do put some in)
 
@@ -823,6 +839,12 @@ Portions: a bowl of thick stew taken as about 350 g; a freshwater fish's edible 
 | Goat, browned | 15 | 150 | 270 | 80 g | dwarves; tougher than lamb |
 | Smoked bacon / sausage | 5 | 15 | 240 (just keeps giving) | 20 g | travels well |
 | Eggs, hard-boiled, added | 12 | 0 | 60 | 1 egg | villagers |
+| Duck pieces, browned* | 12 | 90-120 | 135 | 90 g | duck legs braise in about 90 min |
+| Goose pieces, browned* | 15 | 120-180 | 180 | 90 g | 2-4 h on the stove; a young bird less |
+| Smoked goose breast* | 3 (slice) | 10-20 (only warmed through) | 60 (dry and stringy after) | 40 g | already cured |
+| Salted herring* | 720 (soak 12-24 h, the water changed) | 5-10 | 30 (flakes; best added last) | 50 g | the soak is sure (several sources); its time in a hot stew is Claude's estimate |
+| Ham bone* (the innkeeper's wife) | 5 (rinse) | 60-90 | 150 (the meat slips off) | 35 g picked meat | |
+| Lard, a spoon* (the innkeeper's wife) | 0 | 1-2 (melts) | 120 in the game (it never falls apart; it melts into the base) | 6 g | |
 
 ### Fish (the player's: almost all the protein)
 
@@ -849,6 +871,15 @@ perch feeds 3 bowls, a 10 kg catfish 30). Small fish go to the stock instead (se
 | Black peppercorns, whole | 0 | 30 | hours | 10 corns ≈ 10 bowls | |
 | Allspice (ziele angielskie), whole | 0 | 30-60 | hours | 4 berries ≈ 10 bowls | |
 
+| Sea salt* | 0 | 1-2 (dissolves) | never: 480 in the game, as the spices | 2-3 g | |
+| Dried herbs* (thyme, lovage, savory) | 1 (crumble) | 15-30 | 75 (the taste flattens after 60-90) | under 1 g | |
+| Marjoram, dried* (the innkeeper's wife) | 1 (rub) | 10-15 | 50 (fades after 45-60) | a pinch | |
+| Honey, a spoon* | 0 | 1 | never: 240 in the game | 4 g | |
+
+Items marked * were researched for 8.32 (2026-12-16) from the search results below, not the full pages; most of
+their numbers are Claude's estimates from common cookery knowledge, and only the sorrel, prunes, herring soak, goose
+and duck, and millet times are backed by a source. Low to moderate.
+
 Spices last by **time**, not portions: a handful flavours the whole pot for a day or two. A fit for "lasts N
 portions" is to give them a large N.
 
@@ -863,6 +894,11 @@ portions" is to give them a large N.
 - Goat stew cooking times: https://eathealthy365.com/cooking-times-for-a-goat-stew-recipe/
 - Cook's Illustrated, bay leaf: https://www.americastestkitchen.com/cooksillustrated/how-tos/6501-best-bang-for-your-bay-leaf
 - Kotanyi, timing spices: https://www.kotanyi.com/en/blog/the-perfect-timing
+- Sorrel soup (sorrel 5-15 min): https://blogs.transparent.com/polish/polish-sorrel-soup-zupa-szczawiowa/ and https://winiary.pl/przepisy/zupa-szczawiowa-ze-swiezego-szczawiu-zwz
+- Bigos with prunes (15 min late, 1-2 h with the pot): https://smaker.pl/przepisy-dania-glowne/przepis-tradycyjny-polski-bigos,1943815,smaker.html and https://wiescirolnicze.pl/dla-domu/domowy-bigos
+- Salted herring's soak: https://livestrong.com/article/463268-how-to-cook-salty-herring-fish-that-is-sold-with-salt and https://food52.com/hotline/5760-does-anyone-have-a-recipe-for-schmaltz-herring
+- Duck and goose legs braised: https://honest-food.net/braised-duck-recipe-german and https://honest-food.net/?p=10857
+- Millet groats: https://go4taste.pl/blog/jak-gotowac-kasza-jaglana/
 
 ## Smaller numbers and their reasons
 

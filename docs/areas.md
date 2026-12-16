@@ -31,6 +31,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - `docs/sources.md`: Taste (D138)
 - `docs/sources.md`: People's names (D187)
 - `docs/sources.md`: Faces (D187, D188)
+- `docs/sources.md`: The stew's cooking times (8.32, D255)
 - `docs/ui.md`: Colours (D81)
 - `docs/ui.md`: Rarity (D49, D81)
 - `docs/ui.md`: Colours that ignore the theme (D81)
@@ -372,6 +373,7 @@ The clock and the seasons, the weather hexflower, the wind, the water temperatur
 - `docs/sources.md`: Sizes, difficulty and rarity (D101, D104)
 - `docs/sources.md`: Spawning (D149)
 - `docs/sources.md`: Plants (D150)
+- `docs/sources.md`: The stew's cooking times (8.32, D255)
 
 **Traps** (each file's `Trap:` lines; the file has the detail):
 
@@ -597,6 +599,7 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 - `docs/sources.md`: Who eats whom (D152, D155)
 - `docs/sources.md`: Endangered fish (D140)
 - `docs/sources.md`: Taste (D138)
+- `docs/sources.md`: The stew's cooking times (8.32, D255)
 - `docs/ui.md`: WoW's patterns, copied so far (D29)
 - `docs/events.md`: Requirements: `needs:` (D195, D197, D200)
 - `docs/events.md`: Rolling a die: `roll:` (D192, D195)
@@ -964,6 +967,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - `docs/sources.md`: People's names (D187)
 - `docs/sources.md`: Faces (D187, D188)
 - `docs/sources.md`: Days of travel to the lake (D240, 2026-12-11)
+- `docs/sources.md`: The stew's cooking times (8.32, D255)
 - `docs/ui.md`: Colours (D81)
 - `docs/ui.md`: Rarity (D49, D81)
 - `docs/ui.md`: Colours that ignore the theme (D81)
@@ -1149,6 +1153,7 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - `docs/sources.md`: People's names (D187)
 - `docs/sources.md`: Faces (D187, D188)
 - `docs/sources.md`: Days of travel to the lake (D240, 2026-12-11)
+- `docs/sources.md`: The stew's cooking times (8.32, D255)
 - `docs/ui.md`: Type (D132, D121)
 - `docs/ui.md`: Sizes and the page's scale (D121, D10, D119)
 - `docs/ui.md`: Touch and pointer (D10, D119, D163, D164)

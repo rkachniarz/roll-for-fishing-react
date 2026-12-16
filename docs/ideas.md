@@ -1021,7 +1021,9 @@ Cassalan, Ferrstad. Nothing the engine needs yet; the visitors would be events, 
 The owner's design talk of 2026-12-13 (voice and decision cards). It takes up "Other guests at the stew" (below) and
 "The stew as a pantry" in "Simulating who comes to town" (above). What is in the stew, and how it looks, is the end
 result of the world sim (season, weather, harvests, who visits the inn, caravans, the farm rings, events) plus what
-the player does. Nothing here is built; marked *(Claude's guess)* where the owner hasn't said yes.
+the player does. The shared pot is built (8.32, D255: guests who eat and bring, give to take, the bowl, Hearty); the
+inn jobs, the pot's picture, the guests' mood and harvests and caravans shifting the lists are not. Marked *(Claude's
+guess)* where the owner hasn't said yes.
 
 **The rule: you have to give something to take something.** Every guest who eats puts something in. The innkeeper is
 green (in MTG terms).
@@ -1087,9 +1089,9 @@ within a ring, so a ring's list holds (the owner). Items marked * have no cookin
 
 | Ring | Spring | Summer | Autumn | Winter |
 |---|---|---|---|---|
-| 1: vegetables, orchards, chickens | sorrel*, chives*, eggs | young carrots, kohlrabi*, green peas*, dill, eggs | white cabbage, beetroot, carrots, parsley root, celeriac | sauerkraut, beetroot, cellar carrots |
-| 2: chickens, ducks, geese, potatoes | eggs, old hen | chicken, duck*, eggs | goose*, duck*, chicken | old hen, smoked goose breast* |
-| 3: sheep, goats, horses | dried peas, smoked bacon | lamb, goat | mutton, goat | mutton, smoked bacon |
+| 1: vegetables, orchards, chickens | sorrel*, chives*, eggs | young carrots, kohlrabi*, green peas*, dill, eggs | white cabbage, beetroot, carrots, parsley root, celeriac | sauerkraut, beetroot, cellar carrots, prunes* |
+| 2: chickens, ducks, geese, potatoes | eggs, old hen | chicken, duck*, eggs | goose*, duck*, chicken, eggs | old hen, smoked goose breast* |
+| 3: sheep, goats, horses | dried peas, smoked bacon | lamb, goat, sorrel* | mutton, goat, turnip | mutton, smoked bacon, dried peas |
 | 4: rye, oats, sheep | pearl barley, dried peas | barley, nettle* | barley, mutton, turnip | barley, dried beans, turnip |
 
 | Home | Brings (all year unless said) |
@@ -1101,6 +1103,11 @@ within a ring, so a ring's list holds (the owner). Items marked * have no cookin
 | The Breadbasket | buckwheat groats, dried beans, millet* |
 | The Wildlands | bay leaf, peppercorns, allspice; now and then honey* or a little rice* |
 | Nothing to give | the Onion Grandma's onion |
+
+**As built (8.32, D255),** Claude's additions to the draft above, so no guest's list is all protein (protein guests
+are rare, the owner): ring 2 brings potatoes all year and eggs in autumn too; ring 3 sorrel from the pastures in
+summer, fodder turnips in autumn and dried peas in winter. Ring 4's barley is pearl barley all year. The lists live in
+`content/rules/pantry.json`.
 
 **The owner's answers (2026-12-16),** for 8.32:
 - **A few traits nudge what a guest brings;** home and season still decide what. Generous brings two items; greedy

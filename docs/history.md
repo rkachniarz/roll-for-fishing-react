@@ -1478,3 +1478,23 @@ and D219 (the last with all of the phase stood in on the engine before it); what
   A game three years on keeps 11 kB for the inn (3.9 kB the people about and gone home, 6.4 kB the memories of 93
   people, 0.8 kB the day), against 3.1 kB at the start, and levels off there; three years of sunrises step in 0.1 s.
 
+
+## The stew's shared pot (2026-12-16)
+
+- **8.32** The stew's shared pot (D255). The pot became `state.stew` (save version 43, a new stream, `stew`), stepped
+  with `stepTime` every half hour (`stepStew`, `src/engine/stew.js`): each ingredient tracked on its own through prep,
+  building up, potent, tapering and gone on the real cooking times ×6, with portions from a fish's weight or a
+  delivery's size; each guest who walks in eats a bowl and brings an item from their home's list for the season
+  (`content/rules/pantry.json`), nudged by traits; the Onion Grandma's onion for a guest with nothing; the innkeeper's
+  wife's larder on slow days. The player gives to take (a fish since sunrise); the bowl's buff from what is potent,
+  its length from potent protein, a guest's counting fully; Hearty for a thick, varied pot; the stew window lists only
+  what is potent; the moment the player's fish reaches the pot is logged. The * items researched into
+  `docs/sources.md`. **Measured** (three seeds, two seasons each from a new game's start, a throwaway script; the
+  long-run checks are in `test/stew.test.js`): 11.5 things brought a day, 4% of them protein, 12% the Grandma's onion,
+  0.8 a day from the innkeeper's wife; 48 of the 48 kinds came in. **A typical evening** (20:00): 5.9 items edible,
+  4.6 kinds, 2.9 of them potent and shown; a bowl of 37 minutes; Hearty on 1% of evenings, protein potent on 8%. **With
+  the player's fish** (a 1.2 kg bream put in at 15:00, 4 portions): 6.8 items edible, 3.8 kinds potent, a bowl of 73
+  minutes, Hearty on 34% of evenings. The pot never held more than 23 items. Before tuning (a kind counting for half
+  its stretch from full to gone, Hearty over 175 g, 10 minutes a portion): 2.3 kinds potent of an evening, Hearty on
+  11% with the player's fish and never without, bowls of 33 to 37 minutes; so `potent` went to 75, Hearty's solids to
+  150 g and a portion to 20 minutes.
