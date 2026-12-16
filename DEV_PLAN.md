@@ -237,6 +237,26 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
   caravan"), lodging 2 nights on the way out and 1 on the way back (its mood, orders and accidents stay for the
   caravan sim); **lodgers are in every evening and night**, out and about in the day perhaps.
 
+- [ ] **8.37** The stew's second part: the guests' mood, the inn jobs, the pot's picture (`docs/ideas.md`, "The
+  stew as the world sim's end result", with "The inn jobs, settled"; the owner's answers of 2026-12-16). Builds on
+  8.32 (D255).
+  - **A good pot, a good mood:** a guest who eats a Hearty bowl turns glad or content (their remembered mood, D243)
+    and their chatter warms; one who ate a Hearty bowl with the player's fish in it nudges their standing with the
+    player up a little (Liked comes over time).
+  - **Inn jobs:** "Help out" at the inn offers the jobs; each takes half an hour of game time (one step, like a
+    cast). For everyone: **filleting** (the player's fish in the pot skip part of their prep and give a portion
+    more) and **washing the dishes** (the slop feeds the swineherd's pigs: a few days later a little pork comes to
+    the pot). **One per people, only for that people and not every day** (how often: Claude's knob): the dwarf
+    **chops wood** ("You look like you can handle an axe": the fire burns hotter for a while, so things reach
+    potency faster); the orc **forages** ("You look like you know the woods": a wild ingredient by season into the
+    pot); the human **tidies the larder** (old, forgotten leftovers: extra vegetables and spices). Each is a plain
+    choice now and a minigame candidate later (the larder as inventory tetris), so keep each job's effect apart
+    from how it is played.
+  - **The pot's picture,** a placeholder: a layered circle above the list in the stew window (the broth's level
+    from thickness, coloured flecks for each potent ingredient, balls for fish), with a testbed on the art sheet
+    and a `CR-n` entry for the real art (the owner's photo of the perfect pot: thick grated carrot and cabbage over
+    browned balls, little broth showing).
+
 - [ ] **8.35** The harvest feeds the pot, the "one chain end to end" (`docs/ideas.md`, "The harvest, answered" and
   "Claude's guesses for building it" 4; the owner's answers of 2026-12-16). **Each farm ring's harvest is graded
   once a year, late in summer:** bad, good or exceptional, from that year's spring and summer weather, holding until

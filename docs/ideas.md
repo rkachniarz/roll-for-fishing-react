@@ -1065,6 +1065,12 @@ green (in MTG terms).
 - **Each inn job touches one part of the pot:** filleting cuts their fish's prep time and adds portions; chopping
   wood keeps the fire up, so things reach potency faster; saving the slop feeds the swineherd's pigs, so a little
   pork comes.
+- **The inn jobs, settled (the owner, 2026-12-16):** filleting and washing the dishes (saving the slop) are for
+  everyone. Besides them, **one job per player's people, for that people only, and not every day:** the dwarf
+  chops wood ("You look like you can handle an axe"); the orc forages at the forest's edge ("You look like you know
+  the woods"), bringing a wild ingredient by season (sorrel, nettle, mushrooms, berries, now and then a hare); the
+  human tidies the larder, finding old, forgotten leftovers (extra vegetables and spices for the pot). Each job is
+  a minigame candidate later: the larder is inventory tetris.
 
 **What the player sees:** only what is in the pot now, edible and counting toward the buff; anything in prep or still
 building up stays hidden. A top-down picture of the pot drawn in layers (broth level, carrot orange, beet red, dill
