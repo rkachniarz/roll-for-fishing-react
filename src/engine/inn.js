@@ -306,7 +306,8 @@ export const isLocal = (group) => LOCALS.has(group);
  * (docs/ideas.md, "The named people"); the Drunk most days, as `STAYS_AWAY` keeps him away now and then (8.41). Their figures in the room follow the list (8.34, D256: `needs: in-inn drunk`).
  * The innkeeper is left out (the innkeeper is the inn), and so are the people whose own events bring them (the gourmet,
  * the scholar): their figures follow their events, and the list shows them while their figures stand (`listed`,
- * src/engine/crowd.js). Claude's guess.
+ * src/engine/crowd.js). Claude's guess. A regular in `STAYS_AWAY` (the Drunk) is ruled by that instead: their number
+ * here only says they come most days and changing it does nothing.
  * @type {Record<string, number>}
  * @knob
  */

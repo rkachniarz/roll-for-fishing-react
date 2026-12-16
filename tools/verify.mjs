@@ -1650,13 +1650,14 @@ await check("who is in the inn: the big table opens the list of names and roles,
     await page.mouse.click(seated[1].x, seated[1].y);
     await page.waitForSelector('.chatter .chatter-who', { timeout: 2000 }).catch(() => {});
     const said = await page.evaluate(() => ({ who: document.querySelector('.chatter .chatter-who')?.textContent ?? '', line: document.querySelector('.chatter')?.lastChild?.textContent ?? '' }));
+    report('who is in the inn: the click takes the name tooltip down, clear of what it opened', !(await page.isVisible('.tip')));
     report('who is in the inn: a guest tapped at the table says who they are, <job> and all, and a line', /^\S.* <.+>$/.test(said.who) && said.line.length > 0 && !(await page.isVisible('#event[open]')), JSON.stringify(said));
     await page.locator('#sceneWrap').screenshot({ path: 'dist/verify/inn-table-guest.png' });
     // The tooltip goes when the pointer leaves them.
     await page.mouse.move(2, 2);
     await page.waitForSelector('.tip', { state: 'detached', timeout: 2000 }).catch(() => {});
     report('who is in the inn: the tooltip goes when the pointer leaves the guest', !(await page.isVisible('.tip')));
-  } else report('who is in the inn: a guest at the table to tap (none sat there this time)', true);
+  } else report('who is in the inn: a guest at the table to hover and tap (seed 1 seats one; none sat there this time)', false);
   // Standing up along the bottom edge, back in the main room.
   const up = /** @type {Record<string, { x: number, y: number }>} */ (JSON.parse((await page.getAttribute('body', 'data-hotspots')) ?? '{}'))['stand-up'];
   report('who is in the inn: the bottom edge to stand up', Boolean(up));

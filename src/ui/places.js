@@ -473,6 +473,11 @@ export function setupCursor() {
   canvas.addEventListener('pointerleave', (e) => {
     if (e.pointerType === 'mouse') hoverGuest(null);
   });
+  // A click opens an event or a line over the guest's head: the name goes till the mouse moves again, or it would
+  // stay up over what the click opened.
+  canvas.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse') hoverGuest(null);
+  });
   canvas.addEventListener('pointermove', (e) => {
     if (!state || e.pointerType !== 'mouse') return;
     const p = scene.toScene(e.clientX, e.clientY);

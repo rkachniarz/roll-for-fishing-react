@@ -1587,4 +1587,8 @@ and D219 (the last with all of the phase stood in on the engine before it); what
   to 5% of evenings, with a 1.2 kg bream put in mid-afternoon 21% to 28%. **Hovering a guest** with a mouse shows
   their name and `<job>` in a tooltip in the scene's bottom right corner (`hoverGuest`, `showTipInCorner`); the
   first try put it over the guest, where the verify screenshot showed it covering the line a tap says over their
-  head. A verify check hovers a guest at the big table. No save change.
+  head. A verify check hovers a guest at the big table. No save change. **An independent review** (Opus) found no
+  bug; after it, a click takes the tooltip down (it stayed up over what the click opened till the mouse moved), the
+  verify check fails if seed 1 seats nobody at the table instead of passing untested, `REGULARS` says the Drunk's
+  number is ruled by `STAYS_AWAY`, and two seating cases are tested: a waiter beats a newcomer at the same moment, and
+  a regular leaving seats the first waiting.

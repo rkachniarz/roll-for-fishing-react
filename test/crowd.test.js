@@ -20,6 +20,7 @@ import { diceFor } from '../src/dice.js';
 import { innToday, whileIn } from './inn-today.js';
 
 /** @typedef {import('../src/engine/state.js').GameState} GameState */
+/** @typedef {import('../src/engine/inn.js').Visit} Visit */
 
 const DAY = 24 * 60;
 
@@ -305,6 +306,20 @@ test('placement walks the day: arrivals take free places, a full room leaves the
   for (const n of [901, 902, 903, 904, 905, 906]) assert.equal(placeOf(later, n), placeOf(seating, n), 'nobody seated moves');
   // 907 leaving at 400 frees the seat for 908, who has waited since 200.
   assert.deepEqual(later.get('guest/908'), { place: placeOf(later, 901), from: from + 400 });
+
+  /** @param {Visit[]} list */
+  const seatWith = (list) => seatDay(/** @type {GameState} */ ({ ...s, inn: { .../** @type {any} */ (s.inn), day: { ...(/** @type {any} */ (s.inn).day), visits: list } } }));
+  // Someone waiting and someone walking in at the moment a seat frees: the one who waited takes it.
+  const both = seatWith([v(1, 10, 150), v(2, 20, 500), v(3, 30, 500), v(4, 40, 500), v(5, 50, 500), v(6, 60, 500), v(7, 70, 400), v(8, 150, 500)]);
+  assert.deepEqual(both.get('guest/907'), { place: placeOf(both, 901), from: from + 150 }, 'the one who waited first');
+  assert.deepEqual(both.get('guest/908'), { place: placeOf(both, 901), from: from + 400 }, 'the newcomer waits on');
+
+  // A regular leaving (no seat left behind) lowers the count, and the first waiting is seated from that moment.
+  const drunk = /** @type {Visit} */ (/** @type {unknown} */ ({ id: 'drunk', arrive: from + 5, leave: from + 150 }));
+  const regular = seatWith([drunk, v(1, 10, 500), v(2, 20, 500), v(3, 30, 500), v(4, 40, 500), v(5, 50, 500), v(7, 70, 400)]);
+  assert.equal(regular.get('guest/907')?.from, from + 150, 'seated as the Drunk leaves');
+  assert.ok(regular.get('guest/907')?.place);
+  assert.equal(placeAt(regular, 'guest/907', from + 149), null);
 });
 
 test("a guest tapped: their name and job, and a line from their group's chatter for their mood, said at once over their head (8.34)", () => {

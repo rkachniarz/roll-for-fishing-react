@@ -658,7 +658,7 @@ the `?dev` bench can change (`src/engine/values.js`), the content itself (fish, 
   - `villagers` = `8`
   - `townsfolk` = `30`
 - `GATHERING` = `2`: How many times as often villagers walk in during autumn, the gathering (D254): the arrivals' multiplier alone hardly moves who is in, since villagers stay for years. Claude's guess, kept (the owner, 2026-12-16).
-- `REGULARS`: The named people who come to the inn by the mock, and one day in how many each comes: the Onion Grandma every day (docs/ideas.md, "The named people"); the Drunk most days, as `STAYS_AWAY` keeps him away now and then (8.41). Their figures in the room follow the list (8.34, D256: `needs: in-inn drunk`). The innkeeper is left out (the innkeeper is the inn), and so are the people whose own events bring them (the gourmet, the scholar): their figures follow their events, and the list shows them while their figures stand (`listed`, src/engine/crowd.js). Claude's guess.
+- `REGULARS`: The named people who come to the inn by the mock, and one day in how many each comes: the Onion Grandma every day (docs/ideas.md, "The named people"); the Drunk most days, as `STAYS_AWAY` keeps him away now and then (8.41). Their figures in the room follow the list (8.34, D256: `needs: in-inn drunk`). The innkeeper is left out (the innkeeper is the inn), and so are the people whose own events bring them (the gourmet, the scholar): their figures follow their events, and the list shows them while their figures stand (`listed`, src/engine/crowd.js). Claude's guess. A regular in `STAYS_AWAY` (the Drunk) is ruled by that instead: their number here only says they come most days and changing it does nothing.
   - `onion-grandma` = `1`
   - `drunk` = `1`
   - `alchemist` = `6`
