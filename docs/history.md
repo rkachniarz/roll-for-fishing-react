@@ -1478,6 +1478,19 @@ and D219 (the last with all of the phase stood in on the engine before it); what
   A game three years on keeps 11 kB for the inn (3.9 kB the people about and gone home, 6.4 kB the memories of 93
   people, 0.8 kB the day), against 3.1 kB at the start, and levels off there; three years of sunrises step in 0.1 s.
 
+- **8.36** The people pool's follow-ups (D254 updated; the owner's answers on its review items). Busy times busier:
+  0 to 3 travellers a sunrise, 0 to 2 in winter, and on the tax rounds (spring, autumn) none or one more from the
+  Kingdom. The dwarves' caravan comes as a group (`tendCaravan`): on a rolled day of spring 1–4 or autumn 14–17, the
+  master, his child (the same two faces every time, placeholder roles) and 2–5 (spring) or 4–9 (autumn) dwarves lodge
+  two nights, and eight days later one night on the way back; no dwarf travels alone while it is about. Lodgers are
+  back in before the evening (a d6 of morning to sunset) and in through supper and the night. **Measured** (eight seeds,
+  three years each, a throwaway script; checks in `test/inn.test.js`): 8.8 guests from outside a day over the year,
+  11.1 with the regulars; by season spring 9.5, summer 8.0, autumn 11.4, winter 6.3 (single days 1 to 28); 16.3 on
+  the days the caravan lodges (six days a year, 28 at most); 6.6 in at once at mid-evening, 7.0 at the evening's
+  busiest moment on average (23 at most, with the autumn caravan); 74% of a later caravan's dwarves met before;
+  about 127 new faces a year. A game three years on keeps 12.6 kB for the inn (4.1 kB the people, 7.7 kB the
+  memories of 112 people), against 3.4 kB at the start.
+
 
 ## The stew's shared pot (2026-12-16)
 

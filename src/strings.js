@@ -406,6 +406,9 @@ const UI_STRINGS = {
   'guests.group.city': 'From the City',
   'guests.group.settlers': 'Settler',
   'guests.group.wildlands': 'From the Wildlands',
+  // The dwarves' caravan's master and his child (D254), shown as their role.
+  'guests.role.caravanMaster': 'Caravan Master',
+  'guests.role.caravanChild': "Caravan Master's Child",
 
   // ---- The night, the town and the stew (R17-R21, D123) ----
   // The HUD hides the weekday (D202); these stay for later use, and the dev bench shows them.
@@ -663,6 +666,8 @@ export const PLACEHOLDER_UI = new Set([
   'guests.group.townsfolk',
   'guests.group.dwarves',
   'guests.group.kingdom',
+  'guests.role.caravanMaster',
+  'guests.role.caravanChild',
   'guests.group.city',
   'guests.group.settlers',
   'guests.group.wildlands',

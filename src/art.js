@@ -1617,8 +1617,8 @@ section(
 section(
   'The inn, day by day',
   'The world sim’s first deliverable as a dice mock (D242): each day, from sunrise to the next sunrise (D241), the people ' +
-    'about are tended (D254: the locals stay for years, a newcomer replacing one who moves away; 0 to 3 travellers arrive by the season’s weights, a face met before now and then, and lodge a few nights) ' +
-    'and every traveller lodging walks in, each local by their kind’s chance, in a mood rolled for the visit, the Onion Grandma every day and a few other regulars by chance; a d12 for the ' +
+    'about are tended (D254: the locals stay for years, a newcomer replacing one who moves away; a few travellers arrive, more on the tax rounds, a face met before now and then, and lodge a few nights; twice a year the dwarves’ caravan, two nights out and one back) ' +
+    'and every traveller lodging is in from the afternoon through the night, each local by their kind’s chance, in a mood rolled for the visit, the Onion Grandma every day and a few other regulars by chance; a d12 for the ' +
     'part of the day each walks in, a d4 parts for how long they stay, out by dawn at the latest. Each guest is rolled ' +
     'whole by the NPC generator (D240: group, home, traits, mood, goals), and what changes is remembered from the first day on (D243): visits, when first seen, standing with the player. In the game it is rolled at each sunrise from a stream of its own and listed from the inn’s slate (D248); the dice here are the ' +
     'sheet’s own, seeded by the day.',
@@ -1647,6 +1647,7 @@ section(
       const groups = {};
       for (const f of folk.faces) groups[f.group] = (groups[f.group] ?? 0) + 1;
       const lodgers = folk.faces.filter((f) => f.nights !== undefined).length;
+      const withCaravan = folk.faces.filter((f) => f.caravan).length;
       const back = inn.visits.filter((v) => v.guest && (memories[memoryKey(v)]?.visits ?? 0) > 1).length;
       // As the time and weather panel words it (D244).
       const when = (/** @type {number} */ m) => {
@@ -1660,7 +1661,7 @@ section(
       out.replaceChildren(
         el('h3', {}, ['The people about (D254)']),
         el('p', { class: 'size' }, [
-          `${folk.faces.length - lodgers} locals and ${lodgers} travellers lodging: ${Object.entries(groups).map(([g, n]) => `${g} ${n}`).join(', ')}; ${folk.away.length} gone home who may come back; ` +
+          `${folk.faces.length - lodgers} locals and ${lodgers} travellers lodging${withCaravan ? ` (${withCaravan} with the dwarves’ caravan)` : ''}: ${Object.entries(groups).map(([g, n]) => `${g} ${n}`).join(', ')}; ${folk.away.length} gone home who may come back; ` +
             `${folk.next - 1} faces so far. ${inn.visits.filter((v) => v.guest).length} guests today, ${back} of them seen before.`,
         ]),
         el('h3', {}, ['Who is in, part by part (in at any time during it)']),

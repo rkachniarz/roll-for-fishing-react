@@ -6,14 +6,20 @@
 //
 // The people about (D254), tended at each sunrise as a fish pool is (D157, `tendPeople`): the locals, villagers and
 //   townsfolk, about `LOCALS_SIZE` of them, who stay for years and move away for good (`LEAVE_ONE_IN`), each replaced
-//   by a new local; and the travellers lodging at the inn, who arrive a few a day (`TRAVELLERS_A_DAY`), their group
-//   by weights that follow the season (`ARRIVAL_WEIGHTS`, `ARRIVAL_SEASONS`, `CARAVAN`), lodge a rolled number of
-//   nights (`LODGING`) and go home, where they may be remembered and come back (`RETURN_ONE_IN`). A new face gets the
-//   next number, never one used before (`guest/61`…).
+//   by a new local; and the travellers lodging at the inn, who arrive a few a day (`TRAVELLERS_A_DAY`, more on the
+//   Kingdom's tax rounds, `TAX_ROUNDS`), their group by weights (`ARRIVAL_WEIGHTS`), lodge a rolled number of nights
+//   (`LODGING`) and go home, where they may be remembered and come back (`RETURN_ONE_IN`). A new face gets the next
+//   number, never one used before (`guest/61`…).
+// The dwarves' caravan (D254, `folk.caravan`, `folk.crew`): twice a year, on a rolled day of its time (`CARAVAN`), the
+//   caravan master, his child and a few rolled dwarves (`CARAVAN_SIZE`) arrive together and lodge two nights on the
+//   way out; `CARAVAN_TRIP` days later they lodge one night on the way back. The master and his child are the same
+//   faces every time, and most hands come again (`CARAVAN_FAMILIAR`); they are kept in `folk.crew`, never in `away`.
 // Who walks in on a day: every traveller lodging, each local by their kind's chance (`WALK_IN`), plus the named
 //   regulars, each by their own chance (`REGULARS`).
-// When: a d12 on `ARRIVALS` for the part of the day they walk in, then a minute in that part.
-// How long: a d4 parts of the day; whoever stays past the night leaves at dawn, so the inn is empty at sunrise.
+// When: a local or a regular: a d12 on `ARRIVALS` for the part of the day they walk in, then a minute in that part;
+//   a d4 parts of the day, out by the next dawn at the latest. A traveller lodging: back in from the day on a d6 of
+//   `LODGERS_BACK`, before the evening, and in through supper and the night, out in the dawn's first hour (D254), so
+//   the stew's supper sees them (D255). Either way the inn is empty at sunrise.
 // Who: a guest is rebuilt from the game's seed and their number (`rollNpc`, people.js), with the group the pool
 //   keeps for them (a face's group is chosen as they arrive, so it is stored, not rolled).
 //
@@ -35,6 +41,8 @@
 //   position, and a roll from any other stream would shift that stream's dice.
 // Trap: A guest's group comes from the pool (`Face.group`, `Visit.group`), not from their seed (D254): a face that
 //   arrived as a dwarf would roll as anyone without it. Pass it to `rollNpc` (`guestNpc` does).
+// Trap: The caravan's dwarves are kept in `folk.crew` and never go into `away` (D254): `forget` keeps their memories
+//   through `crewNumbers`, and an off-season dwarf drawn from `away` is never one of them.
 
 import { content } from '../generated/content.js';
 import { clock } from './time.js';
@@ -51,6 +59,8 @@ import { namedNpc, rolledGroup, rollNpc } from './people.js';
  * @property {number} [guest]  A guest from outside: their number among the game's faces (D254).
  * @property {Group} [group]  A guest's group, as the pool keeps it (D254); a day rolled before the pool has none, and
  *   those guests (1 to 60) roll it from their seed, as they always did.
+ * @property {boolean} [lodging]  A traveller lodging: in through supper and the night (D254).
+ * @property {string} [role]  A string key: the caravan master and his child (D254).
  * @property {string} [mood]  A guest's mood as they walk in, rolled for this visit (D243).
  * @property {number} arrive
  * @property {number} leave
@@ -75,6 +85,8 @@ import { namedNpc, rolledGroup, rollNpc } from './people.js';
  * @property {number} since  When they came, in game minutes: the sunrise they joined the pool at.
  * @property {number} [nights]  A traveller's: how many nights they lodge; they go home at the sunrise that many days
  *   after `since`. A local has none.
+ * @property {boolean} [caravan]  One of the dwarves' caravan (D254): kept in `crew`, not sent to `away` as they go.
+ * @property {string} [role]  A string key for their place in the caravan, shown where a role is.
  *
  * @typedef {Object} Away  A traveller gone home, who may come back (D254).
  * @property {number} n
@@ -86,6 +98,21 @@ import { namedNpc, rolledGroup, rollNpc } from './people.js';
  * @property {Face[]} faces  In the order they came, locals and lodgers together.
  * @property {Away[]} away  In the order they left; at most `AWAY_KEPT`, the oldest forgotten.
  * @property {number} next
+ * @property {Caravan} [caravan]  The dwarves' caravan this season, once rolled.
+ * @property {Crew} [crew]  The caravan's faces, once it has first come.
+ *
+ * @typedef {Object} Caravan  One season's caravan (D254), rolled at its season's first sunrise.
+ * @property {number} year
+ * @property {string} season
+ * @property {number} out  The game day (`dayOf`) it arrives on the way out.
+ * @property {number} back  The game day it arrives on the way back.
+ * @property {'coming' | 'city' | 'done'} stage
+ * @property {number[]} members  Who came on the way out, by number, the master and his child first.
+ *
+ * @typedef {Object} Crew  The caravan's faces, the same from caravan to caravan (D254).
+ * @property {number} master
+ * @property {number} child
+ * @property {number[]} hands  The dwarves who have travelled with it, the latest `CREW_KEPT`.
  *
  * @typedef {{ day: InnDay, memories: Memories, folk: Folk }} Inn  What the save keeps of the inn (D248, D254):
  *   today's schedule, what is remembered of everyone who has come, and the people about.
@@ -117,16 +144,27 @@ export const LEAVE_ONE_IN = { villagers: 1000, townsfolk: 1000 };
 export const LOCAL_WEIGHTS = { villagers: 3, townsfolk: 1 };
 
 /**
- * How many travellers arrive at a sunrise (D254): a d4 less one, so 0 to 3, 1.5 on average. With their nights
- * (`LODGING`, about 3.3 on average) about five lodge at once, and with the locals' drop-ins the inn sees about six to
- * ten guests a day (the owner, 2026-12-16; measured, docs/history.md). Claude's guess.
+ * How many travellers arrive at a sunrise, the fewest and the most, by season (D254): 0 to 3, 1.5 on average, and a
+ * little quieter in winter (0 to 2), with the roads bad. With their nights (`LODGING`, about 3.3 on average) and the
+ * locals' drop-ins the inn sees about six to ten guests a day (the owner, 2026-12-16; measured, docs/history.md). The
+ * caravan comes on top (`CARAVAN_SIZE`). Claude's guess.
+ * @type {Record<string, [number, number]>}
  * @knob
  */
-export const TRAVELLERS_A_DAY = [0, 3];
+export const TRAVELLERS_A_DAY = { spring: [0, 3], summer: [0, 3], autumn: [0, 3], winter: [0, 2] };
+
+/**
+ * The Kingdom's tax rounds (D254; the owner, 2026-12-16): in spring and autumn, so many more travellers from the
+ * Kingdom at each sunrise, on top of `TRAVELLERS_A_DAY`, the fewest and the most: none or one, half a day on average.
+ * Claude's guess.
+ * @type {Record<string, [number, number]>}
+ * @knob
+ */
+export const TAX_ROUNDS = { spring: [0, 1], autumn: [0, 1] };
 
 /**
  * How many nights a traveller lodges, the fewest and the most, rolled as they arrive (D254); they are in the inn
- * every day of it. Claude's guesses from the coordinator's suggestion of 2026-12-16.
+ * every evening and night of it. Kept (the owner, 2026-12-16). The caravan's own nights are `CARAVAN_NIGHTS`.
  * @type {Record<'settlers' | 'city' | 'kingdom' | 'wildlands' | 'dwarves', [number, number]>}
  * @knob
  */
@@ -139,20 +177,67 @@ export const LODGING = {
   kingdom: [1, 3],
   // The long road (twenty days): a good rest before going on.
   wildlands: [2, 6],
-  // The caravan's notes: two nights on the way out, one on the way back.
+  // A dwarf travelling alone, off the caravan's time, on business of their own.
   dwarves: [1, 3],
 };
 
 /**
- * When the dwarves' caravan is about (D254): the days of a season, early spring as the roads dry and late autumn
- * before the snow (the owner, 2026-12-16). Claude's guess at the days.
+ * Where a traveller lodging is back in from the day, on a d6 (D254): always before the evening, so they are in for
+ * supper (rules/stew.json, D255) and the night. Claude's guess: most back in the afternoon or at sunset.
+ * @type {PartOfDay[]}
+ * @knob
+ */
+export const LODGERS_BACK = ['morning', 'noon', 'afternoon', 'afternoon', 'sunset', 'sunset'];
+
+/**
+ * When the dwarves' caravan comes (D254; docs/ideas.md, "The dwarven caravan"): the days of a season it may arrive
+ * on, the way out, rolled at the season's first sunrise. Spring: it sets out from Ferrstad on day d4, and Ferrstad is
+ * close (homes.json: 5 days, but the spring road is easy), so it is here on days 1 to 4. Autumn: late, after the
+ * harvest, but home before the first day of winter: days 14 to 17, back by the 27th. Claude's guess.
  * @type {Record<string, [number, number]>}
  * @knob
  */
-export const CARAVAN = { spring: [1, 14], autumn: [15, 28] };
+export const CARAVAN = { spring: [1, 4], autumn: [14, 17] };
 
 /**
- * Who a traveller arriving is, by group, weighted (D254), before the season's multipliers. Claude's guess.
+ * The caravan's nights at the inn (D254; the caravan's notes): two on the way out, one on the way back.
+ * @knob
+ */
+export const CARAVAN_NIGHTS = { out: 2, back: 1 };
+
+/**
+ * Days from the caravan leaving the inn on the way out to its coming back (D254): the City is four days' road
+ * (homes.json), so four there, four back, and no time to spare for the market. Claude's guess.
+ * @knob
+ */
+export const CARAVAN_TRIP = 8;
+
+/**
+ * How many rolled dwarves lodge with the caravan master and his child, the fewest and the most, by season (D254).
+ * The notes give spring d4+3 and autumn d12+8 for the whole caravan; that many at the inn would swamp it (twenty
+ * lodgers on top of eight guests), so only some lodge at the inn and the rest sleep by the carts and the rams:
+ * spring d4+1 (2 to 5), autumn d6+3 (4 to 9), the autumn caravan still the bigger. Claude's call.
+ * @type {Record<string, [number, number]>}
+ * @knob
+ */
+export const CARAVAN_SIZE = { spring: [2, 5], autumn: [4, 9] };
+
+/**
+ * In how many of four places among the caravan's rolled dwarves is a hand who has travelled with it before (D254),
+ * while any is left, so most of a second caravan is familiar. Claude's guess.
+ * @knob
+ */
+export const CARAVAN_FAMILIAR = 3;
+
+/**
+ * How many of the caravan's hands are remembered, the latest (D254): two caravans' worth and more. Keeps the save
+ * bounded. Claude's guess.
+ * @knob
+ */
+export const CREW_KEPT = 24;
+
+/**
+ * Who a traveller arriving is, by group, weighted (D254). Claude's guess.
  * @type {Record<'settlers' | 'city' | 'kingdom' | 'wildlands' | 'dwarves', number>}
  * @knob
  */
@@ -161,24 +246,17 @@ export const ARRIVAL_WEIGHTS = {
   city: 28,
   kingdom: 24,
   wildlands: 27,
-  // Rare out of the caravan's time, one now and then; `CARAVAN_DRAW` times as many in it.
+  // A rare dwarf travelling alone; none while the caravan is about (`caravanAbout`), who come with it instead.
   dwarves: 4,
 };
 
 /**
- * The season's multipliers on the arrival weights (D254): the Kingdom's tax collectors come in spring and autumn, and
- * more villagers settle at the autumn gathering (the owner, 2026-12-16). Claude's guess at how much.
+ * The season's multipliers on the locals' newcomer weights (D254): more villagers settle at the autumn gathering
+ * (the owner, 2026-12-16). Claude's guess at how much. The Kingdom's tax rounds are `TAX_ROUNDS`.
  * @type {Partial<Record<Group, Record<string, number>>>}
  * @knob
  */
-export const ARRIVAL_SEASONS = { kingdom: { spring: 2, autumn: 2 }, villagers: { autumn: 3 } };
-
-/**
- * How many times the dwarves' arrival weight is while the caravan is about (`CARAVAN`, D254). Claude's guess: about
- * half of the travellers then.
- * @knob
- */
-export const CARAVAN_DRAW = 24;
+export const ARRIVAL_SEASONS = { villagers: { autumn: 3 } };
 
 /**
  * One in how many travellers arriving of a group is a face already met, when someone of the group has gone home
@@ -286,6 +364,17 @@ function rollStay(parts, dice) {
 }
 
 /**
+ * A traveller lodging's day (D254): back in from the day at a part off the d6 (`LODGERS_BACK`), always before the
+ * evening, and in through supper and the night, out in the next dawn's first hour.
+ * @param {Stretch[]} parts @param {Dice} dice
+ */
+function rollLodging(parts, dice) {
+  const part = LODGERS_BACK[dice.roll6() - 1];
+  const i = parts.findIndex((s) => s.part === part);
+  return { arrive: minuteIn(parts[i], dice), leave: minuteIn(parts[parts.length - 1], dice) };
+}
+
+/**
  * The day's schedule at the inn, rolled at the sunrise that `minutes` falls after (D241): the regulars by their
  * chances, then the people about in the order they came (D254): a traveller lodging every day, a local by their
  * kind's chance.
@@ -303,9 +392,14 @@ export function rollInnDay(minutes, dice, folk) {
     if (dice.getRandomNumber(1, oneIn) === 1) visits.push({ id, ...rollStay(parts, dice) });
   }
   const { moods } = content.rules.personality;
-  for (const { n, group } of folk.faces) {
-    if (isLocal(group) && dice.getRandomNumber(1, 100) > walkIn(group, c.season)) continue;
-    visits.push({ guest: n, group, ...rollStay(parts, dice), mood: moods[dice.getRandomNumber(0, moods.length - 1)] });
+  for (const { n, group, role } of folk.faces) {
+    if (isLocal(group)) {
+      if (dice.getRandomNumber(1, 100) > walkIn(group, c.season)) continue;
+      visits.push({ guest: n, group, ...rollStay(parts, dice), mood: moods[dice.getRandomNumber(0, moods.length - 1)] });
+    } else {
+      const stay = rollLodging(parts, dice);
+      visits.push({ guest: n, group, ...(role ? { role } : {}), lodging: true, ...stay, mood: moods[dice.getRandomNumber(0, moods.length - 1)] });
+    }
   }
   visits.sort((a, b) => a.arrive - b.arrive);
   return { from: parts[0].from, to: parts[parts.length - 1].to, visits };
@@ -319,22 +413,27 @@ export function rollInnDay(minutes, dice, folk) {
 export const walkIn = (group, season) =>
   isLocal(group) ? WALK_IN[/** @type {'villagers' | 'townsfolk'} */ (group)] * (group === 'villagers' && season === 'autumn' ? GATHERING : 1) : 100;
 
-/** Whether the dwarves' caravan is about on a day (D254). @param {{ season: string, day: number }} c */
+/**
+ * Whether the dwarves' caravan is about on a day (D254): from the first day it may come to the last it may be back
+ * (`CARAVAN`, `CARAVAN_NIGHTS`, `CARAVAN_TRIP`).
+ * @param {{ season: string, day: number }} c
+ */
 export const caravanAbout = (c) => {
   const days = CARAVAN[c.season];
-  return !!days && c.day >= days[0] && c.day <= days[1];
+  return !!days && c.day >= days[0] && c.day <= days[1] + CARAVAN_NIGHTS.out + CARAVAN_TRIP;
 };
 
-/** A weight times the season's multiplier and the caravan's (D254). @param {Group} group @param {number} w @param {{ season: string, day: number }} c */
-const seasoned = (group, w, c) => w * (ARRIVAL_SEASONS[group]?.[c.season] ?? 1) * (group === 'dwarves' && caravanAbout(c) ? CARAVAN_DRAW : 1);
+/** A weight times the season's multiplier (D254). @param {Group} group @param {number} w @param {{ season: string }} c */
+const seasoned = (group, w, c) => w * (ARRIVAL_SEASONS[group]?.[c.season] ?? 1);
 
 /**
- * The travellers' arrival weights on a day (D254): `ARRIVAL_WEIGHTS` times the season's multipliers and the caravan's.
+ * The travellers' arrival weights on a day (D254): `ARRIVAL_WEIGHTS`, with no dwarves travelling alone while the
+ * caravan is about.
  * @param {{ season: string, day: number }} c  The day's clock.
  * @returns {[Group, number][]}
  */
 export function arrivalWeights(c) {
-  return /** @type {[Group, number][]} */ (Object.entries(ARRIVAL_WEIGHTS)).map(([group, w]) => [group, seasoned(group, w, c)]);
+  return /** @type {[Group, number][]} */ (Object.entries(ARRIVAL_WEIGHTS)).map(([group, w]) => [group, group === 'dwarves' && caravanAbout(c) ? 0 : seasoned(group, w, c)]);
 }
 
 /**
@@ -386,9 +485,10 @@ export function firstFolk(seed, minutes, count = 60) {
 /**
  * The people about, tended at the sunrise `minutes` falls after (D254), as a fish pool is (D157). In turn: each local
  * may move away for good (`LEAVE_ONE_IN`); each traveller whose nights are over goes home (`LODGING`); newcomers
- * bring the locals back up to `LOCALS_SIZE` (`localWeights`); then 0 to 3 travellers arrive (`TRAVELLERS_A_DAY`),
- * each a group by the day's weights (`arrivalWeights`), one time in `RETURN_ONE_IN` a face of that group gone home
- * (not this morning) if there is one, else a new face with the next number, and each rolls their nights. Returns new
+ * bring the locals back up to `LOCALS_SIZE` (`localWeights`); then a few travellers arrive (`TRAVELLERS_A_DAY` for
+ * the season, each a group by the day's weights, `arrivalWeights`, and on the tax rounds a few from the Kingdom on
+ * top, `TAX_ROUNDS`), one time in `RETURN_ONE_IN` a face of that group gone home (not this morning) if there is one,
+ * else a new face with the next number, and each rolls their nights; last the caravan (`tendCaravan`). Returns new
  * folk; the old are left as they were.
  * @param {Folk} folk
  * @param {number} minutes
@@ -404,8 +504,8 @@ export function tendPeople(folk, minutes, dice) {
   for (const face of folk.faces) {
     if (isLocal(face.group)) {
       if (dice.getRandomNumber(1, LEAVE_ONE_IN[/** @type {'villagers' | 'townsfolk'} */ (face.group)]) !== 1) faces.push(face);
-    } else if (lodged(face, now)) away.push({ n: face.n, group: face.group, left: now });
-    else faces.push(face);
+    } else if (!lodged(face, now)) faces.push(face);
+    else if (!face.caravan) away.push({ n: face.n, group: face.group, left: now });
   }
   let next = folk.next;
   const locals = localWeights(c);
@@ -413,9 +513,12 @@ export function tendPeople(folk, minutes, dice) {
     faces.push({ n: next++, group: pickWeighted(locals, dice), since: now });
   }
   const weights = arrivalWeights(c);
-  const count = dice.getRandomNumber(TRAVELLERS_A_DAY[0], TRAVELLERS_A_DAY[1]);
-  for (let i = 0; i < count; i++) {
-    const group = pickWeighted(weights, dice);
+  const [fewest, most] = TRAVELLERS_A_DAY[c.season] ?? [0, 0];
+  const tax = TAX_ROUNDS[c.season];
+  const count = dice.getRandomNumber(fewest, most);
+  const taxmen = tax ? dice.getRandomNumber(tax[0], tax[1]) : 0;
+  for (let i = 0; i < count + taxmen; i++) {
+    const group = i < count ? pickWeighted(weights, dice) : 'kingdom';
     const home = away.filter((a) => a.group === group && a.left < now);
     const oneIn = RETURN_ONE_IN[group];
     let n;
@@ -424,21 +527,74 @@ export function tendPeople(folk, minutes, dice) {
       away.splice(away.indexOf(back), 1);
       n = back.n;
     } else n = next++;
-    const [fewest, most] = LODGING[/** @type {keyof typeof LODGING} */ (group)];
-    faces.push({ n, group, since: now, nights: dice.getRandomNumber(fewest, most) });
+    const nights = LODGING[/** @type {keyof typeof LODGING} */ (group)];
+    faces.push({ n, group, since: now, nights: dice.getRandomNumber(nights[0], nights[1]) });
   }
-  return { faces, away: away.slice(Math.max(0, away.length - AWAY_KEPT)), next };
+  const moved = tendCaravan({ ...folk, faces, next }, c, now, dice);
+  return { ...moved, away: away.slice(Math.max(0, away.length - AWAY_KEPT)) };
 }
 
 /**
+ * The dwarves' caravan at a sunrise (D254): at the first sunrise of a season it comes in, its day rolled (`CARAVAN`;
+ * a game that starts after the last day it could come skips it); on that day the master, his child and a few dwarves
+ * (`CARAVAN_SIZE`, most of them hands met before, `CARAVAN_FAMILIAR`) arrive to lodge `CARAVAN_NIGHTS.out`; on the
+ * day they come back (`CARAVAN_TRIP` later) the same faces lodge `CARAVAN_NIGHTS.back`. A day missed (the dev bench)
+ * is caught up at the next sunrise.
+ * @param {Folk} folk  Its faces already tended this sunrise.
+ * @param {{ year: number, season: string, day: number }} c @param {number} now @param {Dice} dice
+ * @returns {Folk}
+ */
+function tendCaravan(folk, c, now, dice) {
+  let { caravan, crew, next } = folk;
+  const today = dayOf(now);
+  const window = CARAVAN[c.season];
+  if (window && (caravan?.year !== c.year || caravan.season !== c.season)) {
+    const rolled = dice.getRandomNumber(window[0], window[1]);
+    const out = c.day > window[1] ? -1 : today + Math.max(0, rolled - c.day);
+    caravan = { year: c.year, season: c.season, out, back: out + CARAVAN_NIGHTS.out + CARAVAN_TRIP, stage: out < 0 ? 'done' : 'coming', members: [] };
+  }
+  if (!caravan || caravan.stage === 'done') return { ...folk, ...(caravan ? { caravan } : {}) };
+  const faces = [...folk.faces];
+  /** @param {number} n @param {number} nights */
+  const lodge = (n, nights) => {
+    const role = crew && n === crew.master ? 'guests.role.caravanMaster' : crew && n === crew.child ? 'guests.role.caravanChild' : undefined;
+    faces.push({ n, group: 'dwarves', since: now, nights, caravan: true, ...(role ? { role } : {}) });
+  };
+  if (caravan.stage === 'coming' && today >= caravan.out) {
+    crew = crew ?? { master: next++, child: next++, hands: [] };
+    const size = CARAVAN_SIZE[c.season] ?? [0, 0];
+    const count = dice.getRandomNumber(size[0], size[1]);
+    const known = [...crew.hands];
+    /** @type {number[]} */
+    const hands = [];
+    for (let i = 0; i < count; i++) {
+      if (known.length && dice.getRandomNumber(1, 4) <= CARAVAN_FAMILIAR) hands.push(known.splice(dice.getRandomNumber(0, known.length - 1), 1)[0]);
+      else hands.push(next++);
+    }
+    const members = [crew.master, crew.child, ...hands];
+    for (const n of members) lodge(n, CARAVAN_NIGHTS.out);
+    const kept = [...crew.hands.filter((h) => !hands.includes(h)), ...hands];
+    crew = { ...crew, hands: kept.slice(Math.max(0, kept.length - CREW_KEPT)) };
+    caravan = { ...caravan, stage: 'city', members };
+  } else if (caravan.stage === 'city' && today >= caravan.back) {
+    for (const n of caravan.members) lodge(n, CARAVAN_NIGHTS.back);
+    caravan = { ...caravan, stage: 'done' };
+  }
+  return { ...folk, faces, next, caravan, ...(crew ? { crew } : {}) };
+}
+
+/** The caravan's faces, by number (D254). @param {Folk} folk */
+export const crewNumbers = (folk) => (folk.crew ? [folk.crew.master, folk.crew.child, ...folk.crew.hands] : []);
+
+/**
  * The memories worth keeping (D254): the named people's, the faces about's, those gone home's (they may come
- * back), and anyone's whose standing with the player has moved. Returns new memories.
+ * back), the caravan's (`crewNumbers`), and anyone's whose standing with the player has moved. Returns new memories.
  * @param {Memories} memories
  * @param {Folk} folk
  * @returns {Memories}
  */
 export function forget(memories, folk) {
-  const known = new Set([...folk.faces, ...folk.away].map((f) => `guest/${f.n}`));
+  const known = new Set([...folk.faces, ...folk.away].map((f) => f.n).concat(crewNumbers(folk)).map((n) => `guest/${n}`));
   return Object.fromEntries(Object.entries(memories).filter(([key, m]) => !key.startsWith('guest/') || known.has(key) || m.standing));
 }
 
@@ -497,7 +653,7 @@ export function visitor(seed, visit, memories = {}) {
   const npc = visit.id ? namedNpc(visit.id) : guestNpc(seed, /** @type {number} */ (visit.guest), visit.group);
   const memory = memories[memoryKey(visit)];
   const mood = memory?.mood ?? visit.mood;
-  return { ...npc, ...(mood ? { mood } : {}), ...(memory ? { memory } : {}) };
+  return { ...npc, ...(visit.role ? { role: visit.role } : {}), ...(mood ? { mood } : {}), ...(memory ? { memory } : {}) };
 }
 
 /** A guest's seed: the game's and their number (D242). @param {number} seed @param {number} n */

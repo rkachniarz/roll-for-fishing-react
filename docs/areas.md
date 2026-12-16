@@ -586,7 +586,7 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 
 **Files:** `content/classes/`, `content/perks/`, `content/buffs/`, `content/items/`, `content/sets/`, `content/vendors/`, `content/rules/levels.json`, `content/rules/names.json`, `content/rules/pantry.json`, `content/rules/stew.json`, `schemas/buff.schema.json`, `schemas/class.schema.json`, `schemas/item.schema.json`, `schemas/levels.schema.json`, `schemas/names.schema.json`, `schemas/pantry.schema.json`, `schemas/perk.schema.json`, `schemas/set.schema.json`, `schemas/stew.schema.json`, `schemas/vendor.schema.json`, `src/engine/abilities.js`, `src/engine/barter.js`, `src/engine/buffs.js`, `src/engine/character.js`, `src/engine/equipment.js`, `src/engine/gear.js`, `src/engine/knowledge.js`, `src/engine/perks.js`, `src/engine/stew.js`.
 
-**Tests:** `test/abilities.test.js`, `test/demo.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/game.test.js`, `test/main-quest.test.js`, `test/minigames.test.js`, `test/perks.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`, `test/town.test.js`.
+**Tests:** `test/abilities.test.js`, `test/demo.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/game.test.js`, `test/inn.test.js`, `test/main-quest.test.js`, `test/minigames.test.js`, `test/perks.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`, `test/town.test.js`.
 
 **Requirements** (`docs/spec.md`): R1.5, R3.6, R4.4, R4.5, R4.6, R5.2, R5.3, R6.1, R6.3, R8.1, R8.2, R8.4, R8.5, R8.10, R10.2, R11.2, R11.8, R12, R12.7, R13.4, R17.5, R17.6, R18, R18.2, R18.3, R18.4, R18.5, R18.7, R18.8, R19.4, R19.5, R21, R21.1.
 
@@ -899,6 +899,7 @@ How people look and what they are called: the parts and colours of a face, portr
 - `docs/sources.md`: People's names (D187)
 - `docs/sources.md`: Faces (D187, D188)
 - `docs/sources.md`: Days of travel to the lake (D240, 2026-12-11)
+- `docs/sources.md`: The stew's cooking times (8.32, D255)
 - `docs/ui.md`: WoW's patterns, copied so far (D29)
 - `docs/events.md`: Requirements: `needs:` (D195, D197, D200)
 - `docs/events.md`: Timers: `timer:` (D198, D200, D208)
@@ -908,6 +909,7 @@ How people look and what they are called: the parts and colours of a face, portr
 - `src/engine/inn.js`: A day here starts at sunrise, not midnight (D241). The hours before dawn belong to the day before, so
 - `src/engine/inn.js`: Draw only from the `inn` stream here, and only when a day is rolled (D4, D53): the save holds its
 - `src/engine/inn.js`: A guest's group comes from the pool (`Face.group`, `Visit.group`), not from their seed (D254): a face that
+- `src/engine/inn.js`: The caravan's dwarves are kept in `folk.crew` and never go into `away` (D254): `forget` keeps their memories
 - `src/engine/looks.js`: Each part is rolled on its own label of the person's seed (`face.<part>`, D187), never one stream for the whole face.
 - `src/engine/looks.js`: An option's id is what a save and a content recipe store: rename one and every look that named it falls back to a roll.
 - `src/engine/people.js`: The seed never comes from the name (D187).
@@ -937,6 +939,7 @@ How people look and what they are called: the parts and colours of a face, portr
 - D248 Who is in the inn, in the game: rolled at sunrise, kept in the save, listed from the inn's slate _(refined by D253 and D254)_
 - D253 The inn's big table is a spot of its own, and the list of who is in lives there
 - D254 The people pool: guests come and go like the fish
+- D255 The stew's shared pot
 
 ## The page: layout, UI and text
 
@@ -1125,6 +1128,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D251 The old cat's trust arc in town, as content
 - D252 The old cat's petting, ported: `play: cat-petting`
 - D253 The inn's big table is a spot of its own, and the list of who is in lives there
+- D254 The people pool: guests come and go like the fish
 - D255 The stew's shared pot
 
 ## Tools, checks and publishing

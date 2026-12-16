@@ -58,29 +58,37 @@ placeholder; the cooking times and their sources are in `docs/sources.md`, the m
 - **The wording** of the innkeeper waving you off, the line when your fish cooks into the stew, and the stew window's
   lines are placeholders (`?ph`).
 
-## The people pool: Claude's numbers and calls (8.33, D254, reworked after your review)
+## The people pool: Claude's numbers and calls (8.33, 8.36, D254)
 
 Every number is a `@knob` in `src/engine/inn.js`, with its reason beside it; the art sheet's "The inn, day by day" shows
-who is about, and "Next season" jumps ahead. Measured: about 8 guests from outside a day (7 in spring, 9 in autumn),
-about 3 in at once in the evening, with the Onion Grandma and the other regulars on top.
+who is about, and "Next season" jumps ahead. Measured over the year: about 9 guests from outside a day (winter 6, summer
+8, spring 9.5, autumn 11.5), about 16 on the days the caravan lodges, with the Onion Grandma and the other regulars on
+top.
 
-- **How long travellers lodge** (rolled as they arrive, in the inn every day of it): the Kingdom 1–3 nights, the City
-  2–5, settlers 2–6, the Wildlands 2–6, dwarves 1–3. Right?
-- **How many arrive:** 0 to 3 travellers at each sunrise, 1.5 on average, the same in every season; the season
-  changes who they are, not how many. Should the caravan's time or the tax rounds bring more travellers in all?
-- **The caravan is small at the inn:** dwarves are half the travellers in its time and lodge one to three nights, so
-  one or two lodge at once then (about one every few weeks out of it). Is that the caravan, or should it come as a
-  group of dwarves arriving together on one day?
+- **The evening is fuller now:** with lodgers in every evening and night, about 6 guests from outside are in at once
+  in the evening (it was 3), and up to 20 or more while the autumn caravan lodges. Your first answer said 2–4 at once;
+  is 6 fine now that lodgers stay in, or should fewer travellers arrive?
+- **Busy times:** the tax rounds add none or one Kingdom traveller a sunrise in spring and autumn, half a day on
+  average; winter has 0 to 2 travellers a sunrise instead of 0 to 3. Autumn, with the bigger caravan, is the busiest
+  season at about 11.5 a day. Enough of a difference, or too much in autumn?
+- **The caravan at the inn:** the master, his child and 2–5 dwarves in spring, 4–9 in autumn (the notes' d4+3 and d12+8
+  are the whole caravan; I let the rest sleep by the carts). It comes on days 1–4 of spring and 14–17 of autumn, and
+  back eight days after it leaves (four days to the City, four back, no market days), so the autumn caravan is home
+  by day 28. Three in four of the other places are dwarves who have travelled with it before.
+- **The master and his child are guests with numbers**, not named people with files: the same two faces every
+  caravan, shown as "Caravan Master" and "Caravan Master's Child" (placeholder words). Should they become named
+  people (content/people/) with faces and files of their own?
+- **A lodger's day:** back in on a d6 from morning to sunset (most in the afternoon or at sunset), in through supper
+  and the night, out at dawn. As each day is a visit, the stew (D255) has a lodger bring an item every day they lodge,
+  not only the day they come. Right, or only on their first day?
 - **The locals' newcomers:** about 25 locals, kept up by a newcomer for each who moves away, three villagers to one
   townsperson (three times as many villagers in autumn). The first sixty faces give a game its first locals, so one
   game may start with 30 and stay above 25 for years.
 - **The first sixty's travellers count as gone home** at the start, so they may come back from the first sunrise, as
   anyone gone home: the familiar faces of the old list return over the first seasons.
 - **A new game tends the people once at its start,** so 0 to 3 travellers may be lodging on the first day.
-- **Coming back:** half the dwarves who arrive are faces met before (when one is at home), a third of the other
-  travellers. The last 60 gone home (about a season's) are remembered; older ones never return.
-- **Lodgers come and go like anyone:** a traveller is in the inn for a d4 parts of the day from a d12 part, like any
-  guest, not every evening and night they sleep there. Should lodgers be in for the evening at least?
+- **Coming back:** half the dwarves travelling alone who arrive are faces met before (when one is at home), a third
+  of the other travellers. The last 60 gone home (about a season's) are remembered; older ones never return.
 
 ## The Mage Tower and its pool: Claude's guesses (docs/ideas.md, 2026-12-16)
 

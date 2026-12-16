@@ -206,7 +206,7 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
   (salted herring, lamb, goat, fowl count like the player's fish for the bowl's length and Hearty), but protein
   guests are rare; the player may eat once they've put a fish in since the last sunrise (give to take); prunes in
   ring 1's winter; the innkeeper's wife adds something from her larder now and then. Since 8.33 (D254) the inn
-  sees about 6–10 guests from outside a day (about 8 on average, against the d4's 2.5): each eating a bowl must be
+  sees about 6–10 guests from outside a day (about 9 on average since 8.36, against the d4's 2.5): each eating a bowl must be
   tuned to that.
   - **Built** (2026-12-16, D255): `src/engine/stew.js`, `state.stew` (save version 43, a new stream, `stew`); the
     ingredients and each home's lists in `content/rules/pantry.json`, the rules in `content/rules/stew.json`, all
@@ -230,12 +230,18 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
   most** besides the innkeeper, the rest in the list only; **a tap shows their name and job and a chatter line**
   by group and mood (their own events come later).
 
-- [ ] **8.36** The people pool's follow-ups (the owner's answers on D254's REVIEW items, 2026-12-16): the lodging
+- [x] **8.36** The people pool's follow-ups (the owner's answers on D254's REVIEW items, 2026-12-16): the lodging
   lengths stay; **busy times bring a few more travellers** (the caravan's days and the tax rounds add arrivals on
   top, winter a little quieter, still about 6–10 a day on average); **the caravan arrives as a group** on a rolled
   day in its window: the caravan master, his child and a few rolled dwarves (`docs/ideas.md`, "The dwarven
   caravan"), lodging 2 nights on the way out and 1 on the way back (its mood, orders and accidents stay for the
   caravan sim); **lodgers are in every evening and night**, out and about in the day perhaps.
+  - **Built** (2026-12-16, D254 updated): `TRAVELLERS_A_DAY` by season and `TAX_ROUNDS`; the caravan in
+    `tendCaravan` (`folk.caravan`, `folk.crew`, `CARAVAN`, `CARAVAN_SIZE`, `CARAVAN_NIGHTS`, `CARAVAN_TRIP`,
+    `CARAVAN_FAMILIAR`), the master and his child with placeholder roles; lodgers back in before the evening
+    (`LODGERS_BACK`) and in through the night. Still save version 42 (the new fields come with the caravan's first
+    season). Measured in history.md: about 9 guests a day over the year, 6 in winter to 11.5 in autumn, about 16 while
+    the caravan lodges; about 6 in at once in the evening (on REVIEW.md).
 
 - [ ] **8.37** The stew's second part: the guests' mood, the inn jobs, the pot's picture (`docs/ideas.md`, "The
   stew as the world sim's end result", with "The inn jobs, settled"; the owner's answers of 2026-12-16). Builds on
@@ -510,8 +516,8 @@ the owner or a place in a phase.
   dev bench and the art sheet can't show or jump the pot. A named regular brings from their home's list like a guest
   (the Drunk the town's), which nothing has decided.
 - **The people pool (8.33, D254):** the art sheet's "The inn, day by day" (the line of who is about, "Next season") and
-  the Who list with people who have come and gone are seen in no browser, only in node. A traveller lodging comes in
-  and leaves like any guest (a d12 and a d4 parts), not for the evening and the night they sleep there. A new face's age is rolled as at a game's
+  the Who list with people who have come and gone are seen in no browser, only in node. The caravan's two stays and
+  its master's and child's roles in the Who list are seen in no browser either. A new face's age is rolled as at a game's
   start (`born` from `rollNpc`), so one who arrives in year three reads two years older than they should. The art
   sheet replays every day from the first to the one shown, so many seasons ahead it is slow to step.
 - **The old cat's petting on a phone (8.9, D252):** the drag, the pointer capture and the Leave button are seen
