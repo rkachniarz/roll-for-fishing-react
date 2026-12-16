@@ -39,6 +39,7 @@ import { pickLine } from './chatter.js';
 import { meetsAll } from './events.js';
 import { dayParts, inTheInn, memoryKey, visitor } from './inn.js';
 import { jobName } from './people.js';
+import { gradeOf } from './harvest.js';
 import { t } from '../strings.js';
 
 /** @typedef {import('./state.js').GameState} GameState */
@@ -343,8 +344,8 @@ export const crowdChatter = (group) => `guest-${group}`;
 export function guestTap(state, key, rand) {
   const who = guestName(state, key);
   if (!who) return null;
-  const { name, job, group, mood } = who;
-  return { name, job, who: t('crowd.who', { name, job }), line: pickLine(state, crowdChatter(group), rand, null, mood) };
+  const { name, job, group, mood, harvest } = who;
+  return { name, job, who: t('crowd.who', { name, job }), line: pickLine(state, crowdChatter(group), rand, null, mood, harvest) };
 }
 
 /**
@@ -352,14 +353,16 @@ export function guestTap(state, key, rand) {
  * null if they aren't in. Draws nothing, so the pointer passing over them changes nothing.
  * @param {GameState} state
  * @param {string} key  `memoryKey`.
- * @returns {{ name: string, job: string, group: Group, mood: string } | null}
+ * @returns {{ name: string, job: string, group: Group, mood: string, harvest?: import('./chatter.js').HomeHarvest } | null}
+ *   `harvest`: a farm guest's ring and its harvest, for their lines about it (8.35, D259).
  */
 export function guestName(state, key) {
   const visit = whoIsIn(state).find((v) => memoryKey(v) === key);
   if (!visit) return null;
   const npc = visitor(state.seed, visit, state.inn?.memories);
   const name = t('person.fullName', { name: t(npc.name), surname: npc.surname ? t(npc.surname) : '' }).trim();
-  return { name, job: jobOf(npc), group: npc.group, mood: npc.mood };
+  const harvest = npc.home === 'farms' && npc.ring ? { harvest: { ring: npc.ring, grade: gradeOf(state, npc.ring) } } : {};
+  return { name, job: jobOf(npc), group: npc.group, mood: npc.mood, ...harvest };
 }
 
 /**

@@ -15,6 +15,7 @@ import { paintFace } from '../scene/faces.js';
 import { bagSlot, bagTab, effectsText, hoursText, link, pickSlot, rarityColour, slot, tasteLines, weightText } from './links.js';
 import { bowlOf, canTrade, costStatus, offersFor } from '../engine/barter.js';
 import { canEat, potPicture } from '../engine/stew.js';
+import { potWords } from '../engine/harvest.js';
 import { PEOPLES_JOBS, jobsHere } from '../engine/inn-jobs.js';
 import { deriveSeed } from '../rng.js';
 import { drawPot, potCssSize } from './pot-picture.js';
@@ -424,7 +425,7 @@ export function shopPane(state, id, on) {
 }
 
 /**
- * The perpetual stew (R18.7, R19.4, D255): the bucket, to give a fish to the shared pot; what is potent in the pot now,
+ * The perpetual stew (R18.7, R19.4, D255): the innkeeper's words about the pot by the farms' harvest (D259); the bucket, to give a fish to the shared pot; what is potent in the pot now,
  * as its picture (8.37, D258) over a plain list (nothing in prep or building up, nothing tapering); what a bowl would
  * give now; whether the player has given today; and the button to eat, which the innkeeper refuses with a line without
  * a fish given since sunrise.
@@ -437,6 +438,9 @@ function stewPane(state, on) {
   const eat = el('button', { type: 'button', className: 'trade-button', id: 'eatStew', textContent: t('stew.eat') });
   eat.addEventListener('click', on.eat);
   return [
+    // The innkeeper's words about the pot, by the farms' harvest (8.35, D259): no numbers. A div, so the paragraphs
+    // below keep their places.
+    el('div', { className: 'pot-words', id: 'potWords' }, potWords(state).map((line) => el('p', { textContent: t(line) }))),
     el('p', { className: 'muted', textContent: t('stew.bucket') }),
     el('div', { className: 'grid' }, state.bucket.map((b, i) => clickSlot(slot({ kind: 'fish', fish: b.fish }, b.count), () => on.stew(i)))),
     el('p', { className: 'muted', textContent: t('stew.pot') }),

@@ -14,7 +14,8 @@
 // (D7): `now` comes in. src/ui/chatter.js draws the lines.
 //
 // The inn's crowd (8.34, D256): a guest speaks only when tapped (`tapOnly`, `sayNow`), a line from their group's
-// file for their mood (a line's `moods`), with their name and job over it (`tag`).
+// file for their mood (a line's `moods`), with their name and job over it (`tag`); a farm guest's lines about the
+// harvest only for their own ring's grade (a line's `harvests` and `rings`, 8.35, D259).
 //
 // Calls (8.25, D201): a line marked `"call": true` is a person calling the
 // player over. While a speaker has a call whose needs are met and it isn't
@@ -111,10 +112,19 @@ function linesOf(id) {
 }
 
 /**
- * Whether a line can be said now: its needs met, and for a guest at the inn, in a mood it is for (8.34).
- * @param {GameState} state @param {any} line @param {string} [mood]
+ * @typedef {{ ring: number, grade: import('./harvest.js').Grade }} HomeHarvest  A farm guest's own ring and its
+ *   harvest (8.35, D259), for the lines with `harvests` and `rings`.
  */
-const metNow = (state, line, mood) => (!line.moods || (mood !== undefined && line.moods.includes(mood))) && (!line.needs?.length || meetsAll(state, line.needs));
+
+/**
+ * Whether a line can be said now: its needs met, and for a guest at the inn, in a mood it is for (8.34) and, for a
+ * line about the harvest, from a ring whose harvest it is for (8.35, D259).
+ * @param {GameState} state @param {any} line @param {string} [mood] @param {HomeHarvest} [harvest]
+ */
+const metNow = (state, line, mood, harvest) =>
+  (!line.moods || (mood !== undefined && line.moods.includes(mood))) &&
+  (!line.harvests || (harvest !== undefined && line.harvests.includes(harvest.grade) && (!line.rings || line.rings.includes(harvest.ring)))) &&
+  (!line.needs?.length || meetsAll(state, line.needs));
 
 /**
  * The string keys of a speaker's lines that can be said now, calls and the rest.
@@ -208,29 +218,31 @@ export function quietCalls(state, id) {
 
 /**
  * The lines a speaker would pick from now: its active calls while they aren't
- * quieted, else the rest (life goes on, 8.25); a guest's, those for their mood (8.34).
+ * quieted, else the rest (life goes on, 8.25); a guest's, those for their mood (8.34) and their ring's harvest (8.35).
  * @param {GameState} state
  * @param {string} id
  * @param {string} [mood]
+ * @param {HomeHarvest} [harvest]
  * @returns {string[]}
  */
-export function choicesNow(state, id, mood) {
+export function choicesNow(state, id, mood, harvest) {
   const calls = callsNow(state, id);
   if (calls.length && !quieted(state, id)) return calls;
-  return linesOf(id).filter((l) => !l.call && metNow(state, l, mood)).map((l) => l.text);
+  return linesOf(id).filter((l) => !l.call && metNow(state, l, mood, harvest)).map((l) => l.text);
 }
 
 /**
  * A line to say now, a call first (8.25), not the one said last if there is
- * another; null for none. A guest's, for their mood (8.34).
+ * another; null for none. A guest's, for their mood (8.34) and their ring's harvest (8.35).
  * @param {GameState} state
  * @param {string} id
  * @param {() => number} rand  The `scenery` stream (D4).
  * @param {string | null} [last]
  * @param {string} [mood]
+ * @param {HomeHarvest} [harvest]
  */
-export function pickLine(state, id, rand, last = null, mood) {
-  const lines = choicesNow(state, id, mood);
+export function pickLine(state, id, rand, last = null, mood, harvest) {
+  const lines = choicesNow(state, id, mood, harvest);
   const fresh = lines.length > 1 && last ? lines.filter((l) => l !== last) : lines;
   if (!fresh.length) return null;
   return fresh[Math.floor(rand() * fresh.length)];

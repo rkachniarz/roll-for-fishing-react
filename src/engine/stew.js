@@ -24,6 +24,10 @@
 // hot fire brings things to potency sooner (`Stew.hot`, `PotItem.quick`), and the swineherd's pork comes when
 // due (`Stew.pork`). What the pot looks like is worked out from the list as well (`potPicture`).
 //
+// The harvest (8.35, D259, harvest.js): a farm guest brings by their ring's grade, until the next harvest: after a bad
+// one often nothing but the Onion Grandma's onion, after an exceptional one sometimes more and the rarer things more
+// often (`delivery`'s `grade`).
+//
 // Trap: Draw only from the `stew` stream here, and only in `stepStew` (D4, D53): a new stream came with save version
 //   43, so an older save derives it in its migration.
 // Trap: A bowl reads the pot at a moment (`bowlOf(pot, now)`): what is potent changes with the clock, not only with
@@ -36,6 +40,7 @@ import { RARITIES, fishWeight } from './fish.js';
 import { clock } from './time.js';
 import { changeMemory, dayParts, isLocal, memoryKey, standingWithPlayer, visitor } from './inn.js';
 import { listedVisits, reallyIn } from './crowd.js';
+import { bringing, homeGrade } from './harvest.js';
 
 /** @typedef {import('./fish.js').FishInstance} FishInstance */
 /** @typedef {import('./values.js').Effect} Effect */
@@ -340,10 +345,13 @@ export function listFor(key, season) {
 /** An ingredient's weight in a list: its own, else its kind's (protein rare). @param {string} id */
 export const weightOf = (id) => ingredient(id).weight ?? content.rules.stew.kinds[ingredient(id).kind].weight;
 
-/** One of a list by weight. @param {string[]} list @param {Dice} dice */
-function pick(list, dice) {
-  let n = dice.getRandomNumber(1, list.reduce((sum, id) => sum + weightOf(id), 0));
-  for (const id of list) if ((n -= weightOf(id)) <= 0) return id;
+/**
+ * One of a list by weight, each weight raised by `rarer` (an exceptional harvest, D259: the rarer things more often).
+ * @param {string[]} list @param {Dice} dice @param {number} [rarer]
+ */
+function pick(list, dice, rarer = 0) {
+  let n = dice.getRandomNumber(1, list.reduce((sum, id) => sum + weightOf(id) + rarer, 0));
+  for (const id of list) if ((n -= weightOf(id) + rarer) <= 0) return id;
   return list[list.length - 1];
 }
 
@@ -353,20 +361,28 @@ function pick(list, dice) {
  * nudge it (`traits`, rules/stew.json): a generous guest brings `more`; a greedy or thrifty one, a `nothing` chance in
  * a hundred of bringing nothing, and gets the Onion Grandma's onion; a wasteful one, an `other` chance of bringing from
  * another home's list. A guest whose list is empty brings the onion too. The Onion Grandma brings her own onion.
- * Draws, in order: the `nothing` roll if a trait has one, the `other` roll if a trait has one (and which list), how
- * many, then each item.
+ * The harvest (8.35, D259) nudges a farm guest by their ring's grade (`bringing`, harvest.js): after a bad one, a
+ * `nothing` chance of bringing nothing and the onion; after an exceptional one, a `more` chance of one item more, and
+ * the rarer things on the list more often (`rarer`).
+ * Draws, in order: the `nothing` roll if a trait has one, the harvest's `nothing` roll if bad, the `other` roll if a
+ * trait has one (and which list), how many, the harvest's `more` roll if exceptional, then each item. A good harvest
+ * draws nothing more, so the draws are as before it was built.
  * @param {{ id?: string, home: string, ring?: number, traits: string[] }} npc
  * @param {string} season
  * @param {Dice} dice  The `stew` stream.
+ * @param {import('./harvest.js').Grade} [grade]  Their ring's harvest (`homeGrade`); good if left out.
  * @returns {{ items: string[], onion: boolean }}
  */
-export function delivery(npc, season, dice) {
+export function delivery(npc, season, dice, grade = 'good') {
   const { traits } = content.rules.stew;
   const { nothing: onion } = content.rules.pantry;
   if (npc.id === 'onion-grandma') return { items: [onion], onion: false };
   const nudges = npc.traits.map((t) => traits[t]).filter(Boolean);
   const nothing = Math.max(0, ...nudges.map((n) => n.nothing ?? 0));
   if (nothing && dice.roll100() <= nothing) return { items: [onion], onion: true };
+  // A bad harvest: often nothing to spare, and the Onion Grandma's onion (an oniony pot; the owner, 2026-12-16).
+  const year = bringing(grade);
+  if (year.nothing && dice.roll100() <= year.nothing) return { items: [onion], onion: true };
   let key = listKey(npc.home, npc.ring);
   const other = Math.max(0, ...nudges.map((n) => n.other ?? 0));
   if (other && dice.roll100() <= other) {
@@ -376,8 +392,10 @@ export function delivery(npc, season, dice) {
   const list = listFor(key, season);
   if (!list.length) return { items: [onion], onion: true };
   const [fewest, most] = content.rules.stew.items;
-  const count = dice.getRandomNumber(fewest, most) + nudges.reduce((sum, n) => sum + (n.more ?? 0), 0);
-  return { items: Array.from({ length: count }, () => pick(list, dice)), onion: false };
+  let count = dice.getRandomNumber(fewest, most) + nudges.reduce((sum, n) => sum + (n.more ?? 0), 0);
+  // An exceptional harvest: sometimes one more, and the rarer things on the list more often (D259).
+  if (year.more && dice.roll100() <= year.more) count++;
+  return { items: Array.from({ length: count }, () => pick(list, dice, year.rarer)), onion: false };
 }
 
 /**
@@ -401,7 +419,7 @@ export function eatsAt(visit) {
  * (`eatsAt`) eats a bowl; on a slow day (fewer than `wife.below` kinds of food in the pot) the innkeeper's wife may add
  * from her larder; a player's fish that turns potent in the
  * step is told (`stew-ready`); what is gone is taken out. Changes `state` in place.
- * @param {{ seed: number, time: number, stew?: Stew, inn?: import('./inn.js').Inn, flags?: Record<string, unknown>, bags?: unknown[] }} state
+ * @param {{ seed: number, time: number, stew?: Stew, inn?: import('./inn.js').Inn, flags?: Record<string, unknown>, bags?: unknown[], harvest?: import('./harvest.js').Harvest }} state
  * @param {number} before
  * @param {(InnDay | undefined)[]} days  The days whose visits may fall in the step: the one before the step and the
  *   one after (the same at any step but a sunrise's).
@@ -439,7 +457,8 @@ export function stepStew(state, before, days, dice) {
     }
     const npc = visitor(state.seed, visit, state.inn?.memories);
     const by = visit.id ?? `guest/${visit.guest}`;
-    const given = delivery({ ...npc, id: visit.id }, season, dice);
+    // Their ring's harvest, if they live on the farms (8.35, D259).
+    const given = delivery({ ...npc, id: visit.id }, season, dice, homeGrade(state, npc));
     if (given.onion && !grandmaIn(at)) continue;
     for (const id of given.items) pot = [...pot, brought(id, by, at, stew)];
   }

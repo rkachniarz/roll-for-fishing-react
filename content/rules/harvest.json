@@ -1,0 +1,66 @@
+{
+  "$schema": "../../schemas/harvest.schema.json",
+  "id": "harvest",
+  "placeholder": true,
+  "day": 22,
+  "late": 15,
+  "first": "good",
+  "die": { "bad": 4, "exceptional": 11 },
+  "rings": [
+    {
+      "id": "ring-1",
+      "ring": 1,
+      "says": {
+        "bad": "\"The gardens by the lake gave next to nothing this year. You'll taste more onion than carrot in that pot.\"",
+        "exceptional": "\"The gardens by the lake outdid themselves this year. Carrots, cabbage, beets, more than I can use.\""
+      },
+      "terms": [
+        { "id": "drought", "period": "summer", "measure": "rain", "atMost": 0.65, "points": -2 },
+        { "id": "rain", "period": "summer", "measure": "rain", "atLeast": 0.95, "points": 1 },
+        { "id": "cold-spring", "period": "spring", "measure": "warmth", "atMost": 5.95, "points": -1 }
+      ]
+    },
+    {
+      "id": "ring-2",
+      "ring": 2,
+      "says": {
+        "bad": "\"A poor year for potatoes out past the gardens. Hardly a sack has come in.\"",
+        "exceptional": "\"A grand year for potatoes, and the geese are fat with it. Look at that pot.\""
+      },
+      "terms": [
+        { "id": "blight", "period": "summer", "measure": "rain", "atLeast": 1.05, "points": -2 },
+        { "id": "drought", "period": "summer", "measure": "rain", "atMost": 0.65, "points": -1 }
+      ]
+    },
+    {
+      "id": "ring-3",
+      "ring": 3,
+      "says": {
+        "bad": "\"Thin grass on the pastures this year. The shepherds are keeping what they have.\"",
+        "exceptional": "\"Green grass to the knee out on the pastures this year. The shepherds are generous for once.\""
+      },
+      "terms": [
+        { "id": "wet-spring", "period": "spring", "measure": "rain", "atLeast": 1.35, "points": 1 },
+        { "id": "rain", "period": "summer", "measure": "rain", "atLeast": 0.95, "points": 1 },
+        { "id": "drought", "period": "summer", "measure": "rain", "atMost": 0.65, "points": -2 }
+      ]
+    },
+    {
+      "id": "ring-4",
+      "ring": 4,
+      "says": {
+        "bad": "\"The rye came in poor on the far farms. Little barley for the pot this winter.\"",
+        "exceptional": "\"The rye and oats came in dry and heavy this year. Barley for every bowl.\""
+      },
+      "terms": [
+        { "id": "wet-harvest", "period": "late", "measure": "rain", "atLeast": 1.05, "points": -2 },
+        { "id": "dry-harvest", "period": "late", "measure": "sun", "atLeast": 3.85, "points": 1 },
+        { "id": "drought", "period": "summer", "measure": "rain", "atMost": 0.65, "points": -1 }
+      ]
+    }
+  ],
+  "bring": { "bad": { "nothing": 50 }, "exceptional": { "more": 30, "rarer": 3 } },
+  "said": 2,
+  "says": "\"An ordinary year on the farms. The pot gets what it always gets.\"",
+  "before": "\"The farms will bring in the harvest late in the summer. We'll see what the pot gets then.\""
+}

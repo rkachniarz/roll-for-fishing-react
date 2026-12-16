@@ -9,6 +9,8 @@
     { "id": "larder-rat", "text": "There's a rat in my larder, under the stairs. Big as a boot.", "needs": ["no-flag cat-at-inn"], "placeholder": true },
     { "id": "rat-cheese", "text": "That rat's been at the cheese again.", "needs": ["no-flag cat-at-inn"], "placeholder": true },
     { "id": "not-the-stew", "text": "The hearth, yes. The stew, no.", "needs": ["flag cat-at-inn"], "placeholder": true },
-    { "id": "cat-hand", "text": "If I ever tried that, the old bastard would leave my hand in pieces.", "needs": ["flag cat-at-inn", "timer cat-petted"] }
+    { "id": "cat-hand", "text": "If I ever tried that, the old bastard would leave my hand in pieces.", "needs": ["flag cat-at-inn", "timer cat-petted"] },
+    { "id": "lean-harvest", "text": "Lean year on the farms. The pot shows it.", "needs": ["harvest any bad"], "placeholder": true },
+    { "id": "fat-harvest", "text": "The farms did well this year. Taste that.", "needs": ["harvest any exceptional"], "placeholder": true }
   ]
 }

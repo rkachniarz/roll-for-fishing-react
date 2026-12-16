@@ -15,10 +15,10 @@ a plain generic sentence, a stand-in rule. A town of placeholder squares is bett
 listed under the creative task that will replace it, so nothing is forgotten; a placeholder that fits no task gets a
 new one.
 
-**Next (2026-12-16):** 8.37 is in (D258). The next tasks, in order: 8.35, 8.38, 8.39, 8.40, all refined with
+**Next (2026-12-16):** 8.35 is in (D259). The next tasks, in order: 8.38, 8.39, 8.40, all refined with
 the owner. Still to refine: Tier 1's caravan as a sim of its own, and Tier 2/3 (the event words for the threads,
 Q-40, 8.15, 8.3, the Mage Tower, the fish lover, the lost fishers). The owner hasn't looked at the new inn and stew
-(8.32 to 8.37) in a browser yet.
+(8.32 to 8.37) or the harvest (8.35) in a browser yet.
 
 **Where things stand:** Phases 1 to 7, 10, 12 and 13 are done, with the testers' fixes (T.1–T.4). Phase 14, minigames
 from events, is done: fish-swim, the helped fish coming back, the water devil with fish-bombs, the fish race, and
@@ -32,7 +32,8 @@ supper and walk up the dwarves' path are in, waiting on the upper river to come 
 wider world has begun: what a person holds, who is in the inn as a dice mock on the art sheet, and guests who
 remember (D240–D244), and the inn list in the game, rolled at sunrise and opened at the inn's big table (D248, D253), its guests from a
 pool of people about who come and go by the season (8.33, D254), and each of them eats from and adds to the stew's
-shared pot, where the player gives a fish to take a bowl (8.32, D255). The room follows the list: the regulars stand
+shared pot, where the player gives a fish to take a bowl (8.32, D255); the farms' harvest, graded late each summer from the
+year's weather, changes what their guests bring until the next (8.35, D259). The room follows the list: the regulars stand
 only while it has them in, and the guests, each with a job, sit as placeholder figures, mostly at the big table, a
 tap for their name, job and a line (8.34, D256). The old cat's whole trust arc is in town, from the first meeting to its
 naming and its place by the inn's fire, with the petting minigame ported (8.9, D249–D252). The rest of the stew as the world sim's end result (the inn jobs, the pot's picture, the guests' mood) is
@@ -301,7 +302,7 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
     (save version 45); the pot's picture over the stew window's list (`src/ui/pot-picture.js`) and on the art sheet
     ("The stew's pot"); its art under CR-25.
 
-- [ ] **8.35** The harvest feeds the pot, the "one chain end to end" (`docs/ideas.md`, "The harvest, answered" and
+- [x] **8.35** The harvest feeds the pot, the "one chain end to end" (`docs/ideas.md`, "The harvest, answered" and
   "Claude's guesses for building it" 4; the owner's answers of 2026-12-16). **Each farm ring's harvest is graded
   once a year, late in summer:** bad, good or exceptional, from that year's spring and summer weather, holding until
   the next year's. The game keeps no weather history yet, so a running tally of the year's spring and summer (rain,
@@ -313,12 +314,21 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
   rarer things on the list more often; it lasts until the next harvest, so a bad year shows all winter. **The
   player hears of it from the innkeeper's line about the pot and the villagers' chatter** by their ring's grade; no
   numbers shown. Builds on 8.32.
+  - **Built** (D259; measured in history.md): the year's weather tallied in `state.harvest` (`src/engine/harvest.js`,
+    save version 46, a new stream, `harvest`) by `spring`, `summer` and `late`; on summer's 22nd each ring rolls 2d6
+    plus its rule's points (`content/rules/harvest.json`, sources in `docs/sources.md`), 4 or less bad, 11 or more
+    exceptional: each ring bad about 1 year in 5, exceptional about 1 in 14; a farm guest brings by their ring's grade
+    (`delivery`, `homeGrade`): bad, half nothing but the onion; exceptional, sometimes one more and the rarer things
+    more often; the innkeeper's words open the stew window (`potWords`), his chatter and anyone's read a new need word,
+    `needs: harvest <ring | any> <grade>`, the villagers' a chatter line's `harvests` and `rings`. Every grading is a
+    game event (`harvest`), logging nothing, for 8.38 to read with `gradeOf`. All words placeholders.
 
 - [ ] **8.38** The City's mood, the first simple form of news (`docs/ideas.md`, "News from the City" under "City and
   kingdom humans"; the owner's answers of 2026-12-16). **Calm, Tense, Celebrating or Grieving, rolled once a game
   week** on tabletop ranges: most rolls keep the mood, some shift it, so a mood lasts a few weeks; each comes with a
   reason rolled from that mood's list (a royal wedding, war rumours with Ferrstad, a plague…; placeholders).
-  **Pushed by:** a blood moon (Tense), a bad harvest (Tense) and a good one (Calm) once 8.35 grades them, the green
+  **Pushed by:** a blood moon (Tense), a bad harvest (Tense) and a good one (Calm) as 8.35 grades them (D259: the
+  `harvest` game event at each grading, `gradeOf(state, ring)`, `state.harvest.graded`), the green
   sun (Celebrating). **The inn hears it late, with travellers:** each carries the mood as it was when they left
   home (`content/rules/homes.json`'s days: the City 4), so a soldier from the forts may not know at all. **It
   changes:** travellers' and the innkeeper's chatter by mood and reason; who travels (Tense: fewer City folk, more
@@ -596,6 +606,11 @@ Not scheduled, and with less behind them than the above.
   look into later; nothing decided.
 - **Catching the same fish again and again**: a hidden event or achievement for catching one released fish several
   times (D60).
+- **Every string in one sheet, for bulk edits and translation** (the owner, 2026-12-16; builds on D46): a tool that
+  exports the whole string table (the content text collected by `npm run content` and `UI_STRINGS` in
+  `src/strings.js`) to one CSV, with key, English and a column per language, maybe a placeholder flag, and reads the
+  edits back into the right `content/` file or `strings.js`. With it, a test that fails on player-facing text that
+  skips `t()`; today two lines do, the load-failure message in `index.html` and the page's `<title>`.
 
 ## Known gaps
 

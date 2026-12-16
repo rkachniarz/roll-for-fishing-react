@@ -17545,6 +17545,77 @@ export const content = {
             "content"
           ],
           "needs": []
+        },
+        {
+          "id": "lean-year",
+          "text": "chatter.guest-villagers.lines.lean-year.text",
+          "harvests": [
+            "bad"
+          ],
+          "needs": []
+        },
+        {
+          "id": "lean-garden",
+          "text": "chatter.guest-villagers.lines.lean-garden.text",
+          "harvests": [
+            "bad"
+          ],
+          "rings": [
+            1
+          ],
+          "needs": []
+        },
+        {
+          "id": "lean-potatoes",
+          "text": "chatter.guest-villagers.lines.lean-potatoes.text",
+          "harvests": [
+            "bad"
+          ],
+          "rings": [
+            2
+          ],
+          "needs": []
+        },
+        {
+          "id": "lean-pasture",
+          "text": "chatter.guest-villagers.lines.lean-pasture.text",
+          "harvests": [
+            "bad"
+          ],
+          "rings": [
+            3
+          ],
+          "needs": []
+        },
+        {
+          "id": "lean-rye",
+          "text": "chatter.guest-villagers.lines.lean-rye.text",
+          "harvests": [
+            "bad"
+          ],
+          "rings": [
+            4
+          ],
+          "needs": []
+        },
+        {
+          "id": "fat-year",
+          "text": "chatter.guest-villagers.lines.fat-year.text",
+          "harvests": [
+            "exceptional"
+          ],
+          "needs": []
+        },
+        {
+          "id": "fat-potatoes",
+          "text": "chatter.guest-villagers.lines.fat-potatoes.text",
+          "harvests": [
+            "exceptional"
+          ],
+          "rings": [
+            2
+          ],
+          "needs": []
         }
       ]
     },
@@ -17797,6 +17868,30 @@ export const content = {
               "name": "cat-petted"
             }
           ]
+        },
+        {
+          "id": "lean-harvest",
+          "text": "chatter.innkeeper.lines.lean-harvest.text",
+          "needs": [
+            {
+              "kind": "harvest",
+              "ring": null,
+              "grade": "bad"
+            }
+          ],
+          "placeholder": true
+        },
+        {
+          "id": "fat-harvest",
+          "text": "chatter.innkeeper.lines.fat-harvest.text",
+          "needs": [
+            {
+              "kind": "harvest",
+              "ring": null,
+              "grade": "exceptional"
+            }
+          ],
+          "placeholder": true
         }
       ]
     },
@@ -18378,6 +18473,148 @@ export const content = {
           }
         }
       ]
+    },
+    "harvest": {
+      "id": "harvest",
+      "placeholder": true,
+      "day": 22,
+      "late": 15,
+      "first": "good",
+      "die": {
+        "bad": 4,
+        "exceptional": 11
+      },
+      "rings": [
+        {
+          "id": "ring-1",
+          "ring": 1,
+          "says": {
+            "bad": "\"The gardens by the lake gave next to nothing this year. You'll taste more onion than carrot in that pot.\"",
+            "exceptional": "\"The gardens by the lake outdid themselves this year. Carrots, cabbage, beets, more than I can use.\""
+          },
+          "terms": [
+            {
+              "id": "drought",
+              "period": "summer",
+              "measure": "rain",
+              "atMost": 0.65,
+              "points": -2
+            },
+            {
+              "id": "rain",
+              "period": "summer",
+              "measure": "rain",
+              "atLeast": 0.95,
+              "points": 1
+            },
+            {
+              "id": "cold-spring",
+              "period": "spring",
+              "measure": "warmth",
+              "atMost": 5.95,
+              "points": -1
+            }
+          ]
+        },
+        {
+          "id": "ring-2",
+          "ring": 2,
+          "says": {
+            "bad": "\"A poor year for potatoes out past the gardens. Hardly a sack has come in.\"",
+            "exceptional": "\"A grand year for potatoes, and the geese are fat with it. Look at that pot.\""
+          },
+          "terms": [
+            {
+              "id": "blight",
+              "period": "summer",
+              "measure": "rain",
+              "atLeast": 1.05,
+              "points": -2
+            },
+            {
+              "id": "drought",
+              "period": "summer",
+              "measure": "rain",
+              "atMost": 0.65,
+              "points": -1
+            }
+          ]
+        },
+        {
+          "id": "ring-3",
+          "ring": 3,
+          "says": {
+            "bad": "\"Thin grass on the pastures this year. The shepherds are keeping what they have.\"",
+            "exceptional": "\"Green grass to the knee out on the pastures this year. The shepherds are generous for once.\""
+          },
+          "terms": [
+            {
+              "id": "wet-spring",
+              "period": "spring",
+              "measure": "rain",
+              "atLeast": 1.35,
+              "points": 1
+            },
+            {
+              "id": "rain",
+              "period": "summer",
+              "measure": "rain",
+              "atLeast": 0.95,
+              "points": 1
+            },
+            {
+              "id": "drought",
+              "period": "summer",
+              "measure": "rain",
+              "atMost": 0.65,
+              "points": -2
+            }
+          ]
+        },
+        {
+          "id": "ring-4",
+          "ring": 4,
+          "says": {
+            "bad": "\"The rye came in poor on the far farms. Little barley for the pot this winter.\"",
+            "exceptional": "\"The rye and oats came in dry and heavy this year. Barley for every bowl.\""
+          },
+          "terms": [
+            {
+              "id": "wet-harvest",
+              "period": "late",
+              "measure": "rain",
+              "atLeast": 1.05,
+              "points": -2
+            },
+            {
+              "id": "dry-harvest",
+              "period": "late",
+              "measure": "sun",
+              "atLeast": 3.85,
+              "points": 1
+            },
+            {
+              "id": "drought",
+              "period": "summer",
+              "measure": "rain",
+              "atMost": 0.65,
+              "points": -1
+            }
+          ]
+        }
+      ],
+      "bring": {
+        "bad": {
+          "nothing": 50
+        },
+        "exceptional": {
+          "more": 30,
+          "rarer": 3
+        }
+      },
+      "said": 2,
+      "says": "\"An ordinary year on the farms. The pot gets what it always gets.\"",
+      "before": "\"The farms will bring in the harvest late in the summer. We'll see what the pot gets then.\""
     },
     "homes": {
       "id": "homes",
@@ -30073,6 +30310,13 @@ export const strings = {
     "chatter.guest-villagers.lines.worry.text": "Fox got two of the hens last week.",
     "chatter.guest-villagers.lines.ale.text": "One more, then home. Maybe two.",
     "chatter.guest-villagers.lines.good-stew.text": "Now that's a stew. Thick as porridge.",
+    "chatter.guest-villagers.lines.lean-year.text": "Not much to bring this year. The weather saw to that.",
+    "chatter.guest-villagers.lines.lean-garden.text": "The garden gave next to nothing. An onion's all I could spare.",
+    "chatter.guest-villagers.lines.lean-potatoes.text": "Poor year for potatoes. Poor year for us.",
+    "chatter.guest-villagers.lines.lean-pasture.text": "Thin grass, thin sheep. We're keeping what we have.",
+    "chatter.guest-villagers.lines.lean-rye.text": "The rye came in poor. Bread'll be dear by spring.",
+    "chatter.guest-villagers.lines.fat-year.text": "A year to remember. I brought a little extra for the pot.",
+    "chatter.guest-villagers.lines.fat-potatoes.text": "Potatoes the size of your fist this year. Both fists.",
     "chatter.guest-wildlands.lines.steppe.text": "The steppe is wide. This room is small.",
     "chatter.guest-wildlands.lines.horses.text": "Your horses here are fat.",
     "chatter.guest-wildlands.lines.glad.text": "Good food. You share it well.",
@@ -30094,6 +30338,8 @@ export const strings = {
     "chatter.innkeeper.lines.rat-cheese.text": "That rat's been at the cheese again.",
     "chatter.innkeeper.lines.not-the-stew.text": "The hearth, yes. The stew, no.",
     "chatter.innkeeper.lines.cat-hand.text": "If I ever tried that, the old bastard would leave my hand in pieces.",
+    "chatter.innkeeper.lines.lean-harvest.text": "Lean year on the farms. The pot shows it.",
+    "chatter.innkeeper.lines.fat-harvest.text": "The farms did well this year. Taste that.",
     "chatter.old-cat.lines.meow.text": "Mrrow?",
     "chatter.old-cat.lines.purr.text": "Prrrr…",
     "chatter.old-cat.lines.asleep.text": "Z z z",
@@ -30948,9 +31194,16 @@ export const placeholderKeys = [
   "chatter.guest-townsfolk.lines.news.text",
   "chatter.guest-townsfolk.lines.worried.text",
   "chatter.guest-villagers.lines.ale.text",
+  "chatter.guest-villagers.lines.fat-potatoes.text",
+  "chatter.guest-villagers.lines.fat-year.text",
   "chatter.guest-villagers.lines.feet.text",
   "chatter.guest-villagers.lines.good-stew.text",
   "chatter.guest-villagers.lines.harvest.text",
+  "chatter.guest-villagers.lines.lean-garden.text",
+  "chatter.guest-villagers.lines.lean-pasture.text",
+  "chatter.guest-villagers.lines.lean-potatoes.text",
+  "chatter.guest-villagers.lines.lean-rye.text",
+  "chatter.guest-villagers.lines.lean-year.text",
   "chatter.guest-villagers.lines.long-walk.text",
   "chatter.guest-villagers.lines.taxes.text",
   "chatter.guest-villagers.lines.weather.text",
@@ -30967,8 +31220,10 @@ export const placeholderKeys = [
   "chatter.guild-man.lines.not-nineteen.text",
   "chatter.guild-man.lines.remembers.text",
   "chatter.innkeeper.lines.alchemist-owes.text",
+  "chatter.innkeeper.lines.fat-harvest.text",
   "chatter.innkeeper.lines.larder-rat.text",
   "chatter.innkeeper.lines.late.text",
+  "chatter.innkeeper.lines.lean-harvest.text",
   "chatter.innkeeper.lines.not-the-stew.text",
   "chatter.innkeeper.lines.rat-cheese.text",
   "chatter.innkeeper.lines.shade.text",

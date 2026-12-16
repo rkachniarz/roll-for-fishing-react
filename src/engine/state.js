@@ -25,9 +25,10 @@ import { rollStats } from './character.js';
 import { firstFolk, startInn } from './inn.js';
 import { emptyStew, fishPortions } from './stew.js';
 import { rollJobsDay } from './inn-jobs.js';
+import { startHarvest } from './harvest.js';
 
 /** Bump with a migration below whenever the shape changes. */
-export const SAVE_VERSION = 45;
+export const SAVE_VERSION = 46;
 
 /**
  * One stream per consumer (D4): drawing more from one never shifts another.
@@ -43,9 +44,10 @@ export const SAVE_VERSION = 45;
  * minigames: what a minigame rolls when an event starts it (14.1) ·
  * omens: the green sun and the blood moon (D211) · inn: who is in the inn, rolled at sunrise (D248) ·
  * stew: what the inn's guests and the innkeeper's wife bring to the shared pot (D255) ·
- * jobs: the inn jobs, which is offered today and what one finds or brings (D258).
+ * jobs: the inn jobs, which is offered today and what one finds or brings (D258) ·
+ * harvest: the farms' harvest graded late in summer, a die per ring (D259).
  */
-export const STREAMS = ['cast-timing', 'fishing', 'line', 'effects', 'weather', 'scatter', 'bait', 'features', 'events', 'abilities', 'champions', 'taste', 'pool', 'fight', 'condition', 'tank', 'wind', 'gear', 'minigames', 'omens', 'inn', 'stew', 'jobs'];
+export const STREAMS = ['cast-timing', 'fishing', 'line', 'effects', 'weather', 'scatter', 'bait', 'features', 'events', 'abilities', 'champions', 'taste', 'pool', 'fight', 'condition', 'tank', 'wind', 'gear', 'minigames', 'omens', 'inn', 'stew', 'jobs', 'harvest'];
 
 /**
  * @typedef {import('./fish.js').FishInstance & { tries?: number, wild?: boolean, looks?: number, since?: number,
@@ -162,6 +164,8 @@ export const STREAMS = ['cast-timing', 'fishing', 'line', 'effects', 'weather', 
  * @property {number} fullMoonAt  The game minute of the first full moon (D167), rolled once at a new game from
  *   its own stream, `moon`, which isn't kept; the moon's phase and place are worked out from it and the clock (sky.js).
  * @property {import('./omens.js').Omens} omens  The green sun and the blood moon that came, last of each (D211).
+ * @property {import('./harvest.js').Harvest} harvest  The farms' harvest (D259): the year's spring and summer weather
+ *   tallied so far, each ring's grade from the last grading late in summer, and when that was.
  * @property {import('./inn.js').Inn} inn  Who is in the inn today, rolled at sunrise from the `inn` stream, what
  *   is remembered of everyone who has come, and the people about, who come and go (D242, D243, D248, D254).
  * @property {Record<string, string>} names  What the player has named, by the word an event's `name:` gives it
@@ -280,6 +284,7 @@ export function newGame({ seed, character, month }) {
     startedAt: time,
     omens: {},
     inn,
+    harvest: startHarvest(time),
   };
 }
 
@@ -339,6 +344,12 @@ const easier = (fish) => (typeof fish?.difficulty === 'number' ? { ...fish, diff
  * @type {Record<number, (save: any) => any>}
  */
 const MIGRATIONS = {
+  // 45 -> 46 (D259): the farms' harvest, with its own stream, derived; the tally starts from now and every ring is
+  // good until the first grading, as in a new game.
+  45: (save) => {
+    if (typeof save.seed !== 'number') return save;
+    return { ...save, harvest: startHarvest(save.time ?? 0), streams: { ...save.streams, harvest: deriveSeed(save.seed, 'harvest') } };
+  },
   // 44 -> 45 (D258): the inn jobs, with their own stream, derived; today's offer rolled from it at once, as a new
   // game's is. The pot's items and fields stay as they were.
   44: (save) => {

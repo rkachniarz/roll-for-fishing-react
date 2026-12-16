@@ -96,6 +96,7 @@ or a player could be stuck (`npm run content` warns about that).
 | `needs: timer-done bird-away` | the timer was set and has run out (a timer never set, or cleared, is neither) |
 | `needs: no-timer junk-away` | the timer is not running: never set, cleared, or run out (8.12): a visitor away for a rolled time, below |
 | `needs: in-inn drunk` | the named person (`content/people/`) is in the inn now by its list (8.34, D256): the regulars' figures there stand only while it has them in |
+| `needs: harvest 2 bad` / `needs: harvest any exceptional` | that ring of farms' harvest (1 to 4, nearest first), or any ring's, was graded so at the last harvest: `bad`, `good` or `exceptional`; every ring is good before a game's first harvest (8.35, D259) |
 | `needs: junk` / `needs: no-junk` | at least one useless junk item (grey, what `trade: junk` takes) is in the bags, or none is (13.22): the junk collector's trade shows only with junk to trade |
 
 **Weather amounts:** `3` exactly, `3+` at least, `3-` at most, `2..4` between (both included). Wind, clouds and
@@ -461,6 +462,8 @@ be said in two places: the Guild's man on the street and in the sewers is `guild
 | `needs` | a list | Said only while these are met, in the words above. Left out, always. |
 | `call` | `true` | A call: the speaker calling the player over (8.25, D201). Below. |
 | `moods` | a list | For a guest at the inn (8.34): said only by one in one of these moods (`content/rules/personality.json`). Left out, any mood. |
+| `harvests` | a list | For a guest at the inn from the farms (8.35, D259): said only by one whose own ring's harvest was graded one of these (`bad`, `good`, `exceptional`). Left out, whatever the harvest; a guest from elsewhere never says a line that has it. |
+| `rings` | a list | With `harvests`: only by a guest from one of these rings (1 to 4), for a line about that ring's crop. |
 | `placeholder` | `true` | A placeholder line (D124), listed in `docs/placeholders.md`; on the whole file, every line. |
 
 Each speaker speaks once a minute, the first time a moment after the player arrives, the speakers in a view spread

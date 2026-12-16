@@ -1461,6 +1461,34 @@ await check("the stew's second part: help out at the inn, a job, the pot's pictu
   await page.screenshot({ path: 'dist/verify/stew-pot-picture.png' });
 });
 
+await check("the harvest: the innkeeper's words over the stew follow the farms' grades (8.35)", DESKTOP, '?seed=1', async (page) => {
+  // The saved game at the inn, the innkeeper met, the potatoes' ring graded bad and the gardens' exceptional.
+  await page.evaluate(() => {
+    const save = JSON.parse(localStorage.getItem('roll-for-fishing:save:1') ?? '{}');
+    save.location = 'town';
+    save.spot = 'inn';
+    save.flags = { ...save.flags, 'met-innkeeper': true };
+    save.eventsSeen = { ...save.eventsSeen, welcome: 1, 'innkeeper-first': 1 };
+    save.harvest = { ...save.harvest, grades: { 1: 'exceptional', 2: 'bad', 3: 'good', 4: 'good' }, graded: save.time - 60 };
+    localStorage.setItem('roll-for-fishing:save:1', JSON.stringify(save));
+  });
+  await page.reload();
+  await loadFrom(page, 1);
+  await page.waitForSelector('body[data-phase="idle"]', { timeout: 15000 });
+  if (await page.isVisible('#event[open]')) await page.keyboard.press('Escape');
+  const innkeeper = /** @type {Record<string, { x: number, y: number }>} */ (JSON.parse((await page.getAttribute('body', 'data-hotspots')) ?? '{}')).innkeeper;
+  report('the harvest: the innkeeper is there to ask', Boolean(innkeeper));
+  if (!innkeeper) return;
+  await page.mouse.click(innkeeper.x, innkeeper.y);
+  await page.waitForSelector('#event[open]', { timeout: 2000 });
+  await page.waitForTimeout(450);
+  await page.click('#eventChoices button:has-text("The perpetual stew")');
+  await page.waitForSelector('#potWords', { timeout: 2000 });
+  const words = await page.$$eval('#potWords p', (ps) => ps.map((p) => p.textContent ?? ''));
+  report("the harvest: the bad potatoes first, then the gardens' good year, no numbers", words.length === 2 && /potatoes/.test(words[0]) && /gardens/.test(words[1]) && !/\d/.test(words.join()), JSON.stringify(words));
+  await page.screenshot({ path: 'dist/verify/stew-harvest.png' });
+});
+
 await check('the aquarium: Feed takes live bait, then the smallest fish a hunter could eat, then is refused (13.14)', DESKTOP, '?seed=1', async (page) => {
   // The saved game, in the room with the aquarium, a pike in the tank, worms in the bags and two fish in the bucket.
   await page.evaluate(() => {

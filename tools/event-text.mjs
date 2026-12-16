@@ -68,6 +68,7 @@ export const NEEDS = {
   'no-timer': 'no-timer <name>: the timer is not running: never set, cleared, or run out (8.12)',
   junk: 'junk: at least one useless junk item (grey, the kind trade: junk takes) is in the bags (13.22)',
   'no-junk': 'no-junk: no useless junk item is in the bags (13.22)',
+  harvest: "harvest <ring 1-4 | any> bad | good | exceptional: that ring of farms' harvest (or any ring's) was graded so; good before a game's first (8.35, D259)",
 };
 
 /** Fish rarities, lowest first, as src/engine/fish.js has them (a test checks the two agree). */
@@ -164,7 +165,8 @@ const INT = /^-?\d+$/;
  *   | { kind: 'fish', species: string | null, rarity?: string, count: number }
  *   | { kind: 'set', set: string, count: number | 'all' } | { kind: 'timer' | 'timer-done' | 'no-timer', name: string }
  *   | { kind: 'vendor', id: string, status: string } | { kind: 'perk', id: string } | { kind: 'weekday', day: number }
- *   | { kind: 'days', min: number | null, max: number | null } | { kind: 'junk' | 'no-junk' } | { kind: 'in-inn', id: string }} Need
+ *   | { kind: 'days', min: number | null, max: number | null } | { kind: 'junk' | 'no-junk' } | { kind: 'in-inn', id: string }
+ *   | { kind: 'harvest', ring: number | null, grade: 'bad' | 'good' | 'exceptional' }} Need
  * @typedef {{ name: string, to: number | string }} Tally  A hand-in counted up to a number or another counter (8.22).
  * @typedef {{ kind: 'luck' | 'xp', add: number } | { kind: 'item', id: string, add: number, tally?: Tally }
  *   | { kind: 'flag', name: string, set: boolean } | { kind: 'count', name: string, add: number }
@@ -212,6 +214,13 @@ function parseNeed(words) {
     case 'in-inn':
       if (args.length !== 1) return `"${word}" takes one id`;
       return { kind: word, id: args[0] };
+    case 'harvest': {
+      // A ring's harvest (8.35, D259): `harvest 2 bad`, or `harvest any exceptional` for any ring.
+      const grades = ['bad', 'good', 'exceptional'];
+      const ring = args[0] === 'any' ? null : n(args[0]);
+      if (args.length !== 2 || (ring !== null && !(ring >= 1 && ring <= 4)) || !grades.includes(args[1])) return '"harvest" takes a ring (1 to 4, or any) and bad, good or exceptional';
+      return { kind: 'harvest', ring, grade: /** @type {'bad' | 'good' | 'exceptional'} */ (args[1]) };
+    }
     case 'vendor':
       if (args.length !== 2 || !VENDOR_STATES.includes(args[1])) return `"vendor" takes a vendor id and one of ${VENDOR_STATES.join(', ')}`;
       return { kind: 'vendor', id: args[0], status: args[1] };

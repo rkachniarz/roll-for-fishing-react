@@ -27,6 +27,27 @@ Items with no note are left alone.
 
 Newest first.
 
+## The harvest: Claude's calls (8.35, D259)
+
+Every number is a knob in `content/rules/harvest.json` (`docs/knobs.md`); what each ring likes and how sure each pick
+is are in `docs/sources.md` ("The harvest"), the measurements in `docs/history.md`. To see it in the game: the stew
+window's first line, and the innkeeper's and the villagers' chatter, once a summer's 22nd has passed.
+
+- **When the harvest is graded:** summer's day 22 (about 10 August), one grading for every ring at once. Should the
+  rings come in at different times (the rye first, the potatoes in autumn)?
+- **The rules per ring:** the gardens fear drought and a cold spring, the potatoes a very wet summer, the pasture
+  drought, the rye and oats a wet late summer; the fowl are left out. Each threshold passes about one year in five.
+  Right likes and dislikes, and right to leave the fowl out?
+- **How often:** each ring bad about 1 year in 5, exceptional about 1 in 14 (2d6 and the points: 4 or less bad, 11 or
+  more exceptional), so some ring is lean in about 3 years in 5. Too gloomy, or too rare for exceptional?
+- **What a grade does:** after a bad harvest half of that ring's guests bring nothing (the Grandma's onion while she
+  is in); after an exceptional one, 3 in 10 bring one more and the meat comes a little more often. Enough to taste?
+- **Before the first harvest every ring counts as good,** and a game begun after the 22nd of summer waits for next
+  year's. Or should a new game roll a harvest for "last year" at once?
+- **The innkeeper names the rings** by what they grow ("the gardens by the lake", "out past the gardens", "the
+  pastures", "the far farms"), at most two lines, bad years first. The words, his two chatter lines and the
+  villagers' seven are placeholders (`?ph`).
+
 ## The stew's second part: Claude's calls (8.37, D258)
 
 Every number is a knob in `content/rules/stew.json` (`goodPot`, `jobs`, `picture`) or `pantry.json` (`forage`,

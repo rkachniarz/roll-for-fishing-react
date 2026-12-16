@@ -10,6 +10,13 @@
     { "id": "feet", "text": "My feet. Oh, my feet.", "moods": ["tired"] },
     { "id": "worry", "text": "Fox got two of the hens last week.", "moods": ["worried", "sad"] },
     { "id": "ale", "text": "One more, then home. Maybe two.", "moods": ["drunk", "mellow"] },
-    { "id": "good-stew", "text": "Now that's a stew. Thick as porridge.", "moods": ["glad", "content"] }
+    { "id": "good-stew", "text": "Now that's a stew. Thick as porridge.", "moods": ["glad", "content"] },
+    { "id": "lean-year", "text": "Not much to bring this year. The weather saw to that.", "harvests": ["bad"] },
+    { "id": "lean-garden", "text": "The garden gave next to nothing. An onion's all I could spare.", "harvests": ["bad"], "rings": [1] },
+    { "id": "lean-potatoes", "text": "Poor year for potatoes. Poor year for us.", "harvests": ["bad"], "rings": [2] },
+    { "id": "lean-pasture", "text": "Thin grass, thin sheep. We're keeping what we have.", "harvests": ["bad"], "rings": [3] },
+    { "id": "lean-rye", "text": "The rye came in poor. Bread'll be dear by spring.", "harvests": ["bad"], "rings": [4] },
+    { "id": "fat-year", "text": "A year to remember. I brought a little extra for the pot.", "harvests": ["exceptional"] },
+    { "id": "fat-potatoes", "text": "Potatoes the size of your fist this year. Both fists.", "harvests": ["exceptional"], "rings": [2] }
   ]
 }

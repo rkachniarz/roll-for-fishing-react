@@ -534,6 +534,8 @@ After the research (2026-11-28):
 - **Three grades: bad, good, exceptional.** A middling harvest counts as good.
 - **The gatherings run from late summer through all of autumn,** and the dwarves' autumn caravan joins in at some
   point. If 28-day seasons get too tight or too eventful, the 28 may change, but try it with 28 first.
+- **Built:** the grades, from the year's weather, and what they change at the stew (8.35, D259); the gatherings and
+  preserves are not.
 
 **Preserves and the player, answered:**
 

@@ -913,6 +913,36 @@ looked up and not checked by the owner. Low: the order (berries fast, hare slow)
 - Duck and goose legs braised: https://honest-food.net/braised-duck-recipe-german and https://honest-food.net/?p=10857
 - Millet groats: https://go4taste.pl/blog/jak-gotowac-kasza-jaglana/
 
+## The harvest (8.35, D259)
+
+What each ring of farms likes and hates in the weather, for the rules in `content/rules/harvest.json`. Claude's, from
+general farming knowledge; the pages below were named from memory as where each fact is told, **not re-read for this
+task**, so each pick says how sure it is. The thresholds themselves are not from any source: each sits about where one
+year in five passes it on the game's weather hexflower (measured over 3000 game years, `docs/history.md`, 8.35).
+
+- **Vegetables need steady water; drought costs the most** (ring 1, a dry summer -2, a wet one +1): cabbage, carrots
+  and beetroot fail to size up in a dry summer, and the old gardens by the lake were watered by hand at best. High.
+  (General; https://en.wikipedia.org/wiki/Drought#Effects_on_agriculture.)
+- **Orchards fear a cold spring** (ring 1, -1): a late frost at blossom kills the year's fruit (plums for the prunes,
+  apples). High on the fact; the game has no frost, so a cold spring's average temperature stands in for it: low on
+  that stand-in. (https://en.wikipedia.org/wiki/Frost#Effect_on_plants.)
+- **Potatoes hate a very wet summer** (ring 2, -2): late blight (*Phytophthora infestans*) spreads in warm, wet
+  weather; the wet summers of the 1840s brought the potato famines. High. A dry summer gives small tubers (-1):
+  moderate. (https://en.wikipedia.org/wiki/Phytophthora_infestans, https://en.wikipedia.org/wiki/Great_Famine_(Ireland).)
+- **Chickens, ducks and geese** (ring 2) are left out: weather touches them least. Claude's call.
+- **Pasture likes rain** (ring 3, a wet spring +1, a wet summer +1, drought -2): grass grows with water, and a dry
+  summer browns it, so the flocks are kept close and slaughtered early. High on grass; that a very wet year rots
+  sheep's feet and brings liver fluke is left out (moderate, and it would make ring 3 a see-saw). (General.)
+- **Rye and oats hate a wet late summer** (ring 4, -2): rain at harvest lays the grain flat (lodging) and makes it
+  sprout in the ear; a dry, sunny harvest (+1) brings it in sound. High, and the record agrees: wet summers and
+  harvest times caused the failures (this file, "The farms around the town": Pfister, 1315).
+  (https://en.wikipedia.org/wiki/Lodging_(agriculture), https://en.wikipedia.org/wiki/Pre-harvest_sprouting.)
+  Oats want moisture early, so a dry summer -1: moderate. Ergot in rye after a cool, wet flowering is left out (it
+  would want a June tally of its own).
+- **When:** the grain harvest ran July to September (this file, "The farm year"); the game's summer is June to
+  August (D85: the year starts on 1 March), so the grading day, summer's 22nd, is about 10 August, and the late-summer
+  tally, days 15 to 21, about late July to early August. Moderate.
+
 ## Smaller numbers and their reasons
 
 - **The dice's timing** (`ROLL_MS` 700, `HOLD_MS` 550, `FADE_MS` 200 in `src/scene/dice.js`, D99): first guesses,

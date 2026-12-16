@@ -1641,3 +1641,45 @@ and D219 (the last with all of the phase stood in on the engine before it); what
   no pork while one is on its way or within a week of the last): with a daily wash, 69 deliveries in 540 days (one in
   about 8), the pork potent at supper on 10% of evenings, and the pot Hearty without the player's fish on 4.3% of
   evenings (4.1% without washing).
+
+## The harvest feeds the pot (2026-12-16)
+
+- **8.35** The farms' harvest, the world sim's first chain from end to end (D259). **The weather tallied:** every
+  half-hour step adds the weather's rain, warmth and sun to the year's `spring`, `summer` (up to the grading day) and
+  `late` (summer's days 15 to 21) sums, in `state.harvest` (`src/engine/harvest.js`, save version 46, a new stream,
+  `harvest`). **Graded once a year** on summer's 22nd: 2d6 a ring plus its rule's points (`content/rules/harvest.json`,
+  sources in `docs/sources.md`, "The harvest"), at most 4 bad, at least 11 exceptional. **At the stew,** a farm guest
+  brings by their ring's grade (`delivery`'s `grade`): bad, half bring nothing (the Onion Grandma's onion while she
+  is in); exceptional, 3 in 10 one more and the rarer things more often. **Heard of** in the stew window's first
+  lines (`potWords`), the innkeeper's chatter (`needs: harvest any bad`, a new need word) and the villagers' (new line
+  keys `harvests`, `rings`), all placeholders. A verify check opens the stew with ring 2 bad and ring 1 exceptional.
+  **Tuned while building:** the grading first ran on any summer day from the 22nd on, so a game begun on the 25th
+  graded at once on an empty tally; now only on the 22nd, and such a game waits a year.
+  **Measured.** The thresholds, from the weather hexflower alone (3000 game years, a throwaway script; each period's
+  average, by percentile):
+
+  | Period, measure | 10% | 20% | 50% | 80% | 90% | Threshold in the rules |
+  |---|---|---|---|---|---|---|
+  | spring rain | 0.99 | 1.06 | 1.22 | 1.36 | 1.44 | wet 1.35 |
+  | spring warmth | 5.74 | 5.94 | 6.34 | 6.74 | 6.96 | cold 5.95 |
+  | summer rain (days 1-21) | 0.59 | 0.66 | 0.80 | 0.96 | 1.05 | dry 0.65, wet 0.95, very wet 1.05 |
+  | late rain (days 15-21) | 0.43 | 0.54 | 0.79 | 1.07 | 1.21 | wet 1.05 |
+  | late sun (days 15-21) | 3.04 | 3.23 | 3.57 | 3.87 | 4.03 | sunny 3.85 |
+
+  The grades over 300 game years (seeds 5 and 6, the weather and `stepHarvest` alone): ring 1 bad 58, good 219,
+  exceptional 23; ring 2 66, 214, 20; ring 3 60, 212, 28; ring 4 69, 214, 17. Terms met: a dry summer 54 years, a wet
+  one 62, a very wet one (blight) 23, a cold spring 51, a wet spring 59, a wet late summer 69, a sunny one 70. The
+  test's 200 years (`test/harvest.test.js`) agree: some ring bad in about 3 years in 5. **A farm guest's delivery**
+  (4000 each, no traits): bad, 50% nothing and 0.75 items a guest; good, 1.5; exceptional, 1.8, ring 2's protein
+  from 48% of its items to 53% in autumn (ring 1's and ring 4's winter lists have no rarer things, so only the extra
+  item shows). **The pot over a game year** with every ring at one grade (seeds 1 to 3, a new game in autumn, read at
+  20:00; a throwaway script):
+
+  | Every ring | Things brought a day | Of them onions | Kinds potent | Bowl, no fish | Hearty, no fish | Hearty, a 45 cm bream at 15:00 | Bowl with it |
+  |---|---|---|---|---|---|---|---|
+  | bad | 10.3 | 13% | 2.7 | 63 min | 1.8% | 39% | 180 min |
+  | good | 11.8 | 9% | 3.0 | 99 min | 3.9% | 38% | 203 min |
+  | exceptional | 12.4 | 9% | 2.9 | 108 min | 5.7% | 36% | 222 min |
+
+  So a bad year thins the pot mostly through the bowl's length (less protein from the farms); with the player's fish
+  in, Hearty hardly moves, the fish being the protein that counts.

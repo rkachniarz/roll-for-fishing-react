@@ -13,7 +13,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 
 **Files:** `content/rules/new-game.json`, `schemas/common.schema.json`, `schemas/game-values.schema.json`, `schemas/new-game.schema.json`, `src/dice.js`, `src/engine/schedule.js`, `src/engine/state.js`, `src/engine/values.js`, `src/rng.js`, `src/save.js`, `src/settings.js`.
 
-**Tests:** `test/abilities.test.js`, `test/audio.test.js`, `test/buffbar.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/clouds.test.js`, `test/content.test.js`, `test/crowd.test.js`, `test/demo.test.js`, `test/dice.test.js`, `test/effects.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/fish-race.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/inn-jobs.test.js`, `test/inn.test.js`, `test/league.test.js`, `test/main-quest.test.js`, `test/minigame-skill.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/old-cat.test.js`, `test/omens.test.js`, `test/people.test.js`, `test/perks.test.js`, `test/rng.test.js`, `test/sky.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
+**Tests:** `test/abilities.test.js`, `test/audio.test.js`, `test/buffbar.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/clouds.test.js`, `test/content.test.js`, `test/crowd.test.js`, `test/demo.test.js`, `test/dice.test.js`, `test/effects.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/fish-race.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/harvest.test.js`, `test/inn-jobs.test.js`, `test/inn.test.js`, `test/league.test.js`, `test/main-quest.test.js`, `test/minigame-skill.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/old-cat.test.js`, `test/omens.test.js`, `test/people.test.js`, `test/perks.test.js`, `test/rng.test.js`, `test/sky.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
 
 **Requirements** (`docs/spec.md`): R1, R2.2, R2.3, R2.4, R3.1, R3.3, R3.4, R3.5, R3.6, R4.2, R5.1, R5.2, R5.3, R6.1, R6.6, R8.5, R8.6, R9.1, R10, R10.8, R11.1, R11.8, R12, R13.1, R14, R15.5, R17.3, R17.5, R17.6, R18.2, R19.1, R19.2, R19.4, R19.5, R20.3.
 
@@ -33,6 +33,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - `docs/sources.md`: Faces (D187, D188)
 - `docs/sources.md`: The stew's cooking times (8.32, D255)
 - `docs/sources.md`: The inn jobs' finds (8.37, D258)
+- `docs/sources.md`: The harvest (8.35, D259)
 - `docs/ui.md`: Colours (D81)
 - `docs/ui.md`: Rarity (D49, D81)
 - `docs/ui.md`: Colours that ignore the theme (D81)
@@ -131,6 +132,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - D254 The people pool: guests come and go like the fish
 - D255 The stew's shared pot _(refined by D257 and D258)_
 - D258 The stew's second part: a good pot's mood, the inn jobs, the pot's picture
+- D259 The harvest feeds the pot
 
 ## The cast, the bite and the catch
 
@@ -361,7 +363,7 @@ The clock and the seasons, the weather hexflower, the wind, the water temperatur
 
 **Files:** `content/weather/`, `content/rules/cold.json`, `content/rules/moon.json`, `content/rules/omens.json`, `content/rules/weather-scales.json`, `content/rules/wind.json`, `schemas/cold.schema.json`, `schemas/moon.schema.json`, `schemas/omens.schema.json`, `schemas/season.schema.json`, `schemas/weather-scales.schema.json`, `schemas/wind.schema.json`, `src/engine/conditions.js`, `src/engine/hexmap.js`, `src/engine/moon.js`, `src/engine/omens.js`, `src/engine/passage.js`, `src/engine/sky.js`, `src/engine/time.js`, `src/engine/weather.js`, `src/engine/wind.js`.
 
-**Tests:** `test/crowd.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/inn-jobs.test.js`, `test/inn.test.js`, `test/moon.test.js`, `test/old-cat.test.js`, `test/omens.test.js`, `test/sky.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
+**Tests:** `test/crowd.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/harvest.test.js`, `test/inn-jobs.test.js`, `test/inn.test.js`, `test/moon.test.js`, `test/old-cat.test.js`, `test/omens.test.js`, `test/sky.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
 
 **Requirements** (`docs/spec.md`): R11.3, R11.4, R12.3, R16.4, R17.1, R17.2, R17.6, R19.2, R19.3, R19.5.
 
@@ -377,6 +379,7 @@ The clock and the seasons, the weather hexflower, the wind, the water temperatur
 - `docs/sources.md`: Plants (D150)
 - `docs/sources.md`: The stew's cooking times (8.32, D255)
 - `docs/sources.md`: The inn jobs' finds (8.37, D258)
+- `docs/sources.md`: The harvest (8.35, D259)
 
 **Traps** (each file's `Trap:` lines; the file has the detail):
 
@@ -420,6 +423,7 @@ The clock and the seasons, the weather hexflower, the wind, the water temperatur
 - D249 A timer to the next sunrise: `timer: <name> till sunrise`
 - D255 The stew's shared pot _(refined by D257 and D258)_
 - D258 The stew's second part: a good pot's mood, the inn jobs, the pot's picture
+- D259 The harvest feeds the pot
 
 ## The sky, the light and the waves on screen
 
@@ -590,11 +594,11 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 
 ## The character, perks and items
 
-Classes, levels, perks and abilities, buffs, equipment and bags, vendors and barter, the stew and the inn jobs, what the player knows.
+Classes, levels, perks and abilities, buffs, equipment and bags, vendors and barter, the stew and the inn jobs, the harvest on the farms that feeds it, what the player knows.
 
-**Files:** `content/classes/`, `content/perks/`, `content/buffs/`, `content/items/`, `content/sets/`, `content/vendors/`, `content/rules/levels.json`, `content/rules/names.json`, `content/rules/pantry.json`, `content/rules/stew.json`, `schemas/buff.schema.json`, `schemas/class.schema.json`, `schemas/item.schema.json`, `schemas/levels.schema.json`, `schemas/names.schema.json`, `schemas/pantry.schema.json`, `schemas/perk.schema.json`, `schemas/set.schema.json`, `schemas/stew.schema.json`, `schemas/vendor.schema.json`, `src/engine/abilities.js`, `src/engine/barter.js`, `src/engine/buffs.js`, `src/engine/character.js`, `src/engine/equipment.js`, `src/engine/gear.js`, `src/engine/inn-jobs.js`, `src/engine/knowledge.js`, `src/engine/perks.js`, `src/engine/stew.js`, `src/ui/pot-picture.js`.
+**Files:** `content/classes/`, `content/perks/`, `content/buffs/`, `content/items/`, `content/sets/`, `content/vendors/`, `content/rules/harvest.json`, `content/rules/levels.json`, `content/rules/names.json`, `content/rules/pantry.json`, `content/rules/stew.json`, `schemas/buff.schema.json`, `schemas/class.schema.json`, `schemas/harvest.schema.json`, `schemas/item.schema.json`, `schemas/levels.schema.json`, `schemas/names.schema.json`, `schemas/pantry.schema.json`, `schemas/perk.schema.json`, `schemas/set.schema.json`, `schemas/stew.schema.json`, `schemas/vendor.schema.json`, `src/engine/abilities.js`, `src/engine/barter.js`, `src/engine/buffs.js`, `src/engine/character.js`, `src/engine/equipment.js`, `src/engine/gear.js`, `src/engine/harvest.js`, `src/engine/inn-jobs.js`, `src/engine/knowledge.js`, `src/engine/perks.js`, `src/engine/stew.js`, `src/ui/pot-picture.js`.
 
-**Tests:** `test/abilities.test.js`, `test/demo.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/game.test.js`, `test/inn-jobs.test.js`, `test/inn.test.js`, `test/main-quest.test.js`, `test/minigames.test.js`, `test/perks.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`, `test/town.test.js`.
+**Tests:** `test/abilities.test.js`, `test/demo.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/game.test.js`, `test/harvest.test.js`, `test/inn-jobs.test.js`, `test/inn.test.js`, `test/main-quest.test.js`, `test/minigames.test.js`, `test/perks.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`, `test/town.test.js`.
 
 **Requirements** (`docs/spec.md`): R1.5, R3.6, R4.4, R4.5, R4.6, R5.2, R5.3, R6.1, R6.3, R8.1, R8.2, R8.4, R8.5, R8.10, R10.2, R11.2, R11.8, R12, R12.7, R13.4, R17.5, R17.6, R18, R18.2, R18.3, R18.4, R18.5, R18.7, R18.8, R19.4, R19.5, R21, R21.1.
 
@@ -609,6 +613,7 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 - `docs/sources.md`: Taste (D138)
 - `docs/sources.md`: The stew's cooking times (8.32, D255)
 - `docs/sources.md`: The inn jobs' finds (8.37, D258)
+- `docs/sources.md`: The harvest (8.35, D259)
 - `docs/ui.md`: Sizes and the page's scale (D121, D10, D119)
 - `docs/ui.md`: Whole pixels (D10, R7.3)
 - `docs/ui.md`: Touch and pointer (D10, D119, D163, D164)
@@ -624,6 +629,8 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 - `src/engine/barter.js`: Conservation (D140) counts in the flag `endangered-released` through `conserve`, called from both release paths, `letGo` and `releaseFish`. Each marks the fish `released` as it goes back into the pool, so letting it go again counts nothing (D203).
 - `src/engine/equipment.js`: Equipped items are not in the bags (D83): move items with this file, never by editing `equipped` and `bags` by hand.
 - `src/engine/gear.js`: Only `castLine` rolls gear, and from the `gear` stream alone (D4): drawing for it anywhere else, or from another stream, shifts every later cast's goblin rolls (or another system's).
+- `src/engine/harvest.js`: Draw only from the `harvest` stream here, and only in `stepHarvest` (D4, D53): it came with save version 46,
+- `src/engine/harvest.js`: A grade is read through `gradeOf(state, ring)`, never `state.harvest.grades` straight: a state from a test or
 - `src/engine/inn-jobs.js`: Draw only from the `jobs` stream here (D4, D53): it came with save version 45, so an older save derives it in
 - `src/engine/perks.js`: The save keeps only the perks taken, level -> id (D96), and only the lowest owed level can be chosen, so a later level's random offer never depends on a choice not yet made.
 - `src/engine/stew.js`: Draw only from the `stew` stream here, and only in `stepStew` (D4, D53): a new stream came with save version
@@ -694,6 +701,7 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 - D256 The inn's figures follow the list, and the crowd sits mostly at the big table _(refined by D257)_
 - D257 The crowd's follow-ups
 - D258 The stew's second part: a good pot's mood, the inn jobs, the pot's picture
+- D259 The harvest feeds the pot
 
 ## Places, events and the town
 
@@ -701,7 +709,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 
 **Files:** `content/chatter/`, `content/events/`, `content/locations/`, `content/rules/demo.json`, `docs/quests.md`, `schemas/chatter.schema.json`, `schemas/demo.schema.json`, `schemas/location.schema.json`, `src/engine/chatter.js`, `src/engine/events.js`, `src/engine/hotspots.js`, `src/scene/blockout.js`, `src/ui/event-words.js`, `src/ui/map.js`, `tools/event-text.mjs`, `tools/map.py`, `tools/quests.mjs`.
 
-**Tests:** `test/blockout.test.js`, `test/chatter.test.js`, `test/crowd.test.js`, `test/demo.test.js`, `test/docs.test.js`, `test/events.test.js`, `test/fish-race.test.js`, `test/game.test.js`, `test/inn.test.js`, `test/league.test.js`, `test/main-quest.test.js`, `test/minigames.test.js`, `test/old-cat.test.js`, `test/swamp-ways.test.js`, `test/town.test.js`.
+**Tests:** `test/blockout.test.js`, `test/chatter.test.js`, `test/crowd.test.js`, `test/demo.test.js`, `test/docs.test.js`, `test/events.test.js`, `test/fish-race.test.js`, `test/game.test.js`, `test/harvest.test.js`, `test/inn.test.js`, `test/league.test.js`, `test/main-quest.test.js`, `test/minigames.test.js`, `test/old-cat.test.js`, `test/swamp-ways.test.js`, `test/town.test.js`.
 
 **Requirements** (`docs/spec.md`): R2.8, R3.1, R3.4, R4.2, R4.5, R6.7, R7.3, R8.10, R10, R10.2, R10.7, R10.8, R11.1, R11.2, R11.8, R12, R14, R15.2, R16.4, R17.1, R17.2, R17.3, R17.4, R17.6, R18.2, R18.4, R19.1.
 
@@ -717,6 +725,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 - `docs/sources.md`: Who eats whom (D152, D155)
 - `docs/sources.md`: People's names (D187)
 - `docs/sources.md`: Faces (D187, D188)
+- `docs/sources.md`: The harvest (8.35, D259)
 - `docs/ui.md`: Sizes and the page's scale (D121, D10, D119)
 - `docs/ui.md`: Whole pixels (D10, R7.3)
 - `docs/ui.md`: Touch and pointer (D10, D119, D163, D164)
@@ -825,6 +834,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 - D252 The old cat's petting, ported: `play: cat-petting`
 - D253 The inn's big table is a spot of its own, and the list of who is in lives there _(refined by D256)_
 - D256 The inn's figures follow the list, and the crowd sits mostly at the big table _(refined by D257)_
+- D259 The harvest feeds the pot
 
 ## Minigames
 
@@ -911,7 +921,7 @@ How people look and what they are called: the parts and colours of a face, portr
 
 **Files:** `content/names/`, `content/people/`, `content/rules/homes.json`, `content/rules/jobs.json`, `content/rules/personality.json`, `content/rules/standings.json`, `schemas/homes.schema.json`, `schemas/jobs.schema.json`, `schemas/name-list.schema.json`, `schemas/person.schema.json`, `schemas/personality.schema.json`, `schemas/standings.schema.json`, `src/engine/crowd.js`, `src/engine/inn.js`, `src/engine/looks.js`, `src/engine/people.js`, `src/scene/faces.js`, `tools/face-template.mjs`, `tools/names.mjs`.
 
-**Tests:** `test/crowd.test.js`, `test/inn-jobs.test.js`, `test/inn.test.js`, `test/people.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`.
+**Tests:** `test/crowd.test.js`, `test/harvest.test.js`, `test/inn-jobs.test.js`, `test/inn.test.js`, `test/people.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`.
 
 **Requirements** (`docs/spec.md`): R7.3.
 
@@ -922,6 +932,7 @@ How people look and what they are called: the parts and colours of a face, portr
 - `docs/sources.md`: Days of travel to the lake (D240, 2026-12-11)
 - `docs/sources.md`: The stew's cooking times (8.32, D255)
 - `docs/sources.md`: The inn jobs' finds (8.37, D258)
+- `docs/sources.md`: The harvest (8.35, D259)
 - `docs/ui.md`: WoW's patterns, copied so far (D29)
 - `docs/events.md`: Requirements: `needs:` (D195, D197, D200)
 - `docs/events.md`: Timers: `timer:` (D198, D200, D208)
@@ -971,6 +982,7 @@ How people look and what they are called: the parts and colours of a face, portr
 - D256 The inn's figures follow the list, and the crowd sits mostly at the big table _(refined by D257)_
 - D257 The crowd's follow-ups
 - D258 The stew's second part: a good pot's mood, the inn jobs, the pot's picture
+- D259 The harvest feeds the pot
 
 ## The page: layout, UI and text
 
@@ -978,7 +990,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 
 **Files:** `src/ui/`, `index.html`, `src/audio.js`, `src/dev.js`, `src/main.js`, `src/strings.js`, `styles.css`, `tools/obsidian.py`, `tools/planks.py`.
 
-**Tests:** `test/audio.test.js`, `test/buffbar.test.js`, `test/content.test.js`, `test/demo.test.js`, `test/effects.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/gear.test.js`, `test/hud.test.js`, `test/old-cat.test.js`, `test/people.test.js`, `test/swamp-ways.test.js`, `test/weather.test.js`.
+**Tests:** `test/audio.test.js`, `test/buffbar.test.js`, `test/content.test.js`, `test/demo.test.js`, `test/effects.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/gear.test.js`, `test/harvest.test.js`, `test/hud.test.js`, `test/old-cat.test.js`, `test/people.test.js`, `test/swamp-ways.test.js`, `test/weather.test.js`.
 
 **Requirements** (`docs/spec.md`): R2.1, R2.6, R4.2, R4.3, R4.4, R4.5, R5, R5.2, R5.3, R6.6, R6.7, R7.3, R7.6, R8.1, R8.6, R8.7, R9.5, R10, R10.8, R12.3, R12.4, R13.4, R15.5, R16.2, R16.3, R16.4, R16.5, R17, R17.1, R17.5, R18.2, R18.7, R18.8, R19.2, R19.3, R19.4, R19.5, R20.2, R20.3, R20.4, R21.1.
 
@@ -1003,6 +1015,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - `docs/sources.md`: Days of travel to the lake (D240, 2026-12-11)
 - `docs/sources.md`: The stew's cooking times (8.32, D255)
 - `docs/sources.md`: The inn jobs' finds (8.37, D258)
+- `docs/sources.md`: The harvest (8.35, D259)
 - `docs/ui.md`: Colours (D81)
 - `docs/ui.md`: Rarity (D49, D81)
 - `docs/ui.md`: Colours that ignore the theme (D81)
@@ -1165,6 +1178,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D256 The inn's figures follow the list, and the crowd sits mostly at the big table _(refined by D257)_
 - D257 The crowd's follow-ups
 - D258 The stew's second part: a good pot's mood, the inn jobs, the pot's picture
+- D259 The harvest feeds the pot
 
 ## Tools, checks and publishing
 

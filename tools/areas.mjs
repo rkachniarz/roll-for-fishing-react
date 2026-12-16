@@ -50,8 +50,8 @@ export const AREAS = [
   },
   {
     name: 'The character, perks and items',
-    about: 'Classes, levels, perks and abilities, buffs, equipment and bags, vendors and barter, the stew and the inn jobs, what the player knows.',
-    files: ['src/engine/character.js', 'src/engine/perks.js', 'src/engine/abilities.js', 'src/engine/buffs.js', 'src/engine/equipment.js', 'src/engine/gear.js', 'src/engine/barter.js', 'src/engine/stew.js', 'src/engine/inn-jobs.js', 'src/ui/pot-picture.js', 'src/engine/knowledge.js', 'content/classes/', 'content/perks/', 'content/buffs/', 'content/items/', 'content/sets/', 'content/vendors/', 'content/rules/levels.json', 'content/rules/stew.json', 'content/rules/pantry.json', 'content/rules/names.json', 'schemas/class.schema.json', 'schemas/perk.schema.json', 'schemas/buff.schema.json', 'schemas/item.schema.json', 'schemas/set.schema.json', 'schemas/vendor.schema.json', 'schemas/levels.schema.json', 'schemas/stew.schema.json', 'schemas/pantry.schema.json', 'schemas/names.schema.json'],
+    about: 'Classes, levels, perks and abilities, buffs, equipment and bags, vendors and barter, the stew and the inn jobs, the harvest on the farms that feeds it, what the player knows.',
+    files: ['src/engine/character.js', 'src/engine/perks.js', 'src/engine/abilities.js', 'src/engine/buffs.js', 'src/engine/equipment.js', 'src/engine/gear.js', 'src/engine/barter.js', 'src/engine/stew.js', 'src/engine/inn-jobs.js', 'src/engine/harvest.js', 'content/rules/harvest.json', 'schemas/harvest.schema.json', 'src/ui/pot-picture.js', 'src/engine/knowledge.js', 'content/classes/', 'content/perks/', 'content/buffs/', 'content/items/', 'content/sets/', 'content/vendors/', 'content/rules/levels.json', 'content/rules/stew.json', 'content/rules/pantry.json', 'content/rules/names.json', 'schemas/class.schema.json', 'schemas/perk.schema.json', 'schemas/buff.schema.json', 'schemas/item.schema.json', 'schemas/set.schema.json', 'schemas/vendor.schema.json', 'schemas/levels.schema.json', 'schemas/stew.schema.json', 'schemas/pantry.schema.json', 'schemas/names.schema.json'],
   },
   {
     name: 'Places, events and the town',

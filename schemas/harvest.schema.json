@@ -1,0 +1,116 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "The farms' harvest (8.35, D259): each ring graded once a year late in summer from that year's weather and a die, and what a grade does to what the ring's guests bring to the stew",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "const": "harvest" },
+    "placeholder": { "$ref": "common.schema.json#/definitions/placeholder" },
+    "day": {
+      "description": "The day of summer the harvest is graded, at its first step (midnight): day 22 is about 10 August on the game's calendar (the year starts on 1 March), when the grain is in and the gardens' main crop known (docs/sources.md, \"The harvest\"). The weather is tallied from the first day of spring up to it. Claude's.",
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 28
+    },
+    "late": {
+      "description": "The day of summer the late-summer tally (`late`, the rye and oats' harvest weather) starts, running up to `day`. Claude's.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 27
+    },
+    "first": {
+      "description": "Every ring's grade before a game's first harvest is graded (the game knows no weather from before it started): good, as listed (D255). Claude's.",
+      "enum": ["bad", "good", "exceptional"]
+    },
+    "die": {
+      "description": "Each ring's grade: 2d6 (`roll2d6`, from the `harvest` stream) plus the points of its terms that the year's weather met; at most `bad` is a bad harvest, at least `exceptional` an exceptional one, between them good (a middling harvest counts as good, docs/ideas.md \"The harvest, answered\"). With no term met: bad 1 year in 6, exceptional 1 in 12. Claude's.",
+      "type": "object",
+      "properties": {
+        "bad": { "type": "integer" },
+        "exceptional": { "type": "integer" }
+      },
+      "required": ["bad", "exceptional"],
+      "additionalProperties": false
+    },
+    "rings": {
+      "description": "Each ring of farms' rule, drafted from farming research (docs/sources.md, \"The harvest\"): its terms, each a `period` (`spring`, the whole spring; `summer`, from summer's first day up to `day`; `late`, from `late` up to `day`), a `measure` averaged over the period's half-hour steps (`rain`, the weather's precipitation 0-5; `warmth`, its temperature; `sun`, 5 less its clouds), a threshold (`atLeast` or `atMost`) and the `points` it adds to the die when met. The thresholds sit about where one year in five passes them, measured on the weather hexflower (docs/history.md, 8.35). Ring 1, vegetables and orchards: drought -2, a wet summer +1, a cold spring (blossom frost) -1. Ring 2, potatoes and fowl: a very wet summer (blight, about 1 year in 10) -2, drought -1. Ring 3, pasture: a wet spring +1, a wet summer +1, drought -2. Ring 4, rye and oats: a wet late summer (sprouting, lodging) -2, a sunny late summer +1, drought -1. `says`: the innkeeper's line about the pot in a bad and an exceptional year of that ring (placeholders). Claude's.",
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "$ref": "common.schema.json#/definitions/id" },
+          "ring": { "type": "integer", "minimum": 1, "maximum": 4 },
+          "says": {
+            "type": "object",
+            "properties": {
+              "bad": { "$ref": "common.schema.json#/definitions/text" },
+              "exceptional": { "$ref": "common.schema.json#/definitions/text" }
+            },
+            "required": ["bad", "exceptional"],
+            "additionalProperties": false
+          },
+          "terms": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": { "$ref": "common.schema.json#/definitions/id" },
+                "period": { "enum": ["spring", "summer", "late"] },
+                "measure": { "enum": ["rain", "warmth", "sun"] },
+                "atLeast": { "type": "number" },
+                "atMost": { "type": "number" },
+                "points": { "type": "integer" }
+              },
+              "required": ["id", "period", "measure", "points"],
+              "oneOf": [{ "required": ["atLeast"] }, { "required": ["atMost"] }],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["id", "ring", "says", "terms"],
+        "additionalProperties": false
+      }
+    },
+    "bring": {
+      "description": "What a grade does to a guest of that ring at the stew (D255's `delivery`), until the next harvest: `bad.nothing` in a hundred bring nothing and put in the Onion Grandma's onion while she is in (an oniony pot); `exceptional.more` in a hundred bring one item more, and every item's weight on their list is raised by `exceptional.rarer`, so the rarer things (protein 3, smoked 2, the rest 5) come more often. A good harvest brings as listed. Drawn from the `stew` stream, only for a bad or an exceptional grade. Claude's.",
+      "type": "object",
+      "properties": {
+        "bad": {
+          "type": "object",
+          "properties": { "nothing": { "type": "integer", "minimum": 0, "maximum": 100 } },
+          "required": ["nothing"],
+          "additionalProperties": false
+        },
+        "exceptional": {
+          "type": "object",
+          "properties": {
+            "more": { "type": "integer", "minimum": 0, "maximum": 100 },
+            "rarer": { "type": "integer", "minimum": 0 }
+          },
+          "required": ["more", "rarer"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["bad", "exceptional"],
+      "additionalProperties": false
+    },
+    "said": {
+      "description": "How many of the rings' lines the innkeeper says over the stew at most (the bad years first, then the exceptional, nearest ring first): the stew window stays short. Claude's.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4
+    },
+    "says": {
+      "description": "The innkeeper's line about the pot when every ring's harvest was good (placeholder).",
+      "$ref": "common.schema.json#/definitions/text"
+    },
+    "before": {
+      "description": "The innkeeper's line about the pot before a game's first harvest is graded (placeholder).",
+      "$ref": "common.schema.json#/definitions/text"
+    }
+  },
+  "required": ["id", "day", "late", "first", "die", "rings", "bring", "said", "says", "before"],
+  "additionalProperties": false
+}

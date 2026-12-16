@@ -21,6 +21,7 @@ import { omenNow, rollOmens } from './omens.js';
 import { stepInn } from './inn.js';
 import { stepStew } from './stew.js';
 import { stepJobs } from './inn-jobs.js';
+import { stepHarvest } from './harvest.js';
 import { content } from '../generated/content.js';
 
 /** @typedef {import('./state.js').GameState} GameState */
@@ -32,7 +33,7 @@ import { content } from '../generated/content.js';
  * @param {GameState} state
  * @param {Record<string, Dice>} dice  The state's dice (diceFrom): the weather from `weather`, its direction from
  *   `wind`, the pools from `pool` and `condition`, the inn's day from `inn`, the pot from `stew`, today's
- *   inn jobs from `jobs`.
+ *   inn jobs from `jobs`, the farms' harvest from `harvest`.
  * @param {{ asleep?: boolean }} [how]  Asleep, buffs that hold (D172) don't run down, wherever the player is.
  * @returns {GameEvent[]}
  */
@@ -66,6 +67,9 @@ export function stepTime(state, dice, how = {}) {
   }
   // The green sun at sunrise, the blood moon at sunset (D211), after the weather moved.
   events.push(...rollOmens(state, before, dice.omens));
+  // The year's weather tallied for the farms, and their harvest graded late in summer (D259), from its own stream,
+  // before the pot steps so a grade counts from the step it is made.
+  events.push(...stepHarvest(state, dice.harvest));
   // Who is in the inn, rolled at sunrise for the day ahead (D241, D248), from its own stream.
   const innDay = state.inn?.day;
   stepInn(state, dice.inn);
