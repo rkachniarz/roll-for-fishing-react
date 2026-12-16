@@ -303,7 +303,7 @@ export const isLocal = (group) => LOCALS.has(group);
 
 /**
  * The named people who come to the inn by the mock, and one day in how many each comes: the Onion Grandma every day
- * (docs/ideas.md, "The named people"). Their figures in the room follow the list (8.34, D256: `needs: in-inn drunk`).
+ * (docs/ideas.md, "The named people"); the Drunk most days, as `STAYS_AWAY` keeps him away now and then (8.41). Their figures in the room follow the list (8.34, D256: `needs: in-inn drunk`).
  * The innkeeper is left out (the innkeeper is the inn), and so are the people whose own events bring them (the gourmet,
  * the scholar): their figures follow their events, and the list shows them while their figures stand (`listed`,
  * src/engine/crowd.js). Claude's guess.
@@ -311,6 +311,16 @@ export const isLocal = (group) => LOCALS.has(group);
  * @knob
  */
 export const REGULARS = { 'onion-grandma': 1, drunk: 1, alchemist: 6, 'scrap-dealer': 6 };
+
+/**
+ * One day in how many a regular who comes every day (`REGULARS`: 1) stays away (8.41; the owner, 2026-12-16: the Drunk
+ * "skips the odd day": most days he comes, now and then the list is without him). Drawn from the same one roll of the
+ * `inn` stream that `REGULARS` takes for him at sunrise, a d7 that keeps him away on a 1, so no stream is added and
+ * the draws before it don't move. Claude's guess: about once a week.
+ * @type {Record<string, number>}
+ * @knob
+ */
+export const STAYS_AWAY = { drunk: 7 };
 
 /**
  * The regulars who keep hours of their own (8.34, D256), rather than the d12 of `ARRIVALS`: the part of the day they
@@ -407,7 +417,10 @@ export function rollInnDay(minutes, dice, folk) {
   /** @type {Visit[]} */
   const visits = [];
   for (const [id, oneIn] of Object.entries(REGULARS)) {
-    if (dice.getRandomNumber(1, oneIn) === 1) visits.push({ id, ...(REGULAR_HOURS[id] ? rollLodging(parts, dice, REGULAR_HOURS[id]) : rollStay(parts, dice)) });
+    // One roll each: a 1 brings someone who comes one day in `oneIn`; for one who stays away one day in a few
+    // (`STAYS_AWAY`, 8.41), a 1 keeps them away.
+    const comes = STAYS_AWAY[id] ? dice.getRandomNumber(1, STAYS_AWAY[id]) !== 1 : dice.getRandomNumber(1, oneIn) === 1;
+    if (comes) visits.push({ id, ...(REGULAR_HOURS[id] ? rollLodging(parts, dice, REGULAR_HOURS[id]) : rollStay(parts, dice)) });
   }
   const { moods } = content.rules.personality;
   const named = folk.caravan?.named;

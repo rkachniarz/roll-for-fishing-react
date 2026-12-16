@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { content, strings } from '../src/generated/content.js';
 import { CROWD_MOST, GOAL_SEATS, GROUP_TINTS, OVERFLOW, PLACES, TABLE_SHARE, crowdHotspots, guestTap, jobOf, placeAt, seatDay, wantedSeat, whoIsIn } from '../src/engine/crowd.js';
-import { REGULAR_HOURS, dayParts, inTheInn, memoryKey, rollInnDay, visitor } from '../src/engine/inn.js';
+import { REGULAR_HOURS, STAYS_AWAY, dayParts, inTheInn, memoryKey, rollInnDay, visitor } from '../src/engine/inn.js';
 import { hotspotAt, hotspotsHere, tapHotspot, tappable } from '../src/engine/hotspots.js';
 import { choicesNow, pickLine, seeSpeakers, sayNow, speakersHere, tickChatter } from '../src/engine/chatter.js';
 import { jobList, rollNpc } from '../src/engine/people.js';
@@ -87,7 +87,7 @@ test("the people whose events bring them are on the list while their figures sta
   for (let d = 0; d < 30; d++, t = later(t, 1)) for (const time of minutesOf(t)) assert.ok(!whoIsIn({ ...t, time }).some((v) => v.id === 'junk-collector'));
 });
 
-test('the Drunk walks in late in the day and drinks into the night; once the bog has him he is off the list too (8.34, D231)', () => {
+test('the Drunk walks in late in the day and drinks into the night, skipping the odd day; once the bog has him he is off the list too (8.34, 8.41, D231)', () => {
   assert.equal(REGULAR_HOURS.drunk.length, 6, 'a d6');
   const folk = /** @type {any} */ (game().inn).folk;
   let came = 0;
@@ -95,7 +95,7 @@ test('the Drunk walks in late in the day and drinks into the night; once the bog
     const noon = d * DAY + 12 * 60;
     const day = rollInnDay(noon, diceFor(createRng(d + 1)), folk);
     const drunk = day.visits.find((v) => v.id === 'drunk');
-    assert.ok(drunk, `every day: day ${d}`);
+    if (!drunk) continue;
     came++;
     assert.ok(['sunset', 'evening'].includes(clock(drunk.arrive).partOfDay), clock(drunk.arrive).partOfDay);
     // In through the evening's end and the night, out in the dawn's first hour.
@@ -104,7 +104,9 @@ test('the Drunk walks in late in the day and drinks into the night; once the bog
     assert.ok(drunk.arrive < night.from && drunk.leave >= parts[parts.length - 1].from, JSON.stringify(drunk));
     assert.ok(!inTheInn(day, noon).some((v) => v.id === 'drunk'), 'never by day');
   }
-  assert.equal(came, 112);
+  // Most days, skipping the odd one (8.41): one day in STAYS_AWAY away.
+  const expected = 112 * (1 - 1 / STAYS_AWAY.drunk);
+  assert.ok(came < 112 && Math.abs(came - expected) < 12, `${came} days of 112, about ${expected.toFixed(0)} expected`);
   const s = whileIn(game(), 'drunk');
   assert.ok(whoIsIn(s).some((v) => v.id === 'drunk'));
   const gone = /** @type {GameState} */ ({ ...s, flags: { ...s.flags, 'drunk-gone': true } });
