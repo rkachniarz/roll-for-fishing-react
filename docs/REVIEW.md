@@ -27,37 +27,31 @@ Items with no note are left alone.
 
 Newest first.
 
-## The stew's shared pot: Claude's numbers and calls (8.32, D255)
+## The stew's shared pot: Claude's numbers and calls (8.32, D255, reworked after your answers)
 
 Every number is a knob in `content/rules/stew.json` or `content/rules/pantry.json` (`docs/knobs.md`), marked
-placeholder; the cooking times and their sources are in `docs/sources.md`. Measured over two seasons: about 11 things
-brought a day, 4% of them protein; of an evening about 6 items in the pot and 3 kinds potent; Hearty about 1 evening in
-100 without your fish, about 1 in 3 with one put in mid-afternoon (`docs/history.md`).
+placeholder; the cooking times and their sources are in `docs/sources.md`, the measurements in `docs/history.md`.
 
-- **Each ingredient's placeholder effect, by its kind** (until CR-16): protein (a guest's meat, fowl, herring) +1
-  Fishing Skill; smoked meat and lard +1 Warmth; roots +1 Warmth; greens, cabbage, onion and herbs +1 Fish Find;
-  eggs +5% bait kept; grains and pulses −4 cast scatter; mushrooms +4 Treasure Find; spices +6% chance of something on
-  the water; honey and prunes +3% twin chance. A kind counts at most twice in a bowl. Your fish give their own stew
-  buffs instead (up to three kinds, the rarest first), and every bowl the base's +2 Warmth. Good as a first pass?
+- **Supper is the start of the evening** (`supper`): a traveller lodging, or anyone still in then, eats their bowl
+  at that moment; a guest gone before eats as they come in. Is the evening's start the right moment?
+- **Bowl length at 40 minutes a portion:** about 1.5 hours without your fish (guests' meat), 1.9 hours with a 25 cm
+  perch, 2.3 with a 0.7 kg bream, 3.7 with a 1.2 kg bream. The big fish runs past your 2–3 hours: fine, or fewer
+  minutes a portion?
+- **Protein weighs 3 in a list** (smoked meat 2, the rest 5): 8% of deliveries, and a pot is Hearty on about 2
+  evenings in 100 without your fish, 1 in 4 with one. Right?
+- **Mushrooms give +5 Stuff Find** (the size of one point of Loot Find; the fish that give Stuff Find give 16).
+- **The innkeeper's wife** now comes about 1.4 times a day, since a slow day counts kinds of food: 5 in 100 a
+  half-hour step when fewer than 4 kinds are in. More, less, or more kinds in her larder?
 - **Delivery sizes, in bowls:** a cabbage 25, potatoes 30, a bird 10 (a goose 20), lamb or goat 12, mutton 15,
   herring 8, eggs 10, herbs 10, groats and pulses 15, spices 10, salt 30, the Grandma's onion 5. Right sizes?
-- **How rare protein is:** a protein item weighs 1 in a list, smoked meat 2, anything else 5; so 4% of deliveries
-  are protein. I added potatoes and eggs to ring 2 and sorrel, turnips and dried peas to ring 3, so their lists aren't
-  all meat (`docs/ideas.md`). Rarer, or less rare?
 - **The trait nudges:** generous brings one more; greedy and thrifty bring nothing 30 times in 100 (then the onion);
   wasteful brings from another home's list 30 times in 100. Right traits and chances?
 - **The Onion Grandma's onion** goes to any guest with nothing, whether she is in the inn or not, and she brings one
   herself each day she comes. Should she have to be in?
-- **The innkeeper's wife:** on a half-hour step when fewer than 4 kinds are in the pot, 5 in 100 she adds a ham bone,
-  a spoon of lard or marjoram: about once a day. More, less, or more kinds in her larder?
-- **The Hearty threshold:** potent solids over 150 g a bowl (the base left out), protein potent, and three other
-  kinds. Its bonus is +1 Fishing Skill and +1 Warmth, and the buff is named "Perpetual stew, Hearty". Too easy, too
-  hard?
-- **When a guest eats:** the moment they walk in (on the half-hour step it falls in), one bowl each, then their
-  delivery goes into prep. Or should they eat later in their stay?
+- **The Hearty threshold:** potent solids over 150 g a bowl (the base left out). Its bonus is +1 Fishing Skill and +1
+  Warmth, and the buff is named "Perpetual stew, Hearty". Too easy, too hard?
 - **What counts and what tapers:** an ingredient counts for the first 75 in 100 of its time from full potency to
-  gone, then tapers unseen. The bowl lasts 20 game minutes a portion of potent protein (30 at least, 12 hours at
-  most), so a 1 kg fish's 3 portions make an hour. Right feel?
+  gone, then tapers unseen. Right feel?
 - **Long soaks ×6:** dried peas and beans soak 8 and 10 hours, salted herring 12, which ×6 is 2 to 3 game days in
   prep before they show. Keep it, or cap prep?
 - **A fish given never comes back out** of the pot (you could take one back before). Fine?

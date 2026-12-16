@@ -315,10 +315,10 @@ test('the cold: three levels from the temperature and the time, less warmth; non
 
 test("the stew's buff stands still in town and asleep, and runs down by the water (D172)", () => {
   const base = game();
-  let s = /** @type {GameState} */ ({ ...base, location: 'town', spot: 'inn', stew: { pot: [potent(fish('northern-pike', 'rare'), base.time, 3)], gave: base.time } });
+  let s = /** @type {GameState} */ ({ ...base, location: 'town', spot: 'inn', stew: { pot: [potent(fish('roach', 'rare'), base.time, 3)], gave: base.time } });
   s = eatStew(s).state;
   const left = (/** @type {GameState} */ g) => /** @type {number} */ (g.buffs.find((b) => b.id === 'perpetual-stew')?.until) - g.time;
-  assert.equal(left(s), 60, 'a rare pike, plain eating, three portions');
+  assert.equal(left(s), 60, 'a roach, poor eating: three portions count as one and a half (D138, D255)');
   /** @param {GameState} from @param {number} minutes @param {{ asleep?: boolean }} [how] */
   const pass = (from, minutes, how) => {
     const g = structuredClone(from);

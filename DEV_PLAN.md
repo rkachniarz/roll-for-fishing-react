@@ -210,9 +210,11 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
   tuned to that.
   - **Built** (2026-12-16, D255): `src/engine/stew.js`, `state.stew` (save version 43, a new stream, `stew`); the
     ingredients and each home's lists in `content/rules/pantry.json`, the rules in `content/rules/stew.json`, all
-    placeholder; the * items researched into `docs/sources.md`. Measured in `test/stew.test.js` and history.md: about
-    11 things brought a day, 4% protein; about 3 kinds potent of an evening; Hearty on about 1 evening in 3 with the
-    player's fish, hardly ever without.
+    placeholder; the * items researched into `docs/sources.md`. Reworked the same day after the owner's answers:
+    bowls take only from what is ready, guests eat at supper, Hearty counts kinds of food, protein about 8%, 40
+    minutes a portion. Measured in `test/stew.test.js` and history.md: about 12 things brought a day; about 3 kinds
+    potent of an evening; Hearty on about 1 evening in 4 with the player's fish, 2 in 100 without; bowls of 1.5 hours
+    without it, 2 to 4 with it; the player's fish always reaches the pot.
 
 - [ ] **8.34** The inn's figures follow the list (the owner's answers of 2026-12-16; D248's open items). The
   regulars' figures (the Drunk, the Onion Grandma, the Alchemist, the scrap dealer) stand in the room only while the

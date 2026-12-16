@@ -1,16 +1,18 @@
 // @ts-check
 // The stew's shared pot (8.32, D255): the first part of the stew as the world sim's end result (docs/ideas.md, "The
 // stew as the world sim's end result"). Every ingredient is tracked on its own, a player's fish too: it is in prep off
-// the pot, then in the pot building up (edible, eaten, not counted), then potent (counted for the bowl's buff, and the
-// only stage the player sees), then tapering as it melts into the base (edible, not counted), then gone. Its times are
+// the pot, then in the pot building up (not yet ready: no bowl takes from it), then potent (ladled, counted for the
+// bowl's buff, and the only stage the player sees), then tapering as it melts into the base (ladled, not counted), then
+// gone. Its times are
 // the real cooking times (content/rules/pantry.json, docs/sources.md "The stew's cooking times") ×`timeScale` on the
 // game clock. It lasts a number of portions too: a fish's from its weight, anything else's from its delivery size;
-// every bowl ladled takes one portion of everything edible.
+// every bowl ladled takes one portion of everything potent or tapering (`ladle`), so a fish always reaches the pot.
 //
 // The pot steps with `stepTime` every half hour (passage.js), as the pools do (D157): each guest who walks into the
-// inn in the step (the day's schedule, D248, D254) eats a bowl and brings an item from their home's list for the
-// season, nudged by a few traits (`traits` in rules/stew.json); a guest with nothing gets the Onion Grandma's onion; on
-// a slow day the innkeeper's wife adds something from her larder. The base (onions, potatoes, water) is always there
+// inn in the step (the day's schedule, D248, D254) brings an item from their home's list for the
+// season as they come, nudged by a few traits (`traits` in rules/stew.json), and eats a bowl at supper if lodging or
+// still in then, else as they come (`eatsAt`); a guest with nothing gets the Onion Grandma's onion; on a slow day
+// (few kinds of food in) the innkeeper's wife adds something from her larder. The base (onions, potatoes, water) is always there
 // and isn't tracked. The player gives to take: they may eat once they've put a fish in since the last sunrise
 // (`canEat`; their actions are in barter.js).
 //
@@ -24,7 +26,7 @@
 import { content } from '../generated/content.js';
 import { RARITIES, fishWeight } from './fish.js';
 import { clock } from './time.js';
-import { dayParts, visitor } from './inn.js';
+import { dayParts, isLocal, visitor } from './inn.js';
 
 /** @typedef {import('./fish.js').FishInstance} FishInstance */
 /** @typedef {import('./values.js').Effect} Effect */
@@ -112,8 +114,14 @@ export function stageOf(item, now) {
   return 'gone';
 }
 
-/** In the pot and eaten from: building, potent or tapering. @param {PotItem} item @param {number} now */
+/** In the pot: building up, potent or tapering. @param {PotItem} item @param {number} now */
 export const edible = (item, now) => ['building', 'potent', 'tapering'].includes(stageOf(item, now));
+
+/** Ready, so a bowl takes from it: potent or tapering; what is still building up is left alone. @param {PotItem} item @param {number} now */
+export const ladled = (item, now) => ['potent', 'tapering'].includes(stageOf(item, now));
+
+/** An item's kind of food (the pantry's kinds): a player's fish is protein. @param {PotItem} item */
+export const foodKind = (item) => (item.fish ? 'protein' : ingredient(item.id).kind);
 
 /** What is potent now: what counts, and all the player sees. @param {PotItem[]} pot @param {number} now */
 export const potentNow = (pot, now) => pot.filter((i) => stageOf(i, now) === 'potent');
@@ -140,7 +148,7 @@ export function potentList(pot, now) {
 export const tidy = (pot, now) => pot.filter((i) => stageOf(i, now) !== 'gone');
 
 /**
- * A bowl ladled out: one portion of everything edible, and what has run out or melted away taken out. Returns a new
+ * A bowl ladled out: one portion of everything ready (potent or tapering; what is still building up is left alone), and what has run out or melted away taken out. Returns a new
  * pot.
  * @param {PotItem[]} pot
  * @param {number} now
@@ -148,7 +156,7 @@ export const tidy = (pot, now) => pot.filter((i) => stageOf(i, now) !== 'gone');
  */
 export function ladle(pot, now) {
   return tidy(
-    pot.map((i) => (edible(i, now) ? { ...i, portions: i.portions - 1 } : i)),
+    pot.map((i) => (ladled(i, now) ? { ...i, portions: i.portions - 1 } : i)),
     now,
   );
 }
@@ -184,14 +192,15 @@ export function thickness(pot, now) {
 
 /**
  * Hearty (D255): potent solids heavier than `hearty.solids`, protein potent (a player's fish or a guest's), and at
- * least `hearty.kinds` other kinds potent.
+ * least `hearty.kinds` other kinds of food potent (the pantry's kinds: green, root, grain…; the owner, 2026-12-16).
  * @param {PotItem[]} pot
  * @param {number} now
  */
 export function isHearty(pot, now) {
   const { hearty } = content.rules.stew;
   const potent = potentNow(pot, now);
-  const others = new Set(potent.filter((i) => !timesOf(i).protein).map(kindKey));
+  // Kinds of food (the owner, 2026-12-16), not ingredients: cabbage and leek are both green.
+  const others = new Set(potent.map(foodKind).filter((k) => !content.rules.stew.kinds[k]?.protein));
   return thickness(pot, now) > hearty.solids && potent.some((i) => timesOf(i).protein) && others.size >= hearty.kinds;
 }
 
@@ -330,9 +339,23 @@ export function delivery(npc, season, dice) {
 }
 
 /**
- * A half-hour step of the pot (D255), from `before` to `state.time`, after the inn's day is rolled: each guest who
- * walks in during the step, in the order they come, eats a bowl and brings their delivery; on a slow day (fewer than
- * `wife.below` kinds edible) the innkeeper's wife may add from her larder; a player's fish that turns potent in the
+ * When a guest eats their bowl (D255; the owner, 2026-12-16): at supper, the start of the `supper` part of the day
+ * (rules/stew.json), if they came before it and are still in then, or are lodging (a traveller); else as they come.
+ * So the pot is busiest at supper. The night's guests, after supper, eat as they come.
+ * @param {import('./inn.js').Visit} visit
+ */
+export function eatsAt(visit) {
+  const supper = dayParts(visit.arrive).find((p) => p.part === content.rules.stew.supper)?.from;
+  if (supper === undefined || visit.arrive >= supper) return visit.arrive;
+  const lodging = visit.group !== undefined && !isLocal(visit.group);
+  return lodging || visit.leave > supper ? supper : visit.arrive;
+}
+
+/**
+ * A half-hour step of the pot (D255), from `before` to `state.time`, after the inn's day is rolled: in time order,
+ * each guest who walks in during the step brings their delivery, and each guest whose meal falls in the step
+ * (`eatsAt`) eats a bowl; on a slow day (fewer than `wife.below` kinds of food in the pot) the innkeeper's wife may add
+ * from her larder; a player's fish that turns potent in the
  * step is told (`stew-ready`); what is gone is taken out. Changes `state` in place.
  * @param {{ seed: number, time: number, stew?: Stew, inn?: import('./inn.js').Inn }} state
  * @param {number} before
@@ -345,16 +368,27 @@ export function stepStew(state, before, days, dice) {
   const now = state.time;
   const season = clock(now).season;
   let { pot, gave } = state.stew ?? emptyStew();
-  const visits = [...new Set(days.filter(Boolean))].flatMap((d) => /** @type {InnDay} */ (d).visits).filter((v) => v.arrive > before && v.arrive <= now);
-  visits.sort((a, b) => a.arrive - b.arrive);
-  for (const visit of visits) {
-    pot = ladle(pot, visit.arrive);
+  const within = (/** @type {number} */ t) => t > before && t <= now;
+  /** @type {{ at: number, eats: boolean, visit: import('./inn.js').Visit }[]} */
+  const happenings = [];
+  for (const visit of [...new Set(days.filter(Boolean))].flatMap((d) => /** @type {InnDay} */ (d).visits)) {
+    if (within(visit.arrive)) happenings.push({ at: visit.arrive, eats: false, visit });
+    const meal = eatsAt(visit);
+    if (within(meal)) happenings.push({ at: meal, eats: true, visit });
+  }
+  // In time order; at the same moment the delivery before the bowl, as one walking in.
+  happenings.sort((a, b) => a.at - b.at || Number(a.eats) - Number(b.eats));
+  for (const { at, eats, visit } of happenings) {
+    if (eats) {
+      pot = ladle(pot, at);
+      continue;
+    }
     const npc = visitor(state.seed, visit, state.inn?.memories);
     const by = visit.id ?? `guest/${visit.guest}`;
-    for (const id of delivery({ ...npc, id: visit.id }, season, dice).items) pot = [...pot, brought(id, by, visit.arrive)];
+    for (const id of delivery({ ...npc, id: visit.id }, season, dice).items) pot = [...pot, brought(id, by, at)];
   }
   const { wife } = content.rules.stew;
-  const kinds = new Set(pot.filter((i) => edible(i, now)).map(kindKey));
+  const kinds = new Set(pot.filter((i) => edible(i, now)).map(foodKind));
   if (kinds.size < wife.below && dice.roll100() <= wife.chance) {
     const larder = content.rules.pantry.larder;
     pot = [...pot, brought(larder[dice.getRandomNumber(0, larder.length - 1)], 'wife', now)];

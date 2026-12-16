@@ -1489,12 +1489,19 @@ and D219 (the last with all of the phase stood in on the engine before it); what
   wife's larder on slow days. The player gives to take (a fish since sunrise); the bowl's buff from what is potent,
   its length from potent protein, a guest's counting fully; Hearty for a thick, varied pot; the stew window lists only
   what is potent; the moment the player's fish reaches the pot is logged. The * items researched into
-  `docs/sources.md`. **Measured** (three seeds, two seasons each from a new game's start, a throwaway script; the
-  long-run checks are in `test/stew.test.js`): 11.5 things brought a day, 4% of them protein, 12% the Grandma's onion,
-  0.8 a day from the innkeeper's wife; 48 of the 48 kinds came in. **A typical evening** (20:00): 5.9 items edible,
-  4.6 kinds, 2.9 of them potent and shown; a bowl of 37 minutes; Hearty on 1% of evenings, protein potent on 8%. **With
-  the player's fish** (a 1.2 kg bream put in at 15:00, 4 portions): 6.8 items edible, 3.8 kinds potent, a bowl of 73
-  minutes, Hearty on 34% of evenings. The pot never held more than 23 items. Before tuning (a kind counting for half
-  its stretch from full to gone, Hearty over 175 g, 10 minutes a portion): 2.3 kinds potent of an evening, Hearty on
-  11% with the player's fish and never without, bowls of 33 to 37 minutes; so `potent` went to 75, Hearty's solids to
-  150 g and a portion to 20 minutes.
+  `docs/sources.md`. **Reworked the same day after the owner's answers to a review:** bowls take only from what is potent
+  or tapering, so a fish always reaches the pot (a 25 cm perch had arrived only 56% of the time); Hearty and the
+  innkeeper's wife's slow day count kinds of food, not ingredients; guests bring on arrival but eat at supper if
+  lodging or still in then; protein weighs 3 in a list (from 1); 40 minutes a portion (from 20); mushrooms give Stuff
+  Find. **Measured** after it (three seeds, two seasons each from a new game's start, a throwaway script; the
+  long-run checks are in `test/stew.test.js`): 12.1 things brought a day, 8% of them protein, 11% the Grandma's
+  onion, 1.4 a day from the innkeeper's wife; all 48 kinds came in. **A typical evening** (20:00) without the
+  player's fish: 6.3 items in the pot, 3.0 kinds potent and shown, protein potent on 17% of evenings, a bowl of 96
+  minutes, Hearty on 2%. **With the player's fish** put in at 15:00: a 1.2 kg bream (4 portions) 4.0 kinds potent, a
+  bowl of 223 minutes, Hearty on 26%; a 0.7 kg bream (2 portions) a bowl of 135 minutes, Hearty on 24%; a 25 cm perch
+  (1 portion) 112 minutes, Hearty on 22%, and it reached the pot every time (99% counted, the last day's fish still
+  cooking when the run ended). The pot never held more than 27 items. **First measured** (before the rework): 11.5
+  things a day, 4% protein; 2.9 kinds potent of an evening; bowls of 37 minutes without the player's fish and 73 with
+  the big bream; Hearty on 1% and 34%; at most 23 items. Before that first tuning (a kind counting for half its
+  stretch from full to gone, Hearty over 175 g, 10 minutes a portion): 2.3 kinds potent of an evening, Hearty on 11%
+  with the player's fish and never without; so `potent` went to 75, Hearty's solids to 150 g.

@@ -17,7 +17,7 @@
       "$ref": "common.schema.json#/definitions/text"
     },
     "hearty": {
-      "description": "The Hearty bonus (D255): potent solids heavier than `solids` grams a bowl (the base left out), with protein potent and at least `kinds` other kinds; it adds `effects`, named `name` on the buff.",
+      "description": "The Hearty bonus (D255): potent solids heavier than `solids` grams a bowl (the base left out), with protein potent and at least `kinds` other kinds of food (the kinds below, not ingredients); it adds `effects`, named `name` on the buff.",
       "type": "object",
       "properties": {
         "name": {
@@ -139,8 +139,20 @@
         "additionalProperties": false
       }
     },
+    "supper": {
+      "description": "The part of the day whose start is supper (D255): a guest in the inn then, or lodging, eats their bowl at that moment; one who comes and goes before eats as they come, one who comes after as they come.",
+      "enum": [
+        "dawn",
+        "morning",
+        "noon",
+        "afternoon",
+        "sunset",
+        "evening",
+        "night"
+      ]
+    },
     "wife": {
-      "description": "The innkeeper's wife: on a half-hour step when fewer than `below` kinds are in the pot (a slow day), a `chance` in a hundred she adds something from her larder.",
+      "description": "The innkeeper's wife: on a half-hour step when fewer than `below` kinds of food are in the pot (a slow day), a `chance` in a hundred she adds something from her larder.",
       "type": "object",
       "properties": {
         "below": {
@@ -254,7 +266,8 @@
     "kinds",
     "kindCap",
     "traits",
-    "wife"
+    "wife",
+    "supper"
   ],
   "additionalProperties": false
 }

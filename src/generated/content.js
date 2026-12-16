@@ -19466,7 +19466,7 @@ export const content = {
       "potent": 75,
       "bowlsPerKg": 3,
       "length": {
-        "perPortion": 20,
+        "perPortion": 40,
         "least": 30,
         "most": 720
       },
@@ -19476,7 +19476,7 @@ export const content = {
             "value": "fishingSkill",
             "add": 1
           },
-          "weight": 1,
+          "weight": 3,
           "protein": true
         },
         "smoked": {
@@ -19516,8 +19516,8 @@ export const content = {
         },
         "mushroom": {
           "effect": {
-            "value": "treasureFind",
-            "add": 4
+            "value": "stuffFind",
+            "add": 5
           },
           "weight": 5
         },
@@ -19551,6 +19551,7 @@ export const content = {
           "other": 30
         }
       },
+      "supper": "evening",
       "wife": {
         "below": 4,
         "chance": 5

@@ -9,13 +9,14 @@ import { content } from '../src/generated/content.js';
 import { deserialize, diceFrom, newGame, serialize } from '../src/engine/state.js';
 import { addToStew, eatStew } from '../src/engine/barter.js';
 import { passTime } from '../src/engine/passage.js';
-import { stepInn } from '../src/engine/inn.js';
+import { dayParts, stepInn } from '../src/engine/inn.js';
 import { fishWeight } from '../src/engine/fish.js';
 import { clock } from '../src/engine/time.js';
 import {
   bowlOf,
   canEat,
   delivery,
+  eatsAt,
   edible,
   emptyStew,
   fishPortions,
@@ -69,7 +70,8 @@ const diceOf = (seed) => diceFor(createRng(seed));
 
 test("an ingredient's life: prep, building up, potent, tapering, gone, on the real times ×6 (D255)", () => {
   assert.equal(rules.timeScale, 6, 'the owner, 2026-12-16');
-  // Fish balls (the owner's example): in prep 3 hours, potent 1.5 hours later, gone 6 hours after going in.
+  // Fish balls (the owner's example): in prep 3 hours, potent 1.5 hours after reaching the pot, gone 6 hours after
+  // reaching it, so 9 hours after it was handed over (the owner, 2026-12-16: kept as built).
   const balls = { id: 'fish', fish: fish('perch', 30), by: 'player', added: 0, portions: 3 };
   assert.equal(fishStyle(balls.fish), 'balls');
   const life = lifeOf(balls);
@@ -155,7 +157,9 @@ test("what a guest brings: their home's list for the season, the farms by ring; 
   }
   assert.deepEqual(Object.keys(got).sort(), ['goat', 'lamb', 'sorrel']);
   const protein = (got.lamb + got.goat) / 2000;
-  assert.ok(protein > 0.2 && protein < 0.36, `ring 3's summer protein ${protein}: weight 1 each against sorrel's 5`);
+  const w = rules.kinds.protein.weight;
+  const want = (2 * w) / (2 * w + rules.kinds.green.weight);
+  assert.ok(Math.abs(protein - want) < 0.04, `ring 3's summer protein ${protein}: weight ${w} each against sorrel's ${rules.kinds.green.weight}`);
 });
 
 test('traits nudge a delivery: generous brings two, greedy or thrifty sometimes nothing, wasteful sometimes from another list (D255)', () => {
@@ -240,17 +244,20 @@ test("the bowl: the base's warmth, each potent kind's effect up to its cap, the 
   assert.equal(bowlOf([item({ id: 'lamb', portions: 12 }, now, 0)], now).minutes, rules.length.least);
 });
 
-test('Hearty: potent solids outweigh the broth, with protein and three other kinds in; thickness from the list (D255)', () => {
+test('Hearty: potent solids outweigh the broth, with protein and three other kinds of food in; thickness from the list (D255)', () => {
   const now = game().time;
-  const veg = ['white-cabbage', 'carrots', 'beetroot'].map((id) => item({ id }, now));
+  // Green, root and grain: three kinds of food.
+  const veg = ['white-cabbage', 'carrots', 'pearl-barley'].map((id) => item({ id }, now));
   const herring = item({ id: 'salted-herring' }, now);
   const perch = item({ fish: fish('perch', 30) }, now);
-  assert.equal(thickness(veg, now), 60 + 40 + 50);
-  assert.equal(thickness([...veg, perch], now), 150 + content.rules.pantry.fish.balls.grams);
+  assert.equal(thickness(veg, now), 60 + 40 + 30);
+  assert.equal(thickness([...veg, perch], now), 130 + content.rules.pantry.fish.balls.grams);
   assert.ok(isHearty([...veg, perch], now), "with the player's fish");
   assert.ok(isHearty([...veg, herring], now), "with a guest's protein just as well");
   assert.ok(!isHearty(veg, now), 'no protein');
   assert.ok(!isHearty([...veg.slice(0, 2), perch], now), 'two other kinds only');
+  const twoKinds = ['white-cabbage', 'leek', 'carrots', 'beetroot'].map((id) => item({ id }, now));
+  assert.ok(!isHearty([...twoKinds, perch], now), 'four ingredients, but two kinds of food (the owner, 2026-12-16)');
   const thin = ['dill', 'chives', 'bay-leaf'].map((id) => item({ id }, now));
   assert.ok(!isHearty([...thin, item({ id: 'smoked-goose-breast' }, now)], now), 'varied but thin');
   const bowl = bowlOf([...veg, perch], now);
@@ -282,10 +289,79 @@ test('the player sees only what is potent now, each kind once; the moment their 
   const state = { seed: 1, time: full + 10, stew: { pot: [perch], gave: 0 } };
   assert.deepEqual(stepStew(state, full - 20, [], diceOf(1)), [{ type: 'stew-ready', fish: perch.fish }]);
   assert.deepEqual(stepStew({ ...state, time: full + 40 }, full + 10, [], diceOf(1)), []);
-  // Eating takes a portion of everything edible, nothing in prep.
+  // Eating takes a portion of what is potent or tapering; nothing in prep or still building up (the owner, 2026-12-16).
   const after = ladle(pot, now);
   assert.equal(after.find((i) => i.id === 'beetroot')?.portions, 15);
-  assert.equal(after.find((i) => i.id === 'carrots')?.portions, 9);
+  assert.equal(after.find((i) => i.id === 'carrots')?.portions, 10);
+  assert.equal(after.find((i) => i.id === 'leek')?.portions, 9);
+  assert.equal(after.find((i) => i.id === 'white-cabbage')?.portions, 9);
+});
+
+test('guests bring on arrival but eat at supper: lodgers and those still in then; day guests as they come (D255)', () => {
+  const s = game({ hour: 8 });
+  const parts = dayParts(s.time);
+  const supper = /** @type {number} */ (parts.find((p) => p.part === rules.supper)?.from);
+  const at = (/** @type {string} */ part) => /** @type {number} */ (parts.find((p) => p.part === part)?.from) + 5;
+  const lodger = { guest: 80, group: /** @type {const} */ ('city'), arrive: at('morning'), leave: at('noon') };
+  const dayGuest = { guest: 81, group: /** @type {const} */ ('villagers'), arrive: at('morning'), leave: at('noon') };
+  const stays = { guest: 82, group: /** @type {const} */ ('villagers'), arrive: at('afternoon'), leave: supper + 60 };
+  const late = { guest: 83, group: /** @type {const} */ ('townsfolk'), arrive: at('night'), leave: at('night') + 90 };
+  assert.equal(eatsAt(lodger), supper, 'lodging: supper');
+  assert.equal(eatsAt(dayGuest), dayGuest.arrive, 'gone before supper: as they come');
+  assert.equal(eatsAt(stays), supper, 'still in at supper');
+  assert.equal(eatsAt(late), late.arrive, 'after supper: as they come');
+  assert.equal(eatsAt({ id: 'drunk', arrive: at('afternoon'), leave: supper + 30 }), supper, 'a regular in at supper too');
+  // In the pot: the lodger's delivery comes in the morning, the bowl at supper.
+  const cabbage = item({ id: 'white-cabbage', portions: 25 }, supper);
+  const day = { from: parts[0].from, to: parts[parts.length - 1].to, visits: [lodger] };
+  const state = { seed: s.seed, time: at('morning'), stew: { pot: [cabbage], gave: null }, inn: { ...s.inn, day } };
+  stepStew(state, at('morning') - 10, [day], diceOf(3));
+  assert.ok(state.stew.pot.some((i) => i.by === 'guest/80'), 'brought as they walk in');
+  assert.equal(state.stew.pot.find((i) => i.id === 'white-cabbage')?.portions, 25, 'not eaten yet');
+  state.time = supper;
+  stepStew(state, supper - 30, [day], diceOf(3));
+  assert.equal(state.stew.pot.find((i) => i.id === 'white-cabbage')?.portions, 24, 'eaten at supper');
+});
+
+test("a player's fish always reaches the pot: bowls never take from what is still building up (D255)", () => {
+  for (const f of [fish('perch', 25), fish('bleak', 10)]) {
+    const s = game({ hour: 6 });
+    const state = { seed: s.seed, time: s.time, stew: putFish(emptyStew(), f, s.time), inn: s.inn };
+    const portions = state.stew.pot[0].portions;
+    // A day guest walking in, and eating, every half hour.
+    const visits = Array.from({ length: 30 }, (_, n) => ({ guest: 100 + n, group: /** @type {const} */ ('villagers'), arrive: s.time + 30 * n + 15, leave: s.time + 30 * n + 20 }));
+    const day = { from: s.time - 60, to: s.time + DAY, visits };
+    const dice = diceOf(21);
+    /** @type {any[]} */
+    const told = [];
+    for (let step = 0; step < 30; step++) {
+      const before = state.time;
+      state.time += 30;
+      if (state.stew.pot.some((i) => i.fish && stageOf(i, state.time) === 'potent')) {
+        assert.equal(state.stew.pot.find((i) => i.fish)?.portions, portions, `${f.species}: whole when it turns potent`);
+      }
+      told.push(...stepStew(state, before, [day], dice));
+    }
+    assert.deepEqual(told, [{ type: 'stew-ready', fish: f }], `${f.species} (${fishStyle(f)}) is told once`);
+  }
+});
+
+test("the innkeeper's wife counts kinds of food for a slow day, not ingredients (D255)", () => {
+  const now = game().time;
+  const tries = (/** @type {PotItem[]} */ pot) => {
+    let added = 0;
+    const dice = diceOf(31);
+    for (let n = 0; n < 2000; n++) {
+      const state = { seed: 1, time: now, stew: { pot, gave: null } };
+      stepStew(state, now - 30, [], dice);
+      if (state.stew.pot.some((i) => i.by === 'wife')) added++;
+    }
+    return added / 2000;
+  };
+  const greens = ['white-cabbage', 'leek', 'dill', 'garlic', 'sorrel'].map((id) => item({ id }, now));
+  const four = ['white-cabbage', 'carrots', 'pearl-barley', 'bay-leaf'].map((id) => item({ id }, now));
+  assert.ok(Math.abs(tries(greens) - rules.wife.chance / 100) < 0.02, 'five greens are one kind: a slow day');
+  assert.equal(tries(four), 0, 'four kinds of food: not slow');
 });
 
 test('the pot steps with time from its own stream, and only that stream moves for it (D4, D53, D255)', () => {

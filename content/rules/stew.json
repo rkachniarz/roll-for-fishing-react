@@ -7,15 +7,15 @@
   "timeScale": 6,
   "potent": 75,
   "bowlsPerKg": 3,
-  "length": { "perPortion": 20, "least": 30, "most": 720 },
+  "length": { "perPortion": 40, "least": 30, "most": 720 },
   "kinds": {
-    "protein": { "effect": { "value": "fishingSkill", "add": 1 }, "weight": 1, "protein": true },
+    "protein": { "effect": { "value": "fishingSkill", "add": 1 }, "weight": 3, "protein": true },
     "smoked": { "effect": { "value": "warmth", "add": 1 }, "weight": 2 },
     "egg": { "effect": { "value": "baitRecovery", "add": 5 }, "weight": 5 },
     "root": { "effect": { "value": "warmth", "add": 1 }, "weight": 5 },
     "green": { "effect": { "value": "fishFind", "add": 1 }, "weight": 5 },
     "grain": { "effect": { "value": "castScatter", "add": -4 }, "weight": 5 },
-    "mushroom": { "effect": { "value": "treasureFind", "add": 4 }, "weight": 5 },
+    "mushroom": { "effect": { "value": "stuffFind", "add": 5 }, "weight": 5 },
     "spice": { "effect": { "value": "featureChance", "add": 6 }, "weight": 5 },
     "sweet": { "effect": { "value": "twinChance", "add": 3 }, "weight": 5 }
   },
@@ -26,6 +26,7 @@
     "thrifty": { "nothing": 30 },
     "wasteful": { "other": 30 }
   },
+  "supper": "evening",
   "wife": { "below": 4, "chance": 5 },
   "effects": [{ "value": "warmth", "add": 2 }],
   "flavours": 3,
