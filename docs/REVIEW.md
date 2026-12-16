@@ -49,16 +49,6 @@ placeholder; the cooking times and their sources are in `docs/sources.md`, the m
 - **The wording** of the innkeeper waving you off, the line when your fish cooks into the stew, and the stew window's
   lines are placeholders (`?ph`).
 
-## The Mage Tower and its pool: Claude's guesses (docs/ideas.md, 2026-12-16)
-
-- **The lake sits on a huge crossing of magic lines,** which is why its water is magic and the elves built their
-  capital there. Keep it?
-- **The cull's "healthy number"** isn't set: Claude would say the pool's normal number (D157), with Milena asking
-  again once it's back above one and a half times that. Fine?
-- **Which magical koi and goldfish:** glowing at night and the dragon-whiskered koi were Claude's examples. How many
-  fish, and which?
-- **The old mage's name** isn't set.
-
 ## The lost fishers: Claude's guesses (2026-12-15, ideas.md)
 
 - **The four demo stories:** Wojtek Sadura (reedy shore, joined the King), Halvar (river mouth, the flood), Agata
