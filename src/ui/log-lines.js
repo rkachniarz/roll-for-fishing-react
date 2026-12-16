@@ -127,7 +127,9 @@ function describeEvent(e) {
     }
     case 'ate-stew':
       return [
-        t('log.ate-stew', { hours: hoursText(Math.max(30, e.minutes)) }),
+        t('log.ate-stew', { hours: hoursText(e.minutes) }),
+        // A thick, varied pot (D255).
+        ...(e.hearty ? [' ', t('log.ate-stew-hearty')] : []),
         // One of the fish in it, and how it eats (D138).
         ...(content.fish[e.taste]?.tasteLine ? [' ', t('log.stew-taste', { fish: t(content.fish[e.taste].name), taste: t(content.fish[e.taste].tasteLine) })] : []),
       ];
@@ -149,7 +151,11 @@ function describeEvent(e) {
       const line = content.fish[e.fish.species]?.tasteLine;
       return [...tParts('log.ate-fish', { fish: fishLink(e.fish) }), ...(line ? [' ', t(line)] : []), ...(e.queasy ? [' ', t('log.queasy')] : [])];
     }
+    // Give to take (D255): no fish given since sunrise.
+    case 'stew-refused':
+      return [t('log.stew-refused')];
     case 'stewed':
+    case 'stew-ready':
     case 'to-aquarium':
     case 'twin':
     case 'twin-escaped':

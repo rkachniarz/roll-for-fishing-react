@@ -14,6 +14,7 @@ import { iconName, paintIcon } from '../scene/icons.js';
 import { paintFace } from '../scene/faces.js';
 import { bagSlot, bagTab, effectsText, hoursText, link, pickSlot, rarityColour, slot, tasteLines, weightText } from './links.js';
 import { bowlOf, canTrade, costStatus, offersFor } from '../engine/barter.js';
+import { canEat } from '../engine/stew.js';
 import { vendorStatus } from '../engine/schedule.js';
 import { bindTip, usingTouch } from './tooltip.js';
 import { EQUIPMENT_SLOTS, fits } from '../engine/equipment.js';
@@ -383,7 +384,7 @@ function fishSlot(fish, count, index) {
  * (R17.5), by the kind of vendor.
  * @param {GameState} state
  * @param {string} id  The vendor.
- * @param {{ trade: (offer: string) => void, stew: (index: number) => void, unstew: (index: number) => void, eat: () => void,
+ * @param {{ trade: (offer: string) => void, stew: (index: number) => void, eat: () => void,
  *   toTank: (index: number) => void, fromTank: (index: number) => void, feed?: () => void }} on
  */
 export function shopPane(state, id, on) {
@@ -417,24 +418,27 @@ export function shopPane(state, id, on) {
 }
 
 /**
- * The perpetual stew (R18.7, R19.4): the bucket on one side, the pot on the
- * other, and what a bowl would give now.
+ * The perpetual stew (R18.7, R19.4, D255): the bucket, to give a fish to the shared pot; what is potent in the pot now,
+ * as a plain list (nothing in prep or building up, nothing tapering); what a bowl would give now; whether the player
+ * has given today; and the button to eat, which the innkeeper refuses with a line without a fish given since sunrise.
  * @param {GameState} state
- * @param {{ stew: (index: number) => void, unstew: (index: number) => void, eat: () => void }} on
+ * @param {{ stew: (index: number) => void, eat: () => void }} on
  */
 function stewPane(state, on) {
-  const pot = state.stewPot ?? [];
-  const bowl = bowlOf(pot);
-  const eat = el('button', { type: 'button', className: 'trade-button', textContent: t('stew.eat'), disabled: !pot.length });
+  const pot = state.stew?.pot ?? [];
+  const bowl = bowlOf(pot, state.time);
+  const eat = el('button', { type: 'button', className: 'trade-button', id: 'eatStew', textContent: t('stew.eat') });
   eat.addEventListener('click', on.eat);
   return [
     el('p', { className: 'muted', textContent: t('stew.bucket') }),
     el('div', { className: 'grid' }, state.bucket.map((b, i) => clickSlot(slot({ kind: 'fish', fish: b.fish }, b.count), () => on.stew(i)))),
     el('p', { className: 'muted', textContent: t('stew.pot') }),
-    pot.length
-      ? el('div', { className: 'grid' }, pot.map((f, i) => clickSlot(slot({ kind: 'fish', fish: f }), () => on.unstew(i))))
+    bowl.potent.length
+      ? el('ul', { className: 'stew-list' }, bowl.potent.map((name) => el('li', { textContent: t(name) })))
       : el('p', { className: 'muted', textContent: t('stew.empty') }),
-    ...(pot.length ? [el('p', { className: 'tip-good', textContent: t('stew.bowl', { hours: hoursText(Math.max(30, bowl.minutes)), effects: effectsText(bowl.effects) }) })] : []),
+    el('p', { className: 'tip-good', textContent: t('stew.bowl', { hours: hoursText(bowl.minutes), effects: effectsText(bowl.effects) }) }),
+    ...(bowl.hearty ? [el('p', { className: 'tip-good', textContent: t('stew.hearty') })] : []),
+    el('p', { className: 'muted', textContent: t(canEat(state) ? 'stew.given' : 'stew.give') }),
     eat,
   ];
 }

@@ -3,7 +3,7 @@
 // steps (R11.4), and buffs that last game time running out (R19.5). A cast
 // that went out and ended takes one step; waiting or sleeping in town takes
 // as many as it lasts (R17.2), and nothing else of a cast happens then. The
-// stew's buff stands still in town and asleep (D172).
+// stew's buff stands still in town and asleep (D172); its shared pot cooks on (D255).
 //
 // Trap: Time moves in half-hour steps through `stepTime`, for a cast and for `wait:` and `sleep:`;
 // buffs with `until` end here. `stepTime` and `passTime` take the whole dice record, as the pools
@@ -19,6 +19,7 @@ import { stepWind, windStart } from './wind.js';
 import { partKey, stepPools } from './pool.js';
 import { omenNow, rollOmens } from './omens.js';
 import { stepInn } from './inn.js';
+import { stepStew } from './stew.js';
 import { content } from '../generated/content.js';
 
 /** @typedef {import('./state.js').GameState} GameState */
@@ -29,7 +30,7 @@ import { content } from '../generated/content.js';
  * One half-hour step. Changes `state` in place (a copy the caller owns).
  * @param {GameState} state
  * @param {Record<string, Dice>} dice  The state's dice (diceFrom): the weather from `weather`, its direction from
- *   `wind`, the pools from `pool` and `condition`, the inn's day from `inn`.
+ *   `wind`, the pools from `pool` and `condition`, the inn's day from `inn`, the pot from `stew`.
  * @param {{ asleep?: boolean }} [how]  Asleep, buffs that hold (D172) don't run down, wherever the player is.
  * @returns {GameEvent[]}
  */
@@ -64,7 +65,10 @@ export function stepTime(state, dice, how = {}) {
   // The green sun at sunrise, the blood moon at sunset (D211), after the weather moved.
   events.push(...rollOmens(state, before, dice.omens));
   // Who is in the inn, rolled at sunrise for the day ahead (D241, D248), from its own stream.
+  const innDay = state.inn?.day;
   stepInn(state, dice.inn);
+  // The shared pot (D255): the guests who walked in this step eat and bring, from its own stream.
+  events.push(...stepStew(state, before, [innDay, state.inn?.day], dice.stew));
   // The wind veers and backs on its own flower (D176).
   state.wind = stepWind(state.wind ?? windStart(), clock(state.time).season, dice.wind);
   // The water follows the air, a day behind (D149).

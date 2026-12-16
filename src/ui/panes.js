@@ -12,7 +12,7 @@
 //   bags.
 
 import { createBench } from '../dev.js';
-import { addToStew, eatStew, feedTank, fromAquarium, takeFromStew, trade } from '../engine/barter.js';
+import { addToStew, eatStew, feedTank, fromAquarium, trade } from '../engine/barter.js';
 import { useItem } from '../engine/buffs.js';
 import { useEventItem } from '../engine/events.js';
 import { equip, EQUIPMENT_SLOTS, fits, hookFish, moveEquipped, moveInBags, quickEquip, unequip } from '../engine/equipment.js';
@@ -162,7 +162,6 @@ export function renderPane() {
         ...shopPane(s, /** @type {string} */ (s.shop), {
           trade: (offer) => changeState(trade(/** @type {GameState} */ (state), /** @type {string} */ (s.shop), offer)),
           stew: (i) => changeState(addToStew(/** @type {GameState} */ (state), i)),
-          unstew: (i) => changeState(takeFromStew(/** @type {GameState} */ (state), i)),
           eat: () => changeState(eatStew(/** @type {GameState} */ (state))),
           toTank: (i) => toTankWarned(i),
           fromTank: (i) => changeState(fromAquarium(/** @type {GameState} */ (state), i)),

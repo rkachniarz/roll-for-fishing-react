@@ -1,0 +1,118 @@
+{
+  "$schema": "../../schemas/pantry.schema.json",
+  "id": "pantry",
+  "placeholder": true,
+  "ingredients": [
+    { "id": "onion", "name": "Onion", "kind": "green", "prep": 10, "potency": 20, "fallsApart": 60, "grams": 30, "portions": 5 },
+    { "id": "potatoes", "name": "Potatoes", "kind": "root", "prep": 10, "potency": 20, "fallsApart": 60, "grams": 100, "portions": 30 },
+    { "id": "carrots", "name": "Carrots", "kind": "root", "prep": 5, "potency": 25, "fallsApart": 90, "grams": 40, "portions": 20 },
+    { "id": "young-carrots", "name": "Young carrots", "kind": "root", "prep": 5, "potency": 15, "fallsApart": 60, "grams": 40, "portions": 15 },
+    { "id": "white-cabbage", "name": "White cabbage", "kind": "green", "prep": 10, "potency": 30, "fallsApart": 90, "grams": 60, "portions": 25 },
+    { "id": "sauerkraut", "name": "Sauerkraut", "kind": "green", "prep": 5, "potency": 45, "fallsApart": 240, "grams": 60, "portions": 25 },
+    { "id": "beetroot", "name": "Beetroot", "kind": "root", "prep": 10, "potency": 45, "fallsApart": 120, "grams": 50, "portions": 15 },
+    { "id": "turnip", "name": "Turnip", "kind": "root", "prep": 10, "potency": 25, "fallsApart": 75, "grams": 50, "portions": 15 },
+    { "id": "parsley-root", "name": "Parsley root", "kind": "root", "prep": 5, "potency": 20, "fallsApart": 60, "grams": 30, "portions": 12 },
+    { "id": "celeriac", "name": "Celeriac", "kind": "root", "prep": 10, "potency": 25, "fallsApart": 75, "grams": 30, "portions": 15 },
+    { "id": "kohlrabi", "name": "Kohlrabi", "kind": "root", "prep": 6, "potency": 18, "fallsApart": 50, "grams": 50, "portions": 12 },
+    { "id": "leek", "name": "Leek", "kind": "green", "prep": 5, "potency": 15, "fallsApart": 45, "grams": 20, "portions": 12 },
+    { "id": "garlic", "name": "Garlic", "kind": "green", "prep": 5, "potency": 10, "fallsApart": 60, "grams": 5, "portions": 20 },
+    { "id": "dill", "name": "Dill", "kind": "green", "prep": 2, "potency": 0, "fallsApart": 10, "grams": 3, "portions": 10 },
+    { "id": "chives", "name": "Chives", "kind": "green", "prep": 2, "potency": 0, "fallsApart": 10, "grams": 3, "portions": 10 },
+    { "id": "sorrel", "name": "Sorrel", "kind": "green", "prep": 5, "potency": 8, "fallsApart": 15, "grams": 20, "portions": 10 },
+    { "id": "nettle", "name": "Nettle", "kind": "green", "prep": 6, "potency": 4, "fallsApart": 10, "grams": 18, "portions": 10 },
+    { "id": "green-peas", "name": "Green peas", "kind": "grain", "prep": 5, "potency": 6, "fallsApart": 40, "grams": 35, "portions": 10 },
+    { "id": "fresh-mushrooms", "name": "Fresh mushrooms", "kind": "mushroom", "prep": 10, "potency": 15, "fallsApart": 60, "grams": 40, "portions": 12 },
+    { "id": "dried-mushrooms", "name": "Dried mushrooms", "kind": "mushroom", "prep": 30, "potency": 30, "fallsApart": 120, "grams": 5, "portions": 15 },
+    { "id": "dried-peas", "name": "Dried peas", "kind": "grain", "prep": 480, "potency": 60, "fallsApart": 120, "grams": 30, "portions": 15 },
+    { "id": "dried-beans", "name": "Dried beans", "kind": "grain", "prep": 600, "potency": 90, "fallsApart": 180, "grams": 40, "portions": 15 },
+    { "id": "pearl-barley", "name": "Pearl barley", "kind": "grain", "prep": 0, "potency": 45, "fallsApart": 120, "grams": 30, "portions": 15 },
+    { "id": "buckwheat", "name": "Buckwheat groats", "kind": "grain", "prep": 0, "potency": 15, "fallsApart": 40, "grams": 30, "portions": 15 },
+    { "id": "millet", "name": "Millet", "kind": "grain", "prep": 3, "potency": 18, "fallsApart": 35, "grams": 25, "portions": 15 },
+    { "id": "rice", "name": "Rice", "kind": "grain", "prep": 2, "potency": 16, "fallsApart": 40, "grams": 22, "portions": 15, "weight": 1 },
+    { "id": "eggs", "name": "Eggs", "kind": "egg", "prep": 12, "potency": 0, "fallsApart": 60, "grams": 50, "portions": 10 },
+    { "id": "chicken", "name": "Chicken", "kind": "protein", "prep": 15, "potency": 45, "fallsApart": 120, "grams": 80, "portions": 10 },
+    { "id": "old-hen", "name": "Old hen", "kind": "protein", "prep": 15, "potency": 150, "fallsApart": 240, "grams": 80, "portions": 10 },
+    { "id": "duck", "name": "Duck", "kind": "protein", "prep": 12, "potency": 105, "fallsApart": 135, "grams": 90, "portions": 10 },
+    { "id": "goose", "name": "Goose", "kind": "protein", "prep": 15, "potency": 150, "fallsApart": 180, "grams": 90, "portions": 20 },
+    { "id": "smoked-goose-breast", "name": "Smoked goose breast", "kind": "protein", "prep": 3, "potency": 15, "fallsApart": 60, "grams": 40, "portions": 8 },
+    { "id": "lamb", "name": "Lamb", "kind": "protein", "prep": 15, "potency": 120, "fallsApart": 240, "grams": 80, "portions": 12 },
+    { "id": "mutton", "name": "Mutton", "kind": "protein", "prep": 15, "potency": 120, "fallsApart": 240, "grams": 80, "portions": 15 },
+    { "id": "goat", "name": "Goat", "kind": "protein", "prep": 15, "potency": 150, "fallsApart": 270, "grams": 80, "portions": 12 },
+    { "id": "salted-herring", "name": "Salted herring", "kind": "protein", "prep": 720, "potency": 10, "fallsApart": 30, "grams": 50, "portions": 8 },
+    { "id": "smoked-bacon", "name": "Smoked bacon", "kind": "smoked", "prep": 5, "potency": 15, "fallsApart": 240, "grams": 20, "portions": 15 },
+    { "id": "smoked-sausage", "name": "Smoked sausage", "kind": "smoked", "prep": 5, "potency": 15, "fallsApart": 240, "grams": 20, "portions": 15 },
+    { "id": "ham-bone", "name": "Ham bone", "kind": "smoked", "prep": 5, "potency": 75, "fallsApart": 150, "grams": 35, "portions": 15 },
+    { "id": "lard", "name": "Lard", "kind": "smoked", "prep": 0, "potency": 2, "fallsApart": 120, "grams": 0, "portions": 8 },
+    { "id": "bay-leaf", "name": "Bay leaf", "kind": "spice", "prep": 0, "potency": 45, "fallsApart": 480, "grams": 0, "portions": 10 },
+    { "id": "peppercorns", "name": "Peppercorns", "kind": "spice", "prep": 0, "potency": 30, "fallsApart": 480, "grams": 0, "portions": 10 },
+    { "id": "allspice", "name": "Allspice", "kind": "spice", "prep": 0, "potency": 45, "fallsApart": 480, "grams": 0, "portions": 10 },
+    { "id": "sea-salt", "name": "Sea salt", "kind": "spice", "prep": 0, "potency": 2, "fallsApart": 480, "grams": 0, "portions": 30 },
+    { "id": "dried-herbs", "name": "Dried herbs", "kind": "spice", "prep": 1, "potency": 20, "fallsApart": 75, "grams": 0, "portions": 20 },
+    { "id": "marjoram", "name": "Marjoram", "kind": "spice", "prep": 1, "potency": 12, "fallsApart": 50, "grams": 0, "portions": 20 },
+    { "id": "honey", "name": "Honey", "kind": "sweet", "prep": 0, "potency": 1, "fallsApart": 240, "grams": 0, "portions": 10, "weight": 1 },
+    { "id": "prunes", "name": "Prunes", "kind": "sweet", "prep": 3, "potency": 18, "fallsApart": 50, "grams": 25, "portions": 10 }
+  ],
+  "fish": {
+    "balls": { "prep": 30, "potency": 15, "fallsApart": 60, "grams": 120 },
+    "firm": {
+      "prep": 15,
+      "potency": 15,
+      "fallsApart": 45,
+      "grams": 120,
+      "species": ["northern-pike", "zander", "walleye", "sauger", "wels-catfish", "channel-catfish", "goonch-catfish", "redtail-catfish", "burbot", "lake-sturgeon", "frostfin-sturgeon", "sterlet", "mainland-eel", "muskellunge", "chain-pickerel", "cassalan-pike"]
+    },
+    "fatty": {
+      "prep": 10,
+      "potency": 10,
+      "fallsApart": 30,
+      "grams": 120,
+      "species": ["brown-trout", "lake-brown-trout", "rainbow-trout", "brook-trout", "lake-trout", "great-sea-salmon", "landlocked-great-sea-salmon", "huchen", "taimen", "lenok", "frostfin-char", "snow-trout"]
+    },
+    "stock": { "prep": 5, "potency": 40, "fallsApart": 90, "grams": 0, "under": 100 }
+  },
+  "lists": {
+    "farms-1": {
+      "spring": ["sorrel", "chives", "eggs"],
+      "summer": ["young-carrots", "kohlrabi", "green-peas", "dill", "eggs"],
+      "autumn": ["white-cabbage", "beetroot", "carrots", "parsley-root", "celeriac"],
+      "winter": ["sauerkraut", "beetroot", "carrots", "prunes"]
+    },
+    "farms-2": {
+      "all": ["potatoes"],
+      "spring": ["eggs", "old-hen"],
+      "summer": ["chicken", "duck", "eggs"],
+      "autumn": ["goose", "duck", "chicken", "eggs"],
+      "winter": ["old-hen", "smoked-goose-breast"]
+    },
+    "farms-3": {
+      "spring": ["dried-peas", "smoked-bacon"],
+      "summer": ["lamb", "goat", "sorrel"],
+      "autumn": ["mutton", "goat", "turnip"],
+      "winter": ["mutton", "smoked-bacon", "dried-peas"]
+    },
+    "farms-4": {
+      "spring": ["pearl-barley", "dried-peas"],
+      "summer": ["pearl-barley", "nettle"],
+      "autumn": ["pearl-barley", "mutton", "turnip"],
+      "winter": ["pearl-barley", "dried-beans", "turnip"]
+    },
+    "town": {
+      "all": ["dill", "leek", "garlic", "parsley-root"],
+      "spring": ["chives", "sorrel"],
+      "summer": ["chives", "sorrel"]
+    },
+    "ferrstad": {
+      "all": ["goat", "smoked-sausage"],
+      "spring": ["dried-mushrooms"],
+      "summer": ["dried-mushrooms"],
+      "autumn": ["fresh-mushrooms"],
+      "winter": ["dried-mushrooms"]
+    },
+    "city": { "all": ["salted-herring", "sea-salt", "dried-herbs"] },
+    "forts": { "all": ["smoked-bacon", "dried-peas", "pearl-barley"] },
+    "breadbasket": { "all": ["buckwheat", "dried-beans", "millet"] },
+    "wildlands": { "all": ["bay-leaf", "peppercorns", "allspice", "honey", "rice"] }
+  },
+  "larder": ["ham-bone", "lard", "marjoram"],
+  "nothing": "onion"
+}

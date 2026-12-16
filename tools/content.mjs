@@ -96,6 +96,8 @@ const TEXT = {
     ['styles', '@', 'manoeuvre'],
     ['standings', '@', 'name'],
     ['name'],
+    ['hearty', 'name'],
+    ['ingredients', '@', 'name'],
   ],
 };
 
@@ -360,6 +362,8 @@ export async function buildContent(root = ROOT) {
       else note(id, 'a new game');
     }
   } else errors.push('content/rules/new-game.json: missing');
+
+  checkPantry(all, errors);
 
   // The demo's spots switched off (D228): each one real, and never where a new game starts.
   const demo = all.rules.demo;
@@ -728,6 +732,39 @@ function checkSeasons(seasons, errors) {
       }
     });
   }
+}
+
+/**
+ * The stew's pantry (8.32, D255): every ingredient of a kind in rules/stew.json, every list's home a place in
+ * rules/homes.json (the farms by ring, farms-1 to farms-4) holding real ingredients, every home with a list for each
+ * season, the fish named for a style real fish, and the traits nudging a guest real traits.
+ * @param {Record<string, any>} all
+ * @param {string[]} errors
+ */
+function checkPantry(all, errors) {
+  const pantry = all.rules.pantry;
+  const stew = all.rules.stew;
+  if (!pantry || !stew) return;
+  const where = 'content/rules/pantry.json';
+  const ids = new Set(pantry.ingredients.map((/** @type {{ id: string }} */ i) => i.id));
+  if (ids.size !== pantry.ingredients.length) errors.push(`${where}: two ingredients share an id`);
+  for (const i of pantry.ingredients) if (!stew.kinds[i.kind]) errors.push(`${where}: "${i.id}": no kind "${i.kind}" in content/rules/stew.json`);
+  const homes = all.rules.homes?.places ?? {};
+  const want = Object.keys(homes).flatMap((h) => (h === 'farms' ? [1, 2, 3, 4].map((r) => `farms-${r}`) : [h]));
+  for (const key of want) if (!pantry.lists[key]) errors.push(`${where}: no list for "${key}"`);
+  for (const [key, list] of Object.entries(pantry.lists)) {
+    if (!want.includes(key)) errors.push(`${where}: "${key}" is no home (content/rules/homes.json)`);
+    for (const season of ['spring', 'summer', 'autumn', 'winter']) {
+      if (![...(list.all ?? []), ...(list[season] ?? [])].length) errors.push(`${where}: "${key}" brings nothing in ${season}`);
+    }
+    for (const id of Object.values(list).flat()) if (!ids.has(id)) errors.push(`${where}: "${key}": no ingredient "${id}"`);
+  }
+  for (const id of [...pantry.larder, pantry.nothing]) if (!ids.has(id)) errors.push(`${where}: no ingredient "${id}"`);
+  for (const [style, s] of Object.entries(pantry.fish)) {
+    for (const id of s.species ?? []) if (!all.fish[id]) errors.push(`${where}: fish.${style}: no fish "${id}"`);
+  }
+  const traits = new Set((all.rules.personality?.pairs ?? []).flat());
+  for (const trait of Object.keys(stew.traits)) if (!traits.has(trait)) errors.push(`content/rules/stew.json: no trait "${trait}" in content/rules/personality.json`);
 }
 
 /**

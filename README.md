@@ -87,7 +87,8 @@ and the art sheet at `/art.html` there.
 | `src/engine/champions.js` | Class fish (D114): appearing, their effects on the spot, spells, weather, the Rogue's loot |
 | `src/engine/passage.js` | Time passing in half-hour steps: casts, waiting and sleeping in town; buffs that last game time (R17.2, R19.5) |
 | `src/engine/schedule.js` | When a vendor is in: days, hours asleep, days away (R17.6) |
-| `src/engine/barter.js` | Barter (R18): offers and trades; the perpetual stew; a fish let go, eaten, put in the aquarium (R21); the Conservationist (`conserve`, D140); the tank's meals and feeding (D152) |
+| `src/engine/barter.js` | Barter (R18): offers and trades; giving a fish to the stew and eating a bowl (give to take, D255); a fish let go, eaten, put in the aquarium (R21); the Conservationist (`conserve`, D140); the tank's meals and feeding (D152) |
+| `src/engine/stew.js` | The stew's shared pot (D255): each ingredient's life (prep, building up, potent, tapering, gone) and portions, the guests who eat and bring by home, season and traits, the innkeeper's wife, the bowl, Hearty, the half-hour step |
 | `src/engine/buffs.js` | Buffs from `content/buffs/`: potions, a night's rest; using a potion from the bags |
 | `src/engine/conditions.js` | The cold and night fishing, worked out from the state (R19.2, R19.3, D126) |
 | `src/engine/spawning.js` | The water's temperature, and who is spawning (D149) |

@@ -1996,6 +1996,12 @@ button.perk[aria-pressed='true'] {
   padding-left: 18px;
 }
 
+/* What is potent in the stew's pot now (D255): a plain list. */
+.stew-list {
+  margin: 4px 0 6px;
+  padding-left: 18px;
+}
+
 .cost.met .cost-count {
   color: var(--good);
 }

@@ -383,7 +383,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | polish | description |
 | sushi-enjoyer | description |
 
-## rules (13)
+## rules (14)
 
 | id | what is a placeholder |
 |---|---|
@@ -393,6 +393,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | homes | all of it |
 | moon | all of it |
 | omens | greenSun.effects |
+| pantry | all of it |
 | personality | all of it |
 | plants | factor |
 | pool | all of it |

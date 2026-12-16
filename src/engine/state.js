@@ -23,9 +23,10 @@ import { windStart } from './wind.js';
 import { PLAYER_FIXED, playerLook } from './people.js';
 import { rollStats } from './character.js';
 import { firstFolk, startInn } from './inn.js';
+import { emptyStew, fishPortions } from './stew.js';
 
 /** Bump with a migration below whenever the shape changes. */
-export const SAVE_VERSION = 42;
+export const SAVE_VERSION = 43;
 
 /**
  * One stream per consumer (D4): drawing more from one never shifts another.
@@ -39,9 +40,10 @@ export const SAVE_VERSION = 42;
  * condition: how fat or thin each fish is, for its weight (D146) · tank: who eats whom in the aquarium (D152) ·
  * wind: which way the wind blows (D176) · gear: goblin gear's dice, rolled as the line goes out (D193) ·
  * minigames: what a minigame rolls when an event starts it (14.1) ·
- * omens: the green sun and the blood moon (D211) · inn: who is in the inn, rolled at sunrise (D248).
+ * omens: the green sun and the blood moon (D211) · inn: who is in the inn, rolled at sunrise (D248) ·
+ * stew: what the inn's guests and the innkeeper's wife bring to the shared pot (D255).
  */
-export const STREAMS = ['cast-timing', 'fishing', 'line', 'effects', 'weather', 'scatter', 'bait', 'features', 'events', 'abilities', 'champions', 'taste', 'pool', 'fight', 'condition', 'tank', 'wind', 'gear', 'minigames', 'omens', 'inn'];
+export const STREAMS = ['cast-timing', 'fishing', 'line', 'effects', 'weather', 'scatter', 'bait', 'features', 'events', 'abilities', 'champions', 'taste', 'pool', 'fight', 'condition', 'tank', 'wind', 'gear', 'minigames', 'omens', 'inn', 'stew'];
 
 /**
  * @typedef {import('./fish.js').FishInstance & { tries?: number, wild?: boolean, looks?: number, since?: number,
@@ -139,7 +141,8 @@ export const STREAMS = ['cast-timing', 'fishing', 'line', 'effects', 'weather', 
  * @property {Record<string, { fish?: import('./fish.js').FishInstance }>} lit  Abilities lit up by what
  *   just happened, and what they would act on, until the next cast goes out (D96).
  * @property {string | null} shop  The vendor whose barter window is open (R18.2), or the stew's.
- * @property {import('./fish.js').FishInstance[]} stewPot  Fish put in the stew since the last bowl (R19.4).
+ * @property {import('./stew.js').Stew} stew  The inn's shared pot (D255): every ingredient in it, the player's fish
+ *   too, each with when it was brought and the portions left; and when the player last put a fish in (give to take).
  * @property {import('./fish.js').FishInstance[]} aquarium  Fish in the room's aquarium (R17.5).
  * @property {import('./dive.js').Dive | null} dive  The Fighter's dive under way (R20.3), with Deep Dive (D218).
  * @property {import('./dive.js').Jump | null} jump  Jump In under way without it (D218, D225): the fish that got
@@ -253,7 +256,7 @@ export function newGame({ seed, character, month }) {
     cooldowns: {},
     lit: {},
     shop: null,
-    stewPot: [],
+    stew: emptyStew(),
     aquarium: [],
     dive: null,
     jump: null,
@@ -329,6 +332,17 @@ const easier = (fish) => (typeof fish?.difficulty === 'number' ? { ...fish, diff
  * @type {Record<number, (save: any) => any>}
  */
 const MIGRATIONS = {
+  // 42 -> 43 (D255): the stew's shared pot, with its own stream. The fish in the old pot go into the new one as if
+  // just put in, each with its portions from its weight, and count as the player's give for today.
+  42: (save) => {
+    if (typeof save.seed !== 'number') return save;
+    const { stewPot = [], ...rest } = save;
+    const time = save.time ?? 0;
+    const pot = stewPot
+      .filter((/** @type {any} */ f) => f && typeof f.species === 'string' && content.fish[f.species])
+      .map((/** @type {any} */ fish) => ({ id: 'fish', fish, by: 'player', added: time, portions: fishPortions(fish) }));
+    return { ...rest, stew: { pot, gave: pot.length ? time : null }, streams: { ...save.streams, stew: deriveSeed(save.seed, 'stew') } };
+  },
   // 41 -> 42 (D254): the people about. Of the sixty faces the inn drew from, each of the group their seed gave them,
   // the locals become the locals about and the travellers count as gone home, so they may come back; every memory
   // kept, and today's schedule stays as it was rolled, so the day plays on as before. No dice drawn, so no stream

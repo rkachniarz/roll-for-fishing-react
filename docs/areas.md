@@ -13,7 +13,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 
 **Files:** `content/rules/new-game.json`, `schemas/common.schema.json`, `schemas/game-values.schema.json`, `schemas/new-game.schema.json`, `src/dice.js`, `src/engine/schedule.js`, `src/engine/state.js`, `src/engine/values.js`, `src/rng.js`, `src/save.js`, `src/settings.js`.
 
-**Tests:** `test/abilities.test.js`, `test/audio.test.js`, `test/buffbar.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/clouds.test.js`, `test/content.test.js`, `test/demo.test.js`, `test/dice.test.js`, `test/effects.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/fish-race.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/inn.test.js`, `test/league.test.js`, `test/main-quest.test.js`, `test/minigame-skill.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/old-cat.test.js`, `test/omens.test.js`, `test/people.test.js`, `test/perks.test.js`, `test/rng.test.js`, `test/sky.test.js`, `test/swamp-ways.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
+**Tests:** `test/abilities.test.js`, `test/audio.test.js`, `test/buffbar.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/clouds.test.js`, `test/content.test.js`, `test/demo.test.js`, `test/dice.test.js`, `test/effects.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/fish-race.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/inn.test.js`, `test/league.test.js`, `test/main-quest.test.js`, `test/minigame-skill.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/old-cat.test.js`, `test/omens.test.js`, `test/people.test.js`, `test/perks.test.js`, `test/rng.test.js`, `test/sky.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
 
 **Requirements** (`docs/spec.md`): R1, R2.2, R2.3, R2.4, R3.1, R3.3, R3.4, R3.5, R3.6, R4.2, R5.1, R5.2, R5.3, R6.1, R6.6, R8.5, R8.6, R9.1, R10, R10.8, R11.1, R11.8, R12, R13.1, R14, R15.5, R17.3, R17.5, R17.6, R18.2, R19.1, R19.2, R19.4, R19.5, R20.3.
 
@@ -85,7 +85,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - D126 Cold, worked out, never stored _(refined by D130)_
 - D132 Alegreya Sans by default, Pixelify Sans as a setting
 - D137 Fish Find by depth
-- D138 Taste
+- D138 Taste _(refined by D255)_
 - D139 The fish under the surface, and Look Underwater _(refined by D153, D217 and D224; partly replaced by D156)_
 - D141 How fish fight on the line
 - D144 Background: plain or pattern
@@ -99,7 +99,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - D165 The stew cooks, and the inn says good morning _(taken back by D172)_
 - D167 The sun and the moon are worked out from the clock, and the moon goes round in 14 game days
 - D171 The open water is the default scene, for testing the sky in each spot's facing
-- D172 The stew's cooking and the inn's good morning are taken back; the stew's buff stands still in town and asleep instead
+- D172 The stew's cooking and the inn's good morning are taken back; the stew's buff stands still in town and asleep instead _(refined by D255)_
 - D176 The wind has a direction, on a hexflower like the weather's
 - D187 Faces from parts, and town figures from a 3D stand-in fitted to the painting _(refined by D190, D191)_
 - D188 The three peoples: how they look, what they are called, and the player's pick _(refined by D189)_
@@ -127,6 +127,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - D248 Who is in the inn, in the game: rolled at sunrise, kept in the save, listed from the inn's slate _(refined by D253 and D254)_
 - D250 A name the player types: `name: <word>`, read as `{<word>}`
 - D254 The people pool: guests come and go like the fish
+- D255 The stew's shared pot
 
 ## The cast, the bite and the catch
 
@@ -134,7 +135,7 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 
 **Files:** `content/fish/`, `content/features/`, `content/tables/`, `content/rules/depth.json`, `content/rules/fight-styles.json`, `content/rules/fish-preferences.json`, `content/rules/size-bands.json`, `content/rules/weight.json`, `schemas/depth.schema.json`, `schemas/feature.schema.json`, `schemas/fight-styles.schema.json`, `schemas/fish-preferences.schema.json`, `schemas/fish.schema.json`, `schemas/size-bands.schema.json`, `schemas/table.schema.json`, `schemas/weight.schema.json`, `src/engine/cast.js`, `src/engine/features.js`, `src/engine/fish.js`, `src/engine/game.js`, `src/engine/tables.js`.
 
-**Tests:** `test/abilities.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/demo.test.js`, `test/docs.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/old-cat.test.js`, `test/omens.test.js`, `test/perks.test.js`, `test/town.test.js`.
+**Tests:** `test/abilities.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/demo.test.js`, `test/docs.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/old-cat.test.js`, `test/omens.test.js`, `test/perks.test.js`, `test/stew.test.js`, `test/town.test.js`.
 
 **Requirements** (`docs/spec.md`): R1.5, R2, R2.3, R2.4, R3, R3.1, R3.2, R3.3, R3.4, R3.5, R3.6, R4.1, R4.2, R4.5, R5.1, R5.2, R8.10, R10.8, R11.4, R11.8, R12, R12.7, R14, R14.3, R15.2, R17.1, R19.1, R19.2, R19.3, R19.4, R19.5, R20.3, R21.1.
 
@@ -219,7 +220,7 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 - D131 Every fish drawn to swim
 - D136 Fish keep to their depth
 - D137 Fish Find by depth
-- D138 Taste
+- D138 Taste _(refined by D255)_
 - D139 The fish under the surface, and Look Underwater _(refined by D153, D217 and D224; partly replaced by D156)_
 - D140 Endangered fish and the Conservationist _(refined by D203)_
 - D141 How fish fight on the line
@@ -357,7 +358,7 @@ The clock and the seasons, the weather hexflower, the wind, the water temperatur
 
 **Files:** `content/weather/`, `content/rules/cold.json`, `content/rules/moon.json`, `content/rules/omens.json`, `content/rules/weather-scales.json`, `content/rules/wind.json`, `schemas/cold.schema.json`, `schemas/moon.schema.json`, `schemas/omens.schema.json`, `schemas/season.schema.json`, `schemas/weather-scales.schema.json`, `schemas/wind.schema.json`, `src/engine/conditions.js`, `src/engine/hexmap.js`, `src/engine/moon.js`, `src/engine/omens.js`, `src/engine/passage.js`, `src/engine/sky.js`, `src/engine/time.js`, `src/engine/weather.js`, `src/engine/wind.js`.
 
-**Tests:** `test/events.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/inn.test.js`, `test/moon.test.js`, `test/old-cat.test.js`, `test/omens.test.js`, `test/sky.test.js`, `test/swamp-ways.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
+**Tests:** `test/events.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/inn.test.js`, `test/moon.test.js`, `test/old-cat.test.js`, `test/omens.test.js`, `test/sky.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
 
 **Requirements** (`docs/spec.md`): R11.3, R11.4, R12.3, R16.4, R17.1, R17.2, R17.6, R19.2, R19.3, R19.5.
 
@@ -402,7 +403,7 @@ The clock and the seasons, the weather hexflower, the wind, the water temperatur
 - D168 The moon counts for the fish, in all four ways the owner asked for
 - D169 The sky is its own layer behind every painted spot that shows sky
 - D170 Clouds follow the weather
-- D172 The stew's cooking and the inn's good morning are taken back; the stew's buff stands still in town and asleep instead
+- D172 The stew's cooking and the inn's good morning are taken back; the stew's buff stands still in town and asleep instead _(refined by D255)_
 - D174 The blood moon, on the art sheet only
 - D175 The green sun, on the art sheet only
 - D176 The wind has a direction, on a hexflower like the weather's
@@ -412,6 +413,7 @@ The clock and the seasons, the weather hexflower, the wind, the water temperatur
 - D241 Anything that happens once a day happens at sunrise
 - D248 Who is in the inn, in the game: rolled at sunrise, kept in the save, listed from the inn's slate _(refined by D253 and D254)_
 - D249 A timer to the next sunrise: `timer: <name> till sunrise`
+- D255 The stew's shared pot
 
 ## The sky, the light and the waves on screen
 
@@ -580,9 +582,9 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 
 Classes, levels, perks and abilities, buffs, equipment and bags, vendors and barter, the stew, what the player knows.
 
-**Files:** `content/classes/`, `content/perks/`, `content/buffs/`, `content/items/`, `content/sets/`, `content/vendors/`, `content/rules/levels.json`, `content/rules/names.json`, `content/rules/stew.json`, `schemas/buff.schema.json`, `schemas/class.schema.json`, `schemas/item.schema.json`, `schemas/levels.schema.json`, `schemas/names.schema.json`, `schemas/perk.schema.json`, `schemas/set.schema.json`, `schemas/stew.schema.json`, `schemas/vendor.schema.json`, `src/engine/abilities.js`, `src/engine/barter.js`, `src/engine/buffs.js`, `src/engine/character.js`, `src/engine/equipment.js`, `src/engine/gear.js`, `src/engine/knowledge.js`, `src/engine/perks.js`.
+**Files:** `content/classes/`, `content/perks/`, `content/buffs/`, `content/items/`, `content/sets/`, `content/vendors/`, `content/rules/levels.json`, `content/rules/names.json`, `content/rules/pantry.json`, `content/rules/stew.json`, `schemas/buff.schema.json`, `schemas/class.schema.json`, `schemas/item.schema.json`, `schemas/levels.schema.json`, `schemas/names.schema.json`, `schemas/pantry.schema.json`, `schemas/perk.schema.json`, `schemas/set.schema.json`, `schemas/stew.schema.json`, `schemas/vendor.schema.json`, `src/engine/abilities.js`, `src/engine/barter.js`, `src/engine/buffs.js`, `src/engine/character.js`, `src/engine/equipment.js`, `src/engine/gear.js`, `src/engine/knowledge.js`, `src/engine/perks.js`, `src/engine/stew.js`.
 
-**Tests:** `test/abilities.test.js`, `test/demo.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/game.test.js`, `test/main-quest.test.js`, `test/minigames.test.js`, `test/perks.test.js`, `test/swamp-ways.test.js`, `test/town.test.js`.
+**Tests:** `test/abilities.test.js`, `test/demo.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/game.test.js`, `test/main-quest.test.js`, `test/minigames.test.js`, `test/perks.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`, `test/town.test.js`.
 
 **Requirements** (`docs/spec.md`): R1.5, R3.6, R4.4, R4.5, R4.6, R5.2, R5.3, R6.1, R6.3, R8.1, R8.2, R8.4, R8.5, R8.10, R10.2, R11.2, R11.8, R12, R12.7, R13.4, R17.5, R17.6, R18, R18.2, R18.3, R18.4, R18.5, R18.7, R18.8, R19.4, R19.5, R21, R21.1.
 
@@ -608,6 +610,9 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 - `src/engine/equipment.js`: Equipped items are not in the bags (D83): move items with this file, never by editing `equipped` and `bags` by hand.
 - `src/engine/gear.js`: Only `castLine` rolls gear, and from the `gear` stream alone (D4): drawing for it anywhere else, or from another stream, shifts every later cast's goblin rolls (or another system's).
 - `src/engine/perks.js`: The save keeps only the perks taken, level -> id (D96), and only the lowest owed level can be chosen, so a later level's random offer never depends on a choice not yet made.
+- `src/engine/stew.js`: Draw only from the `stew` stream here, and only in `stepStew` (D4, D53): a new stream came with save version
+- `src/engine/stew.js`: A bowl reads the pot at a moment (`bowlOf(pot, now)`): what is potent changes with the clock, not only with
+- `src/engine/stew.js`: A player's fish gives its own stew buff (`stewEffects`), not its kind's effect; a guest's protein gives the
 
 **Decisions:**
 
@@ -618,8 +623,8 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 - D32 Timed buffs and debuffs count down only while the game is open _(refined by D127)_
 - D39 What bait does, and how it is used up _(refined by D61 and D101)_
 - D41 Any fish landed in the Tiny size band can be used as bait
+- D44 Saves outlive content changes _(refined by D101)_
 - D53 The save holds the position of every random stream
-- D57 The bucket holds 16 fish by default _(refined by D59)_
 - D58 Spots stay, chosen on a map
 - D59 A full bucket makes the player release a fish _(refined by D60 and D139)_
 - D63 Calls for Phase 2 _(refined by D73, D213 and D222)_
@@ -638,15 +643,16 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 - D114 Champions: class fish _(refined by D203)_
 - D123 The night, the town and the stew _(refined by D130)_
 - D124 Placeholders are marked where they live
-- D127 The stew's bowl _(refined by D138 and D165)_
-- D138 Taste
+- D127 The stew's bowl _(refined by D138, D165 and D255)_
+- D138 Taste _(refined by D255)_
 - D139 The fish under the surface, and Look Underwater _(refined by D153, D217 and D224; partly replaced by D156)_
 - D140 Endangered fish and the Conservationist _(refined by D203)_
 - D141 How fish fight on the line
 - D148 Set your depth, with an adjustable line _(refined by D203)_
 - D152 Who eats whom _(refined by D157 and D203)_
+- D157 The simulation under the surface _(refined by D203)_
 - D165 The stew cooks, and the inn says good morning _(taken back by D172)_
-- D172 The stew's cooking and the inn's good morning are taken back; the stew's buff stands still in town and asleep instead
+- D172 The stew's cooking and the inn's good morning are taken back; the stew's buff stands still in town and asleep instead _(refined by D255)_
 - D193 Goblin gear rolls as the line goes out _(refined by D195, D210)_
 - D195 The owner's answers on 8.17's events and goblin gear _(refined by D196, D210)_
 - D196 The owner's answers on 8.19 _(refined by D204 and D228)_
@@ -662,7 +668,10 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 - D228 A demo with fewer spots, and a dwarf at the inn who shows the way to the river mouth _(refined by D229, D231, D247)_
 - D229 The main questline begins with the innkeeper's watershield, which shows the still water _(refined by D231)_
 - D241 Anything that happens once a day happens at sunrise
+- D248 Who is in the inn, in the game: rolled at sunrise, kept in the save, listed from the inn's slate _(refined by D253 and D254)_
 - D252 The old cat's petting, ported: `play: cat-petting`
+- D254 The people pool: guests come and go like the fish
+- D255 The stew's shared pot
 
 ## Places, events and the town
 
@@ -752,7 +761,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 - D165 The stew cooks, and the inn says good morning _(taken back by D172)_
 - D166 Each spot that shows sky has a compass facing, and every spot sees the same 60° of it
 - D171 The open water is the default scene, for testing the sky in each spot's facing
-- D172 The stew's cooking and the inn's good morning are taken back; the stew's buff stands still in town and asleep instead
+- D172 The stew's cooking and the inn's good morning are taken back; the stew's buff stands still in town and asleep instead _(refined by D255)_
 - D180 The junk collector and the scrap dealer are two people
 - D187 Faces from parts, and town figures from a 3D stand-in fitted to the painting _(refined by D190, D191)_
 - D188 The three peoples: how they look, what they are called, and the player's pick _(refined by D189)_
@@ -878,7 +887,7 @@ How people look and what they are called: the parts and colours of a face, portr
 
 **Files:** `content/names/`, `content/people/`, `content/rules/homes.json`, `content/rules/personality.json`, `content/rules/standings.json`, `schemas/homes.schema.json`, `schemas/name-list.schema.json`, `schemas/person.schema.json`, `schemas/personality.schema.json`, `schemas/standings.schema.json`, `src/engine/inn.js`, `src/engine/looks.js`, `src/engine/people.js`, `src/scene/faces.js`, `tools/face-template.mjs`, `tools/names.mjs`.
 
-**Tests:** `test/inn.test.js`, `test/people.test.js`, `test/swamp-ways.test.js`.
+**Tests:** `test/inn.test.js`, `test/people.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`.
 
 **Requirements** (`docs/spec.md`): R7.3.
 
@@ -1053,7 +1062,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D132 Alegreya Sans by default, Pixelify Sans as a setting
 - D134 The title screen is under the water
 - D135 The title's logo and a bare title screen
-- D138 Taste
+- D138 Taste _(refined by D255)_
 - D139 The fish under the surface, and Look Underwater _(refined by D153, D217 and D224; partly replaced by D156)_
 - D140 Endangered fish and the Conservationist _(refined by D203)_
 - D141 How fish fight on the line
@@ -1112,6 +1121,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D251 The old cat's trust arc in town, as content
 - D252 The old cat's petting, ported: `play: cat-petting`
 - D253 The inn's big table is a spot of its own, and the list of who is in lives there
+- D255 The stew's shared pot
 
 ## Tools, checks and publishing
 
@@ -1184,7 +1194,7 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D125 White items are the middle tier of a non-fish
 - D130 The owner's answers to the night's questions
 - D132 Alegreya Sans by default, Pixelify Sans as a setting
-- D138 Taste
+- D138 Taste _(refined by D255)_
 - D139 The fish under the surface, and Look Underwater _(refined by D153, D217 and D224; partly replaced by D156)_
 - D141 How fish fight on the line
 - D142 Event pictures are icons, in a round portrait
@@ -1234,3 +1244,4 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D248 Who is in the inn, in the game: rolled at sunrise, kept in the save, listed from the inn's slate _(refined by D253 and D254)_
 - D250 A name the player types: `name: <word>`, read as `{<word>}`
 - D253 The inn's big table is a spot of its own, and the list of who is in lives there
+- D255 The stew's shared pot

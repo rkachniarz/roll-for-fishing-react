@@ -1,54 +1,260 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "The perpetual stew (R19.4, D127): how long a bowl lasts for the fish put in, its warmth, and eating a fish raw (R21.1)",
+  "title": "The perpetual stew (R19.4, D127, D255): the shared pot's rules (how ingredients live in it, what a bowl gives and for how long, who brings what), and eating a fish raw (R21.1)",
   "type": "object",
   "properties": {
-    "$schema": { "type": "string" },
-    "placeholder": { "$ref": "common.schema.json#/definitions/placeholder" },
-    "id": { "const": "stew" },
-    "name": { "description": "The stew's name on its buff, in the log.", "$ref": "common.schema.json#/definitions/text" },
-    "minutes": {
-      "description": "Game minutes of buff each fish put in adds, by its rarity.",
+    "$schema": {
+      "type": "string"
+    },
+    "placeholder": {
+      "$ref": "common.schema.json#/definitions/placeholder"
+    },
+    "id": {
+      "const": "stew"
+    },
+    "name": {
+      "description": "The stew's name on its buff, in the log.",
+      "$ref": "common.schema.json#/definitions/text"
+    },
+    "hearty": {
+      "description": "The Hearty bonus (D255): potent solids heavier than `solids` grams a bowl (the base left out), with protein potent and at least `kinds` other kinds; it adds `effects`, named `name` on the buff.",
       "type": "object",
       "properties": {
-        "poor": { "type": "integer", "minimum": 0 },
-        "common": { "type": "integer", "minimum": 0 },
-        "uncommon": { "type": "integer", "minimum": 0 },
-        "rare": { "type": "integer", "minimum": 0 },
-        "epic": { "type": "integer", "minimum": 0 },
-        "legendary": { "type": "integer", "minimum": 0 }
+        "name": {
+          "$ref": "common.schema.json#/definitions/text"
+        },
+        "solids": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kinds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/definitions/effect"
+          }
+        }
       },
-      "required": ["poor", "common", "uncommon", "rare", "epic", "legendary"],
+      "required": [
+        "name",
+        "solids",
+        "kinds",
+        "effects"
+      ],
       "additionalProperties": false
     },
-    "effects": { "description": "What every bowl gives, whatever went in: the warmth.", "type": "array", "items": { "$ref": "common.schema.json#/definitions/effect" } },
-    "flavours": { "description": "How many fish's own stew buffs a bowl carries: the rarest kinds that went in.", "type": "integer", "minimum": 0 },
-    "eatCasts": { "description": "How many casts a fish eaten raw gives its stew buff for (Sushi enjoyer).", "type": "integer", "minimum": 1 },
+    "timeScale": {
+      "description": "The real cooking times (content/rules/pantry.json) are multiplied by this on the game clock (the owner, 2026-12-16: ×6).",
+      "type": "integer",
+      "minimum": 1
+    },
+    "potent": {
+      "description": "Of the stretch from full potency to gone, the first this many in a hundred count for the bowl's buff (shown to the player); the rest tapers, edible but neither counted nor shown.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "bowlsPerKg": {
+      "description": "A fish's portions: this many bowls per kilogram of its weight, at least one (docs/sources.md).",
+      "type": "number",
+      "minimum": 0
+    },
+    "length": {
+      "description": "The bowl's length in game minutes: `perPortion` for each portion left of each potent protein (a player's fish times its taste, D138), at least `least` and at most `most`.",
+      "type": "object",
+      "properties": {
+        "perPortion": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "least": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "most": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "perPortion",
+        "least",
+        "most"
+      ],
+      "additionalProperties": false
+    },
+    "kinds": {
+      "description": "The kinds of ingredient (pantry.json): each potent one adds its kind's placeholder `effect` to a bowl (CR-16 replaces them); `weight`, how likely a guest brings one of it from a list (protein rare); `protein`, counts for the bowl's length and for Hearty.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "effect": {
+            "$ref": "common.schema.json#/definitions/effect"
+          },
+          "weight": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "protein": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "effect",
+          "weight"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "kindCap": {
+      "description": "A kind's effect counts at most this many times in a bowl, however many of it are potent.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "traits": {
+      "description": "Traits that nudge what a guest brings (rules/personality.json): `more` items, a `nothing` chance in a hundred of bringing nothing (and the Onion Grandma's onion), an `other` chance in a hundred of bringing from another home's list.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "more": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "nothing": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "other": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "wife": {
+      "description": "The innkeeper's wife: on a half-hour step when fewer than `below` kinds are in the pot (a slow day), a `chance` in a hundred she adds something from her larder.",
+      "type": "object",
+      "properties": {
+        "below": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "chance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "below",
+        "chance"
+      ],
+      "additionalProperties": false
+    },
+    "effects": {
+      "description": "What every bowl gives, whatever is in: the base's warmth.",
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/definitions/effect"
+      }
+    },
+    "flavours": {
+      "description": "How many of the player's potent fish's own stew buffs a bowl carries: the rarest kinds first.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "eatCasts": {
+      "description": "How many casts a fish eaten raw gives its stew buff for (Sushi enjoyer).",
+      "type": "integer",
+      "minimum": 1
+    },
     "taste": {
       "description": "What a fish's taste grade does (D138): the minutes it adds to a bowl, and the casts its buff lasts eaten raw, are multiplied by this.",
       "type": "object",
       "properties": {
-        "poor": { "type": "number", "minimum": 0 },
-        "plain": { "type": "number", "minimum": 0 },
-        "good": { "type": "number", "minimum": 0 },
-        "delicacy": { "type": "number", "minimum": 0 }
+        "poor": {
+          "type": "number",
+          "minimum": 0
+        },
+        "plain": {
+          "type": "number",
+          "minimum": 0
+        },
+        "good": {
+          "type": "number",
+          "minimum": 0
+        },
+        "delicacy": {
+          "type": "number",
+          "minimum": 0
+        }
       },
-      "required": ["poor", "plain", "good", "delicacy"],
+      "required": [
+        "poor",
+        "plain",
+        "good",
+        "delicacy"
+      ],
       "additionalProperties": false
     },
     "parasites": {
       "description": "The chance in a hundred that a fish eaten raw leaves the player with the debuff, by the fish's risk (D138).",
       "type": "object",
       "properties": {
-        "low": { "type": "integer", "minimum": 0, "maximum": 100 },
-        "high": { "type": "integer", "minimum": 0, "maximum": 100 },
-        "buff": { "description": "The debuff, from content/buffs/.", "$ref": "common.schema.json#/definitions/id" }
+        "low": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "high": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "buff": {
+          "description": "The debuff, from content/buffs/.",
+          "$ref": "common.schema.json#/definitions/id"
+        }
       },
-      "required": ["low", "high", "buff"],
+      "required": [
+        "low",
+        "high",
+        "buff"
+      ],
       "additionalProperties": false
     },
-    "aquarium": { "description": "How many fish the room's aquarium holds.", "type": "integer", "minimum": 1 }
+    "aquarium": {
+      "description": "How many fish the room's aquarium holds.",
+      "type": "integer",
+      "minimum": 1
+    }
   },
-  "required": ["id", "name", "minutes", "effects", "flavours", "eatCasts", "taste", "parasites", "aquarium"],
+  "required": [
+    "id",
+    "name",
+    "effects",
+    "flavours",
+    "eatCasts",
+    "taste",
+    "parasites",
+    "aquarium",
+    "hearty",
+    "timeScale",
+    "potent",
+    "bowlsPerKg",
+    "length",
+    "kinds",
+    "kindCap",
+    "traits",
+    "wife"
+  ],
   "additionalProperties": false
 }

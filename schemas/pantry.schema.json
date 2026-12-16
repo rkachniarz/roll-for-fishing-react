@@ -1,0 +1,199 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "What can go into the stew's shared pot, and who brings what (8.32, D255): each ingredient's cooking times in real minutes (docs/sources.md, \"The stew's cooking times\"; the pot runs them ×timeScale from rules/stew.json), the player's fish by how they go in, and each home's list by season",
+  "type": "object",
+  "definitions": {
+    "list": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/definitions/id"
+      },
+      "minItems": 1
+    },
+    "fishStyle": {
+      "type": "object",
+      "properties": {
+        "prep": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "potency": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fallsApart": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "grams": {
+          "description": "Grams of it in a bowl, for the pot's thickness.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "species": {
+          "description": "The fish that go in this way.",
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/definitions/id"
+          }
+        },
+        "under": {
+          "description": "A fish lighter than this many grams goes in this way.",
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "prep",
+        "potency",
+        "fallsApart",
+        "grams"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "placeholder": {
+      "$ref": "common.schema.json#/definitions/placeholder"
+    },
+    "id": {
+      "const": "pantry"
+    },
+    "ingredients": {
+      "description": "Everything but the player's fish that can go into the pot: its kind (rules/stew.json's kinds: its effect, how likely it is brought, whether it is protein), its cooking times in real minutes, the grams of it in a bowl (for thickness) and how many bowls one delivery makes. Ids are permanent (D44): an old pot holds them.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/definitions/id"
+          },
+          "name": {
+            "$ref": "common.schema.json#/definitions/text"
+          },
+          "kind": {
+            "type": "string",
+            "description": "One of rules/stew.json's kinds."
+          },
+          "prep": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Real minutes of work before it goes into the pot (peel, brown, soak): hidden, not eaten."
+          },
+          "potency": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Real minutes simmering in the pot until it is done: edible and eaten meanwhile, not yet counted."
+          },
+          "fallsApart": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Real minutes from going in until it has melted into the base and is gone."
+          },
+          "grams": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Grams of it in a bowl, for the pot's thickness; 0 for what dissolves."
+          },
+          "portions": {
+            "description": "Bowls one delivery makes.",
+            "type": "integer",
+            "minimum": 1
+          },
+          "weight": {
+            "description": "How likely a guest brings it from a list, in place of its kind's weight.",
+            "type": "integer",
+            "minimum": 1
+          },
+          "retired": {
+            "$ref": "common.schema.json#/definitions/retired"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "kind",
+          "prep",
+          "potency",
+          "fallsApart",
+          "grams",
+          "portions"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "fish": {
+      "description": "How the player's fish go in, by style (docs/sources.md): fish balls unless the fish is named under firm or fatty chunks, or is lighter than the stock's `under` grams. Its portions come from its weight (rules/stew.json, bowlsPerKg).",
+      "type": "object",
+      "properties": {
+        "balls": {
+          "$ref": "#/definitions/fishStyle"
+        },
+        "firm": {
+          "$ref": "#/definitions/fishStyle"
+        },
+        "fatty": {
+          "$ref": "#/definitions/fishStyle"
+        },
+        "stock": {
+          "$ref": "#/definitions/fishStyle"
+        }
+      },
+      "required": [
+        "balls",
+        "firm",
+        "fatty",
+        "stock"
+      ],
+      "additionalProperties": false
+    },
+    "lists": {
+      "description": "What a guest brings, by their home (rules/homes.json; the farms by ring, farms-1 to farms-4): `all` the year round, plus the season's own. A guest draws one item by its kind's weight.",
+      "type": "object",
+      "patternProperties": {
+        "^[a-z0-9-]+$": {
+          "type": "object",
+          "properties": {
+            "all": {
+              "$ref": "#/definitions/list"
+            },
+            "spring": {
+              "$ref": "#/definitions/list"
+            },
+            "summer": {
+              "$ref": "#/definitions/list"
+            },
+            "autumn": {
+              "$ref": "#/definitions/list"
+            },
+            "winter": {
+              "$ref": "#/definitions/list"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "larder": {
+      "description": "What the innkeeper's wife adds now and then, from her larder, never seen.",
+      "$ref": "#/definitions/list"
+    },
+    "nothing": {
+      "description": "What a guest with nothing to give puts in: the Onion Grandma's onion.",
+      "$ref": "common.schema.json#/definitions/id"
+    }
+  },
+  "required": [
+    "id",
+    "ingredients",
+    "fish",
+    "lists",
+    "larder",
+    "nothing"
+  ],
+  "additionalProperties": false
+}

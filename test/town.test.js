@@ -17,9 +17,10 @@ import { offers } from '../src/engine/perks.js';
 import { arrive, choose, openSlide } from '../src/engine/events.js';
 import { clock, clockOf, minutesToMorning } from '../src/engine/time.js';
 import { vendorStatus } from '../src/engine/schedule.js';
-import { addToStew, bowlOf, costStatus, eatFish, eatStew, eats, feedTank, letGo, offersFor, tankDanger, tankMeals, tasteFactor, toAquarium, trade } from '../src/engine/barter.js';
+import { bowlOf, costStatus, eatFish, eatStew, eats, feedTank, letGo, offersFor, tankDanger, tankMeals, tasteFactor, toAquarium, trade } from '../src/engine/barter.js';
 import { coldLevel, coldPoints, conditionBuffs } from '../src/engine/conditions.js';
 import { passTime } from '../src/engine/passage.js';
+import { lifeOf } from '../src/engine/stew.js';
 import { placeOpen, spotKnown } from '../src/engine/knowledge.js';
 import { hotspotAt, hotspotsHere, insideHere, paneHere, tapHotspot } from '../src/engine/hotspots.js';
 import { createRng } from '../src/rng.js';
@@ -44,6 +45,11 @@ const castThenCatch = (s, f) => {
   return next;
 };
 const fish = (species, rarity, size = 30) => ({ species, subname: -1, band: 2, size, difficulty: 1, xp: 1, rarity });
+/** A player's fish in the stew's pot that has just turned potent at `now` (D255). @param {any} f @param {number} now @param {number} [portions] */
+const potent = (f, now, portions = 3) => {
+  const item = { id: 'fish', fish: f, by: 'player', added: 0, portions };
+  return { ...item, added: now - lifeOf(item).full };
+};
 
 test('the clock has a weekday, and the first day is a Monday (R17.6)', () => {
   assert.equal(clock(0).weekday, 0);
@@ -307,28 +313,12 @@ test('the cold: three levels from the temperature and the time, less warmth; non
   assert.ok(conditionBuffs(winterNight, 0).some((b) => b.id === 'night-fishing'), 'night fishing pays (R19.3)');
 });
 
-test('the stew: 12 epic fish make a bowl of 24 hours, with warmth and the rarest fish\'s buffs (R19.4)', () => {
-  // Pike is plain eating (D138), so its minutes are the rarity's own.
-  const pot = Array.from({ length: 12 }, () => fish('northern-pike', 'epic'));
-  assert.equal(bowlOf(pot).minutes, 24 * 60);
-  let s = /** @type {GameState} */ ({ ...game(), location: 'town', spot: 'inn', bucket: [{ fish: fish('roach', 'common'), count: 2 }, { fish: fish('northern-pike', 'rare'), count: 1 }] });
-  s = addToStew(s, 1).state;
-  s = addToStew(s, 0).state;
-  assert.equal(s.stewPot.length, 2);
-  assert.equal(s.bucket[0].count, 1);
-  const out = eatStew(s);
-  const buff = /** @type {any} */ (out.state.buffs.find((b) => b.id === 'perpetual-stew'));
-  assert.equal(buff.until, s.time + 60 + 15, 'a rare pike, plain, and a common roach, poor eating (D138)');
-  assert.ok(buff.effects.some((/** @type {any} */ e) => e.value === 'warmth'));
-  assert.deepEqual(out.state.stewPot, []);
-  assert.equal(addToStew({ ...s, spot: 'square' }, 0).state.stewPot.length, 2, 'only at the inn');
-});
-
 test("the stew's buff stands still in town and asleep, and runs down by the water (D172)", () => {
-  let s = /** @type {GameState} */ ({ ...game(), location: 'town', spot: 'inn', bucket: [{ fish: fish('northern-pike', 'rare'), count: 1 }] });
-  s = eatStew(addToStew(s, 0).state).state;
+  const base = game();
+  let s = /** @type {GameState} */ ({ ...base, location: 'town', spot: 'inn', stew: { pot: [potent(fish('northern-pike', 'rare'), base.time, 3)], gave: base.time } });
+  s = eatStew(s).state;
   const left = (/** @type {GameState} */ g) => /** @type {number} */ (g.buffs.find((b) => b.id === 'perpetual-stew')?.until) - g.time;
-  assert.equal(left(s), 60, 'a rare pike, plain eating');
+  assert.equal(left(s), 60, 'a rare pike, plain eating, three portions');
   /** @param {GameState} from @param {number} minutes @param {{ asleep?: boolean }} [how] */
   const pass = (from, minutes, how) => {
     const g = structuredClone(from);
@@ -353,10 +343,11 @@ test("the stew's buff stands still in town and asleep, and runs down by the wate
 });
 
 test('a save from version 23 loads with the stew no longer cooking (D172)', () => {
-  const v23 = { ...game(), version: 23, flags: { 'inn-morning': true, 'met-innkeeper': true }, stewPot: [{ ...fish('roach', 'common'), stewedAt: 100 }] };
+  const { stew, ...rest } = game();
+  const v23 = { ...rest, version: 23, flags: { 'inn-morning': true, 'met-innkeeper': true }, stewPot: [{ ...fish('roach', 'common'), stewedAt: 100 }] };
   const s = deserialize(serialize(/** @type {any} */ (v23)));
   assert.deepEqual(s.flags, { 'met-innkeeper': true });
-  assert.equal(/** @type {any} */ (s.stewPot[0]).stewedAt, undefined);
+  assert.equal(/** @type {any} */ (s.stew.pot[0].fish).stewedAt, undefined);
   assert.equal(content.events['inn-morning'].retired, true, 'its event stays, retired (D44)');
 });
 
@@ -384,8 +375,10 @@ test('taste: a tastier fish makes a longer bowl and a longer raw buff (D138)', (
   assert.ok(taste.poor < taste.plain && taste.plain < taste.good && taste.good < taste.delicacy);
   assert.equal(tasteFactor('roach'), taste.poor);
   assert.equal(tasteFactor('zander'), taste.delicacy);
-  assert.ok(bowlOf([fish('zander', 'rare')]).minutes > bowlOf([fish('northern-pike', 'rare')]).minutes);
-  assert.ok(bowlOf([fish('roach', 'rare')]).minutes < bowlOf([fish('northern-pike', 'rare')]).minutes);
+  const now = game().time;
+  const minutes = (/** @type {string} */ species) => bowlOf([potent(fish(species, 'rare'), now, 10)], now).minutes;
+  assert.ok(minutes('zander') > minutes('northern-pike'), 'its portions count for more (D255)');
+  assert.ok(minutes('roach') < minutes('northern-pike'));
   for (const f of Object.values(content.fish)) {
     assert.ok(f.taste && f.tasteLine, `${f.id} has a taste`);
     assert.equal(Boolean(f.parasites), !f.rift, `${f.id}: freshwater fish carry a risk, rift fish none`);
@@ -402,13 +395,14 @@ test('taste: eating a fish teaches its taste; a bowl teaches one kind in it, a n
   assert.ok(raw.state.buffs.some((b) => b.id === 'sushi-zander' && b.casts === 8), 'a delicacy lasts longer');
 
   const inn = /** @type {GameState} */ ({ ...game(), location: 'town', spot: 'inn', tasted: { roach: true } });
-  inn.stewPot = [fish('roach', 'common'), fish('roach', 'common'), fish('northern-pike', 'rare')];
+  const at = inn.time;
+  inn.stew = { pot: [potent(fish('roach', 'common'), at), potent(fish('roach', 'common'), at), potent(fish('northern-pike', 'rare'), at)], gave: at };
   const bowl = eatStew(inn);
   assert.equal(bowl.events[0].taste, 'northern-pike', 'the one not yet known');
   assert.deepEqual(bowl.state.tasted, { roach: true, 'northern-pike': true });
   assert.deepEqual(bowl.state.streams, inn.streams, 'one fish to pick from: nothing drawn');
 
-  const mixed = { ...inn, tasted: {}, stewPot: [fish('roach', 'common'), fish('northern-pike', 'rare'), fish('zander', 'rare')] };
+  const mixed = { ...inn, tasted: {}, stew: { pot: [potent(fish('roach', 'common'), at), potent(fish('northern-pike', 'rare'), at), potent(fish('zander', 'rare'), at)], gave: at } };
   const picked = eatStew(mixed);
   assert.equal(Object.keys(picked.state.tasted).length, 1, 'only one of them');
   assert.deepEqual(eatStew(mixed).events, picked.events, 'the same game picks the same fish');
@@ -1323,13 +1317,9 @@ test('the aquarium has its days whichever way the room is come into; a fish just
   assert.ok(eaten > 20 && eaten < 60, `eaten in ${eaten} of 60 weeks`);
 });
 
-test('the pot and the tank give a fish back only to a bucket with room; a trade only where the vendor is', async () => {
-  const { takeFromStew, fromAquarium } = await import('../src/engine/barter.js');
+test('the tank gives a fish back only to a bucket with room; a trade only where the vendor is', async () => {
+  const { fromAquarium } = await import('../src/engine/barter.js');
   const full = [{ fish: fish('roach', 'common'), count: valuesFor(game()).flat.bucketSize }];
-  const inn = /** @type {GameState} */ ({ ...game(), location: 'town', spot: 'inn', stewPot: [fish('perch', 'common')], bucket: full });
-  assert.equal(takeFromStew(inn, 0).state, inn);
-  assert.deepEqual(takeFromStew(inn, 0).events, [{ type: 'bucket-full' }]);
-  assert.equal(takeFromStew({ ...inn, bucket: [] }, 0).state.bucket.length, 1);
   const room = /** @type {GameState} */ ({ ...game(), location: 'town', spot: 'room', aquarium: [fish('perch', 'common')], bucket: full });
   room.character = { ...room.character, xp: content.rules.levels.xp[2], perks: { 2: 'aquarium' } };
   assert.equal(fromAquarium(room, 0).state, room);
@@ -1386,11 +1376,11 @@ test('white things come up as their own tier, more with Loot Find: +5 Stuff Find
 
 test('a save from version 11 loads, its welcome behind it', () => {
   const v11 = { ...game(), version: 11 };
-  for (const k of ['shop', 'stewPot', 'aquarium', 'dive']) delete (/** @type {any} */ (v11))[k];
+  for (const k of ['shop', 'stew', 'aquarium', 'dive']) delete (/** @type {any} */ (v11))[k];
   v11.eventsSeen = {};
   const s = deserialize(serialize(/** @type {any} */ (v11)));
   assert.equal(s.shop, null);
-  assert.deepEqual(s.stewPot, []);
+  assert.deepEqual(s.stew, { pot: [], gave: null });
   assert.equal(s.eventsSeen.welcome, 1);
 });
 

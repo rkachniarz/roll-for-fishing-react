@@ -3,14 +3,30 @@
   "id": "stew",
   "placeholder": true,
   "name": "Perpetual stew",
-  "minutes": {
-    "poor": 15,
-    "common": 30,
-    "uncommon": 45,
-    "rare": 60,
-    "epic": 120,
-    "legendary": 240
+  "hearty": { "name": "Hearty", "solids": 150, "kinds": 3, "effects": [{ "value": "fishingSkill", "add": 1 }, { "value": "warmth", "add": 1 }] },
+  "timeScale": 6,
+  "potent": 75,
+  "bowlsPerKg": 3,
+  "length": { "perPortion": 20, "least": 30, "most": 720 },
+  "kinds": {
+    "protein": { "effect": { "value": "fishingSkill", "add": 1 }, "weight": 1, "protein": true },
+    "smoked": { "effect": { "value": "warmth", "add": 1 }, "weight": 2 },
+    "egg": { "effect": { "value": "baitRecovery", "add": 5 }, "weight": 5 },
+    "root": { "effect": { "value": "warmth", "add": 1 }, "weight": 5 },
+    "green": { "effect": { "value": "fishFind", "add": 1 }, "weight": 5 },
+    "grain": { "effect": { "value": "castScatter", "add": -4 }, "weight": 5 },
+    "mushroom": { "effect": { "value": "treasureFind", "add": 4 }, "weight": 5 },
+    "spice": { "effect": { "value": "featureChance", "add": 6 }, "weight": 5 },
+    "sweet": { "effect": { "value": "twinChance", "add": 3 }, "weight": 5 }
   },
+  "kindCap": 2,
+  "traits": {
+    "generous": { "more": 1 },
+    "greedy": { "nothing": 30 },
+    "thrifty": { "nothing": 30 },
+    "wasteful": { "other": 30 }
+  },
+  "wife": { "below": 4, "chance": 5 },
   "effects": [{ "value": "warmth", "add": 2 }],
   "flavours": 3,
   "eatCasts": 5,

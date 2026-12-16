@@ -1,7 +1,7 @@
 // @ts-check
 // Barter (R18, D86, D123): a vendor's offers, each with fixed costs in items
 // and fish, traded in the barter window; the perpetual stew, which takes fish
-// and gives a bowl (R18.7, R19.4); and what else a fish in the bucket can be
+// and gives a bowl (R18.7, R19.4; the shared pot itself is stew.js, D255); and what else a fish in the bucket can be
 // used for (R21): let go, eaten raw, put in the aquarium.
 //
 // Trades are counted among the flags, as counters events can read (R18.4):
@@ -23,6 +23,9 @@ import { joinPool } from './pool.js';
 import { diceFrom, levelFor } from './state.js';
 import { levelUp } from './perks.js';
 import { fishInBucket, valuesFor } from './game.js';
+import { bowlOf, canEat, emptyStew, ladle, potentNow, putFish, stewEffects, tasteFactor } from './stew.js';
+
+export { bowlOf, stewEffects, tasteFactor };
 
 /** @typedef {import('./state.js').GameState} GameState */
 /** @typedef {import('./fish.js').FishInstance} FishInstance */
@@ -225,25 +228,6 @@ export function conserve(state, fish) {
 }
 
 /**
- * The buff a fish gives on its own: its stew effects (R19.4), from content.
- * @param {string} species
- * @returns {import('./values.js').Effect[]}
- */
-export function stewEffects(species) {
-  return content.fish[species]?.stew ?? [];
-}
-
-/**
- * What a fish's taste does (D138): the minutes it adds to a bowl, and the
- * casts its buff lasts eaten raw, are multiplied by this.
- * @param {string} species
- * @returns {number}
- */
-export function tasteFactor(species) {
-  return content.rules.stew.taste[content.fish[species]?.taste ?? 'plain'] ?? 1;
-}
-
-/**
  * Sushi enjoyer (R21.1): eats a fish raw for its stew buff, for a few casts,
  * more or fewer by its taste. The player knows its taste from then on. A
  * freshwater fish may carry parasites (D138): a hidden roll by the fish's
@@ -279,10 +263,11 @@ export function eatFish(state, index) {
   return { state: next, events: [{ type: 'ate-fish', fish, queasy }] };
 }
 
-// ---------- The perpetual stew (R18.7, R19.4) ----------
+// ---------- The perpetual stew (R18.7, R19.4, D255) ----------
 
 /**
- * Puts a fish from the bucket into the pot. Only at the inn.
+ * Puts a fish from the bucket into the shared pot (D255): only at the inn. It is the player's give: they may eat
+ * until the next sunrise. It never comes back out (the pot is never emptied by the player).
  * @param {GameState} state
  * @param {number} index
  * @returns {{ state: GameState, events: GameEvent[] }}
@@ -291,25 +276,8 @@ export function addToStew(state, index) {
   if (!atStew(state) || !state.bucket[index] || state.event) return { state, events: [] };
   const next = structuredClone(state);
   const fish = /** @type {FishInstance} */ (fromBucket(next, index));
-  next.stewPot = [...(next.stewPot ?? []), fish];
+  next.stew = putFish(next.stew ?? emptyStew(), fish, next.time);
   return { state: next, events: [{ type: 'stewed', fish }] };
-}
-
-/**
- * Takes a fish back out of the pot, before the bowl is eaten.
- * @param {GameState} state
- * @param {number} index  Into the pot.
- * @returns {{ state: GameState, events: GameEvent[] }}
- */
-export function takeFromStew(state, index) {
-  const fish = state.stewPot?.[index];
-  if (!fish || !atStew(state)) return { state, events: [] };
-  // Only into a bucket with room (D57): the pot isn't a second bucket.
-  if (fishInBucket(state) >= valuesFor(state).flat.bucketSize) return { state, events: [{ type: 'bucket-full' }] };
-  const next = structuredClone(state);
-  next.stewPot = next.stewPot.filter((_, i) => i !== index);
-  stackFish(next.bucket, fish);
-  return { state: next, events: [] };
 }
 
 /**
@@ -322,40 +290,24 @@ export function atStew(state) {
 }
 
 /**
- * The bowl the pot's fish would make (R19.4): game minutes by each fish's
- * rarity, more or fewer by its taste (D138), the stew's warmth, and the stew
- * buffs of the rarest kinds that went in, up to `flavours` of them.
- * @param {FishInstance[]} pot
- * @returns {{ minutes: number, effects: import('./values.js').Effect[], flavours: string[] }}
- */
-export function bowlOf(pot) {
-  const rules = content.rules.stew;
-  const minutes = pot.reduce((sum, f) => sum + Math.round((rules.minutes[f.rarity] ?? 0) * tasteFactor(f.species)), 0);
-  /** @type {Map<string, number>} */
-  const best = new Map();
-  for (const f of pot) best.set(f.species, Math.max(best.get(f.species) ?? -1, RARITIES.indexOf(f.rarity)));
-  const flavours = [...best.entries()]
-    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-    .slice(0, rules.flavours)
-    .map(([species]) => species);
-  return { minutes, effects: [...rules.effects, ...flavours.flatMap(stewEffects)], flavours };
-}
-
-/**
- * Eats a bowl (R19.4): a buff that lasts game time, from what went into the
- * pot since the last bowl; the pot is empty again. A new bowl replaces a
- * running one. The player learns the taste of one kind of fish in it, picked
- * at random from those they don't know yet, or from them all (D138).
+ * Eats a bowl from the shared pot (R19.4, D255): only after giving a fish since the last sunrise, else the innkeeper
+ * waves the player off (`stew-refused`). The buff is the bowl's now (`bowlOf`), lasting game time that stands still in
+ * town and asleep (`holds`, D172); a new bowl replaces a running one. The bowl takes a portion of everything edible.
+ * The player learns the taste of one kind of their potent fish in it, picked at random from those they don't know yet,
+ * or from them all (D138).
  * @param {GameState} state
  * @returns {{ state: GameState, events: GameEvent[] }}
  */
 export function eatStew(state) {
-  if (!atStew(state) || !state.stewPot?.length || state.event) return { state, events: [] };
+  if (!atStew(state) || state.event) return { state, events: [] };
+  if (!canEat(state)) return { state, events: [{ type: 'stew-refused' }] };
   const next = structuredClone(state);
-  const bowl = bowlOf(next.stewPot);
+  const stew = next.stew ?? emptyStew();
+  const bowl = bowlOf(stew.pot, next.time);
   const rules = content.rules.stew;
-  addBuff(next, buffFrom(next, { id: 'perpetual-stew', effects: bowl.effects, duration: { minutes: Math.max(30, bowl.minutes) } }, { label: [rules.name], holds: true }));
-  const kinds = [...new Set(next.stewPot.map((f) => f.species))].sort();
+  const label = bowl.hearty ? [rules.name, rules.hearty.name] : [rules.name];
+  addBuff(next, buffFrom(next, { id: 'perpetual-stew', effects: bowl.effects, duration: { minutes: bowl.minutes } }, { label, holds: true }));
+  const kinds = [...new Set(potentNow(stew.pot, next.time).flatMap((i) => (i.fish ? [i.fish.species] : [])))].sort();
   const fresh = kinds.filter((k) => !next.tasted?.[k]);
   const from = fresh.length ? fresh : kinds;
   let taste = from[0];
@@ -364,9 +316,9 @@ export function eatStew(state) {
     taste = from[dice.taste.getRandomNumber(0, from.length - 1)];
     next.streams = commit();
   }
-  next.tasted = { ...next.tasted, [taste]: true };
-  next.stewPot = [];
-  return { state: next, events: [{ type: 'ate-stew', minutes: bowl.minutes, flavours: bowl.flavours, taste }] };
+  if (taste) next.tasted = { ...next.tasted, [taste]: true };
+  next.stew = { ...stew, pot: ladle(stew.pot, next.time) };
+  return { state: next, events: [{ type: 'ate-stew', minutes: bowl.minutes, flavours: bowl.flavours, hearty: bowl.hearty, potent: bowl.potent, ...(taste ? { taste } : {}) }] };
 }
 
 // ---------- The aquarium (R17.5) ----------

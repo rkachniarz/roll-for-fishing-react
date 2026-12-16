@@ -17995,6 +17995,717 @@ export const content = {
         "effects": []
       }
     },
+    "pantry": {
+      "id": "pantry",
+      "placeholder": true,
+      "ingredients": [
+        {
+          "id": "onion",
+          "name": "rules.pantry.ingredients.onion.name",
+          "kind": "green",
+          "prep": 10,
+          "potency": 20,
+          "fallsApart": 60,
+          "grams": 30,
+          "portions": 5
+        },
+        {
+          "id": "potatoes",
+          "name": "rules.pantry.ingredients.potatoes.name",
+          "kind": "root",
+          "prep": 10,
+          "potency": 20,
+          "fallsApart": 60,
+          "grams": 100,
+          "portions": 30
+        },
+        {
+          "id": "carrots",
+          "name": "rules.pantry.ingredients.carrots.name",
+          "kind": "root",
+          "prep": 5,
+          "potency": 25,
+          "fallsApart": 90,
+          "grams": 40,
+          "portions": 20
+        },
+        {
+          "id": "young-carrots",
+          "name": "rules.pantry.ingredients.young-carrots.name",
+          "kind": "root",
+          "prep": 5,
+          "potency": 15,
+          "fallsApart": 60,
+          "grams": 40,
+          "portions": 15
+        },
+        {
+          "id": "white-cabbage",
+          "name": "rules.pantry.ingredients.white-cabbage.name",
+          "kind": "green",
+          "prep": 10,
+          "potency": 30,
+          "fallsApart": 90,
+          "grams": 60,
+          "portions": 25
+        },
+        {
+          "id": "sauerkraut",
+          "name": "rules.pantry.ingredients.sauerkraut.name",
+          "kind": "green",
+          "prep": 5,
+          "potency": 45,
+          "fallsApart": 240,
+          "grams": 60,
+          "portions": 25
+        },
+        {
+          "id": "beetroot",
+          "name": "rules.pantry.ingredients.beetroot.name",
+          "kind": "root",
+          "prep": 10,
+          "potency": 45,
+          "fallsApart": 120,
+          "grams": 50,
+          "portions": 15
+        },
+        {
+          "id": "turnip",
+          "name": "rules.pantry.ingredients.turnip.name",
+          "kind": "root",
+          "prep": 10,
+          "potency": 25,
+          "fallsApart": 75,
+          "grams": 50,
+          "portions": 15
+        },
+        {
+          "id": "parsley-root",
+          "name": "rules.pantry.ingredients.parsley-root.name",
+          "kind": "root",
+          "prep": 5,
+          "potency": 20,
+          "fallsApart": 60,
+          "grams": 30,
+          "portions": 12
+        },
+        {
+          "id": "celeriac",
+          "name": "rules.pantry.ingredients.celeriac.name",
+          "kind": "root",
+          "prep": 10,
+          "potency": 25,
+          "fallsApart": 75,
+          "grams": 30,
+          "portions": 15
+        },
+        {
+          "id": "kohlrabi",
+          "name": "rules.pantry.ingredients.kohlrabi.name",
+          "kind": "root",
+          "prep": 6,
+          "potency": 18,
+          "fallsApart": 50,
+          "grams": 50,
+          "portions": 12
+        },
+        {
+          "id": "leek",
+          "name": "rules.pantry.ingredients.leek.name",
+          "kind": "green",
+          "prep": 5,
+          "potency": 15,
+          "fallsApart": 45,
+          "grams": 20,
+          "portions": 12
+        },
+        {
+          "id": "garlic",
+          "name": "rules.pantry.ingredients.garlic.name",
+          "kind": "green",
+          "prep": 5,
+          "potency": 10,
+          "fallsApart": 60,
+          "grams": 5,
+          "portions": 20
+        },
+        {
+          "id": "dill",
+          "name": "rules.pantry.ingredients.dill.name",
+          "kind": "green",
+          "prep": 2,
+          "potency": 0,
+          "fallsApart": 10,
+          "grams": 3,
+          "portions": 10
+        },
+        {
+          "id": "chives",
+          "name": "rules.pantry.ingredients.chives.name",
+          "kind": "green",
+          "prep": 2,
+          "potency": 0,
+          "fallsApart": 10,
+          "grams": 3,
+          "portions": 10
+        },
+        {
+          "id": "sorrel",
+          "name": "rules.pantry.ingredients.sorrel.name",
+          "kind": "green",
+          "prep": 5,
+          "potency": 8,
+          "fallsApart": 15,
+          "grams": 20,
+          "portions": 10
+        },
+        {
+          "id": "nettle",
+          "name": "rules.pantry.ingredients.nettle.name",
+          "kind": "green",
+          "prep": 6,
+          "potency": 4,
+          "fallsApart": 10,
+          "grams": 18,
+          "portions": 10
+        },
+        {
+          "id": "green-peas",
+          "name": "rules.pantry.ingredients.green-peas.name",
+          "kind": "grain",
+          "prep": 5,
+          "potency": 6,
+          "fallsApart": 40,
+          "grams": 35,
+          "portions": 10
+        },
+        {
+          "id": "fresh-mushrooms",
+          "name": "rules.pantry.ingredients.fresh-mushrooms.name",
+          "kind": "mushroom",
+          "prep": 10,
+          "potency": 15,
+          "fallsApart": 60,
+          "grams": 40,
+          "portions": 12
+        },
+        {
+          "id": "dried-mushrooms",
+          "name": "rules.pantry.ingredients.dried-mushrooms.name",
+          "kind": "mushroom",
+          "prep": 30,
+          "potency": 30,
+          "fallsApart": 120,
+          "grams": 5,
+          "portions": 15
+        },
+        {
+          "id": "dried-peas",
+          "name": "rules.pantry.ingredients.dried-peas.name",
+          "kind": "grain",
+          "prep": 480,
+          "potency": 60,
+          "fallsApart": 120,
+          "grams": 30,
+          "portions": 15
+        },
+        {
+          "id": "dried-beans",
+          "name": "rules.pantry.ingredients.dried-beans.name",
+          "kind": "grain",
+          "prep": 600,
+          "potency": 90,
+          "fallsApart": 180,
+          "grams": 40,
+          "portions": 15
+        },
+        {
+          "id": "pearl-barley",
+          "name": "rules.pantry.ingredients.pearl-barley.name",
+          "kind": "grain",
+          "prep": 0,
+          "potency": 45,
+          "fallsApart": 120,
+          "grams": 30,
+          "portions": 15
+        },
+        {
+          "id": "buckwheat",
+          "name": "rules.pantry.ingredients.buckwheat.name",
+          "kind": "grain",
+          "prep": 0,
+          "potency": 15,
+          "fallsApart": 40,
+          "grams": 30,
+          "portions": 15
+        },
+        {
+          "id": "millet",
+          "name": "rules.pantry.ingredients.millet.name",
+          "kind": "grain",
+          "prep": 3,
+          "potency": 18,
+          "fallsApart": 35,
+          "grams": 25,
+          "portions": 15
+        },
+        {
+          "id": "rice",
+          "name": "rules.pantry.ingredients.rice.name",
+          "kind": "grain",
+          "prep": 2,
+          "potency": 16,
+          "fallsApart": 40,
+          "grams": 22,
+          "portions": 15,
+          "weight": 1
+        },
+        {
+          "id": "eggs",
+          "name": "rules.pantry.ingredients.eggs.name",
+          "kind": "egg",
+          "prep": 12,
+          "potency": 0,
+          "fallsApart": 60,
+          "grams": 50,
+          "portions": 10
+        },
+        {
+          "id": "chicken",
+          "name": "rules.pantry.ingredients.chicken.name",
+          "kind": "protein",
+          "prep": 15,
+          "potency": 45,
+          "fallsApart": 120,
+          "grams": 80,
+          "portions": 10
+        },
+        {
+          "id": "old-hen",
+          "name": "rules.pantry.ingredients.old-hen.name",
+          "kind": "protein",
+          "prep": 15,
+          "potency": 150,
+          "fallsApart": 240,
+          "grams": 80,
+          "portions": 10
+        },
+        {
+          "id": "duck",
+          "name": "rules.pantry.ingredients.duck.name",
+          "kind": "protein",
+          "prep": 12,
+          "potency": 105,
+          "fallsApart": 135,
+          "grams": 90,
+          "portions": 10
+        },
+        {
+          "id": "goose",
+          "name": "rules.pantry.ingredients.goose.name",
+          "kind": "protein",
+          "prep": 15,
+          "potency": 150,
+          "fallsApart": 180,
+          "grams": 90,
+          "portions": 20
+        },
+        {
+          "id": "smoked-goose-breast",
+          "name": "rules.pantry.ingredients.smoked-goose-breast.name",
+          "kind": "protein",
+          "prep": 3,
+          "potency": 15,
+          "fallsApart": 60,
+          "grams": 40,
+          "portions": 8
+        },
+        {
+          "id": "lamb",
+          "name": "rules.pantry.ingredients.lamb.name",
+          "kind": "protein",
+          "prep": 15,
+          "potency": 120,
+          "fallsApart": 240,
+          "grams": 80,
+          "portions": 12
+        },
+        {
+          "id": "mutton",
+          "name": "rules.pantry.ingredients.mutton.name",
+          "kind": "protein",
+          "prep": 15,
+          "potency": 120,
+          "fallsApart": 240,
+          "grams": 80,
+          "portions": 15
+        },
+        {
+          "id": "goat",
+          "name": "rules.pantry.ingredients.goat.name",
+          "kind": "protein",
+          "prep": 15,
+          "potency": 150,
+          "fallsApart": 270,
+          "grams": 80,
+          "portions": 12
+        },
+        {
+          "id": "salted-herring",
+          "name": "rules.pantry.ingredients.salted-herring.name",
+          "kind": "protein",
+          "prep": 720,
+          "potency": 10,
+          "fallsApart": 30,
+          "grams": 50,
+          "portions": 8
+        },
+        {
+          "id": "smoked-bacon",
+          "name": "rules.pantry.ingredients.smoked-bacon.name",
+          "kind": "smoked",
+          "prep": 5,
+          "potency": 15,
+          "fallsApart": 240,
+          "grams": 20,
+          "portions": 15
+        },
+        {
+          "id": "smoked-sausage",
+          "name": "rules.pantry.ingredients.smoked-sausage.name",
+          "kind": "smoked",
+          "prep": 5,
+          "potency": 15,
+          "fallsApart": 240,
+          "grams": 20,
+          "portions": 15
+        },
+        {
+          "id": "ham-bone",
+          "name": "rules.pantry.ingredients.ham-bone.name",
+          "kind": "smoked",
+          "prep": 5,
+          "potency": 75,
+          "fallsApart": 150,
+          "grams": 35,
+          "portions": 15
+        },
+        {
+          "id": "lard",
+          "name": "rules.pantry.ingredients.lard.name",
+          "kind": "smoked",
+          "prep": 0,
+          "potency": 2,
+          "fallsApart": 120,
+          "grams": 0,
+          "portions": 8
+        },
+        {
+          "id": "bay-leaf",
+          "name": "rules.pantry.ingredients.bay-leaf.name",
+          "kind": "spice",
+          "prep": 0,
+          "potency": 45,
+          "fallsApart": 480,
+          "grams": 0,
+          "portions": 10
+        },
+        {
+          "id": "peppercorns",
+          "name": "rules.pantry.ingredients.peppercorns.name",
+          "kind": "spice",
+          "prep": 0,
+          "potency": 30,
+          "fallsApart": 480,
+          "grams": 0,
+          "portions": 10
+        },
+        {
+          "id": "allspice",
+          "name": "rules.pantry.ingredients.allspice.name",
+          "kind": "spice",
+          "prep": 0,
+          "potency": 45,
+          "fallsApart": 480,
+          "grams": 0,
+          "portions": 10
+        },
+        {
+          "id": "sea-salt",
+          "name": "rules.pantry.ingredients.sea-salt.name",
+          "kind": "spice",
+          "prep": 0,
+          "potency": 2,
+          "fallsApart": 480,
+          "grams": 0,
+          "portions": 30
+        },
+        {
+          "id": "dried-herbs",
+          "name": "rules.pantry.ingredients.dried-herbs.name",
+          "kind": "spice",
+          "prep": 1,
+          "potency": 20,
+          "fallsApart": 75,
+          "grams": 0,
+          "portions": 20
+        },
+        {
+          "id": "marjoram",
+          "name": "rules.pantry.ingredients.marjoram.name",
+          "kind": "spice",
+          "prep": 1,
+          "potency": 12,
+          "fallsApart": 50,
+          "grams": 0,
+          "portions": 20
+        },
+        {
+          "id": "honey",
+          "name": "rules.pantry.ingredients.honey.name",
+          "kind": "sweet",
+          "prep": 0,
+          "potency": 1,
+          "fallsApart": 240,
+          "grams": 0,
+          "portions": 10,
+          "weight": 1
+        },
+        {
+          "id": "prunes",
+          "name": "rules.pantry.ingredients.prunes.name",
+          "kind": "sweet",
+          "prep": 3,
+          "potency": 18,
+          "fallsApart": 50,
+          "grams": 25,
+          "portions": 10
+        }
+      ],
+      "fish": {
+        "balls": {
+          "prep": 30,
+          "potency": 15,
+          "fallsApart": 60,
+          "grams": 120
+        },
+        "firm": {
+          "prep": 15,
+          "potency": 15,
+          "fallsApart": 45,
+          "grams": 120,
+          "species": [
+            "northern-pike",
+            "zander",
+            "walleye",
+            "sauger",
+            "wels-catfish",
+            "channel-catfish",
+            "goonch-catfish",
+            "redtail-catfish",
+            "burbot",
+            "lake-sturgeon",
+            "frostfin-sturgeon",
+            "sterlet",
+            "mainland-eel",
+            "muskellunge",
+            "chain-pickerel",
+            "cassalan-pike"
+          ]
+        },
+        "fatty": {
+          "prep": 10,
+          "potency": 10,
+          "fallsApart": 30,
+          "grams": 120,
+          "species": [
+            "brown-trout",
+            "lake-brown-trout",
+            "rainbow-trout",
+            "brook-trout",
+            "lake-trout",
+            "great-sea-salmon",
+            "landlocked-great-sea-salmon",
+            "huchen",
+            "taimen",
+            "lenok",
+            "frostfin-char",
+            "snow-trout"
+          ]
+        },
+        "stock": {
+          "prep": 5,
+          "potency": 40,
+          "fallsApart": 90,
+          "grams": 0,
+          "under": 100
+        }
+      },
+      "lists": {
+        "farms-1": {
+          "spring": [
+            "sorrel",
+            "chives",
+            "eggs"
+          ],
+          "summer": [
+            "young-carrots",
+            "kohlrabi",
+            "green-peas",
+            "dill",
+            "eggs"
+          ],
+          "autumn": [
+            "white-cabbage",
+            "beetroot",
+            "carrots",
+            "parsley-root",
+            "celeriac"
+          ],
+          "winter": [
+            "sauerkraut",
+            "beetroot",
+            "carrots",
+            "prunes"
+          ]
+        },
+        "farms-2": {
+          "all": [
+            "potatoes"
+          ],
+          "spring": [
+            "eggs",
+            "old-hen"
+          ],
+          "summer": [
+            "chicken",
+            "duck",
+            "eggs"
+          ],
+          "autumn": [
+            "goose",
+            "duck",
+            "chicken",
+            "eggs"
+          ],
+          "winter": [
+            "old-hen",
+            "smoked-goose-breast"
+          ]
+        },
+        "farms-3": {
+          "spring": [
+            "dried-peas",
+            "smoked-bacon"
+          ],
+          "summer": [
+            "lamb",
+            "goat",
+            "sorrel"
+          ],
+          "autumn": [
+            "mutton",
+            "goat",
+            "turnip"
+          ],
+          "winter": [
+            "mutton",
+            "smoked-bacon",
+            "dried-peas"
+          ]
+        },
+        "farms-4": {
+          "spring": [
+            "pearl-barley",
+            "dried-peas"
+          ],
+          "summer": [
+            "pearl-barley",
+            "nettle"
+          ],
+          "autumn": [
+            "pearl-barley",
+            "mutton",
+            "turnip"
+          ],
+          "winter": [
+            "pearl-barley",
+            "dried-beans",
+            "turnip"
+          ]
+        },
+        "town": {
+          "all": [
+            "dill",
+            "leek",
+            "garlic",
+            "parsley-root"
+          ],
+          "spring": [
+            "chives",
+            "sorrel"
+          ],
+          "summer": [
+            "chives",
+            "sorrel"
+          ]
+        },
+        "ferrstad": {
+          "all": [
+            "goat",
+            "smoked-sausage"
+          ],
+          "spring": [
+            "dried-mushrooms"
+          ],
+          "summer": [
+            "dried-mushrooms"
+          ],
+          "autumn": [
+            "fresh-mushrooms"
+          ],
+          "winter": [
+            "dried-mushrooms"
+          ]
+        },
+        "city": {
+          "all": [
+            "salted-herring",
+            "sea-salt",
+            "dried-herbs"
+          ]
+        },
+        "forts": {
+          "all": [
+            "smoked-bacon",
+            "dried-peas",
+            "pearl-barley"
+          ]
+        },
+        "breadbasket": {
+          "all": [
+            "buckwheat",
+            "dried-beans",
+            "millet"
+          ]
+        },
+        "wildlands": {
+          "all": [
+            "bay-leaf",
+            "peppercorns",
+            "allspice",
+            "honey",
+            "rice"
+          ]
+        }
+      },
+      "larder": [
+        "ham-bone",
+        "lard",
+        "marjoram"
+      ],
+      "nothing": "onion"
+    },
     "personality": {
       "id": "personality",
       "placeholder": true,
@@ -18736,13 +19447,113 @@ export const content = {
       "id": "stew",
       "placeholder": true,
       "name": "rules.stew.name",
-      "minutes": {
-        "poor": 15,
-        "common": 30,
-        "uncommon": 45,
-        "rare": 60,
-        "epic": 120,
-        "legendary": 240
+      "hearty": {
+        "name": "rules.stew.hearty.name",
+        "solids": 150,
+        "kinds": 3,
+        "effects": [
+          {
+            "value": "fishingSkill",
+            "add": 1
+          },
+          {
+            "value": "warmth",
+            "add": 1
+          }
+        ]
+      },
+      "timeScale": 6,
+      "potent": 75,
+      "bowlsPerKg": 3,
+      "length": {
+        "perPortion": 20,
+        "least": 30,
+        "most": 720
+      },
+      "kinds": {
+        "protein": {
+          "effect": {
+            "value": "fishingSkill",
+            "add": 1
+          },
+          "weight": 1,
+          "protein": true
+        },
+        "smoked": {
+          "effect": {
+            "value": "warmth",
+            "add": 1
+          },
+          "weight": 2
+        },
+        "egg": {
+          "effect": {
+            "value": "baitRecovery",
+            "add": 5
+          },
+          "weight": 5
+        },
+        "root": {
+          "effect": {
+            "value": "warmth",
+            "add": 1
+          },
+          "weight": 5
+        },
+        "green": {
+          "effect": {
+            "value": "fishFind",
+            "add": 1
+          },
+          "weight": 5
+        },
+        "grain": {
+          "effect": {
+            "value": "castScatter",
+            "add": -4
+          },
+          "weight": 5
+        },
+        "mushroom": {
+          "effect": {
+            "value": "treasureFind",
+            "add": 4
+          },
+          "weight": 5
+        },
+        "spice": {
+          "effect": {
+            "value": "featureChance",
+            "add": 6
+          },
+          "weight": 5
+        },
+        "sweet": {
+          "effect": {
+            "value": "twinChance",
+            "add": 3
+          },
+          "weight": 5
+        }
+      },
+      "kindCap": 2,
+      "traits": {
+        "generous": {
+          "more": 1
+        },
+        "greedy": {
+          "nothing": 30
+        },
+        "thrifty": {
+          "nothing": 30
+        },
+        "wasteful": {
+          "other": 30
+        }
+      },
+      "wife": {
+        "below": 4,
+        "chance": 5
       },
       "effects": [
         {
@@ -28124,6 +28935,54 @@ export const strings = {
     "rules.moon.periods.minor.name": "Moon stirring",
     "rules.omens.greenSun.name": "Green sun",
     "rules.omens.bloodMoon.name": "Blood moon",
+    "rules.pantry.ingredients.onion.name": "Onion",
+    "rules.pantry.ingredients.potatoes.name": "Potatoes",
+    "rules.pantry.ingredients.carrots.name": "Carrots",
+    "rules.pantry.ingredients.young-carrots.name": "Young carrots",
+    "rules.pantry.ingredients.white-cabbage.name": "White cabbage",
+    "rules.pantry.ingredients.sauerkraut.name": "Sauerkraut",
+    "rules.pantry.ingredients.beetroot.name": "Beetroot",
+    "rules.pantry.ingredients.turnip.name": "Turnip",
+    "rules.pantry.ingredients.parsley-root.name": "Parsley root",
+    "rules.pantry.ingredients.celeriac.name": "Celeriac",
+    "rules.pantry.ingredients.kohlrabi.name": "Kohlrabi",
+    "rules.pantry.ingredients.leek.name": "Leek",
+    "rules.pantry.ingredients.garlic.name": "Garlic",
+    "rules.pantry.ingredients.dill.name": "Dill",
+    "rules.pantry.ingredients.chives.name": "Chives",
+    "rules.pantry.ingredients.sorrel.name": "Sorrel",
+    "rules.pantry.ingredients.nettle.name": "Nettle",
+    "rules.pantry.ingredients.green-peas.name": "Green peas",
+    "rules.pantry.ingredients.fresh-mushrooms.name": "Fresh mushrooms",
+    "rules.pantry.ingredients.dried-mushrooms.name": "Dried mushrooms",
+    "rules.pantry.ingredients.dried-peas.name": "Dried peas",
+    "rules.pantry.ingredients.dried-beans.name": "Dried beans",
+    "rules.pantry.ingredients.pearl-barley.name": "Pearl barley",
+    "rules.pantry.ingredients.buckwheat.name": "Buckwheat groats",
+    "rules.pantry.ingredients.millet.name": "Millet",
+    "rules.pantry.ingredients.rice.name": "Rice",
+    "rules.pantry.ingredients.eggs.name": "Eggs",
+    "rules.pantry.ingredients.chicken.name": "Chicken",
+    "rules.pantry.ingredients.old-hen.name": "Old hen",
+    "rules.pantry.ingredients.duck.name": "Duck",
+    "rules.pantry.ingredients.goose.name": "Goose",
+    "rules.pantry.ingredients.smoked-goose-breast.name": "Smoked goose breast",
+    "rules.pantry.ingredients.lamb.name": "Lamb",
+    "rules.pantry.ingredients.mutton.name": "Mutton",
+    "rules.pantry.ingredients.goat.name": "Goat",
+    "rules.pantry.ingredients.salted-herring.name": "Salted herring",
+    "rules.pantry.ingredients.smoked-bacon.name": "Smoked bacon",
+    "rules.pantry.ingredients.smoked-sausage.name": "Smoked sausage",
+    "rules.pantry.ingredients.ham-bone.name": "Ham bone",
+    "rules.pantry.ingredients.lard.name": "Lard",
+    "rules.pantry.ingredients.bay-leaf.name": "Bay leaf",
+    "rules.pantry.ingredients.peppercorns.name": "Peppercorns",
+    "rules.pantry.ingredients.allspice.name": "Allspice",
+    "rules.pantry.ingredients.sea-salt.name": "Sea salt",
+    "rules.pantry.ingredients.dried-herbs.name": "Dried herbs",
+    "rules.pantry.ingredients.marjoram.name": "Marjoram",
+    "rules.pantry.ingredients.honey.name": "Honey",
+    "rules.pantry.ingredients.prunes.name": "Prunes",
     "rules.size-bands.bands.tiny.name": "Tiny",
     "rules.size-bands.bands.small.name": "Small",
     "rules.size-bands.bands.medium.name": "Medium",
@@ -28136,6 +28995,7 @@ export const strings = {
     "rules.standings.standings.liked.name": "Liked",
     "rules.standings.standings.beloved.name": "Beloved",
     "rules.stew.name": "Perpetual stew",
+    "rules.stew.hearty.name": "Hearty",
     "rules.weather-scales.temperature.0.word": "Extremely cold",
     "rules.weather-scales.temperature.1.word": "Cold",
     "rules.weather-scales.temperature.2.word": "Moderate",
@@ -29483,6 +30343,55 @@ export const placeholderKeys = [
   "rules.fight-styles.styles.roller.name",
   "rules.moon.periods.major.name",
   "rules.moon.periods.minor.name",
+  "rules.pantry.ingredients.allspice.name",
+  "rules.pantry.ingredients.bay-leaf.name",
+  "rules.pantry.ingredients.beetroot.name",
+  "rules.pantry.ingredients.buckwheat.name",
+  "rules.pantry.ingredients.carrots.name",
+  "rules.pantry.ingredients.celeriac.name",
+  "rules.pantry.ingredients.chicken.name",
+  "rules.pantry.ingredients.chives.name",
+  "rules.pantry.ingredients.dill.name",
+  "rules.pantry.ingredients.dried-beans.name",
+  "rules.pantry.ingredients.dried-herbs.name",
+  "rules.pantry.ingredients.dried-mushrooms.name",
+  "rules.pantry.ingredients.dried-peas.name",
+  "rules.pantry.ingredients.duck.name",
+  "rules.pantry.ingredients.eggs.name",
+  "rules.pantry.ingredients.fresh-mushrooms.name",
+  "rules.pantry.ingredients.garlic.name",
+  "rules.pantry.ingredients.goat.name",
+  "rules.pantry.ingredients.goose.name",
+  "rules.pantry.ingredients.green-peas.name",
+  "rules.pantry.ingredients.ham-bone.name",
+  "rules.pantry.ingredients.honey.name",
+  "rules.pantry.ingredients.kohlrabi.name",
+  "rules.pantry.ingredients.lamb.name",
+  "rules.pantry.ingredients.lard.name",
+  "rules.pantry.ingredients.leek.name",
+  "rules.pantry.ingredients.marjoram.name",
+  "rules.pantry.ingredients.millet.name",
+  "rules.pantry.ingredients.mutton.name",
+  "rules.pantry.ingredients.nettle.name",
+  "rules.pantry.ingredients.old-hen.name",
+  "rules.pantry.ingredients.onion.name",
+  "rules.pantry.ingredients.parsley-root.name",
+  "rules.pantry.ingredients.pearl-barley.name",
+  "rules.pantry.ingredients.peppercorns.name",
+  "rules.pantry.ingredients.potatoes.name",
+  "rules.pantry.ingredients.prunes.name",
+  "rules.pantry.ingredients.rice.name",
+  "rules.pantry.ingredients.salted-herring.name",
+  "rules.pantry.ingredients.sauerkraut.name",
+  "rules.pantry.ingredients.sea-salt.name",
+  "rules.pantry.ingredients.smoked-bacon.name",
+  "rules.pantry.ingredients.smoked-goose-breast.name",
+  "rules.pantry.ingredients.smoked-sausage.name",
+  "rules.pantry.ingredients.sorrel.name",
+  "rules.pantry.ingredients.turnip.name",
+  "rules.pantry.ingredients.white-cabbage.name",
+  "rules.pantry.ingredients.young-carrots.name",
+  "rules.stew.hearty.name",
   "rules.stew.name",
   "vendor.alchemist.name",
   "vendor.aquarium.name",
