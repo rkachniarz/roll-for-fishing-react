@@ -394,6 +394,12 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
   - **An exported save carries only its character,** not the player record (exporting the record is later).
   - The book's page to read comes with the lost fishers.
 
+- [ ] **8.42** Ferrstad's mood, a sister to the City's (8.38, D260); not refined yet (the owner, 2026-12-16). The
+  dwarven city state (`docs/ideas.md`, "Ferrstad" and "The last war with Ferrstad") has no mood of its own: today
+  it only appears in two of the City's Tense reasons. Questions for the owner before it starts: Ferrstad's moods and
+  reasons, whether it and the City's mood push each other, and what it changes at the inn (dwarf travellers' chatter,
+  who comes with the caravan). Most of the machinery carries over from `src/engine/city.js`.
+
 - [ ] **8.15** The peoples in play (D188): what being a dwarf, a human or an orc changes for the player beyond looks,
   and an event branching on the player's people (`{race}` in event text came with 8.30, D231). Questions for
   the owner before it starts: which differences (stats, perks, prices, how townsfolk greet them), and how big.
