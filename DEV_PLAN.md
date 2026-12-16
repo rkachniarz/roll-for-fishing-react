@@ -15,6 +15,11 @@ a plain generic sentence, a stand-in rule. A town of placeholder squares is bett
 listed under the creative task that will replace it, so nothing is forgotten; a placeholder that fits no task gets a
 new one.
 
+**Resume here (2026-12-16, the owner shut the PC down):** night work on the refined tasks, one fresh Opus subagent
+per task, the main session rerunning `npm run check` and committing each. Done and committed: 8.35 (D259, 09d1fdc)
+and 8.38 (D260, f1eda98); nothing is half-done or uncommitted. Next: 8.39, then 8.40, then push once at the end
+(night work). On restart: `git status`, `npm run check`, build 8.39, and delete this note once acted on.
+
 **Next (2026-12-16):** 8.38 is in (D260). The next tasks, in order: 8.39, 8.40, all refined with
 the owner. Still to refine: Tier 1's caravan as a sim of its own, and Tier 2/3 (the event words for the threads,
 Q-40, 8.15, 8.3, the Mage Tower, the fish lover, the lost fishers). The owner hasn't looked at the new inn and stew
