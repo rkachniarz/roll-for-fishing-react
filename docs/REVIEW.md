@@ -46,8 +46,6 @@ None of it has been seen in a browser yet.
 Every number is a knob in `content/rules/stew.json` or `content/rules/pantry.json` (`docs/knobs.md`), marked
 placeholder; the cooking times and their sources are in `docs/sources.md`, the measurements in `docs/history.md`.
 
-- **Delivery sizes, in bowls:** a cabbage 25, potatoes 30, a bird 10 (a goose 20), lamb or goat 12, mutton 15,
-  herring 8, eggs 10, herbs 10, groats and pulses 15, spices 10, salt 30, the Grandma's onion 5. Right sizes?
 - **The wording** of the innkeeper waving you off, the line when your fish cooks into the stew, and the stew window's
   lines are placeholders (`?ph`).
 
