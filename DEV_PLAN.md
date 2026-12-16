@@ -15,9 +15,11 @@ a plain generic sentence, a stand-in rule. A town of placeholder squares is bett
 listed under the creative task that will replace it, so nothing is forgotten; a placeholder that fits no task gets a
 new one.
 
-**Resume here (2026-12-14):** the night queue is built and pushed (the inn list D248, the old cat's arc and its
-petting D249–D252, PR #10 merged). Next: build 8.32, the stew's shared pot (planned from the owner's answers, not started; held back for the usage
-limit), by a fresh subagent: then `npm run check`, commit, push, and delete this note.
+**Resume here (2026-12-16):** the order agreed with the owner: the world sim and the stew first, then mechanics,
+then new threads. Next: build 8.33, the people pool (planned from the owner's answers), by a fresh subagent; while
+it builds, refine 8.32 (open: whether a guest's traits change what they bring, how fast ingredients melt away on
+the game clock, the home lists' open points, which Claude drafted in chat and the owner liked). Delete this note
+when both are in.
 
 **Where things stand:** Phases 1 to 7, 10, 12 and 13 are done, with the testers' fixes (T.1–T.4). Phase 14, minigames
 from events, is done: fish-swim, the helped fish coming back, the water devil with fish-bombs, the fish race, and
@@ -155,6 +157,26 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
 - [x] **8.31** Quests checked (D235, D238): `npm run content` errors on a flag, counter or timer read and never
   set, warns of one set and never read unless the setting event says `kept:`, and generates `docs/quests.md`, each
   chain as a map. The 12 found unread were records or hooks, now `kept:` (history.md).
+
+- [ ] **8.33** The people pool: guests come and go like the fish (the owner's answers of 2026-12-16). Today the inn
+  draws 1d4 a day from 60 fixed faces (D242, D248), so after about a game year nobody new ever comes. Instead, one
+  pool with a normal size of about 60, tended at each sunrise as a fish pool is (D157):
+  - **Leaving by how far home is:** villagers and townsfolk stay for years (a few leave a year), settlers a season
+    or two, City people a season, the Kingdom's a few weeks, the Wildlands' a few weeks, dwarves while the caravan
+    is about. No deaths yet: leaving is moving away or going home (deaths come later as the sim's events).
+  - **Arriving tops the pool back up,** with **seasonal weights** by group: dwarves mostly in early spring and late
+    autumn, the Kingdom's tax collectors in spring and autumn, more villagers at the autumn gathering (simple
+    weights; the caravan and blood-moon sims replace them later).
+  - **Travellers go home and may return:** an arrival of their group is sometimes a face already met rather than a
+    new one (the caravan's faces become familiar); a villager who moves away is gone for good. New faces get new
+    numbers, never reused (`guest/61`…), each rolled from the seed as now.
+  - **Who walks in on a day:** travellers lodge at the inn, so they're in most days while they're in the pool;
+    townsfolk often; villagers now and then (a day's walk). Replaces the flat 1d4.
+  - **The save stays bounded:** the pool and its comings and goings in the save; memories (D243) kept for those in
+    the pool, for those gone home (they may return), and for anyone whose standing with the player has moved.
+  - **Old saves and new games:** the 60 faces become the first pool, every memory kept; from the next sunrise they
+    come and go like anyone, so day one plays as now. A new save version and a migration (D53 if a stream is added).
+  - The numbers (stays, weights, how often each kind walks in) are Claude's, `@knob`s, listed in REVIEW.md.
 
 - [ ] **8.32** The stew's shared pot, the first part of the stew as the world sim's end result (`docs/ideas.md`,
   "The stew as the world sim's end result"; the owner's answers of 2026-12-14). Each ingredient tracked on its own
