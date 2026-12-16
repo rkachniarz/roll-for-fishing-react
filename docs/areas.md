@@ -1128,7 +1128,6 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D251 The old cat's trust arc in town, as content
 - D252 The old cat's petting, ported: `play: cat-petting`
 - D253 The inn's big table is a spot of its own, and the list of who is in lives there
-- D254 The people pool: guests come and go like the fish
 - D255 The stew's shared pot
 
 ## Tools, checks and publishing

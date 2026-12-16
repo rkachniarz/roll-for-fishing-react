@@ -11,7 +11,8 @@
 // The pot steps with `stepTime` every half hour (passage.js), as the pools do (D157): each guest who walks into the
 // inn in the step (the day's schedule, D248, D254) brings an item from their home's list for the
 // season as they come, nudged by a few traits (`traits` in rules/stew.json), and eats a bowl at supper if lodging or
-// still in then, else as they come (`eatsAt`); a guest with nothing gets the Onion Grandma's onion; on a slow day
+// still in then, else as they come (`eatsAt`); a lodger brings only on the first day of their stay; a guest with
+// nothing gets the Onion Grandma's onion while she is in, else brings nothing; on a slow day
 // (few kinds of food in) the innkeeper's wife adds something from her larder. The base (onions, potatoes, water) is always there
 // and isn't tracked. The player gives to take: they may eat once they've put a fish in since the last sunrise
 // (`canEat`; their actions are in barter.js).
@@ -85,14 +86,16 @@ export function timesOf(item) {
 }
 
 /**
- * When an item goes in, is full, stops counting and is gone, in game minutes: its real times ×`timeScale`; it counts
+ * When an item goes in, is full, stops counting and is gone, in game minutes: its real times ×`timeScale`, its prep at
+ * most `prepMost`; it counts
  * for the first `potent` in a hundred of the stretch from full to gone, then tapers.
  * @param {PotItem} item
  */
 export function lifeOf(item) {
   const { prep, potency, fallsApart } = timesOf(item);
-  const { timeScale, potent } = content.rules.stew;
-  const into = item.added + prep * timeScale;
+  const { timeScale, potent, prepMost } = content.rules.stew;
+  // The long soaks capped at about a game day (`prepMost`, the owner, 2026-12-16).
+  const into = item.added + Math.min(prep * timeScale, prepMost);
   const full = into + potency * timeScale;
   const gone = Math.max(full + 1, into + fallsApart * timeScale);
   return { into, full, fades: full + Math.ceil(((gone - full) * potent) / 100), gone };
@@ -347,13 +350,15 @@ export function delivery(npc, season, dice) {
 export function eatsAt(visit) {
   const supper = dayParts(visit.arrive).find((p) => p.part === content.rules.stew.supper)?.from;
   if (supper === undefined || visit.arrive >= supper) return visit.arrive;
-  const lodging = visit.group !== undefined && !isLocal(visit.group);
+  const lodging = visit.lodging || (visit.group !== undefined && !isLocal(visit.group));
   return lodging || visit.leave > supper ? supper : visit.arrive;
 }
 
 /**
  * A half-hour step of the pot (D255), from `before` to `state.time`, after the inn's day is rolled: in time order,
- * each guest who walks in during the step brings their delivery, and each guest whose meal falls in the step
+ * each guest who walks in during the step brings their delivery (a lodger only on the first day of their stay; a
+ * guest with nothing gets the Onion Grandma's onion only while she is in, else brings nothing), and each guest whose
+ * meal falls in the step
  * (`eatsAt`) eats a bowl; on a slow day (fewer than `wife.below` kinds of food in the pot) the innkeeper's wife may add
  * from her larder; a player's fish that turns potent in the
  * step is told (`stew-ready`); what is gone is taken out. Changes `state` in place.
@@ -371,8 +376,12 @@ export function stepStew(state, before, days, dice) {
   const within = (/** @type {number} */ t) => t > before && t <= now;
   /** @type {{ at: number, eats: boolean, visit: import('./inn.js').Visit }[]} */
   const happenings = [];
-  for (const visit of [...new Set(days.filter(Boolean))].flatMap((d) => /** @type {InnDay} */ (d).visits)) {
-    if (within(visit.arrive)) happenings.push({ at: visit.arrive, eats: false, visit });
+  const visits = [...new Set(days.filter(Boolean))].flatMap((d) => /** @type {InnDay} */ (d).visits);
+  // The Onion Grandma gives her onion only while she is in (the owner, 2026-12-16).
+  const grandmaIn = (/** @type {number} */ t) => visits.some((v) => v.id === 'onion-grandma' && v.arrive <= t && t < v.leave);
+  for (const visit of visits) {
+    // A lodger brings on the first day of their stay only, and eats every day of it (the owner, 2026-12-16).
+    if (within(visit.arrive) && !(visit.lodging && !visit.first)) happenings.push({ at: visit.arrive, eats: false, visit });
     const meal = eatsAt(visit);
     if (within(meal)) happenings.push({ at: meal, eats: true, visit });
   }
@@ -385,7 +394,9 @@ export function stepStew(state, before, days, dice) {
     }
     const npc = visitor(state.seed, visit, state.inn?.memories);
     const by = visit.id ?? `guest/${visit.guest}`;
-    for (const id of delivery({ ...npc, id: visit.id }, season, dice).items) pot = [...pot, brought(id, by, at)];
+    const given = delivery({ ...npc, id: visit.id }, season, dice);
+    if (given.onion && !grandmaIn(at)) continue;
+    for (const id of given.items) pot = [...pot, brought(id, by, at)];
   }
   const { wife } = content.rules.stew;
   const kinds = new Set(pot.filter((i) => edible(i, now)).map(foodKind));

@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  ARRIVAL_WEIGHTS, AWAY_KEPT, CARAVAN, CARAVAN_FAMILIAR, CARAVAN_NIGHTS, CARAVAN_SIZE, CARAVAN_TRIP, CREW_KEPT, GATHERING,
+  ARRIVAL_WEIGHTS, AWAY_KEPT, CARAVAN, CARAVAN_PEOPLE, CARAVAN_FAMILIAR, CARAVAN_NIGHTS, CARAVAN_SIZE, CARAVAN_TRIP, CREW_KEPT, GATHERING,
   LEAVE_ONE_IN, LOCALS_SIZE, LODGING, REGULARS, TAX_ROUNDS, TRAVELLERS_A_DAY, WALK_IN, arrivalWeights, crewNumbers, caravanAbout, changeMemory, dayParts, firstFolk, forget, guestNpc, inTheInn, isLocal,
   localWeights, memoryKey, remember, rollInnDay, standingWithPlayer, tendPeople, visitor, walkIn,
 } from '../src/engine/inn.js';
@@ -223,7 +223,7 @@ const MOST_NIGHTS = Math.max(...Object.values(LODGING).map(([, most]) => most));
 /** The most people about there can be: the locals (the first sixty may hold more than LOCALS_SIZE) and a full inn. @param {number} seed */
 const mostAbout = (seed) =>
   Math.max(LOCALS_SIZE, firstFolk(seed, 12 * 60).faces.length) +
-  (Math.max(...Object.values(TRAVELLERS_A_DAY).map(([, most]) => most)) + 1) * MOST_NIGHTS +
+  (Math.max(...Object.values(TRAVELLERS_A_DAY).flat()) + 1) * MOST_NIGHTS +
   2 + Math.max(...Object.values(CARAVAN_SIZE).map(([, most]) => most));
 const locals = (/** @type {import('../src/engine/inn.js').Folk} */ folk) => folk.faces.filter((f) => isLocal(f.group));
 const lodgers = (/** @type {import('../src/engine/inn.js').Folk} */ folk) => folk.faces.filter((f) => !isLocal(f.group));
@@ -253,7 +253,7 @@ test('tending: the same dice tend the same, the locals are kept up, a few travel
   assert.deepEqual(a, tendPeople(folk, DAY + 12 * 60, dice(4)));
   assert.equal(JSON.stringify(folk), before, 'the old folk are left as they were');
   assert.ok(locals(a).length >= LOCALS_SIZE);
-  assert.ok(lodgers(a).filter((f) => !f.caravan).length <= TRAVELLERS_A_DAY.spring[1] + (TAX_ROUNDS.spring?.[1] ?? 0));
+  assert.ok(lodgers(a).filter((f) => !f.caravan).length <= Math.max(...TRAVELLERS_A_DAY.spring) + (TAX_ROUNDS.spring?.[1] ?? 0));
   assert.equal(new Set(a.faces.map((f) => f.n)).size, a.faces.length, 'nobody twice');
   const sunrise = dayParts(DAY + 12 * 60)[0].from;
   for (const f of lodgers(a).filter((x) => !x.caravan)) {
@@ -360,24 +360,27 @@ test('the season shifts who arrives: the tax rounds, a quieter winter, no dwarf 
 });
 
 test('the caravan comes as a group twice a year: its master, his child and a few dwarves, two nights out and one back (D254)', () => {
-  /** @type {{ d: number, season: string, day: number, faces: import('../src/engine/inn.js').Face[] }[]} */
+  /** @type {{ d: number, season: string, day: number, hands: import('../src/engine/inn.js').Face[], named?: { since: number, nights: number } }[]} */
   const comings = [];
   /** @type {Set<number>} */
   let before = new Set();
+  let beforeNamed = /** @type {{ since: number, nights: number } | undefined} */ (undefined);
   const { folk } = run(3 * 112, {
     seed: 6,
     each: (d, f, day) => {
       const c = clock(d * DAY + 12 * 60);
-      const fresh = f.faces.filter((x) => x.caravan && !before.has(x.n));
-      if (fresh.length) comings.push({ d, season: c.season, day: c.day, faces: fresh });
+      const hands = f.faces.filter((x) => x.caravan && !before.has(x.n));
+      const named = f.caravan?.named;
+      if (hands.length || (named && named !== beforeNamed)) comings.push({ d, season: c.season, day: c.day, hands, named });
       before = new Set(f.faces.map((x) => x.n));
-      // Everyone with the caravan is in the inn that day, lodging.
+      beforeNamed = named;
+      // Everyone with the caravan is in the inn that day, lodging: the master and his child by name.
       for (const x of f.faces.filter((y) => y.caravan)) assert.ok(day.visits.some((v) => v.guest === x.n && v.lodging), `guest/${x.n}`);
+      for (const id of CARAVAN_PEOPLE) assert.equal(day.visits.some((v) => v.id === id && v.lodging), Boolean(named), `${id} on day ${d}`);
     },
   });
   // Two comings a caravan (out and back), two caravans a year, three years.
   assert.equal(comings.length, 2 * 2 * 3, comings.map((x) => `${x.season} ${x.day}`).join());
-  const crew = /** @type {import('../src/engine/inn.js').Crew} */ (folk.crew);
   /** @type {number[][]} */
   const hands = [];
   for (let k = 0; k < comings.length; k += 2) {
@@ -386,17 +389,14 @@ test('the caravan comes as a group twice a year: its master, his child and a few
     const window = CARAVAN[out.season];
     assert.ok(out.day >= window[0] && out.day <= window[1], `out on ${out.season} ${out.day}`);
     assert.equal(back.d - out.d, CARAVAN_NIGHTS.out + CARAVAN_TRIP, 'back after its trip to the City');
-    assert.ok(out.faces.every((f) => f.nights === CARAVAN_NIGHTS.out && f.group === 'dwarves'));
-    assert.ok(back.faces.every((f) => f.nights === CARAVAN_NIGHTS.back));
-    assert.deepEqual(back.faces.map((f) => f.n), out.faces.map((f) => f.n), 'the same faces on the way back');
-    const [master, child, ...rest] = out.faces;
-    assert.equal(master.n, crew.master);
-    assert.equal(master.role, 'guests.role.caravanMaster');
-    assert.equal(child.n, crew.child);
-    assert.equal(child.role, 'guests.role.caravanChild');
+    assert.equal(out.named?.nights, CARAVAN_NIGHTS.out, 'the master and his child lodge with it');
+    assert.equal(back.named?.nights, CARAVAN_NIGHTS.back);
+    assert.ok(out.hands.every((f) => f.nights === CARAVAN_NIGHTS.out && f.group === 'dwarves'));
+    assert.ok(back.hands.every((f) => f.nights === CARAVAN_NIGHTS.back));
+    assert.deepEqual(back.hands.map((f) => f.n), out.hands.map((f) => f.n), 'the same faces on the way back');
     const [fewest, most] = CARAVAN_SIZE[out.season];
-    assert.ok(rest.length >= fewest && rest.length <= most, `${rest.length} dwarves in ${out.season}`);
-    hands.push(rest.map((f) => f.n));
+    assert.ok(out.hands.length >= fewest && out.hands.length <= most, `${out.hands.length} dwarves in ${out.season}`);
+    hands.push(out.hands.map((f) => f.n));
   }
   // Most of a later caravan has come before.
   const met = new Set(hands[0]);
@@ -408,9 +408,46 @@ test('the caravan comes as a group twice a year: its master, his child and a few
     for (const n of h) met.add(n);
   }
   assert.ok(familiar / all > 0.5, `${familiar} of ${all} hands met before`);
-  assert.ok(crew.hands.length <= CREW_KEPT && CARAVAN_FAMILIAR <= 4);
-  // Shown with their roles.
-  assert.equal(visitor(6, { guest: crew.master, group: 'dwarves', role: 'guests.role.caravanMaster', arrive: 0, leave: 1 }).role, 'guests.role.caravanMaster');
+  assert.ok(/** @type {import('../src/engine/inn.js').Crew} */ (folk.crew).hands.length <= CREW_KEPT && CARAVAN_FAMILIAR <= 4);
+  // The master and his child are named people, shown with their roles, the same in every game.
+  for (const id of CARAVAN_PEOPLE) {
+    const p = visitor(6, { id, arrive: 0, leave: 1 });
+    assert.equal(p.named, true);
+    assert.equal(p.group, 'dwarves');
+    assert.equal(p.people, 'dwarf');
+    assert.ok(p.role, id);
+    assert.deepEqual(visitor(99, { id, arrive: 0, leave: 1 }), p);
+  }
+});
+
+test('the caravan master and his child are remembered by name, visit after visit (D243, D254)', () => {
+  const { memories } = run(2 * 112, { seed: 6 });
+  for (const id of CARAVAN_PEOPLE) assert.ok((memories[id]?.visits ?? 0) >= 2 * 2 * (CARAVAN_NIGHTS.out + CARAVAN_NIGHTS.back), `${id}: ${memories[id]?.visits}`);
+});
+
+test("an earlier build's numbered master and child become the named people, their memories by the new keys (save 44, D254)", () => {
+  const g = newGame({ seed: 41, character });
+  const folk = {
+    ...g.inn.folk,
+    faces: [...g.inn.folk.faces, { n: 500, group: 'dwarves', since: g.inn.day.from, nights: 2, caravan: true, role: 'guests.role.caravanMaster' }, { n: 501, group: 'dwarves', since: g.inn.day.from, nights: 2, caravan: true, role: 'guests.role.caravanChild' }, { n: 502, group: 'dwarves', since: g.inn.day.from, nights: 2, caravan: true }],
+    crew: { master: 500, child: 501, hands: [502] },
+    caravan: { year: 1, season: 'spring', out: 0, back: 10, stage: 'city', members: [500, 501, 502] },
+    next: 503,
+  };
+  const visits = [...g.inn.day.visits, { guest: 500, group: 'dwarves', role: 'guests.role.caravanMaster', lodging: true, arrive: g.inn.day.from + 300, leave: g.inn.day.to - 10, mood: 'glad' }];
+  const memories = { ...g.inn.memories, 'guest/500': { visits: 3, first: 1, last: 2, standing: 'liked' }, 'guest/501': { visits: 3, first: 1, last: 2 } };
+  const old = { ...g, version: 43, inn: { ...g.inn, folk, day: { ...g.inn.day, visits }, memories } };
+  const s = deserialize(JSON.stringify(old));
+  assert.equal(s.version, SAVE_VERSION);
+  assert.deepEqual(s.inn.memories['caravan-master'], memories['guest/500']);
+  assert.deepEqual(s.inn.memories['caravan-child'], memories['guest/501']);
+  assert.ok(!s.inn.memories['guest/500'] && !s.inn.memories['guest/501']);
+  assert.deepEqual(s.inn.folk.crew, { hands: [502] });
+  assert.deepEqual(s.inn.folk.caravan?.members, [502]);
+  assert.deepEqual(s.inn.folk.caravan?.named, { since: g.inn.day.from, nights: 2 });
+  assert.ok(!s.inn.folk.faces.some((f) => f.n === 500 || f.n === 501));
+  assert.ok(s.inn.day.visits.some((v) => v.id === 'caravan-master' && v.lodging && !v.guest));
+  assert.equal(visitor(41, /** @type {any} */ (s.inn.day.visits.find((v) => v.id === 'caravan-master')), s.inn.memories).memory?.standing, 'liked');
 });
 
 test('a game that starts after the caravan could come waits for the next season (D254)', () => {
@@ -465,12 +502,12 @@ test('memories are kept for those about, those gone home, the caravan, the named
   const kept = forget({ 'guest/1': m, 'guest/2': m, 'guest/3': m, 'guest/4': { ...m, standing: 'liked' }, drunk: m }, folk);
   assert.deepEqual(Object.keys(kept).sort(), ['drunk', 'guest/1', 'guest/2', 'guest/4']);
   // The caravan's faces are kept between its visits.
-  const withCrew = { ...folk, crew: { master: 7, child: 8, hands: [9] } };
-  const crewKept = forget({ 'guest/7': m, 'guest/8': m, 'guest/9': m, 'guest/10': m }, withCrew);
-  assert.deepEqual(Object.keys(crewKept).sort(), ['guest/7', 'guest/8', 'guest/9']);
+  const withCrew = { ...folk, crew: { hands: [9] } };
+  const crewKept = forget({ 'guest/9': m, 'guest/10': m, 'caravan-master': m }, withCrew);
+  assert.deepEqual(Object.keys(crewKept).sort(), ['caravan-master', 'guest/9']);
 });
 
-test('the long run: three years of sunrises, six to ten guests a day, new faces still coming, the memories bounded (D254)', () => {
+test('the long run: three years of sunrises, about six guests a day, new faces still coming, the memories bounded (D254)', () => {
   /** @type {number[]} */
   const nextBySeason = [];
   /** @type {number[]} */
@@ -478,21 +515,27 @@ test('the long run: three years of sunrises, six to ten guests a day, new faces 
   let guests = 0;
   /** @type {Record<string, number[]>} */
   const bySeason = {};
+  /** @type {number[]} */
+  const atSupper = [];
   const { memories, folk } = run(3 * 112, {
     seed: 4,
     each: (d, f, day) => {
       (bySeason[clock(d * DAY + 12 * 60).season] ??= []).push(day.visits.filter((v) => v.guest).length);
+      // In at supper on an evening without the caravan (the owner, 2026-12-16: about four).
+      const supper = /** @type {number} */ (dayParts(d * DAY + 12 * 60).find((p) => p.part === content.rules.stew.supper)?.from);
+      if (!f.caravan?.named && !f.faces.some((x) => x.caravan)) atSupper.push(inTheInn(day, supper).filter((v) => v.guest).length);
       assert.ok(locals(f).length >= LOCALS_SIZE && f.faces.length <= mostAbout(4));
       if (d % 28 === 0) nextBySeason.push(f.next);
       villagers.push(f.faces.filter((x) => x.group === 'villagers').length);
       guests += day.visits.filter((v) => v.guest).length;
     },
   });
-  for (let i = 1; i < nextBySeason.length; i++) assert.ok(nextBySeason[i] > nextBySeason[i - 1] + 10, `new faces in season ${i}: ${nextBySeason}`);
+  for (let i = 1; i < nextBySeason.length; i++) assert.ok(nextBySeason[i] > nextBySeason[i - 1] + 4, `new faces in season ${i}: ${nextBySeason}`);
   assert.ok(Math.min(...villagers) >= 10 && Math.max(...villagers) <= 30, `villagers from ${Math.min(...villagers)} to ${Math.max(...villagers)}`);
   const perDay = guests / (3 * 112);
-  assert.ok(perDay >= 6 && perDay <= 10, `${perDay.toFixed(1)} guests a day`);
+  assert.ok(perDay >= 5 && perDay <= 8, `${perDay.toFixed(1)} guests a day`);
   const mean = (/** @type {number[]} */ xs) => xs.reduce((a, b) => a + b, 0) / xs.length;
+  assert.ok(mean(atSupper) >= 3 && mean(atSupper) <= 5, `${mean(atSupper).toFixed(1)} in at supper on a normal evening`);
   assert.ok(mean(bySeason.winter) < mean(bySeason.summer) && mean(bySeason.summer) < mean(bySeason.autumn), JSON.stringify(Object.fromEntries(Object.entries(bySeason).map(([k, v]) => [k, mean(v).toFixed(1)]))));
   assert.ok(Object.keys(memories).length <= mostAbout(4) + AWAY_KEPT + CREW_KEPT + 2 + Object.keys(REGULARS).length, `${Object.keys(memories).length} memories`);
   for (const key of Object.keys(memories)) {

@@ -16473,6 +16473,67 @@ export const content = {
         "alchemist"
       ]
     },
+    "caravan-child": {
+      "id": "caravan-child",
+      "placeholder": true,
+      "people": "dwarf",
+      "group": "dwarves",
+      "role": "person.caravan-child.role",
+      "home": "ferrstad",
+      "land": false,
+      "born": -37,
+      "yearsByLake": 0,
+      "status": "alive",
+      "named": true,
+      "traits": [
+        "curious",
+        "talkative",
+        "bold"
+      ],
+      "mood": "glad",
+      "goals": {
+        "visit": "news",
+        "life": "adventure"
+      },
+      "relationships": [
+        {
+          "person": "caravan-master",
+          "standing": "beloved",
+          "relation": "parent"
+        }
+      ]
+    },
+    "caravan-master": {
+      "id": "caravan-master",
+      "placeholder": true,
+      "people": "dwarf",
+      "sex": "m",
+      "group": "dwarves",
+      "role": "person.caravan-master.role",
+      "home": "ferrstad",
+      "land": true,
+      "born": -119,
+      "yearsByLake": 0,
+      "status": "alive",
+      "named": true,
+      "traits": [
+        "practical",
+        "honest",
+        "hardworking"
+      ],
+      "mood": "content",
+      "goals": {
+        "visit": "trade",
+        "life": "family"
+      },
+      "relationships": [
+        {
+          "person": "caravan-child",
+          "standing": "beloved",
+          "relation": "child"
+        }
+      ]
+    },
     "drunk": {
       "id": "drunk",
       "placeholder": true,
@@ -19463,6 +19524,7 @@ export const content = {
         ]
       },
       "timeScale": 6,
+      "prepMost": 1440,
       "potent": 75,
       "bowlsPerKg": 3,
       "length": {
@@ -28816,6 +28878,8 @@ export const strings = {
     "names.orc.surnames.98": "Yomad",
     "names.orc.surnames.99": "Zakhchar",
     "person.alchemist.role": "Alchemist",
+    "person.caravan-child.role": "Caravan Master's Child",
+    "person.caravan-master.role": "Caravan Master",
     "person.drunk.role": "Drunk",
     "person.gourmet.role": "Gourmet",
     "person.innkeeper.role": "Innkeeper",
@@ -30316,6 +30380,8 @@ export const placeholderKeys = [
   "perk.polish.description",
   "perk.sushi-enjoyer.description",
   "person.alchemist.role",
+  "person.caravan-child.role",
+  "person.caravan-master.role",
   "person.drunk.role",
   "person.gourmet.role",
   "person.innkeeper.role",

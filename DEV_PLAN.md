@@ -206,7 +206,7 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
   (salted herring, lamb, goat, fowl count like the player's fish for the bowl's length and Hearty), but protein
   guests are rare; the player may eat once they've put a fish in since the last sunrise (give to take); prunes in
   ring 1's winter; the innkeeper's wife adds something from her larder now and then. Since 8.33 (D254) the inn
-  sees about 6–10 guests from outside a day (about 9 on average since 8.36, against the d4's 2.5): each eating a bowl must be
+  sees about 5–9 guests from outside a day by season (about 6.6 on average since the owner's answers on 8.36, against the d4's 2.5): each eating a bowl must be
   tuned to that.
   - **Built** (2026-12-16, D255): `src/engine/stew.js`, `state.stew` (save version 43, a new stream, `stew`); the
     ingredients and each home's lists in `content/rules/pantry.json`, the rules in `content/rules/stew.json`, all
@@ -215,6 +215,10 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
     minutes a portion. Measured in `test/stew.test.js` and history.md: about 12 things brought a day; about 3 kinds
     potent of an evening; Hearty on about 1 evening in 4 with the player's fish, 2 in 100 without; bowls of 1.5 hours
     without it, 2 to 4 with it; the player's fish always reaches the pot.
+  - **After the owner's answers** (2026-12-16): a lodger brings only on the first day of a stay; the Onion Grandma's
+    onion only while she is in; prep capped at a game day (`prepMost`). With fewer guests the pot is thinner: about 7
+    things a day, 2 kinds potent of an evening, Hearty with the player's big bream about 1 evening in 9 (history.md;
+    a question on REVIEW.md).
 
 - [ ] **8.34** The inn's figures follow the list (the owner's answers of 2026-12-16; D248's open items). The
   regulars' figures (the Drunk, the Onion Grandma, the Alchemist, the scrap dealer) stand in the room only while the
@@ -242,6 +246,9 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
     (`LODGERS_BACK`) and in through the night. Still save version 42 (the new fields come with the caravan's first
     season). Measured in history.md: about 9 guests a day over the year, 6 in winter to 11.5 in autumn, about 16 while
     the caravan lodges; about 6 in at once in the evening (on REVIEW.md).
+  - **After the owner's answers** (2026-12-16): fewer travellers (a d6 a sunrise), about 4 in at supper on a normal
+    evening and about 6.6 guests a day; the caravan master and his child are named people (`content/people/`, save
+    version 44 for a build that had them numbered). Measured in history.md.
 
 - [ ] **8.37** The stew's second part: the guests' mood, the inn jobs, the pot's picture (`docs/ideas.md`, "The
   stew as the world sim's end result", with "The inn jobs, settled"; the owner's answers of 2026-12-16). Builds on

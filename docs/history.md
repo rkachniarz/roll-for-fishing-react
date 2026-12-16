@@ -1491,6 +1491,21 @@ and D219 (the last with all of the phase stood in on the engine before it); what
   about 127 new faces a year. A game three years on keeps 12.6 kB for the inn (4.1 kB the people, 7.7 kB the
   memories of 112 people), against 3.4 kB at the start.
 
+- **The owner's answers on 8.36 and the stew** (2026-12-16; D254, D255 updated). Fewer travellers: a d6 of 0, 0, 1,
+  1, 1, 2 a sunrise (0, 0, 0, 1, 1, 1 in winter), the tax rounds and the caravan on top, the caravan's nights kept.
+  The caravan master and his child became named people (`content/people/caravan-master.json`, `caravan-child.json`),
+  lodging through `folk.caravan.named` (save version 44 moves a build's numbered pair to their ids, memories with
+  them). The stew: a lodger brings only on the first day of a stay; the Onion Grandma's onion only while she is in;
+  prep capped at a game day (`prepMost`). **Measured** (eight seeds, three years each, a throwaway script; checks in
+  `test/inn.test.js`): 6.6 guests from outside a day over the year, 9.0 with the regulars; spring 7.1, summer 5.7,
+  autumn 9.2, winter 4.7 (single days 0 to 24); in at supper 3.8 on an evening without the caravan (spring 5.0,
+  summer 3.5, autumn 5.9, winter 2.6 with it), 11.3 while it lodges (21 at most), 14 guests on its days; about 80 new
+  faces a year. **The stew** (three seeds, eight weeks each from a new game, a throwaway script): 7.0 things brought a
+  day (12.3 before these changes), 8% protein, 1% the Grandma's onion (4%), the innkeeper's wife 2.0 a day (1.5);
+  of an evening (20:00) without the player's fish 4.5 items in the pot, 1.9 kinds potent (3.6), protein potent on 13%,
+  a bowl of 82 minutes (89), Hearty on 2% (1%); with a 1.2 kg bream (4 portions) put in at 15:00, 2.8 kinds potent
+  (4.5), a bowl of 201 minutes (209), Hearty on 11% (30%). The pot never held more than 19 items.
+
 
 ## The stew's shared pot (2026-12-16)
 

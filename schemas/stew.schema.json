@@ -51,6 +51,11 @@
       "type": "integer",
       "minimum": 1
     },
+    "prepMost": {
+      "description": "The longest an ingredient's prep may take on the game clock, in game minutes, whatever its real time ×timeScale (the owner, 2026-12-16: about a game day): the long soaks (dried peas, beans, salted herring) would otherwise sit two or three game days before going in.",
+      "type": "integer",
+      "minimum": 0
+    },
     "potent": {
       "description": "Of the stretch from full potency to gone, the first this many in a hundred count for the bowl's buff (shown to the player); the rest tapers, edible but neither counted nor shown.",
       "type": "integer",
@@ -260,6 +265,7 @@
     "aquarium",
     "hearty",
     "timeScale",
+    "prepMost",
     "potent",
     "bowlsPerKg",
     "length",

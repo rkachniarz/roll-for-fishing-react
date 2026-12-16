@@ -1647,7 +1647,7 @@ section(
       const groups = {};
       for (const f of folk.faces) groups[f.group] = (groups[f.group] ?? 0) + 1;
       const lodgers = folk.faces.filter((f) => f.nights !== undefined).length;
-      const withCaravan = folk.faces.filter((f) => f.caravan).length;
+      const withCaravan = folk.faces.filter((f) => f.caravan).length + (folk.caravan?.named ? 2 : 0);
       const back = inn.visits.filter((v) => v.guest && (memories[memoryKey(v)]?.visits ?? 0) > 1).length;
       // As the time and weather panel words it (D244).
       const when = (/** @type {number} */ m) => {

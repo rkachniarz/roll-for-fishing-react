@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schemas/person.schema.json",
+  "id": "caravan-child",
+  "placeholder": true,
+  "people": "dwarf",
+  "group": "dwarves",
+  "role": "Caravan Master's Child",
+  "home": "ferrstad",
+  "land": false,
+  "born": -37,
+  "yearsByLake": 0,
+  "status": "alive",
+  "named": true,
+  "traits": ["curious", "talkative", "bold"],
+  "mood": "glad",
+  "goals": { "visit": "news", "life": "adventure" },
+  "relationships": [{ "person": "caravan-master", "standing": "beloved", "relation": "parent" }]
+}

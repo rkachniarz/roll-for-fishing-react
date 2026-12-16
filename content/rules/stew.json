@@ -5,6 +5,7 @@
   "name": "Perpetual stew",
   "hearty": { "name": "Hearty", "solids": 150, "kinds": 3, "effects": [{ "value": "fishingSkill", "add": 1 }, { "value": "warmth", "add": 1 }] },
   "timeScale": 6,
+  "prepMost": 1440,
   "potent": 75,
   "bowlsPerKg": 3,
   "length": { "perPortion": 40, "least": 30, "most": 720 },

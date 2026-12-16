@@ -354,11 +354,13 @@ their `CR-n` task in `DEV_PLAN.md`.
 | town / hotspot cat-friend | all of it |
 | town / hotspot cat-trusted | all of it |
 
-## people (8)
+## people (10)
 
 | id | what is a placeholder |
 |---|---|
 | alchemist | all of it |
+| caravan-child | all of it |
+| caravan-master | all of it |
 | drunk | all of it |
 | gourmet | all of it |
 | innkeeper | all of it |

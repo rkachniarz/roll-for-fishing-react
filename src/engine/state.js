@@ -26,7 +26,7 @@ import { firstFolk, startInn } from './inn.js';
 import { emptyStew, fishPortions } from './stew.js';
 
 /** Bump with a migration below whenever the shape changes. */
-export const SAVE_VERSION = 43;
+export const SAVE_VERSION = 44;
 
 /**
  * One stream per consumer (D4): drawing more from one never shifts another.
@@ -332,6 +332,45 @@ const easier = (fish) => (typeof fish?.difficulty === 'number' ? { ...fish, diff
  * @type {Record<number, (save: any) => any>}
  */
 const MIGRATIONS = {
+  // 43 -> 44 (D254, 8.36): the caravan master and his child became named people (content/people/). A save from the
+  // build that had them as numbered faces (`crew.master`, `crew.child`) gets them by their ids: their memories move
+  // to the new keys, their faces and today's visits become the named people's, lodging as they were.
+  43: (save) => {
+    const folk = save.inn?.folk;
+    const crew = folk?.crew;
+    if (!crew || typeof crew.master !== 'number') return save;
+    /** @type {Record<number, string>} */
+    const ids = { [crew.master]: 'caravan-master', [crew.child]: 'caravan-child' };
+    const memories = Object.fromEntries(
+      Object.entries(save.inn.memories ?? {}).map(([key, m]) => {
+        const n = key.startsWith('guest/') ? Number(key.slice(6)) : NaN;
+        return [ids[n] ?? key, m];
+      }),
+    );
+    const master = folk.faces.find((/** @type {any} */ f) => f.n === crew.master);
+    const faces = folk.faces.filter((/** @type {any} */ f) => !(f.n in ids)).map(({ role: _r, ...f }) => f);
+    const visits = save.inn.day.visits.map((/** @type {any} */ v) => {
+      if (!(v.guest in ids)) return v;
+      const { guest: _g, group: _gr, role: _r, mood: _m, ...rest } = v;
+      return { id: ids[v.guest], ...rest };
+    });
+    const caravan = folk.caravan
+      ? {
+          ...folk.caravan,
+          members: folk.caravan.members.filter((/** @type {number} */ n) => !(n in ids)),
+          ...(master ? { named: { since: master.since, nights: master.nights } } : {}),
+        }
+      : undefined;
+    return {
+      ...save,
+      inn: {
+        ...save.inn,
+        day: { ...save.inn.day, visits },
+        memories,
+        folk: { ...folk, faces, crew: { hands: crew.hands }, ...(caravan ? { caravan } : {}) },
+      },
+    };
+  },
   // 42 -> 43 (D255): the stew's shared pot, with its own stream. The fish in the old pot go into the new one as if
   // just put in, each with its portions from its weight, and count as the player's give for today.
   42: (save) => {

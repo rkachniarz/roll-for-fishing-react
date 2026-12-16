@@ -27,66 +27,47 @@ Items with no note are left alone.
 
 Newest first.
 
-## The stew's shared pot: Claude's numbers and calls (8.32, D255, reworked after your answers)
+## The stew's shared pot: Claude's numbers and calls (8.32, D255, after your answers)
 
 Every number is a knob in `content/rules/stew.json` or `content/rules/pantry.json` (`docs/knobs.md`), marked
 placeholder; the cooking times and their sources are in `docs/sources.md`, the measurements in `docs/history.md`.
 
-- **Supper is the start of the evening** (`supper`): a traveller lodging, or anyone still in then, eats their bowl
-  at that moment; a guest gone before eats as they come in. Is the evening's start the right moment?
-- **Bowl length at 40 minutes a portion:** about 1.5 hours without your fish (guests' meat), 1.9 hours with a 25 cm
-  perch, 2.3 with a 0.7 kg bream, 3.7 with a 1.2 kg bream. The big fish runs past your 2–3 hours: fine, or fewer
-  minutes a portion?
-- **Protein weighs 3 in a list** (smoked meat 2, the rest 5): 8% of deliveries, and a pot is Hearty on about 2
-  evenings in 100 without your fish, 1 in 4 with one. Right?
-- **Mushrooms give +5 Stuff Find** (the size of one point of Loot Find; the fish that give Stuff Find give 16).
-- **The innkeeper's wife** now comes about 1.4 times a day, since a slow day counts kinds of food: 5 in 100 a
-  half-hour step when fewer than 4 kinds are in. More, less, or more kinds in her larder?
+- **The pot is thinner with fewer guests:** with about 6 guests a day (not 9) and lodgers bringing only on their first
+  day, about 7 things come in a day (it was 12) and the innkeeper's wife about twice a day (it was 1.4). Of an evening
+  about 2 kinds are potent (it was 3.6); with a 1.2 kg bream put in at 15:00 the pot is Hearty on 1 evening in 9 (it
+  was 3 in 10). Fine as the guests' share, or should the guests bring more (a lodger something on a later day now and
+  then, the wife more often)?
+- **The prep cap is a full game day** (`prepMost`, 24 hours): the long soaks go in a day after they are brought.
+  "About a game day": exactly that, or less?
 - **Delivery sizes, in bowls:** a cabbage 25, potatoes 30, a bird 10 (a goose 20), lamb or goat 12, mutton 15,
   herring 8, eggs 10, herbs 10, groats and pulses 15, spices 10, salt 30, the Grandma's onion 5. Right sizes?
-- **The trait nudges:** generous brings one more; greedy and thrifty bring nothing 30 times in 100 (then the onion);
-  wasteful brings from another home's list 30 times in 100. Right traits and chances?
-- **The Onion Grandma's onion** goes to any guest with nothing, whether she is in the inn or not, and she brings one
-  herself each day she comes. Should she have to be in?
-- **The Hearty threshold:** potent solids over 150 g a bowl (the base left out). Its bonus is +1 Fishing Skill and +1
-  Warmth, and the buff is named "Perpetual stew, Hearty". Too easy, too hard?
-- **What counts and what tapers:** an ingredient counts for the first 75 in 100 of its time from full potency to
-  gone, then tapers unseen. Right feel?
-- **Long soaks ×6:** dried peas and beans soak 8 and 10 hours, salted herring 12, which ×6 is 2 to 3 game days in
-  prep before they show. Keep it, or cap prep?
-- **A fish given never comes back out** of the pot (you could take one back before). Fine?
 - **The wording** of the innkeeper waving you off, the line when your fish cooks into the stew, and the stew window's
   lines are placeholders (`?ph`).
 
 ## The people pool: Claude's numbers and calls (8.33, 8.36, D254)
 
 Every number is a `@knob` in `src/engine/inn.js`, with its reason beside it; the art sheet's "The inn, day by day" shows
-who is about, and "Next season" jumps ahead. Measured over the year: about 9 guests from outside a day (winter 6, summer
-8, spring 9.5, autumn 11.5), about 16 on the days the caravan lodges, with the Onion Grandma and the other regulars on
-top.
+who is about, and "Next season" jumps ahead. Measured over the year: about 6.6 guests from outside a day (winter 4.7,
+summer 5.7, spring 7.1, autumn 9.2), about 3.8 in at supper on an evening without the caravan, about 11 while it
+lodges, with the Onion Grandma and the other regulars on top.
 
-- **The evening is fuller now:** with lodgers in every evening and night, about 6 guests from outside are in at once
-  in the evening (it was 3), and up to 20 or more while the autumn caravan lodges. Your first answer said 2–4 at once;
-  is 6 fine now that lodgers stay in, or should fewer travellers arrive?
-- **Busy times:** the tax rounds add none or one Kingdom traveller a sunrise in spring and autumn, half a day on
-  average; winter has 0 to 2 travellers a sunrise instead of 0 to 3. Autumn, with the bigger caravan, is the busiest
-  season at about 11.5 a day. Enough of a difference, or too much in autumn?
+- **Travellers on a d6:** most sunrises none or one, now and then two (0, 0, 1, 1, 1, 2), about 0.8 a day; winter 0,
+  0, 0, 1, 1, 1. The tax rounds still add none or one from the Kingdom in spring and autumn. Spring is now about
+  5 at supper, summer 3.5, winter 2.5. Right shape?
+- **The caravan master and his child** are named people now (`content/people/caravan-master.json`,
+  `caravan-child.json`): faces and names rolled from their ids, traits, moods and goals Claude's (the master
+  practical, honest and hardworking, a landed dwarf of 120; the child curious, talkative and bold, 38), marked
+  placeholder. The child's sex is rolled. Right people?
 - **The caravan at the inn:** the master, his child and 2–5 dwarves in spring, 4–9 in autumn (the notes' d4+3 and d12+8
   are the whole caravan; I let the rest sleep by the carts). It comes on days 1–4 of spring and 14–17 of autumn, and
   back eight days after it leaves (four days to the City, four back, no market days), so the autumn caravan is home
   by day 28. Three in four of the other places are dwarves who have travelled with it before.
-- **The master and his child are guests with numbers**, not named people with files: the same two faces every
-  caravan, shown as "Caravan Master" and "Caravan Master's Child" (placeholder words). Should they become named
-  people (content/people/) with faces and files of their own?
-- **A lodger's day:** back in on a d6 from morning to sunset (most in the afternoon or at sunset), in through supper
-  and the night, out at dawn. As each day is a visit, the stew (D255) has a lodger bring an item every day they lodge,
-  not only the day they come. Right, or only on their first day?
 - **The locals' newcomers:** about 25 locals, kept up by a newcomer for each who moves away, three villagers to one
   townsperson (three times as many villagers in autumn). The first sixty faces give a game its first locals, so one
   game may start with 30 and stay above 25 for years.
 - **The first sixty's travellers count as gone home** at the start, so they may come back from the first sunrise, as
   anyone gone home: the familiar faces of the old list return over the first seasons.
-- **A new game tends the people once at its start,** so 0 to 3 travellers may be lodging on the first day.
+- **A new game tends the people once at its start,** so a traveller or two may be lodging on the first day.
 - **Coming back:** half the dwarves travelling alone who arrive are faces met before (when one is at home), a third
   of the other travellers. The last 60 gone home (about a season's) are remembered; older ones never return.
 

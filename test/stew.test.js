@@ -6,10 +6,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { content } from '../src/generated/content.js';
-import { deserialize, diceFrom, newGame, serialize } from '../src/engine/state.js';
+import { SAVE_VERSION, deserialize, diceFrom, newGame, serialize } from '../src/engine/state.js';
 import { addToStew, eatStew } from '../src/engine/barter.js';
 import { passTime } from '../src/engine/passage.js';
-import { dayParts, stepInn } from '../src/engine/inn.js';
+import { dayParts, guestNpc, stepInn } from '../src/engine/inn.js';
 import { fishWeight } from '../src/engine/fish.js';
 import { clock } from '../src/engine/time.js';
 import {
@@ -90,10 +90,11 @@ test("an ingredient's life: prep, building up, potent, tapering, gone, on the re
   assert.equal(at('dill').gone - at('dill').into, 60);
   assert.ok(at('white-cabbage').gone >= 9 * 60, 'cabbage lasts most of a day');
   assert.ok(at('sauerkraut').gone >= DAY && at('bay-leaf').gone >= 2 * DAY, 'sauerkraut and spices a day or two');
-  // Every ingredient's times are the pantry's ×6.
+  // Every ingredient's times are the pantry's ×6, its prep at most about a game day (`prepMost`, the owner, 2026-12-16).
+  assert.ok(rules.prepMost >= 20 * 60 && rules.prepMost <= 28 * 60);
   for (const i of content.rules.pantry.ingredients) {
     const l = at(i.id);
-    assert.equal(l.into, i.prep * 6, i.id);
+    assert.equal(l.into, Math.min(i.prep * 6, rules.prepMost), i.id);
     assert.equal(l.full - l.into, i.potency * 6, i.id);
     assert.ok(l.gone > l.full, `${i.id} has a potent stretch`);
   }
@@ -323,6 +324,65 @@ test('guests bring on arrival but eat at supper: lodgers and those still in then
   assert.equal(state.stew.pot.find((i) => i.id === 'white-cabbage')?.portions, 24, 'eaten at supper');
 });
 
+test('a lodger brings on the first day of their stay only, and eats every day of it (the owner, 2026-12-16)', () => {
+  const s = game({ hour: 8 });
+  const parts = dayParts(s.time);
+  const supper = /** @type {number} */ (parts.find((p) => p.part === rules.supper)?.from);
+  const noon = /** @type {number} */ (parts.find((p) => p.part === 'noon')?.from) + 5;
+  const first = { guest: 90, group: /** @type {const} */ ('city'), lodging: true, first: true, arrive: noon, leave: parts.at(-1).from + 5 };
+  const later = { guest: 91, group: /** @type {const} */ ('settlers'), lodging: true, arrive: noon + 1, leave: parts.at(-1).from + 5 };
+  const day = { from: parts[0].from, to: /** @type {number} */ (parts.at(-1)?.to), visits: [first, later] };
+  const cabbage = item({ id: 'white-cabbage', portions: 25 }, supper);
+  const state = { seed: s.seed, time: noon + 10, stew: { pot: [cabbage], gave: null }, inn: { ...s.inn, day } };
+  stepStew(state, noon - 10, [day], diceOf(4));
+  assert.ok(state.stew.pot.some((i) => i.by === 'guest/90'), 'the first day: brought');
+  assert.ok(!state.stew.pot.some((i) => i.by === 'guest/91'), 'a later day of the stay: nothing brought');
+  state.time = supper;
+  stepStew(state, supper - 30, [day], diceOf(4));
+  assert.equal(state.stew.pot.find((i) => i.id === 'white-cabbage')?.portions, 23, 'both eat at supper');
+  // In the game, a lodger's visits carry the first day once a stay.
+  const g = game();
+  for (let d = 0; d < 10; d++) {
+    const { dice, commit } = diceFrom(g);
+    passTime(g, DAY, dice);
+    g.streams = commit();
+    for (const v of g.inn.day.visits.filter((x) => x.lodging && x.guest)) {
+      const face = g.inn.folk.faces.find((f) => f.n === v.guest);
+      assert.equal(Boolean(v.first), face?.since === g.inn.day.from, `guest/${v.guest}`);
+    }
+  }
+});
+
+test("the Onion Grandma's onion goes to a guest with nothing only while she is in (the owner, 2026-12-16)", () => {
+  const s = game({ hour: 8 });
+  const parts = dayParts(s.time);
+  const noon = /** @type {number} */ (parts.find((p) => p.part === 'noon')?.from) + 5;
+  // A greedy or thrifty villager: sometimes they bring nothing of their own.
+  let n = 1;
+  while (!guestNpc(s.seed, n, 'villagers').traits.some((t) => rules.traits[t]?.nothing)) n++;
+  const guest = { guest: n, group: /** @type {const} */ ('villagers'), arrive: noon, leave: noon + 60 };
+  const grandma = { id: 'onion-grandma', arrive: noon - 60, leave: noon + 30 };
+  const onionsFor = (/** @type {any[]} */ visits) => {
+    let onions = 0;
+    let nothing = 0;
+    for (let k = 0; k < 200; k++) {
+      const day = { from: parts[0].from, to: /** @type {number} */ (parts.at(-1)?.to), visits };
+      const state = { seed: s.seed, time: noon + 10, stew: { pot: [], gave: null }, inn: { ...s.inn, day } };
+      stepStew(state, noon - 1, [day], diceOf(100 + k));
+      const mine = state.stew.pot.filter((i) => i.by === `guest/${n}`);
+      onions += mine.filter((i) => i.id === 'onion').length;
+      if (!mine.length) nothing++;
+    }
+    return { onions, nothing };
+  };
+  const withHer = onionsFor([guest, grandma]);
+  const without = onionsFor([guest]);
+  assert.ok(withHer.onions > 20, `with her in, the onion: ${withHer.onions}`);
+  assert.equal(withHer.nothing, 0);
+  assert.ok(without.nothing > 20, `with her away, nothing: ${without.nothing}`);
+  assert.ok(without.onions <= withHer.onions - without.nothing + 5, 'no onion of hers while she is away');
+});
+
 test("a player's fish always reaches the pot: bowls never take from what is still building up (D255)", () => {
   for (const f of [fish('perch', 25), fish('bleak', 10)]) {
     const s = game({ hour: 6 });
@@ -388,7 +448,7 @@ test('an old save: the fish in the old pot go into the new one as if just put in
   delete streams.stew;
   const v42 = { ...rest, version: 42, streams, stewPot: [fish('northern-pike', 70, 'rare'), fish('perch', 25)] };
   const s = deserialize(serialize(/** @type {any} */ (v42)));
-  assert.equal(s.version, 43);
+  assert.equal(s.version, SAVE_VERSION);
   assert.equal(/** @type {any} */ (s).stewPot, undefined);
   assert.equal(s.streams.stew, deriveSeed(s.seed, 'stew'));
   assert.equal(s.stew.pot.length, 2);
