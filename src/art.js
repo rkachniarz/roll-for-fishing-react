@@ -43,7 +43,7 @@ import { faceColours, paintFace } from './scene/faces.js';
 import { INN, INN_TABLE, drawBlockout } from './scene/blockout.js';
 import { drawHotspots } from './scene/views.js';
 import { hotspotsHere } from './engine/hotspots.js';
-import { PLACES, jobOf, seatDay, whoIsIn } from './engine/crowd.js';
+import { PLACES, jobOf, placeAt, seatDay, whoIsIn } from './engine/crowd.js';
 import { diceFrom, newGame } from './engine/state.js';
 import { CLOTHES, EYES, HAIR, PEOPLES, SKIN } from './engine/looks.js';
 import { personName, rollPerson, townsperson } from './engine/people.js';
@@ -1714,7 +1714,7 @@ section(
 
 section(
   'The inn’s crowd',
-  'Who is in the inn at an hour of a day, as the game has it (src/engine/crowd.js, D256): a new game on this seed, its people tended and its days rolled sunrise by sunrise from its own inn stream (D248, D254), and the room drawn as the game draws it: the main room and the big table from the player’s seat (D253), on their block-outs. The named people stand at their own places while the list has them in (the Drunk late in the day, the Onion Grandma by the hearth); the crowd take places as they walk in and keep them till they go, mostly at the big table, the rest by what they came for, about six figures at most; anyone past that is in the list only. A guest’s clothes are their group’s tint, their skin and hair their own. Placeholders until CR-5 and 8.14. Move the day and the hour to watch them come and go; “Places” outlines every place.',
+  'Who is in the inn at an hour of a day, as the game has it (src/engine/crowd.js, D256): a new game on this seed, its people tended and its days rolled sunrise by sunrise from its own inn stream (D248, D254), and the room drawn as the game draws it: the main room and the big table from the player’s seat (D253), on their block-outs. The named people stand at their own places while the list has them in (the Drunk late in the day, the Onion Grandma by the hearth); the crowd take places as they walk in and keep them till they go, mostly at the big table, the rest by what they came for, about six figures at most; anyone past that is in the list only until a place frees, and takes the next that does (8.41). A guest’s clothes are their group’s tint, their skin and hair their own. Placeholders until CR-5 and 8.14. Move the day and the hour to watch them come and go; “Places” outlines every place.',
   (body) => {
     const start = newGame({ seed, character: { name: 'Art', gender: 'f', classId: 'fish-fighter', stats: { fishingSkill: 3, fishFind: 5, lootFind: 7 }, luck: 0, xp: 0, look: /** @type {any} */ ({ people: 'human' }) } });
     /** The game's state at the sunrise of each day, the inn tended and rolled day by day. @type {import('./engine/state.js').GameState[]} */
@@ -1781,7 +1781,7 @@ section(
         el('h3', {}, ['Who is in now, as the Who list shows them']),
         el('ul', {}, whoIsIn(s).map((v) => {
           const p = visitor(seed, v, s.inn?.memories);
-          const place = v.id && !seating.has(memoryKey(v)) ? 'their own place' : seating.get(memoryKey(v)) ?? 'the list only';
+          const place = v.id && !seating.has(memoryKey(v)) ? 'their own place' : placeAt(seating, memoryKey(v), s.time) ?? 'the list only';
           return el('li', {}, [`${t('person.fullName', { name: t(p.name), surname: p.surname ? t(p.surname) : '' }).trim()} <${jobOf(p)}>, ${p.group}, ${p.mood}, here to ${p.goals.visit}: ${place}`]);
         })),
       );

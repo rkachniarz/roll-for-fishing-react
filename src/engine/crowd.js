@@ -15,7 +15,8 @@
 //   reloads, and someone leaving never moves anyone else. Most sit at the big table (`TABLE_SHARE`); the rest go
 //   where what they came for takes them (`GOAL_SEATS`), else on round the room (`OVERFLOW`). At most `CROWD_MOST`
 //   figures stand in the room besides the innkeeper, the regulars' own figures counted by the day's list; anyone who
-//   walks in to a full room is in the list only, for their whole visit.
+//   walks in to a full room is in the list only until a place frees, and takes the next that does, from that moment,
+//   quietly (8.41): nobody seated moves.
 // Trap: The seating reads the day's visits only, never flags, timers or bags: a regular counts against the cap while
 //   the day's list has them in, whatever else their figure needs (the Drunk still counts once the bog has him), and
 //   the people their events bring (`listed`) never count. Reading today's flags at a past arrival would re-seat the
@@ -80,7 +81,7 @@ export const PLACES = [
 /**
  * How many figures stand in the room at most besides the innkeeper (the owner, 2026-12-16: "about 6"), the regulars'
  * own figures (the Drunk, the Onion Grandma) counted among them while the day's list has them in: someone who walks
- * in to a full room is in the list only. The people their events bring (the gourmet, the scholar) stand over it, as
+ * in to a full room is in the list only until a place frees (8.41). The people their events bring (the gourmet, the scholar) stand over it, as
  * their visits hang on flags and timers that would re-seat the day if counted (D256); so up to two more at most.
  * @knob
  */
@@ -184,17 +185,35 @@ export function wantedSeat(seed, key, goal) {
   return GOAL_SEATS[goal] ?? 'table';
 }
 
-/** One day's places: by `memoryKey`, the place id, or null for the list only. @typedef {Map<string, string | null>} Seating */
+/**
+ * One day's places: by `memoryKey`, the place id and the moment it was taken (their arrival, or later for someone
+ * who waited in the list only until a place freed, 8.41), or null for the list only all their visit.
+ * @typedef {Map<string, { place: string, from: number } | null>} Seating
+ */
+
+/**
+ * The place someone holds at a moment, if any: their place once they have taken it.
+ * @param {Seating} seating
+ * @param {string} key  `memoryKey`.
+ * @param {number} time
+ * @returns {string | null}
+ */
+export function placeAt(seating, key, time) {
+  const s = seating.get(key);
+  return s && s.from <= time ? s.place : null;
+}
 
 /** The last day seated, kept for the frames and pointer moves that ask again (pure, so safe to keep). */
 /** @type {{ refs: unknown[], seating: Seating } | null} */
 let lastSeating = null;
 
 /**
- * The day's places (8.34): the crowd's visits played through in the order they walk in (then by who they are), each
- * taking a free place, the one they want (`wantedSeat`) or the next (`OVERFLOW`), while fewer than `CROWD_MOST`
- * figures stand, the regulars the day's list has in at that moment counted; and leaving it as they go. Stable: the
- * same day gives the same places, whatever flags, timers or bags change during it (D256).
+ * The day's places (8.34, 8.41): the crowd's visits played through in the order they walk in (then by who they are),
+ * each taking a free place, the one they want (`wantedSeat`) or the next (`OVERFLOW`), while fewer than `CROWD_MOST`
+ * figures stand, the regulars the day's list has in at that moment counted; and leaving it as they go. Whoever walks
+ * in to a full room waits in the list only, and takes the next place that frees from the moment it frees, in the
+ * order they came (8.41): the seat just left if one was, else the one they want; quietly, and nobody seated moves.
+ * Stable: the same day gives the same places, whatever flags, timers or bags change during it (D256).
  * @param {GameState} state
  * @returns {Seating}
  */
@@ -208,23 +227,55 @@ export function seatDay(state) {
   const own = new Set(guestFigures().map((h) => h.person));
   const crowd = day.visits.filter((v) => !v.id || !own.has(v.id)).sort((a, b) => a.arrive - b.arrive || memoryKey(a).localeCompare(memoryKey(b)));
   const regulars = day.visits.filter((v) => v.id && own.has(v.id));
+  const standing = (/** @type {number} */ t) => regulars.filter((r) => r.arrive <= t && t < r.leave).length;
   /** @type {Map<string, { place: string, leave: number }>} */
   const taken = new Map();
-  for (const v of crowd) {
-    for (const [place, s] of taken) if (s.leave <= v.arrive) taken.delete(place);
-    const standing = regulars.filter((r) => r.arrive <= v.arrive && v.arrive < r.leave).length;
-    let place = null;
-    if (taken.size + standing < CROWD_MOST) {
-      const npc = visitor(state.seed, v, state.inn?.memories);
-      const want = wantedSeat(state.seed, memoryKey(v), npc.goals.visit);
-      for (const at of [want, ...OVERFLOW.filter((s) => s !== want)]) {
-        place = PLACES.find((p) => p.at === at && !taken.has(p.id))?.id ?? null;
-        if (place) break;
-      }
-      if (place) taken.set(place, { place, leave: v.leave });
+  /** @type {Visit[]} The list only, waiting for a place, in the order they came. */
+  const waiting = [];
+  // The moments a place can free: anyone leaving, the crowd or a regular.
+  const moments = [...new Set([...crowd, ...regulars].map((v) => v.leave))].sort((a, b) => a - b);
+  let next = 0;
+  /** A free place for someone, the one just left first, else the one they want, else on in turn. @param {Visit} v @param {string[]} left */
+  const placeFor = (v, left) => {
+    const free = left.find((id) => !taken.has(id));
+    if (free) return free;
+    const npc = visitor(state.seed, v, state.inn?.memories);
+    const want = wantedSeat(state.seed, memoryKey(v), npc.goals.visit);
+    for (const at of [want, ...OVERFLOW.filter((s) => s !== want)]) {
+      const place = PLACES.find((p) => p.at === at && !taken.has(p.id))?.id;
+      if (place) return place;
     }
-    seating.set(memoryKey(v), place);
+    return null;
+  };
+  /** Seat `v` at `t` if the room has room. @param {Visit} v @param {number} t @param {string[]} left */
+  const seat = (v, t, left) => {
+    if (taken.size + standing(t) >= CROWD_MOST) return false;
+    const place = placeFor(v, left);
+    if (!place) return false;
+    taken.set(place, { place, leave: v.leave });
+    seating.set(memoryKey(v), { place, from: t });
+    return true;
+  };
+  /** Play the day on to `until`: at each moment someone leaves, their place frees and the first waiting take it. @param {number} until */
+  const freeTo = (until) => {
+    for (; next < moments.length && moments[next] <= until; next++) {
+      const m = moments[next];
+      /** @type {string[]} */
+      const left = [];
+      for (const [place, s] of taken) if (s.leave <= m) { taken.delete(place); left.push(place); }
+      for (let i = 0; i < waiting.length;) {
+        if (waiting[i].leave <= m) waiting.splice(i, 1);
+        else if (seat(waiting[i], m, left)) waiting.splice(i, 1);
+        else break;
+      }
+    }
+  };
+  for (const v of crowd) {
+    freeTo(v.arrive);
+    seating.set(memoryKey(v), null);
+    if (waiting.length || !seat(v, v.arrive, [])) waiting.push(v);
   }
+  freeTo(Infinity);
   lastSeating = { refs, seating };
   return seating;
 }
@@ -244,7 +295,7 @@ export function crowdHotspots(state) {
   const out = [];
   for (const v of whoIsIn(state)) {
     const key = memoryKey(v);
-    const box = PLACES.find((p) => p.id === seating.get(key))?.[view];
+    const box = PLACES.find((p) => p.id === placeAt(seating, key, state.time))?.[view];
     if (!box) continue;
     const npc = visitor(state.seed, v, state.inn.memories);
     const [x, y, w, h] = box;
