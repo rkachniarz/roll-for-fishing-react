@@ -9,6 +9,7 @@
     { "id": "bored", "text": "Walls. So many walls.", "moods": ["bored", "tired"] },
     { "id": "angry", "text": "They checked my name on the list twice.", "moods": ["angry", "impatient"] },
     { "id": "worried", "text": "The moon has been red in my dreams.", "moods": ["worried", "sad"] },
-    { "id": "drunk", "text": "Kyzył Kagan sees all! Even this.", "moods": ["drunk"] }
+    { "id": "drunk", "text": "Kyzył Kagan sees all! Even this.", "moods": ["drunk"] },
+    { "id": "good-stew", "text": "Good pot. Warm in the belly.", "moods": ["glad", "content"] }
   ]
 }

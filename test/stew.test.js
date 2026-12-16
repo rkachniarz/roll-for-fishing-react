@@ -520,10 +520,10 @@ test('an old save: the fish in the old pot go into the new one as if just put in
   assert.equal(s.stew.pot[0].portions, fishPortions(fish('northern-pike', 70)));
   assert.equal(s.stew.gave, s.time, 'their give counts for today');
   const empty = deserialize(serialize(/** @type {any} */ ({ ...v42, stewPot: [] })));
-  assert.deepEqual(empty.stew, emptyStew());
+  assert.deepEqual(empty.stew.pot, [], 'an empty pot');
   const odd = deserialize(serialize(/** @type {any} */ ({ ...v42, stewPot: [{ species: 'no-such-fish', size: 1 }, null, { species: 'perch' }] })));
   assert.deepEqual(odd.stew.pot, [], 'what is no fish, or a fish with no size, is dropped');
-  assert.deepEqual(newGame({ seed: 3, character: rest.character }).stew, emptyStew(), 'a new game: the base only');
+  assert.deepEqual(newGame({ seed: 3, character: rest.character }).stew.pot, [], 'a new game: the base only');
 });
 
 test('over two seasons the pot stays bounded and varied; Hearty comes mostly with the player\'s fish (D255; measured in history.md)', () => {

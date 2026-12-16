@@ -10,15 +10,15 @@
   "bowlsPerKg": 3,
   "length": { "perPortion": 40, "least": 30, "most": 720 },
   "kinds": {
-    "protein": { "effect": { "value": "fishingSkill", "add": 1 }, "weight": 3, "protein": true },
-    "smoked": { "effect": { "value": "warmth", "add": 1 }, "weight": 2 },
-    "egg": { "effect": { "value": "baitRecovery", "add": 5 }, "weight": 5 },
-    "root": { "effect": { "value": "warmth", "add": 1 }, "weight": 5 },
-    "green": { "effect": { "value": "fishFind", "add": 1 }, "weight": 5 },
-    "grain": { "effect": { "value": "castScatter", "add": -4 }, "weight": 5 },
-    "mushroom": { "effect": { "value": "stuffFind", "add": 5 }, "weight": 5 },
-    "spice": { "effect": { "value": "featureChance", "add": 6 }, "weight": 5 },
-    "sweet": { "effect": { "value": "twinChance", "add": 3 }, "weight": 5 }
+    "protein": { "effect": { "value": "fishingSkill", "add": 1 }, "weight": 3, "protein": true, "colour": "#7a4a2a" },
+    "smoked": { "effect": { "value": "warmth", "add": 1 }, "weight": 2, "colour": "#9a3a2a" },
+    "egg": { "effect": { "value": "baitRecovery", "add": 5 }, "weight": 5, "colour": "#f0e0a0" },
+    "root": { "effect": { "value": "warmth", "add": 1 }, "weight": 5, "colour": "#e8d8b0" },
+    "green": { "effect": { "value": "fishFind", "add": 1 }, "weight": 5, "colour": "#7aa04a" },
+    "grain": { "effect": { "value": "castScatter", "add": -4 }, "weight": 5, "colour": "#d8c890" },
+    "mushroom": { "effect": { "value": "stuffFind", "add": 5 }, "weight": 5, "colour": "#5a3a2a" },
+    "spice": { "effect": { "value": "featureChance", "add": 6 }, "weight": 5, "colour": "#2a1a10" },
+    "sweet": { "effect": { "value": "twinChance", "add": 3 }, "weight": 5, "colour": "#4a2a5a" }
   },
   "kindCap": 2,
   "items": [1, 2],
@@ -35,5 +35,14 @@
   "eatCasts": 5,
   "taste": { "poor": 0.5, "plain": 1, "good": 1.25, "delicacy": 1.5 },
   "parasites": { "low": 5, "high": 20, "buff": "queasy" },
-  "aquarium": 6
+  "aquarium": 6,
+  "goodPot": { "withFish": "glad", "without": "content", "bowls": 3, "most": "liked" },
+  "jobs": {
+    "fillet": { "prep": 50, "portions": 1 },
+    "dishes": { "days": [2, 4], "brings": "pork" },
+    "wood": { "people": "dwarf", "oneIn": 2, "hours": 4, "faster": 40 },
+    "forage": { "people": "orc", "oneIn": 2, "items": [1, 2] },
+    "larder": { "people": "human", "oneIn": 2, "items": [1, 2] }
+  },
+  "picture": { "broth": "#a8702c", "rim": "#2a2420", "ball": "#8a5428", "covers": 220, "flecks": 180 }
 }

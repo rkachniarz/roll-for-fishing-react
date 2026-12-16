@@ -9,6 +9,7 @@
     { "id": "tired", "text": "Wake me when the carts are loaded.", "moods": ["tired", "bored"] },
     { "id": "grumble", "text": "Humans and their tiny mugs.", "moods": ["angry", "impatient"] },
     { "id": "worried", "text": "The axle won't last to the City.", "moods": ["worried", "sad"] },
-    { "id": "song", "text": "Sing it again! The one about the anvil!", "moods": ["drunk"] }
+    { "id": "song", "text": "Sing it again! The one about the anvil!", "moods": ["drunk"] },
+    { "id": "good-stew", "text": "A stew a dwarf could stand a spoon in!", "moods": ["glad", "content"] }
   ]
 }

@@ -14,7 +14,10 @@ import { iconName, paintIcon } from '../scene/icons.js';
 import { paintFace } from '../scene/faces.js';
 import { bagSlot, bagTab, effectsText, hoursText, link, pickSlot, rarityColour, slot, tasteLines, weightText } from './links.js';
 import { bowlOf, canTrade, costStatus, offersFor } from '../engine/barter.js';
-import { canEat } from '../engine/stew.js';
+import { canEat, potPicture } from '../engine/stew.js';
+import { PEOPLES_JOBS, jobsHere } from '../engine/inn-jobs.js';
+import { deriveSeed } from '../rng.js';
+import { POT_SCALE, POT_SIZE, drawPot } from './pot-picture.js';
 import { vendorStatus } from '../engine/schedule.js';
 import { bindTip, usingTouch } from './tooltip.js';
 import { EQUIPMENT_SLOTS, fits } from '../engine/equipment.js';
@@ -381,16 +384,18 @@ function fishSlot(fish, count, index) {
 }
 
 /**
- * A vendor's barter window (R18.2), the stew's pot (R18.7) or the aquarium
- * (R17.5), by the kind of vendor.
+ * A vendor's barter window (R18.2), the stew's pot (R18.7), the aquarium
+ * (R17.5) or the inn's jobs (8.37, D258), by the kind of vendor.
  * @param {GameState} state
  * @param {string} id  The vendor.
  * @param {{ trade: (offer: string) => void, stew: (index: number) => void, eat: () => void,
- *   toTank: (index: number) => void, fromTank: (index: number) => void, feed?: () => void }} on
+ *   toTank: (index: number) => void, fromTank: (index: number) => void, feed?: () => void,
+ *   help?: (job: import('../engine/inn-jobs.js').Job) => void }} on
  */
 export function shopPane(state, id, on) {
   const vendor = content.vendors[id];
   if (vendor.kind === 'stew') return stewPane(state, on);
+  if (vendor.kind === 'jobs') return jobsPane(state, on);
   if (vendor.kind === 'aquarium') return aquariumPane(state, on);
   if (vendorStatus(state, id) !== 'open') return [el('p', { className: 'muted', textContent: t('shop.closed') })];
   const list = offersFor(state, id);
@@ -420,8 +425,9 @@ export function shopPane(state, id, on) {
 
 /**
  * The perpetual stew (R18.7, R19.4, D255): the bucket, to give a fish to the shared pot; what is potent in the pot now,
- * as a plain list (nothing in prep or building up, nothing tapering); what a bowl would give now; whether the player
- * has given today; and the button to eat, which the innkeeper refuses with a line without a fish given since sunrise.
+ * as its picture (8.37, D258) over a plain list (nothing in prep or building up, nothing tapering); what a bowl would
+ * give now; whether the player has given today; and the button to eat, which the innkeeper refuses with a line without
+ * a fish given since sunrise.
  * @param {GameState} state
  * @param {{ stew: (index: number) => void, eat: () => void }} on
  */
@@ -434,6 +440,7 @@ function stewPane(state, on) {
     el('p', { className: 'muted', textContent: t('stew.bucket') }),
     el('div', { className: 'grid' }, state.bucket.map((b, i) => clickSlot(slot({ kind: 'fish', fish: b.fish }, b.count), () => on.stew(i)))),
     el('p', { className: 'muted', textContent: t('stew.pot') }),
+    potCanvas(state),
     bowl.potent.length
       ? el('ul', { className: 'stew-list' }, bowl.potent.map((name) => el('li', { textContent: t(name) })))
       : el('p', { className: 'muted', textContent: t('stew.empty') }),
@@ -441,6 +448,41 @@ function stewPane(state, on) {
     ...(bowl.hearty ? [el('p', { className: 'tip-good', textContent: t('stew.hearty') })] : []),
     el('p', { className: 'muted', textContent: t(canEat(state) ? 'stew.given' : 'stew.give') }),
     eat,
+  ];
+}
+
+/**
+ * The pot's picture (8.37, D258): what is potent now, drawn from above; where things fall from the game's seed.
+ * @param {GameState} state
+ */
+function potCanvas(state) {
+  const canvas = /** @type {HTMLCanvasElement} */ (el('canvas', { className: 'pot-picture', id: 'potPicture' }));
+  drawPot(canvas, potPicture(state.stew?.pot ?? [], state.time), deriveSeed(state.seed, 'pot-picture'));
+  canvas.style.width = canvas.style.height = `${POT_SIZE * POT_SCALE}px`;
+  return canvas;
+}
+
+/**
+ * Helping out at the inn (8.37, D258): the jobs the inn offers now, each with what it does and a button to do it
+ * (half an hour); one not open says why (no fish to fillet, done today). A people's job comes with the innkeeper's
+ * ask. Played as a plain choice for now; each job's effect is the engine's (inn-jobs.js), apart from this.
+ * @param {GameState} state
+ * @param {{ help?: (job: import('../engine/inn-jobs.js').Job) => void }} on
+ */
+function jobsPane(state, on) {
+  return [
+    el('p', { className: 'muted', textContent: t('jobs.intro') }),
+    ...jobsHere(state).map((job) => {
+      const button = el('button', { type: 'button', className: 'trade-button', textContent: t('jobs.do'), disabled: !job.open });
+      button.dataset.job = job.id;
+      button.addEventListener('click', () => on.help?.(job.id));
+      return el('div', { className: 'offer job' }, [
+        ...(PEOPLES_JOBS.includes(job.id) ? [el('p', { className: 'job-ask', textContent: t(`jobs.${job.id}.ask`) })] : []),
+        el('div', { className: 'offer-head' }, [el('b', { textContent: t(`jobs.${job.id}.name`) })]),
+        el('p', { className: 'muted', textContent: t(job.open ? `jobs.${job.id}.what` : `jobs.why.${job.why}`) }),
+        button,
+      ]);
+    }),
   ];
 }
 

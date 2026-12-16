@@ -80,6 +80,7 @@ import { namedNpc, rolledGroup, rollNpc } from './people.js';
  * @property {string} [mood]  The mood they were last in; changes during a visit go here.
  * @property {string} [standing]  Their standing with the player (content/rules/standings.json), once something
  *   moves it; until then the player's starting standing.
+ * @property {number} [fed]  Hearty bowls with the player's fish eaten since their standing last moved (8.37, D258).
  *
  * @typedef {Record<string, Memory>} Memories  By `memoryKey`: a named person's id, or `guest/<n>`.
  *
@@ -734,6 +735,7 @@ export function remember(memories, day) {
       last: v.leave,
       ...(mood ? { mood } : {}),
       ...(m?.standing ? { standing: m.standing } : {}),
+      ...(m?.fed ? { fed: m.fed } : {}),
     };
   }
   return next;
@@ -744,7 +746,7 @@ export function remember(memories, day) {
  * Returns new memories; someone never seen is left alone.
  * @param {Memories} memories
  * @param {string} key  `memoryKey`.
- * @param {{ mood?: string, standing?: string }} change
+ * @param {{ mood?: string, standing?: string, fed?: number }} change
  * @returns {Memories}
  */
 export function changeMemory(memories, key, change) {

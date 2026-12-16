@@ -771,7 +771,14 @@ function checkPantry(all, errors) {
     }
     for (const id of Object.values(list).flat()) if (!ids.has(id)) errors.push(`${where}: "${key}": no ingredient "${id}"`);
   }
-  for (const id of [...pantry.larder, pantry.nothing]) if (!ids.has(id)) errors.push(`${where}: no ingredient "${id}"`);
+  // The inn jobs' finds (8.37, D258): the orc's foraging by season, the human's leftovers, the swineherd's pork.
+  const finds = [...pantry.larder, pantry.nothing, ...Object.values(pantry.forage ?? {}).flat(), ...(pantry.leftovers ?? []), stew.jobs?.dishes?.brings].filter(Boolean);
+  for (const id of finds) if (!ids.has(id)) errors.push(`${where}: no ingredient "${id}"`);
+  // A good pot's moods and standing (8.37, D258) are real ones.
+  const moods = all.rules.personality?.moods ?? [];
+  for (const mood of [stew.goodPot?.withFish, stew.goodPot?.without]) if (mood && !moods.includes(mood)) errors.push(`content/rules/stew.json: goodPot: no mood "${mood}" in content/rules/personality.json`);
+  const most = stew.goodPot?.most;
+  if (most && !(all.rules.standings?.standings ?? []).some((/** @type {{ id: string }} */ s) => s.id === most)) errors.push(`content/rules/stew.json: goodPot: no standing "${most}" in content/rules/standings.json`);
   for (const [style, s] of Object.entries(pantry.fish)) {
     for (const id of s.species ?? []) if (!all.fish[id]) errors.push(`${where}: fish.${style}: no fish "${id}"`);
   }

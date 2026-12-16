@@ -9,6 +9,7 @@
     { "id": "glad", "text": "Fine evening for it, isn't it?", "moods": ["glad", "content", "mellow"] },
     { "id": "grumble", "text": "Don't talk to me about the roof.", "moods": ["angry", "bored", "sad"] },
     { "id": "worried", "text": "The lake's been strange of late.", "moods": ["worried"] },
-    { "id": "drunk", "text": "Who moved the floor?", "moods": ["drunk"] }
+    { "id": "drunk", "text": "Who moved the floor?", "moods": ["drunk"] },
+    { "id": "good-stew", "text": "Proper stew tonight, for once.", "moods": ["glad", "content"] }
   ]
 }

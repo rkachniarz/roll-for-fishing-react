@@ -1,8 +1,9 @@
 // @ts-check
 // Barter (R18, D86, D123): a vendor's offers, each with fixed costs in items
 // and fish, traded in the barter window; the perpetual stew, which takes fish
-// and gives a bowl (R18.7, R19.4; the shared pot itself is stew.js, D255); and what else a fish in the bucket can be
-// used for (R21): let go, eaten raw, put in the aquarium.
+// and gives a bowl (R18.7, R19.4; the shared pot itself is stew.js, D255); helping out at the inn, the inn jobs
+// (8.37, D258; what each does is inn-jobs.js); and what else a fish in the bucket can be used for (R21): let go,
+// eaten raw, put in the aquarium.
 //
 // Trades are counted among the flags, as counters events can read (R18.4):
 // `trades-alchemist`, and per offer `trades-alchemist-potion-of-breath`.
@@ -24,6 +25,8 @@ import { diceFrom, levelFor } from './state.js';
 import { levelUp } from './perks.js';
 import { fishInBucket, valuesFor } from './game.js';
 import { bowlOf, canEat, emptyStew, ladle, potentNow, putFish, stewEffects, tasteFactor } from './stew.js';
+import { doJob, jobsHere } from './inn-jobs.js';
+import { stepTime } from './passage.js';
 
 export { bowlOf, stewEffects, tasteFactor };
 
@@ -319,6 +322,35 @@ export function eatStew(state) {
   if (taste) next.tasted = { ...next.tasted, [taste]: true };
   next.stew = { ...stew, pot: ladle(stew.pot, next.time) };
   return { state: next, events: [{ type: 'ate-stew', minutes: bowl.minutes, flavours: bowl.flavours, hearty: bowl.hearty, potent: bowl.potent, ...(taste ? { taste } : {}) }] };
+}
+
+// ---------- Helping out at the inn (8.37, D258) ----------
+
+/**
+ * Is the player where the inn's jobs are (the vendor of kind `jobs`)?
+ * @param {GameState} state
+ */
+export function atJobs(state) {
+  const jobs = Object.values(content.vendors ?? {}).find((v) => v.kind === 'jobs');
+  return Boolean(jobs && state.location === jobs.location && state.spot === jobs.spot);
+}
+
+/**
+ * Helps out at the inn (D258): a job the inn offers now (`jobsHere`), played today as a plain choice: its effect on
+ * the pot (`doJob`, from the `jobs` stream), then half an hour passes, one step as a cast's (`stepTime`), the guests
+ * eating and bringing meanwhile. Nothing if it isn't open, an event is, or the player isn't at the inn.
+ * @param {GameState} state
+ * @param {import('./inn-jobs.js').Job} job
+ * @returns {{ state: GameState, events: GameEvent[] }}
+ */
+export function helpOut(state, job) {
+  if (!atJobs(state) || state.event || !jobsHere(state).some((j) => j.id === job && j.open)) return { state, events: [] };
+  const next = structuredClone(state);
+  const { dice, commit } = diceFrom(next);
+  const told = doJob(next, job, dice.jobs);
+  const events = [told, ...stepTime(next, dice)];
+  next.streams = commit();
+  return { state: next, events };
 }
 
 // ---------- The aquarium (R17.5) ----------

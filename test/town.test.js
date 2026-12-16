@@ -1381,7 +1381,8 @@ test('a save from version 11 loads, its welcome behind it', () => {
   v11.eventsSeen = {};
   const s = deserialize(serialize(/** @type {any} */ (v11)));
   assert.equal(s.shop, null);
-  assert.deepEqual(s.stew, { pot: [], gave: null });
+  assert.deepEqual({ ...s.stew, jobs: undefined }, { pot: [], gave: null, jobs: undefined });
+  assert.equal(s.stew.jobs?.done.length, 0, "today's inn jobs rolled as it loads (D258)");
   assert.equal(s.eventsSeen.welcome, 1);
 });
 

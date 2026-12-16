@@ -9,6 +9,7 @@
     { "id": "taxes", "text": "Taxes again. Always taxes.", "moods": ["angry", "impatient", "bored"] },
     { "id": "feet", "text": "My feet. Oh, my feet.", "moods": ["tired"] },
     { "id": "worry", "text": "Fox got two of the hens last week.", "moods": ["worried", "sad"] },
-    { "id": "ale", "text": "One more, then home. Maybe two.", "moods": ["drunk", "mellow"] }
+    { "id": "ale", "text": "One more, then home. Maybe two.", "moods": ["drunk", "mellow"] },
+    { "id": "good-stew", "text": "Now that's a stew. Thick as porridge.", "moods": ["glad", "content"] }
   ]
 }

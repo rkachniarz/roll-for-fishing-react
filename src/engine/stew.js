@@ -18,6 +18,12 @@
 // and isn't tracked. The player gives to take: they may eat once they've put a fish in since the last sunrise
 // (`canEat`; their actions are in barter.js).
 //
+// The second part (8.37, D258): a guest who eats a Hearty bowl turns glad or content, and one who ate a Hearty bowl
+// with the player's fish in it warms to the player over a few such bowls (`goodPot`, `eatenBy`). The inn jobs
+// (inn-jobs.js) touch the pot through fields kept here: a filleted fish skips part of its prep (`PotItem.skip`), a
+// hot fire brings things to potency sooner (`Stew.hot`, `PotItem.quick`), and the swineherd's pork comes when
+// due (`Stew.pork`). What the pot looks like is worked out from the list as well (`potPicture`).
+//
 // Trap: Draw only from the `stew` stream here, and only in `stepStew` (D4, D53): a new stream came with save version
 //   43, so an older save derives it in its migration.
 // Trap: A bowl reads the pot at a moment (`bowlOf(pot, now)`): what is potent changes with the clock, not only with
@@ -28,7 +34,7 @@
 import { content } from '../generated/content.js';
 import { RARITIES, fishWeight } from './fish.js';
 import { clock } from './time.js';
-import { dayParts, isLocal, visitor } from './inn.js';
+import { changeMemory, dayParts, isLocal, memoryKey, standingWithPlayer, visitor } from './inn.js';
 import { listedVisits, reallyIn } from './crowd.js';
 
 /** @typedef {import('./fish.js').FishInstance} FishInstance */
@@ -43,8 +49,15 @@ import { listedVisits, reallyIn } from './crowd.js';
  * @property {string} by  Who put it in: `player`, a guest's memory key (`guest/12`, a named person's id), `wife`.
  * @property {number} added  The game minute it was brought; its prep starts then.
  * @property {number} portions  Bowls left in it.
+ * @property {number} [skip]  Game minutes of its prep skipped: a fish of the player's filleted (an inn job, D258).
+ * @property {number} [quick]  Game minutes sooner it reaches potency: a hot fire (an inn job, D258).
  *
- * @typedef {{ pot: PotItem[], gave: number | null }} Stew  The shared pot, and when the player last put a fish in.
+ * @typedef {Object} Stew  The shared pot.
+ * @property {PotItem[]} pot
+ * @property {number | null} gave  When the player last put a fish in.
+ * @property {number} [hot]  Until when the fire burns hot, in game minutes (the dwarf's wood, D258).
+ * @property {number[]} [pork]  When the swineherd's pork is due, in game minutes (the dishes' slop, D258).
+ * @property {import('./inn-jobs.js').JobsDay} [jobs]  Today's inn jobs: which are offered, which done (D258).
  * @typedef {'prep' | 'building' | 'potent' | 'tapering' | 'gone'} Stage
  * @typedef {{ prep: number, potency: number, fallsApart: number, grams: number, kind: string, protein: boolean }} Times
  *   In real minutes; `kind` is a pantry kind, or `fish`.
@@ -97,8 +110,9 @@ export function lifeOf(item) {
   const { prep, potency, fallsApart } = timesOf(item);
   const { timeScale, potent, prepMost } = content.rules.stew;
   // The long soaks capped at about a game day (`prepMost`, the owner, 2026-12-16).
-  const into = item.added + Math.min(prep * timeScale, prepMost);
-  const full = into + potency * timeScale;
+  // Filleting skips part of the prep, a hot fire part of the building up (8.37, D258); neither past the moment it was done.
+  const into = item.added + Math.min(prep * timeScale, prepMost) - (item.skip ?? 0);
+  const full = into + potency * timeScale - (item.quick ?? 0);
   const gone = Math.max(full + 1, into + fallsApart * timeScale);
   return { into, full, fades: full + Math.ceil(((gone - full) * potent) / 100), gone };
 }
@@ -282,11 +296,31 @@ export function canEat(state) {
  * @returns {Stew}
  */
 export function putFish(stew, fish, now) {
-  return { pot: [...stew.pot, { id: 'fish', fish, by: 'player', added: now, portions: fishPortions(fish) }], gave: now };
+  return { ...stew, pot: [...stew.pot, heated(stew, { id: 'fish', fish, by: 'player', added: now, portions: fishPortions(fish) }, now)], gave: now };
 }
 
-/** An ingredient brought into the pot. @param {string} id @param {string} by @param {number} now @returns {PotItem} */
-const brought = (id, by, now) => ({ id, by, added: now, portions: ingredient(id).portions });
+/**
+ * An ingredient brought into the pot, sooner to potency if the fire is hot then (D258).
+ * @param {string} id @param {string} by @param {number} now @param {Stew} [stew] @returns {PotItem}
+ */
+export const brought = (id, by, now, stew) => heated(stew, { id, by, added: now, portions: ingredient(id).portions }, now);
+
+/**
+ * How much sooner a hot fire brings an item to potency (8.37, D258): `faster` in a hundred of its building up, but
+ * never to before `now` + 1, so a fish's moment of reaching the pot is still told in the step after.
+ * Something in prep or building up only, and only once.
+ * @param {PotItem} item
+ * @param {number} now
+ * @returns {PotItem}
+ */
+export function quicken(item, now) {
+  if (item.quick !== undefined || !['prep', 'building'].includes(stageOf(item, now))) return item;
+  const cut = Math.round((timesOf(item).potency * content.rules.stew.timeScale * content.rules.stew.jobs.wood.faster) / 100);
+  return { ...item, quick: Math.max(0, Math.min(cut, lifeOf(item).full - now - 1)) };
+}
+
+/** An item going in, quickened if the fire is hot at `now` (D258). @param {Stew | undefined} stew @param {PotItem} item @param {number} now */
+const heated = (stew, item, now) => (stew?.hot !== undefined && stew.hot > now ? quicken(item, now) : item);
 
 /** A list's key for a home: the farms by ring. @param {string} home @param {number} [ring] */
 export const listKey = (home, ring) => (home === 'farms' ? `farms-${ring ?? 1}` : home);
@@ -376,7 +410,8 @@ export function eatsAt(visit) {
 export function stepStew(state, before, days, dice) {
   const now = state.time;
   const season = clock(now).season;
-  let { pot, gave } = state.stew ?? emptyStew();
+  const stew = state.stew ?? emptyStew();
+  let { pot } = stew;
   const within = (/** @type {number} */ t) => t > before && t <= now;
   /** @type {{ at: number, eats: boolean, visit: import('./inn.js').Visit }[]} */
   const happenings = [];
@@ -397,6 +432,7 @@ export function stepStew(state, before, days, dice) {
     // Only who is really in (D256), as the Who list has them: the Drunk once the bog has him neither eats nor brings.
     if (!reallyIn(state, visit, at)) continue;
     if (eats) {
+      if (state.inn) state.inn.memories = eatenBy(state.inn.memories, visit, pot, at);
       pot = ladle(pot, at);
       continue;
     }
@@ -404,21 +440,81 @@ export function stepStew(state, before, days, dice) {
     const by = visit.id ?? `guest/${visit.guest}`;
     const given = delivery({ ...npc, id: visit.id }, season, dice);
     if (given.onion && !grandmaIn(at)) continue;
-    for (const id of given.items) pot = [...pot, brought(id, by, at)];
+    for (const id of given.items) pot = [...pot, brought(id, by, at, stew)];
   }
+  // The swineherd's pork, a few days after the player washed the dishes (D258).
+  const due = (stew.pork ?? []).filter(within);
+  for (const at of due) pot = [...pot, brought(content.rules.stew.jobs.dishes.brings, 'swineherd', at, stew)];
   const { wife } = content.rules.stew;
   const kinds = new Set(pot.filter((i) => edible(i, now)).map(foodKind));
   if (kinds.size < wife.below && dice.roll100() <= wife.chance) {
     const larder = content.rules.pantry.larder;
-    pot = [...pot, brought(larder[dice.getRandomNumber(0, larder.length - 1)], 'wife', now)];
+    pot = [...pot, brought(larder[dice.getRandomNumber(0, larder.length - 1)], 'wife', now, stew)];
   }
   /** @type {GameEvent[]} */
-  const events = [];
+  const events = due.length ? [{ type: 'stew-pork' }] : [];
   for (const item of pot) {
     if (item.by !== 'player' || !item.fish) continue;
     const { full } = lifeOf(item);
     if (full > before && full <= now && item.portions > 0) events.push({ type: 'stew-ready', fish: item.fish });
   }
-  state.stew = { pot: tidy(pot, now), gave };
+  const pork = (stew.pork ?? []).filter((t) => t > now);
+  const { pork: _, ...rest } = stew;
+  state.stew = { ...rest, pot: tidy(pot, now), ...(pork.length ? { pork } : {}) };
   return events;
+}
+
+/**
+ * A guest eats a bowl (8.37, D258): if it is Hearty, they turn `goodPot.withFish` (glad) if the player's fish is
+ * potent in it, else `goodPot.without` (content), remembered as their mood (D243), so their chatter warms; and a
+ * Hearty bowl with the player's fish counts towards their standing with the player: every `bowls` of them, one step
+ * up, as far as `most` (Liked comes over time). Returns new memories; someone never remembered (the people their
+ * events bring, never on a rolled day) is left alone.
+ * @param {import('./inn.js').Memories} memories
+ * @param {import('./inn.js').Visit} visit
+ * @param {PotItem[]} pot  As it is when they eat.
+ * @param {number} at
+ * @returns {import('./inn.js').Memories}
+ */
+export function eatenBy(memories, visit, pot, at) {
+  const key = memoryKey(visit);
+  const memory = memories[key];
+  if (!memory || !isHearty(pot, at)) return memories;
+  const good = content.rules.stew.goodPot;
+  const withFish = potentNow(pot, at).some((i) => i.fish && i.by === 'player');
+  if (!withFish) return changeMemory(memories, key, { mood: good.without });
+  const order = content.rules.standings.standings.map((/** @type {{ id: string }} */ s) => s.id);
+  const fed = (memory.fed ?? 0) + 1;
+  const now = order.indexOf(standingWithPlayer(memory));
+  const up = fed >= good.bowls && now < order.indexOf(good.most);
+  return changeMemory(memories, key, { mood: good.withFish, fed: up ? 0 : fed, ...(up ? { standing: order[now + 1] } : {}) });
+}
+
+/**
+ * The pot as a picture (8.37, D258), from the list as the player sees it: what is potent now. `broth`, how much of
+ * the surface is broth (1 a thin pot, 0 a pot so thick its solids cover it, `picture.covers` grams a bowl); `flecks`,
+ * each potent ingredient's colour (its own, else its kind's) and its share of the solids, by grams (what dissolves
+ * shows as a few specks, `share` 0); `balls`, the player's potent fish as fish balls, one a bowl left, at most
+ * four a fish. Drawn by src/ui/pot-picture.js.
+ * @param {PotItem[]} pot
+ * @param {number} now
+ * @returns {{ broth: number, flecks: { id: string, colour: string, share: number }[], balls: number }}
+ */
+export function potPicture(pot, now) {
+  const { picture, kinds } = content.rules.stew;
+  const solids = thickness(pot, now);
+  /** @type {Map<string, { id: string, colour: string, share: number }>} */
+  const flecks = new Map();
+  let balls = 0;
+  for (const item of potentNow(pot, now)) {
+    if (item.fish) {
+      balls += Math.min(4, Math.max(1, item.portions));
+      continue;
+    }
+    const i = ingredient(item.id);
+    const f = flecks.get(i.id) ?? { id: i.id, colour: i.colour ?? kinds[i.kind].colour, share: 0 };
+    f.share += solids ? i.grams / solids : 0;
+    flecks.set(i.id, f);
+  }
+  return { broth: Math.max(0, 1 - solids / picture.covers), flecks: [...flecks.values()], balls };
 }

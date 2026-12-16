@@ -24,9 +24,10 @@ import { PLAYER_FIXED, playerLook } from './people.js';
 import { rollStats } from './character.js';
 import { firstFolk, startInn } from './inn.js';
 import { emptyStew, fishPortions } from './stew.js';
+import { rollJobsDay } from './inn-jobs.js';
 
 /** Bump with a migration below whenever the shape changes. */
-export const SAVE_VERSION = 44;
+export const SAVE_VERSION = 45;
 
 /**
  * One stream per consumer (D4): drawing more from one never shifts another.
@@ -41,9 +42,10 @@ export const SAVE_VERSION = 44;
  * wind: which way the wind blows (D176) · gear: goblin gear's dice, rolled as the line goes out (D193) ·
  * minigames: what a minigame rolls when an event starts it (14.1) ·
  * omens: the green sun and the blood moon (D211) · inn: who is in the inn, rolled at sunrise (D248) ·
- * stew: what the inn's guests and the innkeeper's wife bring to the shared pot (D255).
+ * stew: what the inn's guests and the innkeeper's wife bring to the shared pot (D255) ·
+ * jobs: the inn jobs, which is offered today and what one finds or brings (D258).
  */
-export const STREAMS = ['cast-timing', 'fishing', 'line', 'effects', 'weather', 'scatter', 'bait', 'features', 'events', 'abilities', 'champions', 'taste', 'pool', 'fight', 'condition', 'tank', 'wind', 'gear', 'minigames', 'omens', 'inn', 'stew'];
+export const STREAMS = ['cast-timing', 'fishing', 'line', 'effects', 'weather', 'scatter', 'bait', 'features', 'events', 'abilities', 'champions', 'taste', 'pool', 'fight', 'condition', 'tank', 'wind', 'gear', 'minigames', 'omens', 'inn', 'stew', 'jobs'];
 
 /**
  * @typedef {import('./fish.js').FishInstance & { tries?: number, wild?: boolean, looks?: number, since?: number,
@@ -210,6 +212,11 @@ export function newGame({ seed, character, month }) {
   const innRng = createRng(streams.inn);
   const inn = startInn(seed, time, diceFor(innRng));
   streams.inn = innRng.state;
+  // Today's inn jobs (D258), rolled at once as the inn's day is.
+  const jobsRng = createRng(streams.jobs);
+  const look = character.look ?? playerLook(seed, character.gender);
+  const jobs = rollJobsDay({ time, character: { look } }, diceFor(jobsRng));
+  streams.jobs = jobsRng.state;
   return {
     version: SAVE_VERSION,
     seed,
@@ -219,7 +226,7 @@ export function newGame({ seed, character, month }) {
       luck: character.luck ?? 0,
       xp: character.xp ?? 0,
       perks: character.perks ?? {},
-      look: character.look ?? playerLook(seed, character.gender),
+      look,
     },
     location: start.location,
     spot: start.spot,
@@ -256,7 +263,7 @@ export function newGame({ seed, character, month }) {
     cooldowns: {},
     lit: {},
     shop: null,
-    stew: emptyStew(),
+    stew: { ...emptyStew(), jobs },
     aquarium: [],
     dive: null,
     jump: null,
@@ -332,6 +339,14 @@ const easier = (fish) => (typeof fish?.difficulty === 'number' ? { ...fish, diff
  * @type {Record<number, (save: any) => any>}
  */
 const MIGRATIONS = {
+  // 44 -> 45 (D258): the inn jobs, with their own stream, derived; today's offer rolled from it at once, as a new
+  // game's is. The pot's items and fields stay as they were.
+  44: (save) => {
+    if (typeof save.seed !== 'number' || !save.stew) return save;
+    const rng = createRng(deriveSeed(save.seed, 'jobs'));
+    const jobs = rollJobsDay({ time: save.time ?? 0, character: save.character ?? {} }, diceFor(rng));
+    return { ...save, stew: { ...save.stew, jobs }, streams: { ...save.streams, jobs: rng.state } };
+  },
   // 43 -> 44 (D254, 8.36): the caravan master and his child became named people (content/people/). A save from the
   // build that had them as numbered faces (`crew.master`, `crew.child`) gets them by their ids: their memories move
   // to the new keys, their faces and today's visits become the named people's, lodging as they were.

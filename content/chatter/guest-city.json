@@ -9,6 +9,7 @@
     { "id": "bored", "text": "Nothing to do here but fish, is there?", "moods": ["bored", "tired"] },
     { "id": "angry", "text": "Mud. On my good boots.", "moods": ["angry", "impatient"] },
     { "id": "worried", "text": "If the cart's not mended by morning...", "moods": ["worried", "sad"] },
-    { "id": "drunk", "text": "Country ale! Wonderful country ale!", "moods": ["drunk"] }
+    { "id": "drunk", "text": "Country ale! Wonderful country ale!", "moods": ["drunk"] },
+    { "id": "good-stew", "text": "Rustic, but honest. Seconds, I think.", "moods": ["glad", "content"] }
   ]
 }

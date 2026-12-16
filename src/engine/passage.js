@@ -20,6 +20,7 @@ import { partKey, stepPools } from './pool.js';
 import { omenNow, rollOmens } from './omens.js';
 import { stepInn } from './inn.js';
 import { stepStew } from './stew.js';
+import { stepJobs } from './inn-jobs.js';
 import { content } from '../generated/content.js';
 
 /** @typedef {import('./state.js').GameState} GameState */
@@ -30,7 +31,8 @@ import { content } from '../generated/content.js';
  * One half-hour step. Changes `state` in place (a copy the caller owns).
  * @param {GameState} state
  * @param {Record<string, Dice>} dice  The state's dice (diceFrom): the weather from `weather`, its direction from
- *   `wind`, the pools from `pool` and `condition`, the inn's day from `inn`, the pot from `stew`.
+ *   `wind`, the pools from `pool` and `condition`, the inn's day from `inn`, the pot from `stew`, today's
+ *   inn jobs from `jobs`.
  * @param {{ asleep?: boolean }} [how]  Asleep, buffs that hold (D172) don't run down, wherever the player is.
  * @returns {GameEvent[]}
  */
@@ -69,6 +71,8 @@ export function stepTime(state, dice, how = {}) {
   stepInn(state, dice.inn);
   // The shared pot (D255): the guests who walked in this step eat and bring, from its own stream.
   events.push(...stepStew(state, before, [innDay, state.inn?.day], dice.stew));
+  // Today's inn jobs at sunrise (D258), from their own stream.
+  stepJobs(state, dice.jobs);
   // The wind veers and backs on its own flower (D176).
   state.wind = stepWind(state.wind ?? windStart(), clock(state.time).season, dice.wind);
   // The water follows the air, a day behind (D149).

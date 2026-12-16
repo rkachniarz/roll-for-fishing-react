@@ -6,6 +6,7 @@
 import { championClass } from '../engine/champions.js';
 import { fishWeight } from '../engine/fish.js';
 import { lookStage } from '../engine/pool.js';
+import { ingredient } from '../engine/stew.js';
 import { content } from '../generated/content.js';
 import { t, tParts } from '../strings.js';
 import { floatText } from './floater.js';
@@ -154,6 +155,11 @@ function describeEvent(e) {
     // Give to take (D255): no fish given since sunrise.
     case 'stew-refused':
       return [t('log.stew-refused')];
+    // The inn jobs (8.37, D258): what was done, and what foraging or the larder found.
+    case 'helped':
+      return [t(`log.helped-${e.job}`, { items: (e.found ?? []).map((/** @type {string} */ id) => t(ingredient(id).name)).join(', ') })];
+    case 'stew-pork':
+      return [t('log.stew-pork')];
     case 'stewed':
     case 'stew-ready':
     case 'to-aquarium':

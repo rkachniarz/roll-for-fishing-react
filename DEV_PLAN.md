@@ -938,6 +938,14 @@ The owner's list of 2026-12-13, CR-23 and CR-24, is done.
   plants' rarity; the owner's own, fish by fish, where they matter. Since 8.32 (D255) also each stew ingredient's
   effect, set by its kind (`kinds` in `content/rules/stew.json`), and the pot's lists and words (`content/rules/pantry.json`,
   the stew's lines in `src/strings.js`). *Listed in `docs/placeholders.md`.*
+- [ ] **CR-25** The stew's pot and the inn jobs (8.37, D258). The pot's picture in the stew window, from the owner's
+  photo of the perfect pot (thick grated carrot and cabbage over browned balls, little broth showing). *Placeholders:*
+  the picture drawn as code (`src/ui/pot-picture.js`: an iron rim, a flat broth, 2-pixel flecks, 5-pixel balls, its
+  size and scale `POT_SIZE`, `POT_SCALE`), its colours (`picture` and each kind's `colour` in `content/rules/stew.json`,
+  the ingredients' own in `pantry.json`), the jobs window's and the log's words (`jobs.*`, `log.helped-*`,
+  `log.stew-pork` in `src/strings.js`), the window's name "Helping out", the "Help out" choice on the inn's page, and
+  each guest group's line about a good stew (`good-stew` in `content/chatter/guest-*.json`). Each job a minigame
+  candidate later (the larder as inventory tetris), playing into the same effect (`JOB_EFFECTS`).
 - [ ] **CR-17** Swimming fish drawn for swimming (R20.1): each fish its own side view, in its icon's colours, with a
   real swim. *Done as code for all 122 after the owner liked the carp trial (D131); the owner's markup, fish by fish,
   is what's left: `npm run sprite export swim-<fish>`. The stingray (a disc from above) is the roughest.*

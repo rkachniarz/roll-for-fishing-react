@@ -2139,3 +2139,16 @@ button.perk[aria-pressed='true'] {
 .minigame-leave[hidden] {
   display: none;
 }
+
+/* The inn jobs (8.37, D258): the innkeeper's ask over a people's job. */
+.job-ask {
+  margin: 2px 0;
+  font-style: italic;
+}
+
+/* The pot's picture over the list of what is in it (8.37, D258): whole pixels, sized by POT_SCALE. */
+.pot-picture {
+  display: block;
+  margin: 4px 0;
+  image-rendering: pixelated;
+}

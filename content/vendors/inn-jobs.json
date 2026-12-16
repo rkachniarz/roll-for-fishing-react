@@ -1,0 +1,9 @@
+{
+  "$schema": "../../schemas/vendor.schema.json",
+  "id": "inn-jobs",
+  "placeholder": true,
+  "name": "Helping out",
+  "kind": "jobs",
+  "location": "town",
+  "spot": "inn"
+}

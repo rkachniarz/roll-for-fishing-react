@@ -22,6 +22,8 @@ The fire crackles. The innkeeper nods at you from behind the counter.[time night
   set: main-herb-done
 - The perpetual stew -> end
   shop: stew
+- Help out -> end
+  shop: inn-jobs
 - Anything warm to wear? -> end
   shop: innkeeper
 - Go up to my room -> end

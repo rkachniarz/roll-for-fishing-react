@@ -8,8 +8,8 @@
     "id": { "$ref": "common.schema.json#/definitions/id" },
     "name": { "$ref": "common.schema.json#/definitions/text" },
     "kind": {
-      "description": "A vendor trades offers (R18.2); the stew takes fish and gives a bowl (R18.7); the aquarium holds fish (R17.5).",
-      "enum": ["vendor", "stew", "aquarium"]
+      "description": "A vendor trades offers (R18.2); the stew takes fish and gives a bowl (R18.7); the aquarium holds fish (R17.5); the inn's jobs window offers the inn jobs (8.37, D258).",
+      "enum": ["vendor", "stew", "aquarium", "jobs"]
     },
     "location": { "$ref": "common.schema.json#/definitions/id" },
     "spot": { "description": "The place in town where they are.", "$ref": "common.schema.json#/definitions/id" },

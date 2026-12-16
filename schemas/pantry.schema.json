@@ -110,6 +110,11 @@
           },
           "retired": {
             "$ref": "common.schema.json#/definitions/retired"
+          },
+          "colour": {
+            "description": "Its flecks' colour in the pot's picture (8.37, D258), in place of its kind's (rules/stew.json); a placeholder until CR-25.",
+            "type": "string",
+            "pattern": "^#[0-9a-f]{6}$"
           }
         },
         "required": [
@@ -185,6 +190,35 @@
     "nothing": {
       "description": "What a guest with nothing to give puts in: the Onion Grandma's onion.",
       "$ref": "common.schema.json#/definitions/id"
+    },
+    "forage": {
+      "description": "What the orc's foraging at the forest's edge brings the pot, by season (an inn job, 8.37, D258; rules/stew.json's jobs.forage): drawn by weight, as a guest's delivery is.",
+      "type": "object",
+      "properties": {
+        "spring": {
+          "$ref": "#/definitions/list"
+        },
+        "summer": {
+          "$ref": "#/definitions/list"
+        },
+        "autumn": {
+          "$ref": "#/definitions/list"
+        },
+        "winter": {
+          "$ref": "#/definitions/list"
+        }
+      },
+      "required": [
+        "spring",
+        "summer",
+        "autumn",
+        "winter"
+      ],
+      "additionalProperties": false
+    },
+    "leftovers": {
+      "description": "The old, forgotten leftovers the human's tidying of the larder finds for the pot (an inn job, 8.37, D258): extra vegetables and spices, drawn by weight.",
+      "$ref": "#/definitions/list"
     }
   },
   "required": [
@@ -193,7 +227,9 @@
     "fish",
     "lists",
     "larder",
-    "nothing"
+    "nothing",
+    "forage",
+    "leftovers"
   ],
   "additionalProperties": false
 }

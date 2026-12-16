@@ -92,7 +92,7 @@
       "additionalProperties": false
     },
     "kinds": {
-      "description": "The kinds of ingredient (pantry.json): each potent one adds its kind's placeholder `effect` to a bowl (CR-16 replaces them); `weight`, how likely a guest brings one of it from a list (protein rare); `protein`, counts for the bowl's length and for Hearty.",
+      "description": "The kinds of ingredient (pantry.json): each potent one adds its kind's placeholder `effect` to a bowl (CR-16 replaces them); `weight`, how likely a guest brings one of it from a list (protein rare); `protein`, counts for the bowl's length and for Hearty. `colour`, its flecks in the pot's picture (8.37, D258; a placeholder, CR-25) unless the ingredient has its own.",
       "type": "object",
       "additionalProperties": {
         "type": "object",
@@ -106,11 +106,16 @@
           },
           "protein": {
             "type": "boolean"
+          },
+          "colour": {
+            "type": "string",
+            "pattern": "^#[0-9a-f]{6}$"
           }
         },
         "required": [
           "effect",
-          "weight"
+          "weight",
+          "colour"
         ],
         "additionalProperties": false
       }
@@ -262,6 +267,215 @@
       "description": "How many fish the room's aquarium holds.",
       "type": "integer",
       "minimum": 1
+    },
+    "goodPot": {
+      "description": "A good pot, a good mood (8.37, D258): a guest who eats a Hearty bowl turns `withFish` if the player's fish was potent in it, else `without` (moods, rules/personality.json); every `bowls` Hearty bowls with the player's fish a guest has eaten move their standing with the player one step up (rules/standings.json), as far as `most`.",
+      "type": "object",
+      "properties": {
+        "withFish": {
+          "type": "string"
+        },
+        "without": {
+          "type": "string"
+        },
+        "bowls": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "most": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "withFish",
+        "without",
+        "bowls",
+        "most"
+      ],
+      "additionalProperties": false
+    },
+    "jobs": {
+      "description": "The inn jobs (8.37, D258), each half an hour of game time. `fillet`: the player's fish still in prep skip `prep` in a hundred of what is left of it at most and feed `portions` more bowls. `dishes`: the slop feeds the swineherd's pigs, and `days` later (fewest, most) the ingredient `brings` comes to the pot. The jobs of a people (`people`, the player's) are offered one day in `oneIn`: `wood`, the fire hotter for `hours`, so what goes in or is cooking meanwhile reaches potency `faster` in a hundred of its building-up sooner; `forage`, `items` (fewest, most) wild things from pantry.json's `forage` for the season; `larder`, `items` forgotten leftovers from pantry.json's `leftovers`.",
+      "type": "object",
+      "properties": {
+        "fillet": {
+          "type": "object",
+          "properties": {
+            "prep": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "portions": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "prep",
+            "portions"
+          ],
+          "additionalProperties": false
+        },
+        "dishes": {
+          "type": "object",
+          "properties": {
+            "days": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "brings": {
+              "$ref": "common.schema.json#/definitions/id"
+            }
+          },
+          "required": [
+            "days",
+            "brings"
+          ],
+          "additionalProperties": false
+        },
+        "wood": {
+          "type": "object",
+          "properties": {
+            "people": {
+              "enum": [
+                "human",
+                "dwarf",
+                "orc"
+              ]
+            },
+            "oneIn": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "hours": {
+              "type": "number",
+              "minimum": 0
+            },
+            "faster": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          "required": [
+            "people",
+            "oneIn",
+            "hours",
+            "faster"
+          ],
+          "additionalProperties": false
+        },
+        "forage": {
+          "type": "object",
+          "properties": {
+            "people": {
+              "enum": [
+                "human",
+                "dwarf",
+                "orc"
+              ]
+            },
+            "oneIn": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "required": [
+            "people",
+            "oneIn",
+            "items"
+          ],
+          "additionalProperties": false
+        },
+        "larder": {
+          "type": "object",
+          "properties": {
+            "people": {
+              "enum": [
+                "human",
+                "dwarf",
+                "orc"
+              ]
+            },
+            "oneIn": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "required": [
+            "people",
+            "oneIn",
+            "items"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "fillet",
+        "dishes",
+        "wood",
+        "forage",
+        "larder"
+      ],
+      "additionalProperties": false
+    },
+    "picture": {
+      "description": "The pot's picture in the stew window (8.37, D258; placeholders until CR-25): the colours of the `broth`, the pot's `rim` and the player's fish `ball`s; potent solids of `covers` grams a bowl hide the broth entirely, and a fully covered pot shows `flecks` flecks of what is in it.",
+      "type": "object",
+      "properties": {
+        "broth": {
+          "type": "string",
+          "pattern": "^#[0-9a-f]{6}$"
+        },
+        "rim": {
+          "type": "string",
+          "pattern": "^#[0-9a-f]{6}$"
+        },
+        "ball": {
+          "type": "string",
+          "pattern": "^#[0-9a-f]{6}$"
+        },
+        "covers": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "flecks": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "broth",
+        "rim",
+        "ball",
+        "covers",
+        "flecks"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [
@@ -284,7 +498,10 @@
     "traits",
     "wife",
     "supper",
-    "items"
+    "items",
+    "goodPot",
+    "jobs",
+    "picture"
   ],
   "additionalProperties": false
 }

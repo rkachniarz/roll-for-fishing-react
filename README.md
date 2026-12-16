@@ -87,8 +87,9 @@ and the art sheet at `/art.html` there.
 | `src/engine/champions.js` | Class fish (D114): appearing, their effects on the spot, spells, weather, the Rogue's loot |
 | `src/engine/passage.js` | Time passing in half-hour steps: casts, waiting and sleeping in town; buffs that last game time (R17.2, R19.5) |
 | `src/engine/schedule.js` | When a vendor is in: days, hours asleep, days away (R17.6) |
-| `src/engine/barter.js` | Barter (R18): offers and trades; giving a fish to the stew and eating a bowl (give to take, D255); a fish let go, eaten, put in the aquarium (R21); the Conservationist (`conserve`, D140); the tank's meals and feeding (D152) |
-| `src/engine/stew.js` | The stew's shared pot (D255): each ingredient's life (prep, building up, potent, tapering, gone) and portions, the guests who eat and bring by home, season and traits, the innkeeper's wife, the bowl, Hearty, the half-hour step |
+| `src/engine/barter.js` | Barter (R18): offers and trades; giving a fish to the stew and eating a bowl (give to take, D255); helping out at the inn (`helpOut`, D258); a fish let go, eaten, put in the aquarium (R21); the Conservationist (`conserve`, D140); the tank's meals and feeding (D152) |
+| `src/engine/stew.js` | The stew's shared pot (D255): each ingredient's life (prep, building up, potent, tapering, gone) and portions, the guests who eat and bring by home, season and traits, the innkeeper's wife, the bowl, Hearty, the half-hour step; a good pot's mood and standing, the pot's picture (D258) |
+| `src/engine/inn-jobs.js` | The inn jobs (8.37, D258): filleting and the dishes for everyone, a job for each people on some days (wood, foraging, the larder), each job's effect on the pot apart from how it is played |
 | `src/engine/buffs.js` | Buffs from `content/buffs/`: potions, a night's rest; using a potion from the bags |
 | `src/engine/conditions.js` | The cold and night fishing, worked out from the state (R19.2, R19.3, D126) |
 | `src/engine/spawning.js` | The water's temperature, and who is spawning (D149) |
@@ -169,7 +170,8 @@ and the art sheet at `/art.html` there.
 | `src/ui/effects.js` | An item's effects as tooltip lines, green or red |
 | `src/ui/errors.js` | Red error text over the scene ("Must have a fishing pole equipped.") |
 | `src/ui/map.js` | The map over the whole screen (12.1, D161): the paper, a circle per spot, the name at the top |
-| `src/ui/panels.js` | The panes: character (the paper doll), journal, bucket, bag (over the log), menu, settings; the barter, stew and aquarium window (`shopPane`) |
+| `src/ui/panels.js` | The panes: character (the paper doll), journal, bucket, bag (over the log), menu, settings; the barter, stew, inn jobs and aquarium window (`shopPane`) |
+| `src/ui/pot-picture.js` | The pot's picture in the stew window (D258): the rim, the broth, fish balls and flecks, a placeholder |
 | `src/ui/page.js` | The page's shared state (D235): the game being played, the cast, the settings, the save slot and saving, the scene, the sound, the log, what is open; each read live by the other parts, changed by its setter |
 | `src/ui/desk-dice.js` | The dice on the desk (D99): the strike's dice over the scene, and what waits for them to land and go; `shown()`, the state from before the strike (D202) |
 | `src/ui/dialogs.js` | The dialogs that wait for the player: a full bucket, two finds, an event's slide and its rolled die (R10, D192) |

@@ -421,12 +421,13 @@ their `CR-n` task in `DEV_PLAN.md`.
 | goblin-gear | all of it |
 | junk-collector | all of it |
 
-## vendors (4)
+## vendors (5)
 
 | id | what is a placeholder |
 |---|---|
 | alchemist | all of it |
 | aquarium | all of it |
+| inn-jobs | all of it |
 | innkeeper | all of it |
 | stew | all of it |
 

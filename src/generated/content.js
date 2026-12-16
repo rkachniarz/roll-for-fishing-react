@@ -15872,6 +15872,14 @@ export const content = {
       "location": "town",
       "spot": "room"
     },
+    "inn-jobs": {
+      "id": "inn-jobs",
+      "placeholder": true,
+      "name": "vendor.inn-jobs.name",
+      "kind": "jobs",
+      "location": "town",
+      "spot": "inn"
+    },
     "innkeeper": {
       "id": "innkeeper",
       "placeholder": true,
@@ -17177,6 +17185,15 @@ export const content = {
             "drunk"
           ],
           "needs": []
+        },
+        {
+          "id": "good-stew",
+          "text": "chatter.guest-city.lines.good-stew.text",
+          "moods": [
+            "glad",
+            "content"
+          ],
+          "needs": []
         }
       ]
     },
@@ -17236,6 +17253,15 @@ export const content = {
           "text": "chatter.guest-dwarves.lines.song.text",
           "moods": [
             "drunk"
+          ],
+          "needs": []
+        },
+        {
+          "id": "good-stew",
+          "text": "chatter.guest-dwarves.lines.good-stew.text",
+          "moods": [
+            "glad",
+            "content"
           ],
           "needs": []
         }
@@ -17299,6 +17325,15 @@ export const content = {
             "drunk"
           ],
           "needs": []
+        },
+        {
+          "id": "good-stew",
+          "text": "chatter.guest-kingdom.lines.good-stew.text",
+          "moods": [
+            "glad",
+            "content"
+          ],
+          "needs": []
         }
       ]
     },
@@ -17360,6 +17395,15 @@ export const content = {
             "drunk"
           ],
           "needs": []
+        },
+        {
+          "id": "good-stew",
+          "text": "chatter.guest-settlers.lines.good-stew.text",
+          "moods": [
+            "glad",
+            "content"
+          ],
+          "needs": []
         }
       ]
     },
@@ -17419,6 +17463,15 @@ export const content = {
           "text": "chatter.guest-townsfolk.lines.drunk.text",
           "moods": [
             "drunk"
+          ],
+          "needs": []
+        },
+        {
+          "id": "good-stew",
+          "text": "chatter.guest-townsfolk.lines.good-stew.text",
+          "moods": [
+            "glad",
+            "content"
           ],
           "needs": []
         }
@@ -17483,6 +17536,15 @@ export const content = {
             "mellow"
           ],
           "needs": []
+        },
+        {
+          "id": "good-stew",
+          "text": "chatter.guest-villagers.lines.good-stew.text",
+          "moods": [
+            "glad",
+            "content"
+          ],
+          "needs": []
         }
       ]
     },
@@ -17542,6 +17604,15 @@ export const content = {
           "text": "chatter.guest-wildlands.lines.drunk.text",
           "moods": [
             "drunk"
+          ],
+          "needs": []
+        },
+        {
+          "id": "good-stew",
+          "text": "chatter.guest-wildlands.lines.good-stew.text",
+          "moods": [
+            "glad",
+            "content"
           ],
           "needs": []
         }
@@ -18925,7 +18996,8 @@ export const content = {
           "potency": 20,
           "fallsApart": 60,
           "grams": 30,
-          "portions": 5
+          "portions": 5,
+          "colour": "#e8e0c0"
         },
         {
           "id": "potatoes",
@@ -18935,7 +19007,8 @@ export const content = {
           "potency": 20,
           "fallsApart": 60,
           "grams": 100,
-          "portions": 30
+          "portions": 30,
+          "colour": "#e8d8a0"
         },
         {
           "id": "carrots",
@@ -18945,7 +19018,8 @@ export const content = {
           "potency": 25,
           "fallsApart": 90,
           "grams": 40,
-          "portions": 20
+          "portions": 20,
+          "colour": "#e0782a"
         },
         {
           "id": "young-carrots",
@@ -18955,7 +19029,8 @@ export const content = {
           "potency": 15,
           "fallsApart": 60,
           "grams": 40,
-          "portions": 15
+          "portions": 15,
+          "colour": "#f0902a"
         },
         {
           "id": "white-cabbage",
@@ -18965,7 +19040,8 @@ export const content = {
           "potency": 30,
           "fallsApart": 90,
           "grams": 60,
-          "portions": 25
+          "portions": 25,
+          "colour": "#c8d8a0"
         },
         {
           "id": "sauerkraut",
@@ -18975,7 +19051,8 @@ export const content = {
           "potency": 45,
           "fallsApart": 240,
           "grams": 60,
-          "portions": 25
+          "portions": 25,
+          "colour": "#d8d0a0"
         },
         {
           "id": "beetroot",
@@ -18985,7 +19062,8 @@ export const content = {
           "potency": 45,
           "fallsApart": 120,
           "grams": 50,
-          "portions": 15
+          "portions": 15,
+          "colour": "#9a1a3a"
         },
         {
           "id": "turnip",
@@ -19005,7 +19083,8 @@ export const content = {
           "potency": 20,
           "fallsApart": 60,
           "grams": 30,
-          "portions": 12
+          "portions": 12,
+          "colour": "#f0e8d0"
         },
         {
           "id": "celeriac",
@@ -19015,7 +19094,8 @@ export const content = {
           "potency": 25,
           "fallsApart": 75,
           "grams": 30,
-          "portions": 15
+          "portions": 15,
+          "colour": "#e0d8c0"
         },
         {
           "id": "kohlrabi",
@@ -19025,7 +19105,8 @@ export const content = {
           "potency": 18,
           "fallsApart": 50,
           "grams": 50,
-          "portions": 12
+          "portions": 12,
+          "colour": "#d0e0b0"
         },
         {
           "id": "leek",
@@ -19035,7 +19116,8 @@ export const content = {
           "potency": 15,
           "fallsApart": 45,
           "grams": 20,
-          "portions": 12
+          "portions": 12,
+          "colour": "#9ac06a"
         },
         {
           "id": "garlic",
@@ -19055,7 +19137,8 @@ export const content = {
           "potency": 0,
           "fallsApart": 10,
           "grams": 3,
-          "portions": 10
+          "portions": 10,
+          "colour": "#4a8a2a"
         },
         {
           "id": "chives",
@@ -19065,7 +19148,8 @@ export const content = {
           "potency": 0,
           "fallsApart": 10,
           "grams": 3,
-          "portions": 10
+          "portions": 10,
+          "colour": "#4a9a3a"
         },
         {
           "id": "sorrel",
@@ -19075,7 +19159,8 @@ export const content = {
           "potency": 8,
           "fallsApart": 15,
           "grams": 20,
-          "portions": 10
+          "portions": 10,
+          "colour": "#5a8a2a"
         },
         {
           "id": "nettle",
@@ -19085,7 +19170,8 @@ export const content = {
           "potency": 4,
           "fallsApart": 10,
           "grams": 18,
-          "portions": 10
+          "portions": 10,
+          "colour": "#3a6a2a"
         },
         {
           "id": "green-peas",
@@ -19095,7 +19181,8 @@ export const content = {
           "potency": 6,
           "fallsApart": 40,
           "grams": 35,
-          "portions": 10
+          "portions": 10,
+          "colour": "#6ab04a"
         },
         {
           "id": "fresh-mushrooms",
@@ -19105,7 +19192,8 @@ export const content = {
           "potency": 15,
           "fallsApart": 60,
           "grams": 40,
-          "portions": 12
+          "portions": 12,
+          "colour": "#b8987a"
         },
         {
           "id": "dried-mushrooms",
@@ -19135,7 +19223,8 @@ export const content = {
           "potency": 90,
           "fallsApart": 180,
           "grams": 40,
-          "portions": 15
+          "portions": 15,
+          "colour": "#c8b8a0"
         },
         {
           "id": "pearl-barley",
@@ -19390,6 +19479,49 @@ export const content = {
           "weight": 1
         },
         {
+          "id": "pork",
+          "name": "rules.pantry.ingredients.pork.name",
+          "kind": "protein",
+          "prep": 15,
+          "potency": 90,
+          "fallsApart": 210,
+          "grams": 80,
+          "portions": 4
+        },
+        {
+          "id": "hare",
+          "name": "rules.pantry.ingredients.hare.name",
+          "kind": "protein",
+          "prep": 20,
+          "potency": 150,
+          "fallsApart": 240,
+          "grams": 70,
+          "portions": 6,
+          "weight": 1
+        },
+        {
+          "id": "berries",
+          "name": "rules.pantry.ingredients.berries.name",
+          "kind": "sweet",
+          "prep": 2,
+          "potency": 5,
+          "fallsApart": 20,
+          "grams": 15,
+          "portions": 8,
+          "colour": "#3a3a7a"
+        },
+        {
+          "id": "rosehips",
+          "name": "rules.pantry.ingredients.rosehips.name",
+          "kind": "sweet",
+          "prep": 10,
+          "potency": 25,
+          "fallsApart": 60,
+          "grams": 10,
+          "portions": 10,
+          "colour": "#c83a2a"
+        },
+        {
           "id": "prunes",
           "name": "rules.pantry.ingredients.prunes.name",
           "kind": "sweet",
@@ -19397,7 +19529,8 @@ export const content = {
           "potency": 18,
           "fallsApart": 50,
           "grams": 25,
-          "portions": 10
+          "portions": 10,
+          "colour": "#3a1a2a"
         }
       ],
       "fish": {
@@ -19621,6 +19754,41 @@ export const content = {
         "ham-bone",
         "lard",
         "marjoram"
+      ],
+      "forage": {
+        "spring": [
+          "sorrel",
+          "nettle",
+          "chives"
+        ],
+        "summer": [
+          "sorrel",
+          "berries",
+          "fresh-mushrooms"
+        ],
+        "autumn": [
+          "fresh-mushrooms",
+          "berries",
+          "hare"
+        ],
+        "winter": [
+          "rosehips",
+          "hare"
+        ]
+      },
+      "leftovers": [
+        "carrots",
+        "beetroot",
+        "turnip",
+        "celeriac",
+        "parsley-root",
+        "dried-mushrooms",
+        "dried-peas",
+        "bay-leaf",
+        "peppercorns",
+        "allspice",
+        "marjoram",
+        "dried-herbs"
       ],
       "nothing": "onion"
     },
@@ -20396,63 +20564,72 @@ export const content = {
             "add": 1
           },
           "weight": 3,
-          "protein": true
+          "protein": true,
+          "colour": "#7a4a2a"
         },
         "smoked": {
           "effect": {
             "value": "warmth",
             "add": 1
           },
-          "weight": 2
+          "weight": 2,
+          "colour": "#9a3a2a"
         },
         "egg": {
           "effect": {
             "value": "baitRecovery",
             "add": 5
           },
-          "weight": 5
+          "weight": 5,
+          "colour": "#f0e0a0"
         },
         "root": {
           "effect": {
             "value": "warmth",
             "add": 1
           },
-          "weight": 5
+          "weight": 5,
+          "colour": "#e8d8b0"
         },
         "green": {
           "effect": {
             "value": "fishFind",
             "add": 1
           },
-          "weight": 5
+          "weight": 5,
+          "colour": "#7aa04a"
         },
         "grain": {
           "effect": {
             "value": "castScatter",
             "add": -4
           },
-          "weight": 5
+          "weight": 5,
+          "colour": "#d8c890"
         },
         "mushroom": {
           "effect": {
             "value": "stuffFind",
             "add": 5
           },
-          "weight": 5
+          "weight": 5,
+          "colour": "#5a3a2a"
         },
         "spice": {
           "effect": {
             "value": "featureChance",
             "add": 6
           },
-          "weight": 5
+          "weight": 5,
+          "colour": "#2a1a10"
         },
         "sweet": {
           "effect": {
             "value": "twinChance",
             "add": 3
           },
-          "weight": 5
+          "weight": 5,
+          "colour": "#4a2a5a"
         }
       },
       "kindCap": 2,
@@ -20498,7 +20675,55 @@ export const content = {
         "high": 20,
         "buff": "queasy"
       },
-      "aquarium": 6
+      "aquarium": 6,
+      "goodPot": {
+        "withFish": "glad",
+        "without": "content",
+        "bowls": 3,
+        "most": "liked"
+      },
+      "jobs": {
+        "fillet": {
+          "prep": 50,
+          "portions": 1
+        },
+        "dishes": {
+          "days": [
+            2,
+            4
+          ],
+          "brings": "pork"
+        },
+        "wood": {
+          "people": "dwarf",
+          "oneIn": 2,
+          "hours": 4,
+          "faster": 40
+        },
+        "forage": {
+          "people": "orc",
+          "oneIn": 2,
+          "items": [
+            1,
+            2
+          ]
+        },
+        "larder": {
+          "people": "human",
+          "oneIn": 2,
+          "items": [
+            1,
+            2
+          ]
+        }
+      },
+      "picture": {
+        "broth": "#a8702c",
+        "rim": "#2a2420",
+        "ball": "#8a5428",
+        "covers": 220,
+        "flecks": 180
+      }
     },
     "tank": {
       "id": "tank",
@@ -27735,13 +27960,26 @@ export const content = {
               "effects": [
                 {
                   "kind": "shop",
-                  "id": "innkeeper"
+                  "id": "inn-jobs"
                 }
               ]
             },
             {
               "text": [
                 "event.the-inn.start.3"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "shop",
+                  "id": "innkeeper"
+                }
+              ]
+            },
+            {
+              "text": [
+                "event.the-inn.start.4"
               ],
               "to": "end",
               "needs": [],
@@ -27755,7 +27993,7 @@ export const content = {
             },
             {
               "text": [
-                "event.the-inn.start.4"
+                "event.the-inn.start.5"
               ],
               "to": "end",
               "needs": [],
@@ -27767,7 +28005,7 @@ export const content = {
             },
             {
               "text": [
-                "event.the-inn.start.5"
+                "event.the-inn.start.6"
               ],
               "to": "town",
               "needs": [],
@@ -27775,7 +28013,7 @@ export const content = {
             },
             {
               "text": [
-                "event.the-inn.start.6"
+                "event.the-inn.start.7"
               ],
               "to": "end",
               "needs": [],
@@ -29226,6 +29464,7 @@ export const strings = {
     "buff.warm-and-calm.text": "The old cat's purr is still in your hands: a little more time to strike.",
     "vendor.alchemist.name": "The Alchemist",
     "vendor.aquarium.name": "Your aquarium",
+    "vendor.inn-jobs.name": "Helping out",
     "vendor.innkeeper.name": "The innkeeper",
     "vendor.stew.name": "The perpetual stew",
     "names.dwarf.male.0": "Arnulf",
@@ -29792,6 +30031,7 @@ export const strings = {
     "chatter.guest-city.lines.angry.text": "Mud. On my good boots.",
     "chatter.guest-city.lines.worried.text": "If the cart's not mended by morning...",
     "chatter.guest-city.lines.drunk.text": "Country ale! Wonderful country ale!",
+    "chatter.guest-city.lines.good-stew.text": "Rustic, but honest. Seconds, I think.",
     "chatter.guest-dwarves.lines.road.text": "Long road. Good ale, though.",
     "chatter.guest-dwarves.lines.stone.text": "Soft stone round here. Soft everything.",
     "chatter.guest-dwarves.lines.glad.text": "Ha! A fine table, this.",
@@ -29799,6 +30039,7 @@ export const strings = {
     "chatter.guest-dwarves.lines.grumble.text": "Humans and their tiny mugs.",
     "chatter.guest-dwarves.lines.worried.text": "The axle won't last to the City.",
     "chatter.guest-dwarves.lines.song.text": "Sing it again! The one about the anvil!",
+    "chatter.guest-dwarves.lines.good-stew.text": "A stew a dwarf could stand a spoon in!",
     "chatter.guest-kingdom.lines.orders.text": "Orders are orders.",
     "chatter.guest-kingdom.lines.road.text": "Quiet road, this. Too quiet.",
     "chatter.guest-kingdom.lines.glad.text": "A bed and a hot meal. Can't ask for more.",
@@ -29806,6 +30047,7 @@ export const strings = {
     "chatter.guest-kingdom.lines.impatient.text": "Where's that innkeeper got to?",
     "chatter.guest-kingdom.lines.worried.text": "Word from the forts isn't good.",
     "chatter.guest-kingdom.lines.drunk.text": "To the King! Whoever he is this year.",
+    "chatter.guest-kingdom.lines.good-stew.text": "Better than the barracks' pot, I'll give it that.",
     "chatter.guest-settlers.lines.west.text": "West tomorrow, if the axle holds.",
     "chatter.guest-settlers.lines.land.text": "They say the land out there is free.",
     "chatter.guest-settlers.lines.glad.text": "A roof for the night. Bless this place.",
@@ -29813,6 +30055,7 @@ export const strings = {
     "chatter.guest-settlers.lines.worried.text": "Did we pack enough seed?",
     "chatter.guest-settlers.lines.grumble.text": "Six days and the oxen still won't pull.",
     "chatter.guest-settlers.lines.drunk.text": "To the new fields!",
+    "chatter.guest-settlers.lines.good-stew.text": "A meal like this makes the road worth it.",
     "chatter.guest-townsfolk.lines.evening.text": "Same faces, same stew. I like it.",
     "chatter.guest-townsfolk.lines.news.text": "Heard there's a caravan coming. Or going.",
     "chatter.guest-townsfolk.lines.busy.text": "Busy day. Busy, busy.",
@@ -29820,6 +30063,7 @@ export const strings = {
     "chatter.guest-townsfolk.lines.grumble.text": "Don't talk to me about the roof.",
     "chatter.guest-townsfolk.lines.worried.text": "The lake's been strange of late.",
     "chatter.guest-townsfolk.lines.drunk.text": "Who moved the floor?",
+    "chatter.guest-townsfolk.lines.good-stew.text": "Proper stew tonight, for once.",
     "chatter.guest-villagers.lines.long-walk.text": "A long walk in from the farms, this.",
     "chatter.guest-villagers.lines.weather.text": "Rain'd do the fields good. Or not. Who knows.",
     "chatter.guest-villagers.lines.harvest.text": "Good year for it, if it holds.",
@@ -29827,6 +30071,7 @@ export const strings = {
     "chatter.guest-villagers.lines.feet.text": "My feet. Oh, my feet.",
     "chatter.guest-villagers.lines.worry.text": "Fox got two of the hens last week.",
     "chatter.guest-villagers.lines.ale.text": "One more, then home. Maybe two.",
+    "chatter.guest-villagers.lines.good-stew.text": "Now that's a stew. Thick as porridge.",
     "chatter.guest-wildlands.lines.steppe.text": "The steppe is wide. This room is small.",
     "chatter.guest-wildlands.lines.horses.text": "Your horses here are fat.",
     "chatter.guest-wildlands.lines.glad.text": "Good food. You share it well.",
@@ -29834,6 +30079,7 @@ export const strings = {
     "chatter.guest-wildlands.lines.angry.text": "They checked my name on the list twice.",
     "chatter.guest-wildlands.lines.worried.text": "The moon has been red in my dreams.",
     "chatter.guest-wildlands.lines.drunk.text": "Kyzył Kagan sees all! Even this.",
+    "chatter.guest-wildlands.lines.good-stew.text": "Good pot. Warm in the belly.",
     "chatter.guild-man.lines.a-moment.text": "A moment of your time.",
     "chatter.guild-man.lines.rats-returned.text": "The rat problem has returned.",
     "chatter.guild-man.lines.not-nineteen.text": "Twenty ratfish. Not nineteen.",
@@ -30006,6 +30252,10 @@ export const strings = {
     "rules.pantry.ingredients.dried-herbs.name": "Dried herbs",
     "rules.pantry.ingredients.marjoram.name": "Marjoram",
     "rules.pantry.ingredients.honey.name": "Honey",
+    "rules.pantry.ingredients.pork.name": "Pork",
+    "rules.pantry.ingredients.hare.name": "Hare",
+    "rules.pantry.ingredients.berries.name": "Bilberries",
+    "rules.pantry.ingredients.rosehips.name": "Rosehips",
     "rules.pantry.ingredients.prunes.name": "Prunes",
     "rules.size-bands.bands.tiny.name": "Tiny",
     "rules.size-bands.bands.small.name": "Small",
@@ -30540,11 +30790,12 @@ export const strings = {
     "event.the-inn.start.text.1": "\" Late one, isn't it?\"",
     "event.the-inn.start.0": "Here's your watershield",
     "event.the-inn.start.1": "The perpetual stew",
-    "event.the-inn.start.2": "Anything warm to wear?",
-    "event.the-inn.start.3": "Go up to my room",
-    "event.the-inn.start.4": "Sleep until morning",
-    "event.the-inn.start.5": "Anything going on in town?",
-    "event.the-inn.start.6": "Leave",
+    "event.the-inn.start.2": "Help out",
+    "event.the-inn.start.3": "Anything warm to wear?",
+    "event.the-inn.start.4": "Go up to my room",
+    "event.the-inn.start.5": "Sleep until morning",
+    "event.the-inn.start.6": "Anything going on in town?",
+    "event.the-inn.start.7": "Leave",
     "event.the-inn.town.text.0": "\"Not much. ",
     "event.the-inn.town.text.1": "The Alchemist's in from Friday to Sunday, if you can wake them.",
     "event.the-inn.town.text.1.else": "There's an Alchemist on the corner, from Friday to Sunday. Never before one in the afternoon, mind, they sleep like the dead.",
@@ -30659,10 +30910,12 @@ export const placeholderKeys = [
   "chatter.guest-city.lines.bored.text",
   "chatter.guest-city.lines.drunk.text",
   "chatter.guest-city.lines.glad.text",
+  "chatter.guest-city.lines.good-stew.text",
   "chatter.guest-city.lines.market.text",
   "chatter.guest-city.lines.prices.text",
   "chatter.guest-city.lines.worried.text",
   "chatter.guest-dwarves.lines.glad.text",
+  "chatter.guest-dwarves.lines.good-stew.text",
   "chatter.guest-dwarves.lines.grumble.text",
   "chatter.guest-dwarves.lines.road.text",
   "chatter.guest-dwarves.lines.song.text",
@@ -30671,6 +30924,7 @@ export const placeholderKeys = [
   "chatter.guest-dwarves.lines.worried.text",
   "chatter.guest-kingdom.lines.drunk.text",
   "chatter.guest-kingdom.lines.glad.text",
+  "chatter.guest-kingdom.lines.good-stew.text",
   "chatter.guest-kingdom.lines.impatient.text",
   "chatter.guest-kingdom.lines.orders.text",
   "chatter.guest-kingdom.lines.road.text",
@@ -30678,6 +30932,7 @@ export const placeholderKeys = [
   "chatter.guest-kingdom.lines.worried.text",
   "chatter.guest-settlers.lines.drunk.text",
   "chatter.guest-settlers.lines.glad.text",
+  "chatter.guest-settlers.lines.good-stew.text",
   "chatter.guest-settlers.lines.grumble.text",
   "chatter.guest-settlers.lines.land.text",
   "chatter.guest-settlers.lines.tired.text",
@@ -30687,11 +30942,13 @@ export const placeholderKeys = [
   "chatter.guest-townsfolk.lines.drunk.text",
   "chatter.guest-townsfolk.lines.evening.text",
   "chatter.guest-townsfolk.lines.glad.text",
+  "chatter.guest-townsfolk.lines.good-stew.text",
   "chatter.guest-townsfolk.lines.grumble.text",
   "chatter.guest-townsfolk.lines.news.text",
   "chatter.guest-townsfolk.lines.worried.text",
   "chatter.guest-villagers.lines.ale.text",
   "chatter.guest-villagers.lines.feet.text",
+  "chatter.guest-villagers.lines.good-stew.text",
   "chatter.guest-villagers.lines.harvest.text",
   "chatter.guest-villagers.lines.long-walk.text",
   "chatter.guest-villagers.lines.taxes.text",
@@ -30701,6 +30958,7 @@ export const placeholderKeys = [
   "chatter.guest-wildlands.lines.bored.text",
   "chatter.guest-wildlands.lines.drunk.text",
   "chatter.guest-wildlands.lines.glad.text",
+  "chatter.guest-wildlands.lines.good-stew.text",
   "chatter.guest-wildlands.lines.horses.text",
   "chatter.guest-wildlands.lines.steppe.text",
   "chatter.guest-wildlands.lines.worried.text",
@@ -31208,6 +31466,7 @@ export const placeholderKeys = [
   "event.the-inn.start.4",
   "event.the-inn.start.5",
   "event.the-inn.start.6",
+  "event.the-inn.start.7",
   "event.the-inn.start.text.0",
   "event.the-inn.start.text.1",
   "event.the-inn.title",
@@ -31466,6 +31725,7 @@ export const placeholderKeys = [
   "rules.pantry.ingredients.allspice.name",
   "rules.pantry.ingredients.bay-leaf.name",
   "rules.pantry.ingredients.beetroot.name",
+  "rules.pantry.ingredients.berries.name",
   "rules.pantry.ingredients.buckwheat.name",
   "rules.pantry.ingredients.carrots.name",
   "rules.pantry.ingredients.celeriac.name",
@@ -31484,6 +31744,7 @@ export const placeholderKeys = [
   "rules.pantry.ingredients.goose.name",
   "rules.pantry.ingredients.green-peas.name",
   "rules.pantry.ingredients.ham-bone.name",
+  "rules.pantry.ingredients.hare.name",
   "rules.pantry.ingredients.honey.name",
   "rules.pantry.ingredients.kohlrabi.name",
   "rules.pantry.ingredients.lamb.name",
@@ -31498,9 +31759,11 @@ export const placeholderKeys = [
   "rules.pantry.ingredients.parsley-root.name",
   "rules.pantry.ingredients.pearl-barley.name",
   "rules.pantry.ingredients.peppercorns.name",
+  "rules.pantry.ingredients.pork.name",
   "rules.pantry.ingredients.potatoes.name",
   "rules.pantry.ingredients.prunes.name",
   "rules.pantry.ingredients.rice.name",
+  "rules.pantry.ingredients.rosehips.name",
   "rules.pantry.ingredients.salted-herring.name",
   "rules.pantry.ingredients.sauerkraut.name",
   "rules.pantry.ingredients.sea-salt.name",
@@ -31515,6 +31778,7 @@ export const placeholderKeys = [
   "rules.stew.name",
   "vendor.alchemist.name",
   "vendor.aquarium.name",
+  "vendor.inn-jobs.name",
   "vendor.innkeeper.name",
   "vendor.stew.name"
 ];
