@@ -223,6 +223,26 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
   most** besides the innkeeper, the rest in the list only; **a tap shows their name and job and a chatter line**
   by group and mood (their own events come later).
 
+- [ ] **8.36** The people pool's follow-ups (the owner's answers on D254's REVIEW items, 2026-12-16): the lodging
+  lengths stay; **busy times bring a few more travellers** (the caravan's days and the tax rounds add arrivals on
+  top, winter a little quieter, still about 6–10 a day on average); **the caravan arrives as a group** on a rolled
+  day in its window: the caravan master, his child and a few rolled dwarves (`docs/ideas.md`, "The dwarven
+  caravan"), lodging 2 nights on the way out and 1 on the way back (its mood, orders and accidents stay for the
+  caravan sim); **lodgers are in every evening and night**, out and about in the day perhaps.
+
+- [ ] **8.35** The harvest feeds the pot, the "one chain end to end" (`docs/ideas.md`, "The harvest, answered" and
+  "Claude's guesses for building it" 4; the owner's answers of 2026-12-16). **Each farm ring's harvest is graded
+  once a year, late in summer:** bad, good or exceptional, from that year's spring and summer weather, holding until
+  the next year's. The game keeps no weather history yet, so a running tally of the year's spring and summer (rain,
+  temperature, sun) goes into the save. **Claude drafts a rule per ring** from farming research (ring 1 vegetables
+  like rain and hate drought, its orchards hate a cold spring; ring 2's potatoes hate a very wet summer; ring 3's
+  pasture likes rain; ring 4's rye and oats hate a wet late summer), plus a die for luck; sources in
+  `docs/sources.md`, the rules as knobs. **The grade changes how much that ring's guests bring to the stew:** bad,
+  often nothing (the Onion Grandma's onion: an oniony pot); good, as listed; exceptional, sometimes two items and the
+  rarer things on the list more often; it lasts until the next harvest, so a bad year shows all winter. **The
+  player hears of it from the innkeeper's line about the pot and the villagers' chatter** by their ring's grade; no
+  numbers shown. Builds on 8.32.
+
 - [ ] **8.15** The peoples in play (D188): what being a dwarf, a human or an orc changes for the player beyond looks,
   and an event branching on the player's people (`{race}` in event text came with 8.30, D231). Questions for
   the owner before it starts: which differences (stats, perks, prices, how townsfolk greet them), and how big.
