@@ -1062,6 +1062,40 @@ Settled in a design talk with the owner; the numbers are Claude's guesses (REVIE
 **Later, not the demo:** the cat at the fishing spot, watching the bobber (the owner's pick: a kinder strike window
 and now and then a gift; the small fish it would have taken as a toll is dropped, by its nature above).
 
+## The player, not the character: progress kept across characters (the owner, 2026-12-15)
+
+Settled in a design talk with the owner; Claude's calls below were approved by the owner the same day. Nothing
+here is built: every save slot today is a whole game of its own (`src/save.js`), and nothing is shared between them.
+
+- **Only the cat remembers you.** The old cat's trust belongs to the player, the person at the screen, not to the
+  character. Every other standing (`content/rules/standings.json`) starts at Neutral with each new character, as now.
+- **One cat for all three slots.** Trust earned in any slot shows in every slot, games already running included. So
+  the cat's state lives in a player record beside the slots, not in a slot's save.
+- **A new character finds the cat where it was.** A new game starts with the cat at its old trust: if it slept by
+  the fire, it is there on day one, already named. There is no first meeting to play again.
+- **Achievements are the player's,** earned across all characters, as WoW's account-wide ones (DEV_PLAN.md,
+  "Progression"). The journal's lifetime records stay with the character who made them.
+- **An ending ends the character.** After an ending's last slide the character goes into the inn's guest book and
+  their slot is freed for a new one. The endings talked of so far: joining the Sunken King, taking over the inn.
+- **The guest book remembers them** (the lost fishers quest, being designed in another talk): each character who
+  reached an ending gets a line with their name, people, class, level and ending, as "Borek, dwarf Fighter, level 6.
+  Took over the inn." The player's own name is already in the book when they arrive, and they don't remember
+  signing it, as they don't remember giving the innkeeper all their money.
+
+**Claude's calls, approved by the owner (2026-12-15):**
+- **The enemy branch is shared too:** `cat-trust` below 0 is the same counter, so a cat made a Nemesis in one slot
+  hates every character, in every slot, and the grudge (trust only at 20) carries as well.
+- **What goes in the player record:** the cat's trust, whether it is at the inn, its name, its grudge; the
+  achievements; the guest book's lines. Everything else stays in the slot.
+- **An exported save** (`exportGame`) **carries only its character,** not the player record, so importing it on
+  another device doesn't bring the cat with it. Exporting the player record is a separate button, later.
+- **Two slots at once:** the cat's events read the player record when they run, so a slot opened later sees what
+  another slot did to the cat since. The cat's daily feeding stays once a day per slot.
+
+**New code it needs:** a player record in storage beside the three slots, read and written by events (the cat's
+counter and flags would be marked as the player's, such as a `player:` prefix on their names); a new game reading
+it; the guest book's ended characters written on an ending; achievements, when they come.
+
 ## Raid supplies
 
 A wink at WoW: the town has quests where a raid needs 10, 25 or 40 of a specific fish ("Raid team looking for
