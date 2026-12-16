@@ -18,7 +18,7 @@ new one.
 **Resume here (2026-12-16):** the order agreed with the owner: the world sim and the stew first, then mechanics,
 then new threads. Next: build 8.33, the people pool (planned from the owner's answers), by a fresh subagent; while
 it builds, refine 8.32 (open: whether a guest's traits change what they bring, how fast ingredients melt away on
-the game clock, the home lists' open points, which Claude drafted in chat and the owner liked). Delete this note
+the game clock, the home lists' open points: `docs/ideas.md`, "What each home brings, by season"). Delete this note
 when both are in.
 
 **Where things stand:** Phases 1 to 7, 10, 12 and 13 are done, with the testers' fixes (T.1–T.4). Phase 14, minigames

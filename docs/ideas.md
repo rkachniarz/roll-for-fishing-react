@@ -1080,7 +1080,32 @@ carrot and cabbage over browned balls, little broth showing.
 4. This is the "one chain from end to end" to build first: weather, harvest, what the villagers bring, the pot, the
    innkeeper's line.
 
-**Open:** each ingredient's own effect (CR-16); each home's list by season; how much the inn jobs change.
+**What each home brings, by season** *(Claude's draft of 2026-12-16, placeholders; the owner liked it, not yet
+final)*. A guest brings one item, drawn by weight from their home's list for the season. The farms trade and share
+within a ring, so a ring's list holds (the owner). Items marked * have no cooking research yet (`docs/sources.md`,
+"The stew's cooking times"): research them before the content file.
+
+| Ring | Spring | Summer | Autumn | Winter |
+|---|---|---|---|---|
+| 1: vegetables, orchards, chickens | sorrel*, chives*, eggs | young carrots, kohlrabi*, green peas*, dill, eggs | white cabbage, beetroot, carrots, parsley root, celeriac | sauerkraut, beetroot, cellar carrots |
+| 2: chickens, ducks, geese, potatoes | eggs, old hen | chicken, duck*, eggs | goose*, duck*, chicken | old hen, smoked goose breast* |
+| 3: sheep, goats, horses | dried peas, smoked bacon | lamb, goat | mutton, goat | mutton, smoked bacon |
+| 4: rye, oats, sheep | pearl barley, dried peas | barley, nettle* | barley, mutton, turnip | barley, dried beans, turnip |
+
+| Home | Brings (all year unless said) |
+|---|---|
+| The town | dill, leek, garlic, parsley root; spring and summer chives*, sorrel* (the gardens behind the houses) |
+| Ferrstad | goat, fresh mushrooms (autumn), dried mushrooms (the rest of the year), smoked sausage |
+| The City | salted herring*, sea salt*, dried herbs* |
+| The forts | smoked bacon, dried peas, pearl barley (marching rations) |
+| The Breadbasket | buckwheat groats, dried beans, millet* |
+| The Wildlands | bay leaf, peppercorns, allspice; now and then honey* or a little rice* |
+| Nothing to give | the Onion Grandma's onion |
+
+*Open in the lists:* the City's salted herring (a fish not the player's: keep it?); prunes in ring 1's winter (as in
+*bigos*); whether the innkeeper's wife adds anything of her own.
+
+**Open:** each ingredient's own effect (CR-16); how much the inn jobs change.
 
 ## Other guests at the stew (2026-11-18)
 
