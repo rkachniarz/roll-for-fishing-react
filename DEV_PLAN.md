@@ -326,6 +326,22 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
     here."; side-eye when cool), and who sits with whom (8.34's places: groups that like each other share the big
     table, cool ones keep apart).
 
+- [ ] **8.40** The player record: progress kept across characters (`docs/ideas.md`, "The player, not the
+  character", its calls approved 2026-12-15; the owner's answers of 2026-12-16).
+  - **A player record in storage beside the three slots** (`src/save.js`): the old cat's trust, whether it is at the
+    inn, its name and its grudge; the achievements' storage (empty: the achievements themselves are a task of their
+    own, to refine with the owner); the guest book's lines. Every other standing stays in the slot.
+  - **Which flags and counters are the player's is a list in a rules file;** event text stays as it is. Events read
+    and write those names in the player record, so a slot opened later sees what another did to the cat. The cat's
+    daily feeding stays once a day per slot.
+  - **A new game finds the cat where it was** (its trust, its name, by the fire), with no first meeting to play again.
+  - **No old games to merge:** there are none with the cat's arc in them (the owner), so the record starts empty.
+  - **The guest book's lines:** an ending (when endings exist) writes the character's name, people, class, level and
+    ending and frees the slot. **Now already:** when a save is deleted or overwritten by a new game and its
+    character is at least level 1, the book gets a line for them with "Never heard from again."
+  - **An exported save carries only its character,** not the player record (exporting the record is later).
+  - The book's page to read comes with the lost fishers.
+
 - [ ] **8.15** The peoples in play (D188): what being a dwarf, a human or an orc changes for the player beyond looks,
   and an event branching on the player's people (`{race}` in event text came with 8.30, D231). Questions for
   the owner before it starts: which differences (stats, perks, prices, how townsfolk greet them), and how big.
@@ -427,7 +443,7 @@ line becomes a task once the owner picks it and answers its questions.
 **Progress kept across characters** (the owner, 2026-12-15; `docs/ideas.md`, "The player, not the character"): the
 old cat's trust, achievements and the guest book's ended characters belong to the player, in a record shared by all
 three slots; every other standing stays per character. An ending frees its slot. Needs a player record beside the
-slots and a way for events to read and write it.
+slots and a way for events to read and write it. Now task 8.40.
 
 **Laptop mode for the browser checks** (the owner, 2026-12-09): `npm run verify` on the owner's laptop (weaker than
 the main PC), run after 8.30 on top of D230, failed 12 checks, all of them waiting on time rather than on what the
