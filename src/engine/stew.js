@@ -10,7 +10,7 @@
 //
 // The pot steps with `stepTime` every half hour (passage.js), as the pools do (D157): each guest who walks into the
 // inn in the step (the day's schedule, D248, D254; and the scholar and the gourmet, in from sunrise while their figures
-// stand, 8.41: everyone the Who list shows, by one rule) brings an item from their home's list for the
+// stand, 8.41, D257: everyone the Who list shows, by one rule) brings an item from their home's list for the
 // season as they come, nudged by a few traits (`traits` in rules/stew.json), and eats a bowl at supper if lodging or
 // still in then, else as they come (`eatsAt`); a lodger brings only on the first day of their stay; a guest with
 // nothing gets the Onion Grandma's onion while she is in, else brings nothing; on a slow day

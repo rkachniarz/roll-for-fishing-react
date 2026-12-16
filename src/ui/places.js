@@ -448,7 +448,7 @@ const hookCursor = (() => {
 let hovered = '';
 
 /**
- * A guest at the inn hovered with a mouse (8.41): their name and job in a tooltip in the scene's bottom
+ * A guest at the inn hovered with a mouse (8.41, D257): their name and job in a tooltip in the scene's bottom
  * right corner, as WoW's mouseover shows an NPC's name and title there, clear of the line over their head; gone when the pointer leaves them. Anyone the Who list has in, the named
  * figures too (a named person's role as their job); nobody else (the innkeeper is the inn). A tap still does what it
  * did: a guest's line (D256), a named figure's event.

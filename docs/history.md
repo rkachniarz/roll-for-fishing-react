@@ -1573,3 +1573,18 @@ and D219 (the last with all of the phase stood in on the engine before it); what
   name); a tapped guest with no line for their mood kept their name over their head for good (the name now goes with
   the line's time); the art sheet's days stepped a whole day's minutes from the first sunrise, which lands before
   the next one as the season moves it (seed 7 from day 80), and now step from each day's own end.
+- **8.41** The crowd's follow-ups (D257), the owner's answers on 8.34's review items. **A guest in the list only takes
+  the next seat that frees** (`seatDay` plays every leaving too, and keeps when each place was taken; `placeAt`):
+  the seat just left, else the one they want; nobody seated moves. **Measured** (the same five seeds and twenty days
+  as 8.34, sunrise to sunrise): of 736 visits by the crowd, 568 seated as they came, 116 waited in the list and then
+  sat down (a median wait of 377 game minutes, a mean of 447: mostly an evening's lodgers waiting for the day's guests
+  to leave), and 52 never got a place, from 160 of 734 before. **The scholar and the gourmet eat and bring at the
+  stew** (`listedVisits`), in from sunrise while their figures stand. **The Drunk stays away one day in seven**
+  (`STAYS_AWAY`), from the roll the inn stream already drew for him, so no stream and no save change: on the crowd
+  test's 112 days rolled from their own seeds he came on 101. **The stew** over two seasons (`test/stew.test.js`,
+  seed 4), before and after the gourmet's daily bowl and delivery and the Drunk's odd days off: deliveries 12.6 to
+  13.0 a day, protein 7% to 10% of them, potent kinds of an evening 2.4 to 2.7, Hearty without the player's fish 1.7%
+  to 5% of evenings, with a 1.2 kg bream put in mid-afternoon 21% to 28%. **Hovering a guest** with a mouse shows
+  their name and `<job>` in a tooltip in the scene's bottom right corner (`hoverGuest`, `showTipInCorner`); the
+  first try put it over the guest, where the verify screenshot showed it covering the line a tap says over their
+  head. A verify check hovers a guest at the big table. No save change.

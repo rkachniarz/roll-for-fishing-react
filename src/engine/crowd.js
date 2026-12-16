@@ -16,7 +16,7 @@
 //   where what they came for takes them (`GOAL_SEATS`), else on round the room (`OVERFLOW`). At most `CROWD_MOST`
 //   figures stand in the room besides the innkeeper, the regulars' own figures counted by the day's list; anyone who
 //   walks in to a full room is in the list only until a place frees, and takes the next that does, from that moment,
-//   quietly (8.41): nobody seated moves.
+//   quietly (8.41, D257): nobody seated moves.
 // Trap: The seating reads the day's visits only, never flags, timers or bags: a regular counts against the cap while
 //   the day's list has them in, whatever else their figure needs (the Drunk still counts once the bog has him), and
 //   the people their events bring (`listed`) never count. Reading today's flags at a past arrival would re-seat the

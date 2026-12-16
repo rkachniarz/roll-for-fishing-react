@@ -27,6 +27,22 @@ Items with no note are left alone.
 
 Newest first.
 
+## The crowd's follow-ups: Claude's calls (8.41, D257)
+
+None of it has been seen in a browser by you yet; the hover shows on the big table in `npm run verify`
+(`dist/verify/inn-table-hover.png`).
+
+- **The Drunk stays away one day in seven** (`STAYS_AWAY`): about once a week. More often, or less?
+- **A guest waiting for a seat takes the very seat just left**, else the one they'd have wanted. They often wait a
+  while: half of those who wait sit down after about six hours or more (an evening's lodgers waiting for the day's
+  guests to go). Fine, or should someone who waits that long give up and leave the list?
+- **The scholar or the gourmet coming in mid-day** (the scholar once you buy his page, the gourmet back from his walk)
+  eats at that supper but brings nothing till the next sunrise. Fine, or should they bring as they come in?
+- **The hover's tooltip sits in the scene's bottom right corner**, WoW's default place, not over the guest: over the
+  guest it covered the line a tap shows over their head. Right place? It shows for the named figures too (the
+  Drunk, the Onion Grandma, the gourmet, the scholar), not the innkeeper.
+- **The tooltip's words:** the name in the gold of headings, then `<job>` under it (`crowd.job`), as WoW writes an NPC's title.
+
 ## The inn's figures and its crowd: Claude's calls (8.34, D256)
 
 The numbers are `@knob`s in `src/engine/crowd.js` and `src/engine/inn.js` (`docs/knobs.md`), the jobs in

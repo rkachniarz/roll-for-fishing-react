@@ -44,8 +44,8 @@ export function showTip(at, tip) {
 }
 
 /**
- * A tip in the bottom right corner of a frame, as WoW's mouseover tooltip sits by default (8.41: a guest at the inn
- * hovered in the scene), so it never covers what is said over someone's head. It stays until `hideTip` or a press
+ * A tip in the bottom right corner of a frame, as WoW's mouseover tooltip sits by default (8.41, D257: a guest at
+ * the inn hovered in the scene), so it never covers what is said over someone's head. It stays until `hideTip` or a press
  * outside `at`. With a mouse only: nothing needs hover (D10), so a tap does what it always did.
  * @param {HTMLElement} at  What it belongs to (the scene's canvas).
  * @param {HTMLElement} frame  Whose corner it sits in (the scene's frame).

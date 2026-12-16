@@ -313,10 +313,10 @@ export const isLocal = (group) => LOCALS.has(group);
 export const REGULARS = { 'onion-grandma': 1, drunk: 1, alchemist: 6, 'scrap-dealer': 6 };
 
 /**
- * One day in how many a regular who comes every day (`REGULARS`: 1) stays away (8.41; the owner, 2026-12-16: the Drunk
- * "skips the odd day": most days he comes, now and then the list is without him). Drawn from the same one roll of the
- * `inn` stream that `REGULARS` takes for him at sunrise, a d7 that keeps him away on a 1, so no stream is added and
- * the draws before it don't move. Claude's guess: about once a week.
+ * One day in how many a regular who comes every day (`REGULARS`: 1) stays away (8.41, D257; the owner, 2026-12-16:
+ * the Drunk "skips the odd day": most days he comes, now and then the list is without him). Drawn from the same one
+ * roll of the `inn` stream that `REGULARS` takes for him at sunrise, a d7 that keeps him away on a 1, so no stream is
+ * added and the draws before it don't move. Claude's guess: about once a week.
  * @type {Record<string, number>}
  * @knob
  */

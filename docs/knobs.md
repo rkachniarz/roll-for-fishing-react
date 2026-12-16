@@ -663,7 +663,7 @@ the `?dev` bench can change (`src/engine/values.js`), the content itself (fish, 
   - `drunk` = `1`
   - `alchemist` = `6`
   - `scrap-dealer` = `6`
-- `STAYS_AWAY`: One day in how many a regular who comes every day (`REGULARS`: 1) stays away (8.41; the owner, 2026-12-16: the Drunk "skips the odd day": most days he comes, now and then the list is without him). Drawn from the same one roll of the `inn` stream that `REGULARS` takes for him at sunrise, a d7 that keeps him away on a 1, so no stream is added and the draws before it don't move. Claude's guess: about once a week.
+- `STAYS_AWAY`: One day in how many a regular who comes every day (`REGULARS`: 1) stays away (8.41, D257; the owner, 2026-12-16: the Drunk "skips the odd day": most days he comes, now and then the list is without him). Drawn from the same one roll of the `inn` stream that `REGULARS` takes for him at sunrise, a d7 that keeps him away on a 1, so no stream is added and the draws before it don't move. Claude's guess: about once a week.
   - `drunk` = `7`
 - `REGULAR_HOURS`: The regulars who keep hours of their own (8.34, D256), rather than the d12 of `ARRIVALS`: the part of the day they walk in, on a d6, and in until the next dawn's first hour, as a lodger is. The Drunk comes in late in the afternoon (sunset's first hour) or in the evening and drinks on into the night, so the list and his figure agree and his tale (D231) still comes at night. Claude's guess.
   - `drunk` = `['sunset', 'sunset', 'sunset', 'evening', 'evening', 'evening']`

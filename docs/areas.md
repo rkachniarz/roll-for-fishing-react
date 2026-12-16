@@ -128,7 +128,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - D248 Who is in the inn, in the game: rolled at sunrise, kept in the save, listed from the inn's slate _(refined by D253, D254 and D256)_
 - D250 A name the player types: `name: <word>`, read as `{<word>}`
 - D254 The people pool: guests come and go like the fish
-- D255 The stew's shared pot
+- D255 The stew's shared pot _(refined by D257)_
 
 ## The cast, the bite and the catch
 
@@ -415,7 +415,7 @@ The clock and the seasons, the weather hexflower, the wind, the water temperatur
 - D241 Anything that happens once a day happens at sunrise
 - D248 Who is in the inn, in the game: rolled at sunrise, kept in the save, listed from the inn's slate _(refined by D253, D254 and D256)_
 - D249 A timer to the next sunrise: `timer: <name> till sunrise`
-- D255 The stew's shared pot
+- D255 The stew's shared pot _(refined by D257)_
 
 ## The sky, the light and the waves on screen
 
@@ -580,7 +580,7 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 - D252 The old cat's petting, ported: `play: cat-petting`
 - D253 The inn's big table is a spot of its own, and the list of who is in lives there _(refined by D256)_
 - D254 The people pool: guests come and go like the fish
-- D256 The inn's figures follow the list, and the crowd sits mostly at the big table
+- D256 The inn's figures follow the list, and the crowd sits mostly at the big table _(refined by D257)_
 
 ## The character, perks and items
 
@@ -676,8 +676,9 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 - D248 Who is in the inn, in the game: rolled at sunrise, kept in the save, listed from the inn's slate _(refined by D253, D254 and D256)_
 - D252 The old cat's petting, ported: `play: cat-petting`
 - D254 The people pool: guests come and go like the fish
-- D255 The stew's shared pot
-- D256 The inn's figures follow the list, and the crowd sits mostly at the big table
+- D255 The stew's shared pot _(refined by D257)_
+- D256 The inn's figures follow the list, and the crowd sits mostly at the big table _(refined by D257)_
+- D257 The crowd's follow-ups
 
 ## Places, events and the town
 
@@ -808,7 +809,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 - D251 The old cat's trust arc in town, as content
 - D252 The old cat's petting, ported: `play: cat-petting`
 - D253 The inn's big table is a spot of its own, and the list of who is in lives there _(refined by D256)_
-- D256 The inn's figures follow the list, and the crowd sits mostly at the big table
+- D256 The inn's figures follow the list, and the crowd sits mostly at the big table _(refined by D257)_
 
 ## Minigames
 
@@ -950,8 +951,9 @@ How people look and what they are called: the parts and colours of a face, portr
 - D248 Who is in the inn, in the game: rolled at sunrise, kept in the save, listed from the inn's slate _(refined by D253, D254 and D256)_
 - D253 The inn's big table is a spot of its own, and the list of who is in lives there _(refined by D256)_
 - D254 The people pool: guests come and go like the fish
-- D255 The stew's shared pot
-- D256 The inn's figures follow the list, and the crowd sits mostly at the big table
+- D255 The stew's shared pot _(refined by D257)_
+- D256 The inn's figures follow the list, and the crowd sits mostly at the big table _(refined by D257)_
+- D257 The crowd's follow-ups
 
 ## The page: layout, UI and text
 
@@ -1140,8 +1142,9 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D251 The old cat's trust arc in town, as content
 - D252 The old cat's petting, ported: `play: cat-petting`
 - D253 The inn's big table is a spot of its own, and the list of who is in lives there _(refined by D256)_
-- D255 The stew's shared pot
-- D256 The inn's figures follow the list, and the crowd sits mostly at the big table
+- D255 The stew's shared pot _(refined by D257)_
+- D256 The inn's figures follow the list, and the crowd sits mostly at the big table _(refined by D257)_
+- D257 The crowd's follow-ups
 
 ## Tools, checks and publishing
 
@@ -1265,5 +1268,5 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D248 Who is in the inn, in the game: rolled at sunrise, kept in the save, listed from the inn's slate _(refined by D253, D254 and D256)_
 - D250 A name the player types: `name: <word>`, read as `{<word>}`
 - D253 The inn's big table is a spot of its own, and the list of who is in lives there _(refined by D256)_
-- D255 The stew's shared pot
-- D256 The inn's figures follow the list, and the crowd sits mostly at the big table
+- D255 The stew's shared pot _(refined by D257)_
+- D256 The inn's figures follow the list, and the crowd sits mostly at the big table _(refined by D257)_

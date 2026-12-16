@@ -20,10 +20,8 @@ first, then mechanics (8.40, the event words the threads need, the laptop-mode v
 (the Mage Tower, the fish lover, the lost fishers). **Built today** (each reviewed by an independent Opus agent and
 fixed): 8.33 + 8.36, the people pool (D254); 8.32, the stew's shared pot (D255); 8.34, the inn's figures and crowd
 (D256). **The full `npm run verify` passed** at the end of the session, on the main PC (`VERIFY_PORT=8420`, since only
-8080 and 8400–8499 work as ports there); the owner hasn't looked at the new inn and stew in a browser yet. **Next, in order:** 8.41 (8.34's follow-ups, answered), 8.37, 8.35, 8.38, 8.39,
-8.40, all refined with the owner. **8.41 was handed to a builder subagent near the usage limit (2026-12-16):** if
-8.41 isn't ticked, run `git status` and `git log`: the builder commits each step as it lands, so finish from what is
-committed and check or reset anything left uncommitted. **How we work:** refine a task with the owner in multiple-choice rounds (bring
+8080 and 8400–8499 work as ports there); the owner hasn't looked at the new inn and stew in a browser yet. **Next, in order:** 8.41 (built, D257), 8.37, 8.35, 8.38, 8.39,
+8.40, all refined with the owner. **How we work:** refine a task with the owner in multiple-choice rounds (bring
 its REVIEW.md items too), write the answers into the task, then a fresh Opus subagent builds it (tests, decision,
 REVIEW items, history, no push); an independent Opus reviewer reads big changes; the builder fixes, the owner
 answers its new REVIEW items. Still to refine: Tier 1's caravan as a sim of its own, and Tier 2/3 (the event words
@@ -271,7 +269,7 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
     evening and about 6.6 guests a day; the caravan master and his child are named people (`content/people/`, save
     version 44 for a build that had them numbered). Measured in history.md.
 
-- [ ] **8.41** The crowd's follow-ups (the owner's answers on D256's REVIEW items, 2026-12-16):
+- [x] **8.41** The crowd's follow-ups (the owner's answers on D256's REVIEW items, 2026-12-16):
   - **A list-only guest takes the next seat that frees,** from the moment it frees, quietly (no word of a back room:
     nobody but the innkeeper goes there); nobody already seated moves. The cap rule stays as built.
   - **The scholar and the gourmet eat and bring at the stew** like anyone the Who list shows (the gourmet from
@@ -280,6 +278,9 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
   - **Hovering a guest on the desktop shows their name and job** as a tooltip, as WoW's mouseover; the tap stays.
   - Approved as built: the bar's seats, two in three at the big table, the Drunk's hours. The jobs, tints and lines
     are judged later with the art (CR-13, CR-5).
+  - **Built** (D257; measured in history.md): a waiting guest takes the seat just left; the scholar and the gourmet
+    in from sunrise while their figures stand; the Drunk away one day in seven (`STAYS_AWAY`, from the inn stream's
+    roll for him, no save change); the hover's tooltip in the scene's bottom right corner, for anyone on the list.
 
 - [ ] **8.37** The stew's second part: the guests' mood, the inn jobs, the pot's picture (`docs/ideas.md`, "The
   stew as the world sim's end result", with "The inn jobs, settled"; the owner's answers of 2026-12-16). Builds on
