@@ -1635,4 +1635,6 @@ and D219 (the last with all of the phase stood in on the engine before it); what
   device pixels (`potCssSize`, D10: at devicePixelRatio 2.625 its 3 CSS pixels smeared), the pork's day is counted in
   sunrises from today's (washing before dawn brought it a day early, and a `days` of 0 or 1 could set it at a sunrise
   already past, so it never came; the schema's least is now 1), and save migration 44 derives the `jobs` stream even
-  for a save without a pot.
+  for a save without a pot. The owner then cut the pork to 2 bowls (was 4); measured again (seeds 1–3, 180 days, no
+  fish): the pot Hearty at 20:00 on 4.1% of evenings, 15.9% with a daily wash, so the size hardly matters: the
+  pork comes at sunrise and is still in the pot at supper.

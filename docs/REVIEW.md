@@ -33,21 +33,6 @@ Every number is a knob in `content/rules/stew.json` (`goodPot`, `jobs`, `picture
 `leftovers`, the new ingredients' times), `docs/knobs.md`; the measurements are in `docs/history.md`. To try in the
 game: at the inn, tap the innkeeper, "Help out".
 
-- **Glad or content:** a Hearty bowl makes a guest glad if your fish was in it, content if not; no die. Right, or
-  should a good pot sometimes leave them as they were?
-- **The named people keep their own mood** (the Drunk stays drunk, the Onion Grandma mellow) after a good pot, since
-  theirs is never rolled again; they still warm to you. Should they be cheered too, for a day?
-- **Liked after three Hearty bowls with your fish,** one step from Neutral, and the stew stops there (never Beloved).
-  With a fish every day the first guests got there from day 12. Too quick, too slow?
-- **Once a day:** the dishes and the people's job once a day each; filleting whenever a fish of yours waits in prep.
-  Is that how you want them, or should a job be done as often as you like (each half an hour)?
-- **The people's job one day in two** (`oneIn`). More, fewer?
-- **Filleting** cuts your fish's whole prep by half, never into the past (a fish ball in at 16:30 instead of 18:00) and adds one bowl.
-  It makes more guests eat your fish at supper, so Hearty at 20:00 is a little rarer. Fine?
-- **The pork** comes 2 to 4 days later at sunrise, 4 bowls, from one wash. It doubles as protein for anyone, so a
-  daily wash alone made the pot Hearty on 16% of evenings without your fish (4% before). Too much?
-- **The fire** stays hot 4 hours and brings things to potency 40% of their building up sooner, both what is cooking
-  and what goes in meanwhile. Bowls grew from 220 to about 300 minutes with it. Right size?
 - **What the orc forages** by season: spring sorrel, nettle, chives; summer sorrel, bilberries, mushrooms; autumn
   mushrooms, bilberries, now and then a hare; winter rosehips and a hare. One or two a time. Good list?
 - **What the human finds in the larder:** one or two of carrots, beetroot, turnip, celeriac, parsley root, dried

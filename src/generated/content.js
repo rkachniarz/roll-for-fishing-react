@@ -19486,7 +19486,7 @@ export const content = {
           "potency": 90,
           "fallsApart": 210,
           "grams": 80,
-          "portions": 4
+          "portions": 2
         },
         {
           "id": "hare",

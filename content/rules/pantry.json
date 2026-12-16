@@ -50,7 +50,7 @@
     { "id": "dried-herbs", "name": "Dried herbs", "kind": "spice", "prep": 1, "potency": 20, "fallsApart": 75, "grams": 0, "portions": 20 },
     { "id": "marjoram", "name": "Marjoram", "kind": "spice", "prep": 1, "potency": 12, "fallsApart": 50, "grams": 0, "portions": 20 },
     { "id": "honey", "name": "Honey", "kind": "sweet", "prep": 0, "potency": 1, "fallsApart": 240, "grams": 0, "portions": 10, "weight": 1 },
-    { "id": "pork", "name": "Pork", "kind": "protein", "prep": 15, "potency": 90, "fallsApart": 210, "grams": 80, "portions": 4 },
+    { "id": "pork", "name": "Pork", "kind": "protein", "prep": 15, "potency": 90, "fallsApart": 210, "grams": 80, "portions": 2 },
     { "id": "hare", "name": "Hare", "kind": "protein", "prep": 20, "potency": 150, "fallsApart": 240, "grams": 70, "portions": 6, "weight": 1 },
     { "id": "berries", "name": "Bilberries", "kind": "sweet", "prep": 2, "potency": 5, "fallsApart": 20, "grams": 15, "portions": 8, "colour": "#3a3a7a" },
     { "id": "rosehips", "name": "Rosehips", "kind": "sweet", "prep": 10, "potency": 25, "fallsApart": 60, "grams": 10, "portions": 10, "colour": "#c83a2a" },
