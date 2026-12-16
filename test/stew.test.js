@@ -321,8 +321,8 @@ test('an old save: the fish in the old pot go into the new one as if just put in
   assert.equal(s.stew.gave, s.time, 'their give counts for today');
   const empty = deserialize(serialize(/** @type {any} */ ({ ...v42, stewPot: [] })));
   assert.deepEqual(empty.stew, emptyStew());
-  const odd = deserialize(serialize(/** @type {any} */ ({ ...v42, stewPot: [{ species: 'no-such-fish', size: 1 }, null] })));
-  assert.deepEqual(odd.stew.pot, [], 'what is no fish is dropped');
+  const odd = deserialize(serialize(/** @type {any} */ ({ ...v42, stewPot: [{ species: 'no-such-fish', size: 1 }, null, { species: 'perch' }] })));
+  assert.deepEqual(odd.stew.pot, [], 'what is no fish, or a fish with no size, is dropped');
   assert.deepEqual(newGame({ seed: 3, character: rest.character }).stew, emptyStew(), 'a new game: the base only');
 });
 

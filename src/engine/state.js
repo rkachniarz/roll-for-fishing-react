@@ -339,7 +339,7 @@ const MIGRATIONS = {
     const { stewPot = [], ...rest } = save;
     const time = save.time ?? 0;
     const pot = stewPot
-      .filter((/** @type {any} */ f) => f && typeof f.species === 'string' && content.fish[f.species])
+      .filter((/** @type {any} */ f) => f && typeof f.species === 'string' && content.fish[f.species] && Number.isFinite(f.size))
       .map((/** @type {any} */ fish) => ({ id: 'fish', fish, by: 'player', added: time, portions: fishPortions(fish) }));
     return { ...rest, stew: { pot, gave: pot.length ? time : null }, streams: { ...save.streams, stew: deriveSeed(save.seed, 'stew') } };
   },
