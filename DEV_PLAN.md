@@ -15,18 +15,10 @@ a plain generic sentence, a stand-in rule. A town of placeholder squares is bett
 listed under the creative task that will replace it, so nothing is forgotten; a placeholder that fits no task gets a
 new one.
 
-**Resume here (2026-12-16, end of a long session):** the order agreed with the owner: the world sim and the stew
-first, then mechanics (8.40, the event words the threads need, the laptop-mode verify fix, 9.5), then new threads
-(the Mage Tower, the fish lover, the lost fishers). **Built today** (each reviewed by an independent Opus agent and
-fixed): 8.33 + 8.36, the people pool (D254); 8.32, the stew's shared pot (D255); 8.34, the inn's figures and crowd
-(D256). **The full `npm run verify` passed** at the end of the session, on the main PC (`VERIFY_PORT=8420`, since only
-8080 and 8400–8499 work as ports there); the owner hasn't looked at the new inn and stew in a browser yet. **Next, in order:** 8.41 (built, D257, reviewed by an independent Opus agent and fixed), 8.37, 8.35, 8.38, 8.39,
-8.40, all refined with the owner. **How we work:** refine a task with the owner in multiple-choice rounds (bring
-its REVIEW.md items too), write the answers into the task, then a fresh Opus subagent builds it (tests, decision,
-REVIEW items, history, no push); an independent Opus reviewer reads big changes; the builder fixes, the owner
-answers its new REVIEW items. Still to refine: Tier 1's caravan as a sim of its own, and Tier 2/3 (the event words
-for the threads, Q-40, 8.15, 8.3, the Mage Tower, the fish lover, the lost fishers). Delete this note when 8.37 is
-in.
+**Next (2026-12-16):** 8.37 is in (D258). The next tasks, in order: 8.35, 8.38, 8.39, 8.40, all refined with
+the owner. Still to refine: Tier 1's caravan as a sim of its own, and Tier 2/3 (the event words for the threads,
+Q-40, 8.15, 8.3, the Mage Tower, the fish lover, the lost fishers). The owner hasn't looked at the new inn and stew
+(8.32 to 8.37) in a browser yet.
 
 **Where things stand:** Phases 1 to 7, 10, 12 and 13 are done, with the testers' fixes (T.1–T.4). Phase 14, minigames
 from events, is done: fish-swim, the helped fish coming back, the water devil with fish-bombs, the fish race, and
@@ -282,7 +274,7 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
     in from sunrise while their figures stand; the Drunk away one day in seven (`STAYS_AWAY`, from the inn stream's
     roll for him, no save change); the hover's tooltip in the scene's bottom right corner, for anyone on the list.
 
-- [ ] **8.37** The stew's second part: the guests' mood, the inn jobs, the pot's picture (`docs/ideas.md`, "The
+- [x] **8.37** The stew's second part: the guests' mood, the inn jobs, the pot's picture (`docs/ideas.md`, "The
   stew as the world sim's end result", with "The inn jobs, settled"; the owner's answers of 2026-12-16). Builds on
   8.32 (D255).
   - **A good pot, a good mood:** a guest who eats a Hearty bowl turns glad or content (their remembered mood, D243)
@@ -301,6 +293,13 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
     from thickness, coloured flecks for each potent ingredient, balls for fish), with a testbed on the art sheet
     and a `CR-n` entry for the real art (the owner's photo of the perfect pot: thick grated carrot and cabbage over
     browned balls, little broth showing).
+  - **Built** (D258; measured in history.md): a Hearty bowl turns a guest content, glad with the player's fish in it,
+    and every three such bowls with the fish warm them a step, as far as Liked (`eatenBy`); "Help out" on the inn's
+    page opens the jobs window (`helpOut`, `src/engine/inn-jobs.js`): filleting and the dishes for everyone, a
+    people's job one day in two (wood, foraging, the larder), each once a day but filleting, each effect apart from
+    how it is played (`JOB_EFFECTS`); four new ingredients (pork, hare, bilberries, rosehips); a new stream, `jobs`
+    (save version 45); the pot's picture over the stew window's list (`src/ui/pot-picture.js`) and on the art sheet
+    ("The stew's pot"); its art under CR-25.
 
 - [ ] **8.35** The harvest feeds the pot, the "one chain end to end" (`docs/ideas.md`, "The harvest, answered" and
   "Claude's guesses for building it" 4; the owner's answers of 2026-12-16). **Each farm ring's harvest is graded
@@ -607,9 +606,14 @@ the owner or a place in a phase.
   innkeeper's refusal are seen in no browser, only in node; `tools/verify.mjs` has no check of eating a bowl. A new
   game's pot starts with the base only, so the first hours' bowls are thin until guests have brought things. Guests
   bring by their home and traits only: their job (8.34, now rolled, not yet read), the harvests and caravans don't touch the lists yet, and the
-  dev bench and the art sheet can't show or jump the pot. A named regular brings from their home's list like a guest
-  (the Drunk the town's), which nothing has decided. Those whose events put them on the Who list (the scholar, the
-  gourmet, `listed`) neither eat nor bring: the stew reads the day's visits, which never hold them.
+  dev bench can't show or jump the pot (the art sheet shows a new game's pot at supper since 8.37). A named regular
+  brings from their home's list like a guest (the Drunk the town's), which nothing has decided.
+- **The stew's second part (8.37, D258):** the jobs window and the pot's picture are seen only in headless
+  Chromium (`tools/verify.mjs`, the dishes and filleting; the people's jobs only in node). A guest's good mood lasts
+  until their next day is rolled, when a guest's mood is rolled afresh (D243); the people whose events bring them (the
+  scholar, the gourmet) are never remembered, so a good pot neither cheers nor warms them. Foraged and larder finds
+  aren't a give: only a fish lets the player eat. The pork due and the fire's heat are kept in the pot, not shown
+  anywhere. The picture's fleck places are drawn afresh as the pot changes, so they jump when an item comes or goes.
 - **The inn's crowd (8.34, D256):** the figures, their places, the tap's name and line, and the art sheet's "The inn's
   crowd" are seen in no browser, only in node; `tools/verify.mjs` taps a guest at the big table only when one sits
   there. The places were set by eye on the block-outs. A regular who walks in to a full room, and the gourmet and the

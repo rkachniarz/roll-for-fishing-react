@@ -180,7 +180,7 @@ They are checked when the slide opens. If a condition shows nothing, the spaces 
 | `buff: hornwort-tonic` | the player gets a buff from `content/buffs/` (it starts over if they have it already) |
 | `wait: 2 hours` / `wait: morning` | time passes, as in waiting at the inn: the clock, the weather once per half hour, buffs that last game time (R17.2) |
 | `sleep:` | the player sleeps until the next morning and wakes with the buff `rested` (R17.4) |
-| `shop: alchemist` | the vendor's barter window opens once the event closes (`content/vendors/`, R18.2); `shop: stew` is the stew's pot, `shop: aquarium` the room's tank |
+| `shop: alchemist` | the vendor's barter window opens once the event closes (`content/vendors/`, R18.2); `shop: stew` is the stew's pot, `shop: aquarium` the room's tank, `shop: inn-jobs` the inn jobs (8.37, D258) |
 
 Flags and counters are free-form names; use them to link events into quests (R10.7). Taking fish or items takes as
 many as there are, up to the amount, so give the choice a `needs:` if it should only show when there are enough.

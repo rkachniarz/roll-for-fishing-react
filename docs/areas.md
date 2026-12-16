@@ -32,6 +32,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - `docs/sources.md`: People's names (D187)
 - `docs/sources.md`: Faces (D187, D188)
 - `docs/sources.md`: The stew's cooking times (8.32, D255)
+- `docs/sources.md`: The inn jobs' finds (8.37, D258)
 - `docs/ui.md`: Colours (D81)
 - `docs/ui.md`: Rarity (D49, D81)
 - `docs/ui.md`: Colours that ignore the theme (D81)
@@ -375,6 +376,7 @@ The clock and the seasons, the weather hexflower, the wind, the water temperatur
 - `docs/sources.md`: Spawning (D149)
 - `docs/sources.md`: Plants (D150)
 - `docs/sources.md`: The stew's cooking times (8.32, D255)
+- `docs/sources.md`: The inn jobs' finds (8.37, D258)
 
 **Traps** (each file's `Trap:` lines; the file has the detail):
 
@@ -485,6 +487,7 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 - `docs/sources.md`: People's names (D187)
 - `docs/sources.md`: Faces (D187, D188)
 - `docs/sources.md`: Days of travel to the lake (D240, 2026-12-11)
+- `docs/sources.md`: The inn jobs' finds (8.37, D258)
 - `docs/ui.md`: Rarity (D49, D81)
 - `docs/ui.md`: Type (D132, D121)
 - `docs/ui.md`: Sizes and the page's scale (D121, D10, D119)
@@ -583,6 +586,7 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 - D253 The inn's big table is a spot of its own, and the list of who is in lives there _(refined by D256)_
 - D254 The people pool: guests come and go like the fish
 - D256 The inn's figures follow the list, and the crowd sits mostly at the big table _(refined by D257)_
+- D258 The stew's second part: a good pot's mood, the inn jobs, the pot's picture
 
 ## The character, perks and items
 
@@ -604,6 +608,7 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 - `docs/sources.md`: Endangered fish (D140)
 - `docs/sources.md`: Taste (D138)
 - `docs/sources.md`: The stew's cooking times (8.32, D255)
+- `docs/sources.md`: The inn jobs' finds (8.37, D258)
 - `docs/ui.md`: Sizes and the page's scale (D121, D10, D119)
 - `docs/ui.md`: Whole pixels (D10, R7.3)
 - `docs/ui.md`: Touch and pointer (D10, D119, D163, D164)
@@ -916,6 +921,7 @@ How people look and what they are called: the parts and colours of a face, portr
 - `docs/sources.md`: Faces (D187, D188)
 - `docs/sources.md`: Days of travel to the lake (D240, 2026-12-11)
 - `docs/sources.md`: The stew's cooking times (8.32, D255)
+- `docs/sources.md`: The inn jobs' finds (8.37, D258)
 - `docs/ui.md`: WoW's patterns, copied so far (D29)
 - `docs/events.md`: Requirements: `needs:` (D195, D197, D200)
 - `docs/events.md`: Timers: `timer:` (D198, D200, D208)
@@ -996,6 +1002,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - `docs/sources.md`: Faces (D187, D188)
 - `docs/sources.md`: Days of travel to the lake (D240, 2026-12-11)
 - `docs/sources.md`: The stew's cooking times (8.32, D255)
+- `docs/sources.md`: The inn jobs' finds (8.37, D258)
 - `docs/ui.md`: Colours (D81)
 - `docs/ui.md`: Rarity (D49, D81)
 - `docs/ui.md`: Colours that ignore the theme (D81)
@@ -1186,6 +1193,7 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - `docs/sources.md`: Faces (D187, D188)
 - `docs/sources.md`: Days of travel to the lake (D240, 2026-12-11)
 - `docs/sources.md`: The stew's cooking times (8.32, D255)
+- `docs/sources.md`: The inn jobs' finds (8.37, D258)
 - `docs/ui.md`: Type (D132, D121)
 - `docs/ui.md`: Sizes and the page's scale (D121, D10, D119)
 - `docs/ui.md`: Touch and pointer (D10, D119, D163, D164)

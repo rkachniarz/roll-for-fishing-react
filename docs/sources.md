@@ -883,6 +883,19 @@ and duck, and millet times are backed by a source. Low to moderate.
 Spices last by **time**, not portions: a handful flavours the whole pot for a day or two. A fit for "lasts N
 portions" is to give them a large N.
 
+### The inn jobs' finds (8.37, D258)
+
+What the swineherd's pigs give back and what the orc forages, added for the inn jobs. Claude's estimates from common
+cookery knowledge (a pork shoulder stew, jugged hare, bilberries stirred into a sauce, rosehips simmered soft), not
+looked up and not checked by the owner. Low: the order (berries fast, hare slow) is sure, the minutes are not.
+
+| Ingredient | Prep | To potency | Falls apart after | Portion | Notes |
+|---|---|---|---|---|---|
+| Pork, shoulder in chunks, browned | 15 | 90 (tender in 1-2 h) | 210 (shreds after 3-4 h) | 80 g | "a little pork": 4 bowls a delivery, in the game |
+| Hare, jointed, browned | 20 | 150 (jugged hare 2.5-3 h) | 240 | 70 g | 6 bowls; `weight` 1, so one forage find in eleven in autumn and one in six in winter |
+| Bilberries, a handful | 2 (pick over) | 5 (they burst) | 20 (dissolve into the broth) | 15 g | |
+| Rosehips, halved and seeded | 10 | 25 (soften) | 60 | 10 g | the winter forage, with the hare |
+
 ### Sources
 
 - Dummies, "Soup making basics": https://www.dummies.com/article/soup-making-basics-145472

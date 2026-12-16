@@ -27,6 +27,39 @@ Items with no note are left alone.
 
 Newest first.
 
+## The stew's second part: Claude's calls (8.37, D258)
+
+Every number is a knob in `content/rules/stew.json` (`goodPot`, `jobs`, `picture`) or `pantry.json` (`forage`,
+`leftovers`, the new ingredients' times), `docs/knobs.md`; the measurements are in `docs/history.md`. To try in the
+game: at the inn, tap the innkeeper, "Help out".
+
+- **Glad or content:** a Hearty bowl makes a guest glad if your fish was in it, content if not; no die. Right, or
+  should a good pot sometimes leave them as they were?
+- **Liked after three Hearty bowls with your fish,** one step from Neutral, and the stew stops there (never Beloved).
+  With a fish every day the first guests got there from day 12. Too quick, too slow?
+- **Once a day:** the dishes and the people's job once a day each; filleting whenever a fish of yours waits in prep.
+  Is that how you want them, or should a job be done as often as you like (each half an hour)?
+- **The people's job one day in two** (`oneIn`). More, fewer?
+- **Filleting** halves what is left of your fish's prep (a fish ball in at 16:30 instead of 18:00) and adds one bowl.
+  It makes more guests eat your fish at supper, so Hearty at 20:00 is a little rarer. Fine?
+- **The pork** comes 2 to 4 days later at sunrise, 4 bowls, from one wash. It doubles as protein for anyone, so a
+  daily wash alone made the pot Hearty on 16% of evenings without your fish (4% before). Too much?
+- **The fire** stays hot 4 hours and brings things to potency 40% of their building up sooner, both what is cooking
+  and what goes in meanwhile. Bowls grew from 220 to about 300 minutes with it. Right size?
+- **What the orc forages** by season: spring sorrel, nettle, chives; summer sorrel, bilberries, mushrooms; autumn
+  mushrooms, bilberries, now and then a hare; winter rosehips and a hare. One or two a time. Good list?
+- **What the human finds in the larder:** one or two of carrots, beetroot, turnip, celeriac, parsley root, dried
+  mushrooms, dried peas, bay leaf, peppercorns, allspice, marjoram, dried herbs. With 2 or 3 it took Hearty from 31%
+  to 49% of evenings; at 1 or 2, 42%. Still too strong next to foraging (37%)?
+- **What you find or forage isn't a give:** only a fish lets you eat. Should a hare count?
+- **The jobs window** is a pane like the stew's, opened by "Help out" on the inn's page; the dwarf's, the orc's and the
+  human's job shows the innkeeper's ask over it, in italics. WoW would have a gossip window's list of options: closer
+  to that?
+- **The pot's picture:** 48 pixels, shown at 3 to a pixel; balls under the flecks, as in your photo; the broth all
+  covered at 220 g of solids a bowl (a Hearty pot shows about a third broth). See the art sheet's "The stew's pot".
+- **The words** of the jobs window, the log's lines, the guests' stew lines and the innkeeper's ask for the human
+  ("That larder. Heaven knows what is at the back of it by now.") are placeholders (`?ph`).
+
 ## The inn's figures and its crowd: Claude's calls (8.34, D256)
 
 The numbers are `@knob`s in `src/engine/crowd.js` and `src/engine/inn.js` (`docs/knobs.md`), the jobs in

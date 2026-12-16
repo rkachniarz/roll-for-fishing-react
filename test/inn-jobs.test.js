@@ -7,9 +7,9 @@ import { content } from '../src/generated/content.js';
 import { SAVE_VERSION, deserialize, diceFrom, newGame, serialize } from '../src/engine/state.js';
 import { atJobs, helpOut } from '../src/engine/barter.js';
 import { passTime } from '../src/engine/passage.js';
-import { remember, standingWithPlayer } from '../src/engine/inn.js';
+import { remember, standingWithPlayer, stepInn } from '../src/engine/inn.js';
 import { clock } from '../src/engine/time.js';
-import { eatenBy, emptyStew, ingredient, isHearty, lastSunrise, lifeOf, potPicture, putFish, quicken, stageOf, stepStew } from '../src/engine/stew.js';
+import { bowlOf, eatenBy, emptyStew, ingredient, isHearty, lastSunrise, lifeOf, potPicture, putFish, quicken, stageOf, stepStew } from '../src/engine/stew.js';
 import { JOB_EFFECTS, doJob, jobsHere, peopleJob, rollJobsDay, stepJobs, toFillet } from '../src/engine/inn-jobs.js';
 import { createRng, deriveSeed } from '../src/rng.js';
 import { diceFor } from '../src/dice.js';
@@ -40,6 +40,9 @@ function potent(what, now) {
 
 /** Dice on a stream of their own. @param {number} seed */
 const diceOf = (seed) => diceFor(createRng(seed));
+
+/** A bowl's length now. @param {PotItem[]} pot @param {number} now */
+const bowlMinutes = (pot, now) => bowlOf(pot, now).minutes;
 
 /** Today's jobs with the people's job offered or not. @param {GameState} s @param {boolean} offered */
 const offer = (s, offered) => ({ ...s, stew: { ...s.stew, jobs: { day: lastSunrise(s.time), offered: offered ? peopleJob(s.character.look?.people ?? 'human') : null, done: [] } } });
@@ -297,4 +300,55 @@ test("the pot's picture: the broth's level from thickness, a fleck colour for ea
   assert.equal(potPicture(thick, now).broth, 0, 'so thick no broth shows');
   const building = { id: 'carrots', by: 'guest/1', added: now, portions: 20 };
   assert.deepEqual(potPicture([building], now).flecks, [], 'what is not potent is not seen');
+});
+
+// ---------- Measured (docs/history.md, 8.37) ----------
+
+test("over a season the jobs feed the pot and a good pot warms the guests: more kinds, longer bowls, the pork at supper, someone Liked (8.37, D258; measured in history.md)", () => {
+  const s = game({ seed: 4, hour: 6 });
+  const bream = fish('common-bream', 45);
+  /** @param {('fillet' | 'dishes' | 'larder')[]} doing */
+  const season = (doing) => {
+    const state = { seed: s.seed, time: s.time, inn: structuredClone(s.inn), stew: structuredClone(s.stew), character: s.character, flags: {}, timers: {} };
+    const dice = diceFor(createRng(deriveSeed(s.seed, 'stew')));
+    const inn = diceFor(createRng(s.streams.inn));
+    const jd = diceFor(createRng(deriveSeed(s.seed, 'jobs')));
+    let kinds = 0;
+    let minutes = 0;
+    let pork = 0;
+    let glad = 0;
+    let soonest = Infinity;
+    for (let step = 0; step < 90 * 48; step++) {
+      const before = state.time;
+      const day = state.inn.day;
+      state.time += 30;
+      stepInn(state, inn);
+      stepStew(state, before, [day, state.inn.day], dice);
+      stepJobs(state, jd);
+      const c = clock(state.time);
+      if (c.hour === 15 && c.minute === 0) {
+        state.stew = putFish(state.stew, bream, state.time);
+        for (const job of doing) if (jobsHere(state).find((j) => j.id === job)?.open) doJob(state, job, jd);
+        soonest = Math.min(soonest, lifeOf(/** @type {PotItem} */ (state.stew.pot.find((i) => i.fish && i.added === state.time))).full - state.time);
+      }
+      if (c.hour === 20 && c.minute === 0) {
+        const bowl = potPicture(state.stew.pot, state.time);
+        kinds += bowl.flecks.length;
+        minutes += bowlMinutes(state.stew.pot, state.time);
+        if (state.stew.pot.some((i) => i.id === 'pork' && stageOf(i, state.time) === 'potent')) pork++;
+        glad += Object.values(state.inn.memories).filter((m) => m.mood === 'glad' && m.last > state.time).length;
+      }
+    }
+    const liked = Object.values(state.inn.memories).filter((m) => m.standing === 'liked').length;
+    return { kinds: kinds / 90, minutes: minutes / 90, pork: pork / 90, glad: glad / 90, soonest, liked };
+  };
+  const plain = season([]);
+  const helped = season(['fillet', 'dishes', 'larder']);
+  const prep = content.rules.pantry.fish.balls.prep * rules.timeScale;
+  assert.equal(plain.soonest - helped.soonest, Math.round((prep * jobs.fillet.prep) / 100), 'filleted, the fish reaches the pot sooner');
+  assert.ok(helped.kinds > plain.kinds, `more kinds potent of an evening: ${plain.kinds.toFixed(1)} to ${helped.kinds.toFixed(1)}`);
+  assert.ok(helped.minutes > plain.minutes * 1.2, `longer bowls with the pork: ${plain.minutes.toFixed(0)} to ${helped.minutes.toFixed(0)} minutes`);
+  assert.ok(helped.pork > 0.3 && plain.pork === 0, `the pork potent at supper on ${(100 * helped.pork).toFixed(0)}% of evenings`);
+  assert.ok(plain.glad > 0, 'guests turn glad at a good pot with the player\'s fish');
+  assert.ok(plain.liked > 0, `a season of the player's fish: ${plain.liked} guests Liked`);
 });

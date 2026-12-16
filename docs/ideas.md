@@ -1030,8 +1030,9 @@ Cassalan, Ferrstad. Nothing the engine needs yet; the visitors would be events, 
 The owner's design talk of 2026-12-13 (voice and decision cards). It takes up "Other guests at the stew" (below) and
 "The stew as a pantry" in "Simulating who comes to town" (above). What is in the stew, and how it looks, is the end
 result of the world sim (season, weather, harvests, who visits the inn, caravans, the farm rings, events) plus what
-the player does. The shared pot is built (8.32, D255: guests who eat and bring, give to take, the bowl, Hearty); the
-inn jobs, the pot's picture, the guests' mood and harvests and caravans shifting the lists are not. Marked *(Claude's
+the player does. The shared pot is built (8.32, D255: guests who eat and bring, give to take, the bowl, Hearty), and so
+are the inn jobs, the pot's picture and the guests' mood (8.37, D258); harvests and caravans shifting the lists are
+not. Marked *(Claude's
 guess)* where the owner hasn't said yes.
 
 **The rule: you have to give something to take something.** Every guest who eats puts something in. The innkeeper is
@@ -1140,7 +1141,8 @@ summer, fodder turnips in autumn and dried peas in winter. Ring 4's barley is pe
 - **The innkeeper's wife adds something now and then,** never seen, from her larder (a ham bone, a spoon of lard,
   marjoram): a pinch of the unexpected on slow days.
 
-**Open:** each ingredient's own effect (CR-16); how much the inn jobs change.
+**Open:** each ingredient's own effect (CR-16); how much the inn jobs change (built with Claude's numbers, 8.37, D258;
+their questions on REVIEW.md).
 
 ## Other guests at the stew (2026-11-18)
 

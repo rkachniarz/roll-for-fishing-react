@@ -1592,3 +1592,41 @@ and D219 (the last with all of the phase stood in on the engine before it); what
   verify check fails if seed 1 seats nobody at the table instead of passing untested, `REGULARS` says the Drunk's
   number is ruled by `STAYS_AWAY`, and two seating cases are tested: a waiter beats a newcomer at the same moment, and
   a regular leaving seats the first waiting.
+
+## The stew's second part (2026-12-16)
+
+- **8.37** A good pot's mood, the inn jobs, the pot's picture (D258). **A good pot, a good mood:** a guest who eats a
+  Hearty bowl turns content, glad if the player's fish was potent in it, remembered as their mood, so their chatter
+  warms (a line about the stew per group for glad and content); every three Hearty bowls with the player's fish move
+  their standing with the player one step, as far as Liked (`eatenBy`, a count `fed` in their memory). **The inn
+  jobs** (`src/engine/inn-jobs.js`): "Help out" on the inn's page opens a jobs window (a vendor of a new kind, `jobs`),
+  each job half an hour, one step as a cast's (`helpOut`): filleting (the player's fish in prep skip half of it and
+  feed a bowl more) and the dishes (2 to 4 days later, at sunrise, the swineherd's pork, 4 bowls) for everyone; the
+  dwarf's wood (the fire hot four hours, 40% of the building up sooner), the orc's foraging (one or two wild things by
+  season) and the human's larder (one or two leftovers) one day in two each, rolled at sunrise. A new stream, `jobs`,
+  save version 45; four new ingredients (pork, hare, bilberries, rosehips). **The pot's picture** over the stew
+  window's list (`src/ui/pot-picture.js`, `potPicture`), and the art sheet's "The stew's pot". A verify check helps
+  out (filleting, the dishes) and reads the picture; another opens the testbed. **Tuned while building:** the pork
+  first came at the hour the dishes were washed, a few days on, so it was potent only after midnight (never at
+  20:00): it now comes at that day's sunrise. At 8 bowls a daily wash made bowls of 415 minutes from 220; at 4, 319.
+  The larder's 2 or 3 leftovers took Hearty with the player's fish from 31% of evenings to 49%; at 1 or 2, 42%.
+  **Measured** (three seeds, 180 days each from a new game's start, a 45 cm bream (4 portions) put in at 15:00 every
+  day and the jobs done then, read at 20:00; a throwaway script, the season's checks in `test/inn-jobs.test.js`):
+
+  | Done daily at 15:00 | Kinds potent | Bowl | Hearty | Fish potent after | Guests glad / content a day | Guests Liked (three runs) |
+  |---|---|---|---|---|---|---|
+  | nothing (the fish only) | 3.7 | 220 min | 31% | 270 min | 0.58 / 0.51 | 34 |
+  | filleting | 3.6 | 221 min | 28% | 180 min | 0.71 / 0.41 | 40 |
+  | the dishes | 4.1 | 319 min | 31% | 270 min | 0.48 / 0.65 | 31 |
+  | wood (a dwarf, on its days) | 4.0 | 296 min | 32% | 254 min | 0.62 / 0.71 | 33 |
+  | foraging (an orc, on its days) | 3.8 | 220 min | 37% | 270 min | 0.57 / 0.51 | 35 |
+  | the larder (a human, on its days) | 4.2 | 227 min | 42% | 270 min | 0.82 / 0.65 | 47 |
+  | filleting, the dishes, the larder | 4.6 | 319 min | 36% | 180 min | 0.99 / 0.69 | 83 |
+  | filleting, the dishes, wood | 4.3 | 365 min | 28% | 163 min | 0.83 / 0.68 | 60 |
+  | filleting, the dishes, foraging | 4.2 | 322 min | 31% | 180 min | 0.80 / 0.62 | 54 |
+
+  Without the player's fish: 2.7 kinds, bowls of 111 minutes, Hearty on 4%, 0.62 guests content a day; with the dishes
+  alone (no fish) the pork made it 3.3 kinds, 200 minutes and Hearty on 16%. The pork was potent at supper on about
+  half the evenings (44 to 51%). With the fish alone the first guests reached Liked from day 12. Filleting makes Hearty
+  at 20:00 a little rarer: the fish is in by 18:00, so more of the supper's guests eat it (more glad, more Liked) and
+  it runs out sooner.
