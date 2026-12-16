@@ -521,7 +521,6 @@ Try it in the game (`?dev` and the bench's event list: `roach-race`, retired in 
   same sentence. Reads right?
 > No log line
 
-
 - **Jump In's target** (16.12, D225; placeholder, CR-22): each piece a trapezoid 15 pixels long and 5 deep, from
   black outside to red inside, 3 pixels clear of the fish; they fly in over 0.48 s, each setting off up to 0.16 s
   after the others, and overshoot by about a seventh of the way before snapping back (`TARGET_*` in
@@ -529,7 +528,6 @@ Try it in the game (`?dev` and the bench's event list: `roach-race`, retired in 
 - **A click counts only once every piece has arrived** (16.12): a click while they still fly does nothing. Or should
   an early click land it too?
 - **Up to 5 of the pool's fish swim by** in Jump In's view (`JUMP_SWIMMERS`), the dive showing 3. Fine?
-
 
 - **Look Underwater's text** (placeholder, CR-12): "…The better you know a fish, the better you fight it: +1 Fishing
   Skill against one you have seen as a shadow, +2 in its colours, +3 once you know what it is." Reads right?
