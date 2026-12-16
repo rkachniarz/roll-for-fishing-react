@@ -2140,10 +2140,47 @@ button.perk[aria-pressed='true'] {
   display: none;
 }
 
-/* The inn jobs (8.37, D258): the innkeeper's ask over a people's job. */
+/* The inn jobs (8.37, D258) as WoW's gossip window: the innkeeper's ask for a people's job, then the jobs in gold,
+   each a line to click with what it does under it, greyed when not open. */
 .job-ask {
   margin: 2px 0;
   font-style: italic;
+}
+
+.gossip-options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.gossip-options button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: calc(15px * var(--type));
+  text-align: left;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.gossip-options button:hover:not(:disabled) span {
+  text-decoration: underline;
+}
+
+.gossip-options button small {
+  color: var(--muted);
+  font-size: calc(13px * var(--type));
+}
+
+.gossip-options button:disabled {
+  color: var(--muted);
+  cursor: default;
 }
 
 /* The pot's picture over the list of what is in it (8.37, D258): whole pixels, sized by POT_SCALE. */

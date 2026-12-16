@@ -224,7 +224,7 @@ gets a white ring, a slot it may go to an `--accent` ring.
 | The game menu | A box in the middle of the scene, not a pane | D94 |
 | The action bar | Cooldowns over a darkened button, a glow when lit (Overpower after a dodge), greyed when unusable | D96, D120 |
 | The talent point | The character button glows with a dot while a perk waits | D96 |
-| The gossip and quest windows | Events: a title beside a round portrait, text, choices in gold | D84, D123, D142 |
+| The gossip and quest windows | Events: a title beside a round portrait, text, choices in gold; the inn's jobs (`jobsPane`, `src/ui/panels.js`): the innkeeper's words, then each job a line in gold to click, what it does under it, greyed when not open | D84, D123, D142, D258 |
 | Right-click menus | A fish's options in the bucket (`src/ui/menu.js`) | R21.1 |
 | Character creation | One row per face part, arrows either side | D188, D189 |
 | The Who list | Who is in the inn, opened on sitting at its big table (D253): a plain table of name, role (a guest's job, 8.34) and when each came in, under the day and time (`guestsPane`, `src/ui/panels.js`); the same people the room draws (`whoIsIn`) | D248, D253, D244, D256 |

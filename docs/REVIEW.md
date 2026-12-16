@@ -33,10 +33,6 @@ Every number is a knob in `content/rules/stew.json` (`goodPot`, `jobs`, `picture
 `leftovers`, the new ingredients' times), `docs/knobs.md`; the measurements are in `docs/history.md`. To try in the
 game: at the inn, tap the innkeeper, "Help out".
 
-- **What you find or forage isn't a give:** only a fish lets you eat. Should a hare count?
-- **The jobs window** is a pane like the stew's, opened by "Help out" on the inn's page; the dwarf's, the orc's and the
-  human's job shows the innkeeper's ask over it, in italics. WoW would have a gossip window's list of options: closer
-  to that?
 - **The pot's picture:** 48 pixels, shown at 3 to a pixel; balls under the flecks, as in your photo; the broth all
   covered at 220 g of solids a bowl (a Hearty pot shows about a third broth). See the art sheet's "The stew's pot".
 - **The words** of the jobs window, the log's lines, the guests' stew lines and the innkeeper's ask for the human

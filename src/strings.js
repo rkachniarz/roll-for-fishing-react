@@ -485,7 +485,6 @@ const UI_STRINGS = {
   'stew.bowl': 'A bowl now: {hours}, {effects}',
   'stew.eat': 'Eat a bowl',
   'jobs.intro': 'The innkeeper can always use a hand. Each job takes half an hour.',
-  'jobs.do': 'Help (half an hour)',
   'jobs.why.nothing': 'No fish of yours is waiting to be prepared: put one in the stew first.',
   'jobs.why.done': 'Done for today. Come back tomorrow.',
   'jobs.fillet.name': 'Fillet your fish',
@@ -705,7 +704,6 @@ export const PLACEHOLDER_UI = new Set([
   'log.ate-stew',
   // The inn jobs (8.37, D258): plain words until the owner's (CR-25).
   'jobs.intro',
-  'jobs.do',
   'jobs.why.nothing',
   'jobs.why.done',
   'jobs.fillet.name',

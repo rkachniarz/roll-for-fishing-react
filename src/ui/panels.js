@@ -463,26 +463,28 @@ function potCanvas(state) {
 }
 
 /**
- * Helping out at the inn (8.37, D258): the jobs the inn offers now, each with what it does and a button to do it
- * (half an hour); one not open says why (no fish to fillet, done today). A people's job comes with the innkeeper's
- * ask. Played as a plain choice for now; each job's effect is the engine's (inn-jobs.js), apart from this.
+ * Helping out at the inn (8.37, D258), as WoW's gossip window (the owner, 2026-12-16; D29): the innkeeper's words on
+ * top, a people's job's ask among them, then each job a line in gold to click, what it does under it; one not open
+ * greyed, saying why (no fish to fillet, done today). Each takes half an hour. Played as a plain choice for now; each
+ * job's effect is the engine's (inn-jobs.js), apart from this.
  * @param {GameState} state
  * @param {{ help?: (job: import('../engine/inn-jobs.js').Job) => void }} on
  */
 function jobsPane(state, on) {
+  const jobs = jobsHere(state);
+  const asks = jobs.filter((job) => PEOPLES_JOBS.includes(job.id)).map((job) => el('p', { className: 'job-ask', textContent: t(`jobs.${job.id}.ask`) }));
   return [
-    el('p', { className: 'muted', textContent: t('jobs.intro') }),
-    ...jobsHere(state).map((job) => {
-      const button = el('button', { type: 'button', className: 'trade-button', textContent: t('jobs.do'), disabled: !job.open });
+    el('p', { textContent: t('jobs.intro') }),
+    ...asks,
+    el('div', { className: 'gossip-options' }, jobs.map((job) => {
+      const button = el('button', { type: 'button', disabled: !job.open }, [
+        el('span', { textContent: t(`jobs.${job.id}.name`) }),
+        el('small', { textContent: t(job.open ? `jobs.${job.id}.what` : `jobs.why.${job.why}`) }),
+      ]);
       button.dataset.job = job.id;
       button.addEventListener('click', () => on.help?.(job.id));
-      return el('div', { className: 'offer job' }, [
-        ...(PEOPLES_JOBS.includes(job.id) ? [el('p', { className: 'job-ask', textContent: t(`jobs.${job.id}.ask`) })] : []),
-        el('div', { className: 'offer-head' }, [el('b', { textContent: t(`jobs.${job.id}.name`) })]),
-        el('p', { className: 'muted', textContent: t(job.open ? `jobs.${job.id}.what` : `jobs.why.${job.why}`) }),
-        button,
-      ]);
-    }),
+      return button;
+    })),
   ];
 }
 
