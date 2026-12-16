@@ -1102,8 +1102,21 @@ within a ring, so a ring's list holds (the owner). Items marked * have no cookin
 | The Wildlands | bay leaf, peppercorns, allspice; now and then honey* or a little rice* |
 | Nothing to give | the Onion Grandma's onion |
 
-*Open in the lists:* the City's salted herring (a fish not the player's: keep it?); prunes in ring 1's winter (as in
-*bigos*); whether the innkeeper's wife adds anything of her own.
+**The owner's answers (2026-12-16),** for 8.32:
+- **A few traits nudge what a guest brings;** home and season still decide what. Generous brings two items; greedy
+  or thrifty sometimes brings nothing and takes the Onion Grandma's onion; wasteful sometimes brings something from
+  another list. A handful of traits only, as knobs.
+- **The pot runs on the real cooking times ×6,** in the same order: fish balls in prep 3 hours, potent 1.5 hours
+  later, gone about 6 hours after; cabbage lasts most of a day; sauerkraut and spices a day or two. Put a fish in,
+  fish a few casts, come back and eat.
+- **Guests' protein counts fully** (the City's salted herring, kept; lamb, goat, fowl…): it counts like the player's
+  fish for the bowl's length and for Hearty. The player needs fish for trading and quests too, so a stew made good
+  by other guests is welcome. **But protein guests are rare:** most deliveries are vegetables, grains and spices.
+- **Give to take, the player too:** the player may eat once they have put a fish in since the last sunrise; one fish
+  can feed them more than once. Without one, the innkeeper waves them off politely.
+- **Prunes** go into ring 1's winter list (as in *bigos*).
+- **The innkeeper's wife adds something now and then,** never seen, from her larder (a ham bone, a spoon of lard,
+  marjoram): a pinch of the unexpected on slow days.
 
 **Open:** each ingredient's own effect (CR-16); how much the inn jobs change.
 
