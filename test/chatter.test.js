@@ -13,6 +13,7 @@ import { hotspotsHere as hotspotsHere, tapHotspot } from '../src/engine/hotspots
 import { serialize, deserialize } from '../src/engine/state.js';
 import { createRng } from '../src/rng.js';
 import { diceFor } from '../src/dice.js';
+import { whileIn } from './inn-today.js';
 
 /** @typedef {import('../src/engine/state.js').GameState} GameState */
 
@@ -81,8 +82,12 @@ test('chatter: a line is picked from the stream given, never the one said last w
 });
 
 test('chatter: the speakers in a view: hotspots with chatter over their heads, class fish over their aura', () => {
-  const inn = at(game(), 'town', 'inn');
-  const speakers = speakersHere(inn, hotspotsHere(inn));
+  // While the Onion Grandma is in by the inn's list (8.34).
+  const inn = whileIn(at(game(), 'town', 'inn'), 'onion-grandma');
+  const all = speakersHere(inn, hotspotsHere(inn));
+  // The crowd at the inn speak only when tapped (8.34, D256), each their group's file.
+  assert.ok(all.filter((p) => p.chatter.startsWith('guest-')).every((p) => p.tapOnly && p.mood));
+  const speakers = all.filter((p) => !p.tapOnly);
   assert.deepEqual(speakers.map((p) => p.chatter), ['innkeeper', 'onion-grandma', 'gourmet'], 'the Onion Grandma by the hearth (8.30) and the dwarf at the corner table too (D228)');
   const keeper = /** @type {any} */ (hotspotsHere(inn).find((h) => h.id === 'innkeeper'));
   assert.equal(speakers[0].x, keeper.x + keeper.w / 2);

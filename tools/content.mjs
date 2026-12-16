@@ -98,6 +98,7 @@ const TEXT = {
     ['name'],
     ['hearty', 'name'],
     ['ingredients', '@', 'name'],
+    ['jobs', '@', 'name'],
   ],
 };
 
@@ -364,6 +365,7 @@ export async function buildContent(root = ROOT) {
   } else errors.push('content/rules/new-game.json: missing');
 
   checkPantry(all, errors);
+  checkJobs(all, errors);
 
   // The demo's spots switched off (D228): each one real, and never where a new game starts.
   const demo = all.rules.demo;
@@ -768,6 +770,29 @@ function checkPantry(all, errors) {
 }
 
 /**
+ * A guest's jobs (8.34, D256): every list names jobs there are, every group has a list of its own to fall back on,
+ * and a more particular list is for a group and a home there are (and a ring of the farms).
+ * @param {Record<string, any>} all
+ * @param {string[]} errors
+ */
+function checkJobs(all, errors) {
+  const jobs = all.rules.jobs;
+  if (!jobs) return errors.push('content/rules/jobs.json: missing');
+  const where = 'content/rules/jobs.json';
+  const ids = new Set(jobs.jobs.map((/** @type {{ id: string }} */ j) => j.id));
+  if (ids.size !== jobs.jobs.length) errors.push(`${where}: two jobs share an id`);
+  const groups = ['villagers', 'townsfolk', 'dwarves', 'kingdom', 'city', 'settlers', 'wildlands'];
+  const homes = Object.keys(all.rules.homes?.places ?? {});
+  for (const g of groups) if (!jobs.lists[g]) errors.push(`${where}: no list for "${g}"`);
+  for (const [key, list] of Object.entries(jobs.lists)) {
+    const [group, home, ring, ...rest] = key.split('-');
+    const fits = groups.includes(group) && (home === undefined || homes.includes(home)) && (ring === undefined || (home === 'farms' && ['1', '2', '3', '4'].includes(ring))) && !rest.length;
+    if (!fits) errors.push(`${where}: "${key}" is no group, group-home or group-farms-ring`);
+    for (const [id] of /** @type {[string, number][]} */ (list)) if (!ids.has(id)) errors.push(`${where}: "${key}": no job "${id}"`);
+  }
+}
+
+/**
  * The wind's hexflower (D176): each move goes to the hex map's neighbour or stays put, every move can be made
  * back, only the centre has no direction, every season has its shares, and the 2d6 table is even-handed (each
  * direction as likely as its opposite, or the shares wouldn't come out as written).
@@ -864,6 +889,7 @@ function checkEvents(all, errors, warnings, root) {
     }
     if (need.kind === 'vendor' && !all.vendors?.[need.id]) errors.push(`${where}: no vendor "${need.id}"`);
     if (need.kind === 'perk' && !all.perks[need.id]) errors.push(`${where}: no perk "${need.id}"`);
+    if (need.kind === 'in-inn' && !all.people[need.id]) errors.push(`${where}: no person "${need.id}" in content/people/`);
   };
 
   // Vendors (R18): their offers' needs are event words, read here once.
@@ -964,6 +990,8 @@ function checkEvents(all, errors, warnings, root) {
     for (const h of loc.hotspots ?? []) speaks(`content/locations/${loc.id}.json (${h.id})`, h.chatter, Boolean(h.event || h.go));
     for (const spot of loc.spots ?? []) for (const h of spot.hotspots ?? []) speaks(`content/locations/${loc.id}.json (${spot.id}, ${h.id})`, h.chatter, Boolean(h.event || h.go));
   }
+  // The guests at the inn (8.34, D256): each says their group's file, named in code (CROWD_CHATTER, src/engine/crowd.js).
+  for (const group of ['villagers', 'townsfolk', 'dwarves', 'kingdom', 'city', 'settlers', 'wildlands']) speaks('src/engine/crowd.js (CROWD_CHATTER)', `guest-${group}`, true);
   for (const c of all.rules.champions?.classes ?? []) {
     speaks(`content/rules/champions.json (${c.id})`, c.chatter, false);
     if (all.chatter[c.chatter]?.lines.some((/** @type {any} */ l) => l.call)) errors.push(`content/rules/champions.json (${c.id}): "${c.chatter}" has calls, but a class fish can't be tapped to quiet them`);
@@ -977,6 +1005,7 @@ function checkEvents(all, errors, warnings, root) {
       const at = `${where} (${line.id})`;
       if (ids.has(line.id)) errors.push(`${at}: two lines called "${line.id}"`);
       ids.add(line.id);
+      for (const mood of line.moods ?? []) if (!all.rules.personality?.moods.includes(mood)) errors.push(`${at}: no mood "${mood}" in content/rules/personality.json`);
       line.needs = (line.needs ?? []).map((/** @type {string} */ words) => {
         const need = parseNeed(words);
         if (typeof need === 'string') errors.push(`${at}: ${need}`);

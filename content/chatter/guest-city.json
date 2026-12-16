@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schemas/chatter.schema.json",
+  "id": "guest-city",
+  "placeholder": true,
+  "lines": [
+    { "id": "prices", "text": "The prices out here! Robbery." },
+    { "id": "market", "text": "In the City we'd have this sold by noon." },
+    { "id": "glad", "text": "A good bargain today. A very good one.", "moods": ["glad", "content", "mellow"] },
+    { "id": "bored", "text": "Nothing to do here but fish, is there?", "moods": ["bored", "tired"] },
+    { "id": "angry", "text": "Mud. On my good boots.", "moods": ["angry", "impatient"] },
+    { "id": "worried", "text": "If the cart's not mended by morning...", "moods": ["worried", "sad"] },
+    { "id": "drunk", "text": "Country ale! Wonderful country ale!", "moods": ["drunk"] }
+  ]
+}

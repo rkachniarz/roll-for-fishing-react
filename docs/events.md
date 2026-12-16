@@ -95,6 +95,7 @@ or a player could be stuck (`npm run content` warns about that).
 | `needs: timer bird-away` | the timer (see `timer:`) is running |
 | `needs: timer-done bird-away` | the timer was set and has run out (a timer never set, or cleared, is neither) |
 | `needs: no-timer junk-away` | the timer is not running: never set, cleared, or run out (8.12): a visitor away for a rolled time, below |
+| `needs: in-inn drunk` | the named person (`content/people/`) is in the inn now by its list (8.34, D256): the regulars' figures there stand only while it has them in |
 | `needs: junk` / `needs: no-junk` | at least one useless junk item (grey, what `trade: junk` takes) is in the bags, or none is (13.22): the junk collector's trade shows only with junk to trade |
 
 **Weather amounts:** `3` exactly, `3+` at least, `3-` at most, `2..4` between (both included). Wind, clouds and
@@ -421,7 +422,13 @@ at the water can have its own `"hotspots"` too, drawn over its scene (the sewers
 | `go` | a spot id | Where a tap walks to, a spot of the same location (the inn's door goes to the square, its stairs up to the room, its table to the big table, D253). Not shown while the player doesn't know of that spot, unless it has `otherwise`. |
 | `otherwise` | an event id | With `go`: what a tap starts while the player doesn't know of that spot, an event with `trigger: tap`; the hotspot is then always there (8.22). None uses it since the room became the player's from the start (13.20). |
 | `chatter` | a file in `content/chatter/` | What it says now and then over its head (below, 8.23). |
+| `listed` | `true` | With `person`, at the inn: someone whose own events bring them (the scholar, the dwarf gourmet), on the inn's Who list while the figure stands (8.34, D256). A regular the list rolls stands by `needs: in-inn` instead. |
 | `placeholder` | `true` | Listed in `docs/placeholders.md` (D124). |
+
+**The inn's crowd** (8.34, D256): the guests from outside, and the named people the list rolls who have no figure of
+their own, are hotspots too, made by the code from who is in (`src/engine/crowd.js`), never written here: a
+placeholder figure each at a place of the inn's (`PLACES`), drawn under the named people's figures. A tap shows their
+name and job over their head and a line from their group's chatter (below).
 
 With neither `event` nor `go`, a hotspot is scenery: drawn, never tapped (the inn's hearth, the street's fence: only the
 bird on it does anything, 8.21). They are drawn in order, so
@@ -453,12 +460,17 @@ be said in two places: the Guild's man on the street and in the sewers is `guild
 | `text` | required | The line, kept short: it floats on one line over the speaker. |
 | `needs` | a list | Said only while these are met, in the words above. Left out, always. |
 | `call` | `true` | A call: the speaker calling the player over (8.25, D201). Below. |
+| `moods` | a list | For a guest at the inn (8.34): said only by one in one of these moods (`content/rules/personality.json`). Left out, any mood. |
 | `placeholder` | `true` | A placeholder line (D124), listed in `docs/placeholders.md`; on the whole file, every line. |
 
 Each speaker speaks once a minute, the first time a moment after the player arrives, the speakers in a view spread
 over the minute; a line stays six seconds. Which line is a draw among those whose needs are met, never the one said
 last while there is another; with none met, the speaker says nothing that minute. `npm run content` warns about a
 file nobody says.
+
+**The inn's guests** (8.34, D256) say their group's file, `content/chatter/guest-<group>.json` (`guest-villagers`,
+`guest-city`…), named by the code rather than a hotspot: a line for their mood, and only when tapped, under their name
+and job. Each file needs a line for every mood (a test checks): lines without `moods` do for any.
 
 **Calls** (8.25, D201). A line marked `"call": true` is a notification: the bird's CUSTOMER, the Guild's man's "A
 moment of your time.". While a speaker has a call whose needs are met, a call is the line it says (same look, same

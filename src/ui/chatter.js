@@ -25,7 +25,8 @@ export function createChatterLayer(wrap, scene) {
    */
   function draw(clocks) {
     for (const [key, el] of shown) {
-      if (!clocks.get(key)?.line) {
+      const c = clocks.get(key);
+      if (!c?.line && !c?.tag) {
         el.remove();
         shown.delete(key);
       }
@@ -33,7 +34,7 @@ export function createChatterLayer(wrap, scene) {
     const scale = scene.pixelScale();
     const box = wrap.getBoundingClientRect();
     for (const [key, c] of clocks) {
-      if (!c.line) continue;
+      if (!c.line && !c.tag) continue;
       let el = shown.get(key);
       if (!el) {
         el = document.createElement('span');
@@ -42,8 +43,14 @@ export function createChatterLayer(wrap, scene) {
         wrap.append(el);
         shown.set(key, el);
       }
-      const text = t(c.line);
-      if (el.textContent !== text) el.textContent = text;
+      // A guest tapped at the inn (8.34): their name and job over the line, as WoW's nameplate.
+      const text = c.line ? t(c.line) : '';
+      const who = c.tag ?? '';
+      if (el.dataset.text !== text || el.dataset.who !== who) {
+        el.dataset.text = text;
+        el.dataset.who = who;
+        el.replaceChildren(...(who ? [Object.assign(document.createElement('span'), { className: 'chatter-who', textContent: who })] : []), text);
+      }
       // Six scene pixels tall, never too small to read on a phone; whole pixels (R7.3).
       el.style.fontSize = `${Math.max(10, Math.round(6 * scale))}px`;
       const at = scene.toClient({ x: c.x, y: c.y });

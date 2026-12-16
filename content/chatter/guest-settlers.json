@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schemas/chatter.schema.json",
+  "id": "guest-settlers",
+  "placeholder": true,
+  "lines": [
+    { "id": "west", "text": "West tomorrow, if the axle holds." },
+    { "id": "land", "text": "They say the land out there is free." },
+    { "id": "glad", "text": "A roof for the night. Bless this place.", "moods": ["glad", "content", "mellow"] },
+    { "id": "tired", "text": "The children are asleep at last.", "moods": ["tired"] },
+    { "id": "worried", "text": "Did we pack enough seed?", "moods": ["worried", "sad"] },
+    { "id": "grumble", "text": "Six days and the oxen still won't pull.", "moods": ["angry", "impatient", "bored"] },
+    { "id": "drunk", "text": "To the new fields!", "moods": ["drunk"] }
+  ]
+}

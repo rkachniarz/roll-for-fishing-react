@@ -164,7 +164,7 @@ const INT = /^-?\d+$/;
  *   | { kind: 'fish', species: string | null, rarity?: string, count: number }
  *   | { kind: 'set', set: string, count: number | 'all' } | { kind: 'timer' | 'timer-done' | 'no-timer', name: string }
  *   | { kind: 'vendor', id: string, status: string } | { kind: 'perk', id: string } | { kind: 'weekday', day: number }
- *   | { kind: 'days', min: number | null, max: number | null } | { kind: 'junk' | 'no-junk' }} Need
+ *   | { kind: 'days', min: number | null, max: number | null } | { kind: 'junk' | 'no-junk' } | { kind: 'in-inn', id: string }} Need
  * @typedef {{ name: string, to: number | string }} Tally  A hand-in counted up to a number or another counter (8.22).
  * @typedef {{ kind: 'luck' | 'xp', add: number } | { kind: 'item', id: string, add: number, tally?: Tally }
  *   | { kind: 'flag', name: string, set: boolean } | { kind: 'count', name: string, add: number }
@@ -209,6 +209,7 @@ function parseNeed(words) {
     case 'location':
     case 'spot':
     case 'perk':
+    case 'in-inn':
       if (args.length !== 1) return `"${word}" takes one id`;
       return { kind: word, id: args[0] };
     case 'vendor':

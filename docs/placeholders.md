@@ -29,7 +29,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | veil-elixir | all of it |
 | warm-and-calm | text |
 
-## chatter (22)
+## chatter (29)
 
 | id | what is a placeholder |
 |---|---|
@@ -43,6 +43,13 @@ their `CR-n` task in `DEV_PLAN.md`.
 | champion-witch | all of it |
 | drunk | all of it |
 | gourmet | all of it |
+| guest-city | all of it |
+| guest-dwarves | all of it |
+| guest-kingdom | all of it |
+| guest-settlers | all of it |
+| guest-townsfolk | all of it |
+| guest-villagers | all of it |
+| guest-wildlands | all of it |
 | guild-man / not-nineteen | the line |
 | guild-man / ladder | the line |
 | guild-man / remembers | the line |
@@ -385,7 +392,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | polish | description |
 | sushi-enjoyer | description |
 
-## rules (14)
+## rules (15)
 
 | id | what is a placeholder |
 |---|---|
@@ -393,6 +400,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | depth | all of it |
 | fight-styles | all of it |
 | homes | all of it |
+| jobs | all of it |
 | moon | all of it |
 | omens | greenSun.effects |
 | pantry | all of it |

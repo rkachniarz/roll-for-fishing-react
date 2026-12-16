@@ -39,10 +39,15 @@ import { t } from './strings.js';
 import { createRng, deriveSeed, mulberry32 } from './rng.js';
 import { createDice } from './scene/dice.js';
 import { DEEP_BANDS, paintDeep } from './scene/deep.js';
-import { paintFace } from './scene/faces.js';
+import { faceColours, paintFace } from './scene/faces.js';
+import { INN, INN_TABLE, drawBlockout } from './scene/blockout.js';
+import { drawHotspots } from './scene/views.js';
+import { hotspotsHere } from './engine/hotspots.js';
+import { PLACES, jobOf, seatDay, whoIsIn } from './engine/crowd.js';
+import { diceFrom, newGame } from './engine/state.js';
 import { CLOTHES, EYES, HAIR, PEOPLES, SKIN } from './engine/looks.js';
 import { personName, rollPerson, townsperson } from './engine/people.js';
-import { dayParts, firstFolk, forget, memoryKey, remember, rollInnDay, standingWithPlayer, tendPeople, visitor } from './engine/inn.js';
+import { dayParts, firstFolk, forget, memoryKey, remember, rollInnDay, standingWithPlayer, stepInn, tendPeople, visitor } from './engine/inn.js';
 import { diceFor } from './dice.js';
 import { whenWords } from './ui/event-words.js';
 import { FISH_BOMBS, bombStart, bombStep, bombTap } from './engine/fish-bombs.js';
@@ -1620,7 +1625,7 @@ section(
     'about are tended (D254: the locals stay for years, a newcomer replacing one who moves away; a few travellers arrive, more on the tax rounds, a face met before now and then, and lodge a few nights; twice a year the dwarves’ caravan, two nights out and one back) ' +
     'and every traveller lodging is in from the afternoon through the night, each local by their kind’s chance, in a mood rolled for the visit, the Onion Grandma every day and a few other regulars by chance; a d12 for the ' +
     'part of the day each walks in, a d4 parts for how long they stay, out by dawn at the latest. Each guest is rolled ' +
-    'whole by the NPC generator (D240: group, home, traits, mood, goals), and what changes is remembered from the first day on (D243): visits, when first seen, standing with the player. In the game it is rolled at each sunrise from a stream of its own and listed from the inn’s slate (D248); the dice here are the ' +
+    'whole by the NPC generator (D240: group, home, traits, mood, goals), and what changes is remembered from the first day on (D243): visits, when first seen, standing with the player. In the game it is rolled at each sunrise from a stream of its own and listed at the inn’s big table (D248, D253); the dice here are the ' +
     'sheet’s own, seeded by the day.',
   (body) => {
     let day = 0;
@@ -1704,6 +1709,140 @@ section(
     draw();
   },
 );
+
+// ---------- The inn's crowd (8.34, D256) ----------
+
+section(
+  'The inn’s crowd',
+  'Who is in the inn at an hour of a day, as the game has it (src/engine/crowd.js, D256): a new game on this seed, its people tended and its days rolled sunrise by sunrise from its own inn stream (D248, D254), and the room drawn as the game draws it: the main room and the big table from the player’s seat (D253), on their block-outs. The named people stand at their own places while the list has them in (the Drunk late in the day, the Onion Grandma by the hearth); the crowd take places as they walk in and keep them till they go, mostly at the big table, the rest by what they came for, about six figures at most; anyone past that is in the list only. A guest’s clothes are their group’s tint, their skin and hair their own. Placeholders until CR-5 and 8.14. Move the day and the hour to watch them come and go; “Places” outlines every place.',
+  (body) => {
+    const start = newGame({ seed, character: { name: 'Art', gender: 'f', classId: 'fish-fighter', stats: { fishingSkill: 3, fishFind: 5, lootFind: 7 }, luck: 0, xp: 0, look: /** @type {any} */ ({ people: 'human' }) } });
+    const first = dayParts(start.time)[0].from;
+    /** The game's state at the sunrise of each day, the inn tended and rolled day by day. @type {import('./engine/state.js').GameState[]} */
+    const days = [{ ...start, location: 'town', spot: 'inn', flags: { ...start.flags, 'met-innkeeper': true } }];
+    const dayState = (/** @type {number} */ d) => {
+      while (days.length <= d) {
+        const next = structuredClone(days[days.length - 1]);
+        next.time = first + days.length * 24 * 60 + 90;
+        const { dice, commit } = diceFrom(next);
+        stepInn(next, dice.inn);
+        next.streams = commit();
+        days.push(next);
+      }
+      return days[d];
+    };
+    const sliders = el('p');
+    const slider = (/** @type {string} */ name, /** @type {number} */ max, /** @type {number} */ step, /** @type {number} */ value) => {
+      const input = /** @type {HTMLInputElement} */ (el('input', { type: 'range', min: '0', max: String(max), step: String(step), value: String(value) }));
+      input.addEventListener('input', draw);
+      sliders.append(el('label', {}, [`${name} `, input]), ' ');
+      return input;
+    };
+    const day = slider('Day', 111, 1, 0);
+    const hour = slider('Hours after sunrise', 23.5, 0.5, 12);
+    const outline = /** @type {HTMLInputElement} */ (el('input', { type: 'checkbox' }));
+    outline.addEventListener('change', draw);
+    sliders.append(el('label', {}, [outline, ' Places']));
+    const label = el('p', { class: 'size' });
+    const views = /** @type {const} */ (['inn', 'inn-table']).map((spot) => {
+      const canvas = /** @type {HTMLCanvasElement} */ (el('canvas', { width: String(SIZE), height: String(SIZE) }));
+      canvas.style.width = canvas.style.height = `${SIZE * 2}px`;
+      return { spot, canvas };
+    });
+    const list = el('div');
+    body.append(sliders, label, el('div', { class: 'row' }, views.map((v) => el('figure', {}, [v.canvas, el('figcaption', {}, [v.spot === 'inn' ? 'The main room' : 'The big table'])]))), list);
+    function draw() {
+      const base = dayState(Number(day.value));
+      const s = { ...base, time: dayParts(base.time)[0].from + Math.round(Number(hour.value) * 60) };
+      const night = ['evening', 'night'].includes(clock(s.time).partOfDay);
+      const w = whenWords(s.time);
+      label.textContent = `${w.day}, ${w.time} (${clock(s.time).partOfDay})`;
+      for (const v of views) {
+        const here = { ...s, spot: v.spot };
+        const ctx = /** @type {CanvasRenderingContext2D} */ (v.canvas.getContext('2d'));
+        const g = canvasGraphics(ctx);
+        const b = v.spot === 'inn' ? INN : INN_TABLE;
+        g.rect(0, 0, SIZE, SIZE).fill(b.room.left);
+        drawBlockout(/** @type {any} */ (g), b, 0);
+        if (night) g.rect(0, 0, SIZE, SIZE).fill({ color: '#0a0610', alpha: 0.35 });
+        drawHotspots(/** @type {any} */ (g), hotspotsHere(here).map(artHotspot), 0, night);
+        if (outline.checked) {
+          ctx.strokeStyle = '#ff00ff';
+          for (const p of PLACES) {
+            const box = p[v.spot === 'inn' ? 'inn' : 'table'];
+            if (box) ctx.strokeRect(box[0] + 0.5, box[1] + 0.5, box[2] - 1, box[3] - 1);
+          }
+        }
+      }
+      const seating = seatDay(s);
+      list.replaceChildren(
+        el('h3', {}, ['Who is in now, as the Who list shows them']),
+        el('ul', {}, whoIsIn(s).map((v) => {
+          const p = visitor(seed, v, s.inn?.memories);
+          const place = v.id && !seating.has(memoryKey(v)) ? 'their own place' : seating.get(memoryKey(v)) ?? 'the list only';
+          return el('li', {}, [`${t('person.fullName', { name: t(p.name), surname: p.surname ? t(p.surname) : '' }).trim()} <${jobOf(p)}>, ${p.group}, ${p.mood}, here to ${p.goals.visit}: ${place}`]);
+        })),
+      );
+    }
+    draw();
+  },
+);
+
+/**
+ * A hotspot in the colours the game gives it (viewHotspot, src/ui/places.js): a figure's townsperson's, or a guest's
+ * own skin and hair with their group's tint (8.34).
+ * @param {import('./engine/hotspots.js').Hotspot} h
+ */
+function artHotspot(h) {
+  const look = h.person && content.people[h.person] ? faceColours(townsperson(h.person)) : h.look ? faceColours(/** @type {any} */ (h.look)) : null;
+  return { ...h, shape: h.shape ?? 'rect', ...(look ? { skin: look.skin, hair: look.hair, clothes: h.look ? h.colour : look.clothes } : {}) };
+}
+
+/**
+ * Pixi's Graphics calls the block-outs and hotspots make, drawn on a 2D canvas instead, for a still on the sheet.
+ * @param {CanvasRenderingContext2D} ctx
+ */
+function canvasGraphics(ctx) {
+  /** @type {Path2D} */
+  let path = new Path2D();
+  const g = {
+    /** @param {number[]} p */
+    poly(p) {
+      path = new Path2D();
+      path.moveTo(p[0], p[1]);
+      for (let i = 2; i < p.length; i += 2) path.lineTo(p[i], p[i + 1]);
+      path.closePath();
+      return g;
+    },
+    /** @param {number} x @param {number} y @param {number} w @param {number} h */
+    rect(x, y, w, h) {
+      path = new Path2D();
+      path.rect(x, y, w, h);
+      return g;
+    },
+    /** @param {number} x @param {number} y @param {number} r */
+    circle(x, y, r) {
+      path = new Path2D();
+      path.arc(x, y, r, 0, Math.PI * 2);
+      return g;
+    },
+    /** @param {number} x @param {number} y @param {number} rx @param {number} ry */
+    ellipse(x, y, rx, ry) {
+      path = new Path2D();
+      path.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+      return g;
+    },
+    /** @param {string | { color: string, alpha?: number }} c */
+    fill(c) {
+      ctx.globalAlpha = typeof c === 'string' ? 1 : c.alpha ?? 1;
+      ctx.fillStyle = typeof c === 'string' ? c : c.color;
+      ctx.fill(path);
+      ctx.globalAlpha = 1;
+      return g;
+    },
+  };
+  return g;
+}
 
 /**
  * One face at twice its size, its name under it, and its people and name list in grey.

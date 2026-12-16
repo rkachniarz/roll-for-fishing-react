@@ -16,6 +16,7 @@ import { diceFor } from '../src/dice.js';
 import { t } from '../src/strings.js';
 import { eventWords, sayEventText } from '../src/ui/event-words.js';
 import { parseEvent } from '../tools/event-text.mjs';
+import { innToday, whileIn } from './inn-today.js';
 
 /** @typedef {import('../src/engine/state.js').GameState} GameState */
 
@@ -34,8 +35,8 @@ const at = (s, part, day = 1) => {
   throw new Error(part);
 };
 
-/** @param {GameState} s @param {string} location @param {string} spot @returns {GameState} */
-const there = (s, location, spot) => ({ ...s, location, spot });
+/** At a place, the inn's day caught up to the time (8.34: the regulars' figures follow its list). @param {GameState} s @param {string} location @param {string} spot @returns {GameState} */
+const there = (s, location, spot) => innToday({ ...s, location, spot });
 
 /** The choices showing, by their words. @param {GameState} s */
 const choices = (s) => (openSlide(s)?.choices ?? []).map((c) => c.text.map((k) => t(k, eventWords(s))).join(''));
@@ -106,8 +107,8 @@ test('gain: fish puts one in the bucket with no catch roll; lose: all fish empti
 });
 
 test("the Onion Grandma: met, then after a rolled wait she tells of the madman in the swamp, and that closes the others (8.30)", () => {
-  let s = there(game(), 'town', 'inn');
-  assert.ok(hotspotsHere(s).some((h) => h.id === 'onion-grandma'), 'by the hearth every day');
+  let s = whileIn(there(game(), 'town', 'inn'), 'onion-grandma');
+  assert.ok(hotspotsHere(s).some((h) => h.id === 'onion-grandma'), 'by the hearth every day, while the list has her in (8.34)');
   s = tapHotspot(s, 'onion-grandma').state;
   assert.equal(s.event?.id, 'onion-grandma');
   s = pick(s, 'Thank you, Grandma');
@@ -127,7 +128,7 @@ test("the Onion Grandma: met, then after a rolled wait she tells of the madman i
   assert.ok(spotKnown(s, 'lake', 'swamp') && s.flags['swamp-way']);
 
   // The drunk's tale is closed now: he only snores, and the bog never comes.
-  const evening = there({ ...s, time: at(s, 'evening') }, 'town', 'inn');
+  const evening = whileIn(there({ ...s, time: at(s, 'evening') }, 'town', 'inn'), 'drunk');
   const drunk = tapHotspot(evening, 'drunk').state;
   assert.equal(drunk.event?.id, 'the-drunk');
   assert.match(text(drunk), /snoring/);
@@ -141,8 +142,11 @@ test('the drunk: evenings only; his tale shows the swamp, then the bog holds the
   const s = game();
   const noon = there({ ...s, time: at(s, 'noon') }, 'town', 'inn');
   assert.ok(!hotspotsHere(noon).some((h) => h.id === 'drunk'), 'not by day');
-  let e = there({ ...s, time: at(s, 'evening') }, 'town', 'inn');
+  // In late in the day by the list, and his figure with him (8.34); still in at night.
+  let e = whileIn(there({ ...s, time: at(s, 'evening') }, 'town', 'inn'), 'drunk');
+  assert.ok(['sunset', 'evening'].includes(clock(e.time).partOfDay), clock(e.time).partOfDay);
   assert.ok(hotspotsHere(e).some((h) => h.id === 'drunk'));
+  assert.ok(hotspotsHere(there({ ...e, time: at(e, 'night', 2) }, 'town', 'inn')).some((h) => h.id === 'drunk'), 'at night');
   e = tapHotspot(e, 'drunk').state;
   const name = String(eventWords(e).stranger);
   assert.ok(text(e).includes(name));
@@ -166,7 +170,8 @@ test('the drunk: evenings only; his tale shows the swamp, then the bog holds the
   assert.ok(text(drawn).includes(name), 'the carpet holds the same man');
   const ran = choose(choose(drawn, 2).state, 0).state;
   assert.ok(ran.flags['drunk-gone']);
-  assert.ok(!hotspotsHere(there({ ...ran, event: null, time: at(ran, 'evening') }, 'town', 'inn')).some((h) => h.id === 'drunk'), 'gone from the inn');
+  const later = whileIn(there({ ...ran, event: null, time: at(ran, 'evening') }, 'town', 'inn'), 'drunk');
+  assert.ok(!hotspotsHere(later).some((h) => h.id === 'drunk'), 'gone from the inn');
 });
 
 /** A game at the still water by night, Blackscale on the line, with this seed's dice. @param {number} seed */
@@ -227,7 +232,7 @@ test("Blackscale: missed or let go, he takes the bucket and the player wakes und
   s = choose(s, 0).state;
   // The other two are closed.
   assert.ok(!canStart(there({ ...s, flags: { ...s.flags, 'grandma-met': true }, timers: { 'grandma-gossip': { time: 0 } } }, 'town', 'inn'), 'grandma-madman'));
-  const evening = tapHotspot(there({ ...s, event: null, time: at(s, 'evening') }, 'town', 'inn'), 'drunk').state;
+  const evening = tapHotspot(whileIn(there({ ...s, event: null, time: at(s, 'evening') }, 'town', 'inn'), 'drunk'), 'drunk').state;
   assert.deepEqual(choices(evening), ['Leave him be']);
 
   // A missed roll goes the same way.

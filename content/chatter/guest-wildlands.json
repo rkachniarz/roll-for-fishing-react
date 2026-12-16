@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schemas/chatter.schema.json",
+  "id": "guest-wildlands",
+  "placeholder": true,
+  "lines": [
+    { "id": "steppe", "text": "The steppe is wide. This room is small." },
+    { "id": "horses", "text": "Your horses here are fat." },
+    { "id": "glad", "text": "Good food. You share it well.", "moods": ["glad", "content", "mellow"] },
+    { "id": "bored", "text": "Walls. So many walls.", "moods": ["bored", "tired"] },
+    { "id": "angry", "text": "They checked my name on the list twice.", "moods": ["angry", "impatient"] },
+    { "id": "worried", "text": "The moon has been red in my dreams.", "moods": ["worried", "sad"] },
+    { "id": "drunk", "text": "Kyzył Kagan sees all! Even this.", "moods": ["drunk"] }
+  ]
+}

@@ -1624,11 +1624,21 @@ await check("who is in the inn: the big table opens the list of names and roles,
     head: document.querySelector('#paneBody p')?.textContent ?? '',
   }));
   report('who is in the inn: the pane, titled', /^Who is in the inn°?$/.test(list.title), list.title);
-  report('who is in the inn: a row per guest in now, each with a name, a role and when they came', list.rows.length === first && list.rows.every((r) => r.length === 3 && r.every(Boolean)), JSON.stringify(list.rows));
+  // The dwarf gourmet too, whose own event keeps him at his corner table: on the list while he stands (8.34, D256).
+  report('who is in the inn: a row per guest in now, each with a name, a role and when they came', list.rows.length === first + 1 && list.rows.every((r) => r.length === 3 && r.every(Boolean)), JSON.stringify(list.rows));
   report('who is in the inn: the day and time in the panel\'s words (D244)', /^[A-Z][a-z]+ \d+, [A-Z][a-z]+$/.test(list.head), list.head);
   await page.keyboard.press('Escape');
   await page.waitForSelector('#pane', { state: 'hidden', timeout: 2000 }).catch(() => {});
   report('who is in the inn: Escape closes the list', await page.isHidden('#pane'));
+  // A guest at the table tapped (8.34, D256): their name and <job> over their head, and a line under it.
+  const seated = Object.entries(/** @type {Record<string, { x: number, y: number }>} */ (JSON.parse((await page.getAttribute('body', 'data-hotspots')) ?? '{}'))).find(([id]) => id.startsWith('crowd-'));
+  if (seated) {
+    await page.mouse.click(seated[1].x, seated[1].y);
+    await page.waitForSelector('.chatter .chatter-who', { timeout: 2000 }).catch(() => {});
+    const said = await page.evaluate(() => ({ who: document.querySelector('.chatter .chatter-who')?.textContent ?? '', line: document.querySelector('.chatter')?.lastChild?.textContent ?? '' }));
+    report('who is in the inn: a guest tapped at the table says who they are, <job> and all, and a line', /^\S.* <.+>$/.test(said.who) && said.line.length > 0 && !(await page.isVisible('#event[open]')), JSON.stringify(said));
+    await page.locator('#sceneWrap').screenshot({ path: 'dist/verify/inn-table-guest.png' });
+  } else report('who is in the inn: a guest at the table to tap (none sat there this time)', true);
   // Standing up along the bottom edge, back in the main room.
   const up = /** @type {Record<string, { x: number, y: number }>} */ (JSON.parse((await page.getAttribute('body', 'data-hotspots')) ?? '{}'))['stand-up'];
   report('who is in the inn: the bottom edge to stand up', Boolean(up));

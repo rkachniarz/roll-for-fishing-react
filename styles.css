@@ -2109,6 +2109,14 @@ button.perk[aria-pressed='true'] {
   color: #f3ead2;
   text-shadow: 1px 1px 0 #000, -1px 1px 0 #000, 1px -1px 0 #000, -1px -1px 0 #000, 0 1px 0 #000, 0 -1px 0 #000, 1px 0 0 #000, -1px 0 0 #000;
 }
+/* A guest tapped at the inn (8.34, D256): their name and job on a line of its own over what they say, in WoW's gold
+   for names, as its nameplates put a title under a name. Over the scene, so a fixed colour (docs/ui.md). */
+.chatter-who {
+  display: block;
+  margin-bottom: 2px;
+  color: #ffd100;
+  text-align: center;
+}
 
 /* A choice that asks for a name (D250): the field above its button. */
 .event-naming {

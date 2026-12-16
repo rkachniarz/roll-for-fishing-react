@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schemas/chatter.schema.json",
+  "id": "guest-kingdom",
+  "placeholder": true,
+  "lines": [
+    { "id": "orders", "text": "Orders are orders." },
+    { "id": "road", "text": "Quiet road, this. Too quiet." },
+    { "id": "glad", "text": "A bed and a hot meal. Can't ask for more.", "moods": ["glad", "content", "mellow"] },
+    { "id": "tired", "text": "Twelve days in the saddle.", "moods": ["tired"] },
+    { "id": "impatient", "text": "Where's that innkeeper got to?", "moods": ["impatient", "angry", "bored"] },
+    { "id": "worried", "text": "Word from the forts isn't good.", "moods": ["worried", "sad"] },
+    { "id": "drunk", "text": "To the King! Whoever he is this year.", "moods": ["drunk"] }
+  ]
+}

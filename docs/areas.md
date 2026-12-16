@@ -13,7 +13,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 
 **Files:** `content/rules/new-game.json`, `schemas/common.schema.json`, `schemas/game-values.schema.json`, `schemas/new-game.schema.json`, `src/dice.js`, `src/engine/schedule.js`, `src/engine/state.js`, `src/engine/values.js`, `src/rng.js`, `src/save.js`, `src/settings.js`.
 
-**Tests:** `test/abilities.test.js`, `test/audio.test.js`, `test/buffbar.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/clouds.test.js`, `test/content.test.js`, `test/demo.test.js`, `test/dice.test.js`, `test/effects.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/fish-race.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/inn.test.js`, `test/league.test.js`, `test/main-quest.test.js`, `test/minigame-skill.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/old-cat.test.js`, `test/omens.test.js`, `test/people.test.js`, `test/perks.test.js`, `test/rng.test.js`, `test/sky.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
+**Tests:** `test/abilities.test.js`, `test/audio.test.js`, `test/buffbar.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/clouds.test.js`, `test/content.test.js`, `test/crowd.test.js`, `test/demo.test.js`, `test/dice.test.js`, `test/effects.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/fish-race.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/inn.test.js`, `test/league.test.js`, `test/main-quest.test.js`, `test/minigame-skill.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/old-cat.test.js`, `test/omens.test.js`, `test/people.test.js`, `test/perks.test.js`, `test/rng.test.js`, `test/sky.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
 
 **Requirements** (`docs/spec.md`): R1, R2.2, R2.3, R2.4, R3.1, R3.3, R3.4, R3.5, R3.6, R4.2, R5.1, R5.2, R5.3, R6.1, R6.6, R8.5, R8.6, R9.1, R10, R10.8, R11.1, R11.8, R12, R13.1, R14, R15.5, R17.3, R17.5, R17.6, R18.2, R19.1, R19.2, R19.4, R19.5, R20.3.
 
@@ -123,9 +123,9 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - D229 The main questline begins with the innkeeper's watershield, which shows the still water _(refined by D231)_
 - D234 The fish race: fish-race, a held race in a view of its own
 - D241 Anything that happens once a day happens at sunrise
-- D242 Who is in the inn, first as a dice mock _(refined by D248 and D254)_
+- D242 Who is in the inn, first as a dice mock _(refined by D248, D254 and D256)_
 - D243 What changes about a person is remembered _(refined by D248 and D254)_
-- D248 Who is in the inn, in the game: rolled at sunrise, kept in the save, listed from the inn's slate _(refined by D253 and D254)_
+- D248 Who is in the inn, in the game: rolled at sunrise, kept in the save, listed from the inn's slate _(refined by D253, D254 and D256)_
 - D250 A name the player types: `name: <word>`, read as `{<word>}`
 - D254 The people pool: guests come and go like the fish
 - D255 The stew's shared pot
@@ -338,7 +338,7 @@ A spot's pool of fish, its turns with the time, spawning, predators, shoals, cla
 - D159 A picture under the water per painted spot
 - D168 The moon counts for the fish, in all four ways the owner asked for
 - D194 Hotspots: point and click inside a view _(refined by D196)_
-- D199 Chatter
+- D199 Chatter _(refined by D256)_
 - D202 The owner's answers on REVIEW.md, first batch _(refined by D205 and D208)_
 - D203 The owner's answers on REVIEW.md: the fish pass _(refined by D208 and D219)_
 - D208 The owner's notes on REVIEW.md, 2026-12-04
@@ -351,7 +351,7 @@ A spot's pool of fish, its turns with the time, spawning, predators, shoals, cla
 - D230 Every fish seen from above and from behind
 - D233 Blackscale has art of his own, and a legendary fish may glow
 - D239 Every picture under the water is painted 64 pixels wider, on the right
-- D253 The inn's big table is a spot of its own, and the list of who is in lives there
+- D253 The inn's big table is a spot of its own, and the list of who is in lives there _(refined by D256)_
 
 ## Time, weather and the water
 
@@ -359,7 +359,7 @@ The clock and the seasons, the weather hexflower, the wind, the water temperatur
 
 **Files:** `content/weather/`, `content/rules/cold.json`, `content/rules/moon.json`, `content/rules/omens.json`, `content/rules/weather-scales.json`, `content/rules/wind.json`, `schemas/cold.schema.json`, `schemas/moon.schema.json`, `schemas/omens.schema.json`, `schemas/season.schema.json`, `schemas/weather-scales.schema.json`, `schemas/wind.schema.json`, `src/engine/conditions.js`, `src/engine/hexmap.js`, `src/engine/moon.js`, `src/engine/omens.js`, `src/engine/passage.js`, `src/engine/sky.js`, `src/engine/time.js`, `src/engine/weather.js`, `src/engine/wind.js`.
 
-**Tests:** `test/events.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/inn.test.js`, `test/moon.test.js`, `test/old-cat.test.js`, `test/omens.test.js`, `test/sky.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
+**Tests:** `test/crowd.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/inn.test.js`, `test/moon.test.js`, `test/old-cat.test.js`, `test/omens.test.js`, `test/sky.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
 
 **Requirements** (`docs/spec.md`): R11.3, R11.4, R12.3, R16.4, R17.1, R17.2, R17.6, R19.2, R19.3, R19.5.
 
@@ -413,7 +413,7 @@ The clock and the seasons, the weather hexflower, the wind, the water temperatur
 - D202 The owner's answers on REVIEW.md, first batch _(refined by D205 and D208)_
 - D211 The green sun and the blood moon come into the game
 - D241 Anything that happens once a day happens at sunrise
-- D248 Who is in the inn, in the game: rolled at sunrise, kept in the save, listed from the inn's slate _(refined by D253 and D254)_
+- D248 Who is in the inn, in the game: rolled at sunrise, kept in the save, listed from the inn's slate _(refined by D253, D254 and D256)_
 - D249 A timer to the next sunrise: `timer: <name> till sunrise`
 - D255 The stew's shared pot
 
@@ -571,14 +571,16 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 - D235 The stack stays; three tidy-ups instead
 - D240 What a person holds: where they belong, who they are inside, and links
 - D241 Anything that happens once a day happens at sunrise
-- D242 Who is in the inn, first as a dice mock _(refined by D248 and D254)_
+- D242 Who is in the inn, first as a dice mock _(refined by D248, D254 and D256)_
 - D243 What changes about a person is remembered _(refined by D248 and D254)_
 - D244 A day or a time is named as the time and weather panel names it
 - D245 Still water has a winter of its own
 - D246 The reeds follow the year
-- D248 Who is in the inn, in the game: rolled at sunrise, kept in the save, listed from the inn's slate _(refined by D253 and D254)_
+- D248 Who is in the inn, in the game: rolled at sunrise, kept in the save, listed from the inn's slate _(refined by D253, D254 and D256)_
 - D252 The old cat's petting, ported: `play: cat-petting`
+- D253 The inn's big table is a spot of its own, and the list of who is in lives there _(refined by D256)_
 - D254 The people pool: guests come and go like the fish
+- D256 The inn's figures follow the list, and the crowd sits mostly at the big table
 
 ## The character, perks and items
 
@@ -671,7 +673,7 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 - D228 A demo with fewer spots, and a dwarf at the inn who shows the way to the river mouth _(refined by D229, D231, D247)_
 - D229 The main questline begins with the innkeeper's watershield, which shows the still water _(refined by D231)_
 - D241 Anything that happens once a day happens at sunrise
-- D248 Who is in the inn, in the game: rolled at sunrise, kept in the save, listed from the inn's slate _(refined by D253 and D254)_
+- D248 Who is in the inn, in the game: rolled at sunrise, kept in the save, listed from the inn's slate _(refined by D253, D254 and D256)_
 - D252 The old cat's petting, ported: `play: cat-petting`
 - D254 The people pool: guests come and go like the fish
 - D255 The stew's shared pot
@@ -682,7 +684,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 
 **Files:** `content/chatter/`, `content/events/`, `content/locations/`, `content/rules/demo.json`, `docs/quests.md`, `schemas/chatter.schema.json`, `schemas/demo.schema.json`, `schemas/location.schema.json`, `src/engine/chatter.js`, `src/engine/events.js`, `src/engine/hotspots.js`, `src/scene/blockout.js`, `src/ui/event-words.js`, `src/ui/map.js`, `tools/event-text.mjs`, `tools/map.py`, `tools/quests.mjs`.
 
-**Tests:** `test/blockout.test.js`, `test/chatter.test.js`, `test/demo.test.js`, `test/docs.test.js`, `test/events.test.js`, `test/fish-race.test.js`, `test/game.test.js`, `test/inn.test.js`, `test/league.test.js`, `test/main-quest.test.js`, `test/minigames.test.js`, `test/old-cat.test.js`, `test/swamp-ways.test.js`, `test/town.test.js`.
+**Tests:** `test/blockout.test.js`, `test/chatter.test.js`, `test/crowd.test.js`, `test/demo.test.js`, `test/docs.test.js`, `test/events.test.js`, `test/fish-race.test.js`, `test/game.test.js`, `test/inn.test.js`, `test/league.test.js`, `test/main-quest.test.js`, `test/minigames.test.js`, `test/old-cat.test.js`, `test/swamp-ways.test.js`, `test/town.test.js`.
 
 **Requirements** (`docs/spec.md`): R2.8, R3.1, R3.4, R4.2, R4.5, R6.7, R7.3, R8.10, R10, R10.2, R10.7, R10.8, R11.1, R11.2, R11.8, R12, R14, R15.2, R16.4, R17.1, R17.2, R17.3, R17.4, R17.6, R18.2, R18.4, R19.1.
 
@@ -774,7 +776,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 - D196 The owner's answers on 8.19 _(refined by D204 and D228)_
 - D197 The owner's answers on 8.18 and 8.21 _(orders: 3, then 5, then 8 of each,)_
 - D198 The Guild comes calling, and the sewers _(refined by D204)_
-- D199 Chatter
+- D199 Chatter _(refined by D256)_
 - D200 The junk collector _(refined by D204)_
 - D201 Chatter that calls the player
 - D202 The owner's answers on REVIEW.md, first batch _(refined by D205 and D208)_
@@ -796,14 +798,16 @@ Locations and spots, the map, events and their words, the town and its people, t
 - D237 The racing league: a released roach, four spots in order, then the Crimson Dorado up the river
 - D238 Quests are checked both ways, and a hook is marked `kept:`
 - D241 Anything that happens once a day happens at sunrise
+- D242 Who is in the inn, first as a dice mock _(refined by D248, D254 and D256)_
 - D244 A day or a time is named as the time and weather panel names it
 - D247 The dwarf gourmet's supper, and his walk up the dwarves' path
-- D248 Who is in the inn, in the game: rolled at sunrise, kept in the save, listed from the inn's slate _(refined by D253 and D254)_
+- D248 Who is in the inn, in the game: rolled at sunrise, kept in the save, listed from the inn's slate _(refined by D253, D254 and D256)_
 - D249 A timer to the next sunrise: `timer: <name> till sunrise`
 - D250 A name the player types: `name: <word>`, read as `{<word>}`
 - D251 The old cat's trust arc in town, as content
 - D252 The old cat's petting, ported: `play: cat-petting`
-- D253 The inn's big table is a spot of its own, and the list of who is in lives there
+- D253 The inn's big table is a spot of its own, and the list of who is in lives there _(refined by D256)_
+- D256 The inn's figures follow the list, and the crowd sits mostly at the big table
 
 ## Minigames
 
@@ -886,11 +890,11 @@ Small games an event switches to (`play:`, 14.1): what each rolls when it starts
 
 ## People: faces and names
 
-How people look and what they are called: the parts and colours of a face, portraits drawn from them, the peoples' names, the named people and what they hold (group, home, traits, goals: D240), the generator that rolls it for anyone else, who is in the inn (the dice mock, D242), strangers, the player's look.
+How people look and what they are called: the parts and colours of a face, portraits drawn from them, the peoples' names, the named people and what they hold (group, home, traits, goals: D240), the generator that rolls it for anyone else and their jobs, who is in the inn (the dice mock, D242) and where they stand in it (the crowd, D256), strangers, the player's look.
 
-**Files:** `content/names/`, `content/people/`, `content/rules/homes.json`, `content/rules/personality.json`, `content/rules/standings.json`, `schemas/homes.schema.json`, `schemas/name-list.schema.json`, `schemas/person.schema.json`, `schemas/personality.schema.json`, `schemas/standings.schema.json`, `src/engine/inn.js`, `src/engine/looks.js`, `src/engine/people.js`, `src/scene/faces.js`, `tools/face-template.mjs`, `tools/names.mjs`.
+**Files:** `content/names/`, `content/people/`, `content/rules/homes.json`, `content/rules/jobs.json`, `content/rules/personality.json`, `content/rules/standings.json`, `schemas/homes.schema.json`, `schemas/jobs.schema.json`, `schemas/name-list.schema.json`, `schemas/person.schema.json`, `schemas/personality.schema.json`, `schemas/standings.schema.json`, `src/engine/crowd.js`, `src/engine/inn.js`, `src/engine/looks.js`, `src/engine/people.js`, `src/scene/faces.js`, `tools/face-template.mjs`, `tools/names.mjs`.
 
-**Tests:** `test/inn.test.js`, `test/people.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`.
+**Tests:** `test/crowd.test.js`, `test/inn.test.js`, `test/people.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`.
 
 **Requirements** (`docs/spec.md`): R7.3.
 
@@ -903,9 +907,13 @@ How people look and what they are called: the parts and colours of a face, portr
 - `docs/ui.md`: WoW's patterns, copied so far (D29)
 - `docs/events.md`: Requirements: `needs:` (D195, D197, D200)
 - `docs/events.md`: Timers: `timer:` (D198, D200, D208)
+- `docs/events.md`: Hotspots: things to tap in a view (D194)
+- `docs/events.md`: What starts an event (D194, D207)
 
 **Traps** (each file's `Trap:` lines; the file has the detail):
 
+- `src/engine/crowd.js`: Placement is looks only, and stable: the table or not is drawn from the game's seed and the person, never
+- `src/engine/crowd.js`: A place has a box in each view it shows in (`inn`, the main room; `table`, the big table's own spot): the
 - `src/engine/inn.js`: A day here starts at sunrise, not midnight (D241). The hours before dawn belong to the day before, so
 - `src/engine/inn.js`: Draw only from the `inn` stream here, and only when a day is rolled (D4, D53): the save holds its
 - `src/engine/inn.js`: A guest's group comes from the pool (`Face.group`, `Visit.group`), not from their seed (D254): a face that
@@ -930,16 +938,18 @@ How people look and what they are called: the parts and colours of a face, portr
 - D189 The creator, after the owner's first go on a phone
 - D190 Faces are drawn 1.25 times bigger
 - D191 Faces are shaded on the lower left
+- D194 Hotspots: point and click inside a view _(refined by D196)_
 - D200 The junk collector _(refined by D204)_
 - D231 Three ways to the swamp, one per game
 - D240 What a person holds: where they belong, who they are inside, and links
 - D241 Anything that happens once a day happens at sunrise
-- D242 Who is in the inn, first as a dice mock _(refined by D248 and D254)_
+- D242 Who is in the inn, first as a dice mock _(refined by D248, D254 and D256)_
 - D243 What changes about a person is remembered _(refined by D248 and D254)_
-- D248 Who is in the inn, in the game: rolled at sunrise, kept in the save, listed from the inn's slate _(refined by D253 and D254)_
-- D253 The inn's big table is a spot of its own, and the list of who is in lives there
+- D248 Who is in the inn, in the game: rolled at sunrise, kept in the save, listed from the inn's slate _(refined by D253, D254 and D256)_
+- D253 The inn's big table is a spot of its own, and the list of who is in lives there _(refined by D256)_
 - D254 The people pool: guests come and go like the fish
 - D255 The stew's shared pot
+- D256 The inn's figures follow the list, and the crowd sits mostly at the big table
 
 ## The page: layout, UI and text
 
@@ -1101,7 +1111,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D194 Hotspots: point and click inside a view _(refined by D196)_
 - D195 The owner's answers on 8.17's events and goblin gear _(refined by D196, D210)_
 - D196 The owner's answers on 8.19 _(refined by D204 and D228)_
-- D199 Chatter
+- D199 Chatter _(refined by D256)_
 - D202 The owner's answers on REVIEW.md, first batch _(refined by D205 and D208)_
 - D203 The owner's answers on REVIEW.md: the fish pass _(refined by D208 and D219)_
 - D204 The owner's answers on REVIEW.md: the town and its events _(refined by D208)_
@@ -1123,12 +1133,13 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D240 What a person holds: where they belong, who they are inside, and links
 - D241 Anything that happens once a day happens at sunrise
 - D244 A day or a time is named as the time and weather panel names it
-- D248 Who is in the inn, in the game: rolled at sunrise, kept in the save, listed from the inn's slate _(refined by D253 and D254)_
+- D248 Who is in the inn, in the game: rolled at sunrise, kept in the save, listed from the inn's slate _(refined by D253, D254 and D256)_
 - D250 A name the player types: `name: <word>`, read as `{<word>}`
 - D251 The old cat's trust arc in town, as content
 - D252 The old cat's petting, ported: `play: cat-petting`
-- D253 The inn's big table is a spot of its own, and the list of who is in lives there
+- D253 The inn's big table is a spot of its own, and the list of who is in lives there _(refined by D256)_
 - D255 The stew's shared pot
+- D256 The inn's figures follow the list, and the crowd sits mostly at the big table
 
 ## Tools, checks and publishing
 
@@ -1227,7 +1238,7 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D192 An event's choice may roll a die _(refined by D195)_
 - D193 Goblin gear rolls as the line goes out _(refined by D195, D210)_
 - D194 Hotspots: point and click inside a view _(refined by D196)_
-- D199 Chatter
+- D199 Chatter _(refined by D256)_
 - D201 Chatter that calls the player
 - D202 The owner's answers on REVIEW.md, first batch _(refined by D205 and D208)_
 - D203 The owner's answers on REVIEW.md: the fish pass _(refined by D208 and D219)_
@@ -1246,10 +1257,11 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D236 One shape for every minigame, and the page in parts
 - D238 Quests are checked both ways, and a hook is marked `kept:`
 - D240 What a person holds: where they belong, who they are inside, and links
-- D242 Who is in the inn, first as a dice mock _(refined by D248 and D254)_
+- D242 Who is in the inn, first as a dice mock _(refined by D248, D254 and D256)_
 - D244 A day or a time is named as the time and weather panel names it
 - D247 The dwarf gourmet's supper, and his walk up the dwarves' path
-- D248 Who is in the inn, in the game: rolled at sunrise, kept in the save, listed from the inn's slate _(refined by D253 and D254)_
+- D248 Who is in the inn, in the game: rolled at sunrise, kept in the save, listed from the inn's slate _(refined by D253, D254 and D256)_
 - D250 A name the player types: `name: <word>`, read as `{<word>}`
-- D253 The inn's big table is a spot of its own, and the list of who is in lives there
+- D253 The inn's big table is a spot of its own, and the list of who is in lives there _(refined by D256)_
 - D255 The stew's shared pot
+- D256 The inn's figures follow the list, and the crowd sits mostly at the big table

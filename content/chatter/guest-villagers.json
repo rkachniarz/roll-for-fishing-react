@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schemas/chatter.schema.json",
+  "id": "guest-villagers",
+  "placeholder": true,
+  "lines": [
+    { "id": "long-walk", "text": "A long walk in from the farms, this." },
+    { "id": "weather", "text": "Rain'd do the fields good. Or not. Who knows." },
+    { "id": "harvest", "text": "Good year for it, if it holds.", "moods": ["glad", "content", "mellow"] },
+    { "id": "taxes", "text": "Taxes again. Always taxes.", "moods": ["angry", "impatient", "bored"] },
+    { "id": "feet", "text": "My feet. Oh, my feet.", "moods": ["tired"] },
+    { "id": "worry", "text": "Fox got two of the hens last week.", "moods": ["worried", "sad"] },
+    { "id": "ale", "text": "One more, then home. Maybe two.", "moods": ["drunk", "mellow"] }
+  ]
+}

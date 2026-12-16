@@ -19,6 +19,11 @@
 //   chatter what it says now and then, floating over its head: a file in
 //           content/chatter/ (8.23, D199; src/engine/chatter.js); a tap
 //           quiets its calls until it asks for something new (8.25, D201)
+//   listed  a named person at the inn whose events bring them: on the Who
+//           list while the figure stands (8.34, D256)
+//
+// The inn's crowd (8.34, D256, src/engine/crowd.js) are hotspots too, built
+// from who is in rather than written: a tap shows who they are and a line.
 //
 // With neither `event` nor `go` it is scenery: drawn, never tapped (the inn's hearth,
 // and the street's fence, silent since 8.21: only the bird on it does anything).
@@ -35,6 +40,7 @@ import { content } from '../generated/content.js';
 import { meetsAll, tapEvent } from './events.js';
 import { spotInDemo, spotKnown } from './knowledge.js';
 import { quietCalls } from './chatter.js';
+import { crowdHotspots } from './crowd.js';
 
 /** @typedef {import('./state.js').GameState} GameState */
 /** @typedef {import('./game.js').GameEvent} GameEvent */
@@ -55,6 +61,11 @@ import { quietCalls } from './chatter.js';
  * @property {string} [go]
  * @property {string} [otherwise]  With `go`: the event a tap starts while that spot isn't known (8.22).
  * @property {string} [chatter]  What it says now and then over its head, a file in content/chatter/ (8.23; chatter.js).
+ * @property {boolean} [listed]  With `person` at the inn: on the Who list while it stands (8.34, D256; crowd.js).
+ * @property {string} [guest]  One of the inn's crowd (8.34, crowd.js): their `memoryKey`. Built by the code, never
+ *   written in content; a tap shows who they are and a line, and their chatter speaks only then.
+ * @property {string} [mood]  A guest's mood, for their chatter's lines (8.34).
+ * @property {{ skin: string, hairColour: string, clothes: string }} [look]  A guest's colours, from their face (D187).
  * @property {boolean | string[]} [placeholder]
  */
 
@@ -91,7 +102,12 @@ export function hotspotsHere(state) {
   const inside = insideHere(state);
   const spot = loc.spots?.find((/** @type {{ id: string }} */ s) => s.id === state.spot);
   /** @type {Hotspot[]} */
-  const all = (inside ? inside.hotspots : (!loc.town && spot?.hotspots) || loc.hotspots) ?? [];
+  const written = (inside ? inside.hotspots : (!loc.town && spot?.hotspots) || loc.hotspots) ?? [];
+  // The inn's crowd (8.34, D256), under the named people's own figures: just before the first of them, so those are
+  // drawn over the crowd and tapped first; at the end where there are none (the big table).
+  const crowd = inside ? crowdHotspots(state) : [];
+  const at = written.findIndex((h) => h.person);
+  const all = crowd.length ? (at < 0 ? [...written, ...crowd] : [...written.slice(0, at), ...crowd, ...written.slice(at)]) : written;
   return all.filter((h) => (!h.needs?.length || meetsAll(state, h.needs)) && (!h.go || h.otherwise || (spotKnown(state, state.location, h.go) && spotInDemo(state.location, h.go))));
 }
 
@@ -100,7 +116,7 @@ export function hotspotsHere(state) {
  * @param {Hotspot} h
  */
 export function tappable(h) {
-  return Boolean(h.event || h.go);
+  return Boolean(h.event || h.go || h.guest);
 }
 
 /**
@@ -125,12 +141,14 @@ export function hotspotAt(state, p) {
  * A speaker's calls go quiet (8.25), even when nothing else happens.
  * @param {GameState} state
  * @param {string} id
- * @returns {{ state: GameState, events: GameEvent[], go?: string }}  The same state if nothing happens.
+ * One of the inn's crowd (8.34) changes nothing: the page is told whom (`guest`), to show their name and a line.
+ * @returns {{ state: GameState, events: GameEvent[], go?: string, guest?: string }}  The same state if nothing happens.
  */
 export function tapHotspot(state, id) {
   const h = hotspotsHere(state).find((x) => x.id === id);
   if (!h || state.event) return { state, events: [] };
   // Its calls heard (8.25, D201): quiet until it asks for something new, whatever the tap then does.
+  if (h.guest) return { state, events: [], guest: h.guest };
   if (h.chatter) state = quietCalls(state, h.chatter);
   if (h.event) return tapEvent(state, h.event);
   if (h.go && h.otherwise && !spotKnown(state, state.location, h.go)) return tapEvent(state, h.otherwise);

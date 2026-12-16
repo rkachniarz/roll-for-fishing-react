@@ -87,6 +87,8 @@ export function rollPerson(seed, given = {}) {
  * @property {string[]} traits
  * @property {string} mood
  * @property {{ visit: string, life: string }} goals
+ * @property {string} [job]  A generated guest's job (8.34, D256): an id in content/rules/jobs.json, rolled from their
+ *   group and home. A named person has their `role` instead.
  * @property {{ group?: Group, person?: string, role?: string, standing: string, relation?: string, as?: string }[]} [relationships]
  *
  * @typedef {Person & Inside} Npc
@@ -162,6 +164,28 @@ function rollAge(people, dice) {
 /** One in so many own land, by group (D240: land is what the king taxes). Claude's guess. @type {Partial<Record<Group, number>>} */
 const LAND_ONE_IN = { villagers: 2, townsfolk: 4, city: 4, kingdom: 6 };
 
+/**
+ * The jobs a guest of a group and home rolls from (8.34, D256): the most particular list in content/rules/jobs.json,
+ * `<group>-<home>-<ring>`, then `<group>-<home>`, then the group's own; retired jobs left out.
+ * @param {Group} group @param {string} home @param {number} [ring]
+ * @returns {[string, number][]}
+ */
+export function jobList(group, home, ring) {
+  const { lists, jobs } = content.rules.jobs;
+  const list = (ring ? lists[`${group}-${home}-${ring}`] : undefined) ?? lists[`${group}-${home}`] ?? lists[group];
+  const retired = new Set(jobs.filter((/** @type {any} */ j) => j.retired).map((/** @type {any} */ j) => j.id));
+  return list.filter((/** @type {[string, number]} */ [id]) => !retired.has(id));
+}
+
+/**
+ * A job's name, a string key for t() (8.34). Unknown ids (a job taken out of the list) give none.
+ * @param {string} id
+ * @returns {string | undefined}
+ */
+export function jobName(id) {
+  return content.rules.jobs.jobs.find((/** @type {{ id: string }} */ j) => j.id === id)?.name;
+}
+
 /** The dice on a seed's own stream for one label. @param {number} seed @param {string} label */
 const diceOn = (seed, label) => diceFor(draw(seed, label));
 
@@ -175,7 +199,7 @@ export const rolledGroup = (seed) => /** @type {Group} */ (weighted(GUEST_GROUPS
 /**
  * A whole generated person (D240, the dice mock D242): a rolled person (`rollPerson`) and everything inside them,
  * each on a label of its own (`group`, `home`, `ring`, `land`, `age`, `years`, `traits`, `mood`, `visit`, `life`,
- * `own-group`), so a field added later never reshuffles the others (D187's rule), and a group given (the people
+ * `own-group`, `job`), so a field added later never reshuffles the others (D187's rule), and a group given (the people
  * pool's, D254) leaves the rest as the seed rolls them. Their people follow their group.
  * One in 20 stands below Liked with their own group (`docs/ideas.md`, "What a person holds": a story seed).
  * @param {number} seed
@@ -187,6 +211,7 @@ export function rollNpc(seed, given = {}) {
   const peoples = GROUP_PEOPLES[group];
   const person = rollPerson(seed, peoples ? { people: /** @type {People} */ (weighted(peoples, draw(seed, 'people'))) } : { people: 'human' });
   const home = weighted(HOMES[group], draw(seed, 'home'));
+  const ring = home === 'farms' ? diceOn(seed, 'ring').roll4() : undefined;
   const age = rollAge(person.people, diceOn(seed, 'age'));
   const localish = group === 'villagers' || group === 'townsfolk';
   const { pairs, moods, lifeGoals } = content.rules.personality;
@@ -208,7 +233,7 @@ export function rollNpc(seed, given = {}) {
     ...person,
     group,
     home,
-    ...(home === 'farms' ? { ring: diceOn(seed, 'ring').roll4() } : {}),
+    ...(ring ? { ring } : {}),
     land: landOneIn ? diceOn(seed, 'land').getRandomNumber(1, landOneIn) === 1 : false,
     born: 1 - age,
     yearsByLake: localish ? diceOn(seed, 'years').getRandomNumber(0, age) : 0,
@@ -220,6 +245,8 @@ export function rollNpc(seed, given = {}) {
       visit: weighted(VISIT_GOALS[group], draw(seed, 'visit')),
       life: fromTrait ?? lifeGoals[diceOn(seed, 'life').getRandomNumber(0, lifeGoals.length - 1)],
     },
+    // What they do for a living (8.34, D256), from their group and home, on a label of its own.
+    job: weighted(jobList(group, home, ring), draw(seed, 'job')),
   };
   if (diceOn(seed, 'own-group').roll20() === 1) npc.relationships = [{ group, standing: 'wary' }];
   return npc;

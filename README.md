@@ -102,6 +102,7 @@ and the art sheet at `/art.html` there.
 | `src/engine/looks.js` | How a person looks (D187, D188): the parts of a face and their options per people, the skin, hair, eye and clothes colours, a look rolled part by part from a seed |
 | `src/engine/people.js` | Who someone is: a look with a name from their people's lists, the named townsfolk (`content/people/`), what a person holds inside (D240) and the generator that rolls it (`rollNpc`), strangers, the player's look; `Name the Role` or `Name Surname` on screen |
 | `src/engine/inn.js` | Who is in the inn (D242): the dice mock of the day's visits, sunrise to sunrise (D241), who is in at a moment, and what is remembered of each person (D243) |
+| `src/engine/crowd.js` | The inn's crowd (D256): who is in now as the Who list and the room both read it, and the place each guest takes in the inn and at its big table, kept until they leave; a guest's tap, their name, job and a line |
 | `src/engine/time.js` | Game time: minutes per cast, days, seasons, part of the day |
 | `src/engine/sky.js` | Which way each spot looks (`look.facing`) and the shared 60° width of view; where a compass bearing falls in the picture (D166); the sun's and the moon's height and bearing, and the moon's 14-day phase (D167) |
 | `src/engine/moon.js` | The moon and the fish (D168): moon words, the moonlight at night, the anglers' moon tables (solunar periods) |

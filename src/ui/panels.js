@@ -21,7 +21,8 @@ import { EQUIPMENT_SLOTS, fits } from '../engine/equipment.js';
 import { offers, owedLevels } from '../engine/perks.js';
 import { completion, knownKey, locationList } from '../engine/knowledge.js';
 import { setPieces } from '../engine/events.js';
-import { inTheInn, visitor } from '../engine/inn.js';
+import { visitor } from '../engine/inn.js';
+import { jobOf, whoIsIn } from '../engine/crowd.js';
 import { whenWords } from './event-words.js';
 
 /** @typedef {import('../engine/state.js').GameState} GameState */
@@ -529,20 +530,20 @@ export function bagPane(state, tab, onTab) {
 }
 
 /**
- * Who is in the inn now (D248), opened from the inn's slate: a plain list of names and roles, as WoW's Who list
+ * Who is in the inn now (D248), open at its big table (D253): a plain list of names and roles, as WoW's Who list
  * (D29), with the part of the day each came in, named as the time and weather panel names it (D244). A guest from
- * outside has no role (D240): their group stands in for one.
+ * outside shows their job in place of a role (8.34, D256). The same people the room draws (`whoIsIn`, crowd.js).
  * @param {GameState} state
  */
 export function guestsPane(state) {
   const now = whenWords(state.time);
-  const here = state.inn ? inTheInn(state.inn.day, state.time) : [];
+  const here = whoIsIn(state);
   const head = el('p', { className: 'muted', textContent: t('guests.now', { day: now.day, time: now.time }) });
   if (!here.length) return [head, el('p', { className: 'muted', id: 'guestsNone', textContent: t('guests.none') })];
   const rows = here.map((v) => {
     const p = visitor(state.seed, v, state.inn.memories);
     const name = t('person.fullName', { name: t(p.name), surname: p.surname ? t(p.surname) : '' }).trim();
-    const role = p.role ? t(p.role) : t(`guests.group.${p.group}`);
+    const role = jobOf(p);
     return el('tr', {}, [el('td', { className: 'guest-name', textContent: name }), el('td', { textContent: role }), el('td', { className: 'muted', textContent: whenWords(v.arrive).time })]);
   });
   return [

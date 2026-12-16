@@ -65,8 +65,8 @@ export const AREAS = [
   },
   {
     name: 'People: faces and names',
-    about: "How people look and what they are called: the parts and colours of a face, portraits drawn from them, the peoples' names, the named people and what they hold (group, home, traits, goals: D240), the generator that rolls it for anyone else, who is in the inn (the dice mock, D242), strangers, the player's look.",
-    files: ['src/engine/looks.js', 'src/engine/people.js', 'src/engine/inn.js', 'src/scene/faces.js', 'tools/face-template.mjs', 'tools/names.mjs', 'content/names/', 'content/people/', 'content/rules/homes.json', 'content/rules/personality.json', 'content/rules/standings.json', 'schemas/name-list.schema.json', 'schemas/person.schema.json', 'schemas/homes.schema.json', 'schemas/personality.schema.json', 'schemas/standings.schema.json'],
+    about: "How people look and what they are called: the parts and colours of a face, portraits drawn from them, the peoples' names, the named people and what they hold (group, home, traits, goals: D240), the generator that rolls it for anyone else and their jobs, who is in the inn (the dice mock, D242) and where they stand in it (the crowd, D256), strangers, the player's look.",
+    files: ['src/engine/looks.js', 'src/engine/people.js', 'src/engine/inn.js', 'src/engine/crowd.js', 'content/rules/jobs.json', 'schemas/jobs.schema.json', 'src/scene/faces.js', 'tools/face-template.mjs', 'tools/names.mjs', 'content/names/', 'content/people/', 'content/rules/homes.json', 'content/rules/personality.json', 'content/rules/standings.json', 'schemas/name-list.schema.json', 'schemas/person.schema.json', 'schemas/homes.schema.json', 'schemas/personality.schema.json', 'schemas/standings.schema.json'],
   },
   {
     name: 'The page: layout, UI and text',

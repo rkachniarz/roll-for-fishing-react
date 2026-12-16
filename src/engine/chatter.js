@@ -13,6 +13,9 @@
 // alone, never saved. Like the rest of the engine, nothing here reads a clock
 // (D7): `now` comes in. src/ui/chatter.js draws the lines.
 //
+// The inn's crowd (8.34, D256): a guest speaks only when tapped (`tapOnly`, `sayNow`), a line from their group's
+// file for their mood (a line's `moods`), with their name and job over it (`tag`).
+//
 // Calls (8.25, D201): a line marked `"call": true` is a person calling the
 // player over. While a speaker has a call whose needs are met and it isn't
 // quieted, a call is the line that speaker says, on the same clock; tapping the
@@ -52,6 +55,9 @@ export const FIRST = 2_500;
  * @property {string} chatter  Its file in content/chatter/.
  * @property {number} x        The bottom middle of where its line goes, in the play area's pixels.
  * @property {number} y
+ * @property {string} [mood]   A guest's mood at the inn (8.34): only their lines for it, or for any mood.
+ * @property {boolean} [tapOnly]  One of the inn's crowd (8.34, D256): speaks only when tapped (`sayNow`), never on
+ *   the clock, so a full room isn't a wall of lines.
  */
 
 /**
@@ -63,6 +69,8 @@ export const FIRST = 2_500;
  * @property {string | null} line  The string key of the line showing, or null.
  * @property {string | null} last  The line it said last, not said twice running while it has another.
  * @property {number} until     When the line showing goes.
+ * @property {string} [mood]    The speaker's mood, if a guest's (8.34).
+ * @property {string | null} [tag]  Who is speaking, shown over the line (8.34: a guest's name and job), until it goes.
  */
 
 /**
@@ -78,7 +86,8 @@ export function speakersHere(state, hotspots) {
   /** @type {Speaker[]} */
   const out = [];
   for (const h of hotspots) {
-    if (h.chatter && content.chatter[h.chatter]) out.push({ key: `${where}/hotspot/${h.id}`, chatter: h.chatter, x: h.x + h.w / 2, y: h.y - 2 });
+    if (!h.chatter || !content.chatter[h.chatter]) continue;
+    out.push({ key: `${where}/hotspot/${h.id}`, chatter: h.chatter, x: h.x + h.w / 2, y: h.y - 2, ...(h.guest ? { tapOnly: true, ...(h.mood ? { mood: h.mood } : {}) } : {}) });
   }
   if (!content.locations[state.location]?.town && !state.dive && !state.jump) {
     for (const c of championsHere(state)) {
@@ -101,8 +110,11 @@ function linesOf(id) {
   return chatter.lines.filter((/** @type {any} */ l) => !l.retired);
 }
 
-/** @param {GameState} state @param {any} line */
-const metNow = (state, line) => !line.needs?.length || meetsAll(state, line.needs);
+/**
+ * Whether a line can be said now: its needs met, and for a guest at the inn, in a mood it is for (8.34).
+ * @param {GameState} state @param {any} line @param {string} [mood]
+ */
+const metNow = (state, line, mood) => (!line.moods || (mood !== undefined && line.moods.includes(mood))) && (!line.needs?.length || meetsAll(state, line.needs));
 
 /**
  * The string keys of a speaker's lines that can be said now, calls and the rest.
@@ -196,27 +208,29 @@ export function quietCalls(state, id) {
 
 /**
  * The lines a speaker would pick from now: its active calls while they aren't
- * quieted, else the rest (life goes on, 8.25).
+ * quieted, else the rest (life goes on, 8.25); a guest's, those for their mood (8.34).
  * @param {GameState} state
  * @param {string} id
+ * @param {string} [mood]
  * @returns {string[]}
  */
-export function choicesNow(state, id) {
+export function choicesNow(state, id, mood) {
   const calls = callsNow(state, id);
   if (calls.length && !quieted(state, id)) return calls;
-  return linesOf(id).filter((l) => !l.call && metNow(state, l)).map((l) => l.text);
+  return linesOf(id).filter((l) => !l.call && metNow(state, l, mood)).map((l) => l.text);
 }
 
 /**
  * A line to say now, a call first (8.25), not the one said last if there is
- * another; null for none.
+ * another; null for none. A guest's, for their mood (8.34).
  * @param {GameState} state
  * @param {string} id
  * @param {() => number} rand  The `scenery` stream (D4).
  * @param {string | null} [last]
+ * @param {string} [mood]
  */
-export function pickLine(state, id, rand, last = null) {
-  const lines = choicesNow(state, id);
+export function pickLine(state, id, rand, last = null, mood) {
+  const lines = choicesNow(state, id, mood);
   const fresh = lines.length > 1 && last ? lines.filter((l) => l !== last) : lines;
   if (!fresh.length) return null;
   return fresh[Math.floor(rand() * fresh.length)];
@@ -246,8 +260,10 @@ export function seeSpeakers(clocks, speakers, now) {
       c.x = s.x;
       c.y = s.y;
       c.chatter = s.chatter;
+      if (s.mood) c.mood = s.mood;
     } else {
-      clocks.set(s.key, { chatter: s.chatter, x: s.x, y: s.y, next: now + FIRST + Math.round((i * EVERY) / speakers.length), line: null, last: null, until: 0 });
+      const next = s.tapOnly ? Infinity : now + FIRST + Math.round((i * EVERY) / speakers.length);
+      clocks.set(s.key, { chatter: s.chatter, x: s.x, y: s.y, next, line: null, last: null, until: 0, ...(s.mood ? { mood: s.mood } : {}) });
     }
   });
   return gone;
@@ -269,11 +285,12 @@ export function tickChatter(clocks, state, now, rand) {
   for (const c of clocks.values()) {
     if (c.line && (now >= c.until || (isCall(c.chatter, c.line) && quieted(state, c.chatter)))) {
       c.line = null;
+      c.tag = null;
       changed = true;
     }
     if (now < c.next) continue;
     c.next = now - c.next < EVERY ? c.next + EVERY : now + EVERY;
-    const line = pickLine(state, c.chatter, rand, c.last);
+    const line = pickLine(state, c.chatter, rand, c.last, c.mood);
     if (!line) continue;
     c.line = line;
     c.last = line;
@@ -281,4 +298,23 @@ export function tickChatter(clocks, state, now, rand) {
     changed = true;
   }
   return changed;
+}
+
+/**
+ * A speaker says a line at once, with who is speaking over it (8.34: a guest tapped, their name and job): it stays
+ * `SHOWS` as any line. False if the speaker isn't in view.
+ * @param {Map<string, Clock>} clocks  Changed in place.
+ * @param {string} key  The speaker's (`speakersHere`).
+ * @param {string} line  A string key.
+ * @param {string | null} tag  Already in words.
+ * @param {number} now
+ */
+export function sayNow(clocks, key, line, tag, now) {
+  const c = clocks.get(key);
+  if (!c) return false;
+  c.line = line;
+  c.last = line;
+  c.tag = tag;
+  c.until = now + SHOWS;
+  return true;
 }

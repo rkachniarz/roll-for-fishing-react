@@ -406,6 +406,9 @@ const UI_STRINGS = {
   'guests.group.city': 'From the City',
   'guests.group.settlers': 'Settler',
   'guests.group.wildlands': 'From the Wildlands',
+  // A guest tapped in the inn (8.34, D256): their name and job over their line, as WoW's nameplate puts a title
+  // under a name.
+  'crowd.who': '{name} <{job}>',
 
   // ---- The night, the town and the stew (R17-R21, D123) ----
   // The HUD hides the weekday (D202); these stay for later use, and the dev bench shows them.

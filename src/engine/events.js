@@ -73,6 +73,7 @@ import { applyValue } from './values.js';
 import { catchFish, fishInBucket, valuesFor } from './game.js';
 import { rollMinigame } from './minigames.js';
 import { joinPool } from './pool.js';
+import { inTheInn } from './inn.js';
 
 /** @typedef {import('./state.js').GameState} GameState */
 /** @typedef {import('./game.js').GameEvent} GameEvent */
@@ -177,6 +178,9 @@ export function meets(state, need) {
       const days = Math.floor((state.time - state.startedAt) / DAY);
       return (need.min === null || days >= need.min) && (need.max === null || days <= need.max);
     }
+    case 'in-inn':
+      // On the inn's list now (8.34, D256): the regulars' figures stand in the room only while the list has them in.
+      return Boolean(state.inn) && inTheInn(/** @type {import('./inn.js').Inn} */ (state.inn).day, state.time).some((v) => v.id === need.id);
     case 'junk':
     case 'no-junk':
       // What `trade: junk` would take (13.22): the junk collector with nothing to trade only asks for some.

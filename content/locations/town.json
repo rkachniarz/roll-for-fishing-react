@@ -208,6 +208,7 @@
           "shape": "figure",
           "colour": "#3a3a5a",
           "person": "scholar",
+          "listed": true,
           "needs": ["set old-lorebook 1", "no-flag lorebook-given"],
           "event": "the-scholar",
           "chatter": "scholar",
@@ -235,7 +236,7 @@
           "shape": "figure",
           "colour": "#4a4a3a",
           "person": "drunk",
-          "needs": ["time evening", "no-flag drunk-gone"],
+          "needs": ["in-inn drunk", "no-flag drunk-gone"],
           "event": "the-drunk",
           "chatter": "drunk",
           "placeholder": true
@@ -260,6 +261,7 @@
           "shape": "figure",
           "colour": "#6a5a4a",
           "person": "onion-grandma",
+          "needs": ["in-inn onion-grandma"],
           "event": "onion-grandma",
           "chatter": "onion-grandma",
           "placeholder": true
@@ -273,6 +275,7 @@
           "shape": "figure",
           "colour": "#5a3a2a",
           "person": "gourmet",
+          "listed": true,
           "needs": ["no-timer gourmet-walk"],
           "event": "dwarf-gourmet",
           "chatter": "gourmet",

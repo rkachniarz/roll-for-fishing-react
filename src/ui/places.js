@@ -6,6 +6,8 @@
 
 import { poolKey } from '../engine/champions.js';
 import { diveRollWon, diveStrike, endDive, landJump } from '../engine/dive.js';
+import { sayNow } from '../engine/chatter.js';
+import { guestTap } from '../engine/crowd.js';
 import { arrive } from '../engine/events.js';
 import { waterAt } from '../engine/features.js';
 import { hotspotAt, hotspotsHere, insideHere, tapHotspot, tappable } from '../engine/hotspots.js';
@@ -23,7 +25,7 @@ import { t } from '../strings.js';
 import { finishDice, setHeldState, showThrow } from './desk-dice.js';
 import { promptPlayer } from './dialogs.js';
 import { logEvents } from './log-lines.js';
-import { $, audio, canvas, castInProgress, looking, reducedMotion, save, scene, setState, settings, state } from './page.js';
+import { $, audio, canvas, castInProgress, chatterClocks, chatterLayer, looking, reducedMotion, save, scene, sceneryDraw, setState, settings, state } from './page.js';
 import { travelTo } from './panes.js';
 import { render } from './render.js';
 
@@ -187,12 +189,13 @@ function noteHotspots(s, here) {
 
 /**
  * A hotspot as the view draws it (D194): its box and placeholder shape, and a
- * figure's townsperson's colours (D187).
+ * figure's townsperson's colours (D187); a guest at the inn in their own skin and hair, their clothes tinted by
+ * their group (8.34, D256).
  * @param {import('../engine/hotspots.js').Hotspot} h
  * @returns {import('../scene/views.js').ViewHotspot}
  */
 export function viewHotspot(h) {
-  const look = h.person && content.people[h.person] ? faceColours(townsperson(h.person)) : null;
+  const look = h.person && content.people[h.person] ? faceColours(townsperson(h.person)) : h.look ? faceColours(/** @type {any} */ (h.look)) : null;
   return {
     id: h.id,
     x: h.x,
@@ -201,7 +204,7 @@ export function viewHotspot(h) {
     h: h.h,
     shape: h.shape ?? 'rect',
     colour: h.colour,
-    ...(look ? { skin: look.skin, hair: look.hair, clothes: look.clothes } : {}),
+    ...(look ? { skin: look.skin, hair: look.hair, clothes: h.look ? h.colour : look.clothes } : {}),
   };
 }
 
@@ -238,6 +241,10 @@ export function tapSpot(id) {
   // The dice still rolling land now, so what is drawn next is the state acted on (R7.6, D202).
   finishDice();
   const out = tapHotspot(state, id);
+  if (out.guest) {
+    showGuest(id, out.guest);
+    return;
+  }
   if (out.go) {
     setState(out.state);
     travelTo(state.location, out.go);
@@ -249,6 +256,20 @@ export function tapSpot(id) {
   save(state);
   render();
   promptPlayer();
+}
+
+/**
+ * One of the inn's crowd tapped (8.34, D256): their name and job over their head, and a line for their mood from
+ * their group's chatter, drawn from the scenery stream (D4). Nothing changes in the game.
+ * @param {string} id  The hotspot's.
+ * @param {string} key  The guest's `memoryKey`.
+ */
+function showGuest(id, key) {
+  if (!state) return;
+  const said = guestTap(state, key, sceneryDraw);
+  if (!said) return;
+  sayNow(chatterClocks, `${state.location}/${state.spot}/hotspot/${id}`, said.line ?? '', said.who, performance.now());
+  chatterLayer.draw(chatterClocks);
 }
 
 /**

@@ -90,6 +90,7 @@ in `styles.css`, not variables:
 | Floating strike words (D82) | fast `#8dff7a`, strike `#ffffff`, slow `#ffbf5e`, too early `#ff7070`, wild `#d2a8ff`, roll `#fbf1d3`, natural 20 `#ffd75e`, the fish's roll `#7fd3e3` | Over the water; a black 1 px outline all round. |
 | Error text (D83) | `#ff4040` | WoW's red error frame, over the scene, outlined. |
 | Chatter (D199) | `#f3ead2` for every speaker | Over water, sky and walls; outlined in all eight directions. |
+| A guest's name and job over their line (8.34, D256) | `#ffd100`, WoW's gold for names | Over the scene, outlined as chatter is. |
 | The dive's timer (D128) | `#e8fbff` on dark teal 60% | Over the water. |
 | A buff's square (D29) | dark teal 85% | The buff bar is part of the scene's corner (D81). |
 | The XP bar's fill | `#8f4fd6` | A purple, after WoW's XP bar. Not a theme colour, though the bar's frame is. |
@@ -226,7 +227,8 @@ gets a white ring, a slot it may go to an `--accent` ring.
 | The gossip and quest windows | Events: a title beside a round portrait, text, choices in gold | D84, D123, D142 |
 | Right-click menus | A fish's options in the bucket (`src/ui/menu.js`) | R21.1 |
 | Character creation | One row per face part, arrows either side | D188, D189 |
-| The Who list | Who is in the inn, opened on sitting at its big table (D253): a plain table of name, role and when each came in, under the day and time (`guestsPane`, `src/ui/panels.js`) | D248, D253, D244 |
+| The Who list | Who is in the inn, opened on sitting at its big table (D253): a plain table of name, role (a guest's job, 8.34) and when each came in, under the day and time (`guestsPane`, `src/ui/panels.js`); the same people the room draws (`whoIsIn`) | D248, D253, D244, D256 |
+| Nameplates | A guest at the inn tapped: their name and `<job>` over what they say, as WoW puts a title under an NPC's name (`src/ui/chatter.js`) | D256 |
 | The book frame | A readable item opens in a window of its own on right-click or a long press: its name as the title, a parchment page, Prev and Next once the text is longer than a page (`src/ui/book.js`, 13.8) | D202, D111 |
 
 **From elsewhere:** the dice thrown across the scene as on a table (D99); an event's lines in the log in a colour of

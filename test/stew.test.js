@@ -511,5 +511,6 @@ test('over two seasons the pot stays bounded and varied; Hearty comes mostly wit
   assert.ok(without.perDay > 6 && without.perDay < 16, `${without.perDay.toFixed(1)} deliveries a day`);
   assert.ok(without.protein < 0.12, `protein is rare: ${(100 * without.protein).toFixed(0)}% of deliveries`);
   assert.ok(without.hearty < 0.1, `Hearty without the player's fish: ${without.hearty}`);
-  assert.ok(withFish.hearty > 0.15 && withFish.hearty < 0.6, `Hearty with it: ${withFish.hearty}`);
+  // About 1 in 8 since the Drunk keeps his own hours and is in at every supper (8.34, D256); about 1 in 6 before.
+  assert.ok(withFish.hearty > 0.1 && withFish.hearty < 0.6, `Hearty with it: ${withFish.hearty}`); console.log("MEASURE", JSON.stringify({ without, withFish }));
 });

@@ -11625,6 +11625,7 @@ export const content = {
               "shape": "figure",
               "colour": "#3a3a5a",
               "person": "scholar",
+              "listed": true,
               "needs": [
                 {
                   "kind": "set",
@@ -11665,8 +11666,8 @@ export const content = {
               "person": "drunk",
               "needs": [
                 {
-                  "kind": "time",
-                  "part": "evening"
+                  "kind": "in-inn",
+                  "id": "drunk"
                 },
                 {
                   "kind": "no-flag",
@@ -11698,10 +11699,15 @@ export const content = {
               "shape": "figure",
               "colour": "#6a5a4a",
               "person": "onion-grandma",
+              "needs": [
+                {
+                  "kind": "in-inn",
+                  "id": "onion-grandma"
+                }
+              ],
               "event": "onion-grandma",
               "chatter": "onion-grandma",
-              "placeholder": true,
-              "needs": []
+              "placeholder": true
             },
             {
               "id": "gourmet",
@@ -11712,6 +11718,7 @@ export const content = {
               "shape": "figure",
               "colour": "#5a3a2a",
               "person": "gourmet",
+              "listed": true,
               "needs": [
                 {
                   "kind": "no-timer",
@@ -17112,6 +17119,434 @@ export const content = {
         }
       ]
     },
+    "guest-city": {
+      "id": "guest-city",
+      "placeholder": true,
+      "lines": [
+        {
+          "id": "prices",
+          "text": "chatter.guest-city.lines.prices.text",
+          "needs": []
+        },
+        {
+          "id": "market",
+          "text": "chatter.guest-city.lines.market.text",
+          "needs": []
+        },
+        {
+          "id": "glad",
+          "text": "chatter.guest-city.lines.glad.text",
+          "moods": [
+            "glad",
+            "content",
+            "mellow"
+          ],
+          "needs": []
+        },
+        {
+          "id": "bored",
+          "text": "chatter.guest-city.lines.bored.text",
+          "moods": [
+            "bored",
+            "tired"
+          ],
+          "needs": []
+        },
+        {
+          "id": "angry",
+          "text": "chatter.guest-city.lines.angry.text",
+          "moods": [
+            "angry",
+            "impatient"
+          ],
+          "needs": []
+        },
+        {
+          "id": "worried",
+          "text": "chatter.guest-city.lines.worried.text",
+          "moods": [
+            "worried",
+            "sad"
+          ],
+          "needs": []
+        },
+        {
+          "id": "drunk",
+          "text": "chatter.guest-city.lines.drunk.text",
+          "moods": [
+            "drunk"
+          ],
+          "needs": []
+        }
+      ]
+    },
+    "guest-dwarves": {
+      "id": "guest-dwarves",
+      "placeholder": true,
+      "lines": [
+        {
+          "id": "road",
+          "text": "chatter.guest-dwarves.lines.road.text",
+          "needs": []
+        },
+        {
+          "id": "stone",
+          "text": "chatter.guest-dwarves.lines.stone.text",
+          "needs": []
+        },
+        {
+          "id": "glad",
+          "text": "chatter.guest-dwarves.lines.glad.text",
+          "moods": [
+            "glad",
+            "content",
+            "mellow"
+          ],
+          "needs": []
+        },
+        {
+          "id": "tired",
+          "text": "chatter.guest-dwarves.lines.tired.text",
+          "moods": [
+            "tired",
+            "bored"
+          ],
+          "needs": []
+        },
+        {
+          "id": "grumble",
+          "text": "chatter.guest-dwarves.lines.grumble.text",
+          "moods": [
+            "angry",
+            "impatient"
+          ],
+          "needs": []
+        },
+        {
+          "id": "worried",
+          "text": "chatter.guest-dwarves.lines.worried.text",
+          "moods": [
+            "worried",
+            "sad"
+          ],
+          "needs": []
+        },
+        {
+          "id": "song",
+          "text": "chatter.guest-dwarves.lines.song.text",
+          "moods": [
+            "drunk"
+          ],
+          "needs": []
+        }
+      ]
+    },
+    "guest-kingdom": {
+      "id": "guest-kingdom",
+      "placeholder": true,
+      "lines": [
+        {
+          "id": "orders",
+          "text": "chatter.guest-kingdom.lines.orders.text",
+          "needs": []
+        },
+        {
+          "id": "road",
+          "text": "chatter.guest-kingdom.lines.road.text",
+          "needs": []
+        },
+        {
+          "id": "glad",
+          "text": "chatter.guest-kingdom.lines.glad.text",
+          "moods": [
+            "glad",
+            "content",
+            "mellow"
+          ],
+          "needs": []
+        },
+        {
+          "id": "tired",
+          "text": "chatter.guest-kingdom.lines.tired.text",
+          "moods": [
+            "tired"
+          ],
+          "needs": []
+        },
+        {
+          "id": "impatient",
+          "text": "chatter.guest-kingdom.lines.impatient.text",
+          "moods": [
+            "impatient",
+            "angry",
+            "bored"
+          ],
+          "needs": []
+        },
+        {
+          "id": "worried",
+          "text": "chatter.guest-kingdom.lines.worried.text",
+          "moods": [
+            "worried",
+            "sad"
+          ],
+          "needs": []
+        },
+        {
+          "id": "drunk",
+          "text": "chatter.guest-kingdom.lines.drunk.text",
+          "moods": [
+            "drunk"
+          ],
+          "needs": []
+        }
+      ]
+    },
+    "guest-settlers": {
+      "id": "guest-settlers",
+      "placeholder": true,
+      "lines": [
+        {
+          "id": "west",
+          "text": "chatter.guest-settlers.lines.west.text",
+          "needs": []
+        },
+        {
+          "id": "land",
+          "text": "chatter.guest-settlers.lines.land.text",
+          "needs": []
+        },
+        {
+          "id": "glad",
+          "text": "chatter.guest-settlers.lines.glad.text",
+          "moods": [
+            "glad",
+            "content",
+            "mellow"
+          ],
+          "needs": []
+        },
+        {
+          "id": "tired",
+          "text": "chatter.guest-settlers.lines.tired.text",
+          "moods": [
+            "tired"
+          ],
+          "needs": []
+        },
+        {
+          "id": "worried",
+          "text": "chatter.guest-settlers.lines.worried.text",
+          "moods": [
+            "worried",
+            "sad"
+          ],
+          "needs": []
+        },
+        {
+          "id": "grumble",
+          "text": "chatter.guest-settlers.lines.grumble.text",
+          "moods": [
+            "angry",
+            "impatient",
+            "bored"
+          ],
+          "needs": []
+        },
+        {
+          "id": "drunk",
+          "text": "chatter.guest-settlers.lines.drunk.text",
+          "moods": [
+            "drunk"
+          ],
+          "needs": []
+        }
+      ]
+    },
+    "guest-townsfolk": {
+      "id": "guest-townsfolk",
+      "placeholder": true,
+      "lines": [
+        {
+          "id": "evening",
+          "text": "chatter.guest-townsfolk.lines.evening.text",
+          "needs": []
+        },
+        {
+          "id": "news",
+          "text": "chatter.guest-townsfolk.lines.news.text",
+          "needs": []
+        },
+        {
+          "id": "busy",
+          "text": "chatter.guest-townsfolk.lines.busy.text",
+          "moods": [
+            "tired",
+            "impatient"
+          ],
+          "needs": []
+        },
+        {
+          "id": "glad",
+          "text": "chatter.guest-townsfolk.lines.glad.text",
+          "moods": [
+            "glad",
+            "content",
+            "mellow"
+          ],
+          "needs": []
+        },
+        {
+          "id": "grumble",
+          "text": "chatter.guest-townsfolk.lines.grumble.text",
+          "moods": [
+            "angry",
+            "bored",
+            "sad"
+          ],
+          "needs": []
+        },
+        {
+          "id": "worried",
+          "text": "chatter.guest-townsfolk.lines.worried.text",
+          "moods": [
+            "worried"
+          ],
+          "needs": []
+        },
+        {
+          "id": "drunk",
+          "text": "chatter.guest-townsfolk.lines.drunk.text",
+          "moods": [
+            "drunk"
+          ],
+          "needs": []
+        }
+      ]
+    },
+    "guest-villagers": {
+      "id": "guest-villagers",
+      "placeholder": true,
+      "lines": [
+        {
+          "id": "long-walk",
+          "text": "chatter.guest-villagers.lines.long-walk.text",
+          "needs": []
+        },
+        {
+          "id": "weather",
+          "text": "chatter.guest-villagers.lines.weather.text",
+          "needs": []
+        },
+        {
+          "id": "harvest",
+          "text": "chatter.guest-villagers.lines.harvest.text",
+          "moods": [
+            "glad",
+            "content",
+            "mellow"
+          ],
+          "needs": []
+        },
+        {
+          "id": "taxes",
+          "text": "chatter.guest-villagers.lines.taxes.text",
+          "moods": [
+            "angry",
+            "impatient",
+            "bored"
+          ],
+          "needs": []
+        },
+        {
+          "id": "feet",
+          "text": "chatter.guest-villagers.lines.feet.text",
+          "moods": [
+            "tired"
+          ],
+          "needs": []
+        },
+        {
+          "id": "worry",
+          "text": "chatter.guest-villagers.lines.worry.text",
+          "moods": [
+            "worried",
+            "sad"
+          ],
+          "needs": []
+        },
+        {
+          "id": "ale",
+          "text": "chatter.guest-villagers.lines.ale.text",
+          "moods": [
+            "drunk",
+            "mellow"
+          ],
+          "needs": []
+        }
+      ]
+    },
+    "guest-wildlands": {
+      "id": "guest-wildlands",
+      "placeholder": true,
+      "lines": [
+        {
+          "id": "steppe",
+          "text": "chatter.guest-wildlands.lines.steppe.text",
+          "needs": []
+        },
+        {
+          "id": "horses",
+          "text": "chatter.guest-wildlands.lines.horses.text",
+          "needs": []
+        },
+        {
+          "id": "glad",
+          "text": "chatter.guest-wildlands.lines.glad.text",
+          "moods": [
+            "glad",
+            "content",
+            "mellow"
+          ],
+          "needs": []
+        },
+        {
+          "id": "bored",
+          "text": "chatter.guest-wildlands.lines.bored.text",
+          "moods": [
+            "bored",
+            "tired"
+          ],
+          "needs": []
+        },
+        {
+          "id": "angry",
+          "text": "chatter.guest-wildlands.lines.angry.text",
+          "moods": [
+            "angry",
+            "impatient"
+          ],
+          "needs": []
+        },
+        {
+          "id": "worried",
+          "text": "chatter.guest-wildlands.lines.worried.text",
+          "moods": [
+            "worried",
+            "sad"
+          ],
+          "needs": []
+        },
+        {
+          "id": "drunk",
+          "text": "chatter.guest-wildlands.lines.drunk.text",
+          "moods": [
+            "drunk"
+          ],
+          "needs": []
+        }
+      ]
+    },
     "guild-man": {
       "id": "guild-man",
       "lines": [
@@ -17903,6 +18338,428 @@ export const content = {
         0.5,
         1
       ]
+    },
+    "jobs": {
+      "id": "jobs",
+      "placeholder": true,
+      "jobs": [
+        {
+          "id": "market-gardener",
+          "name": "rules.jobs.jobs.market-gardener.name"
+        },
+        {
+          "id": "orchard-keeper",
+          "name": "rules.jobs.jobs.orchard-keeper.name"
+        },
+        {
+          "id": "poultry-keeper",
+          "name": "rules.jobs.jobs.poultry-keeper.name"
+        },
+        {
+          "id": "farmhand",
+          "name": "rules.jobs.jobs.farmhand.name"
+        },
+        {
+          "id": "potato-grower",
+          "name": "rules.jobs.jobs.potato-grower.name"
+        },
+        {
+          "id": "gooseherd",
+          "name": "rules.jobs.jobs.gooseherd.name"
+        },
+        {
+          "id": "shepherd",
+          "name": "rules.jobs.jobs.shepherd.name"
+        },
+        {
+          "id": "goatherd",
+          "name": "rules.jobs.jobs.goatherd.name"
+        },
+        {
+          "id": "stable-hand",
+          "name": "rules.jobs.jobs.stable-hand.name"
+        },
+        {
+          "id": "shearer",
+          "name": "rules.jobs.jobs.shearer.name"
+        },
+        {
+          "id": "rye-farmer",
+          "name": "rules.jobs.jobs.rye-farmer.name"
+        },
+        {
+          "id": "oat-farmer",
+          "name": "rules.jobs.jobs.oat-farmer.name"
+        },
+        {
+          "id": "thresher",
+          "name": "rules.jobs.jobs.thresher.name"
+        },
+        {
+          "id": "baker",
+          "name": "rules.jobs.jobs.baker.name"
+        },
+        {
+          "id": "blacksmith",
+          "name": "rules.jobs.jobs.blacksmith.name"
+        },
+        {
+          "id": "cooper",
+          "name": "rules.jobs.jobs.cooper.name"
+        },
+        {
+          "id": "carpenter",
+          "name": "rules.jobs.jobs.carpenter.name"
+        },
+        {
+          "id": "net-mender",
+          "name": "rules.jobs.jobs.net-mender.name"
+        },
+        {
+          "id": "potter",
+          "name": "rules.jobs.jobs.potter.name"
+        },
+        {
+          "id": "weaver",
+          "name": "rules.jobs.jobs.weaver.name"
+        },
+        {
+          "id": "swineherd",
+          "name": "rules.jobs.jobs.swineherd.name"
+        },
+        {
+          "id": "fishmongers-buyer",
+          "name": "rules.jobs.jobs.fishmongers-buyer.name"
+        },
+        {
+          "id": "apothecarys-agent",
+          "name": "rules.jobs.jobs.apothecarys-agent.name"
+        },
+        {
+          "id": "trophy-hunters-servant",
+          "name": "rules.jobs.jobs.trophy-hunters-servant.name"
+        },
+        {
+          "id": "cloth-trader",
+          "name": "rules.jobs.jobs.cloth-trader.name"
+        },
+        {
+          "id": "spice-merchant",
+          "name": "rules.jobs.jobs.spice-merchant.name"
+        },
+        {
+          "id": "courier",
+          "name": "rules.jobs.jobs.courier.name"
+        },
+        {
+          "id": "soldier-on-leave",
+          "name": "rules.jobs.jobs.soldier-on-leave.name"
+        },
+        {
+          "id": "officer",
+          "name": "rules.jobs.jobs.officer.name"
+        },
+        {
+          "id": "quartermasters-clerk",
+          "name": "rules.jobs.jobs.quartermasters-clerk.name"
+        },
+        {
+          "id": "tax-clerk",
+          "name": "rules.jobs.jobs.tax-clerk.name"
+        },
+        {
+          "id": "surveyor",
+          "name": "rules.jobs.jobs.surveyor.name"
+        },
+        {
+          "id": "bailiff",
+          "name": "rules.jobs.jobs.bailiff.name"
+        },
+        {
+          "id": "carter",
+          "name": "rules.jobs.jobs.carter.name"
+        },
+        {
+          "id": "jar-trader",
+          "name": "rules.jobs.jobs.jar-trader.name"
+        },
+        {
+          "id": "smith",
+          "name": "rules.jobs.jobs.smith.name"
+        },
+        {
+          "id": "stonecutter",
+          "name": "rules.jobs.jobs.stonecutter.name"
+        },
+        {
+          "id": "drover",
+          "name": "rules.jobs.jobs.drover.name"
+        },
+        {
+          "id": "ploughman",
+          "name": "rules.jobs.jobs.ploughman.name"
+        },
+        {
+          "id": "wheelwright",
+          "name": "rules.jobs.jobs.wheelwright.name"
+        },
+        {
+          "id": "horse-trader",
+          "name": "rules.jobs.jobs.horse-trader.name"
+        },
+        {
+          "id": "tanner",
+          "name": "rules.jobs.jobs.tanner.name"
+        },
+        {
+          "id": "honey-gatherer",
+          "name": "rules.jobs.jobs.honey-gatherer.name"
+        },
+        {
+          "id": "falconer",
+          "name": "rules.jobs.jobs.falconer.name"
+        },
+        {
+          "id": "sheepskin-trader",
+          "name": "rules.jobs.jobs.sheepskin-trader.name"
+        }
+      ],
+      "lists": {
+        "villagers": [
+          [
+            "farmhand",
+            1
+          ]
+        ],
+        "villagers-farms-1": [
+          [
+            "market-gardener",
+            3
+          ],
+          [
+            "orchard-keeper",
+            2
+          ],
+          [
+            "poultry-keeper",
+            1
+          ],
+          [
+            "farmhand",
+            2
+          ]
+        ],
+        "villagers-farms-2": [
+          [
+            "potato-grower",
+            3
+          ],
+          [
+            "gooseherd",
+            2
+          ],
+          [
+            "poultry-keeper",
+            2
+          ],
+          [
+            "farmhand",
+            2
+          ]
+        ],
+        "villagers-farms-3": [
+          [
+            "shepherd",
+            3
+          ],
+          [
+            "goatherd",
+            2
+          ],
+          [
+            "stable-hand",
+            2
+          ],
+          [
+            "shearer",
+            1
+          ]
+        ],
+        "villagers-farms-4": [
+          [
+            "rye-farmer",
+            3
+          ],
+          [
+            "oat-farmer",
+            2
+          ],
+          [
+            "shepherd",
+            1
+          ],
+          [
+            "thresher",
+            1
+          ]
+        ],
+        "townsfolk": [
+          [
+            "baker",
+            1
+          ],
+          [
+            "blacksmith",
+            1
+          ],
+          [
+            "cooper",
+            1
+          ],
+          [
+            "carpenter",
+            1
+          ],
+          [
+            "net-mender",
+            2
+          ],
+          [
+            "potter",
+            1
+          ],
+          [
+            "weaver",
+            1
+          ],
+          [
+            "swineherd",
+            1
+          ]
+        ],
+        "city": [
+          [
+            "fishmongers-buyer",
+            3
+          ],
+          [
+            "apothecarys-agent",
+            2
+          ],
+          [
+            "trophy-hunters-servant",
+            1
+          ],
+          [
+            "cloth-trader",
+            2
+          ],
+          [
+            "spice-merchant",
+            2
+          ]
+        ],
+        "kingdom": [
+          [
+            "courier",
+            1
+          ]
+        ],
+        "kingdom-forts": [
+          [
+            "courier",
+            3
+          ],
+          [
+            "soldier-on-leave",
+            2
+          ],
+          [
+            "officer",
+            1
+          ],
+          [
+            "quartermasters-clerk",
+            1
+          ]
+        ],
+        "kingdom-city": [
+          [
+            "tax-clerk",
+            3
+          ],
+          [
+            "courier",
+            2
+          ],
+          [
+            "surveyor",
+            1
+          ],
+          [
+            "bailiff",
+            1
+          ]
+        ],
+        "dwarves": [
+          [
+            "carter",
+            3
+          ],
+          [
+            "jar-trader",
+            2
+          ],
+          [
+            "smith",
+            1
+          ],
+          [
+            "stonecutter",
+            1
+          ]
+        ],
+        "settlers": [
+          [
+            "drover",
+            2
+          ],
+          [
+            "ploughman",
+            2
+          ],
+          [
+            "wheelwright",
+            1
+          ],
+          [
+            "carpenter",
+            1
+          ]
+        ],
+        "wildlands": [
+          [
+            "horse-trader",
+            3
+          ],
+          [
+            "tanner",
+            2
+          ],
+          [
+            "honey-gatherer",
+            2
+          ],
+          [
+            "falconer",
+            2
+          ],
+          [
+            "sheepskin-trader",
+            1
+          ]
+        ]
+      }
     },
     "levels": {
       "id": "levels",
@@ -28920,6 +29777,55 @@ export const strings = {
     "chatter.gourmet.lines.eel.text": "Mud, they say. We'll see about that.",
     "chatter.gourmet.lines.rapids.text": "Hear that? Proper water.",
     "chatter.gourmet.lines.home.text": "Trout for breakfast. Like home.",
+    "chatter.guest-city.lines.prices.text": "The prices out here! Robbery.",
+    "chatter.guest-city.lines.market.text": "In the City we'd have this sold by noon.",
+    "chatter.guest-city.lines.glad.text": "A good bargain today. A very good one.",
+    "chatter.guest-city.lines.bored.text": "Nothing to do here but fish, is there?",
+    "chatter.guest-city.lines.angry.text": "Mud. On my good boots.",
+    "chatter.guest-city.lines.worried.text": "If the cart's not mended by morning...",
+    "chatter.guest-city.lines.drunk.text": "Country ale! Wonderful country ale!",
+    "chatter.guest-dwarves.lines.road.text": "Long road. Good ale, though.",
+    "chatter.guest-dwarves.lines.stone.text": "Soft stone round here. Soft everything.",
+    "chatter.guest-dwarves.lines.glad.text": "Ha! A fine table, this.",
+    "chatter.guest-dwarves.lines.tired.text": "Wake me when the carts are loaded.",
+    "chatter.guest-dwarves.lines.grumble.text": "Humans and their tiny mugs.",
+    "chatter.guest-dwarves.lines.worried.text": "The axle won't last to the City.",
+    "chatter.guest-dwarves.lines.song.text": "Sing it again! The one about the anvil!",
+    "chatter.guest-kingdom.lines.orders.text": "Orders are orders.",
+    "chatter.guest-kingdom.lines.road.text": "Quiet road, this. Too quiet.",
+    "chatter.guest-kingdom.lines.glad.text": "A bed and a hot meal. Can't ask for more.",
+    "chatter.guest-kingdom.lines.tired.text": "Twelve days in the saddle.",
+    "chatter.guest-kingdom.lines.impatient.text": "Where's that innkeeper got to?",
+    "chatter.guest-kingdom.lines.worried.text": "Word from the forts isn't good.",
+    "chatter.guest-kingdom.lines.drunk.text": "To the King! Whoever he is this year.",
+    "chatter.guest-settlers.lines.west.text": "West tomorrow, if the axle holds.",
+    "chatter.guest-settlers.lines.land.text": "They say the land out there is free.",
+    "chatter.guest-settlers.lines.glad.text": "A roof for the night. Bless this place.",
+    "chatter.guest-settlers.lines.tired.text": "The children are asleep at last.",
+    "chatter.guest-settlers.lines.worried.text": "Did we pack enough seed?",
+    "chatter.guest-settlers.lines.grumble.text": "Six days and the oxen still won't pull.",
+    "chatter.guest-settlers.lines.drunk.text": "To the new fields!",
+    "chatter.guest-townsfolk.lines.evening.text": "Same faces, same stew. I like it.",
+    "chatter.guest-townsfolk.lines.news.text": "Heard there's a caravan coming. Or going.",
+    "chatter.guest-townsfolk.lines.busy.text": "Busy day. Busy, busy.",
+    "chatter.guest-townsfolk.lines.glad.text": "Fine evening for it, isn't it?",
+    "chatter.guest-townsfolk.lines.grumble.text": "Don't talk to me about the roof.",
+    "chatter.guest-townsfolk.lines.worried.text": "The lake's been strange of late.",
+    "chatter.guest-townsfolk.lines.drunk.text": "Who moved the floor?",
+    "chatter.guest-villagers.lines.long-walk.text": "A long walk in from the farms, this.",
+    "chatter.guest-villagers.lines.weather.text": "Rain'd do the fields good. Or not. Who knows.",
+    "chatter.guest-villagers.lines.harvest.text": "Good year for it, if it holds.",
+    "chatter.guest-villagers.lines.taxes.text": "Taxes again. Always taxes.",
+    "chatter.guest-villagers.lines.feet.text": "My feet. Oh, my feet.",
+    "chatter.guest-villagers.lines.worry.text": "Fox got two of the hens last week.",
+    "chatter.guest-villagers.lines.ale.text": "One more, then home. Maybe two.",
+    "chatter.guest-wildlands.lines.steppe.text": "The steppe is wide. This room is small.",
+    "chatter.guest-wildlands.lines.horses.text": "Your horses here are fat.",
+    "chatter.guest-wildlands.lines.glad.text": "Good food. You share it well.",
+    "chatter.guest-wildlands.lines.bored.text": "Walls. So many walls.",
+    "chatter.guest-wildlands.lines.angry.text": "They checked my name on the list twice.",
+    "chatter.guest-wildlands.lines.worried.text": "The moon has been red in my dreams.",
+    "chatter.guest-wildlands.lines.drunk.text": "Kyzył Kagan sees all! Even this.",
     "chatter.guild-man.lines.a-moment.text": "A moment of your time.",
     "chatter.guild-man.lines.rats-returned.text": "The rat problem has returned.",
     "chatter.guild-man.lines.not-nineteen.text": "Twenty ratfish. Not nineteen.",
@@ -28996,6 +29902,51 @@ export const strings = {
     "rules.fish-preferences.moonWords.new.name": "New moon",
     "rules.fish-preferences.moonWords.moonlit.name": "Moonlit night",
     "rules.fish-preferences.moonWords.dark.name": "Dark night",
+    "rules.jobs.jobs.market-gardener.name": "Market gardener",
+    "rules.jobs.jobs.orchard-keeper.name": "Orchard keeper",
+    "rules.jobs.jobs.poultry-keeper.name": "Poultry keeper",
+    "rules.jobs.jobs.farmhand.name": "Farmhand",
+    "rules.jobs.jobs.potato-grower.name": "Potato grower",
+    "rules.jobs.jobs.gooseherd.name": "Gooseherd",
+    "rules.jobs.jobs.shepherd.name": "Shepherd",
+    "rules.jobs.jobs.goatherd.name": "Goatherd",
+    "rules.jobs.jobs.stable-hand.name": "Stable hand at the horse farm",
+    "rules.jobs.jobs.shearer.name": "Sheep shearer",
+    "rules.jobs.jobs.rye-farmer.name": "Rye farmer",
+    "rules.jobs.jobs.oat-farmer.name": "Oat farmer",
+    "rules.jobs.jobs.thresher.name": "Thresher",
+    "rules.jobs.jobs.baker.name": "Baker",
+    "rules.jobs.jobs.blacksmith.name": "Blacksmith",
+    "rules.jobs.jobs.cooper.name": "Cooper",
+    "rules.jobs.jobs.carpenter.name": "Carpenter",
+    "rules.jobs.jobs.net-mender.name": "Net mender",
+    "rules.jobs.jobs.potter.name": "Potter",
+    "rules.jobs.jobs.weaver.name": "Weaver",
+    "rules.jobs.jobs.swineherd.name": "Swineherd",
+    "rules.jobs.jobs.fishmongers-buyer.name": "Fishmonger's buyer",
+    "rules.jobs.jobs.apothecarys-agent.name": "Apothecary's agent",
+    "rules.jobs.jobs.trophy-hunters-servant.name": "Trophy hunter's servant",
+    "rules.jobs.jobs.cloth-trader.name": "Cloth trader",
+    "rules.jobs.jobs.spice-merchant.name": "Spice merchant",
+    "rules.jobs.jobs.courier.name": "Courier",
+    "rules.jobs.jobs.soldier-on-leave.name": "Soldier on leave",
+    "rules.jobs.jobs.officer.name": "Officer",
+    "rules.jobs.jobs.quartermasters-clerk.name": "Quartermaster's clerk",
+    "rules.jobs.jobs.tax-clerk.name": "Tax collector's clerk",
+    "rules.jobs.jobs.surveyor.name": "Royal surveyor",
+    "rules.jobs.jobs.bailiff.name": "Bailiff",
+    "rules.jobs.jobs.carter.name": "Carter",
+    "rules.jobs.jobs.jar-trader.name": "Glass jar trader",
+    "rules.jobs.jobs.smith.name": "Smith",
+    "rules.jobs.jobs.stonecutter.name": "Stonecutter",
+    "rules.jobs.jobs.drover.name": "Drover",
+    "rules.jobs.jobs.ploughman.name": "Ploughman",
+    "rules.jobs.jobs.wheelwright.name": "Wheelwright",
+    "rules.jobs.jobs.horse-trader.name": "Horse trader",
+    "rules.jobs.jobs.tanner.name": "Tanner",
+    "rules.jobs.jobs.honey-gatherer.name": "Wild honey gatherer",
+    "rules.jobs.jobs.falconer.name": "Falconer",
+    "rules.jobs.jobs.sheepskin-trader.name": "Sheepskin trader",
     "rules.moon.periods.major.name": "Moon feeding time",
     "rules.moon.periods.minor.name": "Moon stirring",
     "rules.omens.greenSun.name": "Green sun",
@@ -29696,6 +30647,55 @@ export const placeholderKeys = [
   "chatter.gourmet.lines.rapids.text",
   "chatter.gourmet.lines.supper.text",
   "chatter.gourmet.lines.upriver.text",
+  "chatter.guest-city.lines.angry.text",
+  "chatter.guest-city.lines.bored.text",
+  "chatter.guest-city.lines.drunk.text",
+  "chatter.guest-city.lines.glad.text",
+  "chatter.guest-city.lines.market.text",
+  "chatter.guest-city.lines.prices.text",
+  "chatter.guest-city.lines.worried.text",
+  "chatter.guest-dwarves.lines.glad.text",
+  "chatter.guest-dwarves.lines.grumble.text",
+  "chatter.guest-dwarves.lines.road.text",
+  "chatter.guest-dwarves.lines.song.text",
+  "chatter.guest-dwarves.lines.stone.text",
+  "chatter.guest-dwarves.lines.tired.text",
+  "chatter.guest-dwarves.lines.worried.text",
+  "chatter.guest-kingdom.lines.drunk.text",
+  "chatter.guest-kingdom.lines.glad.text",
+  "chatter.guest-kingdom.lines.impatient.text",
+  "chatter.guest-kingdom.lines.orders.text",
+  "chatter.guest-kingdom.lines.road.text",
+  "chatter.guest-kingdom.lines.tired.text",
+  "chatter.guest-kingdom.lines.worried.text",
+  "chatter.guest-settlers.lines.drunk.text",
+  "chatter.guest-settlers.lines.glad.text",
+  "chatter.guest-settlers.lines.grumble.text",
+  "chatter.guest-settlers.lines.land.text",
+  "chatter.guest-settlers.lines.tired.text",
+  "chatter.guest-settlers.lines.west.text",
+  "chatter.guest-settlers.lines.worried.text",
+  "chatter.guest-townsfolk.lines.busy.text",
+  "chatter.guest-townsfolk.lines.drunk.text",
+  "chatter.guest-townsfolk.lines.evening.text",
+  "chatter.guest-townsfolk.lines.glad.text",
+  "chatter.guest-townsfolk.lines.grumble.text",
+  "chatter.guest-townsfolk.lines.news.text",
+  "chatter.guest-townsfolk.lines.worried.text",
+  "chatter.guest-villagers.lines.ale.text",
+  "chatter.guest-villagers.lines.feet.text",
+  "chatter.guest-villagers.lines.harvest.text",
+  "chatter.guest-villagers.lines.long-walk.text",
+  "chatter.guest-villagers.lines.taxes.text",
+  "chatter.guest-villagers.lines.weather.text",
+  "chatter.guest-villagers.lines.worry.text",
+  "chatter.guest-wildlands.lines.angry.text",
+  "chatter.guest-wildlands.lines.bored.text",
+  "chatter.guest-wildlands.lines.drunk.text",
+  "chatter.guest-wildlands.lines.glad.text",
+  "chatter.guest-wildlands.lines.horses.text",
+  "chatter.guest-wildlands.lines.steppe.text",
+  "chatter.guest-wildlands.lines.worried.text",
   "chatter.guild-man.lines.ladder.text",
   "chatter.guild-man.lines.not-nineteen.text",
   "chatter.guild-man.lines.remembers.text",
@@ -30408,6 +31408,51 @@ export const placeholderKeys = [
   "rules.fight-styles.styles.roller.journal",
   "rules.fight-styles.styles.roller.manoeuvre",
   "rules.fight-styles.styles.roller.name",
+  "rules.jobs.jobs.apothecarys-agent.name",
+  "rules.jobs.jobs.bailiff.name",
+  "rules.jobs.jobs.baker.name",
+  "rules.jobs.jobs.blacksmith.name",
+  "rules.jobs.jobs.carpenter.name",
+  "rules.jobs.jobs.carter.name",
+  "rules.jobs.jobs.cloth-trader.name",
+  "rules.jobs.jobs.cooper.name",
+  "rules.jobs.jobs.courier.name",
+  "rules.jobs.jobs.drover.name",
+  "rules.jobs.jobs.falconer.name",
+  "rules.jobs.jobs.farmhand.name",
+  "rules.jobs.jobs.fishmongers-buyer.name",
+  "rules.jobs.jobs.goatherd.name",
+  "rules.jobs.jobs.gooseherd.name",
+  "rules.jobs.jobs.honey-gatherer.name",
+  "rules.jobs.jobs.horse-trader.name",
+  "rules.jobs.jobs.jar-trader.name",
+  "rules.jobs.jobs.market-gardener.name",
+  "rules.jobs.jobs.net-mender.name",
+  "rules.jobs.jobs.oat-farmer.name",
+  "rules.jobs.jobs.officer.name",
+  "rules.jobs.jobs.orchard-keeper.name",
+  "rules.jobs.jobs.ploughman.name",
+  "rules.jobs.jobs.potato-grower.name",
+  "rules.jobs.jobs.potter.name",
+  "rules.jobs.jobs.poultry-keeper.name",
+  "rules.jobs.jobs.quartermasters-clerk.name",
+  "rules.jobs.jobs.rye-farmer.name",
+  "rules.jobs.jobs.shearer.name",
+  "rules.jobs.jobs.sheepskin-trader.name",
+  "rules.jobs.jobs.shepherd.name",
+  "rules.jobs.jobs.smith.name",
+  "rules.jobs.jobs.soldier-on-leave.name",
+  "rules.jobs.jobs.spice-merchant.name",
+  "rules.jobs.jobs.stable-hand.name",
+  "rules.jobs.jobs.stonecutter.name",
+  "rules.jobs.jobs.surveyor.name",
+  "rules.jobs.jobs.swineherd.name",
+  "rules.jobs.jobs.tanner.name",
+  "rules.jobs.jobs.tax-clerk.name",
+  "rules.jobs.jobs.thresher.name",
+  "rules.jobs.jobs.trophy-hunters-servant.name",
+  "rules.jobs.jobs.weaver.name",
+  "rules.jobs.jobs.wheelwright.name",
   "rules.moon.periods.major.name",
   "rules.moon.periods.minor.name",
   "rules.pantry.ingredients.allspice.name",

@@ -15,7 +15,7 @@
 //   (`CARAVAN_SIZE`) arrive together and lodge two nights on the way out; `CARAVAN_TRIP` days later they lodge one
 //   night on the way back. Most hands come again (`CARAVAN_FAMILIAR`); they are kept in `folk.crew`, never in `away`.
 // Who walks in on a day: every traveller lodging, each local by their kind's chance (`WALK_IN`), plus the named
-//   regulars, each by their own chance (`REGULARS`).
+//   regulars, each by their own chance (`REGULARS`); the Drunk at his own hours, late in the day (`REGULAR_HOURS`, 8.34).
 // When: a local or a regular: a d12 on `ARRIVALS` for the part of the day they walk in, then a minute in that part;
 //   a d4 parts of the day, out by the next dawn at the latest. A traveller lodging: back in from the day on a d6 of
 //   `LODGERS_BACK`, before the evening, and in through supper and the night, out in the dawn's first hour (D254), so
@@ -64,6 +64,8 @@ import { namedNpc, rolledGroup, rollNpc } from './people.js';
  * @property {boolean} [lodging]  A traveller lodging: in through supper and the night (D254).
  * @property {boolean} [first]  A lodger's first day of their stay: the day they bring something for the stew (D255).
  * @property {string} [mood]  A guest's mood as they walk in, rolled for this visit (D243).
+ * @property {boolean} [listed]  A named person whose own events bring them, on the list while their figure stands
+ *   (8.34, `whoIsIn` in crowd.js); never in a rolled day.
  * @property {number} arrive
  * @property {number} leave
  *
@@ -301,13 +303,24 @@ export const isLocal = (group) => LOCALS.has(group);
 
 /**
  * The named people who come to the inn by the mock, and one day in how many each comes: the Onion Grandma every day
- * (docs/ideas.md, "The named people"). The innkeeper is left out (the innkeeper is the inn), and so are the people whose own
- * events bring them (the gourmet, the scholar, the junk collector) until those events read the inn list. Claude's
- * guess.
+ * (docs/ideas.md, "The named people"). Their figures in the room follow the list (8.34, D256: `needs: in-inn drunk`).
+ * The innkeeper is left out (the innkeeper is the inn), and so are the people whose own events bring them (the gourmet,
+ * the scholar): their figures follow their events, and the list shows them while their figures stand (`listed`,
+ * src/engine/crowd.js). Claude's guess.
  * @type {Record<string, number>}
  * @knob
  */
 export const REGULARS = { 'onion-grandma': 1, drunk: 1, alchemist: 6, 'scrap-dealer': 6 };
+
+/**
+ * The regulars who keep hours of their own (8.34, D256), rather than the d12 of `ARRIVALS`: the part of the day they
+ * walk in, on a d6, and in until the next dawn's first hour, as a lodger is. The Drunk comes in late in the
+ * afternoon (sunset's first hour) or in the evening and drinks on into the night, so the list and his figure agree
+ * and his tale (D231) still comes at night. Claude's guess.
+ * @type {Record<string, PartOfDay[]>}
+ * @knob
+ */
+export const REGULAR_HOURS = { drunk: ['sunset', 'sunset', 'sunset', 'evening', 'evening', 'evening'] };
 
 /**
  * When someone walks in, on a d12: the evening busiest, a few at night (the owner's example: in at Night, out at
@@ -369,11 +382,12 @@ function rollStay(parts, dice) {
 
 /**
  * A traveller lodging's day (D254): back in from the day at a part off the d6 (`LODGERS_BACK`), always before the
- * evening, and in through supper and the night, out in the next dawn's first hour.
- * @param {Stretch[]} parts @param {Dice} dice
+ * evening, and in through supper and the night, out in the next dawn's first hour. A regular who keeps their own
+ * hours (`REGULAR_HOURS`, 8.34) walks in the same way, off their own d6.
+ * @param {Stretch[]} parts @param {Dice} dice @param {PartOfDay[]} [hours]  Six parts of the day, one a face of the d6.
  */
-function rollLodging(parts, dice) {
-  const part = LODGERS_BACK[dice.roll6() - 1];
+function rollLodging(parts, dice, hours = LODGERS_BACK) {
+  const part = hours[dice.roll6() - 1];
   const i = parts.findIndex((s) => s.part === part);
   return { arrive: minuteIn(parts[i], dice), leave: minuteIn(parts[parts.length - 1], dice) };
 }
@@ -393,7 +407,7 @@ export function rollInnDay(minutes, dice, folk) {
   /** @type {Visit[]} */
   const visits = [];
   for (const [id, oneIn] of Object.entries(REGULARS)) {
-    if (dice.getRandomNumber(1, oneIn) === 1) visits.push({ id, ...rollStay(parts, dice) });
+    if (dice.getRandomNumber(1, oneIn) === 1) visits.push({ id, ...(REGULAR_HOURS[id] ? rollLodging(parts, dice, REGULAR_HOURS[id]) : rollStay(parts, dice)) });
   }
   const { moods } = content.rules.personality;
   const named = folk.caravan?.named;

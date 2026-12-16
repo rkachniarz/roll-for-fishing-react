@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schemas/chatter.schema.json",
+  "id": "guest-townsfolk",
+  "placeholder": true,
+  "lines": [
+    { "id": "evening", "text": "Same faces, same stew. I like it." },
+    { "id": "news", "text": "Heard there's a caravan coming. Or going." },
+    { "id": "busy", "text": "Busy day. Busy, busy.", "moods": ["tired", "impatient"] },
+    { "id": "glad", "text": "Fine evening for it, isn't it?", "moods": ["glad", "content", "mellow"] },
+    { "id": "grumble", "text": "Don't talk to me about the roof.", "moods": ["angry", "bored", "sad"] },
+    { "id": "worried", "text": "The lake's been strange of late.", "moods": ["worried"] },
+    { "id": "drunk", "text": "Who moved the floor?", "moods": ["drunk"] }
+  ]
+}

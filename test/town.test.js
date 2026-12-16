@@ -25,6 +25,7 @@ import { placeOpen, spotKnown } from '../src/engine/knowledge.js';
 import { hotspotAt, hotspotsHere, insideHere, paneHere, tapHotspot } from '../src/engine/hotspots.js';
 import { createRng } from '../src/rng.js';
 import { diceFor } from '../src/dice.js';
+import { whileIn } from './inn-today.js';
 
 /** @typedef {import('../src/engine/state.js').GameState} GameState */
 
@@ -233,8 +234,8 @@ test("the inn's big table: its own spot, the list of who is in opening there, ba
   assert.equal(paneHere(inn), null, 'no pane in the main room');
   assert.ok(!hotspotsHere(inn).some((h) => h.id === 'slate'), 'the slate is gone: the table has the list');
   // The drunk stands at the table's end, his box all over it: the small table is tapped first, the drunk above it.
-  const drunk = /** @type {GameState} */ ({ ...inn, time: 19 * 60 });
-  assert.ok(hotspotsHere(drunk).some((h) => h.id === 'drunk'), 'the drunk is in at evening');
+  const drunk = whileIn(inn, 'drunk');
+  assert.ok(hotspotsHere(drunk).some((h) => h.id === 'drunk'), 'the drunk is in late in the day (8.34)');
   assert.equal(hotspotAt(drunk, { x: 5, y: 150 })?.id, 'table', 'the table, with the drunk at it');
   assert.equal(hotspotAt(drunk, { x: 5, y: 100 })?.id, 'drunk', 'the drunk above it');
   const sit = tapHotspot(inn, 'table');
@@ -245,7 +246,7 @@ test("the inn's big table: its own spot, the list of who is in opening there, ba
   assert.equal(table.state.time, inn.time, 'no time to cross the room');
   assert.equal(insideHere(table.state)?.id, 'inn-table', 'drawn as an inside');
   assert.equal(paneHere(table.state), 'guests', 'who is in opens at the table');
-  assert.deepEqual(hotspotsHere(table.state).map((h) => h.id), ['stand-up']);
+  assert.deepEqual(hotspotsHere(table.state).filter((h) => !h.guest).map((h) => h.id), ['stand-up'], 'and whoever of the crowd sits there (8.34)');
   assert.equal(hotspotAt(table.state, { x: 128, y: 250 })?.id, 'stand-up', 'the bottom edge');
   assert.deepEqual(tapHotspot(table.state, 'stand-up'), { state: table.state, events: [], go: 'inn' }, 'back to the main room');
 });
