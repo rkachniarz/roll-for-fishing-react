@@ -64,6 +64,10 @@ test('a guest who eats a Hearty bowl turns content, glad if the player\'s fish w
   assert.equal(glad.mood, rules.goodPot.withFish);
   assert.equal(glad.fed, 1);
   assert.equal(eatenBy({}, visit, withFish, now)['guest/70'], undefined, 'someone never remembered is left alone');
+  // A named person keeps their file's mood (never rolled again), but warms to the player all the same.
+  const drunk = eatenBy({ drunk: { visits: 3, first: 0, last: now + 60 } }, { id: 'drunk', arrive: now - 60, leave: now + 60 }, withFish, now).drunk;
+  assert.equal(drunk.mood, undefined);
+  assert.equal(drunk.fed, 1);
 });
 
 test("Hearty bowls with the player's fish warm a guest to them: one step every few, as far as Liked (8.37, D258)", () => {

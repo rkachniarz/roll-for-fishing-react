@@ -35,6 +35,8 @@ game: at the inn, tap the innkeeper, "Help out".
 
 - **Glad or content:** a Hearty bowl makes a guest glad if your fish was in it, content if not; no die. Right, or
   should a good pot sometimes leave them as they were?
+- **The named people keep their own mood** (the Drunk stays drunk, the Onion Grandma mellow) after a good pot, since
+  theirs is never rolled again; they still warm to you. Should they be cheered too, for a day?
 - **Liked after three Hearty bowls with your fish,** one step from Neutral, and the stew stops there (never Beloved).
   With a fish every day the first guests got there from day 12. Too quick, too slow?
 - **Once a day:** the dishes and the people's job once a day each; filleting whenever a fish of yours waits in prep.

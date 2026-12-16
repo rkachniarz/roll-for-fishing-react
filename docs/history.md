@@ -1596,7 +1596,8 @@ and D219 (the last with all of the phase stood in on the engine before it); what
 ## The stew's second part (2026-12-16)
 
 - **8.37** A good pot's mood, the inn jobs, the pot's picture (D258). **A good pot, a good mood:** a guest who eats a
-  Hearty bowl turns content, glad if the player's fish was potent in it, remembered as their mood, so their chatter
+  Hearty bowl turns content, glad if the player's fish was potent in it (a guest from outside; the named people keep
+  their own), remembered as their mood, so their chatter
   warms (a line about the stew per group for glad and content); every three Hearty bowls with the player's fish move
   their standing with the player one step, as far as Liked (`eatenBy`, a count `fed` in their memory). **The inn
   jobs** (`src/engine/inn-jobs.js`): "Help out" on the inn's page opens a jobs window (a vendor of a new kind, `jobs`),
@@ -1615,17 +1616,17 @@ and D219 (the last with all of the phase stood in on the engine before it); what
 
   | Done daily at 15:00 | Kinds potent | Bowl | Hearty | Fish potent after | Guests glad / content a day | Guests Liked (three runs) |
   |---|---|---|---|---|---|---|
-  | nothing (the fish only) | 3.7 | 220 min | 31% | 270 min | 0.58 / 0.51 | 34 |
-  | filleting | 3.6 | 221 min | 28% | 180 min | 0.71 / 0.41 | 40 |
-  | the dishes | 4.1 | 319 min | 31% | 270 min | 0.48 / 0.65 | 31 |
-  | wood (a dwarf, on its days) | 4.0 | 296 min | 32% | 254 min | 0.62 / 0.71 | 33 |
-  | foraging (an orc, on its days) | 3.8 | 220 min | 37% | 270 min | 0.57 / 0.51 | 35 |
-  | the larder (a human, on its days) | 4.2 | 227 min | 42% | 270 min | 0.82 / 0.65 | 47 |
-  | filleting, the dishes, the larder | 4.6 | 319 min | 36% | 180 min | 0.99 / 0.69 | 83 |
-  | filleting, the dishes, wood | 4.3 | 365 min | 28% | 163 min | 0.83 / 0.68 | 60 |
-  | filleting, the dishes, foraging | 4.2 | 322 min | 31% | 180 min | 0.80 / 0.62 | 54 |
+  | nothing (the fish only) | 3.7 | 220 min | 31% | 270 min | 0.51 / 0.42 | 34 |
+  | filleting | 3.6 | 221 min | 28% | 180 min | 0.64 / 0.34 | 40 |
+  | the dishes | 4.1 | 319 min | 31% | 270 min | 0.41 / 0.56 | 31 |
+  | wood (a dwarf, on its days) | 4.0 | 296 min | 32% | 254 min | 0.55 / 0.62 | 33 |
+  | foraging (an orc, on its days) | 3.8 | 220 min | 37% | 270 min | 0.51 / 0.44 | 35 |
+  | the larder (a human, on its days) | 4.2 | 227 min | 42% | 270 min | 0.74 / 0.54 | 47 |
+  | filleting, the dishes, the larder | 4.6 | 319 min | 36% | 180 min | 0.90 / 0.59 | 83 |
+  | filleting, the dishes, wood | 4.3 | 365 min | 28% | 163 min | 0.74 / 0.57 | 60 |
+  | filleting, the dishes, foraging | 4.2 | 322 min | 31% | 180 min | 0.71 / 0.52 | 54 |
 
-  Without the player's fish: 2.7 kinds, bowls of 111 minutes, Hearty on 4%, 0.62 guests content a day; with the dishes
+  Without the player's fish: 2.7 kinds, bowls of 111 minutes, Hearty on 4%, 0.59 guests content a day; with the dishes
   alone (no fish) the pork made it 3.3 kinds, 200 minutes and Hearty on 16%. The pork was potent at supper on about
   half the evenings (44 to 51%). With the fish alone the first guests reached Liked from day 12. Filleting makes Hearty
   at 20:00 a little rarer: the fish is in by 18:00, so more of the supper's guests eat it (more glad, more Liked) and

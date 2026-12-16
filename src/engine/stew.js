@@ -465,8 +465,10 @@ export function stepStew(state, before, days, dice) {
 }
 
 /**
- * A guest eats a bowl (8.37, D258): if it is Hearty, they turn `goodPot.withFish` (glad) if the player's fish is
- * potent in it, else `goodPot.without` (content), remembered as their mood (D243), so their chatter warms; and a
+ * A guest eats a bowl (8.37, D258): if it is Hearty, a guest from outside turns `goodPot.withFish` (glad) if the
+ * player's fish is potent in it, else `goodPot.without` (content), remembered as their mood (D243) until their next
+ * day is rolled, so their chatter warms (a named person keeps their file's mood, which is never rolled again: the
+ * Drunk would be glad for good after one supper); and a
  * Hearty bowl with the player's fish counts towards their standing with the player: every `bowls` of them, one step
  * up, as far as `most` (Liked comes over time). Returns new memories; someone never remembered (the people their
  * events bring, never on a rolled day) is left alone.
@@ -482,12 +484,13 @@ export function eatenBy(memories, visit, pot, at) {
   if (!memory || !isHearty(pot, at)) return memories;
   const good = content.rules.stew.goodPot;
   const withFish = potentNow(pot, at).some((i) => i.fish && i.by === 'player');
-  if (!withFish) return changeMemory(memories, key, { mood: good.without });
+  const cheered = (/** @type {string} */ mood) => (visit.guest !== undefined ? { mood } : {});
+  if (!withFish) return changeMemory(memories, key, cheered(good.without));
   const order = content.rules.standings.standings.map((/** @type {{ id: string }} */ s) => s.id);
   const fed = (memory.fed ?? 0) + 1;
   const now = order.indexOf(standingWithPlayer(memory));
   const up = fed >= good.bowls && now < order.indexOf(good.most);
-  return changeMemory(memories, key, { mood: good.withFish, fed: up ? 0 : fed, ...(up ? { standing: order[now + 1] } : {}) });
+  return changeMemory(memories, key, { ...cheered(good.withFish), fed: up ? 0 : fed, ...(up ? { standing: order[now + 1] } : {}) });
 }
 
 /**
