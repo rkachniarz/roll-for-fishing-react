@@ -13,6 +13,57 @@ creatures and names from, with 18 game ideas, is in [ideas/kashubian-lore.md](id
 
 Newest first.
 
+## The Mage Tower and its pool (2026-12-16)
+
+The owner's design talk of 2026-12-15/16 (RoF Creative). Replaces the placeholder "Mage Tower pools" (D110): there is
+**one pool**, never "pools". It goes **into the demo**. Engine work: DEV_PLAN.md, to be planned.
+
+**Magic in the world.** A classic world with magic: magic runs underground, like water or ore, in lines, pockets and
+deserts. Strong spots draw people who know what to look for. The elves mapped them (where lines cross, pockets of
+power) and built **towers** there, reaching above and below ground to tap the source below. The towers are a
+**network**, all elven leftovers. *Claude's guess, not confirmed:* the lake itself sits on a huge crossing, which is
+why its water is magic and why the elves put their capital there.
+
+**The towers today.** No elves are left, but every tower still has a magic user in it. The lake's tower answers to the
+**mages' guild in the City** (the human mages' university of "The last war with Ferrstad"). Mages rotate, but a tower
+is usually a post for life, a tenure. The lake's tower stands on the **eastern edge of the forest's sunny heart**
+(north of the lake, ringed by the dark swamp); the map's mark should move there (now at the paper's top). It is
+**whole, untouched by time**: a slender pale elven spire, kept perfect by the magic below, which is why a tenure there
+is prized.
+
+**The pool.** More or less natural: a deep pond (a Polish *staw*) fed by groundwater, where groundwater and magic run
+close and mix. It lies in the old mage's **walled garden at the tower's foot**: stone edging, lilies, the tower rising
+behind the water. The owner will bring a koi pond photo for the painting.
+
+**The old mage** was very old and barely alive at the end, kept going mostly by the pool's water. Fascinated by life
+and how it meets magic, he **seeded the pool with koi and goldfish**, which grew strange and multiplied until there
+are far too many.
+
+**The Mage of the Tower** (her title) is **Milena**, young and wanting to help everyone. She was the old mage's
+**last apprentice**: she nursed him through his last years, and the guild gave her the tenure young, so she inherited
+his mess and his fish (and won't just poison them). The player builds **standing** with her; it needn't do much yet.
+
+**The quest.**
+- **She comes to the inn** looking for a fisher, **2d10+10 days after the dwarf gourmet's order is done** (`dwarf-gourmet`): word
+  of a fisher who catches anything has reached the tower.
+- **Mages don't walk:** she **teleports** to the tower with the player. After that the pool is **a spot on the map**
+  like any other.
+- **The cull:** every fish caught there really thins the pool (D157's pools); once it falls below a healthy number
+  she says so. The fish **breed back**, so she may ask again.
+- **The reward:** at the end she dunks the player's bucket in the pool, making it **bigger on the inside: +8 fish**
+  on top of whatever the bucket held (`bucketSize`).
+
+**The fish:** koi and goldfish only, the old mage's (goldfish grow huge loose in ponds, as they really do). They are
+**visibly magical**, drawn as their own fish (glowing at night, a koi with a dragon's whiskers…), and **many are class
+fish (D114), Witches and Shamans**: the existing classes, no new one.
+
+**After the demo:** the tower network could carry the player elsewhere in the world for small quests, as the tower
+pool and the sewers are now. The three map fragments ("towers and pools, and a path between them") become the
+network's map, a later find, not the way to this tower.
+
+**Names to fix in content** (text only; ids are permanent, D44): the place "The Mage Tower pools", the spot "the first
+pool", the fragments' flavour.
+
 ## What's left of the elven valley (2026-12-13)
 
 The answer to "what are the signs that the story happened?" (the story is below). Agreed with the owner in the
