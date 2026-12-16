@@ -305,6 +305,27 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
   arrival weights); and City guests' moods as they arrive (glad when Celebrating, worried when Tense). Its own
   stream or the `inn` stream, by CLAUDE.md's rules.
 
+- [ ] **8.39** Standings in play: the reputation pane, the see-saw and the dials between groups (`docs/ideas.md`,
+  "Standing, a see-saw" under "Frontier and Wildlands people"; D240's standings; the owner's answers of
+  2026-12-16).
+  - **A reputation pane in the book** (not the character pane), as WoW's Reputation tab (D29): each group the player
+    has met, a bar and its step (Hated, Wary, Neutral, Liked, Beloved), no numbers beyond the bar.
+  - **Green acts raise the Wild Folk and lower the Kingdom and the City** (the see-saw): releasing small fish (the
+    Conservationist's count exists), helping runaways (sparing or hiding the escaped prisoner, 8.18; the bounty
+    board already closes), bringing amber, and the honest answer. **Amber:** add `Small Piece of Amber` and `Chunk of
+    Amber` to the swamp's white item pool now (placeholders; their use comes later). **Lies:** `[Lie]` choices in
+    events may come now or later; only a lie told to the Wild Folk counts (they aren't omniscient). Selling raw fish
+    fairly is left out for now.
+  - **Every dial is a see-saw:** the player's standing with one group nudges its friends a little up and its rivals
+    a little down, by the dials between groups.
+  - **Dials between groups** (villagers and the Wild Folk start at mild curiosity, the City and the villagers
+    friendly…; numbers Claude's, as knobs): moved for now by 8.38's City mood and the omens (Tense: the Kingdom and
+    the Wild Folk cool; a blood moon: the villagers wary of the Wild Folk), drifting slowly back. The pilgrimage and
+    the incursions come with their own sims.
+  - **What the dials change:** chatter between groups when both are in the inn (D240's `as`: "Ah, the khan is
+    here."; side-eye when cool), and who sits with whom (8.34's places: groups that like each other share the big
+    table, cool ones keep apart).
+
 - [ ] **8.15** The peoples in play (D188): what being a dwarf, a human or an orc changes for the player beyond looks,
   and an event branching on the player's people (`{race}` in event text came with 8.30, D231). Questions for
   the owner before it starts: which differences (stats, perks, prices, how townsfolk greet them), and how big.
