@@ -229,6 +229,7 @@ gets a white ring, a slot it may go to an `--accent` ring.
 | Character creation | One row per face part, arrows either side | D188, D189 |
 | The Who list | Who is in the inn, opened on sitting at its big table (D253): a plain table of name, role (a guest's job, 8.34) and when each came in, under the day and time (`guestsPane`, `src/ui/panels.js`); the same people the room draws (`whoIsIn`) | D248, D253, D244, D256 |
 | Nameplates | A guest at the inn tapped: their name and `<job>` over what they say, as WoW puts a title under an NPC's name (`src/ui/chatter.js`) | D256 |
+| The mouseover tooltip | Anyone the Who list has in, hovered with a mouse: their name in `--accent` and `<job>` under it in a tooltip in the scene's bottom right corner, WoW's default place, clear of the line over their head (`hoverGuest`, `src/ui/places.js`; `showTipInCorner`, `src/ui/tooltip.js`); a tap does what it did | D256 (8.41) |
 | The book frame | A readable item opens in a window of its own on right-click or a long press: its name as the title, a parchment page, Prev and Next once the text is longer than a page (`src/ui/book.js`, 13.8) | D202, D111 |
 
 **From elsewhere:** the dice thrown across the scene as on a table (D99); an event's lines in the log in a colour of

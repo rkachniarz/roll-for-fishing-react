@@ -409,6 +409,8 @@ const UI_STRINGS = {
   // A guest tapped in the inn (8.34, D256): their name and job over their line, as WoW's nameplate puts a title
   // under a name.
   'crowd.who': '{name} <{job}>',
+  // A guest hovered with a mouse (8.41): WoW's mouseover tooltip, the name as its title and the job under it.
+  'crowd.job': '<{job}>',
 
   // ---- The night, the town and the stew (R17-R21, D123) ----
   // The HUD hides the weekday (D202); these stay for later use, and the dev bench shows them.

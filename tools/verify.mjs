@@ -1634,11 +1634,28 @@ await check("who is in the inn: the big table opens the list of names and roles,
   // A guest at the table tapped (8.34, D256): their name and <job> over their head, and a line under it.
   const seated = Object.entries(/** @type {Record<string, { x: number, y: number }>} */ (JSON.parse((await page.getAttribute('body', 'data-hotspots')) ?? '{}'))).find(([id]) => id.startsWith('crowd-'));
   if (seated) {
+    // Hovered with the mouse first (8.41): their name and <job> in a tooltip, as WoW's mouseover.
+    await page.mouse.move(seated[1].x, seated[1].y);
+    await page.waitForSelector('.tip', { timeout: 2000 }).catch(() => {});
+    const tip = await page.evaluate(() => [...document.querySelectorAll('.tip p')].map((p) => p.textContent ?? ''));
+    report('who is in the inn: a guest hovered shows their name and <job> in a tooltip', tip.length === 2 && tip[0].length > 0 && /^<.+>$/.test(tip[1]), JSON.stringify(tip));
+    // In the scene's bottom right corner, as WoW's, clear of the line over their head.
+    const corner = await page.evaluate(() => {
+      const t = document.querySelector('.tip')?.getBoundingClientRect();
+      const f = document.getElementById('sceneWrap')?.getBoundingClientRect();
+      return t && f ? { right: f.right - t.right, bottom: f.bottom - t.bottom } : null;
+    });
+    report('who is in the inn: the tooltip sits in the scene\'s bottom right corner', Boolean(corner && corner.right >= 0 && corner.right < 20 && corner.bottom >= 0 && corner.bottom < 20), JSON.stringify(corner));
+    await page.locator('#sceneWrap').screenshot({ path: 'dist/verify/inn-table-hover.png' });
     await page.mouse.click(seated[1].x, seated[1].y);
     await page.waitForSelector('.chatter .chatter-who', { timeout: 2000 }).catch(() => {});
     const said = await page.evaluate(() => ({ who: document.querySelector('.chatter .chatter-who')?.textContent ?? '', line: document.querySelector('.chatter')?.lastChild?.textContent ?? '' }));
     report('who is in the inn: a guest tapped at the table says who they are, <job> and all, and a line', /^\S.* <.+>$/.test(said.who) && said.line.length > 0 && !(await page.isVisible('#event[open]')), JSON.stringify(said));
     await page.locator('#sceneWrap').screenshot({ path: 'dist/verify/inn-table-guest.png' });
+    // The tooltip goes when the pointer leaves them.
+    await page.mouse.move(2, 2);
+    await page.waitForSelector('.tip', { state: 'detached', timeout: 2000 }).catch(() => {});
+    report('who is in the inn: the tooltip goes when the pointer leaves the guest', !(await page.isVisible('.tip')));
   } else report('who is in the inn: a guest at the table to tap (none sat there this time)', true);
   // Standing up along the bottom edge, back in the main room.
   const up = /** @type {Record<string, { x: number, y: number }>} */ (JSON.parse((await page.getAttribute('body', 'data-hotspots')) ?? '{}'))['stand-up'];

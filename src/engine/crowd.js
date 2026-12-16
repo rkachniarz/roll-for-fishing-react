@@ -341,12 +341,25 @@ export const crowdChatter = (group) => `guest-${group}`;
  * @returns {{ name: string, job: string, who: string, line: string | null } | null}
  */
 export function guestTap(state, key, rand) {
+  const who = guestName(state, key);
+  if (!who) return null;
+  const { name, job, group, mood } = who;
+  return { name, job, who: t('crowd.who', { name, job }), line: pickLine(state, crowdChatter(group), rand, null, mood) };
+}
+
+/**
+ * Who a guest in now is, as a tap and a hover show them (8.34, 8.41): their name and job, with their group and mood;
+ * null if they aren't in. Draws nothing, so the pointer passing over them changes nothing.
+ * @param {GameState} state
+ * @param {string} key  `memoryKey`.
+ * @returns {{ name: string, job: string, group: Group, mood: string } | null}
+ */
+export function guestName(state, key) {
   const visit = whoIsIn(state).find((v) => memoryKey(v) === key);
   if (!visit) return null;
   const npc = visitor(state.seed, visit, state.inn?.memories);
   const name = t('person.fullName', { name: t(npc.name), surname: npc.surname ? t(npc.surname) : '' }).trim();
-  const job = jobOf(npc);
-  return { name, job, who: t('crowd.who', { name, job }), line: pickLine(state, crowdChatter(npc.group), rand, null, npc.mood) };
+  return { name, job: jobOf(npc), group: npc.group, mood: npc.mood };
 }
 
 /**

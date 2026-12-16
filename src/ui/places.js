@@ -7,7 +7,7 @@
 import { poolKey } from '../engine/champions.js';
 import { diveRollWon, diveStrike, endDive, landJump } from '../engine/dive.js';
 import { sayNow } from '../engine/chatter.js';
-import { guestTap } from '../engine/crowd.js';
+import { guestName, guestTap } from '../engine/crowd.js';
 import { arrive } from '../engine/events.js';
 import { waterAt } from '../engine/features.js';
 import { hotspotAt, hotspotsHere, insideHere, tapHotspot, tappable } from '../engine/hotspots.js';
@@ -28,6 +28,7 @@ import { logEvents } from './log-lines.js';
 import { $, audio, canvas, castInProgress, chatterClocks, chatterLayer, looking, reducedMotion, save, scene, sceneryDraw, setState, settings, state } from './page.js';
 import { travelTo } from './panes.js';
 import { render } from './render.js';
+import { hideTip, showTipInCorner, tipOn } from './tooltip.js';
 
 /** @typedef {import('../engine/state.js').GameState} GameState */
 
@@ -443,11 +444,39 @@ const hookCursor = (() => {
   // The hotspot is the hook's point.
   return `url(${c.toDataURL()}) 2 20, crosshair`;
 })();
+/** The guest whose tooltip shows now, by their hotspot's id, or ''. */
+let hovered = '';
+
+/**
+ * A guest at the inn hovered with a mouse (8.41): their name and job in a tooltip in the scene's bottom
+ * right corner, as WoW's mouseover shows an NPC's name and title there, clear of the line over their head; gone when the pointer leaves them. Anyone the Who list has in, the named
+ * figures too (a named person's role as their job); nobody else (the innkeeper is the inn). A tap still does what it
+ * did: a guest's line (D256), a named figure's event.
+ * @param {import('../engine/hotspots.js').Hotspot | null} spot  What the pointer is over.
+ */
+function hoverGuest(spot) {
+  // Anyone the Who list has in: the crowd by their key, a named figure by their person (the Drunk, the gourmet…).
+  const key = spot?.guest ?? spot?.person;
+  const id = key && state && !state.event ? /** @type {NonNullable<typeof spot>} */ (spot).id : '';
+  if (id === hovered && (!id || tipOn(canvas))) return;
+  if (hovered && tipOn(canvas)) hideTip();
+  hovered = '';
+  if (!id || !key || !spot || !state) return;
+  const who = guestName(state, key);
+  if (!who) return;
+  showTipInCorner(canvas, $('sceneWrap'), { title: who.name, colour: 'var(--accent)', lines: [{ text: t('crowd.job', { job: who.job }) }] });
+  hovered = id;
+}
+
 /** The pointer over the scene follows what is under it: once, at the start. */
 export function setupCursor() {
+  canvas.addEventListener('pointerleave', (e) => {
+    if (e.pointerType === 'mouse') hoverGuest(null);
+  });
   canvas.addEventListener('pointermove', (e) => {
     if (!state || e.pointerType !== 'mouse') return;
     const p = scene.toScene(e.clientX, e.clientY);
+    hoverGuest(state.dive || state.jump ? null : hotspotAt(state, p));
     let cursor = 'default';
     if (state.dive) cursor = scene.viewHit(p)?.kind === 'fish' ? hookCursor : 'default';
     else if (state.jump) cursor = scene.viewHit(p)?.kind === 'target' ? hookCursor : 'default';

@@ -44,6 +44,26 @@ export function showTip(at, tip) {
 }
 
 /**
+ * A tip in the bottom right corner of a frame, as WoW's mouseover tooltip sits by default (8.41: a guest at the inn
+ * hovered in the scene), so it never covers what is said over someone's head. It stays until `hideTip` or a press
+ * outside `at`. With a mouse only: nothing needs hover (D10), so a tap does what it always did.
+ * @param {HTMLElement} at  What it belongs to (the scene's canvas).
+ * @param {HTMLElement} frame  Whose corner it sits in (the scene's frame).
+ * @param {Tip} tip
+ */
+export function showTipInCorner(at, frame, tip) {
+  openTip(at, tip);
+  if (!box) return;
+  const f = frame.getBoundingClientRect();
+  const b = box.getBoundingClientRect();
+  box.style.left = `${Math.round(Math.max(8, Math.min(f.right, window.innerWidth) - b.width - 8))}px`;
+  box.style.top = `${Math.round(Math.max(8, Math.min(f.bottom, window.innerHeight) - b.height - 8))}px`;
+}
+
+/** Whether the tip open now belongs to an element. @param {HTMLElement} at */
+export const tipOn = (at) => anchor === at;
+
+/**
  * Shows the tip, replacing any other; unlike `showTip`, never closes it.
  * @param {HTMLElement} at
  * @param {Tip} tip

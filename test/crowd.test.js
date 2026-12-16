@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { content, strings } from '../src/generated/content.js';
-import { CROWD_MOST, GOAL_SEATS, GROUP_TINTS, OVERFLOW, PLACES, TABLE_SHARE, crowdHotspots, guestTap, jobOf, placeAt, seatDay, wantedSeat, whoIsIn } from '../src/engine/crowd.js';
+import { CROWD_MOST, GOAL_SEATS, GROUP_TINTS, OVERFLOW, PLACES, TABLE_SHARE, crowdHotspots, guestName, guestTap, jobOf, placeAt, seatDay, wantedSeat, whoIsIn } from '../src/engine/crowd.js';
 import { REGULAR_HOURS, STAYS_AWAY, dayParts, inTheInn, memoryKey, rollInnDay, visitor } from '../src/engine/inn.js';
 import { hotspotAt, hotspotsHere, tapHotspot, tappable } from '../src/engine/hotspots.js';
 import { choicesNow, pickLine, seeSpeakers, sayNow, speakersHere, tickChatter } from '../src/engine/chatter.js';
@@ -338,6 +338,11 @@ test("a guest tapped: their name and job, and a line from their group's chatter 
   assert.ok(choicesNow(s, `guest-${npc.group}`, npc.mood).includes(/** @type {string} */ (said?.line)), 'a line of their group, for their mood');
   assert.equal(said?.line, pickLine(s, `guest-${npc.group}`, () => b.next(), null, npc.mood), 'drawn from the stream given (D4)');
   assert.equal(guestTap(s, 'guest/999999', () => 0.5), null, 'only someone in');
+  // Hovered (8.41): the same name and job, drawing nothing.
+  const hover = guestName(s, /** @type {string} */ (guest.guest));
+  assert.deepEqual([hover?.name, hover?.job], [said?.name, said?.job]);
+  assert.equal(guestName(s, 'guest/999999'), null);
+  assert.equal(guestName(s, 'innkeeper'), null, 'the innkeeper is the inn, not on the list');
   // Every group's file has a line for every mood.
   for (const group of Object.keys(GROUP_TINTS)) {
     for (const mood of content.rules.personality.moods) assert.ok(choicesNow(s, `guest-${group}`, mood).length >= 2, `${group} ${mood}`);
