@@ -44,7 +44,7 @@ are far too many.
 his mess and his fish (and won't just poison them). The player builds **standing** with her; it needn't do much yet.
 
 **The quest.**
-- **She comes to the inn** looking for a fisher, **once the dwarf gourmet's order is done** (`dwarf-gourmet`): word
+- **She comes to the inn** looking for a fisher, **2d10+10 days after the dwarf gourmet's order is done** (`dwarf-gourmet`): word
   of a fisher who catches anything has reached the tower.
 - **Mages don't walk:** she **teleports** to the tower with the player. After that the pool is **a spot on the map**
   like any other.
