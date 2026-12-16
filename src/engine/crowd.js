@@ -14,8 +14,12 @@
 //   they come (`seatDay`), so the same guests in are always in the same places, with no jitter between frames or
 //   reloads, and someone leaving never moves anyone else. Most sit at the big table (`TABLE_SHARE`); the rest go
 //   where what they came for takes them (`GOAL_SEATS`), else on round the room (`OVERFLOW`). At most `CROWD_MOST`
-//   figures stand in the room besides the innkeeper, the named people's own figures counted; anyone who walks in
-//   to a full room is in the list only, for their whole visit.
+//   figures stand in the room besides the innkeeper, the regulars' own figures counted by the day's list; anyone who
+//   walks in to a full room is in the list only, for their whole visit.
+// Trap: The seating reads the day's visits only, never flags, timers or bags: a regular counts against the cap while
+//   the day's list has them in, whatever else their figure needs (the Drunk still counts once the bog has him), and
+//   the people their events bring (`listed`) never count. Reading today's flags at a past arrival would re-seat the
+//   whole day when one changes (D256).
 // What they look like: the block-out's placeholder figure (D194), their skin and hair from their face, their clothes
 //   tinted by their group (`GROUP_TINTS`), until CR-5 and 8.14. A tap shows their name and job over their head and a
 //   line from their group's chatter (`guest-<group>`, content/chatter/) for their mood (`guestTap`); their own
@@ -74,9 +78,10 @@ export const PLACES = [
 ];
 
 /**
- * How many figures stand in the room at most besides the innkeeper (the owner, 2026-12-16: "about 6"), the named
- * people's own figures (the Drunk, the Onion Grandma, the gourmet, the scholar) counted among them: someone who walks
- * in to a full room is in the list only. The named people never give up their places, as their events need them.
+ * How many figures stand in the room at most besides the innkeeper (the owner, 2026-12-16: "about 6"), the regulars'
+ * own figures (the Drunk, the Onion Grandma) counted among them while the day's list has them in: someone who walks
+ * in to a full room is in the list only. The people their events bring (the gourmet, the scholar) stand over it, as
+ * their visits hang on flags and timers that would re-seat the day if counted (D256); so up to two more at most.
  * @knob
  */
 export const CROWD_MOST = 6;
@@ -188,8 +193,8 @@ let lastSeating = null;
 /**
  * The day's places (8.34): the crowd's visits played through in the order they walk in (then by who they are), each
  * taking a free place, the one they want (`wantedSeat`) or the next (`OVERFLOW`), while fewer than `CROWD_MOST`
- * figures stand, the named people's own figures counted at that moment; and leaving it as they go. Stable: the same
- * day and the same state give the same places.
+ * figures stand, the regulars the day's list has in at that moment counted; and leaving it as they go. Stable: the
+ * same day gives the same places, whatever flags, timers or bags change during it (D256).
  * @param {GameState} state
  * @returns {Seating}
  */
@@ -198,16 +203,16 @@ export function seatDay(state) {
   /** @type {Seating} */
   const seating = new Map();
   if (!day) return seating;
-  const refs = [state.seed, day, state.flags, state.timers, state.bags, state.location, state.spot, state.inn?.memories];
+  const refs = [state.seed, day, state.inn?.memories];
   if (lastSeating && lastSeating.refs.every((r, i) => r === refs[i])) return lastSeating.seating;
-  const figures = guestFigures();
-  const own = new Set(figures.map((h) => h.person));
+  const own = new Set(guestFigures().map((h) => h.person));
   const crowd = day.visits.filter((v) => !v.id || !own.has(v.id)).sort((a, b) => a.arrive - b.arrive || memoryKey(a).localeCompare(memoryKey(b)));
+  const regulars = day.visits.filter((v) => v.id && own.has(v.id));
   /** @type {Map<string, { place: string, leave: number }>} */
   const taken = new Map();
   for (const v of crowd) {
     for (const [place, s] of taken) if (s.leave <= v.arrive) taken.delete(place);
-    const standing = figures.filter((h) => standsAt(state, h, v.arrive)).length;
+    const standing = regulars.filter((r) => r.arrive <= v.arrive && v.arrive < r.leave).length;
     let place = null;
     if (taken.size + standing < CROWD_MOST) {
       const npc = visitor(state.seed, v, state.inn?.memories);

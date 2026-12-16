@@ -913,6 +913,7 @@ How people look and what they are called: the parts and colours of a face, portr
 
 **Traps** (each file's `Trap:` lines; the file has the detail):
 
+- `src/engine/crowd.js`: The seating reads the day's visits only, never flags, timers or bags: a regular counts against the cap while
 - `src/engine/crowd.js`: Placement is looks only, and stable: the table or not is drawn from the game's seed and the person, never
 - `src/engine/crowd.js`: A place has a box in each view it shows in (`inn`, the main room; `table`, the big table's own spot): the
 - `src/engine/inn.js`: A day here starts at sunrise, not midnight (D241). The hours before dawn belong to the day before, so

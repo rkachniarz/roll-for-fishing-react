@@ -1717,13 +1717,15 @@ section(
   'Who is in the inn at an hour of a day, as the game has it (src/engine/crowd.js, D256): a new game on this seed, its people tended and its days rolled sunrise by sunrise from its own inn stream (D248, D254), and the room drawn as the game draws it: the main room and the big table from the player’s seat (D253), on their block-outs. The named people stand at their own places while the list has them in (the Drunk late in the day, the Onion Grandma by the hearth); the crowd take places as they walk in and keep them till they go, mostly at the big table, the rest by what they came for, about six figures at most; anyone past that is in the list only. A guest’s clothes are their group’s tint, their skin and hair their own. Placeholders until CR-5 and 8.14. Move the day and the hour to watch them come and go; “Places” outlines every place.',
   (body) => {
     const start = newGame({ seed, character: { name: 'Art', gender: 'f', classId: 'fish-fighter', stats: { fishingSkill: 3, fishFind: 5, lootFind: 7 }, luck: 0, xp: 0, look: /** @type {any} */ ({ people: 'human' }) } });
-    const first = dayParts(start.time)[0].from;
     /** The game's state at the sunrise of each day, the inn tended and rolled day by day. @type {import('./engine/state.js').GameState[]} */
     const days = [{ ...start, location: 'town', spot: 'inn', flags: { ...start.flags, 'met-innkeeper': true } }];
     const dayState = (/** @type {number} */ d) => {
       while (days.length <= d) {
-        const next = structuredClone(days[days.length - 1]);
-        next.time = first + days.length * 24 * 60 + 90;
+        const prev = days[days.length - 1];
+        const next = structuredClone(prev);
+        // Just past the next sunrise, from the day before's own end: sunrise moves with the season, so a whole day's
+        // minutes from the first sunrise could fall short of it.
+        next.time = /** @type {any} */ (dayParts(prev.time).at(-1)).to + 1;
         const { dice, commit } = diceFrom(next);
         stepInn(next, dice.inn);
         next.streams = commit();

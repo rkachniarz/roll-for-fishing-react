@@ -120,7 +120,19 @@ test("the Onion Grandma: met, then after a rolled wait she tells of the madman i
   assert.equal(again.timers['grandma-gossip'].time, s.timers['grandma-gossip'].time);
 
   assert.ok(!arrive(structuredClone(s)).some((e) => e.event === 'grandma-madman'), 'not before the wait is over');
-  s = { ...s, time: /** @type {number} */ (s.timers['grandma-gossip'].time) };
+  // The wait is over, but she tells it only while the list has her in (8.34): the inn's day caught up, a moment she
+  // is out waits, and the tale comes once she is in.
+  s = innToday({ ...s, time: /** @type {number} */ (s.timers['grandma-gossip'].time) });
+  const herVisit = (/** @type {GameState} */ g) => g.inn?.day.visits.find((v) => v.id === 'onion-grandma');
+  let visit = herVisit(s);
+  const out = !visit ? s.time : s.time < visit.arrive ? s.time : visit.leave;
+  assert.ok(!arrive(structuredClone({ ...s, time: out })).some((e) => e.event === 'grandma-madman'), 'waits while she is out');
+  for (let day = 1; !visit || visit.leave <= s.time; day++) {
+    assert.ok(day < 30, 'she comes within a month');
+    s = innToday({ ...s, time: s.time + DAY });
+    visit = herVisit(s);
+  }
+  s = { ...s, time: Math.max(s.time, visit.arrive) };
   arrive(s);
   assert.equal(s.event?.id, 'grandma-madman');
   assert.match(text(s), /previous madman who fished/);

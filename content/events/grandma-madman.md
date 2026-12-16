@@ -6,6 +6,7 @@ trigger: arrive
 # other two (the drunk's tale, Blackscale's ride). Her wait (grandma-gossip) is set when the player first meets her.
 needs: location town
 needs: spot inn
+needs: in-inn onion-grandma
 needs: flag grandma-met
 needs: timer-done grandma-gossip
 needs: no-flag swamp-way

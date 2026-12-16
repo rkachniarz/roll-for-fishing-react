@@ -103,6 +103,16 @@ const TEXT = {
 };
 
 const GENERATED = 'src/generated/content.js';
+
+/**
+ * Who the inn's list can ever have in by name (8.34, D256): the regulars and the caravan's two (src/engine/inn.js), so
+ * `in-inn <person>` for anyone else, who never comes, is refused. Read from the engine, which reads the content
+ * generated last time; null, and the check skipped, if that can't be loaded (no content generated yet).
+ */
+const ON_THE_LIST = await import('../src/engine/inn.js').then(
+  ({ REGULARS, CARAVAN_PEOPLE }) => new Set([...Object.keys(REGULARS), ...CARAVAN_PEOPLE]),
+  () => null,
+);
 const VALUES_SCHEMA = 'schemas/game-values.schema.json';
 const PLACEHOLDERS_DOC = 'docs/placeholders.md';
 const QUESTS_DOC = 'docs/quests.md';
@@ -890,6 +900,9 @@ function checkEvents(all, errors, warnings, root) {
     if (need.kind === 'vendor' && !all.vendors?.[need.id]) errors.push(`${where}: no vendor "${need.id}"`);
     if (need.kind === 'perk' && !all.perks[need.id]) errors.push(`${where}: no perk "${need.id}"`);
     if (need.kind === 'in-inn' && !all.people[need.id]) errors.push(`${where}: no person "${need.id}" in content/people/`);
+    else if (need.kind === 'in-inn' && ON_THE_LIST && !ON_THE_LIST.has(need.id)) {
+      errors.push(`${where}: "${need.id}" is never on the inn's list (REGULARS, CARAVAN_PEOPLE in src/engine/inn.js), so in-inn never holds`);
+    }
   };
 
   // Vendors (R18): their offers' needs are event words, read here once.
@@ -990,8 +1003,8 @@ function checkEvents(all, errors, warnings, root) {
     for (const h of loc.hotspots ?? []) speaks(`content/locations/${loc.id}.json (${h.id})`, h.chatter, Boolean(h.event || h.go));
     for (const spot of loc.spots ?? []) for (const h of spot.hotspots ?? []) speaks(`content/locations/${loc.id}.json (${spot.id}, ${h.id})`, h.chatter, Boolean(h.event || h.go));
   }
-  // The guests at the inn (8.34, D256): each says their group's file, named in code (CROWD_CHATTER, src/engine/crowd.js).
-  for (const group of ['villagers', 'townsfolk', 'dwarves', 'kingdom', 'city', 'settlers', 'wildlands']) speaks('src/engine/crowd.js (CROWD_CHATTER)', `guest-${group}`, true);
+  // The guests at the inn (8.34, D256): each says their group's file, named in code (crowdChatter, src/engine/crowd.js).
+  for (const group of ['villagers', 'townsfolk', 'dwarves', 'kingdom', 'city', 'settlers', 'wildlands']) speaks('src/engine/crowd.js (crowdChatter)', `guest-${group}`, true);
   for (const c of all.rules.champions?.classes ?? []) {
     speaks(`content/rules/champions.json (${c.id})`, c.chatter, false);
     if (all.chatter[c.chatter]?.lines.some((/** @type {any} */ l) => l.call)) errors.push(`content/rules/champions.json (${c.id}): "${c.chatter}" has calls, but a class fish can't be tapped to quiet them`);

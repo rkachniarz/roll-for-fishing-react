@@ -166,7 +166,9 @@ const LAND_ONE_IN = { villagers: 2, townsfolk: 4, city: 4, kingdom: 6 };
 
 /**
  * The jobs a guest of a group and home rolls from (8.34, D256): the most particular list in content/rules/jobs.json,
- * `<group>-<home>-<ring>`, then `<group>-<home>`, then the group's own; retired jobs left out.
+ * `<group>-<home>-<ring>`, then `<group>-<home>`, then the group's own; retired jobs left out. A job is drawn from
+ * this list each time a guest is rolled, never saved, so changing a list (a job added, reweighted or retired) changes
+ * the jobs of guests already met; nothing else of theirs shifts (D256).
  * @param {Group} group @param {string} home @param {number} [ring]
  * @returns {[string, number][]}
  */
@@ -245,7 +247,8 @@ export function rollNpc(seed, given = {}) {
       visit: weighted(VISIT_GOALS[group], draw(seed, 'visit')),
       life: fromTrait ?? lifeGoals[diceOn(seed, 'life').getRandomNumber(0, lifeGoals.length - 1)],
     },
-    // What they do for a living (8.34, D256), from their group and home, on a label of its own.
+    // What they do for a living (8.34, D256), from their group and home, on a label of its own. Not saved: adding,
+    // reweighting or retiring a job in content/rules/jobs.json changes the jobs of guests already met (accepted, D256).
     job: weighted(jobList(group, home, ring), draw(seed, 'job')),
   };
   if (diceOn(seed, 'own-group').roll20() === 1) npc.relationships = [{ group, standing: 'wary' }];

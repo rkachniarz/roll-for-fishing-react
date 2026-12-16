@@ -268,7 +268,7 @@ function showGuest(id, key) {
   if (!state) return;
   const said = guestTap(state, key, sceneryDraw);
   if (!said) return;
-  sayNow(chatterClocks, `${state.location}/${state.spot}/hotspot/${id}`, said.line ?? '', said.who, performance.now());
+  sayNow(chatterClocks, `${state.location}/${state.spot}/hotspot/${id}`, said.line ?? null, said.who, performance.now());
   chatterLayer.draw(chatterClocks);
 }
 

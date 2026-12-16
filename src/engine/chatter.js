@@ -283,7 +283,8 @@ export function seeSpeakers(clocks, speakers, now) {
 export function tickChatter(clocks, state, now, rand) {
   let changed = false;
   for (const c of clocks.values()) {
-    if (c.line && (now >= c.until || (isCall(c.chatter, c.line) && quieted(state, c.chatter)))) {
+    // A tag goes with its line, and alone too (a guest tapped who has no line for their mood), or it would stay.
+    if ((c.line || c.tag) && (now >= c.until || (c.line && isCall(c.chatter, c.line) && quieted(state, c.chatter)))) {
       c.line = null;
       c.tag = null;
       changed = true;
@@ -305,7 +306,7 @@ export function tickChatter(clocks, state, now, rand) {
  * `SHOWS` as any line. False if the speaker isn't in view.
  * @param {Map<string, Clock>} clocks  Changed in place.
  * @param {string} key  The speaker's (`speakersHere`).
- * @param {string} line  A string key.
+ * @param {string | null} line  A string key, or null for the tag alone.
  * @param {string | null} tag  Already in words.
  * @param {number} now
  */
@@ -313,7 +314,7 @@ export function sayNow(clocks, key, line, tag, now) {
   const c = clocks.get(key);
   if (!c) return false;
   c.line = line;
-  c.last = line;
+  if (line) c.last = line;
   c.tag = tag;
   c.until = now + SHOWS;
   return true;

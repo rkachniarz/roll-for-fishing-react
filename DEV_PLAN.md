@@ -241,8 +241,9 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
     the Drunk's own hours (`REGULAR_HOURS`); jobs in `content/rules/jobs.json` rolled on the `job` label; the guests'
     chatter in `content/chatter/guest-<group>.json` with a new line key `moods`, spoken only when tapped
     (`tapOnly`, `sayNow`); the name and job over the line in WoW's gold. No save change. Measured in
-    `test/crowd.test.js` and history.md: two in three of the crowd get a place, four in five of those at the big
-    table, at most eight figures at once. The art sheet's "The inn's crowd" shows both views by day and hour.
+    `test/crowd.test.js` and history.md: three in four of the crowd get a place, four in five of those at the big
+    table, at most nine figures at once (after the review: the seating reads the day's visits only, so a flag set
+    mid-day re-seats nobody; the Onion Grandma's madman tale waits for her, `needs: in-inn onion-grandma`). The art sheet's "The inn's crowd" shows both views by day and hour.
 
 - [x] **8.36** The people pool's follow-ups (the owner's answers on D254's REVIEW items, 2026-12-16): the lodging
   lengths stay; **busy times bring a few more travellers** (the caravan's days and the tax rounds add arrivals on
@@ -583,8 +584,8 @@ the owner or a place in a phase.
   gourmet, `listed`) neither eat nor bring: the stew reads the day's visits, which never hold them.
 - **The inn's crowd (8.34, D256):** the figures, their places, the tap's name and line, and the art sheet's "The inn's
   crowd" are seen in no browser, only in node; `tools/verify.mjs` taps a guest at the big table only when one sits
-  there. The places were set by eye on the block-outs. A named figure who walks in to a full room makes it seven or eight for a
-  while. The Alchemist, the scrap dealer and the caravan master and his child stand among the crowd until they have
+  there. The places were set by eye on the block-outs. A regular who walks in to a full room, and the gourmet and the
+  scholar, who never count against the cap, make it seven to nine for a while. The Alchemist, the scrap dealer and the caravan master and his child stand among the crowd until they have
   places of their own; the junk collector is never at the inn.
 - **The people pool (8.33, D254):** the art sheet's "The inn, day by day" (the line of who is about, "Next season") and
   the Who list with people who have come and gone are seen in no browser, only in node. The caravan's two stays and

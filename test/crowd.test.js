@@ -208,10 +208,11 @@ test('placement: mostly at the big table, else by what they came for, on to the 
       }
       for (const v of /** @type {any} */ (s.inn).day.visits) {
         const place = seating.get(memoryKey(v));
-        // The cap: each of the crowd walked in to a room with fewer than CROWD_MOST figures, the named counted.
+        // The cap: each of the crowd walked in to a room with fewer than CROWD_MOST figures, the regulars counted (the
+        // people their events bring stand over it, D256).
         if (place) {
           const at = { ...s, time: v.arrive };
-          const named = hotspotsHere(at).filter((h) => NAMED.includes(h.id)).length;
+          const named = hotspotsHere(at).filter((h) => h.id === 'drunk' || h.id === 'onion-grandma').length;
           const crowd = whoIsIn(at).filter((x) => seating.get(memoryKey(x))).length;
           assert.ok(crowd + named <= CROWD_MOST, `${crowd} of the crowd and ${named} named as ${memoryKey(v)} came in`);
         }
@@ -230,8 +231,37 @@ test('placement: mostly at the big table, else by what they came for, on to the 
   assert.ok(atTable / seated > 0.6, `mostly at the table: ${atTable} of ${seated}`);
   assert.ok(listOnly > 0, 'some in the list only on a busy evening');
   assert.ok(overflowed > 0, 'some on to the next free place');
-  // A figure of the named walking in after the crowd is seated may make it seven or so for a while, never many more.
-  assert.ok(most >= CROWD_MOST - 1 && most <= CROWD_MOST + 2, `at most ${most} figures in the room`);
+  // Over the cap for a while: a regular walking in after the crowd is seated (the Drunk at sunset), and the people
+  // their events bring, who never count (D256). Never more than those four over it.
+  assert.ok(most >= CROWD_MOST - 1 && most <= CROWD_MOST + 4, `at most ${most} figures in the room`);
+});
+
+test('placement is the same whatever flags and timers change during the day: nobody moves, nobody comes or goes (8.34, D256)', () => {
+  let compared = 0;
+  for (const seed of [1, 2, 3, 5, 8]) {
+    let s = game(seed);
+    for (let d = 0; d < 12; d++, s = later(s, 1)) {
+      const before = new Map(seatDay(structuredClone(s)));
+      const parts = dayParts(s.time);
+      const evening = /** @type {any} */ (parts.find((p) => p.part === 'evening')).from;
+      // Mid-day, the scholar's page bought and given, the gourmet off on his walk, the bog taking the Drunk: each
+      // changes who of the named stands, and none may re-seat the crowd.
+      const changed = [
+        { ...s, time: evening, bags: [...s.bags, { id: 'lorebook-page-1', count: 1 }] },
+        { ...s, time: evening, bags: [...s.bags, { id: 'lorebook-page-1', count: 1 }], flags: { ...s.flags, 'lorebook-given': true } },
+        { ...s, time: evening, timers: { ...s.timers, 'gourmet-walk': { time: evening + DAY } } },
+        { ...s, time: evening, flags: { ...s.flags, 'drunk-gone': true } },
+      ];
+      for (const after of changed) {
+        const seating = seatDay(structuredClone(after));
+        assert.deepEqual([...seating], [...before], `seed ${seed}, day ${d}`);
+        const boxes = (/** @type {GameState} */ g) => new Map(crowdHotspots(g).filter((h) => !h.person).map((h) => [h.guest, [h.x, h.y]]));
+        assert.deepEqual(boxes(after), boxes({ ...s, time: evening }), 'the guests drawn where they were');
+        compared++;
+      }
+    }
+  }
+  assert.equal(compared, 5 * 12 * 4);
 });
 
 test('placement walks the day: arrivals take free places, a full room leaves the next in the list only, leaving frees a place (8.34)', () => {
@@ -242,11 +272,10 @@ test('placement walks the day: arrivals take free places, a full room leaves the
   const visits = [v(1, 10, 500), v(2, 20, 500), v(3, 30, 500), v(4, 40, 500), v(5, 50, 500), v(6, 60, 500), v(7, 70, 100), v(8, 200, 500)];
   const state = /** @type {GameState} */ ({ ...s, inn: { .../** @type {any} */ (s.inn), day: { ...(/** @type {any} */ (s.inn).day), visits } } });
   const seating = seatDay(state);
-  // The gourmet's figure stands all day: five of the crowd fill the room to six.
+  // The gourmet's figure stands all day, over the cap (D256): six of the crowd fill the room.
   const placed = visits.filter((x) => seating.get(memoryKey(x)));
-  assert.deepEqual(placed.map((x) => x.guest), [901, 902, 903, 904, 905], 'first come, first seated');
-  assert.equal(seating.get('guest/906'), null, 'a full room: the list only');
-  assert.equal(seating.get('guest/907'), null);
+  assert.deepEqual(placed.map((x) => x.guest), [901, 902, 903, 904, 905, 906], 'first come, first seated');
+  assert.equal(seating.get('guest/907'), null, 'a full room: the list only');
   assert.equal(seating.get('guest/908'), null, 'still full at 200: 907 never got a place to leave');
   // The same day seated again is the same, and a reload changes nothing.
   assert.deepEqual([...seatDay({ ...state, flags: { ...state.flags } })], [...seating]);
@@ -309,6 +338,11 @@ test("a guest tapped: their name and job, and a line from their group's chatter 
   assert.equal(clocks.get(me.key).line, null);
   assert.equal(clocks.get(me.key).tag, null);
   assert.equal(sayNow(clocks, 'nobody', 'x', null, 0), false);
+  // A guest with no line for their mood shows their name alone, and it goes as a line would, not staying forever.
+  assert.ok(sayNow(clocks, me.key, null, 'Someone <a job>', 20_000));
+  assert.equal(clocks.get(me.key).tag, 'Someone <a job>');
+  assert.equal(tickChatter(clocks, s, 20_000 + 7000, () => 0.5), true);
+  assert.equal(clocks.get(me.key).tag, null, 'the name alone goes too');
 });
 
 test("the crowd is in the inn and at its table only, and the first day already has its guests (8.34, D248)", () => {

@@ -34,12 +34,19 @@ The numbers are `@knob`s in `src/engine/crowd.js` and `src/engine/inn.js` (`docs
 crowd" shows the main room and the big table at any day and hour of a new game, with the places outlined on a tick.
 None of it has been seen in a browser yet.
 
-- **The cap counts the named figures:** about six figures besides the innkeeper, and the Drunk, the Onion Grandma,
-  the gourmet and the scholar are among the six while they stand, so of an evening with the Grandma, the Drunk and
-  the gourmet in, only three of the crowd have a place. The named ones never give up theirs, so now and then the
-  room holds seven or eight. Or should the six be the crowd's alone?
+- **The cap counts the regulars, not the gourmet and the scholar:** about six figures besides the innkeeper, the
+  Drunk and the Onion Grandma among the six while the list has them in (the Drunk even once the bog has him, so his
+  empty place doesn't seat someone new mid-evening), so of an evening with both in, four of the crowd have a place.
+  The gourmet and the scholar stand over the six: they come and go by flags and timers, and counting them would make
+  everyone move when one of them turns up or leaves. A regular walking in late never gives up their place either,
+  so now and then the room holds seven to nine. Or should the six be the crowd's alone?
 - **Someone who walks in to a full room is in the list only for their whole visit,** even when a place frees up
-  later (about one in three of the crowd, measured). Or should they take the next free place as it frees?
+  later (about one in five of the crowd, measured). Or should they take the next free place as it frees?
+- **The bar is mostly covered:** the guests at bar-1 and bar-2 and at the dice table (dice-1) stand in front of the
+  bar, and the gourmet too; the innkeeper is still tapped through them (the bar stands in for him, D253). Fine, or
+  move a seat?
+- **The Onion Grandma's madman tale waits for her** (`needs: in-inn onion-grandma`): once her wait is over it
+  comes on the first arrival she is in, as she is in every day. Right?
 - **The places** (`PLACES`): five seats on the big table's far bench, facing you at the table; the one at the
   room's end also shows from the main room, at the table's end beside the Drunk (a painter's cheat, as the table
   is); two at the bar (one standing at its left end, one sitting below the innkeeper), one at the dice table left of
@@ -68,6 +75,8 @@ None of it has been seen in a browser yet.
 - **The guests' lines:** seven files, seven lines each, a few for any mood and the rest for some, written by
   Claude ("Humans and their tiny mugs.", "Kyzył Kagan sees all! Even this."). Placeholders for CR-13.
 - **The junk collector stays off the list:** she only ever comes to the water. Should she drop into the inn too?
+- **The scholar and the gourmet at the stew:** they are on the Who list while their figures stand, but the stew
+  reads the day's visits, which never hold them, so they neither eat a bowl nor bring anything. Should they?
 
 ## The stew's shared pot: Claude's numbers and calls (8.32, D255, after your answers)
 

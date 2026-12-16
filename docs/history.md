@@ -1562,3 +1562,14 @@ and D219 (the last with all of the phase stood in on the engine before it); what
   on to another kind of place than the one they wanted, 233 in the list only; at most 8 figures in the main room at
   once. With the Drunk in at every supper the stew's Hearty with a 1.2 kg bream went from 18% of evenings to 12%
   (`test/stew.test.js`, two seasons). No save change.
+  **After an independent review:** the cap had counted the named figures at each arrival by today's flags and timers,
+  so giving the scholar his page or the gourmet leaving for his walk re-seated the whole day (177 guests moved, 34
+  vanished, 2,420 appeared over five seeds and thirty days); the seating now reads the day's visits only, the
+  regulars counted by the list and the gourmet and the scholar never, and a test toggles those flags and timers and
+  the bog's mid-evening and finds nobody moved. Measured again (same five seeds and twenty days, the game stepped
+  sunrise to sunrise): 574 of 734 got a place (78%), 464 of those at the big table (81%), 160 in the list only; at
+  most 9 figures at once. Also: the Onion Grandma's madman tale waited for nothing and could come with her figure
+  gone (now `needs: in-inn onion-grandma`, and `npm run content` refuses `in-inn` for anyone never on the list by
+  name); a tapped guest with no line for their mood kept their name over their head for good (the name now goes with
+  the line's time); the art sheet's days stepped a whole day's minutes from the first sunrise, which lands before
+  the next one as the season moves it (seed 7 from day 80), and now step from each day's own end.
