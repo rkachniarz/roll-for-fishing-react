@@ -27,22 +27,6 @@ Items with no note are left alone.
 
 Newest first.
 
-## The crowd's follow-ups: Claude's calls (8.41, D257)
-
-None of it has been seen in a browser by you yet; the hover shows on the big table in `npm run verify`
-(`dist/verify/inn-table-hover.png`).
-
-- **The Drunk stays away one day in seven** (`STAYS_AWAY`): about once a week. More often, or less?
-- **A guest waiting for a seat takes the very seat just left**, else the one they'd have wanted. They often wait a
-  while: half of those who wait sit down after about six hours or more (an evening's lodgers waiting for the day's
-  guests to go). Fine, or should someone who waits that long give up and leave the list?
-- **The scholar or the gourmet coming in mid-day** (the scholar once you buy his page, the gourmet back from his walk)
-  eats at that supper but brings nothing till the next sunrise. Fine, or should they bring as they come in?
-- **The hover's tooltip sits in the scene's bottom right corner**, WoW's default place, not over the guest: over the
-  guest it covered the line a tap shows over their head. Right place? It shows for the named figures too (the
-  Drunk, the Onion Grandma, the gourmet, the scholar), not the innkeeper.
-- **The tooltip's words:** the name in the gold of headings, then `<job>` under it (`crowd.job`), as WoW writes an NPC's title.
-
 ## The inn's figures and its crowd: Claude's calls (8.34, D256)
 
 The numbers are `@knob`s in `src/engine/crowd.js` and `src/engine/inn.js` (`docs/knobs.md`), the jobs in
@@ -50,8 +34,6 @@ The numbers are `@knob`s in `src/engine/crowd.js` and `src/engine/inn.js` (`docs
 crowd" shows the main room and the big table at any day and hour of a new game, with the places outlined on a tick.
 None of it has been seen in a browser yet.
 
-- **The Onion Grandma's madman tale waits for her** (`needs: in-inn onion-grandma`): once her wait is over it
-  comes on the first arrival she is in, as she is in every day. Right?
 - **The places** (`PLACES`): five seats on the big table's far bench, facing you at the table; the one at the
   room's end also shows from the main room, at the table's end beside the Drunk (a painter's cheat, as the table
   is); two at the bar (one standing at its left end, one sitting below the innkeeper), one at the dice table left of
@@ -64,10 +46,6 @@ None of it has been seen in a browser yet.
 Every number is a knob in `content/rules/stew.json` or `content/rules/pantry.json` (`docs/knobs.md`), marked
 placeholder; the cooking times and their sources are in `docs/sources.md`, the measurements in `docs/history.md`.
 
-- **Each guest brings one or two items** (`items`, as often one as two), about 10 things a day from guests and 1.7
-  from the innkeeper's wife. To bring Hearty with a 1.2 kg bream back to 1 evening in 4 (it was 1 in 5 with two
-  items alone) I also let an ingredient count for 85 in 100 of its time from full to gone (was 75) and lowered
-  Hearty's solids to 130 g a bowl (was 150). Without your fish it is Hearty on about 4 evenings in 100. Right?
 - **Delivery sizes, in bowls:** a cabbage 25, potatoes 30, a bird 10 (a goose 20), lamb or goat 12, mutton 15,
   herring 8, eggs 10, herbs 10, groats and pulses 15, spices 10, salt 30, the Grandma's onion 5. Right sizes?
 - **The wording** of the innkeeper waving you off, the line when your fish cooks into the stew, and the stew window's
