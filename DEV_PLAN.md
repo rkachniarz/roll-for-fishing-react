@@ -177,9 +177,12 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
   - **Old saves and new games:** the 60 faces become the first pool, every memory kept; from the next sunrise they
     come and go like anyone, so day one plays as now. A new save version and a migration (D53 if a stream is added).
   - The numbers (stays, weights, how often each kind walks in) are Claude's, `@knob`s, listed in REVIEW.md.
+  - **Reworked** (the owner's review, 2026-12-16): the inn should see about 6–10 guests a day, 2–4 at once in the
+    evening; travellers lodge a few nights and are in every day they lodge; the locals as built; the gathering kept.
   - **Built** (2026-12-16, D254): `tendPeople`, `firstFolk`, `forget` and the walk-ins in `src/engine/inn.js`, kept in
-    `state.inn.folk` (save version 42), from the `inn` stream; the art sheet's inn shows the pool's make-up. Measured
-    in `test/inn.test.js` and history.md.
+    `state.inn.folk` (save version 42), from the `inn` stream: about 25 locals, and 0–3 travellers a sunrise lodging
+    their nights (`LODGING`). The art sheet's inn shows who is about. Measured in `test/inn.test.js` and history.md:
+    about 8 guests a day, about 3 at once in the evening.
 
 - [ ] **8.32** The stew's shared pot, the first part of the stew as the world sim's end result (`docs/ideas.md`,
   "The stew as the world sim's end result"; the owner's answers of 2026-12-14). Each ingredient tracked on its own
@@ -203,7 +206,8 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
   (salted herring, lamb, goat, fowl count like the player's fish for the bowl's length and Hearty), but protein
   guests are rare; the player may eat once they've put a fish in since the last sunrise (give to take); prunes in
   ring 1's winter; the innkeeper's wife adds something from her larder now and then. Since 8.33 (D254) the inn
-  sees far more guests a day than the d4 did: each eating a bowl must be tuned to that.
+  sees about 6–10 guests from outside a day (about 8 on average, against the d4's 2.5): each eating a bowl must be
+  tuned to that.
 
 - [ ] **8.34** The inn's figures follow the list (the owner's answers of 2026-12-16; D248's open items). The
   regulars' figures (the Drunk, the Onion Grandma, the Alchemist, the scrap dealer) stand in the room only while the
@@ -448,8 +452,9 @@ Not scheduled, and with less behind them than the above.
 Loose ends, limits and things never seen working, found along the way (D182). Not tasks yet; each wants a word from
 the owner or a place in a phase.
 
-- **The people pool (8.33, D254):** the art sheet's "The inn, day by day" (the pool's line, "Next season") and the Who
-  list with a pool that has moved on are seen in no browser, only in node. A new face's age is rolled as at a game's
+- **The people pool (8.33, D254):** the art sheet's "The inn, day by day" (the line of who is about, "Next season") and
+  the Who list with people who have come and gone are seen in no browser, only in node. A traveller lodging comes in
+  and leaves like any guest (a d12 and a d4 parts), not for the evening and the night they sleep there. A new face's age is rolled as at a game's
   start (`born` from `rollNpc`), so one who arrives in year three reads two years older than they should. The art
   sheet replays every day from the first to the one shown, so many seasons ahead it is slow to step.
 - **The old cat's petting on a phone (8.9, D252):** the drag, the pointer capture and the Leave button are seen

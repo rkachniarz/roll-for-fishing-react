@@ -1460,16 +1460,21 @@ and D219 (the last with all of the phase stood in on the engine before it); what
 
 ## The people pool (2026-12-16)
 
-- **8.33** Guests come and go like the fish (D254). The inn's sixty fixed faces became a pool of people about,
-  `state.inn.folk` (save version 42, an old save's sixty kept as the first pool with every memory), tended at each
-  sunrise from the `inn` stream (`tendPeople`, `src/engine/inn.js`): each face leaves by how far home is, locals for
-  good and travellers home, arrivals top the pool back up to 60 by the season's weights, a traveller sometimes a face
-  met before, a new face always a new number. Each face in the pool walks in by their kind's chance, replacing the
-  d4; memories are forgotten for anyone neither about nor among the last 60 gone home, unless their standing moved
-  (`forget`). The art sheet's inn shows the pool's make-up and steps a season at a time. **Measured** (eight seeds,
-  three years, a throwaway script; the long-run checks are in `test/inn.test.js`): about 1.7 arrivals a sunrise, a
-  third of them faces met before; about 19 villagers, 6 townsfolk, 7 settlers, 10 from the City, 8 from the Kingdom
-  and 6 from the Wildlands in the pool, steady over the years; dwarves about 6 at the caravan's end and none in summer
-  or winter; about 24 guests a day (the d4 gave 2.5); about 100 to 125 new faces a year. A game three years on keeps 16.7 kB
-  for the inn (5 kB the pool, 8.6 kB the memories of 123 people, 3 kB the day), against 5.7 kB at the start, and stays
-  there; the three years of sunrises step in 0.1 s.
+- **8.33** Guests come and go like the fish (D254). The inn's sixty fixed faces became the people about,
+  `state.inn.folk` (save version 42), tended at each sunrise from the `inn` stream (`tendPeople`, `src/engine/inn.js`):
+  about 25 locals, who stay for years and move away for good, each replaced by a newcomer; and travellers, 0 to 3 a
+  sunrise by the season's weights, who lodge a rolled number of nights (`LODGING`), are in the inn every day of it,
+  then go home, where they may be remembered and come back. A new face always gets a new number. Locals drop in by
+  their kind's chance, villagers twice as often in autumn. Memories are forgotten for anyone neither about nor among
+  the last 60 gone home, unless their standing moved (`forget`). An old save's sixty faces split into the first
+  locals and travellers at home, every memory kept. First built with the travellers staying weeks in a pool of 60
+  and walking in most days, about 24 guests a day; reworked the same day after the owner's review (6–10 a day,
+  lodgers in every day). **Measured** (eight seeds, three years each, a throwaway script; the long-run checks are in
+  `test/inn.test.js`): 7.9 guests from outside a day (7.2 in spring, 7.8 in summer, 8.7 in autumn, 7.7 in winter;
+  from 1 to 18 on single days), 10.2 with the regulars; 2.8 in at once at mid-evening, 3.6 at the evening's busiest
+  moment on average (11 at most); 1.5 travellers arriving a sunrise, 37% of them faces met before, 4.5 lodging at
+  once; about 110 new faces a year; about 21 villagers and 4 townsfolk about; 1.4 dwarves lodging in the caravan's
+  last week, 0.1 in summer and winter. A new game has 3 or more guests from outside on its first day on average.
+  A game three years on keeps 11 kB for the inn (3.9 kB the people about and gone home, 6.4 kB the memories of 93
+  people, 0.8 kB the day), against 3.1 kB at the start, and levels off there; three years of sunrises step in 0.1 s.
+

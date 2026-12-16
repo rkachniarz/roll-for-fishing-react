@@ -27,29 +27,29 @@ Items with no note are left alone.
 
 Newest first.
 
-## The people pool: Claude's numbers and calls (8.33, D254)
+## The people pool: Claude's numbers and calls (8.33, D254, reworked after your review)
 
 Every number is a `@knob` in `src/engine/inn.js`, with its reason beside it; the art sheet's "The inn, day by day" shows
-the pool's make-up, and "Next season" jumps ahead.
+who is about, and "Next season" jumps ahead. Measured: about 8 guests from outside a day (7 in spring, 9 in autumn),
+about 3 in at once in the evening, with the Onion Grandma and the other regulars on top.
 
-- **The inn is much busier:** with travellers in "most days" (60 in 100) and about 30 of them in the pool, about 20 to
-  25 guests walk in a day, where the d4 gave 2.5; perhaps eight or ten at once in the evening. Right for an inn by a
-  road, or should fewer travellers lodge there (or the pool be smaller)?
-- **How long each stays** (one in so many leaves at each sunrise, so about that many days): villagers and townsfolk
-  1000 (about one in nine moves away a year), settlers 42, the City 28, the Kingdom and the Wildlands 18, dwarves 21
-  while the caravan is about and 4 once it has gone. Close to what you meant?
-- **The caravan's time:** days 1 to 14 of spring and 15 to 28 of autumn. Dwarves are about a twentieth of arrivals
-  outside it and half of them in it, so about six dwarves are in the pool by its end and none in summer or winter.
-- **The seasons' weights:** the Kingdom twice as many in spring and autumn; villagers three times as many in autumn.
-  Since villagers stay for years, that hardly shows, so they also **walk in twice as often in autumn** (the
-  gathering): my addition, not in your answers. Keep it?
-- **Arrivals are mostly travellers:** about one arrival in a hundred is a villager moving to the farms, and fewer a
-  townsperson, so the pool holds about 20 villagers, 5 to 10 townsfolk and 30 travellers for years. Should more
-  locals come and go?
+- **How long travellers lodge** (rolled as they arrive, in the inn every day of it): the Kingdom 1–3 nights, the City
+  2–5, settlers 2–6, the Wildlands 2–6, dwarves 1–3. Right?
+- **How many arrive:** 0 to 3 travellers at each sunrise, 1.5 on average, the same in every season; the season
+  changes who they are, not how many. Should the caravan's time or the tax rounds bring more travellers in all?
+- **The caravan is small at the inn:** dwarves are half the travellers in its time and lodge one to three nights, so
+  one or two lodge at once then (about one every few weeks out of it). Is that the caravan, or should it come as a
+  group of dwarves arriving together on one day?
+- **The locals' newcomers:** about 25 locals, kept up by a newcomer for each who moves away, three villagers to one
+  townsperson (three times as many villagers in autumn). The first sixty faces give a game its first locals, so one
+  game may start with 30 and stay above 25 for years.
+- **The first sixty's travellers count as gone home** at the start, so they may come back from the first sunrise, as
+  anyone gone home: the familiar faces of the old list return over the first seasons.
+- **A new game tends the people once at its start,** so 0 to 3 travellers may be lodging on the first day.
 - **Coming back:** half the dwarves who arrive are faces met before (when one is at home), a third of the other
   travellers. The last 60 gone home (about a season's) are remembered; older ones never return.
-- **Everyone counts as arriving on the day a game starts,** so the first sixty all show "since" the start; and a new
-  face's age is rolled as if the game had just begun (a known gap in DEV_PLAN.md).
+- **Lodgers come and go like anyone:** a traveller is in the inn for a d4 parts of the day from a d12 part, like any
+  guest, not every evening and night they sleep there. Should lodgers be in for the evening at least?
 
 ## The Mage Tower and its pool: Claude's guesses (docs/ideas.md, 2026-12-16)
 
@@ -178,15 +178,15 @@ On the art sheet, "The inn, day by day"; every number is a `@knob` in `src/engin
 
 - **How many and how often:** a d4 guests a day from outside, plus the Onion Grandma and the Drunk every day, the
   Alchemist and the Tinker one day in six. Busy enough for the inn, or too quiet?
-  > **Claude:** The d4 is gone: each face in the pool walks in by their kind's chance (8.33, D254); the regulars as
-  > they were. See "The people pool" above.
+  > **Claude:** The d4 is gone: travellers lodging come in every day, locals by their kind's chance (8.33, D254); the
+  > regulars as they were. See "The people pool" above.
 - **When:** a d12 for the part of the day someone walks in: evening the busiest (3 in 12), morning, afternoon and
   night 2 each, dawn, noon and sunset 1. They stay a d4 parts of the day, and everyone is out by the next dawn, so
   nobody stays overnight. Should some stay for days?
 - **Who stays out:** the innkeeper (they are the inn), and the gourmet, the scholar and the junk collector, whose own
   events bring them. Right, or should they show up on the list too?
 - **Sixty faces:** each game's guests come from a pool of 60, so faces come again. More, fewer?
-  > **Claude:** Now a pool that comes and goes, its normal size 60 (8.33, D254); see "The people pool" above.
+  > **Claude:** Now people who come and go: about 25 locals and the travellers lodging (8.33, D254); see "The people pool" above.
 - **Who the guests are:** villagers 4 in 12, the kingdom and the City 2 each, townsfolk, dwarves, settlers and the
   Wildlands 1 each. The Wildlands' guests are half orcs, half human; a soldier comes from the forts twice as often as
   from the City; settlers come from the Breadbasket.

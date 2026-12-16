@@ -329,9 +329,10 @@ const easier = (fish) => (typeof fish?.difficulty === 'number' ? { ...fish, diff
  * @type {Record<number, (save: any) => any>}
  */
 const MIGRATIONS = {
-  // 41 -> 42 (D254): the people about. The sixty faces the inn drew from become the first pool, each of the group
-  // their seed gave them, every memory kept; today's schedule stays as it was rolled, so the day plays on as before.
-  // No dice drawn, so no stream moves. A save migrated from before 40 has its pool already (startInn).
+  // 41 -> 42 (D254): the people about. Of the sixty faces the inn drew from, each of the group their seed gave them,
+  // the locals become the locals about and the travellers count as gone home, so they may come back; every memory
+  // kept, and today's schedule stays as it was rolled, so the day plays on as before. No dice drawn, so no stream
+  // moves. A save migrated from before 40 has its people already (startInn).
   41: (save) => {
     if (typeof save.seed !== 'number' || !save.inn || save.inn.folk) return save;
     return { ...save, inn: { ...save.inn, folk: firstFolk(save.seed, save.inn.day.from, 60) } };
