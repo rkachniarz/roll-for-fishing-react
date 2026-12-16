@@ -5,6 +5,10 @@
 //
 //   npm run prompts
 //
+// The creative project on claude.ai leaves no transcript here: it keeps its
+// own tally per day in docs/prompts-creative.json and overwrites it in its
+// PRs; this adds it to the total but never writes that file.
+//
 // Counts only what the owner typed: not slash commands, tool results,
 // interruptions or the summaries that continue a session. Stores counts and
 // dates only, never the prompts themselves.
@@ -14,6 +18,7 @@ import { homedir } from 'node:os';
 import { join } from 'node:path';
 
 const LOG = 'docs/prompts.json';
+const CREATIVE = 'docs/prompts-creative.json';
 /**
  * Claude Code's folders for this project, one per config folder: the work
  * account's ~/.claude, the personal one's ~/.claude-personal, and whatever
@@ -77,8 +82,25 @@ for (const transcripts of folders.filter((dir) => existsSync(dir))) {
 log.sessions = Object.fromEntries(Object.entries(log.sessions).sort(([, a], [, b]) => a.first.localeCompare(b.first)));
 writeFileSync(LOG, JSON.stringify(log, null, 2) + '\n');
 
-const all = Object.values(log.sessions);
-const total = all.reduce((n, s) => n + s.prompts, 0);
 const day = (/** @type {string} */ at) => at.slice(0, 10);
-console.log(`${total} prompts in ${all.length} sessions, ${day(all[0]?.first ?? '')} to ${day(all.at(-1)?.last ?? '')}.`);
+/** @param {Session[]} list @param {string} what */
+const line = (list, what) => {
+  const n = list.reduce((sum, s) => sum + s.prompts, 0);
+  const firsts = list.map((s) => s.first).filter(Boolean).sort();
+  const lasts = list.map((s) => s.last).filter(Boolean).sort();
+  console.log(`${n} prompts in ${list.length} ${what}, ${day(firsts[0] ?? '')} to ${day(lasts.at(-1) ?? '')}.`);
+  return n;
+};
+
+const code = Object.values(log.sessions);
+const inCode = line(code, 'Claude Code sessions');
 console.log(`(${read} transcripts on this machine; the rest are kept in ${LOG}.)`);
+if (existsSync(CREATIVE)) {
+  /** @type {{ asOf: string, buttons?: number, days: Record<string, { chat: number, threads: number }> }} */
+  const creative = JSON.parse(readFileSync(CREATIVE, 'utf8'));
+  const days = Object.values(creative.days);
+  const chat = days.reduce((n, d) => n + d.chat, 0);
+  const threads = days.reduce((n, d) => n + d.threads, 0);
+  console.log(`${chat + threads} prompts on the creative side (${chat} chat, ${threads} threads), to ${creative.asOf}; ${creative.buttons ?? 0} button presses not counted.`);
+  console.log(`${inCode + chat + threads} prompts in all.`);
+}

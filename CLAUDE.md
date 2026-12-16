@@ -85,6 +85,9 @@ mechanical half (D183); a doc review is for the rest, which only reading finds.
 **Prompt count:** `npm run prompts` records how many prompts the owner has given per session in `docs/prompts.json`
 (counts and dates, never the text), so the number survives Claude Code deleting old transcripts. Run it at the end of
 every phase, and whenever the owner asks how many prompts it has taken; it never drops a session already recorded.
+**The creative project** on claude.ai keeps its own tally of the owner's prompts, per day, chat and threads apart,
+button presses left out: a PR from it overwrites `docs/prompts-creative.json` with the whole tally (`asOf`, `buttons`,
+`days: { "YYYY-MM-DD": { "chat": n, "threads": n } }`). `npm run prompts` adds it to the total and never writes it.
 
 **UI: when in doubt, copy World of Warcraft (D29).** If you aren't sure how WoW does something, ask the owner instead
 of guessing.
