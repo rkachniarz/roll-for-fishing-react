@@ -85,11 +85,6 @@ To try in the game: in the inn, tap the big table's end at the left edge; the bo
 
 ## The elven valley's signs and sets: Claude's guesses (2026-12-13, ideas.md)
 
-- **The linden stands by the inn,** where the old road began, and can't burn.
-- **The chess set's pieces:** one of each kind, pawn at the reedy shore, queen and (rarer) king at the still water,
-  bishop in the swamp, knight at the river mouth, rook at the outflow.
-- **The chess collector:** a travelling chess player from the City who has never lost a game.
-- **How the Sunken King is met:** at the deep water, only on the Last Bobber.
 - **The other signs:** the paving at the reedy shore, low fires, water that never freezes, warm hands from the well,
   bells after the demo.
 - **The five other sets, the rune beads and the Last Bobber:** a first draft, all of it.

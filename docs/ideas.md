@@ -160,8 +160,9 @@ project chat, by voice and yes/no answers; Claude's guesses are marked.
 leave the valley they prized so much: the water that once saved them from dragonfire now keeps them. Their ruler is
 **the Sunken King**. In Magic: The Gathering colours the fishmen are Sultai (black, green, blue).
 
-- **The Sunken King is the lake's legendary fish** (see "Legendary fish"). Claude's guess at how: he lives at the deep
-  water and bites only on the Last Bobber (`ideas/items.md`, 20), and meeting him is where the ending is offered.
+- **The Sunken King is the lake's legendary fish** (see "Legendary fish"). How he is met is **not decided** (the
+  owner, 2026-12-16: left for the ending's own talk); Claude's earlier guess was the deep water, only on the Last
+  Bobber (`ideas/items.md`, 20). Meeting him is where the ending is offered.
 - **One ending of the game is joining the Sunken King's ranks,** by the player's own choice. Beyond the demo: the
   deepest water is at spots the demo switches off (D228), which suits it.
 - **The fishmen stay hidden for the whole demo.** It shows only signs, and no bells ring under the lake in it.
@@ -173,8 +174,8 @@ leave the valley they prized so much: the water that once saved them from dragon
 
 **The linden.** A big, very old linden (*lipa*) stands in town, made magical by the lake's water. It is an elven tree,
 the last of their orchards. The Onion Grandma waters it from the well every day, as she waters her onions, and the tree
-wishes it was an onion. *Claude's guesses:* it stands by the inn, where the old road began (asked, not answered); it
-can't burn, after the Slavic belief that lightning spares a linden (`docs/sources.md`, "The elven valley's signs").
+wishes it was an onion. It stands by the inn, where the old road began, and it can't burn (Claude's guesses, kept by
+the owner 2026-12-16), after the Slavic belief that lightning spares a linden (`docs/sources.md`, "The elven valley's signs").
 
 **The old folks,** a hidden faction: the Onion Grandma, the junk collector and the innkeeper. Standing gained with one
 of them gives some standing with all of them (D240's standings). The junk collector trades for the fishmen: she buys
@@ -1313,10 +1314,11 @@ and the first pool, both off in the demo (D228), so it can't be finished there.
 ### The elven chess set (the owner, 2026-12-13)
 
 A chess set for sure, its pieces scattered across the demo spots, all six findable in the demo. Its collector is a
-new stranger who turns up at the inn while the player holds a piece, as the scholar does. *Claude's guesses:* one
-piece of each kind in pale elven stone, a pawn at the reedy shore, the queen and (rarer) the king at the still water,
-a bishop (an elven mage) in the swamp, a knight at the river mouth, a rook at the outflow; the stranger a travelling
-chess player from the City who has never lost a game.
+new stranger who turns up at the inn while the player holds a piece, as the scholar does. One piece of each kind in
+pale elven stone, a pawn at the reedy shore, the queen and (rarer) the king at the still water, a bishop (an elven
+mage) in the swamp, a knight at the river mouth, a rook at the outflow (Claude's guesses, kept by the owner
+2026-12-16). The stranger is a travelling chess player from the City (the owner, 2026-12-16: a City person, but not
+one who "has never lost a game", which is silly); who they are beyond that is open.
 
 ### More sets, Claude's draft (2026-12-11, not agreed)
 
