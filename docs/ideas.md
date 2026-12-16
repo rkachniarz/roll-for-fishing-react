@@ -223,23 +223,27 @@ When a story is solved, the fisher's fate is written in beside their name.
   guest book. That needs progress kept across characters, planned in its own talk (the owner, 2026-12-15).
 - **Player death** will become possible too, later (the owner); the lost fishers' hazards are where it would come from.
 
-**The four in the demo** *(Claude's guesses: names, spots, fates, signs and gear; the owner picked the drunk)*:
+**The four in the demo** *(Claude's guesses: names, spots, fates, signs and gear; the owner picked the drunk, and on
+2026-12-16 kept the four, changed Agata's fate and the drunk's telling, and dropped the innkeeper's memory)*. **Their
+gear** (the owner, 2026-12-16) is items like any other, with benefits and drawbacks, each named as the fisher's own:
+"Wojtek's net", "Halvar's reel", "Agata's ice rod".
 
 1. **Wojtek Sadura**, a coast fisher who brought his own boat (reedy shore). Rowed to the deep water on a still night
-   and joined the Sunken King. *Pieces in any order:* his boat's ribs in the reeds, his net fished up, the innkeeper's
-   vague memory of a man who mended nets by the fire. The last piece comes from below: the junk collector brings his
+   and joined the Sunken King. *Pieces in any order:* his boat's ribs in the reeds, his net fished up (the innkeeper
+   remembers nothing of him: the owner dropped that clue, 2026-12-16). The last piece comes from below: the junk collector brings his
    knife with his greetings. *Gear:* his net.
 2. **Halvar**, a dwarf from Ferrstad (river mouth). The spring flood took him. *A chain:* a dwarven reel fished up at
    the river mouth; the dwarf gourmet knows the maker's mark and sends the player to ask the caravan; a caravan dwarf
    remembers Halvar going out in flood season; his rune is carved on a tree above the old flood line. *Gear:* his reel.
-3. **Agata Mrozek** (the swamp). Fished through the ice in winter and went through a patch that never freezes (the
-   water dragons' breath). *A single find:* at the spring thaw the bog gives her up, preserved, with her ice rod.
-   *Gear:* her ice rod, good in winter.
+3. **Agata Mrozek** (the swamp). Died there, and something in the swamp half ate her; how she died is never known,
+   and the player never finds out (the owner, 2026-12-16). *A single find:* at the spring thaw the bog gives up what
+   is left of her, with her ice rod. *Gear:* Agata's ice rod, good in winter.
 4. **The drunk** (the inn's `the-drunk`, picked by the owner): once a lake fisher himself, he drank the well for two
    years and forgot. He leaves the inn after the bog (`drunk-gone`) and comes back a season later (the owner); his
-   story goes on from there. *In talk:* the player shows him his own name in the book and he laughs it off; over later
-   visits, bringing him the fish he used to catch brings it back bit by bit, until he digs his old rod out from under
-   the inn's stairs. *Gear:* his old rod.
+   story goes on from there. *In talk* (the owner, 2026-12-16): once the player has read the guest book, they can
+   talk to the drunk and confront him with his name in it. Complicated feelings cross his face; he drinks what is
+   left in his cup and leaves for the night. End of story: no memory coming back, and no gear from him (Claude's
+   reading of "end of story").
 
 **Needs:** a guest book the player can read (a lorebook-like page that fills in), the drunk's return a season after
 `drunk-gone`, a thaw event at the swamp, and kept-across-characters progress for the ending names.
