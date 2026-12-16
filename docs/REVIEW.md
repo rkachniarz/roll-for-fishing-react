@@ -37,6 +37,14 @@ Newest first.
   fish, and which?
 - **The old mage's name** isn't set.
 
+## The lost fishers: Claude's guesses (2026-12-15, ideas.md)
+
+- **The four demo stories:** Wojtek Sadura (reedy shore, joined the King), Halvar (river mouth, the flood), Agata
+  Mrozek (swamp, through the ice), and the drunk: their names, spots, fates, signs and the shape of each telling.
+- **Their gear:** Wojtek's net, Halvar's reel, Agata's ice rod, the drunk's old rod; what each gives and costs isn't set.
+- **What brings the drunk's memory back:** the fish he used to catch, over several visits.
+- **The innkeeper half remembers** Wojtek mending nets by the fire, though the well has mellowed him.
+
 ## The inn's big table, its own spot: Claude's calls (D253)
 
 To try in the game: in the inn, tap the big table's end at the left edge; the bottom edge takes you back.
