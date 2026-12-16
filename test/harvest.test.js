@@ -280,7 +280,7 @@ test('a new game starts its tally, every ring good; an old save gets the harvest
   const v45 = { ...rest, version: 45, streams };
   const s = deserialize(serialize(/** @type {any} */ (v45)));
   assert.equal(s.version, SAVE_VERSION);
-  assert.equal(SAVE_VERSION, 46);
+  assert.ok(SAVE_VERSION >= 46);
   assert.deepEqual(s.harvest, startHarvest(g.time));
   assert.equal(s.streams.harvest, deriveSeed(5, 'harvest'));
 });

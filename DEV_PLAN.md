@@ -15,10 +15,10 @@ a plain generic sentence, a stand-in rule. A town of placeholder squares is bett
 listed under the creative task that will replace it, so nothing is forgotten; a placeholder that fits no task gets a
 new one.
 
-**Next (2026-12-16):** 8.35 is in (D259). The next tasks, in order: 8.38, 8.39, 8.40, all refined with
+**Next (2026-12-16):** 8.38 is in (D260). The next tasks, in order: 8.39, 8.40, all refined with
 the owner. Still to refine: Tier 1's caravan as a sim of its own, and Tier 2/3 (the event words for the threads,
 Q-40, 8.15, 8.3, the Mage Tower, the fish lover, the lost fishers). The owner hasn't looked at the new inn and stew
-(8.32 to 8.37) or the harvest (8.35) in a browser yet.
+(8.32 to 8.37), the harvest (8.35) or the City's mood (8.38) in a browser yet.
 
 **Where things stand:** Phases 1 to 7, 10, 12 and 13 are done, with the testers' fixes (T.1–T.4). Phase 14, minigames
 from events, is done: fish-swim, the helped fish coming back, the water devil with fish-bombs, the fish race, and
@@ -33,7 +33,8 @@ wider world has begun: what a person holds, who is in the inn as a dice mock on 
 remember (D240–D244), and the inn list in the game, rolled at sunrise and opened at the inn's big table (D248, D253), its guests from a
 pool of people about who come and go by the season (8.33, D254), and each of them eats from and adds to the stew's
 shared pot, where the player gives a fish to take a bowl (8.32, D255); the farms' harvest, graded late each summer from the
-year's weather, changes what their guests bring until the next (8.35, D259). The room follows the list: the regulars stand
+year's weather, changes what their guests bring until the next (8.35, D259); the City's mood, rolled weekly and pushed by
+the omens and the harvest, reaches the inn late with travellers and changes who comes and what they say (8.38, D260). The room follows the list: the regulars stand
 only while it has them in, and the guests, each with a job, sit as placeholder figures, mostly at the big table, a
 tap for their name, job and a line (8.34, D256). The old cat's whole trust arc is in town, from the first meeting to its
 naming and its place by the inn's fire, with the petting minigame ported (8.9, D249–D252). The rest of the stew as the world sim's end result (the inn jobs, the pot's picture, the guests' mood) is
@@ -323,7 +324,7 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
     `needs: harvest <ring | any> <grade>`, the villagers' a chatter line's `harvests` and `rings`. Every grading is a
     game event (`harvest`), logging nothing, for 8.38 to read with `gradeOf`. All words placeholders.
 
-- [ ] **8.38** The City's mood, the first simple form of news (`docs/ideas.md`, "News from the City" under "City and
+- [x] **8.38** The City's mood, the first simple form of news (`docs/ideas.md`, "News from the City" under "City and
   kingdom humans"; the owner's answers of 2026-12-16). **Calm, Tense, Celebrating or Grieving, rolled once a game
   week** on tabletop ranges: most rolls keep the mood, some shift it, so a mood lasts a few weeks; each comes with a
   reason rolled from that mood's list (a royal wedding, war rumours with Ferrstad, a plague…; placeholders).
@@ -335,6 +336,16 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
   of the Kingdom's soldiers; Celebrating: more City folk; Grieving: fewer travellers in all, through D254's
   arrival weights); and City guests' moods as they arrive (glad when Celebrating, worried when Tense). Its own
   stream or the `inn` stream, by CLAUDE.md's rules.
+  - **Built** (D260; measured in history.md): `state.city` (`src/engine/city.js`, save version 47, a new stream,
+    `city`): each Monday a d20 on the mood's ranges (`content/rules/city.json`), Calm about half the weeks, a mood
+    lasting 2.5 to 4 weeks; a change rolls a reason, a kept mood keeps it; the omens and the harvest (two rings bad,
+    none bad) queue pushes that roll their own d20 at the next Monday; each traveller arriving carries the mood as it
+    was their home's days before (`Face.news`, none from the Wildlands), and the inn has heard the newest
+    (`heardMood`); Tense halves the City's traders and adds soldiers, Celebrating adds City folk, Grieving cuts
+    travellers by a third, all on the `inn` stream's same draws; a City guest walks in glad, worried or sad by their
+    news; travellers' chatter by a line's new `city` and `reasons`, the innkeeper's by a new need word, `needs: news
+    <mood | reason>`; the dev bench shows both moods. Every change is a game event (`city`), logging nothing. All
+    words placeholders.
 
 - [ ] **8.39** Standings in play: the reputation pane, the see-saw and the dials between groups (`docs/ideas.md`,
   "Standing, a see-saw" under "Frontier and Wildlands people"; D240's standings; the owner's answers of
@@ -351,7 +362,12 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
     a little down, by the dials between groups.
   - **Dials between groups** (villagers and the Wild Folk start at mild curiosity, the City and the villagers
     friendly…; numbers Claude's, as knobs): moved for now by 8.38's City mood and the omens (Tense: the Kingdom and
-    the Wild Folk cool; a blood moon: the villagers wary of the Wild Folk), drifting slowly back. The pilgrimage and
+    the Wild Folk cool; a blood moon: the villagers wary of the Wild Folk), drifting slowly back. **Reading the City
+    (D260):** `cityMood(state)` is the true mood (`{ mood, reason, from }`), `heardMood(state)` what the inn has heard
+    (`{ mood, reason, left }`), both in `src/engine/city.js`, never `state.city` straight; each change of the true
+    mood is a game event from `stepTime`, `{ type: 'city', mood, reason, was }`, and the omens are `{ type: 'omen',
+    omen: 'green' | 'blood' }` (D211). A dial between peoples who live far from the City may want the heard mood,
+    or a traveller's own `Face.news`. The pilgrimage and
     the incursions come with their own sims.
   - **What the dials change:** chatter between groups when both are in the inn (D240's `as`: "Ah, the khan is
     here."; side-eye when cool), and who sits with whom (8.34's places: groups that like each other share the big
@@ -933,6 +949,9 @@ The owner's list of 2026-12-13, CR-23 and CR-24, is done.
   (`content/rules/fight-styles.json`), and six placeholder taste lines (`docs/placeholders.md` lists them).*
 - [ ] **CR-13** What the town's people say: the inn, the scrap dealer, the junk collector, the Alchemist, the raid
   orders (8.3, 8.6, 8.8, 8.12).
+  *From 8.38: the City's mood's reasons and their names (`content/rules/city.json`), and the news lines of the
+  travellers and the innkeeper (the `news-*` lines in `content/chatter/guest-city.json`, `guest-kingdom.json`,
+  `guest-settlers.json`, `guest-dwarves.json` and `innkeeper.json`).*
   *From 8.30: the three ways to the swamp, all Claude's words around the owner's lines: the Onion Grandma
   (`onion-grandma`, `grandma-madman`, `content/chatter/onion-grandma.json`), the drunk (`the-drunk`,
   `content/chatter/drunk.json`, the owner's two carpet lines), the bog's new lines naming the man in the carpet and

@@ -376,6 +376,7 @@ export async function buildContent(root = ROOT) {
 
   checkPantry(all, errors);
   checkJobs(all, errors);
+  checkCity(all, errors);
 
   // The demo's spots switched off (D228): each one real, and never where a new game starts.
   const demo = all.rules.demo;
@@ -787,6 +788,33 @@ function checkPantry(all, errors) {
 }
 
 /**
+ * The City's mood (8.38, D260): each week's row adds up to the d20's twenty faces, each mood has a reason the week's
+ * roll can bring, reasons' ids are unique, the start and each push name a reason of their mood, the pulled moods are
+ * real ones.
+ * @param {Record<string, any>} all
+ * @param {string[]} errors
+ */
+function checkCity(all, errors) {
+  const city = all.rules.city;
+  if (!city) return;
+  const where = 'content/rules/city.json';
+  const MOODS = ['calm', 'tense', 'celebrating', 'grieving'];
+  /** @param {string} mood @param {string} reason */
+  const has = (mood, reason) => (city.reasons[mood] ?? []).some((/** @type {{ id: string }} */ r) => r.id === reason);
+  for (const mood of MOODS) {
+    const sum = MOODS.reduce((n, m) => n + city.week[mood][m], 0);
+    if (sum !== 20) errors.push(`${where}: week.${mood}: the faces add up to ${sum}, not 20`);
+    if (!(city.reasons[mood] ?? []).some((/** @type {{ push?: boolean }} */ r) => !r.push)) errors.push(`${where}: reasons.${mood}: none the week's roll can bring (all are push)`);
+  }
+  const ids = MOODS.flatMap((m) => city.reasons[m].map((/** @type {{ id: string }} */ r) => r.id));
+  if (new Set(ids).size !== ids.length) errors.push(`${where}: two reasons share an id`);
+  if (!has(city.start.mood, city.start.reason)) errors.push(`${where}: start: no reason "${city.start.reason}" for ${city.start.mood}`);
+  for (const p of city.pushes) if (!has(p.mood, p.reason)) errors.push(`${where}: pushes (${p.id}): no reason "${p.reason}" for ${p.mood}`);
+  const moods = all.rules.personality?.moods ?? [];
+  for (const [m, p] of Object.entries(city.pull)) if (!moods.includes(p.mood)) errors.push(`${where}: pull.${m}: no mood "${p.mood}" in content/rules/personality.json`);
+}
+
+/**
  * A guest's jobs (8.34, D256): every list names jobs there are, every group has a list of its own to fall back on,
  * and a more particular list is for a group and a home there are (and a ring of the farms).
  * @param {Record<string, any>} all
@@ -889,6 +917,10 @@ function checkEvents(all, errors, warnings, root) {
     else started(item.event, item.id);
   }
 
+  // The City's moods and reasons (8.38, D260), what `needs: news` and a chatter line's `city` and `reasons` name.
+  const city = all.rules.city;
+  const cityReasons = new Set(['calm', 'tense', 'celebrating', 'grieving'].flatMap((m) => (city?.reasons?.[m] ?? []).map((/** @type {{ id: string }} */ r) => r.id)));
+  const cityWords = new Set(['calm', 'tense', 'celebrating', 'grieving', ...cityReasons]);
   /** @param {string} where @param {any} need */
   const checkNeed = (where, need) => {
     if (need.kind === 'class' && !all.classes[need.id]) errors.push(`${where}: no class "${need.id}"`);
@@ -906,6 +938,7 @@ function checkEvents(all, errors, warnings, root) {
     }
     if (need.kind === 'vendor' && !all.vendors?.[need.id]) errors.push(`${where}: no vendor "${need.id}"`);
     if (need.kind === 'perk' && !all.perks[need.id]) errors.push(`${where}: no perk "${need.id}"`);
+    if (need.kind === 'news' && !cityWords.has(need.word)) errors.push(`${where}: "${need.word}" is no mood or reason of the City (content/rules/city.json)`);
     if (need.kind === 'in-inn' && !all.people[need.id]) errors.push(`${where}: no person "${need.id}" in content/people/`);
     else if (need.kind === 'in-inn' && ON_THE_LIST && !ON_THE_LIST.has(need.id)) {
       errors.push(`${where}: "${need.id}" is never on the inn's list (REGULARS, CARAVAN_PEOPLE in src/engine/inn.js), so in-inn never holds`);
@@ -1026,6 +1059,7 @@ function checkEvents(all, errors, warnings, root) {
       if (ids.has(line.id)) errors.push(`${at}: two lines called "${line.id}"`);
       ids.add(line.id);
       for (const mood of line.moods ?? []) if (!all.rules.personality?.moods.includes(mood)) errors.push(`${at}: no mood "${mood}" in content/rules/personality.json`);
+      for (const reason of line.reasons ?? []) if (!cityReasons.has(reason)) errors.push(`${at}: no reason "${reason}" in content/rules/city.json`);
       line.needs = (line.needs ?? []).map((/** @type {string} */ words) => {
         const need = parseNeed(words);
         if (typeof need === 'string') errors.push(`${at}: ${need}`);

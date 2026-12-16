@@ -97,6 +97,7 @@ or a player could be stuck (`npm run content` warns about that).
 | `needs: no-timer junk-away` | the timer is not running: never set, cleared, or run out (8.12): a visitor away for a rolled time, below |
 | `needs: in-inn drunk` | the named person (`content/people/`) is in the inn now by its list (8.34, D256): the regulars' figures there stand only while it has them in |
 | `needs: harvest 2 bad` / `needs: harvest any exceptional` | that ring of farms' harvest (1 to 4, nearest first), or any ring's, was graded so at the last harvest: `bad`, `good` or `exceptional`; every ring is good before a game's first harvest (8.35, D259) |
+| `needs: news tense` / `needs: news royal-wedding` | the City's mood (`calm`, `tense`, `celebrating`, `grieving`) or its reason (content/rules/city.json), as the inn has heard it: the newest news a traveller has brought, which may be weeks behind the City's true mood; before any, the start's, Calm (8.38, D260) |
 | `needs: junk` / `needs: no-junk` | at least one useless junk item (grey, what `trade: junk` takes) is in the bags, or none is (13.22): the junk collector's trade shows only with junk to trade |
 
 **Weather amounts:** `3` exactly, `3+` at least, `3-` at most, `2..4` between (both included). Wind, clouds and
@@ -464,6 +465,8 @@ be said in two places: the Guild's man on the street and in the sewers is `guild
 | `moods` | a list | For a guest at the inn (8.34): said only by one in one of these moods (`content/rules/personality.json`). Left out, any mood. |
 | `harvests` | a list | For a guest at the inn from the farms (8.35, D259): said only by one whose own ring's harvest was graded one of these (`bad`, `good`, `exceptional`). Left out, whatever the harvest; a guest from elsewhere never says a line that has it. |
 | `rings` | a list | With `harvests`: only by a guest from one of these rings (1 to 4), for a line about that ring's crop. |
+| `city` | a list | For a traveller at the inn (8.38, D260): said only by one carrying news of the City in one of these moods (`calm`, `tense`, `celebrating`, `grieving`), the City's mood as it was when they left home. Left out, whatever the news; a local, or a traveller from beyond the news's reach (the Wildlands), never says a line that has it or `reasons`. |
+| `reasons` | a list | For a traveller at the inn (8.38, D260): only by one whose news is for one of these reasons (content/rules/city.json). With `city` too, both must hold. |
 | `placeholder` | `true` | A placeholder line (D124), listed in `docs/placeholders.md`; on the whole file, every line. |
 
 Each speaker speaks once a minute, the first time a moment after the player arrives, the speakers in a view spread

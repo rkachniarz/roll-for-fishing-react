@@ -1,0 +1,56 @@
+{
+  "$schema": "../../schemas/city.schema.json",
+  "id": "city",
+  "placeholder": true,
+  "start": { "mood": "calm", "reason": "taxes-collected" },
+  "week": {
+    "calm": { "calm": 15, "tense": 2, "celebrating": 2, "grieving": 1 },
+    "tense": { "calm": 5, "tense": 13, "celebrating": 1, "grieving": 1 },
+    "celebrating": { "calm": 7, "tense": 1, "celebrating": 12, "grieving": 0 },
+    "grieving": { "calm": 5, "tense": 2, "celebrating": 0, "grieving": 13 }
+  },
+  "reasons": {
+    "calm": [
+      { "id": "taxes-collected", "name": "The taxes collected without trouble" },
+      { "id": "quiet-roads", "name": "Quiet roads and full markets" },
+      { "id": "good-harvest", "name": "A good harvest on the farms", "push": true }
+    ],
+    "tense": [
+      { "id": "ferrstad-war", "name": "Rumours of war with Ferrstad" },
+      { "id": "ferrstad-tariffs", "name": "Tariff trouble with Ferrstad" },
+      { "id": "road-list-cut", "name": "The road list cut" },
+      { "id": "blood-moon", "name": "The blood moon: the Wild Folk will fight", "push": true },
+      { "id": "bad-harvest", "name": "A bad harvest on the farms", "push": true }
+    ],
+    "celebrating": [
+      { "id": "royal-wedding", "name": "A royal wedding" },
+      { "id": "frontier-victory", "name": "A victory at the frontier" },
+      { "id": "green-sun", "name": "The green sun, taken for a blessing", "push": true }
+    ],
+    "grieving": [
+      { "id": "capital-plague", "name": "A plague in the capital" },
+      { "id": "incursion-death", "name": "A death blamed on a Wild Folk incursion" }
+    ]
+  },
+  "pushes": [
+    { "id": "blood-moon", "mood": "tense", "reason": "blood-moon", "chance": 14 },
+    { "id": "green-sun", "mood": "celebrating", "reason": "green-sun", "chance": 12 },
+    { "id": "bad-harvest", "mood": "tense", "reason": "bad-harvest", "chance": 10 },
+    { "id": "good-harvest", "mood": "calm", "reason": "good-harvest", "chance": 8 }
+  ],
+  "harvest": { "bad": 2 },
+  "travel": {
+    "calm": {},
+    "tense": { "city": 0.5, "kingdom": 1.5 },
+    "celebrating": { "city": 1.5 },
+    "grieving": {}
+  },
+  "fewer": { "calm": 0, "tense": 0, "celebrating": 0, "grieving": 1 },
+  "pull": {
+    "tense": { "mood": "worried", "weight": 6 },
+    "celebrating": { "mood": "glad", "weight": 6 },
+    "grieving": { "mood": "sad", "weight": 6 }
+  },
+  "reach": 12,
+  "kept": 8
+}

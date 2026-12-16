@@ -11,6 +11,12 @@
     { "id": "not-the-stew", "text": "The hearth, yes. The stew, no.", "needs": ["flag cat-at-inn"], "placeholder": true },
     { "id": "cat-hand", "text": "If I ever tried that, the old bastard would leave my hand in pieces.", "needs": ["flag cat-at-inn", "timer cat-petted"] },
     { "id": "lean-harvest", "text": "Lean year on the farms. The pot shows it.", "needs": ["harvest any bad"], "placeholder": true },
-    { "id": "fat-harvest", "text": "The farms did well this year. Taste that.", "needs": ["harvest any exceptional"], "placeholder": true }
+    { "id": "fat-harvest", "text": "The farms did well this year. Taste that.", "needs": ["harvest any exceptional"], "placeholder": true },
+    { "id": "news-calm", "text": "Quiet times in the City, the travellers say.", "needs": ["news calm"], "placeholder": true },
+    { "id": "news-tense", "text": "Travellers say the City's on edge. I've hidden the good silver.", "needs": ["news tense"], "placeholder": true },
+    { "id": "news-ferrstad-war", "text": "War with Ferrstad, they're saying. I hope it's only talk.", "needs": ["news ferrstad-war"], "placeholder": true },
+    { "id": "news-blood-moon", "text": "Since the red moon, every soldier through here looks over his shoulder.", "needs": ["news blood-moon"], "placeholder": true },
+    { "id": "news-celebrating", "text": "The City's celebrating something. Merchants spend freely when it does.", "needs": ["news celebrating"], "placeholder": true },
+    { "id": "news-grieving", "text": "Bad news from the City. Folk drink quietly tonight.", "needs": ["news grieving"], "placeholder": true }
   ]
 }

@@ -10,6 +10,9 @@
     { "id": "worried", "text": "Did we pack enough seed?", "moods": ["worried", "sad"] },
     { "id": "grumble", "text": "Six days and the oxen still won't pull.", "moods": ["angry", "impatient", "bored"] },
     { "id": "drunk", "text": "To the new fields!", "moods": ["drunk"] },
-    { "id": "good-stew", "text": "A meal like this makes the road worth it.", "moods": ["glad", "content"] }
+    { "id": "good-stew", "text": "A meal like this makes the road worth it.", "moods": ["glad", "content"] },
+    { "id": "news-tense", "text": "Folk on the road say the City's on edge.", "city": ["tense"] },
+    { "id": "news-celebrating", "text": "They were dancing in every village we passed. Some news from the City.", "city": ["celebrating"] },
+    { "id": "news-grieving", "text": "We passed mourners on the road from the City.", "city": ["grieving"] }
   ]
 }

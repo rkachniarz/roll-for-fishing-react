@@ -1683,3 +1683,41 @@ and D219 (the last with all of the phase stood in on the engine before it); what
 
   So a bad year thins the pot mostly through the bowl's length (less protein from the farms); with the player's fish
   in, Hearty hardly moves, the fish being the protein that counts.
+
+## The City's mood (2026-12-16)
+
+- **8.38** The City's mood, the first simple form of news (D260). **Rolled weekly:** each Monday's first step a d20
+  from a new stream, `city` (save version 47), on the mood's tabletop ranges (`content/rules/city.json`, `week`); a
+  change rolls a reason from the new mood's list, a kept mood keeps its reason; every change a game event (`city`).
+  **Pushed:** a blood moon or the green sun (`omen` events) and the farms' grading (two rings bad, or none) queue a
+  push that rolls its own d20 at the next Monday. **Heard late:** each traveller arriving at a sunrise carries the
+  City's mood as it was their home's days before (`Face.news`, `carryNews` in `src/engine/inn.js`; none from the
+  Wildlands), and the inn has heard the newest (`City.heard`). **At the inn:** the arrival weights and the
+  travellers' d6 move by the mood (`travel`, `fewer`), a City guest's mood die gets more faces of glad, worried or sad
+  (`pull`), both without a die added to the `inn` stream; travellers' chatter by a line's `city` and `reasons`, the
+  innkeeper's by `needs: news`; all words placeholders. The dev bench's clock line shows the true mood and the heard
+  one; a verify check reads it with the City grieving and the inn still Calm. `test/city.test.js` covers the weekly
+  roll, the pushes, the delay, the arrival weights and the guests' moods.
+  **Measured.** The week's table alone over 20,000 weeks (seed 12, `test/city.test.js`):
+
+  | Mood | Share of weeks | Lasts on average |
+  |---|---|---|
+  | Calm | 54% | 4.1 weeks |
+  | Tense | 21% | 2.9 weeks |
+  | Celebrating | 16% | 2.4 weeks |
+  | Grieving | 10% | 2.7 weeks |
+
+  The harvest's pushes over 300 game years (seeds 5 and 6, as 8.35's run; a throwaway script): two or more rings bad
+  (Tense) in 20% of the years, none bad (Calm) in 40%. **Who travels** over a whole game year (8 seeds, `tendPeople`
+  with the mood held; a throwaway script; the caravan left out, the tax rounds in):
+
+  | City's mood | Travellers a day | City | Kingdom | Wildlands | Settlers | Dwarves |
+  |---|---|---|---|---|---|---|
+  | Calm | 0.99 | 21% | 43% | 22% | 12% | 1% |
+  | Tense | 0.99 | 10% | 53% | 23% | 12% | 2% |
+  | Celebrating | 0.99 | 28% | 42% | 19% | 10% | 1% |
+  | Grieving | 0.67 | 18% | 52% | 19% | 9% | 2% |
+
+  Grieving's Kingdom share rises because the tax rounds' travellers come on top of the d6, which Grieving lowers. A
+  City guest carrying a Celebrating City's news walks in glad about 7 times in 16 (200 seeds in the test), against 1
+  in 10 otherwise.

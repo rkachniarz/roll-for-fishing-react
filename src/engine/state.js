@@ -22,13 +22,14 @@ import { WATER } from './features.js';
 import { windStart } from './wind.js';
 import { PLAYER_FIXED, playerLook } from './people.js';
 import { rollStats } from './character.js';
-import { firstFolk, startInn } from './inn.js';
+import { carryNews, dayParts, firstFolk, startInn } from './inn.js';
 import { emptyStew, fishPortions } from './stew.js';
 import { rollJobsDay } from './inn-jobs.js';
 import { startHarvest } from './harvest.js';
+import { startCity } from './city.js';
 
 /** Bump with a migration below whenever the shape changes. */
-export const SAVE_VERSION = 46;
+export const SAVE_VERSION = 47;
 
 /**
  * One stream per consumer (D4): drawing more from one never shifts another.
@@ -45,9 +46,10 @@ export const SAVE_VERSION = 46;
  * omens: the green sun and the blood moon (D211) · inn: who is in the inn, rolled at sunrise (D248) ·
  * stew: what the inn's guests and the innkeeper's wife bring to the shared pot (D255) ·
  * jobs: the inn jobs, which is offered today and what one finds or brings (D258) ·
- * harvest: the farms' harvest graded late in summer, a die per ring (D259).
+ * harvest: the farms' harvest graded late in summer, a die per ring (D259) ·
+ * city: the City's mood, rolled once a game week (D260).
  */
-export const STREAMS = ['cast-timing', 'fishing', 'line', 'effects', 'weather', 'scatter', 'bait', 'features', 'events', 'abilities', 'champions', 'taste', 'pool', 'fight', 'condition', 'tank', 'wind', 'gear', 'minigames', 'omens', 'inn', 'stew', 'jobs', 'harvest'];
+export const STREAMS = ['cast-timing', 'fishing', 'line', 'effects', 'weather', 'scatter', 'bait', 'features', 'events', 'abilities', 'champions', 'taste', 'pool', 'fight', 'condition', 'tank', 'wind', 'gear', 'minigames', 'omens', 'inn', 'stew', 'jobs', 'harvest', 'city'];
 
 /**
  * @typedef {import('./fish.js').FishInstance & { tries?: number, wild?: boolean, looks?: number, since?: number,
@@ -166,6 +168,8 @@ export const STREAMS = ['cast-timing', 'fishing', 'line', 'effects', 'weather', 
  * @property {import('./omens.js').Omens} omens  The green sun and the blood moon that came, last of each (D211).
  * @property {import('./harvest.js').Harvest} harvest  The farms' harvest (D259): the year's spring and summer weather
  *   tallied so far, each ring's grade from the last grading late in summer, and when that was.
+ * @property {import('./city.js').City} city  The City's mood (D260): its latest moods with their reasons, rolled once a
+ *   game week from the `city` stream, the pushes waiting for the next roll, and what the inn has heard of it.
  * @property {import('./inn.js').Inn} inn  Who is in the inn today, rolled at sunrise from the `inn` stream, what
  *   is remembered of everyone who has come, and the people about, who come and go (D242, D243, D248, D254).
  * @property {Record<string, string>} names  What the player has named, by the word an event's `name:` gives it
@@ -213,8 +217,10 @@ export function newGame({ seed, character, month }) {
   const weather = weatherAt(clock(time).season, start.weather.cell, diceFor(weatherRng));
   streams.weather = weatherRng.state;
   // The inn's first people about (D254) and first day, rolled at once (D248): the first sunrise may be a day away.
+  // The City's mood (D260), the start's, no die rolled: the inn's first travellers carry it.
+  const city = startCity(time, firstWeekday);
   const innRng = createRng(streams.inn);
-  const inn = startInn(seed, time, diceFor(innRng));
+  const inn = startInn(seed, time, diceFor(innRng), city);
   streams.inn = innRng.state;
   // Today's inn jobs (D258), rolled at once as the inn's day is.
   const jobsRng = createRng(streams.jobs);
@@ -285,6 +291,7 @@ export function newGame({ seed, character, month }) {
     omens: {},
     inn,
     harvest: startHarvest(time),
+    city,
   };
 }
 
@@ -344,6 +351,16 @@ const easier = (fish) => (typeof fish?.difficulty === 'number' ? { ...fish, diff
  * @type {Record<number, (save: any) => any>}
  */
 const MIGRATIONS = {
+  // 46 -> 47 (D260): the City's mood, with its own stream, derived; the start's mood, known to the inn, as in a new
+  // game, and the travellers who arrived this morning carry it, as a new game's do; those come before carry none.
+  46: (save) => {
+    if (typeof save.seed !== 'number') return save;
+    const city = startCity(save.time ?? 0, save.firstWeekday ?? 0);
+    const streams = { ...save.streams, city: deriveSeed(save.seed, 'city') };
+    if (!save.inn?.folk) return { ...save, city, streams };
+    const folk = carryNews(save.inn.folk, save.seed, city, dayParts(save.time ?? 0)[0].from);
+    return { ...save, city, inn: { ...save.inn, folk }, streams };
+  },
   // 45 -> 46 (D259): the farms' harvest, with its own stream, derived; the tally starts from now and every ring is
   // good until the first grading, as in a new game.
   45: (save) => {

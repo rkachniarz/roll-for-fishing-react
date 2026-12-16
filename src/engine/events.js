@@ -75,6 +75,7 @@ import { rollMinigame } from './minigames.js';
 import { joinPool } from './pool.js';
 import { inTheInn } from './inn.js';
 import { RINGS, gradeOf } from './harvest.js';
+import { heardIs } from './city.js';
 
 /** @typedef {import('./state.js').GameState} GameState */
 /** @typedef {import('./game.js').GameEvent} GameEvent */
@@ -185,6 +186,9 @@ export function meets(state, need) {
     case 'harvest':
       // A ring's harvest now (8.35, D259), or any ring's: good until a game's first is graded.
       return (need.ring === null ? RINGS : [need.ring]).some((ring) => gradeOf(state, ring) === need.grade);
+    case 'news':
+      // The City's mood or its reason as the inn has heard it from travellers (8.38, D260), not the true one.
+      return heardIs(state, need.word);
     case 'junk':
     case 'no-junk':
       // What `trade: junk` would take (13.22): the junk collector with nothing to trade only asks for some.

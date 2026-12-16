@@ -15,7 +15,8 @@
 //
 // The inn's crowd (8.34, D256): a guest speaks only when tapped (`tapOnly`, `sayNow`), a line from their group's
 // file for their mood (a line's `moods`), with their name and job over it (`tag`); a farm guest's lines about the
-// harvest only for their own ring's grade (a line's `harvests` and `rings`, 8.35, D259).
+// harvest only for their own ring's grade (a line's `harvests` and `rings`, 8.35, D259); a traveller's lines about the
+// City only for the news they carry (a line's `city` and `reasons`, 8.38, D260).
 //
 // Calls (8.25, D201): a line marked `"call": true` is a person calling the
 // player over. While a speaker has a call whose needs are met and it isn't
@@ -114,16 +115,20 @@ function linesOf(id) {
 /**
  * @typedef {{ ring: number, grade: import('./harvest.js').Grade }} HomeHarvest  A farm guest's own ring and its
  *   harvest (8.35, D259), for the lines with `harvests` and `rings`.
+ * @typedef {import('./city.js').News} News  A traveller's news of the City (8.38, D260), for the lines with `city`
+ *   and `reasons`.
  */
 
 /**
  * Whether a line can be said now: its needs met, and for a guest at the inn, in a mood it is for (8.34) and, for a
- * line about the harvest, from a ring whose harvest it is for (8.35, D259).
- * @param {GameState} state @param {any} line @param {string} [mood] @param {HomeHarvest} [harvest]
+ * line about the harvest, from a ring whose harvest it is for (8.35, D259) and, for a line about the City, by a
+ * traveller carrying news of a mood (`city`) and a reason (`reasons`) it is for (8.38, D260).
+ * @param {GameState} state @param {any} line @param {string} [mood] @param {HomeHarvest} [harvest] @param {News} [news]
  */
-const metNow = (state, line, mood, harvest) =>
+const metNow = (state, line, mood, harvest, news) =>
   (!line.moods || (mood !== undefined && line.moods.includes(mood))) &&
   (!line.harvests || (harvest !== undefined && line.harvests.includes(harvest.grade) && (!line.rings || line.rings.includes(harvest.ring)))) &&
+  (!(line.city || line.reasons) || (news !== undefined && (!line.city || line.city.includes(news.mood)) && (!line.reasons || line.reasons.includes(news.reason)))) &&
   (!line.needs?.length || meetsAll(state, line.needs));
 
 /**
@@ -218,31 +223,34 @@ export function quietCalls(state, id) {
 
 /**
  * The lines a speaker would pick from now: its active calls while they aren't
- * quieted, else the rest (life goes on, 8.25); a guest's, those for their mood (8.34) and their ring's harvest (8.35).
+ * quieted, else the rest (life goes on, 8.25); a guest's, those for their mood (8.34), their ring's harvest (8.35) and
+ * the City's news they carry (8.38).
  * @param {GameState} state
  * @param {string} id
  * @param {string} [mood]
  * @param {HomeHarvest} [harvest]
+ * @param {News} [news]
  * @returns {string[]}
  */
-export function choicesNow(state, id, mood, harvest) {
+export function choicesNow(state, id, mood, harvest, news) {
   const calls = callsNow(state, id);
   if (calls.length && !quieted(state, id)) return calls;
-  return linesOf(id).filter((l) => !l.call && metNow(state, l, mood, harvest)).map((l) => l.text);
+  return linesOf(id).filter((l) => !l.call && metNow(state, l, mood, harvest, news)).map((l) => l.text);
 }
 
 /**
  * A line to say now, a call first (8.25), not the one said last if there is
- * another; null for none. A guest's, for their mood (8.34) and their ring's harvest (8.35).
+ * another; null for none. A guest's, for their mood (8.34), their ring's harvest (8.35) and their news (8.38).
  * @param {GameState} state
  * @param {string} id
  * @param {() => number} rand  The `scenery` stream (D4).
  * @param {string | null} [last]
  * @param {string} [mood]
  * @param {HomeHarvest} [harvest]
+ * @param {News} [news]
  */
-export function pickLine(state, id, rand, last = null, mood, harvest) {
-  const lines = choicesNow(state, id, mood, harvest);
+export function pickLine(state, id, rand, last = null, mood, harvest, news) {
+  const lines = choicesNow(state, id, mood, harvest, news);
   const fresh = lines.length > 1 && last ? lines.filter((l) => l !== last) : lines;
   if (!fresh.length) return null;
   return fresh[Math.floor(rand() * fresh.length)];

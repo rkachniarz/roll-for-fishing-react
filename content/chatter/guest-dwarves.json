@@ -10,6 +10,9 @@
     { "id": "grumble", "text": "Humans and their tiny mugs.", "moods": ["angry", "impatient"] },
     { "id": "worried", "text": "The axle won't last to the City.", "moods": ["worried", "sad"] },
     { "id": "song", "text": "Sing it again! The one about the anvil!", "moods": ["drunk"] },
-    { "id": "good-stew", "text": "A stew a dwarf could stand a spoon in!", "moods": ["glad", "content"] }
+    { "id": "good-stew", "text": "A stew a dwarf could stand a spoon in!", "moods": ["glad", "content"] },
+    { "id": "news-tense", "text": "The guards at the City gate searched my cart twice.", "city": ["tense"] },
+    { "id": "news-tariffs", "text": "Tariffs! Your king squeezes us, then wonders why the beer is dear.", "reasons": ["ferrstad-tariffs"] },
+    { "id": "news-ferrstad-war", "text": "War? With Ferrstad? Humans talk a lot of nonsense on the road.", "reasons": ["ferrstad-war"] }
   ]
 }

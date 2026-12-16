@@ -13,6 +13,7 @@ import { travel, valuesFor } from './engine/game.js';
 import { weatherWords } from './engine/tables.js';
 import { diceFrom, levelFor } from './engine/state.js';
 import { weatherAt } from './engine/weather.js';
+import { cityMood, heardMood, reasonName } from './engine/city.js';
 import { windFrom, windKind } from './engine/wind.js';
 import { clockOf, TIME } from './engine/time.js';
 import { EQUIPMENT_SLOTS, quickEquip } from './engine/equipment.js';
@@ -412,7 +413,9 @@ export function createBench(root, { getState, setState, overrides, extraSources,
       clockLine.textContent =
         `Year ${c.year}, ${c.season} day ${c.day} (${t(`weekday.${c.weekday}`)}), ${String(c.hour).padStart(2, '0')}:${String(c.minute).padStart(2, '0')} (${c.partOfDay}). ` +
         `Weather: ${s.weather.season} #${s.weather.cell}, temperature ${s.weather.temperature}, wind ${s.weather.wind} ${windFrom(s.wind) === null ? 'variable' : `from ${windFrom(s.wind)}°, ${windKind(s.wind)}`} (cell ${s.wind}), ` +
-        `clouds ${s.weather.clouds}, precipitation ${s.weather.precipitation} (${weatherWords(s.weather).join(', ') || 'no weather words'}).`;
+        `clouds ${s.weather.clouds}, precipitation ${s.weather.precipitation} (${weatherWords(s.weather).join(', ') || 'no weather words'}). ` +
+        // The City's mood (D260): the true one and what the inn has heard, which may lag weeks behind.
+        `City: ${cityMood(s).mood} (${t(reasonName(cityMood(s).reason))}); the inn has heard: ${heardMood(s).mood} (${t(reasonName(heardMood(s).reason))}).`;
 
       const pool = s.escaped[poolKey(s)] ?? [];
       const meta = s.pools?.[poolKey(s)];

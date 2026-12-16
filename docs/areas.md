@@ -13,7 +13,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 
 **Files:** `content/rules/new-game.json`, `schemas/common.schema.json`, `schemas/game-values.schema.json`, `schemas/new-game.schema.json`, `src/dice.js`, `src/engine/schedule.js`, `src/engine/state.js`, `src/engine/values.js`, `src/rng.js`, `src/save.js`, `src/settings.js`.
 
-**Tests:** `test/abilities.test.js`, `test/audio.test.js`, `test/buffbar.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/clouds.test.js`, `test/content.test.js`, `test/crowd.test.js`, `test/demo.test.js`, `test/dice.test.js`, `test/effects.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/fish-race.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/harvest.test.js`, `test/inn-jobs.test.js`, `test/inn.test.js`, `test/league.test.js`, `test/main-quest.test.js`, `test/minigame-skill.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/old-cat.test.js`, `test/omens.test.js`, `test/people.test.js`, `test/perks.test.js`, `test/rng.test.js`, `test/sky.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
+**Tests:** `test/abilities.test.js`, `test/audio.test.js`, `test/buffbar.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/city.test.js`, `test/clouds.test.js`, `test/content.test.js`, `test/crowd.test.js`, `test/demo.test.js`, `test/dice.test.js`, `test/effects.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/fish-race.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/harvest.test.js`, `test/inn-jobs.test.js`, `test/inn.test.js`, `test/league.test.js`, `test/main-quest.test.js`, `test/minigame-skill.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/old-cat.test.js`, `test/omens.test.js`, `test/people.test.js`, `test/perks.test.js`, `test/rng.test.js`, `test/sky.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
 
 **Requirements** (`docs/spec.md`): R1, R2.2, R2.3, R2.4, R3.1, R3.3, R3.4, R3.5, R3.6, R4.2, R5.1, R5.2, R5.3, R6.1, R6.6, R8.5, R8.6, R9.1, R10, R10.8, R11.1, R11.8, R12, R13.1, R14, R15.5, R17.3, R17.5, R17.6, R18.2, R19.1, R19.2, R19.4, R19.5, R20.3.
 
@@ -133,6 +133,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - D255 The stew's shared pot _(refined by D257 and D258)_
 - D258 The stew's second part: a good pot's mood, the inn jobs, the pot's picture
 - D259 The harvest feeds the pot
+- D260 The City's mood, the first simple form of news
 
 ## The cast, the bite and the catch
 
@@ -363,7 +364,7 @@ The clock and the seasons, the weather hexflower, the wind, the water temperatur
 
 **Files:** `content/weather/`, `content/rules/cold.json`, `content/rules/moon.json`, `content/rules/omens.json`, `content/rules/weather-scales.json`, `content/rules/wind.json`, `schemas/cold.schema.json`, `schemas/moon.schema.json`, `schemas/omens.schema.json`, `schemas/season.schema.json`, `schemas/weather-scales.schema.json`, `schemas/wind.schema.json`, `src/engine/conditions.js`, `src/engine/hexmap.js`, `src/engine/moon.js`, `src/engine/omens.js`, `src/engine/passage.js`, `src/engine/sky.js`, `src/engine/time.js`, `src/engine/weather.js`, `src/engine/wind.js`.
 
-**Tests:** `test/crowd.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/harvest.test.js`, `test/inn-jobs.test.js`, `test/inn.test.js`, `test/moon.test.js`, `test/old-cat.test.js`, `test/omens.test.js`, `test/sky.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
+**Tests:** `test/city.test.js`, `test/crowd.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/harvest.test.js`, `test/inn-jobs.test.js`, `test/inn.test.js`, `test/moon.test.js`, `test/old-cat.test.js`, `test/omens.test.js`, `test/sky.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
 
 **Requirements** (`docs/spec.md`): R11.3, R11.4, R12.3, R16.4, R17.1, R17.2, R17.6, R19.2, R19.3, R19.5.
 
@@ -424,6 +425,7 @@ The clock and the seasons, the weather hexflower, the wind, the water temperatur
 - D255 The stew's shared pot _(refined by D257 and D258)_
 - D258 The stew's second part: a good pot's mood, the inn jobs, the pot's picture
 - D259 The harvest feeds the pot
+- D260 The City's mood, the first simple form of news
 
 ## The sky, the light and the waves on screen
 
@@ -709,7 +711,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 
 **Files:** `content/chatter/`, `content/events/`, `content/locations/`, `content/rules/demo.json`, `docs/quests.md`, `schemas/chatter.schema.json`, `schemas/demo.schema.json`, `schemas/location.schema.json`, `src/engine/chatter.js`, `src/engine/events.js`, `src/engine/hotspots.js`, `src/scene/blockout.js`, `src/ui/event-words.js`, `src/ui/map.js`, `tools/event-text.mjs`, `tools/map.py`, `tools/quests.mjs`.
 
-**Tests:** `test/blockout.test.js`, `test/chatter.test.js`, `test/crowd.test.js`, `test/demo.test.js`, `test/docs.test.js`, `test/events.test.js`, `test/fish-race.test.js`, `test/game.test.js`, `test/harvest.test.js`, `test/inn.test.js`, `test/league.test.js`, `test/main-quest.test.js`, `test/minigames.test.js`, `test/old-cat.test.js`, `test/swamp-ways.test.js`, `test/town.test.js`.
+**Tests:** `test/blockout.test.js`, `test/chatter.test.js`, `test/city.test.js`, `test/crowd.test.js`, `test/demo.test.js`, `test/docs.test.js`, `test/events.test.js`, `test/fish-race.test.js`, `test/game.test.js`, `test/harvest.test.js`, `test/inn.test.js`, `test/league.test.js`, `test/main-quest.test.js`, `test/minigames.test.js`, `test/old-cat.test.js`, `test/swamp-ways.test.js`, `test/town.test.js`.
 
 **Requirements** (`docs/spec.md`): R2.8, R3.1, R3.4, R4.2, R4.5, R6.7, R7.3, R8.10, R10, R10.2, R10.7, R10.8, R11.1, R11.2, R11.8, R12, R14, R15.2, R16.4, R17.1, R17.2, R17.3, R17.4, R17.6, R18.2, R18.4, R19.1.
 
@@ -835,6 +837,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 - D253 The inn's big table is a spot of its own, and the list of who is in lives there _(refined by D256)_
 - D256 The inn's figures follow the list, and the crowd sits mostly at the big table _(refined by D257)_
 - D259 The harvest feeds the pot
+- D260 The City's mood, the first simple form of news
 
 ## Minigames
 
@@ -917,11 +920,11 @@ Small games an event switches to (`play:`, 14.1): what each rolls when it starts
 
 ## People: faces and names
 
-How people look and what they are called: the parts and colours of a face, portraits drawn from them, the peoples' names, the named people and what they hold (group, home, traits, goals: D240), the generator that rolls it for anyone else and their jobs, who is in the inn (the dice mock, D242) and where they stand in it (the crowd, D256), strangers, the player's look.
+How people look and what they are called: the parts and colours of a face, portraits drawn from them, the peoples' names, the named people and what they hold (group, home, traits, goals: D240), the generator that rolls it for anyone else and their jobs, who is in the inn (the dice mock, D242) and where they stand in it (the crowd, D256), the City's mood that travellers bring to it (D260), strangers, the player's look.
 
-**Files:** `content/names/`, `content/people/`, `content/rules/homes.json`, `content/rules/jobs.json`, `content/rules/personality.json`, `content/rules/standings.json`, `schemas/homes.schema.json`, `schemas/jobs.schema.json`, `schemas/name-list.schema.json`, `schemas/person.schema.json`, `schemas/personality.schema.json`, `schemas/standings.schema.json`, `src/engine/crowd.js`, `src/engine/inn.js`, `src/engine/looks.js`, `src/engine/people.js`, `src/scene/faces.js`, `tools/face-template.mjs`, `tools/names.mjs`.
+**Files:** `content/names/`, `content/people/`, `content/rules/city.json`, `content/rules/homes.json`, `content/rules/jobs.json`, `content/rules/personality.json`, `content/rules/standings.json`, `schemas/city.schema.json`, `schemas/homes.schema.json`, `schemas/jobs.schema.json`, `schemas/name-list.schema.json`, `schemas/person.schema.json`, `schemas/personality.schema.json`, `schemas/standings.schema.json`, `src/engine/city.js`, `src/engine/crowd.js`, `src/engine/inn.js`, `src/engine/looks.js`, `src/engine/people.js`, `src/scene/faces.js`, `tools/face-template.mjs`, `tools/names.mjs`.
 
-**Tests:** `test/crowd.test.js`, `test/harvest.test.js`, `test/inn-jobs.test.js`, `test/inn.test.js`, `test/people.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`.
+**Tests:** `test/city.test.js`, `test/crowd.test.js`, `test/harvest.test.js`, `test/inn-jobs.test.js`, `test/inn.test.js`, `test/people.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`.
 
 **Requirements** (`docs/spec.md`): R7.3.
 
@@ -941,6 +944,8 @@ How people look and what they are called: the parts and colours of a face, portr
 
 **Traps** (each file's `Trap:` lines; the file has the detail):
 
+- `src/engine/city.js`: Draw only from the `city` stream here, and only in `stepCity` (D4, D53): it came with save version 47, so an
+- `src/engine/city.js`: Read the mood through `cityMood(state)` (the true one) or `heardMood(state)` (the inn's), never
 - `src/engine/crowd.js`: The seating reads the day's visits only, never flags, timers or bags: a regular counts against the cap while
 - `src/engine/crowd.js`: Placement is looks only, and stable: the table or not is drawn from the game's seed and the person, never
 - `src/engine/crowd.js`: A place has a box in each view it shows in (`inn`, the main room; `table`, the big table's own spot): the
@@ -970,6 +975,8 @@ How people look and what they are called: the parts and colours of a face, portr
 - D191 Faces are shaded on the lower left
 - D194 Hotspots: point and click inside a view _(refined by D196)_
 - D200 The junk collector _(refined by D204)_
+- D202 The owner's answers on REVIEW.md, first batch _(refined by D205 and D208)_
+- D211 The green sun and the blood moon come into the game
 - D231 Three ways to the swamp, one per game
 - D240 What a person holds: where they belong, who they are inside, and links
 - D241 Anything that happens once a day happens at sunrise
@@ -983,6 +990,7 @@ How people look and what they are called: the parts and colours of a face, portr
 - D257 The crowd's follow-ups
 - D258 The stew's second part: a good pot's mood, the inn jobs, the pot's picture
 - D259 The harvest feeds the pot
+- D260 The City's mood, the first simple form of news
 
 ## The page: layout, UI and text
 
@@ -1179,6 +1187,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D257 The crowd's follow-ups
 - D258 The stew's second part: a good pot's mood, the inn jobs, the pot's picture
 - D259 The harvest feeds the pot
+- D260 The City's mood, the first simple form of news
 
 ## Tools, checks and publishing
 
@@ -1306,3 +1315,4 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D255 The stew's shared pot _(refined by D257 and D258)_
 - D256 The inn's figures follow the list, and the crowd sits mostly at the big table _(refined by D257)_
 - D258 The stew's second part: a good pot's mood, the inn jobs, the pot's picture
+- D260 The City's mood, the first simple form of news

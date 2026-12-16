@@ -22,6 +22,7 @@ import { stepInn } from './inn.js';
 import { stepStew } from './stew.js';
 import { stepJobs } from './inn-jobs.js';
 import { stepHarvest } from './harvest.js';
+import { stepCity } from './city.js';
 import { content } from '../generated/content.js';
 
 /** @typedef {import('./state.js').GameState} GameState */
@@ -33,7 +34,7 @@ import { content } from '../generated/content.js';
  * @param {GameState} state
  * @param {Record<string, Dice>} dice  The state's dice (diceFrom): the weather from `weather`, its direction from
  *   `wind`, the pools from `pool` and `condition`, the inn's day from `inn`, the pot from `stew`, today's
- *   inn jobs from `jobs`, the farms' harvest from `harvest`.
+ *   inn jobs from `jobs`, the farms' harvest from `harvest`, the City's mood from `city`.
  * @param {{ asleep?: boolean }} [how]  Asleep, buffs that hold (D172) don't run down, wherever the player is.
  * @returns {GameEvent[]}
  */
@@ -70,6 +71,9 @@ export function stepTime(state, dice, how = {}) {
   // The year's weather tallied for the farms, and their harvest graded late in summer (D259), from its own stream,
   // before the pot steps so a grade counts from the step it is made.
   events.push(...stepHarvest(state, dice.harvest));
+  // The City's mood (D260), from its own stream: the omens and the harvest above push it, and once a week it is rolled,
+  // before the inn's sunrise so the travellers arriving see this week's.
+  events.push(...stepCity(state, events, dice.city));
   // Who is in the inn, rolled at sunrise for the day ahead (D241, D248), from its own stream.
   const innDay = state.inn?.day;
   stepInn(state, dice.inn);

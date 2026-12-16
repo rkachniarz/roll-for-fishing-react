@@ -29,7 +29,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | veil-elixir | all of it |
 | warm-and-calm | text |
 
-## chatter (31)
+## chatter (37)
 
 | id | what is a placeholder |
 |---|---|
@@ -61,6 +61,12 @@ their `CR-n` task in `DEV_PLAN.md`.
 | innkeeper / not-the-stew | the line |
 | innkeeper / lean-harvest | the line |
 | innkeeper / fat-harvest | the line |
+| innkeeper / news-calm | the line |
+| innkeeper / news-tense | the line |
+| innkeeper / news-ferrstad-war | the line |
+| innkeeper / news-blood-moon | the line |
+| innkeeper / news-celebrating | the line |
+| innkeeper / news-grieving | the line |
 | old-cat | all of it |
 | onion-grandma | all of it |
 | scholar | all of it |
@@ -394,10 +400,11 @@ their `CR-n` task in `DEV_PLAN.md`.
 | polish | description |
 | sushi-enjoyer | description |
 
-## rules (16)
+## rules (17)
 
 | id | what is a placeholder |
 |---|---|
+| city | all of it |
 | cold | all of it |
 | depth | all of it |
 | fight-styles | all of it |

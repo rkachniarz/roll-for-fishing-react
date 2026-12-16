@@ -1489,6 +1489,23 @@ await check("the harvest: the innkeeper's words over the stew follow the farms' 
   await page.screenshot({ path: 'dist/verify/stew-harvest.png' });
 });
 
+await check("the City's mood: the dev bench shows the true mood and what the inn has heard, which lags (8.38)", DESKTOP, '?dev&seed=1', async (page) => {
+  // The saved game: the City grieving a plague since this morning, the inn still with the start's Calm.
+  await page.evaluate(() => {
+    const save = JSON.parse(localStorage.getItem('roll-for-fishing:save:1') ?? '{}');
+    save.city = { ...save.city, history: [...save.city.history, { mood: 'grieving', reason: 'capital-plague', from: save.time }] };
+    localStorage.setItem('roll-for-fishing:save:1', JSON.stringify(save));
+  });
+  await page.reload();
+  await loadFrom(page, 1);
+  await page.waitForSelector('body[data-phase="idle"]', { timeout: 15000 });
+  if (await page.isVisible('#event[open]')) await page.keyboard.press('Escape');
+  await openBench(page);
+  const text = (await page.textContent('#devBench')) ?? '';
+  report("the City's mood: grieving, the plague, on the bench", /City: grieving \(A plague in the capital\)/.test(text), text.match(/City:[^.]*\./)?.[0] ?? 'no City line');
+  report("the City's mood: the inn has heard only the start's Calm", /the inn has heard: calm \(The taxes collected without trouble\)/.test(text), text.match(/the inn has heard:[^.]*\./)?.[0] ?? 'no heard line');
+});
+
 await check('the aquarium: Feed takes live bait, then the smallest fish a hunter could eat, then is refused (13.14)', DESKTOP, '?seed=1', async (page) => {
   // The saved game, in the room with the aquarium, a pike in the tank, worms in the bags and two fish in the bucket.
   await page.evaluate(() => {
@@ -1571,7 +1588,7 @@ await check('chatter: the innkeeper says a line over their head, pale and outlin
     return { text: el.textContent ?? '', speaker: el.dataset.speaker, colour: style.color, background: style.backgroundColor, left: el.style.left, top: el.style.top, bottom: box.bottom, middle: box.left + box.width / 2 };
   });
   const keeper = JSON.parse((await page.getAttribute('body', 'data-hotspots')) ?? '{}').innkeeper;
-  const lines = ['I wish I had some dwarven mead.', 'Another log on the fire, then.', 'Some odd sorts about at night, lately.', 'That Alchemist owes me for three bowls of stew.', "There's a rat in my larder, under the stairs. Big as a boot.", "That rat's been at the cheese again."];
+  const lines = ['I wish I had some dwarven mead.', 'Quiet times in the City, the travellers say.', 'Another log on the fire, then.', 'Some odd sorts about at night, lately.', 'That Alchemist owes me for three bowls of stew.', "There's a rat in my larder, under the stairs. Big as a boot.", "That rat's been at the cheese again."];
   report('chatter: an innkeeper line', lines.includes(line.text) && /innkeeper$/.test(line.speaker ?? ''), JSON.stringify(line));
   report('chatter: over their head', Boolean(keeper) && line.bottom < keeper.y && Math.abs(line.middle - keeper.x) < 4, JSON.stringify({ line, keeper }));
   report('chatter: pale, no box, on whole pixels', line.colour === 'rgb(243, 234, 210)' && line.background === 'rgba(0, 0, 0, 0)' && /^-?\d+px$/.test(line.left) && /^-?\d+px$/.test(line.top), JSON.stringify(line));

@@ -1,0 +1,135 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "The City's mood (8.38, D260), the first simple form of news: Calm, Tense, Celebrating or Grieving, rolled once a game week on tabletop ranges, pushed by the omens and the harvest, carried to the inn late by travellers",
+  "type": "object",
+  "definitions": {
+    "mood": { "enum": ["calm", "tense", "celebrating", "grieving"] },
+    "faces": {
+      "type": "object",
+      "properties": {
+        "calm": { "type": "integer", "minimum": 0, "maximum": 20 },
+        "tense": { "type": "integer", "minimum": 0, "maximum": 20 },
+        "celebrating": { "type": "integer", "minimum": 0, "maximum": 20 },
+        "grieving": { "type": "integer", "minimum": 0, "maximum": 20 }
+      },
+      "required": ["calm", "tense", "celebrating", "grieving"],
+      "additionalProperties": false
+    },
+    "reasons": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "$ref": "common.schema.json#/definitions/id" },
+          "name": { "$ref": "common.schema.json#/definitions/text" },
+          "push": { "description": "Only ever brought by a push (`pushes`), never rolled on the week's table.", "type": "boolean" }
+        },
+        "required": ["id", "name"],
+        "additionalProperties": false
+      }
+    },
+    "multipliers": {
+      "type": "object",
+      "propertyNames": { "enum": ["settlers", "city", "kingdom", "wildlands", "dwarves"] },
+      "additionalProperties": { "type": "number", "minimum": 0 }
+    }
+  },
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "const": "city" },
+    "placeholder": { "$ref": "common.schema.json#/definitions/placeholder" },
+    "start": {
+      "description": "The City's mood and its reason as a game starts, known to everyone, the inn included, and held until the first week's roll: Calm, the taxes collected. No die is rolled for it. Claude's.",
+      "type": "object",
+      "properties": { "mood": { "$ref": "#/definitions/mood" }, "reason": { "$ref": "common.schema.json#/definitions/id" } },
+      "required": ["mood", "reason"],
+      "additionalProperties": false
+    },
+    "week": {
+      "description": "The week's roll (D260), a d20 from the `city` stream at the first step of each game week (Monday's midnight): for each mood now, how many of the twenty faces bring each mood next, read as tabletop ranges in the order calm, tense, celebrating, grieving (from Calm: 1-15 Calm, 16-17 Tense, 18-19 Celebrating, 20 Grieving). Each row adds up to 20. Most faces keep the mood, so one lasts a few weeks: Calm about 4 weeks on average, Tense and Grieving about 3, Celebrating about 2.5; over a long game the City is Calm a little over half the weeks (measured, docs/history.md, 8.38). A mood that changes rolls a new reason; one that holds keeps its reason. Claude's.",
+      "type": "object",
+      "properties": {
+        "calm": { "$ref": "#/definitions/faces" },
+        "tense": { "$ref": "#/definitions/faces" },
+        "celebrating": { "$ref": "#/definitions/faces" },
+        "grieving": { "$ref": "#/definitions/faces" }
+      },
+      "required": ["calm", "tense", "celebrating", "grieving"],
+      "additionalProperties": false
+    },
+    "reasons": {
+      "description": "Each mood's reasons (D260; docs/ideas.md, \"News from the City\"), one rolled evenly from the mood's list (those without `push`) when the week's roll changes the mood; a push brings its own. The `name` is for the dev bench; the player hears a reason only through chatter (a chatter line's `reasons`, the need word `news`). All placeholders.",
+      "type": "object",
+      "properties": {
+        "calm": { "$ref": "#/definitions/reasons" },
+        "tense": { "$ref": "#/definitions/reasons" },
+        "celebrating": { "$ref": "#/definitions/reasons" },
+        "grieving": { "$ref": "#/definitions/reasons" }
+      },
+      "required": ["calm", "tense", "celebrating", "grieving"],
+      "additionalProperties": false
+    },
+    "pushes": {
+      "description": "What pushes the mood (D260): a blood moon (Tense: to humans it means the Wild Folk will fight), the green sun (Celebrating, taken for a blessing), a bad harvest (Tense) and a good one (Calm) as the farms are graded (D259, `harvest`). A push waits for the next week's roll; then, in this list's order, each push waiting rolls a d20 and on `chance` or less brings its mood and reason, and the first to do so wins; if none does, the week's table is rolled as ever. Either way the pushes are spent. Claude's.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "enum": ["blood-moon", "green-sun", "bad-harvest", "good-harvest"] },
+          "mood": { "$ref": "#/definitions/mood" },
+          "reason": { "$ref": "common.schema.json#/definitions/id" },
+          "chance": { "type": "integer", "minimum": 1, "maximum": 20 }
+        },
+        "required": ["id", "mood", "reason", "chance"],
+        "additionalProperties": false
+      }
+    },
+    "harvest": {
+      "description": "When the farms' grading (D259) pushes the City (D260): at least `bad` rings graded bad push `bad-harvest`; no ring bad pushes `good-harvest`; one bad ring, nothing. With each ring bad about 1 year in 5 but the rings sharing the weather, two or more bad come about 1 year in 5 and none bad about 2 in 5 (measured, docs/history.md, 8.38). Claude's.",
+      "type": "object",
+      "properties": { "bad": { "type": "integer", "minimum": 1, "maximum": 4 } },
+      "required": ["bad"],
+      "additionalProperties": false
+    },
+    "travel": {
+      "description": "Who travels by the City's mood (D260), multipliers on the inn's arrival weights by group (`ARRIVAL_WEIGHTS`, D254), each weight rounded to a whole number: Tense, half the City's traders and half as many more of the Kingdom's soldiers; Celebrating, half as many more City folk. The mood read is the City's as it was when a traveller from the City would have set out (homes.json's days for `city`). Claude's.",
+      "type": "object",
+      "properties": {
+        "calm": { "$ref": "#/definitions/multipliers" },
+        "tense": { "$ref": "#/definitions/multipliers" },
+        "celebrating": { "$ref": "#/definitions/multipliers" },
+        "grieving": { "$ref": "#/definitions/multipliers" }
+      },
+      "required": ["calm", "tense", "celebrating", "grieving"],
+      "additionalProperties": false
+    },
+    "fewer": {
+      "description": "Fewer travellers in all by the City's mood (D260): so much off the d6 the inn reads on `TRAVELLERS_A_DAY` each sunrise (D254), no lower than its first face. Grieving 1: about half a traveller a day instead of 0.83 outside winter. Claude's.",
+      "$ref": "#/definitions/faces"
+    },
+    "pull": {
+      "description": "A City guest's mood as they walk in, by the news they carry (D260): `weight` more chances of `mood` among the ten moods (content/rules/personality.json) on the one die the inn already rolls for it, so a Calm City changes nothing and no die is added. Weight 6: about 7 in 16 walk in so (glad when Celebrating, worried when Tense, sad when Grieving), against 1 in 10. A City guest is one whose home is the City. Claude's.",
+      "type": "object",
+      "propertyNames": { "$ref": "#/definitions/mood" },
+      "additionalProperties": {
+        "type": "object",
+        "properties": { "mood": { "type": "string" }, "weight": { "type": "integer", "minimum": 0 } },
+        "required": ["mood", "weight"],
+        "additionalProperties": false
+      }
+    },
+    "reach": {
+      "description": "The farthest home, in days of travel (homes.json), whose travellers carry the City's news (D260): from the forts (12) they still do, stale; from the Wildlands (20) they bring none, the City's news being no business of theirs. Claude's.",
+      "type": "number",
+      "minimum": 0
+    },
+    "kept": {
+      "description": "How many of the City's moods are kept in the save, the latest (D260), so a traveller's news can be looked up as it was when they left home; each lasts a week at least, so eight reach far past the farthest home. Keeps the save bounded. Claude's.",
+      "type": "integer",
+      "minimum": 4
+    }
+  },
+  "required": ["id", "start", "week", "reasons", "pushes", "harvest", "travel", "fewer", "pull", "reach", "kept"],
+  "additionalProperties": false
+}

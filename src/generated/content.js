@@ -17194,6 +17194,134 @@ export const content = {
             "content"
           ],
           "needs": []
+        },
+        {
+          "id": "news-calm",
+          "text": "chatter.guest-city.lines.news-calm.text",
+          "city": [
+            "calm"
+          ],
+          "needs": []
+        },
+        {
+          "id": "news-taxes",
+          "text": "chatter.guest-city.lines.news-taxes.text",
+          "reasons": [
+            "taxes-collected"
+          ],
+          "needs": []
+        },
+        {
+          "id": "news-cheap-bread",
+          "text": "chatter.guest-city.lines.news-cheap-bread.text",
+          "reasons": [
+            "good-harvest"
+          ],
+          "needs": []
+        },
+        {
+          "id": "news-tense",
+          "text": "chatter.guest-city.lines.news-tense.text",
+          "city": [
+            "tense"
+          ],
+          "needs": []
+        },
+        {
+          "id": "news-ferrstad-war",
+          "text": "chatter.guest-city.lines.news-ferrstad-war.text",
+          "reasons": [
+            "ferrstad-war"
+          ],
+          "needs": []
+        },
+        {
+          "id": "news-tariffs",
+          "text": "chatter.guest-city.lines.news-tariffs.text",
+          "reasons": [
+            "ferrstad-tariffs"
+          ],
+          "needs": []
+        },
+        {
+          "id": "news-road-list",
+          "text": "chatter.guest-city.lines.news-road-list.text",
+          "reasons": [
+            "road-list-cut"
+          ],
+          "needs": []
+        },
+        {
+          "id": "news-blood-moon",
+          "text": "chatter.guest-city.lines.news-blood-moon.text",
+          "reasons": [
+            "blood-moon"
+          ],
+          "needs": []
+        },
+        {
+          "id": "news-dear-bread",
+          "text": "chatter.guest-city.lines.news-dear-bread.text",
+          "reasons": [
+            "bad-harvest"
+          ],
+          "needs": []
+        },
+        {
+          "id": "news-celebrating",
+          "text": "chatter.guest-city.lines.news-celebrating.text",
+          "city": [
+            "celebrating"
+          ],
+          "needs": []
+        },
+        {
+          "id": "news-wedding",
+          "text": "chatter.guest-city.lines.news-wedding.text",
+          "reasons": [
+            "royal-wedding"
+          ],
+          "needs": []
+        },
+        {
+          "id": "news-victory",
+          "text": "chatter.guest-city.lines.news-victory.text",
+          "reasons": [
+            "frontier-victory"
+          ],
+          "needs": []
+        },
+        {
+          "id": "news-green-sun",
+          "text": "chatter.guest-city.lines.news-green-sun.text",
+          "reasons": [
+            "green-sun"
+          ],
+          "needs": []
+        },
+        {
+          "id": "news-grieving",
+          "text": "chatter.guest-city.lines.news-grieving.text",
+          "city": [
+            "grieving"
+          ],
+          "needs": []
+        },
+        {
+          "id": "news-plague",
+          "text": "chatter.guest-city.lines.news-plague.text",
+          "reasons": [
+            "capital-plague"
+          ],
+          "needs": []
+        },
+        {
+          "id": "news-incursion",
+          "text": "chatter.guest-city.lines.news-incursion.text",
+          "reasons": [
+            "incursion-death"
+          ],
+          "needs": []
         }
       ]
     },
@@ -17262,6 +17390,30 @@ export const content = {
           "moods": [
             "glad",
             "content"
+          ],
+          "needs": []
+        },
+        {
+          "id": "news-tense",
+          "text": "chatter.guest-dwarves.lines.news-tense.text",
+          "city": [
+            "tense"
+          ],
+          "needs": []
+        },
+        {
+          "id": "news-tariffs",
+          "text": "chatter.guest-dwarves.lines.news-tariffs.text",
+          "reasons": [
+            "ferrstad-tariffs"
+          ],
+          "needs": []
+        },
+        {
+          "id": "news-ferrstad-war",
+          "text": "chatter.guest-dwarves.lines.news-ferrstad-war.text",
+          "reasons": [
+            "ferrstad-war"
           ],
           "needs": []
         }
@@ -17334,6 +17486,54 @@ export const content = {
             "content"
           ],
           "needs": []
+        },
+        {
+          "id": "news-calm",
+          "text": "chatter.guest-kingdom.lines.news-calm.text",
+          "city": [
+            "calm"
+          ],
+          "needs": []
+        },
+        {
+          "id": "news-tense",
+          "text": "chatter.guest-kingdom.lines.news-tense.text",
+          "city": [
+            "tense"
+          ],
+          "needs": []
+        },
+        {
+          "id": "news-ferrstad-war",
+          "text": "chatter.guest-kingdom.lines.news-ferrstad-war.text",
+          "reasons": [
+            "ferrstad-war"
+          ],
+          "needs": []
+        },
+        {
+          "id": "news-blood-moon",
+          "text": "chatter.guest-kingdom.lines.news-blood-moon.text",
+          "reasons": [
+            "blood-moon"
+          ],
+          "needs": []
+        },
+        {
+          "id": "news-celebrating",
+          "text": "chatter.guest-kingdom.lines.news-celebrating.text",
+          "city": [
+            "celebrating"
+          ],
+          "needs": []
+        },
+        {
+          "id": "news-grieving",
+          "text": "chatter.guest-kingdom.lines.news-grieving.text",
+          "city": [
+            "grieving"
+          ],
+          "needs": []
         }
       ]
     },
@@ -17402,6 +17602,30 @@ export const content = {
           "moods": [
             "glad",
             "content"
+          ],
+          "needs": []
+        },
+        {
+          "id": "news-tense",
+          "text": "chatter.guest-settlers.lines.news-tense.text",
+          "city": [
+            "tense"
+          ],
+          "needs": []
+        },
+        {
+          "id": "news-celebrating",
+          "text": "chatter.guest-settlers.lines.news-celebrating.text",
+          "city": [
+            "celebrating"
+          ],
+          "needs": []
+        },
+        {
+          "id": "news-grieving",
+          "text": "chatter.guest-settlers.lines.news-grieving.text",
+          "city": [
+            "grieving"
           ],
           "needs": []
         }
@@ -17892,6 +18116,72 @@ export const content = {
             }
           ],
           "placeholder": true
+        },
+        {
+          "id": "news-calm",
+          "text": "chatter.innkeeper.lines.news-calm.text",
+          "needs": [
+            {
+              "kind": "news",
+              "word": "calm"
+            }
+          ],
+          "placeholder": true
+        },
+        {
+          "id": "news-tense",
+          "text": "chatter.innkeeper.lines.news-tense.text",
+          "needs": [
+            {
+              "kind": "news",
+              "word": "tense"
+            }
+          ],
+          "placeholder": true
+        },
+        {
+          "id": "news-ferrstad-war",
+          "text": "chatter.innkeeper.lines.news-ferrstad-war.text",
+          "needs": [
+            {
+              "kind": "news",
+              "word": "ferrstad-war"
+            }
+          ],
+          "placeholder": true
+        },
+        {
+          "id": "news-blood-moon",
+          "text": "chatter.innkeeper.lines.news-blood-moon.text",
+          "needs": [
+            {
+              "kind": "news",
+              "word": "blood-moon"
+            }
+          ],
+          "placeholder": true
+        },
+        {
+          "id": "news-celebrating",
+          "text": "chatter.innkeeper.lines.news-celebrating.text",
+          "needs": [
+            {
+              "kind": "news",
+              "word": "celebrating"
+            }
+          ],
+          "placeholder": true
+        },
+        {
+          "id": "news-grieving",
+          "text": "chatter.innkeeper.lines.news-grieving.text",
+          "needs": [
+            {
+              "kind": "news",
+              "word": "grieving"
+            }
+          ],
+          "placeholder": true
         }
       ]
     },
@@ -18164,6 +18454,168 @@ export const content = {
           ]
         }
       ]
+    },
+    "city": {
+      "id": "city",
+      "placeholder": true,
+      "start": {
+        "mood": "calm",
+        "reason": "taxes-collected"
+      },
+      "week": {
+        "calm": {
+          "calm": 15,
+          "tense": 2,
+          "celebrating": 2,
+          "grieving": 1
+        },
+        "tense": {
+          "calm": 5,
+          "tense": 13,
+          "celebrating": 1,
+          "grieving": 1
+        },
+        "celebrating": {
+          "calm": 7,
+          "tense": 1,
+          "celebrating": 12,
+          "grieving": 0
+        },
+        "grieving": {
+          "calm": 5,
+          "tense": 2,
+          "celebrating": 0,
+          "grieving": 13
+        }
+      },
+      "reasons": {
+        "calm": [
+          {
+            "id": "taxes-collected",
+            "name": "The taxes collected without trouble"
+          },
+          {
+            "id": "quiet-roads",
+            "name": "Quiet roads and full markets"
+          },
+          {
+            "id": "good-harvest",
+            "name": "A good harvest on the farms",
+            "push": true
+          }
+        ],
+        "tense": [
+          {
+            "id": "ferrstad-war",
+            "name": "Rumours of war with Ferrstad"
+          },
+          {
+            "id": "ferrstad-tariffs",
+            "name": "Tariff trouble with Ferrstad"
+          },
+          {
+            "id": "road-list-cut",
+            "name": "The road list cut"
+          },
+          {
+            "id": "blood-moon",
+            "name": "The blood moon: the Wild Folk will fight",
+            "push": true
+          },
+          {
+            "id": "bad-harvest",
+            "name": "A bad harvest on the farms",
+            "push": true
+          }
+        ],
+        "celebrating": [
+          {
+            "id": "royal-wedding",
+            "name": "A royal wedding"
+          },
+          {
+            "id": "frontier-victory",
+            "name": "A victory at the frontier"
+          },
+          {
+            "id": "green-sun",
+            "name": "The green sun, taken for a blessing",
+            "push": true
+          }
+        ],
+        "grieving": [
+          {
+            "id": "capital-plague",
+            "name": "A plague in the capital"
+          },
+          {
+            "id": "incursion-death",
+            "name": "A death blamed on a Wild Folk incursion"
+          }
+        ]
+      },
+      "pushes": [
+        {
+          "id": "blood-moon",
+          "mood": "tense",
+          "reason": "blood-moon",
+          "chance": 14
+        },
+        {
+          "id": "green-sun",
+          "mood": "celebrating",
+          "reason": "green-sun",
+          "chance": 12
+        },
+        {
+          "id": "bad-harvest",
+          "mood": "tense",
+          "reason": "bad-harvest",
+          "chance": 10
+        },
+        {
+          "id": "good-harvest",
+          "mood": "calm",
+          "reason": "good-harvest",
+          "chance": 8
+        }
+      ],
+      "harvest": {
+        "bad": 2
+      },
+      "travel": {
+        "calm": {},
+        "tense": {
+          "city": 0.5,
+          "kingdom": 1.5
+        },
+        "celebrating": {
+          "city": 1.5
+        },
+        "grieving": {}
+      },
+      "fewer": {
+        "calm": 0,
+        "tense": 0,
+        "celebrating": 0,
+        "grieving": 1
+      },
+      "pull": {
+        "tense": {
+          "mood": "worried",
+          "weight": 6
+        },
+        "celebrating": {
+          "mood": "glad",
+          "weight": 6
+        },
+        "grieving": {
+          "mood": "sad",
+          "weight": 6
+        }
+      },
+      "reach": 12,
+      "kept": 8
     },
     "cold": {
       "id": "cold",
@@ -30270,6 +30722,22 @@ export const strings = {
     "chatter.guest-city.lines.worried.text": "If the cart's not mended by morning...",
     "chatter.guest-city.lines.drunk.text": "Country ale! Wonderful country ale!",
     "chatter.guest-city.lines.good-stew.text": "Rustic, but honest. Seconds, I think.",
+    "chatter.guest-city.lines.news-calm.text": "All quiet in the City. Good for trade.",
+    "chatter.guest-city.lines.news-taxes.text": "The tax men went round and nobody was hanged. A fine season.",
+    "chatter.guest-city.lines.news-cheap-bread.text": "Bread's cheap in the City this year. Everyone's in a better temper.",
+    "chatter.guest-city.lines.news-tense.text": "Everyone in the City is jumpy. Guards on every corner.",
+    "chatter.guest-city.lines.news-ferrstad-war.text": "They say Ferrstad is arming. I'd sell my iron now, if I had any.",
+    "chatter.guest-city.lines.news-tariffs.text": "Ferrstad's tariffs again. Dwarven goods cost double this month.",
+    "chatter.guest-city.lines.news-road-list.text": "They cut the road list. Half my carts sat at the gate a week.",
+    "chatter.guest-city.lines.news-blood-moon.text": "Since that red moon the City talks of nothing but the Wild Folk.",
+    "chatter.guest-city.lines.news-dear-bread.text": "Bread's dear in the City. A poor harvest out here, they say.",
+    "chatter.guest-city.lines.news-celebrating.text": "The City's all ribbons and music. I'd rather be there, frankly.",
+    "chatter.guest-city.lines.news-wedding.text": "A royal wedding! Wine in the fountains, they promised. Water, mostly.",
+    "chatter.guest-city.lines.news-victory.text": "A victory at the frontier, the criers shout. Bells all day long.",
+    "chatter.guest-city.lines.news-green-sun.text": "The priests call the green sun a blessing. Feast days, one after another.",
+    "chatter.guest-city.lines.news-grieving.text": "Black cloth on every door in the City.",
+    "chatter.guest-city.lines.news-plague.text": "The plague's in the low quarter. I left as soon as I could.",
+    "chatter.guest-city.lines.news-incursion.text": "A lord's son killed out on the frontier. The City blames the Wild Folk.",
     "chatter.guest-dwarves.lines.road.text": "Long road. Good ale, though.",
     "chatter.guest-dwarves.lines.stone.text": "Soft stone round here. Soft everything.",
     "chatter.guest-dwarves.lines.glad.text": "Ha! A fine table, this.",
@@ -30278,6 +30746,9 @@ export const strings = {
     "chatter.guest-dwarves.lines.worried.text": "The axle won't last to the City.",
     "chatter.guest-dwarves.lines.song.text": "Sing it again! The one about the anvil!",
     "chatter.guest-dwarves.lines.good-stew.text": "A stew a dwarf could stand a spoon in!",
+    "chatter.guest-dwarves.lines.news-tense.text": "The guards at the City gate searched my cart twice.",
+    "chatter.guest-dwarves.lines.news-tariffs.text": "Tariffs! Your king squeezes us, then wonders why the beer is dear.",
+    "chatter.guest-dwarves.lines.news-ferrstad-war.text": "War? With Ferrstad? Humans talk a lot of nonsense on the road.",
     "chatter.guest-kingdom.lines.orders.text": "Orders are orders.",
     "chatter.guest-kingdom.lines.road.text": "Quiet road, this. Too quiet.",
     "chatter.guest-kingdom.lines.glad.text": "A bed and a hot meal. Can't ask for more.",
@@ -30286,6 +30757,12 @@ export const strings = {
     "chatter.guest-kingdom.lines.worried.text": "Word from the forts isn't good.",
     "chatter.guest-kingdom.lines.drunk.text": "To the King! Whoever he is this year.",
     "chatter.guest-kingdom.lines.good-stew.text": "Better than the barracks' pot, I'll give it that.",
+    "chatter.guest-kingdom.lines.news-calm.text": "Quiet on the roads. Long may it last.",
+    "chatter.guest-kingdom.lines.news-tense.text": "We've orders to watch the roads. Nobody says why.",
+    "chatter.guest-kingdom.lines.news-ferrstad-war.text": "If it comes to war with the dwarves, I'd rather be here than at the pass.",
+    "chatter.guest-kingdom.lines.news-blood-moon.text": "Red moon. The captain's doubled the watch at the forts.",
+    "chatter.guest-kingdom.lines.news-celebrating.text": "The City's celebrating, I hear. Maybe we'll see an extra ration.",
+    "chatter.guest-kingdom.lines.news-grieving.text": "Bad news from the City. The men are quiet.",
     "chatter.guest-settlers.lines.west.text": "West tomorrow, if the axle holds.",
     "chatter.guest-settlers.lines.land.text": "They say the land out there is free.",
     "chatter.guest-settlers.lines.glad.text": "A roof for the night. Bless this place.",
@@ -30294,6 +30771,9 @@ export const strings = {
     "chatter.guest-settlers.lines.grumble.text": "Six days and the oxen still won't pull.",
     "chatter.guest-settlers.lines.drunk.text": "To the new fields!",
     "chatter.guest-settlers.lines.good-stew.text": "A meal like this makes the road worth it.",
+    "chatter.guest-settlers.lines.news-tense.text": "Folk on the road say the City's on edge.",
+    "chatter.guest-settlers.lines.news-celebrating.text": "They were dancing in every village we passed. Some news from the City.",
+    "chatter.guest-settlers.lines.news-grieving.text": "We passed mourners on the road from the City.",
     "chatter.guest-townsfolk.lines.evening.text": "Same faces, same stew. I like it.",
     "chatter.guest-townsfolk.lines.news.text": "Heard there's a caravan coming. Or going.",
     "chatter.guest-townsfolk.lines.busy.text": "Busy day. Busy, busy.",
@@ -30340,6 +30820,12 @@ export const strings = {
     "chatter.innkeeper.lines.cat-hand.text": "If I ever tried that, the old bastard would leave my hand in pieces.",
     "chatter.innkeeper.lines.lean-harvest.text": "Lean year on the farms. The pot shows it.",
     "chatter.innkeeper.lines.fat-harvest.text": "The farms did well this year. Taste that.",
+    "chatter.innkeeper.lines.news-calm.text": "Quiet times in the City, the travellers say.",
+    "chatter.innkeeper.lines.news-tense.text": "Travellers say the City's on edge. I've hidden the good silver.",
+    "chatter.innkeeper.lines.news-ferrstad-war.text": "War with Ferrstad, they're saying. I hope it's only talk.",
+    "chatter.innkeeper.lines.news-blood-moon.text": "Since the red moon, every soldier through here looks over his shoulder.",
+    "chatter.innkeeper.lines.news-celebrating.text": "The City's celebrating something. Merchants spend freely when it does.",
+    "chatter.innkeeper.lines.news-grieving.text": "Bad news from the City. Folk drink quietly tonight.",
     "chatter.old-cat.lines.meow.text": "Mrrow?",
     "chatter.old-cat.lines.purr.text": "Prrrr…",
     "chatter.old-cat.lines.asleep.text": "Z z z",
@@ -31159,11 +31645,30 @@ export const placeholderKeys = [
   "chatter.guest-city.lines.glad.text",
   "chatter.guest-city.lines.good-stew.text",
   "chatter.guest-city.lines.market.text",
+  "chatter.guest-city.lines.news-blood-moon.text",
+  "chatter.guest-city.lines.news-calm.text",
+  "chatter.guest-city.lines.news-celebrating.text",
+  "chatter.guest-city.lines.news-cheap-bread.text",
+  "chatter.guest-city.lines.news-dear-bread.text",
+  "chatter.guest-city.lines.news-ferrstad-war.text",
+  "chatter.guest-city.lines.news-green-sun.text",
+  "chatter.guest-city.lines.news-grieving.text",
+  "chatter.guest-city.lines.news-incursion.text",
+  "chatter.guest-city.lines.news-plague.text",
+  "chatter.guest-city.lines.news-road-list.text",
+  "chatter.guest-city.lines.news-tariffs.text",
+  "chatter.guest-city.lines.news-taxes.text",
+  "chatter.guest-city.lines.news-tense.text",
+  "chatter.guest-city.lines.news-victory.text",
+  "chatter.guest-city.lines.news-wedding.text",
   "chatter.guest-city.lines.prices.text",
   "chatter.guest-city.lines.worried.text",
   "chatter.guest-dwarves.lines.glad.text",
   "chatter.guest-dwarves.lines.good-stew.text",
   "chatter.guest-dwarves.lines.grumble.text",
+  "chatter.guest-dwarves.lines.news-ferrstad-war.text",
+  "chatter.guest-dwarves.lines.news-tariffs.text",
+  "chatter.guest-dwarves.lines.news-tense.text",
   "chatter.guest-dwarves.lines.road.text",
   "chatter.guest-dwarves.lines.song.text",
   "chatter.guest-dwarves.lines.stone.text",
@@ -31173,6 +31678,12 @@ export const placeholderKeys = [
   "chatter.guest-kingdom.lines.glad.text",
   "chatter.guest-kingdom.lines.good-stew.text",
   "chatter.guest-kingdom.lines.impatient.text",
+  "chatter.guest-kingdom.lines.news-blood-moon.text",
+  "chatter.guest-kingdom.lines.news-calm.text",
+  "chatter.guest-kingdom.lines.news-celebrating.text",
+  "chatter.guest-kingdom.lines.news-ferrstad-war.text",
+  "chatter.guest-kingdom.lines.news-grieving.text",
+  "chatter.guest-kingdom.lines.news-tense.text",
   "chatter.guest-kingdom.lines.orders.text",
   "chatter.guest-kingdom.lines.road.text",
   "chatter.guest-kingdom.lines.tired.text",
@@ -31182,6 +31693,9 @@ export const placeholderKeys = [
   "chatter.guest-settlers.lines.good-stew.text",
   "chatter.guest-settlers.lines.grumble.text",
   "chatter.guest-settlers.lines.land.text",
+  "chatter.guest-settlers.lines.news-celebrating.text",
+  "chatter.guest-settlers.lines.news-grieving.text",
+  "chatter.guest-settlers.lines.news-tense.text",
   "chatter.guest-settlers.lines.tired.text",
   "chatter.guest-settlers.lines.west.text",
   "chatter.guest-settlers.lines.worried.text",
@@ -31224,6 +31738,12 @@ export const placeholderKeys = [
   "chatter.innkeeper.lines.larder-rat.text",
   "chatter.innkeeper.lines.late.text",
   "chatter.innkeeper.lines.lean-harvest.text",
+  "chatter.innkeeper.lines.news-blood-moon.text",
+  "chatter.innkeeper.lines.news-calm.text",
+  "chatter.innkeeper.lines.news-celebrating.text",
+  "chatter.innkeeper.lines.news-ferrstad-war.text",
+  "chatter.innkeeper.lines.news-grieving.text",
+  "chatter.innkeeper.lines.news-tense.text",
   "chatter.innkeeper.lines.not-the-stew.text",
   "chatter.innkeeper.lines.rat-cheese.text",
   "chatter.innkeeper.lines.shade.text",

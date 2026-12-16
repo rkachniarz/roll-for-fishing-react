@@ -27,6 +27,31 @@ Items with no note are left alone.
 
 Newest first.
 
+## The City's mood: Claude's calls (8.38, D260)
+
+Every number is a knob in `content/rules/city.json` (`docs/knobs.md`); the measurements are in `docs/history.md`. To
+see it in the game: the dev bench's clock line (`?dev`) shows the true mood and what the inn has heard; the player
+hears it only from the innkeeper's chatter and from travellers tapped at the inn.
+
+- **The week's table:** a d20 each Monday; from Calm, 15 keep it, 2 Tense, 2 Celebrating, 1 Grieving; the other moods
+  keep on 12 or 13 and mostly fall back to Calm. So the City is Calm about half the weeks, Tense one in five,
+  Celebrating one in six, Grieving one in ten, a mood lasting 2.5 to 4 weeks. Too restless, or too settled?
+- **The reasons:** the four ideas.md gave per mood, plus "quiet roads and full markets" for Calm, and the pushes'
+  own (the blood moon, the green sun, the harvest), which the table never rolls. Names and every line are
+  placeholders (`?ph`). Which reasons do you want, and should a reason ever change while the mood holds?
+- **The pushes wait for Monday** and roll their own d20: the blood moon wins on 14 or less, the green sun 12, a bad
+  harvest 10, a good one 8, tried in that order. A bad harvest is two or more rings bad (about 1 year in 5), a good
+  one no ring bad (about 2 in 5). Should a push act at once instead, or count for more than one week?
+- **The green sun read as a blessing** by the City (Celebrating). Right reading, or should it unsettle them?
+- **Who travels:** Tense, half the City's traders and half as many more soldiers; Celebrating, half as many more City
+  folk; Grieving, about a third fewer travellers in all (the d6 one face lower). Enough to notice at the inn?
+- **A City guest's mood:** glad (Celebrating), worried (Tense) or sad (Grieving, Claude's addition) for about 7 in 16
+  City guests instead of 1 in 10. Only guests whose home is the City, so a soldier from the forts is untouched.
+- **The news's reach:** travellers from the forts (12 days) still carry the City's news, stale; from the Wildlands
+  (20 days) none, the City's business being none of theirs. Should the Wild Folk carry their own news instead
+  (8.39's standings, the pilgrimage)?
+- **The game starts Calm, the taxes collected,** known to the inn, with no die rolled. Or roll a starting mood?
+
 ## The harvest: Claude's calls (8.35, D259)
 
 Every number is a knob in `content/rules/harvest.json` (`docs/knobs.md`); what each ring likes and how sure each pick

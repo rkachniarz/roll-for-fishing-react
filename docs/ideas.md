@@ -661,6 +661,8 @@ that travellers' chatter reflects; real news tables can come later. The moods, w
 
 A blood moon pushes the mood towards Tense (to humans it means the Wild Folk will fight). The university's mages
 could feed it too ("The last war", under "The town and the lands around it").
+- **Built:** the four moods with reasons, rolled weekly, pushed by the omens and the harvest, brought to the inn late
+  by travellers, and what they change at the inn (8.38, D260); the university's mages and real news tables are not.
 
 **How City people and villagers see each other (12, 2026-12-11):** friendly by default, as part of the same kingdom;
 like every group relationship, a dial the sim can move.

@@ -10,6 +10,22 @@
     { "id": "angry", "text": "Mud. On my good boots.", "moods": ["angry", "impatient"] },
     { "id": "worried", "text": "If the cart's not mended by morning...", "moods": ["worried", "sad"] },
     { "id": "drunk", "text": "Country ale! Wonderful country ale!", "moods": ["drunk"] },
-    { "id": "good-stew", "text": "Rustic, but honest. Seconds, I think.", "moods": ["glad", "content"] }
+    { "id": "good-stew", "text": "Rustic, but honest. Seconds, I think.", "moods": ["glad", "content"] },
+    { "id": "news-calm", "text": "All quiet in the City. Good for trade.", "city": ["calm"] },
+    { "id": "news-taxes", "text": "The tax men went round and nobody was hanged. A fine season.", "reasons": ["taxes-collected"] },
+    { "id": "news-cheap-bread", "text": "Bread's cheap in the City this year. Everyone's in a better temper.", "reasons": ["good-harvest"] },
+    { "id": "news-tense", "text": "Everyone in the City is jumpy. Guards on every corner.", "city": ["tense"] },
+    { "id": "news-ferrstad-war", "text": "They say Ferrstad is arming. I'd sell my iron now, if I had any.", "reasons": ["ferrstad-war"] },
+    { "id": "news-tariffs", "text": "Ferrstad's tariffs again. Dwarven goods cost double this month.", "reasons": ["ferrstad-tariffs"] },
+    { "id": "news-road-list", "text": "They cut the road list. Half my carts sat at the gate a week.", "reasons": ["road-list-cut"] },
+    { "id": "news-blood-moon", "text": "Since that red moon the City talks of nothing but the Wild Folk.", "reasons": ["blood-moon"] },
+    { "id": "news-dear-bread", "text": "Bread's dear in the City. A poor harvest out here, they say.", "reasons": ["bad-harvest"] },
+    { "id": "news-celebrating", "text": "The City's all ribbons and music. I'd rather be there, frankly.", "city": ["celebrating"] },
+    { "id": "news-wedding", "text": "A royal wedding! Wine in the fountains, they promised. Water, mostly.", "reasons": ["royal-wedding"] },
+    { "id": "news-victory", "text": "A victory at the frontier, the criers shout. Bells all day long.", "reasons": ["frontier-victory"] },
+    { "id": "news-green-sun", "text": "The priests call the green sun a blessing. Feast days, one after another.", "reasons": ["green-sun"] },
+    { "id": "news-grieving", "text": "Black cloth on every door in the City.", "city": ["grieving"] },
+    { "id": "news-plague", "text": "The plague's in the low quarter. I left as soon as I could.", "reasons": ["capital-plague"] },
+    { "id": "news-incursion", "text": "A lord's son killed out on the frontier. The City blames the Wild Folk.", "reasons": ["incursion-death"] }
   ]
 }
