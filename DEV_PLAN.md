@@ -15,10 +15,19 @@ a plain generic sentence, a stand-in rule. A town of placeholder squares is bett
 listed under the creative task that will replace it, so nothing is forgotten; a placeholder that fits no task gets a
 new one.
 
-**Resume here (2026-12-16):** the order agreed with the owner: the world sim and the stew first, then mechanics,
-then new threads. 8.33 and 8.36, the people pool (D254), 8.32, the stew's shared pot (D255), and 8.34, the inn's
-figures following the list and its crowd (D256), are built; their numbers are on REVIEW.md. Next: 8.37, the stew's
-second part, then 8.35, the harvest, then 8.38, the City's mood. Delete this note when 8.37 is in.
+**Resume here (2026-12-16, end of a long session):** the order agreed with the owner: the world sim and the stew
+first, then mechanics (8.40, the event words the threads need, the laptop-mode verify fix, 9.5), then new threads
+(the Mage Tower, the fish lover, the lost fishers). **Built today** (each reviewed by an independent Opus agent and
+fixed): 8.33 + 8.36, the people pool (D254); 8.32, the stew's shared pot (D255); 8.34, the inn's figures and crowd
+(D256). **Not yet seen in a browser:** a full `npm run verify` was started at the end of the session (on the main
+PC, `VERIFY_PORT=8420`, since only 8080 and 8400–8499 work as ports there); if its result isn't recorded here, run
+it again first and fix what fails. **Next, in order:** 8.41 (8.34's follow-ups, answered), 8.37, 8.35, 8.38, 8.39,
+8.40, all refined with the owner. **How we work:** refine a task with the owner in multiple-choice rounds (bring
+its REVIEW.md items too), write the answers into the task, then a fresh Opus subagent builds it (tests, decision,
+REVIEW items, history, no push); an independent Opus reviewer reads big changes; the builder fixes, the owner
+answers its new REVIEW items. Still to refine: Tier 1's caravan as a sim of its own, and Tier 2/3 (the event words
+for the threads, Q-40, 8.15, 8.3, the Mage Tower, the fish lover, the lost fishers). Delete this note when 8.37 is
+in.
 
 **Where things stand:** Phases 1 to 7, 10, 12 and 13 are done, with the testers' fixes (T.1–T.4). Phase 14, minigames
 from events, is done: fish-swim, the helped fish coming back, the water devil with fish-bombs, the fish race, and
@@ -261,6 +270,16 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
     evening and about 6.6 guests a day; the caravan master and his child are named people (`content/people/`, save
     version 44 for a build that had them numbered). Measured in history.md.
 
+- [ ] **8.41** The crowd's follow-ups (the owner's answers on D256's REVIEW items, 2026-12-16):
+  - **A list-only guest takes the next seat that frees,** from the moment it frees, quietly (no word of a back room:
+    nobody but the innkeeper goes there); nobody already seated moves. The cap rule stays as built.
+  - **The scholar and the gourmet eat and bring at the stew** like anyone the Who list shows (the gourmet from
+    Ferrstad's list, the scholar from the Wildlands'): one rule for everyone in.
+  - **The Drunk skips the odd day** (most days he comes, now and then the list is without him).
+  - **Hovering a guest on the desktop shows their name and job** as a tooltip, as WoW's mouseover; the tap stays.
+  - Approved as built: the bar's seats, two in three at the big table, the Drunk's hours. The jobs, tints and lines
+    are judged later with the art (CR-13, CR-5).
+
 - [ ] **8.37** The stew's second part: the guests' mood, the inn jobs, the pot's picture (`docs/ideas.md`, "The
   stew as the world sim's end result", with "The inn jobs, settled"; the owner's answers of 2026-12-16). Builds on
   8.32 (D255).
@@ -440,6 +459,13 @@ year each came, so events can test it ("since the green sun, X happens at Y").
 
 Ideas the owner and Claude have talked over, written down so they have a place, but not yet a task or an order. A
 line becomes a task once the owner picks it and answers its questions.
+
+**Guests with events seen first** (the owner, 2026-12-16): a priority system for the inn's places, so guests who
+have events of their own get a figure before purely flavour guests when the room is full (8.34's cap, D256).
+
+**The junk collector at the inn** (the owner, 2026-12-16): she never comes to the inn as a guest; she will come in a
+special event of her own, with no one but the Old Folks (a hidden faction) in the inn then. It comes later, as a PR
+from the project's threads.
 
 **Progress kept across characters** (the owner, 2026-12-15; `docs/ideas.md`, "The player, not the character"): the
 old cat's trust, achievements and the guest book's ended characters belong to the player, in a record shared by all

@@ -34,49 +34,14 @@ The numbers are `@knob`s in `src/engine/crowd.js` and `src/engine/inn.js` (`docs
 crowd" shows the main room and the big table at any day and hour of a new game, with the places outlined on a tick.
 None of it has been seen in a browser yet.
 
-- **The cap counts the regulars, not the gourmet and the scholar:** about six figures besides the innkeeper, the
-  Drunk and the Onion Grandma among the six while the list has them in (the Drunk even once the bog has him, so his
-  empty place doesn't seat someone new mid-evening), so of an evening with both in, four of the crowd have a place.
-  The gourmet and the scholar stand over the six: they come and go by flags and timers, and counting them would make
-  everyone move when one of them turns up or leaves. A regular walking in late never gives up their place either,
-  so now and then the room holds seven to nine. Or should the six be the crowd's alone?
-- **Someone who walks in to a full room is in the list only for their whole visit,** even when a place frees up
-  later (about one in five of the crowd, measured). Or should they take the next free place as it frees?
-- **The bar is mostly covered:** the guests at bar-1 and bar-2 and at the dice table (dice-1) stand in front of the
-  bar, and the gourmet too; the innkeeper is still tapped through them (the bar stands in for him, D253). Fine, or
-  move a seat?
 - **The Onion Grandma's madman tale waits for her** (`needs: in-inn onion-grandma`): once her wait is over it
   comes on the first arrival she is in, as she is in every day. Right?
 - **The places** (`PLACES`): five seats on the big table's far bench, facing you at the table; the one at the
   room's end also shows from the main room, at the table's end beside the Drunk (a painter's cheat, as the table
   is); two at the bar (one standing at its left end, one sitting below the innkeeper), one at the dice table left of
   the gourmet, one by the fire. Right places, and enough of them?
-- **Two in three sit at the big table whatever they came for** (`TABLE_SHARE`); the rest by their goal: a drink
-  the bar, trade or news the dice table, rest the fire. Four in five of those with a place end up at the table.
-  "Mostly" as you meant it?
-- **The Drunk's hours:** on a d6 he comes in in sunset's hour (three faces) or the evening (three), every day, and
-  stays till the next dawn's first hour. He now eats at every supper, which thins the stew a little: Hearty with
-  your bream about 1 evening in 8, from 1 in 6. Right?
-- **The jobs** (`content/rules/jobs.json`): ring 1 market gardener, orchard keeper, poultry keeper, farmhand; ring 2
-  potato grower, gooseherd, poultry keeper, farmhand; ring 3 shepherd, goatherd, stable hand at the horse farm, sheep
-  shearer; ring 4 rye farmer, oat farmer, shepherd, thresher; townsfolk baker, blacksmith, cooper, carpenter, net
-  mender, potter, weaver, swineherd; the City the four traders from the City notes and a spice merchant; the
-  Kingdom from the forts a courier, a soldier on leave, an officer, a quartermaster's clerk, from the City a tax
-  collector's clerk, a courier, a royal surveyor, a bailiff; dwarves a carter, a glass jar trader, a smith, a
-  stonecutter; settlers a drover, a ploughman, a wheelwright, a carpenter; the Wildlands a horse trader, a tanner, a
-  wild honey gatherer, a falconer, a sheepskin trader. Right jobs, right weights?
-- **The tints** (`GROUP_TINTS`): villagers field green, townsfolk plain brown, dwarves rust, the Kingdom blue, the
-  City purple, settlers wheat, the Wildlands steppe green; their skin and hair their own. The Alchemist, the scrap
-  dealer and the caravan master and his child, who have no place of their own yet, stand among the crowd in their
-  own colours. Fine?
-- **The tap:** the name and `<job>` over the head in WoW's gold for names (`#ffd100`), the line under it in
-  chatter's colour, gone after six seconds; guests never speak on their own, only when tapped. Is that how WoW
-  does it, as far as you know?
-- **The guests' lines:** seven files, seven lines each, a few for any mood and the rest for some, written by
-  Claude ("Humans and their tiny mugs.", "Kyzył Kagan sees all! Even this."). Placeholders for CR-13.
-- **The junk collector stays off the list:** she only ever comes to the water. Should she drop into the inn too?
-- **The scholar and the gourmet at the stew:** they are on the Who list while their figures stand, but the stew
-  reads the day's visits, which never hold them, so they neither eat a bowl nor bring anything. Should they?
+- **The guests' jobs, tints and lines** (`content/rules/jobs.json`, `GROUP_TINTS`, `content/chatter/guest-*.json`):
+  to judge once you see the inn in the browser, with the art (CR-13, CR-5).
 
 ## The stew's shared pot: Claude's numbers and calls (8.32, D255, after your answers)
 
