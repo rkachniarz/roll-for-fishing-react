@@ -39,7 +39,7 @@
   "goodPot": { "withFish": "glad", "without": "content", "bowls": 3, "most": "liked" },
   "jobs": {
     "fillet": { "prep": 50, "portions": 1 },
-    "dishes": { "days": [2, 4], "brings": "pork" },
+    "dishes": { "days": [2, 4], "every": 7, "brings": "pork" },
     "wood": { "people": "dwarf", "oneIn": 2, "hours": 4, "faster": 40 },
     "forage": { "people": "orc", "oneIn": 2, "items": [1, 2] },
     "larder": { "people": "human", "oneIn": 2, "items": [1, 2] }

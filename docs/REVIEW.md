@@ -33,11 +33,6 @@ Every number is a knob in `content/rules/stew.json` (`goodPot`, `jobs`, `picture
 `leftovers`, the new ingredients' times), `docs/knobs.md`; the measurements are in `docs/history.md`. To try in the
 game: at the inn, tap the innkeeper, "Help out".
 
-- **What the orc forages** by season: spring sorrel, nettle, chives; summer sorrel, bilberries, mushrooms; autumn
-  mushrooms, bilberries, now and then a hare; winter rosehips and a hare. One or two a time. Good list?
-- **What the human finds in the larder:** one or two of carrots, beetroot, turnip, celeriac, parsley root, dried
-  mushrooms, dried peas, bay leaf, peppercorns, allspice, marjoram, dried herbs. With 2 or 3 it took Hearty from 31%
-  to 49% of evenings; at 1 or 2, 42%. Still too strong next to foraging (37%)?
 - **What you find or forage isn't a give:** only a fish lets you eat. Should a hare count?
 - **The jobs window** is a pane like the stew's, opened by "Help out" on the inn's page; the dwarf's, the orc's and the
   human's job shows the innkeeper's ask over it, in italics. WoW would have a gossip window's list of options: closer

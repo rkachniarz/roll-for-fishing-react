@@ -1637,4 +1637,7 @@ and D219 (the last with all of the phase stood in on the engine before it); what
   already past, so it never came; the schema's least is now 1), and save migration 44 derives the `jobs` stream even
   for a save without a pot. The owner then cut the pork to 2 bowls (was 4); measured again (seeds 1–3, 180 days, no
   fish): the pot Hearty at 20:00 on 4.1% of evenings, 15.9% with a daily wash, so the size hardly matters: the
-  pork comes at sunrise and is still in the pot at supper.
+  pork comes at sunrise and is still in the pot at supper. So the pigs now take time to grow (`dishes.every`, 7 days:
+  no pork while one is on its way or within a week of the last): with a daily wash, 69 deliveries in 540 days (one in
+  about 8), the pork potent at supper on 10% of evenings, and the pot Hearty without the player's fish on 4.3% of
+  evenings (4.1% without washing).

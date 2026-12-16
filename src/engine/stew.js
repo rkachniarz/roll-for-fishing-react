@@ -57,6 +57,7 @@ import { listedVisits, reallyIn } from './crowd.js';
  * @property {number | null} gave  When the player last put a fish in.
  * @property {number} [hot]  Until when the fire burns hot, in game minutes (the dwarf's wood, D258).
  * @property {number[]} [pork]  When the swineherd's pork is due, in game minutes (the dishes' slop, D258).
+ * @property {number} [lastPork]  When the last pork the dishes brought was due, so the pigs can grow between (D258).
  * @property {import('./inn-jobs.js').JobsDay} [jobs]  Today's inn jobs: which are offered, which done (D258).
  * @typedef {'prep' | 'building' | 'potent' | 'tapering' | 'gone'} Stage
  * @typedef {{ prep: number, potency: number, fallsApart: number, grams: number, kind: string, protein: boolean }} Times

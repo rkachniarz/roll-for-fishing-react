@@ -295,7 +295,7 @@
       "additionalProperties": false
     },
     "jobs": {
-      "description": "The inn jobs (8.37, D258), each half an hour of game time. `fillet`: the player's fish still in prep skip `prep` in a hundred of what is left of it at most and feed `portions` more bowls. `dishes`: the slop feeds the swineherd's pigs, and `days` later (fewest, most) the ingredient `brings` comes to the pot. The jobs of a people (`people`, the player's) are offered one day in `oneIn`: `wood`, the fire hotter for `hours`, so what goes in or is cooking meanwhile reaches potency `faster` in a hundred of its building-up sooner; `forage`, `items` (fewest, most) wild things from pantry.json's `forage` for the season; `larder`, `items` forgotten leftovers from pantry.json's `leftovers`.",
+      "description": "The inn jobs (8.37, D258), each half an hour of game time. `fillet`: the player's fish still in prep skip `prep` in a hundred of their whole prep, never past now, and feed `portions` more bowls. `dishes`: the slop feeds the swineherd's pigs, and `days` later (fewest, most) the ingredient `brings` comes to the pot, but only while none is on its way and the last came `every` days or more before (the pigs take time to grow). The jobs of a people (`people`, the player's) are offered one day in `oneIn`: `wood`, the fire hotter for `hours`, so what goes in or is cooking meanwhile reaches potency `faster` in a hundred of its building-up sooner; `forage`, `items` (fewest, most) wild things from pantry.json's `forage` for the season; `larder`, `items` forgotten leftovers from pantry.json's `leftovers`.",
       "type": "object",
       "properties": {
         "fillet": {
@@ -329,12 +329,17 @@
               "minItems": 2,
               "maxItems": 2
             },
+            "every": {
+              "type": "integer",
+              "minimum": 1
+            },
             "brings": {
               "$ref": "common.schema.json#/definitions/id"
             }
           },
           "required": [
             "days",
+            "every",
             "brings"
           ],
           "additionalProperties": false

@@ -20692,6 +20692,7 @@ export const content = {
             2,
             4
           ],
+          "every": 7,
           "brings": "pork"
         },
         "wood": {

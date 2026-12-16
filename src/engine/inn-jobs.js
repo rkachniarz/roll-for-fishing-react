@@ -121,14 +121,19 @@ export const JOB_EFFECTS = {
     return { stew: { ...stew, pot }, told: { type: 'helped', job: 'fillet', fish: [...which].map((i) => i.fish) } };
   },
   // The slop to the swineherd's pigs: the pork comes `days` later, at that day's sunrise, as he drops it off on his
-  // way out with the pigs, so it is potent by supper (pork in the evening would be ready only after midnight).
+  // way out with the pigs, so it is potent by supper (pork in the evening would be ready only after midnight). The
+  // pigs take time to grow (the owner, 2026-12-16: "this isn't a factory"): a wash brings pork only while none is on
+  // its way and the last came `every` days or more before; otherwise the slop just feeds them.
   dishes: (stew, now, dice) => {
-    const [fewest, most] = content.rules.stew.jobs.dishes.days;
+    const { days: [fewest, most], every } = content.rules.stew.jobs.dishes;
     // Counted in sunrises from today's, so washing before dawn or as the sunrise drifts later neither brings it early
-    // nor sets it at a sunrise already past (which would lose it).
+    // nor sets it at a sunrise already past (which would lose it). Rolled even when no pork comes, so a wash always
+    // draws the same.
     let due = lastSunrise(now);
     for (let d = dice.getRandomNumber(fewest, most); d > 0; d--) due = nextSunrise(due);
-    return { stew: { ...stew, pork: [...(stew.pork ?? []), due] }, told: { type: 'helped', job: 'dishes' } };
+    const grown = !stew.pork?.length && (stew.lastPork === undefined || due - stew.lastPork >= every * 24 * 60);
+    if (!grown) return { stew, told: { type: 'helped', job: 'dishes' } };
+    return { stew: { ...stew, pork: [...(stew.pork ?? []), due], lastPork: due }, told: { type: 'helped', job: 'dishes' } };
   },
   // The fire hot for `hours`: what is cooking now, and whatever goes in meanwhile, reaches potency sooner.
   wood: (stew, now) => {

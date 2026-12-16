@@ -207,6 +207,16 @@ test("the dishes: the slop feeds the swineherd's pigs, and a few days later, at 
     const days = Math.round((early - lastSunrise(dawn.time)) / DAY);
     assert.ok(days >= jobs.dishes.days[0] && days <= jobs.dishes.days[1], `${days} sunrises on`);
   }
+
+  // The pigs take time to grow: no more pork while one is on its way, nor within `every` days of the last.
+  const first = JOB_EFFECTS.dishes(emptyStew(), s.time, diceOf(1)).stew;
+  const [coming] = /** @type {number[]} */ (first.pork);
+  assert.equal(first.lastPork, coming);
+  assert.deepEqual(JOB_EFFECTS.dishes(first, s.time + DAY, diceOf(2)).stew.pork, [coming], 'one on its way: just slop');
+  const after = { ...first, pork: [] };
+  assert.deepEqual(JOB_EFFECTS.dishes(after, coming + DAY, diceOf(2)).stew.pork, [], 'too soon after the last');
+  const grown = JOB_EFFECTS.dishes(after, coming + jobs.dishes.every * DAY, diceOf(2)).stew;
+  assert.equal(grown.pork?.length, 1, 'grown again');
 });
 
 test('chopping wood: the fire hot for a while, so what is cooking and what goes in meanwhile reaches potency sooner (8.37, D258)', () => {
@@ -362,7 +372,7 @@ test("over a season the jobs feed the pot and a good pot warms the guests: more 
   assert.equal(plain.soonest - helped.soonest, Math.round((prep * jobs.fillet.prep) / 100), 'filleted, the fish reaches the pot sooner');
   assert.ok(helped.kinds > plain.kinds, `more kinds potent of an evening: ${plain.kinds.toFixed(1)} to ${helped.kinds.toFixed(1)}`);
   assert.ok(helped.minutes > plain.minutes * 1.2, `longer bowls with the pork: ${plain.minutes.toFixed(0)} to ${helped.minutes.toFixed(0)} minutes`);
-  assert.ok(helped.pork > 0.3 && plain.pork === 0, `the pork potent at supper on ${(100 * helped.pork).toFixed(0)}% of evenings`);
+  assert.ok(helped.pork > 0.05 && helped.pork < 0.2 && plain.pork === 0, `the pork potent at supper on ${(100 * helped.pork).toFixed(0)}% of evenings`);
   assert.ok(plain.glad > 0, 'guests turn glad at a good pot with the player\'s fish');
   assert.ok(plain.liked > 0, `a season of the player's fish: ${plain.liked} guests Liked`);
 });
