@@ -16,8 +16,9 @@ listed under the creative task that will replace it, so nothing is forgotten; a 
 new one.
 
 **Resume here (2026-12-16):** the order agreed with the owner: the world sim and the stew first, then mechanics,
-then new threads. 8.33, the people pool (D254), and 8.32, the stew's shared pot (D255), are built; their numbers are
-on REVIEW.md. Next: 8.34, the inn's figures follow the list (refined, ready to build). Delete this note when 8.34 is in.
+then new threads. 8.33 and 8.36, the people pool (D254), 8.32, the stew's shared pot (D255), and 8.34, the inn's
+figures following the list and its crowd (D256), are built; their numbers are on REVIEW.md. Next: 8.37, the stew's
+second part, then 8.35, the harvest, then 8.38, the City's mood. Delete this note when 8.37 is in.
 
 **Where things stand:** Phases 1 to 7, 10, 12 and 13 are done, with the testers' fixes (T.1–T.4). Phase 14, minigames
 from events, is done: fish-swim, the helped fish coming back, the water devil with fish-bombs, the fish race, and
@@ -31,7 +32,9 @@ supper and walk up the dwarves' path are in, waiting on the upper river to come 
 wider world has begun: what a person holds, who is in the inn as a dice mock on the art sheet, and guests who
 remember (D240–D244), and the inn list in the game, rolled at sunrise and opened at the inn's big table (D248, D253), its guests from a
 pool of people about who come and go by the season (8.33, D254), and each of them eats from and adds to the stew's
-shared pot, where the player gives a fish to take a bowl (8.32, D255). The old cat's whole trust arc is in town, from the first meeting to its
+shared pot, where the player gives a fish to take a bowl (8.32, D255). The room follows the list: the regulars stand
+only while it has them in, and the guests, each with a job, sit as placeholder figures, mostly at the big table, a
+tap for their name, job and a line (8.34, D256). The old cat's whole trust arc is in town, from the first meeting to its
 naming and its place by the inn's fire, with the petting minigame ported (8.9, D249–D252). The rest of the stew as the world sim's end result (the inn jobs, the pot's picture, the guests' mood) is
 designed, not planned (From our talks). Open next: the lower river (8.28), the rest of the town, supplies, 3D figures and the peoples' differences (8.3, 8.8, 8.14, 8.15), the dice's feel and the installable game (9.5, 9.6), the folklore events and
 balance by simulation (11.10, 11.15), the open question Q-40, and the creative track (`CR-n`). What is finished,
@@ -220,7 +223,7 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
     things a day, 2 kinds potent of an evening, Hearty with the player's big bream about 1 evening in 9 (history.md;
     a question on REVIEW.md).
 
-- [ ] **8.34** The inn's figures follow the list (the owner's answers of 2026-12-16; D248's open items). The
+- [x] **8.34** The inn's figures follow the list (the owner's answers of 2026-12-16; D248's open items). The
   regulars' figures (the Drunk, the Onion Grandma, the Alchemist, the scrap dealer) stand in the room only while the
   list has them in, and the events that bring the gourmet, the scholar and the junk collector put them on it
   (D242). **The Drunk arrives in the evening** (or late afternoon) only, so the list and his figure agree and his
@@ -233,6 +236,13 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
   bar, trade or news: the dice table, rest: by the fire), overflowing to the next free place; **about 6 figures at
   most** besides the innkeeper, the rest in the list only; **a tap shows their name and job and a chatter line**
   by group and mood (their own events come later).
+  - **Built** (2026-12-16, D256): `src/engine/crowd.js` (`whoIsIn`, one list for the Who list and the room;
+    `seatDay`, `crowdHotspots`, `guestTap`), a new event word `needs: in-inn <person>` and a hotspot key `listed`;
+    the Drunk's own hours (`REGULAR_HOURS`); jobs in `content/rules/jobs.json` rolled on the `job` label; the guests'
+    chatter in `content/chatter/guest-<group>.json` with a new line key `moods`, spoken only when tapped
+    (`tapOnly`, `sayNow`); the name and job over the line in WoW's gold. No save change. Measured in
+    `test/crowd.test.js` and history.md: two in three of the crowd get a place, four in five of those at the big
+    table, at most eight figures at once. The art sheet's "The inn's crowd" shows both views by day and hour.
 
 - [x] **8.36** The people pool's follow-ups (the owner's answers on D254's REVIEW items, 2026-12-16): the lodging
   lengths stay; **busy times bring a few more travellers** (the caravan's days and the tax rounds add arrivals on
@@ -445,7 +455,7 @@ plain list panel of names and roles, opened from the inn (like the art sheet's m
   more "MTG Green", to fit him belonging to the Wildlands (D240), once the person data is in use.
 - **What the frontier answers ask of the sim** (2026-12-11; `docs/ideas.md`, "Frontier and Wildlands people", and
   the City's news under "City and kingdom humans"). None of it is a task yet; each waits for the inn list:
-  - **The figures in the inn follow the list:** now task 8.34.
+  - **The figures in the inn follow the list:** built in 8.34 (D256).
   - **The City's mood:** now task 8.38.
   - **Dials between groups,** not only between a group and the player (D240's standings): villagers and Wild Folk
     start at mild curiosity, the City and the villagers friendly. The sim moves them.
@@ -530,9 +540,15 @@ the owner or a place in a phase.
 - **The stew's shared pot (8.32, D255):** the stew window's new list, the Hearty line, the give line and the
   innkeeper's refusal are seen in no browser, only in node; `tools/verify.mjs` has no check of eating a bowl. A new
   game's pot starts with the base only, so the first hours' bowls are thin until guests have brought things. Guests
-  bring by their home and traits only: their job (8.34), the harvests and caravans don't touch the lists yet, and the
+  bring by their home and traits only: their job (8.34, now rolled, not yet read), the harvests and caravans don't touch the lists yet, and the
   dev bench and the art sheet can't show or jump the pot. A named regular brings from their home's list like a guest
   (the Drunk the town's), which nothing has decided.
+- **The inn's crowd (8.34, D256):** the figures, their places, the tap's name and line, and the art sheet's "The inn's
+  crowd" are seen in no browser, only in node; `tools/verify.mjs` taps a guest at the big table only when one sits
+  there. The places were set by eye on the block-outs. The stew still feeds the Drunk once the bog has him (it reads
+  the day's visits, not `whoIsIn`), and a named figure who walks in to a full room makes it seven or eight for a
+  while. The Alchemist, the scrap dealer and the caravan master and his child stand among the crowd until they have
+  places of their own; the junk collector is never at the inn.
 - **The people pool (8.33, D254):** the art sheet's "The inn, day by day" (the line of who is about, "Next season") and
   the Who list with people who have come and gone are seen in no browser, only in node. The caravan's two stays and
   its master's and child's roles in the Who list are seen in no browser either. A new face's age is rolled as at a game's
@@ -720,7 +736,9 @@ The owner's list of 2026-12-13, CR-23 and CR-24, is done.
   arched outflow, dripping pipe, lamp, cobbled ledge and brown water in flat shapes after the owner's reference
   (`docs/design/sewers/reference-sewers.jpg`), with the ladder and the Guild's man as hotspots
   (`content/locations/sewers.json`). The dwarf gourmet at the inn's corner table, a figure behind a second table
-  (D228). The Onion Grandma by the hearth and the drunk at the front table, figures (8.30, D231). The old cat (8.9, D251): a
+  (D228). The Onion Grandma by the hearth and the drunk at the front table, figures (8.30, D231). The inn's crowd
+  (8.34, D256): the block-out's figure in each guest's skin and hair, their clothes tinted by group (`GROUP_TINTS`),
+  at placeholder places (`PLACES`, `src/engine/crowd.js`) in the main room and at the big table, until 8.14. The old cat (8.9, D251): a
   dark ellipse on the street at five placeholder places, one per stage of its trust, stepping from the far side
   towards the inn's door (`cat-stranger`… `cat-trusted` in `content/locations/town.json`), until the square is
   designed; and asleep on the rug by the inn's hearth (`cat-asleep`). The Elven cogwheel, the Guild pouch, the goblin gear and the Guild token are on
@@ -848,6 +866,8 @@ The owner's list of 2026-12-13, CR-23 and CR-24, is done.
   junk (13.22), and her ten tales about the lake and the line after the last, which tell `docs/ideas.md`'s story a
   piece at a time; her trade table (`content/tables/junk-collector.json`).* *From 13.12: the scholar at the inn: his event's
   words (`content/events/the-scholar.md`) and his chatter (`content/chatter/scholar.json`), calls and life lines.*
+  *From 8.34: the guests' lines by group and mood (`content/chatter/guest-*.json`) and their jobs
+  (`content/rules/jobs.json`).*
 - [ ] **CR-16** Stew buffs and potions (R19.4): every fish's stew buff was set by rule (D127), the potions' by the
   plants' rarity; the owner's own, fish by fish, where they matter. Since 8.32 (D255) also each stew ingredient's
   effect, set by its kind (`kinds` in `content/rules/stew.json`), and the pot's lists and words (`content/rules/pantry.json`,

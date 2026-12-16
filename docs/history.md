@@ -1533,3 +1533,21 @@ and D219 (the last with all of the phase stood in on the engine before it); what
   the big bream; Hearty on 1% and 34%; at most 23 items. Before that first tuning (a kind counting for half its
   stretch from full to gone, Hearty over 175 g, 10 minutes a portion): 2.3 kinds potent of an evening, Hearty on 11%
   with the player's fish and never without; so `potent` went to 75, Hearty's solids to 150 g.
+
+## The inn's crowd (2026-12-16)
+
+- **8.34** The inn's figures follow the list (D256). Who is in now became one list for the Who list and the room
+  (`whoIsIn`, `src/engine/crowd.js`): the Drunk's and the Onion Grandma's figures stand only while the day's list has
+  them in (a new event word, `needs: in-inn <person>`), a named figure whose other needs fail is off the list too, and
+  the scholar and the dwarf gourmet, whom their events bring, are on it while they stand (a hotspot key, `listed`).
+  The Drunk keeps his own hours (`REGULAR_HOURS`): in at sunset's hour or in the evening, on a d6, every day, till the
+  next dawn's first hour. Each guest rolls a job on a label of its own (`content/rules/jobs.json`, by group, home and
+  ring), shown in the Who list's role; six seeds' rolls from before were checked unchanged. Everyone in without a
+  figure of their own is a placeholder figure tinted by group, placed as they walk in and kept till they go
+  (`seatDay`), mostly at the big table, about six figures at most with the named ones; a tap shows their name and
+  `<job>` over a line from their group's chatter for their mood (`content/chatter/guest-*.json`, a line key
+  `moods`), and guests speak only then. **Measured** (five seeds, twenty days each from a new game, in
+  `test/crowd.test.js`): of 734 visits by the crowd, 501 got a place (68%), 403 of those at the big table (80%), 12
+  on to another kind of place than the one they wanted, 233 in the list only; at most 8 figures in the main room at
+  once. With the Drunk in at every supper the stew's Hearty with a 1.2 kg bream went from 18% of evenings to 12%
+  (`test/stew.test.js`, two seasons). No save change.
