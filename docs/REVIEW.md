@@ -639,9 +639,6 @@ Try it in the game (`?dev` and the bench's event list: `roach-race`, retired in 
 - **The roll shows it as "+ 3 Look Underwater"** (16.11), the perk's name as the term, as an item's or perk's
   bonus shows. Or a word of its own ("known")?
 
-- **A saved Wizard that took Look Underwater at a universal level** is offered only Recall at level 3, given
-  without a choice; one that took Rift Fishing at level 3 gets two drawn perks at level 4. Fine?
-> Look underwater at level 3
 
 - **The bite on a d20** (16.1): d20 + Fish Find ≥ 11 rather than keeping the d100 and counting each point as 5. The
   same odds a point; the d20 matches the fishing roll, but the bite loses the d100's fine steps. Fine?
