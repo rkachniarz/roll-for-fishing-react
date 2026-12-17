@@ -117,7 +117,6 @@ const UI_STRINGS = {
   // A fish let go before, caught again: no XP, and why (D219, D226).
   'log.caught-again': 'You caught: {fish} ({size} cm).',
   'log.caughtWeight-again': 'You caught: {fish} ({size} cm, {weight}).',
-  'log.no-xp-released': 'No XP: you let this one go before.',
   'log.bent-again': 'You bend reality around {fish}. It grows to {size} cm.',
   'log.escaped': 'The {fish} got away!',
   'log.missed': 'Too slow: the {fish} got away.',
@@ -882,7 +881,6 @@ export const PLACEHOLDER_UI = new Set([
   'tip.gear-meter',
   'log.caught-again',
   'log.caughtWeight-again',
-  'log.no-xp-released',
   'log.bent-again',
 ]);
 

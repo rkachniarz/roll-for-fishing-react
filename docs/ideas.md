@@ -3,13 +3,13 @@
 The owner's loose ideas for events, characters and the story, kept so they aren't lost. None of this is a requirement
 yet: an idea becomes one when it's built or decided (`docs/decisions.md`). The engine work they would need is in
 `DEV_PLAN.md`; each idea below names its tasks. Most of the engine work is built, and an idea that is built says so
-("Built:", with its task and decisions); still to do are 8.8, 8.9, and the town ideas under DEV_PLAN.md's "From our
-talks".
+in a line ("Built:", with its task and decisions) and keeps only what is still open; the rest of the town ideas wait
+under DEV_PLAN.md's "From our talks".
 
 **Not here:** anything decided or built (`docs/decisions.md`, `docs/spec.md`), engine tasks (`DEV_PLAN.md`).
 
-Item ideas, a hundred cut to twenty, are in [ideas/items.md](ideas/items.md). Kashubian folklore to draw events,
-creatures and names from, with 18 game ideas, is in [ideas/kashubian-lore.md](ideas/kashubian-lore.md).
+Item ideas, twenty kept from a hundred, are under "Items: the twenty" near the end. Kashubian folklore to draw
+events, creatures and names from, with 18 game ideas, is in [ideas/kashubian-lore.md](ideas/kashubian-lore.md).
 
 Newest first.
 
@@ -162,7 +162,7 @@ leave the valley they prized so much: the water that once saved them from dragon
 
 - **The Sunken King is the lake's legendary fish** (see "Legendary fish"). How he is met is **not decided** (the
   owner, 2026-12-16: left for the ending's own talk); Claude's earlier guess was the deep water, only on the Last
-  Bobber (`ideas/items.md`, 20). Meeting him is where the ending is offered.
+  Bobber ("Items: the twenty", 20). Meeting him is where the ending is offered.
 - **One ending of the game is joining the Sunken King's ranks,** by the player's own choice. Beyond the demo: the
   deepest water is at spots the demo switches off (D228), which suits it.
 - **The fishmen stay hidden for the whole demo.** It shows only signs, and no bells ring under the lake in it.
@@ -280,10 +280,9 @@ town like Kartuzy.
 
 ## The blood moon in the game (2026-12-06)
 
-Loose notes from the owner on how the blood moon (D174, on the art sheet only so far) comes into the game:
+Loose notes from the owner on how the blood moon (D174) comes into the game. **Built:** when it comes, and the
+predators growing as they eat (15.2, D211, D212); the rest below is open.
 
-- **When:** only at a full moon in autumn, on a 20 on a d20, rolled once per full moon. How often that works out is
-  measured in `docs/sources.md` ("The blood moon and the green sun").
 - **The fish:** predator fish hunt constantly until there is no prey left.
 - **The dwarves** are greatly inspired: everything they craft the next winter is of the highest quality.
 - **The Wildlands** take it as a sign from the gods to prepare for war: sometimes between the clans, sometimes on the
@@ -296,113 +295,31 @@ Loose notes from the owner on how the blood moon (D174, on the art sheet only so
 
 ## The green sun in the game (2026-12-06)
 
-Loose notes from the owner on how the green sun (D175, on the art sheet only so far) comes into the game:
+Loose notes from the owner on how the green sun (D175) comes into the game. **Built:** when it comes, the lower
+fish find and the plants caught in place of anything else (15.1, D211); the rest below is open.
 
-- **When:** at sunrise on a summer day with clouds and rain at 0, roll a d20 with disadvantage: 17 or more brings a
-  green sun (1 in 25; at first the owner said a 1/4 chance). It lasts the whole day, and once it has
-  come it can't come again that year. How often that works out, and at other chances, is measured in
-  `docs/sources.md` ("The blood moon and the green sun").
 - **Plants grow extremely fast** under it.
 - **The harvest:** a year with a green sun has an abundant harvest, whatever else happened that year.
-- **The fishing:** the chance of finding a fish is lower (plants overgrow the bottom), and everything caught that
-  isn't a fish is a plant.
 - **Events after it:** some events fire because a green sun happened: since it did, X happens when the player goes
   to Y. Needs the game to remember that it came this year (a flag or a dated record events can test).
 
 ## Three events: the bird, the prisoner, the bog (2026-11-29)
 
-From the owner's voice notes, with their answers to Claude's questions the same day. **Built:** the engine work they
-need as 8.17 (D192, D193), the events themselves, as placeholders, as 8.18 (D197); their words are CR-10. What is left
-open below is the bounty board and the penal colony.
+From the owner's voice notes. **Built:** the mechanical bird and its goblin gear, the escaped prisoner, the body in
+the bog and the Guild's sewers (8.17 to 8.22, D192 to D198, D204, D208; their words are CR-10); since 8.30 (D231) the
+bog belongs to the drunk's way to the swamp. What is still open:
 
-### The mechanical bird (town, a delivery with a wait)
+- **The bounty board.** Giving the prisoner up makes the guards think better of the player (`guard-rep`, kept), and
+  the guard post in town opens a bounty board: small jobs for rewards and more reputation. To begin with: find
+  something lost in the lake (a soldier's helmet, a seal ring), report poachers met at a spot (an event of its own),
+  and supply the garrison with fish, like the raid orders.
+- **The prisoner and the penal colony,** tied both ways: an escape can bring the soldiers, and the soldiers bringing
+  prisoners to town ("City and kingdom humans") can bring an escape. That waits for the world sim. Once per game.
+- **The bird's later orders** ask for more of the same; the owner wanted them to bring better goblin gear back too,
+  from a first pool of six pieces or more.
+- **The Guild's repeat orders** give nothing after the first (D198); going down is the payoff for now.
 
-A bird of brass and clockwork flutters into town and settles on a fence, where the player can tap it. Its voice is a bird's, but ticking and flat:
-
-> "It has been established that a prospective customer has begun fishing in this lake. Kindly donate materials to
-> receive a sample of our merchandise."
-
-- **What it asks for:** 3 epic fish and 3 elven cogwheels. The cogwheel is a new white item (`stuff`), uncommon, fished
-  up at the reedy shore.
-- **Bit by bit:** the player can bring the materials over several visits; the bird keeps a tally ("2 of 3 epic fish")
-  and stays until the order is complete, the way raid orders work (8.8).
-- **Then it flies off,** and a d6 says how many days pass before it comes back with a bag holding one piece of
-  **goblin engineering**: a fishing pole or a trinket, picked at random. For now a few placeholder pieces, each marked.
-- **Goblin gear is unpredictable:** extra rolls, explosives, chance. A pole that now and then adds a second die to the
-  cast, or blows up in the player's face; a trinket whose bonus changes from cast to cast. Never quite the same twice.
-  All four kinds, piece by piece: **an extra die** on the cast, added to the catch roll on every cast, half its faces
-  plus and half minus (no 0), so it averages out to nothing and is pure swing: on some pieces a signed die (−3 to +3,
-  or −5 to +5), on others a coin, +5 or −5; **explosions** (a stunned fish, an easy catch; or
-  everything scared off, a snapped line); **a shifting bonus**, rolled fresh each cast; **wild side effects** (an
-  extra item hauled up, a singed hat, the event meter jumping). It backfires **rarely: a 1 on its own d20**. The first
-  pool has six pieces or more, so that later, bigger orders have better pieces to grow into.
-- **It can come again,** at most once a year, for a new order, and what it says the second time shows that the two
-  are now doing business ("Valued customer…"). Each order asks for the same kinds of thing, but more of them, and
-  brings better goblin gear back.
-
-**Built:** 8.18, 8.19, 8.22 (D193, D194, D196, D197). The bird sits on the street's fence as a hotspot, and the fence
-itself is silent scenery. It comes after the player's first epic fish; its tally counts up and one choice hands in what
-is still wanted; the orders are 3, 5, then 8 of each; ten placeholder pieces of goblin gear, four rods and six
-trinkets.
-
-### The escaped prisoner (the reedy shore, a choice)
-
-A man crashes into the reeds, wild-eyed and in chains, and hisses: "You haven't seen anything." The player fishes on.
-d6+3 casts later a guard comes along the shore, searching:
-
-- **Give him up:** the guards think better of the player (a reputation counter), and the guard post in town opens a
-  **bounty board**: small jobs for rewards and more reputation. To begin with: find something lost in the lake (a
-  soldier's helmet, a seal ring), report poachers met at a spot (an event of its own), and supply the garrison with
-  fish, like the raid orders.
-- **Keep quiet:** the first step on a path to the City's **Thieves Guild**. The man leaves a marked stone in the
-  reeds, and a later cast there hooks a pouch with the Guild's sign on it and a few coins. The sign leads to a Guild
-  contact in the City's **sewers**, not the City itself: a new place to fish, underground, where the catch is rats
-  and worse.
-
-If the player leaves the shore before the guard comes, the guard never asks, and nothing changes either way.
-
-**Built:** 8.18 (D197), as placeholder events; the Guild path leads on to 8.20 below. **Still open:** the bounty board
-and what it holds.
-
-**What starts it:** the reedy shore's ordinary event draw. Later it is to be tied both ways to the penal colony
-arriving in town (soldiers bringing prisoners, "Simulating who comes to town", below): an escape can bring the
-soldiers, and the soldiers' arrival can bring an escape. That waits for the world sim. **Once per game.**
-
-### The body in the bog (the swamp, by class)
-
-Two drunken men stagger through the bog with a body rolled up in a carpet, singing about how a man in the bog is a
-problem solved. Then they see the player.
-
-- **A Rogue** slips behind a tree until they have gone, and makes for town.
-- **A Wizard** teleports to town.
-- **Anyone** may stand their ground: a d20 plus Luck against 14. Making it, the men run; how it reads depends on the
-  class. Missing it, the player runs for town and drops half their fish on the way: half the bucket, rounded up,
-  picked at random.
-
-**Once per game.** **Built:** 8.18, 8.22 (D197). **Since 8.30 (D231) it belongs to the drunk's way to the swamp:**
-a drunk at the inn in the evenings, one of the two men, names the man in the carpet and shows the swamp, and the bog
-comes only after that; it is no longer in the swamp's ordinary draw. The three ways to the swamp are in
-DEV_PLAN.md's 8.30.
-
-### The Guild comes calling (the sewers)
-
-Once the player has the Guild's trust (the pouch from the reeds), a man waits **outside the inn, in the shade, at
-night**: a hotspot on the street, there only after dark. Tapped, he speaks low: "The Thieves' Guild has need of your
-services. Will you come with me?"
-
-- **Yes:** a burlap sack goes over the player's head, and they wake in the **City's sewers**, a new location. The
-  Guild's quest: fish up 20 **Sewer Ratfish**, a fish found only there. "Deal with the rats for us. Anything else you
-  pull out is yours to keep."
-- **Ignore him:** he leaves without a word and is back in the shade some nights later with the same offer.
-
-The sewers hold far more of the white items the townsfolk need than any spot on the lake. **The only way in is with
-the Guild** (another night, another sack); a ladder leads back up to town. The Sewer Ratfish is common there and
-found nowhere else. For the 20, the Guild gives a **Guild item** of its own, once.
-
-**Built:** 8.20 (D198, D204, D208): after the first trip he comes at most twice a year, with a fresh order for 20
-ratfish and no further reward.
-
-### Legendary fish (the owner, 2026-11-29)
+## Legendary fish (the owner, 2026-11-29)
 
 Not a rarer kind of epic: each legendary fish is one of a kind, with its own events or rules for catching it. Some
 give a perk when eaten, others are objectives. All of them are intelligent, like the class fish.
@@ -449,7 +366,8 @@ rams walk at an ox's pace or a little faster, once the map gives the distances a
 2. **Autumn:** how good their summer harvest was. **Spring:** how good the goods they bring are, which follows how
    harsh the winter was, with some wiggle.
 3. **What has happened in Ferrstad.** Later a source of gossip and dialogue; to begin with a d100 on a bell curve,
-   terrible on the left, amazing on the right, with generic lines.
+   terrible on the left, amazing on the right, with generic lines. Since 8.42, Ferrstad's mood (D263) can stand in for
+   the d100: `cityMood(state, 'ferrstad')`, or the caravan dwarves' `ferrstadNews`.
 4. **Running late.** Arriving in town later than planned, they cut the first stay short, which sours the mood a
    little but is no catastrophe. Real lateness bites on the way back, once they know they can't make it home before
    winter and can do little about it: the one-night return stay is the grim one.
@@ -520,8 +438,8 @@ After the research (2026-11-28):
 - **Personality:** a global list of adjectives, about 40 ("NPC personality" in `docs/sources.md`: psychology's
   standard short list happens to be 40). Claude's suggestion, not yet settled: start from that list as about 20
   opposite pairs, plain village words in place of the stiff ones, plus pairs for honesty, greed and courage
-  (generous/greedy, honest/sly, brave/timid); 2 or 3 adjectives each. The owner agreed to the pairs on 2026-12-10
-  ("What a person holds", below); which pairs is still open.
+  (generous/greedy, honest/sly, brave/timid); 2 or 3 adjectives each. The owner agreed to the pairs on 2026-12-10;
+  Claude's 21 pairs are built as data (D240, `content/rules/personality.json`).
   - **Opposite pairs,** never both halves on one person.
   - **They set who gets on with whom,** and they run in families: children take theirs mostly from their parents,
     with some wobble on top to mix things up.
@@ -709,7 +627,7 @@ the soldiers, taxes, the harvest, news, the list, the blood moon).
   doesn't want to let them in. The sim decides how it ends, with no fighting shown in town:
   - **Kept out:** no Wild Folk at the inn for about two seasons.
   - **They got in, one way or another:** the town is overwhelmed with Wild Folk, their yurts all around it (more art).
-- **It depends who's telling it,** an example of news read by each side ("News" under "What a person holds", below):
+- **It depends who's telling it,** an example of news read by each side ("News fumbled by distance" under "What a person holds", below):
   to humans a blood moon means "these wild bastards are gonna fight"; on the steppe it's a time of gathering and
   rituals, which often ends in fighting among themselves. Sometimes they do decide to attack, especially when what has
   happened since the last blood moon gives them a reason.
@@ -780,62 +698,22 @@ grieving a death blamed on an incursion; the pilgrimage waits for its sim.
 
 ### What a person holds (2026-12-10)
 
-The owner: extend the NPC with every kind of data the world-sim notes mention. Today a person
-(`schemas/person.schema.json`) has only id, people (human, dwarf, orc), sex, name, surname, role and look. Each field
-below has a shape; nothing is a requirement until the sim is built. **Built as data** (D240):
-`schemas/person.schema.json`, `content/rules/homes.json` and `content/rules/personality.json`.
+The owner: extend the NPC with every kind of data the world-sim notes mention. **Built as data** (D240, refined by
+D243 and D261): group and role, home and its days of travel, land, birth year, status, named or generated, two or
+three traits from opposite pairs, mood, a visit goal and a life goal, years by the lake, and relationships at a
+standing on the five-step ladder with kin beside it (`schemas/person.schema.json`, `content/rules/homes.json`,
+`content/rules/personality.json`, `content/rules/standings.json`). No field for needs: what a person wants from the
+player lives in the events tied to them. Not built yet:
 
-**Where they belong** (answered, 2026-12-11):
-1. **Group and role:** the group is what the player has standing with: Villagers (the lake farms), Townsfolk,
-   Dwarves (Ferrstad), the Kingdom (soldiers, officers, penal recruits, couriers, tax collectors, nobles), the City
-   (its traders and merchants), Settlers, the Wildlands (orcs, goblins, Wild Folk, adventurers, scholars). The role
-   (the person's existing `role` field, kept by that name) is their job, the subgroup under the group, shown as
-   `Name the Role` (Alchemist, Innkeeper). A person with no job to give is a `visitor`, the default.
-2. **Home:** a place. For villagers, the farm and its ring (1-4, by distance from the lake); for others where they
-   come from (the City, Ferrstad, the Breadbasket, the forts, the Wildlands). Home sets what news they carry and how
-   stale it is ("Distance as a delay", below), so each home place needs a distance: **days of travel to the
-   lake**, one number per place, in one rules file. News is that many days stale. The numbers are still to pick.
-3. **Land:** yes or no, since that decides who pays tax and how they feel about the City.
-4. **Age:** stored as a birth year, the age worked out from the calendar, next to years by the lake. (The game shows
-   no children on screen.)
-5. **Status:** alive, hurt, missing, moved away or dead. The sim remembers people like the lost noble (missing, which
-   can later turn into any of the others); a hurt dwarf or ram shrinks the caravan.
-6. **Named or generated:** a flag, so hand-made characters like the Onion Grandma are never rerolled. Groups like the
-   caravan are rolled from a pool and may come again, so faces become familiar. A generated person the player gets
-   to know can be promoted to named, and stays fixed from then on.
-
-Family is covered by relationships.
-
-**Who they are inside** (agreed):
-- **Personality:** 2-3 traits, each one side of an opposite pair (brave or cowardly), not a position on a scale; a
-  scale can come later if ever needed. This takes up Claude's opposite-pairs idea under "The families, answered"
-  (above). Inherited, flipped only by a big event, and it sets who gets on with whom.
-- **Two goals:**
-  - **Visit goal:** what they want right now, at the inn; the game uses it to know what to do with this NPC (offer a
-    quest, trade, and so on). It starts from their role and group (a City merchant comes to trade; a Wildlands
-    villager may want work or news) and can change in play: answer them wrong and it may become "leave". They stay
-    only while the player is on that screen.
-  - **Life goal:** a general aim that colours how they behave ("make as much money as possible"), from their
-    personality. A greedy one selling fish haggles hard.
-- **Mood:** one word (content, tired, angry, drunk…), changing during the visit.
-- **Needs:** no field. Physical needs overlap the visit goal too much, and what they want from the player lives in the
-  events tied to them (maybe revisited later).
-- **Relationships:** three tiers: family, friend, enemy. **Since replaced** (2026-12-11, D240): a standing on the
-  five-step ladder below, with kin beside it. Family links name the exact relation (spouse, parent, child,
-  sibling…), so the game can build a whole family tree.
-  - **To their own group** (2026-12-11): everyone belongs to theirs as an ordinary member unless a tie says
-    otherwise, so only the odd ones are written: a City person the City dislikes is a story seed by itself. The
-    generator rolls one below Liked with their own group about 1 in 20 (Claude's guess, to tune once the inn list runs).
-- **Years by the lake:** a plain number (the well, below).
-
-**Standings** (the owner, 2026-12-11): one ladder for the player and every person, after WoW's reputations but
-five steps with our own names: Hated, Wary, Neutral, Liked, Beloved (`content/rules/standings.json`). An ordinary
-member stands Liked with their own group; the player starts Neutral with everyone, for now.
+- **A generated person the player gets to know can be promoted to named,** and stays fixed from then on.
+- **Goals that act:** the visit goal can change in play (answer them wrong and it may become "leave"); the life goal
+  colours how they behave (a greedy one selling fish haggles hard).
+- **News fumbled by distance:** a soldier back from the forts tells frontier news fairly right; a City merchant
+  passing it on third-hand muddles it.
 
 **Them and the player** (agreed):
-- **Standing:** inherited from their group's standing with the player (the dwarves, the City…), then nudged by their
-  own personality: a friendly villager likes the player a bit more than their group does, a greedy merchant a bit
-  less.
+- **Standing:** inherited from their group's standing with the player, then nudged by their own personality: a
+  friendly villager likes the player a bit more than their group does, a greedy merchant a bit less.
 - **Trade:** mostly from their role and group (the herring seller brings herring), but at least some from whatever is
   unique about them. A brave hunter brings a wolf pelt; someone feuding with their brother sells his stolen nets.
 - **Inventory:** none for now (2026-12-11); to revisit once the inn list works. The options then: wares rolled on
@@ -843,35 +721,34 @@ member stands Liked with their own group; the player starts Neutral with everyon
   between visits for named people; or a full inventory with counts that the sim moves around.
 - **Greeting:** from the player's people (human, dwarf, orc) and their standing, again inherited from the group.
 
-**Them in the scene** (agreed):
-- **Arrival and leaving:** from the daily schedule (below), and where they stay: the inn, or the camp for a penal
-  unit's guards.
-- **News:** a few items from the sim (frontier unrest…), each carrying how far away it happened from that person. The
-  distance sets how much they fumble the details: a soldier back from the forts tells frontier news fairly right; a
-  City merchant passing it on third-hand muddles it.
-- **Chatter lines:** picked by group, mood and traits, and by who else is there: a relationship's `as` (D240) is
-  for exactly that (the owner, 2026-12-11). With the Onion Grandma in the inn, the Wild Folk say "Ah, the khan is
-  here." Needs the inn list (who is in the inn) first.
-- **Their own event:** optional, a link to an event if they have one.
-
 **Testing NPCs by role-play** (the owner's idea): Claude plays an NPC from nothing but their data and talks to the
 owner as them ("what drives you?"). Where the NPC feels flat, a field is missing or too vague, so the role-play both
 deepens the NPC and checks the data. The first try: the Onion Grandma came alive from her concrete details (the well,
 the onions, the soup), so generated NPCs need a few concrete hooks like that too.
 
+### The eight named people (Claude's picks, D240)
+
+Why each of the eight sits where they do in their data; the question whether it's right is on REVIEW.md.
+
+- **The Onion Grandma** is a villager from ring 1 (the vegetable farms by the lake), with no land, not a townswoman:
+  the owner listed her among the farm families, and ring 1 is close enough to the well for a lifetime of its water.
+  Born in year -129, much older than anyone believes, as the owner asked; the number is Claude's.
+- **The ragpicker** is a villager from ring 1 too, with no land: she comes along the shore and is never in town.
+- **The scholar** belongs to the Wildlands and comes from there, as the group list puts scholars; the City was the
+  other choice.
+- **The Tinker (scrap dealer)** is a dwarf, but counted as townsfolk, since she lives in town; the gourmet is counted
+  with the dwarves, from Ferrstad.
+- **Land:** only the innkeeper owns any (the inn's plot). The Alchemist owns none, as they tell the tax collector.
+- **Traits, read from what each does:** the drunk is cowardly (he helped roll the cheat into the swamp); the
+  ragpicker rude ("only a fool…") and generous (better things for rubbish); the gourmet's visit goal is his list of
+  fish, the scholar's the lorebook. The rest are in `content/people/`.
+- **No relationships yet:** nothing written ties any of the eight to another, so none was made up; the Grandma's
+  relatives are all dead, as settled.
+
 ### The first deliverable: who is in the inn (2026-12-10)
 
-- **The first working version of the sim delivers a list of who is in the inn:** people who got there thanks to the
-  sim. Its requirements are written once it works.
-- **Run once a day, for the whole day, at sunrise (D241):** the daily run writes a schedule of arrivals and departures, so the game knows
-  someone walks in at Night and leaves at Dawn; who is in the inn at any moment is read from it. **Built:** D248,
-  in the game and the save, listed at the inn's big table (D253). Times use the game's
-  time-of-day words (Night, Dawn, Morning, Noon, Afternoon, Sunset, Evening): always the standards the project
-  already has.
-- **A mock first:** a few dice rolled against the NPC generator (how many arrive, when, and who) give a working inn
-  list before the real sim exists. **Built:** D242, on the art sheet ("The inn, day by day"); not in the game yet.
-- **Before that:** extend the person data ("What a person holds", above). **Built:** D240, with the
-  vocabularies and the eight named people's values as placeholders.
+**Built:** the inn's daily list, first as a dice mock, then rolled at sunrise and kept in the save, listed at the
+inn's big table (D241, D242, D248, D253).
 
 ### The Onion Grandma (2026-12-10)
 
@@ -895,63 +772,25 @@ want booze, and the innkeeper wishes for dwarven mead.
 ## Simulating who comes to town (2026-11-19)
 
 The owner's question: the lands around the town are a device to bring interesting people into town and food into the
-perpetual stew. Everyone could simply follow a slightly randomised schedule, but what more could be simulated? The
-weather already is, so it could tell how good a harvest the nearby farmers have had. Below is Claude's outline in
-answer; nothing here is decided.
+perpetual stew; what more than a slightly randomised schedule could be simulated? Claude's outline in answer was a
+handful of slow-moving numbers about the world, each pushed by something already simulated, with groups of visitors
+coming by their calendars and the stew where it all ends up. **Built since, in that shape:** everything once a day at
+sunrise (D241), the people pool (D248, D254), the stew (D255), the harvest (D259), the City's and Ferrstad's moods
+(D260, D263). Still open from the outline:
 
-**In short:** not many simulated people, but a handful of slow-moving numbers about the world. Each is pushed by
-something the game already simulates; each group of visitors comes by its calendar and reacts to those numbers; the
-stew is where it all ends up.
-
-**What there is to build on:**
-
-- **The weather** drifts every half hour over a 19-cell map per season (`src/engine/weather.js`), with temperature,
-  rain, wind and clouds; seasons are 28 days.
-- **Things that live on while the player is away:** the pools take a turn with each part of the day in `stepTime`
-  (`src/engine/passage.js`, `stepPools`). A world ledger would take its turn the same way, once a day, at sunrise (D241).
-- **Schedules that store nothing:** a vendor's days and days away are drawn from the seed per day
-  (`src/engine/schedule.js`). That covers the "simple, slightly random schedule" already.
-- **The player can change the weather:** the Shaman calls weather up (D114), so a player could in principle save a dry
-  summer's harvest.
-
-**The shape:**
-
-1. **A world ledger.** A few numbers, stepped daily and kept in the save. They must be stored: the weather is a chain,
-   so a season's harvest can't be worked out from the clock afterwards. For example:
-   - the local harvest outlook, tallied from the weather over spring and summer (rain, heat, frost, hail);
-   - flocks and poultry, hit by hard winters;
-   - the river, from the water's temperature (already in the game), setting how much river fish the dwarves bring;
-   - the roads: snow and mud slow travellers, so the caravan can be late, and a late caravan before winter means no
-     mushrooms in the stew;
-   - unrest on the frontier: mostly a random walk, nudged by bad harvests; it moves soldiers, penal units and how wary
-     the Wild Folk are.
-2. **Groups, not individuals,** each with a calendar and reacting to the ledger. Settlers come with more sick and less
-   to trade after a poor harvest; tax collectors come after the harvest and take a share of it, so a lean year makes
-   for ugly scenes; the caravan leaves Ferrstad on fixed dates and the roads decide when it arrives.
-3. **A few named people with a memory:** the cat and the junk collector, using the counters those ideas need anyway.
-4. **The stew as a pantry:** kinds of ingredient with amounts, the groups putting food in and the guests eating it
-   ("Other guests at the stew", below, made general).
-
-**Distance as a delay.** News from far away arrives only with the people who carry it: how things stand in the
-Wildlands is learned when someone from there walks in. It costs nothing and makes the world feel big. A cheap guess
-for the far west's weather, Claude's and not the weather's: the Breadbasket has today what the town has tomorrow.
+- **More numbers in the world ledger:** flocks and poultry hit by hard winters; the river, from the water's
+  temperature, setting how much river fish the dwarves bring; the roads, where snow and mud make the caravan late, and
+  a late caravan before winter means no mushrooms in the stew; unrest on the frontier, a random walk nudged by bad
+  harvests, moving soldiers, penal units and how wary the Wild Folk are.
+- **Groups reacting to it:** settlers with more sick and less to trade after a poor harvest; tax collectors taking a
+  share after the harvest, so a lean year makes for ugly scenes; the caravan leaving Ferrstad on fixed dates, the
+  roads deciding when it arrives.
+- **A cheap guess for the far west's weather,** Claude's: the Breadbasket has today what the town has tomorrow.
+- **`npm run sim` running years of the world** to check the numbers don't run away.
 
 **The catch: the player must be able to read it.** A simulation the player can't see just looks random. Every number
 in the ledger needs a voice: what the innkeeper grumbles about, what is in the stew today, a notice on the board, what
 travellers say over their bowls. That is where the writing goes, and what makes the simulation worth having.
-
-**What it would need from the owner:**
-
-1. The groups: for each, when they come, what they bring, what they want, and what changes them.
-2. Which numbers matter in the world (the list above is a guess to start from).
-3. The calendar, in 28-day seasons: the harvest, the caravan's dates, tax time.
-4. How the player hears of it: gossip, the board, the stew, or all three.
-5. What the player can change: selling fish in a lean year, the Shaman's rain, stocking the stew.
-
-**Where to start:** one chain from end to end. The weather tallies the local harvest, the harvest decides what the
-villagers put in the stew, and the innkeeper says one line about it. Small, it shows whether the idea is fun, and the
-caravan can follow. It would need a new random stream, so a new `SAVE_VERSION` and its migration, and `npm run sim`
-could run years of the world to check the numbers don't run away.
 
 ## The town and the lands around it (2026-11-19)
 
@@ -1030,206 +869,53 @@ well-water brewery" and "The Onion Grandma", above).
 **What it gives the game:** a cast of visitors for the town's events, some tied to the seasons (the harvest, the
 settlers' trips, the caravan before and after winter), some passing once; a reason for the inn to stand on the old
 elven road, and so a way into the story. The stew's pot can change with who is in town and with the season (see
-"Other guests at the stew", below), and the well gives the lake's magic a way to touch the townsfolk, and perhaps the
+"The stew as the world sim's end result", below), and the well gives the lake's magic a way to touch the townsfolk, and perhaps the
 player who stays long enough. It fits the names the fish already use: the Great Sea, the Wildlands, the Grasslands,
 Cassalan, Ferrstad. Nothing the engine needs yet; the visitors would be events, as the junk collector is.
 
 ## The stew as the world sim's end result (2026-12-13)
 
-The owner's design talk of 2026-12-13 (voice and decision cards). It takes up "Other guests at the stew" (below) and
-"The stew as a pantry" in "Simulating who comes to town" (above). What is in the stew, and how it looks, is the end
-result of the world sim (season, weather, harvests, who visits the inn, caravans, the farm rings, events) plus what
-the player does. The shared pot is built (8.32, D255: guests who eat and bring, give to take, the bowl, Hearty), and so
-are the inn jobs, the pot's picture and the guests' mood (8.37, D258); harvests and caravans shifting the lists are
-not. Marked *(Claude's
-guess)* where the owner hasn't said yes.
+The owner's design talk of 2026-12-13, answered 2026-12-16: what is in the stew, and how it looks, is the end result
+of the world sim (season, weather, harvests, who visits the inn, caravans, the farm rings, events) plus what the
+player does. **You have to give something to take something;** the innkeeper is green (in MTG terms). **Built:** the
+shared pot, its guests, traits, the wife's larder and give to take (8.32, D255); the good pot's mood, the inn jobs and
+the pot's picture (8.37, D258); the harvest shifting what the rings bring (8.35, D259). **What each home brings, by
+season** is now `content/rules/pantry.json`. Still open:
 
-**The rule: you have to give something to take something.** Every guest who eats puts something in. The innkeeper is
-green (in MTG terms).
-
-**Who puts what in:**
-- **Guests.** Every guest in the daily inn schedule ("The first deliverable: who is in the inn", above) eats a bowl
-  and brings one delivery from their home's list for the season, so vegetables come from all over the world.
-  Harvests and caravans shift those lists.
-- **Wildlands folk** bring spices, light to carry: bay leaves, peppercorns, allspice.
-- **Meat is sparse,** but people do put some in. **Everyone's protein is mostly the player's fish.**
-- **The Onion Grandma** gives an onion to anyone who has nothing, so sometimes people just add an onion: a poor day
-  makes an oniony pot.
-- **The base,** as now: onions and potatoes, and water to top the pot up ("What goes into the stew", above).
-- **The innkeeper's wife** is never seen, but she is there, behind the bar. She cooks the more complicated dishes;
-  they just appear on the table in the other section of the back rooms.
-
-**How an ingredient lives in the pot:**
-- **Each ingredient is tracked on its own,** and a fish is an ingredient too.
-- **What goes in changes the taste later, not at once.** A bowl can be eaten straight away, because other people's
-  ingredients are already in.
-- **Each has a prep time and a time to full potency,** in real minutes from a researched table of cooking times
-  (`docs/sources.md`, "The stew's cooking times"), on the game clock (a cast is 30 minutes). No 0-5 scale.
-- **Edible as soon as it is added** (meat browned in the pan first, vegetables cooked a little).
-- **Potency rises on a short ramp to full, then tapers slowly** as it melts into the base, each at its own speed:
-  fast for dill, fatty fish, grated carrot; slow for sauerkraut, spices, smoked meat, barley. It counts toward the
-  buff only near full potency.
-- **Each lasts a number of portions,** taken by the guests and the player; then it is gone. **A fish's portions come
-  from its weight** (about 3 bowls a kilogram), **the rest from a delivery's set size** (a cabbage about 25 bowls,
-  spices about 10).
-
-**What the pot does:**
-- **The bowl's buff** comes from the potent ingredients, each adding a small effect (cabbage, mushrooms, lamb…).
-- **A Hearty bonus for a perfect pot: thick and varied.** Potent solids outweigh the broth, with the player's fish and
-  at least three other kinds in. Any mix can get there; a thin pot gives less.
-- **A good pot puts the inn's guests in a good mood:** better gossip, better standing.
-
-**The player's part:**
-- **Their fish are the protein,** and they see the moment their fish "arrives" in the pot (at full potency).
-- **Each inn job touches one part of the pot:** filleting cuts their fish's prep time and adds portions; chopping
-  wood keeps the fire up, so things reach potency faster; saving the slop feeds the swineherd's pigs, so a little
-  pork comes.
-- **The inn jobs, settled (the owner, 2026-12-16):** filleting and washing the dishes (saving the slop) are for
-  everyone. Besides them, **one job per player's people, for that people only, and not every day:** the dwarf
-  chops wood ("You look like you can handle an axe"); the orc forages at the forest's edge ("You look like you know
-  the woods"), bringing a wild ingredient by season (sorrel, nettle, mushrooms, berries, now and then a hare); the
-  human tidies the larder, finding old, forgotten leftovers (extra vegetables and spices for the pot). Each job is
-  a minigame candidate later: the larder is inventory tetris.
-
-**What the player sees:** only what is in the pot now, edible and counting toward the buff; anything in prep or still
-building up stays hidden. A top-down picture of the pot drawn in layers (broth level, carrot orange, beet red, dill
-green, browned fish balls) above the list of potent ingredients. The owner's photo of the perfect state: thick grated
-carrot and cabbage over browned balls, little broth showing.
-
-**Claude's guesses for building it** *(not yet agreed)*:
-1. Game time moves only with casts, waits and sleep, so the pot steps with `stepTime`, each 30 minutes, as the pools
-   do; a fish put in shows up after the next cast or a wait.
-2. Today's rule (`content/rules/stew.json`: minutes by rarity, the three rarest fish as flavours, the pot emptied by
-   eating) becomes: the bowl's buff lasts by the potent portions of the player's own fish, their fish's stew buffs
-   are the flavours while potent, and the pot is shared and never emptied by the player. Rarity still matters,
-   through each fish's own stew buff.
-3. The pot's thickness (for Hearty and the picture's broth level) is worked out from the list, not kept as a number.
-4. This is the "one chain from end to end" to build first: weather, harvest, what the villagers bring, the pot, the
-   innkeeper's line.
-
-**What each home brings, by season** *(Claude's draft of 2026-12-16, placeholders; the owner liked it, not yet
-final)*. A guest brings one item, drawn by weight from their home's list for the season. The farms trade and share
-within a ring, so a ring's list holds (the owner). Items marked * have no cooking research yet (`docs/sources.md`,
-"The stew's cooking times"): research them before the content file.
-
-| Ring | Spring | Summer | Autumn | Winter |
-|---|---|---|---|---|
-| 1: vegetables, orchards, chickens | sorrel*, chives*, eggs | young carrots, kohlrabi*, green peas*, dill, eggs | white cabbage, beetroot, carrots, parsley root, celeriac | sauerkraut, beetroot, cellar carrots, prunes* |
-| 2: chickens, ducks, geese, potatoes | eggs, old hen | chicken, duck*, eggs | goose*, duck*, chicken, eggs | old hen, smoked goose breast* |
-| 3: sheep, goats, horses | dried peas, smoked bacon | lamb, goat, sorrel* | mutton, goat, turnip | mutton, smoked bacon, dried peas |
-| 4: rye, oats, sheep | pearl barley, dried peas | barley, nettle* | barley, mutton, turnip | barley, dried beans, turnip |
-
-| Home | Brings (all year unless said) |
-|---|---|
-| The town | dill, leek, garlic, parsley root; spring and summer chives*, sorrel* (the gardens behind the houses) |
-| Ferrstad | goat, fresh mushrooms (autumn), dried mushrooms (the rest of the year), smoked sausage |
-| The City | salted herring*, sea salt*, dried herbs* |
-| The forts | smoked bacon, dried peas, pearl barley (marching rations) |
-| The Breadbasket | buckwheat groats, dried beans, millet* |
-| The Wildlands | bay leaf, peppercorns, allspice; now and then honey* or a little rice* |
-| Nothing to give | the Onion Grandma's onion |
-
-**As built (8.32, D255),** Claude's additions to the draft above, so no guest's list is all protein (protein guests
-are rare, the owner): ring 2 brings potatoes all year and eggs in autumn too; ring 3 sorrel from the pastures in
-summer, fodder turnips in autumn and dried peas in winter. Ring 4's barley is pearl barley all year. The lists live in
-`content/rules/pantry.json`.
-
-**The owner's answers (2026-12-16),** for 8.32:
-- **A few traits nudge what a guest brings;** home and season still decide what. Generous brings two items; greedy
-  or thrifty sometimes brings nothing and takes the Onion Grandma's onion; wasteful sometimes brings something from
-  another list. A handful of traits only, as knobs.
-- **The pot runs on the real cooking times ×6,** in the same order: fish balls in prep 3 hours, potent 1.5 hours
-  later, gone about 6 hours after; cabbage lasts most of a day; sauerkraut and spices a day or two. Put a fish in,
-  fish a few casts, come back and eat.
-- **Guests' protein counts fully** (the City's salted herring, kept; lamb, goat, fowl…): it counts like the player's
-  fish for the bowl's length and for Hearty. The player needs fish for trading and quests too, so a stew made good
-  by other guests is welcome. **But protein guests are rare:** most deliveries are vegetables, grains and spices.
-- **Give to take, the player too:** the player may eat once they have put a fish in since the last sunrise; one fish
-  can feed them more than once. Without one, the innkeeper waves them off politely.
-- **Prunes** go into ring 1's winter list (as in *bigos*).
-- **The innkeeper's wife adds something now and then,** never seen, from her larder (a ham bone, a spoon of lard,
-  marjoram): a pinch of the unexpected on slow days.
-
-**Open:** each ingredient's own effect (CR-16); how much the inn jobs change (built with Claude's numbers, 8.37, D258;
-their questions on REVIEW.md).
-
-## Other guests at the stew (2026-11-18)
-
-Taken up by "The stew as the world sim's end result" (2026-12-13, above).
-
-The stew never spoils: it is perpetual (D127). What a player leaves in the pot runs out another way: other guests at
-the inn add their own catch and eat from it too, so a pot left for days isn't all the player's when they come back.
-
-**Needs:** guests at the inn, and a pot that changes while the player is away (likely with each part of the day, as
-the pools do in `stepTime`); not in the plan yet.
+- **The caravans** shifting the lists, as the harvests do.
+- **The innkeeper's wife** is never seen, but she cooks the more complicated dishes; they just appear on the table in
+  the other section of the back rooms.
+- **A good pot** should also bring better gossip, not only a better mood and standing.
+- **Each ingredient's own effect** (CR-16).
+- **The inn jobs, settled** (the owner, 2026-12-16; built as plain choices, D258): each is a minigame candidate later.
+  The human's tidying of the larder is inventory tetris.
 
 ## The junk collector
 
-A seemingly crazy person approaches the player and offers to take their junk. If the player accepts, they lose all
-grey items and gain white stuff of appropriate value (D180; first written as bait or treasure). This person appears periodically and seems to know a
-lot about the lake and the area. They welcome the player with:
-
-> "Only a fool would fish in these waters! But if you're already doing it..."
-
-They are also the one person who knows the story (below).
-
-She trades for the fishmen, and belongs to the old folks ("What's left of the elven valley", 2026-12-13).
-
-**Built:** 8.12 (D200, D204), on 7.9 (giving up all the junk for a reward from a table) and a rolled wait: she comes
-only at the swamp, the reedy shore and the pond, tells a tale about the lake each trade, and is away 4d10 + 10 days.
+A seemingly crazy ragpicker who takes the player's junk for white stuff, and greets them with "Only a fool would fish
+in these waters! But if you're already doing it..." **Built:** 8.12 (D200, D204). She is the one person who knows the
+whole story (below), trades for the fishmen, and belongs to the old folks ("What's left of the elven valley").
 
 ## The old cat
 
-In town, an old, ragged cat approaches the player carefully. You can build a relationship with it by feeding it fish,
-eventually earning its trust to the point it joins you at your fishing spot. You can also shoo it away, and if you
-repeatedly make it your enemy it eventually starts bothering you in town: stealing your highest-rarity fish from the
-bucket, or scratching you for a debuff to your fishing.
-
-**Needs:** a count kept across events, not just a flag (trust up, trust down, 7.7); an event that takes a fish from
-the bucket, including "the rarest one" (7.8); a debuff as an event effect (`buff:`, built);
-the town (8.3); a companion at the fishing spot (8.9).
+In town, an old, ragged cat approaches the player carefully. Feeding it fish earns its trust; shooing it away again
+and again makes it an enemy that steals the rarest fish from the bucket and scratches for a debuff.
 
 ### The trust arc (the owner, 2026-12-13)
 
-Settled in a design talk with the owner; the numbers and the rat scene's lines are Claude's guesses (REVIEW.md). For
-the demo, the cat never comes to the water: the eye-level spots have no room for it. Trust ends at the inn instead.
+**Built:** 8.9 (D249–D252), the whole arc in town and the petting minigame, ported from the owner's prototype (D252;
+in git history). For the demo the cat never comes to the water: trust ends at the inn. **Its nature:** an old black
+tom, yellow-eyed, one ear torn; it never eats anything of people's it isn't given, but it hunts, so the larder rat is
+fair game, and only a cat that hates the player steals from them. The steps, as content cites them:
 
-**Its nature.** An old black tom, yellow-eyed, one ear torn (its event picture, the icon `event/old-cat`). It never eats anything of people's
-that it isn't given. It hunts, so the larder rat is fair game; only a cat that hates the player steals from them (the
-hostile branch above stays).
-
-1. **First meeting.** The first time the player walks into town with fish in the bucket, the cat has smelled it and
-   trails them onto the square at a distance: an `arrive` event with `needs: fish`, once.
-2. **Where it is** (the owner, 2026-12-14). Until trust is full, each day the cat is somewhere in town, on the main
-   square or at the inn, in any weather, or it is gone, doing cat things, and can't be met that day. Its exact spots
-   are chosen when the square is designed, as the inn was. Once trust is full, each day it is either by the hearth or
-   in the player's room. Which, each day, is a roll (Claude's guess at the odds: square, inn or away a third each
-   before; hearth or room half each after); nothing in the event words rolls a place per day yet.
-3. **Feeding.** One fish a day, the day starting at sunrise (D241; `timer: cat-fed 1 days` would count 24 hours from the
-   feeding instead, so a timer that runs out at the next sunrise is needed), and rarer fish count for more: any fish +1 (`lose: fish`,
-   the least valuable), an uncommon one +2, a rare one +3, on a counter `cat-trust`. Epic and legendary fish are never
-   asked for. Trust never drops on its own; missed days cost nothing. About two weeks with ordinary fish, four or five
-   days with rare ones (the owner confirmed the two weeks).
-4. **Seeing trust grow.** Each stage the cat sits nearer the inn's door, and its words change: Stranger (0 to 2,
-   the far side of the square, eats only once you've stepped back), Wary (3 to 5, midway, eats in front of you a
-   tail's length away), Curious (6 to 9, nearer the inn, waits for you and meows while not fed today), Friend (10 to
-   13, by the inn's door looking in at the fire, purrs), and at 14 it trusts you.
-5. **The rat, planted early.** From the start the innkeeper's chatter grumbles about a rat in the larder, under the
-   stairs (the inn has no cellar).
-6. **The naming.** At full trust, in the owner's words: "The cat looks in your eyes and blinks slowly. You can feel
-   what it asks of you. >>Name me, {race}<<" The player types a name, kept in the save and shown from then on.
-7. **Into the inn.** The cat follows the player through the door and makes straight for the larder; it comes out
-   with the rat. The innkeeper gives in: "Fine. It can have the hearth. Not the stew." A flag `cat-at-inn`: the cat
-   leaves the square for good, and from then on is by the hearth or in the player's room (step 2). Tapping it
-   starts the petting minigame (`prototypes/cat-petting/`), whose "Warm and Calm" buff, a wider strike window for
-   the rest of the day, is the arc's reward.
-
-**New code it needs:** a timer that runs out at the next sunrise (D241), for the feeding and the petting's
-once-a-day buff; a choice where the player types a name, saved, with a text word for it (such as `{cat}`); the
-petting minigame ported (the minigame-port skill). The rest is content in words the event format already has.
-
-**Built:** 8.9 (D249–D252): the whole arc in town, steps 1 to 7, and the petting ported; the square's places for the
-cat are placeholders. **Still open:** the hostile branch (designed below, not built), and the cat at the spot below.
+1. **First meeting:** it trails the player onto the square the first time they come to town with fish.
+2. **Where it is:** somewhere in town each day, or away; once trusted, by the hearth or in the player's room.
+3. **Feeding:** one fish a day, rarer fish counting for more.
+4. **Seeing trust grow:** each stage it sits nearer the inn's door, and its words change.
+5. **The rat, planted early** in the innkeeper's chatter.
+6. **The naming,** in the owner's words: "The cat looks in your eyes and blinks slowly. You can feel what it asks of
+   you. >>Name me, {race}<<"
+7. **Into the inn:** it catches the rat, and the innkeeper gives in: "Fine. It can have the hearth. Not the stew."
 
 ### The enemy branch (the owner, 2026-12-14)
 
@@ -1268,40 +954,16 @@ and now and then a gift; the small fish it would have taken as a toll is dropped
 
 ## The player, not the character: progress kept across characters (the owner, 2026-12-15)
 
-Settled in a design talk with the owner; Claude's calls below were approved by the owner the same day. **Built in
-8.40 (D262):** the player record beside the slots with the old cat's arc in it, a new character finding the cat where
-it was, the guest book's line for a character written over or deleted, and exports without the record. Still to
-come: the achievements, the endings and their lines, the cat's grudge (with its enemy branch), the book's page to
-read and exporting the record.
+**Built in 8.40 (D262):** the player record beside the slots, with the old cat's arc in it, shared by every character
+in every slot; only the cat remembers the player. Still to come:
 
-- **Only the cat remembers you.** The old cat's trust belongs to the player, the person at the screen, not to the
-  character. Every other standing (`content/rules/standings.json`) starts at Neutral with each new character, as now.
-- **One cat for all three slots.** Trust earned in any slot shows in every slot, games already running included. So
-  the cat's state lives in a player record beside the slots, not in a slot's save.
-- **A new character finds the cat where it was.** A new game starts with the cat at its old trust: if it slept by
-  the fire, it is there on day one, already named. There is no first meeting to play again.
 - **Achievements are the player's,** earned across all characters, as WoW's account-wide ones (DEV_PLAN.md,
   "Progression"). The journal's lifetime records stay with the character who made them.
 - **An ending ends the character.** After an ending's last slide the character goes into the inn's guest book and
-  their slot is freed for a new one. The endings talked of so far: joining the Sunken King, taking over the inn.
-- **The guest book remembers them** (the lost fishers quest, being designed in another talk): each character who
-  reached an ending gets a line with their name, people, class, level and ending, as "Borek, dwarf Fighter, level 6.
-  Took over the inn." The player's own name is already in the book when they arrive, and they don't remember
-  signing it, as they don't remember giving the innkeeper all their money.
-
-**Claude's calls, approved by the owner (2026-12-15):**
-- **The enemy branch is shared too:** `cat-trust` below 0 is the same counter, so a cat made a Nemesis in one slot
-  hates every character, in every slot, and the grudge (trust only at 20) carries as well.
-- **What goes in the player record:** the cat's trust, whether it is at the inn, its name, its grudge; the
-  achievements; the guest book's lines. Everything else stays in the slot.
-- **An exported save** (`exportGame`) **carries only its character,** not the player record, so importing it on
-  another device doesn't bring the cat with it. Exporting the player record is a separate button, later.
-- **Two slots at once:** the cat's events read the player record when they run, so a slot opened later sees what
-  another slot did to the cat since. The cat's daily feeding stays once a day per slot.
-
-**New code it needs:** a player record in storage beside the three slots, read and written by events (the cat's
-counter and flags would be marked as the player's, such as a `player:` prefix on their names); a new game reading
-it; the guest book's ended characters written on an ending; achievements, when they come.
+  their slot is freed. The endings talked of so far: joining the Sunken King, taking over the inn.
+- **The guest book's lines:** each character who reached an ending gets one, as "Borek, dwarf Fighter, level 6. Took
+  over the inn." (the lost fishers, above); the book's page to read, and exporting the record, are still to build.
+- **The enemy branch is shared too:** a cat made a Nemesis in one slot hates every character, grudge and all.
 
 ## Raid supplies
 
@@ -1343,6 +1005,49 @@ gives a rune bead, and five beads make the Last Bobber, the bait the Sunken King
 mechanical bird), coins of the hundred years (the outflow; the tax collector or the Guild's fence). After the demo,
 water dragon relics (open water) and the drowned capital (deep water, given back to the King). Written up in the
 owner's Claude Doc "Elven valley lore as fishable sets".
+
+## Items: the twenty (2026-11-15)
+
+A hundred items Claude drafted, cut to twenty; the full hundred are in git history. Built ones are in
+`content/items/`.
+
+1. **Lucky d20 bobber:** painted with one die face; a natural roll of that number counts as a 20.
+2. **Fish-scale compass:** a trinket that points to the spot with the fullest pool today.
+3. **Groundbait ball:** thrown onto the water, it raises Fish Find there for the next 10 casts.
+4. **Polarised spectacles:** the shadows under the surface show bigger and named on hover.
+5. **Trophy plaque:** mount your heaviest fish on the room's wall.
+6. **Smoking rack:** smoked fish keep, and go into the stew later.
+7. **Willow switch with a living bud:** a rod that gains +1 skill each season you keep it, to a cap.
+8. **Dowser's fork:** the bobber drifts towards the spot's best surface feature.
+9. **Bone rod of the Old Pike:** advantage on pike, disadvantage on everything else.
+10. **Glow-worms:** night bait for night fish.
+11. **Mayflies:** early-summer bait; trout and grayling go wild for them.
+12. **Live frog:** a reward from the frog event, and bait for pike and muskie. **Built.**
+13. **Spider-silk line:** rare fish find it harder to see, but it snaps on Humongous runners.
+14. **Lucky rabbit's foot:** one reroll of the fishing d20 a day.
+15. **Hag stone:** look through it to tell rift fish before they bite.
+16. **Stopped pocket watch:** once a day, five casts take no time.
+17. **A drowned journal, page by page:** a set of lore pages. **Built** as the old lorebook (8.7, D111).
+18. **Ice auger rod:** winter-only, for fish that only come up through ice.
+19. **Bucket of holding:** a bigger bucket that sometimes returns a fish you never caught.
+20. **The Last Bobber:** a legendary bobber, the key to a legendary fish biting at all.
+
+## Perk ideas (from the old catalogue)
+
+The prototype's perks (the spec's old §C.2) not built as any perk in `content/perks/` (as built: D96, D214, D217,
+D222):
+
+- **Fighter, level 9:** double Fishing Skill, items' included; or jump into the water for 5 casts and fight anything
+  found at once, with a chance of underwater events (Deep Dive is a few seconds of it).
+- **Wizard, level 9:** fish find 100%, treasure only rarely, and a choice between two fish on every catch; or choose
+  5 of 10 fish and catch them all at once.
+- **Rogue, level 9:** ignore the downsides of treasure; or bonuses to all rolls for 3 casts, scaling with wealth.
+- **Universal:** a cow that comes along, fed on weeds; a chance of edible fish that give a short bonus; a piece of the
+  spot's treasure at once; rerolling the starting stats twice and keeping one of the three sets; seeing every barter
+  value, with the elusive vendor fish twice as likely; two rods at once (Ambidextrous Angling equips a second, which
+  does nothing yet); +level to the class's own stat, or +½ level to it and another.
+- **Level 10:** start over at level 0 with empty bags and level a second class, keeping the first's abilities; or the
+  level cap raised to 99, with some events only after level 10.
 
 ## The story
 

@@ -4,7 +4,7 @@
 // the back (or the belly, where it shows) with the fur, circles on the belly. Good petting fills a hidden meter;
 // about 20 seconds of it gives the buff "Warm and Calm". There is no losing in the feel of it: the run never ends by
 // itself, only the Leave button (or Escape) ends it, `won` once the meter has filled, `lost` before. Ported from
-// the owner's prototype (`prototypes/cat-petting/`, approved 2026-12-12) with its numbers and its order of draws
+// the owner's prototype (D252; in git history, approved 2026-12-12) with its numbers and its order of draws
 // kept, so a seed plays the same visit in both. Only a seed is rolled when the choice is taken (`rollMinigame`,
 // src/engine/minigames.js); the run draws the pose and its chatter from it. Its drawing is
 // src/scene/cat-petting.js.

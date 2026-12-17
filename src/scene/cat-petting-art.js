@@ -1,12 +1,12 @@
 // @ts-check
-// The old cat's petting art (8.9, D252), as the prototype drew it in code (prototypes/cat-petting/art/): data only,
+// The old cat's petting art (8.9, D252), as the owner's prototype drew it in code (D252; in git history): data only,
 // read by src/scene/cat-petting.js. A first draft for the owner's markup (CR-21), kept apart so the drawing stays
 // readable.
 //
 // CAT_ART: the four poses, each a base frame, rows run-length coded ("12A" is twelve A), and three frames as
 // changed pixels ("x,y,key;"): pleased (eyes squeezed, an ear flicks, the tail tip curls, on its back the toes
 // curl), a breath in, and both. The letters are CAT's colours in src/scene/cat-petting.js.
-// HEARTH_PICTURES: the inn's hearth with the stew pot (prototypes/cat-petting/hearth-research.md), one drawing lit
+// HEARTH_PICTURES: the inn's hearth with the stew pot (its art direction: docs/sources.md, "The inn's hearth"), one drawing lit
 // two ways, day and night, each a picture and a front layer (the pots and firedogs) drawn over the animated flames.
 
 /** @type {Record<string, { rows: string[], in: string, pleased: string, pleasedIn: string }>} */

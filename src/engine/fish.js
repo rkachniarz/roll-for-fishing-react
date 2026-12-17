@@ -1,13 +1,14 @@
 // @ts-check
-// One fish, as it is rolled when the line goes out (docs/spec.md, R3.2-R3.3;
-// PORTING-NOTES §1.3). The prototype's algorithm, with its defects fixed:
+// One fish, as it is rolled when the line goes out (docs/spec.md, R3.2-R3.3).
+// The prototype's algorithm, with its defects fixed:
 //
 //   species (weighted, weather-adjusted) -> subname -> size band (shifted by
 //   fishSizeBand, clamped) -> size in whole cm within the band's slice of the
 //   species' range -> difficulty -> XP (one more than the difficulty, D221) and rarity.
 //
 // Fixed on port: difficulty uses the band after the shift, so a bigger fish is
-// harder; Medium has a name; plain relative weights replace the rescaling.
+// harder; Medium has a name; plain relative weights replace the rescaling
+// (which crammed weights under 99 around a filler entry).
 //
 // Trap: A fish's weight is worked out, never stored (D146): `fishWeight` from its species'
 // `lengthWeight` and its own `condition`, rolled from the `condition` stream wherever a fish is

@@ -6,8 +6,7 @@
 // carries on with the same dice (D53).
 //
 // Modifiers are never stored: they are worked out from the state each time
-// (values.js). That rule is what the prototype's worst bugs taught
-// (PORTING-NOTES §4).
+// (values.js). That rule is what the prototype's worst bugs taught (D1).
 
 import { createRng, deriveSeed } from '../rng.js';
 import { diceFor } from '../dice.js';

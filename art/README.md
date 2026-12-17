@@ -8,5 +8,5 @@ the art sheet and drawn over, and the templates for drawing face parts (`npm run
 
 The game doesn't read this folder: a drawing becomes part of the game when Claude turns it into code.
 
-**Not here either:** minigame prototypes with the scripts that drew their art are in `prototypes/` (the old cat's
-petting game: `prototypes/cat-petting/`).
+**Not here either:** minigame prototypes with the scripts that drew their art; once ported they live in git history
+(the old cat's petting game: D252).

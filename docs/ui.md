@@ -2,8 +2,9 @@
 
 The style of everything around the scene: the panes, the log, tooltips, buttons, windows and the words floating over
 the water. It is to the page what `docs/art.md` is to the scene. Written from what `styles.css`, `src/ui/` and the
-decisions hold (13.10, D202), as a finding first: the last two sections list what doesn't agree today and ask the owner
-how to settle it. Until those are answered, what this guide calls a rule is what is built, not yet what is wanted.
+decisions hold (13.10, D202), as a finding first. What doesn't agree today is in DEV_PLAN.md's "Known gaps", and the
+owner's questions on settling it are on REVIEW.md; until they are answered, what this guide calls a rule is what is
+built, not yet what is wanted.
 
 **Not here:** the reasons in full (`docs/decisions.md`), the scene's pixel art (`docs/art.md`), the layout's
 requirements (`docs/spec.md`, R16), the words themselves (`src/strings.js`), the plan (`DEV_PLAN.md`).
@@ -259,70 +260,3 @@ their own, as Baldur's Gate's dialogue (D202); the map on the owner's own paper 
   replace it, as the event die's is under CR-9, the ability icons under CR-8 and the reading window under CR-20,
   the UI's art.
 - Words go in `src/strings.js`; the owner's changes there stand (D85).
-
-## What doesn't agree today
-
-Found while writing this; each is a question below.
-
-1. **D71 says the panels are drawn at the scene's whole-number scale "so they look part of the pixel art".** They
-   aren't: the panes, tooltips and dialogs are CSS pixels scaled by `--ui` (D121), with 1 and 2 px borders. Only the
-   pictures in them are whole pixels.
-2. **Two window looks.** The panes and the game menu have the red `--frame` edge; the dialogs (the event window, the
-   creator, the title menu, a full bucket) have a `--panel-edge` one and the page's `--bg` behind them, not
-   `--pane-bg`.
-3. **The buff's tooltip is not a tooltip.** It has its own box (`.buff-tip`, `--panel`, 14 px) and changes with the
-   theme, while every other tooltip is `.tip` (`--tip-bg`, 15 px), and the buff bar under it doesn't change (D81).
-4. **Tap targets under 44 px.** Tabs, close buttons and Learn are 36 on a phone; the trade button, the context menu's
-   rows and the bench smaller (R8.7 names slots only, but says everything works by touch).
-5. **Bold is 600, 700 or `bold`.** Alegreya Sans comes in 400 and 700 only, so its 600 is drawn as 700; Pixelify Sans
-   comes in 400 and 600, so its 700 is drawn as 600. It looks the same in each font, but the stylesheet says three
-   things.
-6. **Ten text sizes**, several used once (11, 12, 16, 20).
-7. **The event die's number (22 px) and its sparkles (18 px) ignore `--type`**, against the stylesheet's own rule;
-   they don't grow on a wide screen or with the font.
-8. **The white ring on a slot dragged over** barely shows on the light theme's cream tiles.
-9. **No plan for the UI's art.** 13.8 asked for the reading window's placeholder to be listed "under the creative
-   task for UI art", and there was none; CR-20 now holds it, but the frames, buttons and windows are flat CSS with
-   no drawing planned until question 2 is answered.
-10. **Keyboard focus** shows only the browser's default ring, except on the map.
-
-## Questions for the owner
-
-Each has Claude's recommendation first. Answer under each, as in `docs/town-questions.md`.
-
-1. **Is this guide a rulebook or a record?**
-   - a) A rulebook, as `docs/art.md`'s style rules are: new UI follows it, and changing a rule is a decision.
-     *Recommended.*
-   - b) A record of what is built, updated as things change.
-2. **Should the frames and windows become pixel art?** (D71's wording, and the missing creative task.)
-   - a) Yes, later: CR-20, the creative task for UI art (frames, buttons, the window edges, the book page), drawn at
-     the scene's whole-number scale as D71 meant; flat colours until then. *Recommended.*
-   - b) No: the page stays crisp CSS, and D71 is changed to say only the pictures are pixel art.
-   - c) Only some: the HUD's frame and buttons drawn, windows stay CSS.
-3. **One look for windows?**
-   - a) Everything that opens over the game (panes, dialogs, the context menu) takes the red `--frame` edge on
-     `--pane-bg`; `--panel-edge` stays for what is inside them. *Recommended.*
-   - b) Keep two: panes framed red, dialogs edged plain.
-   - c) The other way: every window edged plain, the red frame only on the HUD.
-4. **The buff's tooltip:**
-   - a) Make it a tooltip like every other, as WoW's are. *Recommended.*
-   - b) Keep its own box, but fixed dark like the bar.
-   - c) Leave it.
-5. **Tap targets:**
-   - a) At least 44 CSS px for everything tappable on a phone (tabs, close buttons, Learn, trade, menu rows), as
-     R8.7 means. *Recommended.*
-   - b) Only for what is used while fishing; the bench and the rare buttons may stay small.
-   - c) Leave them.
-6. **Text sizes and bold:**
-   - a) A fixed set of named sizes (small 13, reading 15, base 17, heading 18, title 22) with the odd ones folded in,
-     and one bold per font. *Recommended.*
-   - b) Only one bold; sizes stay free.
-   - c) Leave both.
-7. **The small fixes** (the event die's sizes, the white drag ring on light, a focus ring for the keyboard):
-   - a) One small task for all three. *Recommended.*
-   - b) The first two only; no keyboard focus work until a player asks.
-   - c) Leave them for the UI's art.
-8. **WoW's look beyond its ways:** WoW's tooltips are dark blue-black with a grey edge, the same everywhere (from
-   memory, not checked against the game).
-   - a) Keep the themes' own colours; copy WoW's ways, not its paint. *Recommended.*
-   - b) Make tooltips WoW's dark in both themes, as the buff bar and the scene's words are.

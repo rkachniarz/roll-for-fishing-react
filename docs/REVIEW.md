@@ -27,6 +27,37 @@ Items with no note are left alone.
 
 Newest first.
 
+## The UI guide's questions (13.10, D202, `docs/ui.md`)
+
+Found while writing the UI guide; the mismatches themselves are in DEV_PLAN.md's "Known gaps". Claude's
+recommendation is first in each.
+
+- **Is the UI guide a rulebook or a record?** (a) A rulebook, as `docs/art.md`'s style rules are: new UI follows it,
+  and changing a rule is a decision. (b) A record of what is built, updated as things change.
+- **Should the frames and windows become pixel art?** D71 says the panels are drawn at the scene's whole-number scale,
+  but they are CSS pixels scaled by `--ui` (D121); only the pictures in them are whole pixels. (a) Yes, later: CR-20,
+  the creative task for UI art (frames, buttons, the window edges, the book page), drawn at the scene's whole-number
+  scale as D71 meant; flat colours until then. (b) No: the page stays crisp CSS, and D71 is changed to say only the
+  pictures are pixel art. (c) Only some: the HUD's frame and buttons drawn, windows stay CSS.
+- **One look for windows?** The panes and the game menu have the red `--frame` edge; the dialogs have a
+  `--panel-edge` one on the page's `--bg`. (a) Everything that opens over the game takes the red `--frame` edge on
+  `--pane-bg`; `--panel-edge` stays for what is inside them. (b) Keep two: panes framed red, dialogs edged plain.
+  (c) The other way: every window edged plain, the red frame only on the HUD.
+- **The buff's tooltip** has its own box (`.buff-tip`) that changes with the theme, unlike every other tooltip and
+  the buff bar under it. (a) Make it a tooltip like every other, as WoW's are. (b) Keep its own box, but fixed dark
+  like the bar. (c) Leave it.
+- **Tap targets under 44 px** (tabs, close buttons, Learn, trade, the context menu's rows, the bench). (a) At least 44
+  CSS px for everything tappable on a phone, as R8.7 means. (b) Only for what is used while fishing. (c) Leave them.
+- **Text sizes and bold:** ten sizes, several used once, and bold written three ways. (a) A fixed set of named sizes
+  (small 13, reading 15, base 17, heading 18, title 22) with the odd ones folded in, and one bold per font. (b) Only
+  one bold; sizes stay free. (c) Leave both.
+- **The small fixes** (the event die's sizes ignoring `--type`, the white drag ring on light, a focus ring for the
+  keyboard): (a) one small task for all three; (b) the first two only, no keyboard focus work until a player asks;
+  (c) leave them for the UI's art.
+- **WoW's look beyond its ways:** WoW's tooltips are dark blue-black with a grey edge, the same everywhere (from
+  memory, not checked). (a) Keep the themes' own colours; copy WoW's ways, not its paint. (b) Make tooltips WoW's dark
+  in both themes, as the buff bar and the scene's words are.
+
 ## Deleting a save: Claude's calls (8.43, D264)
 
 - **How it confirms:** the title's own window asks "Delete {name}, level {level} {class}, in slot {slot}? They will
@@ -63,7 +94,10 @@ hide or give up the escaped prisoner at the reedy shore, or let small fish go, a
 - **The Wildlands as one group:** the green acts raise the Wildlands, D240's group for orcs, goblins, the Wild Folk,
   adventurers and scholars alike, named "The Wildlands" on the pane. Should the Wild Folk be a group of their own, or
   the row called "Wild Folk"? The other names (Villagers, Townsfolk, Dwarves of Ferrstad, The Kingdom, The City,
-  Settlers) are placeholders too.
+  Settlers) are placeholders too. The same answer settles the Onion Grandma's khan tie
+  (`content/people/onion-grandma.json`), Beloved `as: khan` with the Wildlands narrowed to the role "Wild Folk": the
+  frontier answers make the tribes Wild Folk and orcs together, which to Claude argues for the whole group as the
+  side, the tie widened to it with no role.
 - **Giving the runaway up** is an act too, the other way (Kingdom +40, Wildlands -40), beside the guard's own
   `guard-rep`. Or should only the green side count?
 - **Small fish:** the Tiny and Small bands, once a fish, on both ways of letting one go (from the bucket, or the one
@@ -292,21 +326,11 @@ To try in the game: in the inn, tap the big table's end at the left edge; the bo
 - **On the art sheet** the winter card took the place of "Pond in summer, 256 wide" (the sheet keeps at most 16 live
   scenes).
 
-## Who is in the inn, the dice mock: to look at on the art sheet (D242)
+## Who is in the inn: the guests' makings (D242, D243)
 
-On the art sheet, "The inn, day by day"; every number is a `@knob` in `src/engine/inn.js` or `src/engine/people.js`.
+Every number is a `@knob` in `src/engine/inn.js` or `src/engine/people.js`; the rest of the dice mock was overtaken
+by the people pool (D254).
 
-- **How many and how often:** a d4 guests a day from outside, plus the Onion Grandma and the Drunk every day, the
-  Alchemist and the Tinker one day in six. Busy enough for the inn, or too quiet?
-  > **Claude:** The d4 is gone: travellers lodging come in every day, locals by their kind's chance (8.33, D254); the
-  > regulars as they were. See "The people pool" above.
-- **When:** a d12 for the part of the day someone walks in: evening the busiest (3 in 12), morning, afternoon and
-  night 2 each, dawn, noon and sunset 1. They stay a d4 parts of the day, and everyone is out by the next dawn, so
-  nobody stays overnight. Should some stay for days?
-- **Who stays out:** the innkeeper (they are the inn), and the gourmet, the scholar and the junk collector, whose own
-  events bring them. Right, or should they show up on the list too?
-- **Sixty faces:** each game's guests come from a pool of 60, so faces come again. More, fewer?
-  > **Claude:** Now people who come and go: about 25 locals and the travellers lodging (8.33, D254); see "The people pool" above.
 - **Who the guests are:** villagers 4 in 12, the kingdom and the City 2 each, townsfolk, dwarves, settlers and the
   Wildlands 1 each. The Wildlands' guests are half orcs, half human; a soldier comes from the forts twice as often as
   from the City; settlers come from the Breadbasket.
@@ -316,9 +340,9 @@ On the art sheet, "The inn, day by day"; every number is a `@knob` in `src/engin
   hardworking for mastery, lazy for comfort, warm for family), else rolled. Generated guests have no role (job) yet:
   they show as `Name Surname`.
 - **What is remembered (D243):** visits, first and last seen, the last mood, and the standing with the player once
-  something moves it. Nothing moves it yet. A guest's mood is rolled afresh each visit from every mood, `drunk`
-  included; a named person always comes in their file's mood (the Drunk drunk, the Grandma mellow). Should the
-  named people's moods vary too, or the guests' lean on their traits?
+  something moves it. A guest's mood is rolled afresh each visit from every mood, `drunk` included; a named person
+  always comes in their file's mood (the Drunk drunk, the Grandma mellow). Should the named people's moods vary too,
+  or the guests' lean on their traits?
 
 ## Three fish icons drawn as code, and the sewer ratfish's new body (draw-sprite skill)
 
@@ -374,43 +398,13 @@ On the art sheet, "The inn, day by day"; every number is a `@knob` in `src/engin
   missing?
 - **The days of travel to the lake** (`content/rules/homes.json`): the City 4, Ferrstad 5, the Breadbasket 6, the
   forts 12, the Wildlands 20; the farm rings 0, ½, ½ and 1. Right order and rough size?
-- **1 in 20 below Liked with their own group,** for the generator to roll (`docs/ideas.md`, "What a person holds"):
-  Claude's guess, to tune once the inn list runs.
+- **1 in 20 below Liked with their own group,** for the generator to roll (D242): Claude's guess, to tune once the
+  inn list runs.
 - **Vendors' days still turn at midnight** (D241): only new once-a-day things start at sunrise; a vendor's
   working day and days away follow the calendar as before. Leave them, or move them to sunrise too?
-- **The Wild Folk's khan as data:** a relationship to the group `wildlands` narrowed to the role "Wild Folk",
-  Beloved `as: khan` (`content/people/onion-grandma.json`). The Wild Folk have no group of their own, only a role in
-  the Wildlands. Right shape?
-  > **Claude:** The frontier answers (2026-12-11) say the tribes are Wild Folk and orcs together, told apart mostly
-  > by their people, and the see-saw is with "the Wild Folk" as one side. That reads to me as the whole Wildlands
-  > group being the side, which argues for widening the Grandma's tie to the group, with no role. Your call.
-- **Where the eight belong:**
-  - **The Onion Grandma** is a villager from ring 1 (the vegetable farms by the lake), with no land, not a
-    townswoman: you listed her among the farm families, and ring 1 is close enough to the well for a lifetime of its
-    water.
-  - **The ragpicker** is a villager from ring 1 too, with no land: she comes along the shore and is never in town.
-  - **The scholar** belongs to the Wildlands and comes from there, as the group list puts scholars; the City was
-    the other choice.
-  - **The Tinker (scrap dealer)** is a dwarf, but counted as townsfolk, since she lives in town (her sex is rolled: female); the gourmet is
-    counted with the dwarves, from Ferrstad.
-  - **Land:** only the innkeeper owns any (the inn's plot). The Alchemist owns none, as they tell the tax collector.
-- **Ages and years by the lake** (game start): the Grandma 130 (much older than anyone believes, as you asked;
-  the number is Claude's), all of it by the lake; the ragpicker 55, all her
-  life; the Tinker 90 (a dwarf), 15 by the lake; the gourmet 140 (a dwarf), never lived here; the Alchemist 52, 6
-  here; the drunk 47, 30 here; the innkeeper 45, 20 here; the scholar 38, never lived here.
-- **Traits, moods and goals of the eight:**
-  - The Grandma: warm, calm, generous; mellow; wants company, lives for family (everyone as her family: settled).
-  - The innkeeper: warm, hardworking, thrifty; content; trade, wealth.
-  - The Alchemist: curious, suspicious, thrifty; content; trade, knowledge.
-  - The drunk: talkative, careless, cowardly (he helped roll the cheat into the swamp); drunk; drink, peace.
-  - The gourmet: curious, cheerful, proud; impatient; quest (his list of fish), comfort.
-  - The ragpicker: talkative, rude ("only a fool…"), generous (better things for rubbish); glad; trade, knowledge
-    (her lake tales).
-  - The scholar: curious, quiet, dreamy; worried; quest (the lorebook), knowledge.
-  - The Tinker: hardworking, sly, curious; content; trade, mastery.
-- **No relationships yet:** nothing written ties any of the eight to another, so none was made up. Should any be
-  family or friends (the innkeeper and the drunk, say)? The Grandma has none, as settled: her relatives are all
-  dead.
+- **The eight named people's data** (`content/people/`): where each belongs, their land, ages and years by the lake,
+  traits, moods and goals. Claude's reasons are in `docs/ideas.md`, "The eight named people". Right, or any to
+  change? And should any of them be family or friends (the innkeeper and the drunk, say)?
 
 ## The frontier answers: Claude's guesses still open (2026-12-11)
 
@@ -509,9 +503,6 @@ Try it in the game (`?dev` and the bench's event list: `roach-race`, retired in 
 
 - **"Guided minigames" starts off**, as the prototype's spec said, under its own heading "Minigames" in the settings.
   On at first for a new player instead?
-- **The roach's dare** (`content/events/roach-race.md`), all of it: the roach's taunt, the fizzing water that makes
-  the player a fish, "Take the dare" and "Not today", the win ("You ought to race in the League"), the loss
-  ("Slowcoach!") and its "Race me again!". The reward is 25 xp, as the fish that can't swim's, without its Luck.
 - **The hint over the race:** "Tap to start, then hold to swim fast" (`minigame.fish-race.hint`). The prototype had
   none in the scene ("Tap the water to start" was its status line).
 - **The predators' cutoff, 75 cm** (`predatorLeast`): the reedy shore races five predators (pike, largemouth bass,
@@ -620,9 +611,6 @@ Try it in the game (`?dev` and the bench's event list: `roach-race`, retired in 
 - **250 XP for the whole order**, the most any event gives (the scholar's three pages give 100). The order spans a
   game year (34 species, five epic, every season). More, less?
 
-- **Where he sits:** at a second table on the inn's right, in front of the bar (x 168, y 160; his table at x 150,
-  y 186), a figure 34 pixels tall where the scholar is 40, in brown. Never seen in a browser yet.
-
 - **The grey of a mark out of the demo** on the map (`#9a907e`, faded ink on the paper), and its name, "Rocky shore
   (not in the demo)"; travelling there from elsewhere says "That place isn't in the demo yet." Placeholders.
 
@@ -640,11 +628,6 @@ Try it in the game (`?dev` and the bench's event list: `roach-race`, retired in 
   slower. Leave it, or slow the Rogue (its white-item XP at a third of the level?) or speed the Wizard? Nothing was
   retuned.
 
-- **The log for a fish caught again after being let go** (16.13, D226; placeholders, CR-12): "You caught: Roach (20
-  cm). No XP: you let this one go before.", the XP left out of the line. The dive's and Jump In's catch lines add the
-  same sentence. Reads right?
-> No log line
-
 - **Jump In's target** (16.12, D225; placeholder, CR-22): each piece a trapezoid 15 pixels long and 5 deep, from
   black outside to red inside, 3 pixels clear of the fish; they fly in over 0.48 s, each setting off up to 0.16 s
   after the others, and overshoot by about a seventh of the way before snapping back (`TARGET_*` in
@@ -653,9 +636,6 @@ Try it in the game (`?dev` and the bench's event list: `roach-race`, retired in 
   an early click land it too?
 - **Up to 5 of the pool's fish swim by** in Jump In's view (`JUMP_SWIMMERS`), the dive showing 3. Fine?
 
-- **Look Underwater's text** (placeholder, CR-12): "…The better you know a fish, the better you fight it: +1 Fishing
-  Skill against one you have seen as a shadow, +2 in its colours, +3 once you know what it is." Reads right?
-> Too wordy. Don't explain, leave it at "...fight it".
 - **The roll shows it as "+ 3 Look Underwater"** (16.11), the perk's name as the term, as an item's or perk's
   bonus shows. Or a word of its own ("known")?
 
@@ -873,10 +853,9 @@ say what's off.
 - **The junk collector with empty bags** (13.22, `content/events/junk-collector.md`): she peers into the bags and
   says "Nothing? Fish I don't want. Junk, fool. Bring me junk next time.", and the one choice reads "Next time,
   then". Do the line and the choice read right?
-- **The scholar at the inn** (13.12, D203): he sits behind the round table, at the front left; his calls are "Those
-  pages... may I?" and, once all three are held, "All three? Bring them here!" (a new request, so his call comes back
-  after a "Not yet"); his life lines are "Dragons, a flood, a valley. But in what order?" and "This ink is older than
-  the town.". Right place, and do the lines read right?
+- **The scholar's lines** (13.12, D203): his calls are "Those pages... may I?" and, once all three are held, "All
+  three? Bring them here!" (a new request, so his call comes back after a "Not yet"); his life lines are "Dragons, a
+  flood, a valley. But in what order?" and "This ink is older than the town.". Do they read right?
 - **The scholar's event kept its id** (13.12): `the-scholar` changed its trigger in place to a tap rather than being
   retired for a new one, since its slides and flag stayed the same. Fine?
 - **The Guild's man's leaving lives in the engine** (D208, `guildManLeaves` in `src/engine/events.js`): his flag
@@ -886,8 +865,6 @@ say what's off.
   text six scene pixels tall, never under 10 CSS pixels (`dist/verify/chatter.png`).
 - **The sewers' placeholder painting** (`src/scene/sewers.js`): lamp-lit at any hour, dry in any weather. Does the
   layout read as the reference?
-- **The inn's inside** until CR-5's painting: a door on the left, a hearth, the innkeeper behind a bar on the right, a
-  round table at the front.
 - **The bog's three wins by class** (`content/events/body-in-the-bog.md`): the Fighter's look, the Rogue's knife, the
   Wizard's footnotes on peat. Do they read right?
 - **The ten goblin pieces' numbers** (`content/items/goblin-*.json`): which faces do what, the dice, the fixed

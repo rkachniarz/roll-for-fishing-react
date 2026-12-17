@@ -6,8 +6,7 @@ What the game is meant to be: the vision, the requirements (`R1`–`R21`) and th
 
 **Not here:** reasons (`docs/decisions.md`), tasks (`DEV_PLAN.md`), how sure a fact is (`docs/sources.md`).
 
-Sources: [OLD-CONCEPT.md](../OLD-CONCEPT.md), the design notes and data in the React prototype (tag `legacy-prototype`,
-see [PORTING-NOTES.md](PORTING-NOTES.md)), and the decisions taken since.
+Sources: the owner's original concept (in git history) and the decisions since.
 
 Requirements marked *(open: Q-n)* depend on an open question in DEV_PLAN.md; the text there is the current proposal.
 
@@ -226,13 +225,13 @@ The game has no end goal; collecting is the long-term pull. *(D23)*
 - **R10.1** Events are pop-ups with slides and choices, defined as data: options may have requirements (class, stats,
   items, flags, weather, time) and effects (stats, items, XP, flags, unlocks, follow-up events).
 - **R10.2** Triggers: an event meter that fills with each cast (a d4 per cast, +1 for finding nothing, fires above
-  100, so about one event every 40 casts; the prototype's d20 and +5 were four times as often), world conditions
+  100, so about one event every 40 casts), world conditions
   (weather, season, time of day), and fishing up certain items. *(D202)*
 - **R10.3** Choices matter: each leads to a visible reward, cost or change.
 - **R10.4** Events drive meta progression: upgrading the inn, unlocking vendors.
 - **R10.5** The first event is the frog encounter (§C.6).
-- **R10.6** Events can recur. The first recurring one is the Alchemist's visit to town (R11.7). *(D30; the Alchemist became a shop with hours,
-  R17.6, R18)*
+- **R10.6** Events can recur. *(D30, which first meant the Alchemist's visits; the Alchemist is now a shop with
+  hours, R11.7)*
 - **R10.7** Quests are events linked by flags. Their objectives are mostly hidden conditions on what the game counts
   (catches per species, records), which can trigger events: catch enough of one species and the minor deity who loves
   it turns up, angry. *(D51)*
@@ -247,7 +246,7 @@ The game has no end goal; collecting is the long-term pull. *(D23)*
   start unknown and are learned about like other entries (R4.5). *(D58)*
 - **R11.2** New locations are unlocked through collectibles and quests (River, Mage Tower pools); quest locations may
   disappear once done.
-- **R11.3** **Weather and seasons:** the prototype's weather engine, ported (PORTING-NOTES §1.1): four seasons, each with
+- **R11.3** **Weather and seasons:** the weather engine (`src/engine/weather.js`): four seasons, each with
   19 weathers on a hex map, drifting one step at a time; fish preferences respond to temperature, wind, clouds and
   precipitation. The directions carry no meaning; the 2d6 bias towards some of them is intended. A move off the map
   wraps around, except across a marked edge, where the weather stays the same. *(D26)*
@@ -258,10 +257,11 @@ The game has no end goal; collecting is the long-term pull. *(D23)*
 - **R11.5** The town: the inn (trades for fish; upgrades raise demand), a scrap dealer (trades and crafts equipment),
   later more vendors; the junk collector, a visitor, takes junk for white stuff. There is no money: trading is barter,
   and what an item is worth stays hidden. The first use of fish: putting them into the inn's perpetual stew for a buff
-  (R12.6). *(D24, D28, D86, D180)*
+  (R19.4). *(D24, D28, D86, D180)*
 - **R11.6** The game has no ending; it ends when the player stops. Collecting (R4) is the long-term goal. *(D23)*
-- **R11.7** **The Alchemist** visits town from time to time (R10.6; now a shop with hours and barter, R17.6, R18). While in town, they sell buffing potions and buy
-  alchemical ingredients, which are fished up as stuff (D112) and range from vials to rare magical goo. *(D30)*
+- **R11.7** **The Alchemist** keeps a shop in town, open by their hours (R17.6) and paid by barter (R18): they sell
+  buffing potions and buy alchemical ingredients, which are fished up as stuff (D112) and range from vials to rare
+  magical goo. *(D30, D123)*
 
 ### R12: Buffs and debuffs
 
@@ -277,11 +277,8 @@ The game has no end goal; collecting is the long-term pull. *(D23)*
   left, or the time left, rounded to the nearest minute (`4m`) until less than a minute remains, then in seconds
   (`45s`). Rounding to the nearest minute is deliberate; WoW rounds up. *(D31)*
 - **R12.5** Hovering a square shows its description; on touch screens, tapping does (R8.7, D10).
-- **R12.6** **The perpetual stew** (R11.5) gives a buff that is substantial in the early game. That creates the loop:
-  fish while the buff lasts, then put the catch in the stew for the next one. The buff is stronger the rarer the fish
-  added, measured against their location's table, and longer the more fish are added. It runs on time (R12.2); each
-  fish added is worth some extra buff time, with the amounts left for balancing. *(D28, D37; replaced by R19.4 and D127:
-  game minutes by each fish's own rarity)*
+- **R12.6** *Replaced (D127, D255).* Was: the stew's buff, stronger by the rarity of the fish added and longer by
+  their number. The stew is now R19.4.
 - **R12.7** The player can cancel a buff early: right-click on desktop, long-press on touch. Debuffs can't be cancelled.
   *(D31)*
 
@@ -358,7 +355,7 @@ The game has no end goal; collecting is the long-term pull. *(D23)*
 
 ### R17: The town and its people
 
-From the owner's brainstorm of 2026-11-14 (`docs/brainstorm-2026-11-14.md`, D123).
+From the owner's brainstorm of 2026-11-14 (D123).
 
 - **R17.1** The town is a location with no water: its spots are places (the inn, the player's room, the Alchemist's
   shop…). There is no casting there; the scene shows the places, and choosing one goes there. Arriving at a place opens
@@ -412,10 +409,13 @@ From the owner's brainstorm of 2026-11-14 (`docs/brainstorm-2026-11-14.md`, D123
   of day and the player's **warmth**, a game value. At first a night out is cold even in summer, and the inn is the
   way through it; winter nights need more warmth than the stew alone gives.
 - **R19.3** **Night fishing pays:** bigger fish and more XP at night.
-- **R19.4** **The perpetual stew** gives a buff that lasts game hours: each fish put in adds time by its rarity (12
-  epic fish make 24 hours). It gives warmth and, on top, the stew buffs of the fish that went in: every fish has one,
-  and the strange (rift) fish have the strangest. A fish's **taste** (poor, plain, good, a delicacy) makes its time in
-  the bowl shorter or longer (D138).
+- **R19.4** **The perpetual stew** is the inn's shared pot, never emptied by the player: the guests bring food to it
+  and eat from it, and every ingredient cooks on its own clock (prep, building up, potent, tapering, gone). The player
+  may eat a bowl, as often as they like, once they have put a fish in since the last sunrise. A bowl gives warmth,
+  the effects of the kinds of food potent in the pot, and the stew buffs of the player's potent fish (every fish has
+  one; the strange rift fish have the strangest). It lasts game minutes for each portion of potent protein left, a
+  player's fish's scaled by its **taste** (poor, plain, good, a delicacy, D138), within a floor and a ceiling; a
+  thick, varied pot is **Hearty**, with bonus effects. *(D127, D255)*
 - **R19.5** Buffs can last a length of game time as well as casts or real time (refines R12.2).
 
 ### R20: Fish that swim
@@ -446,111 +446,45 @@ From the owner's brainstorm of 2026-11-14 (`docs/brainstorm-2026-11-14.md`, D123
 
 ## 3. Catalogues
 
-The prototype's full data (fish, 38 junk items, weathers) is ported in Phase 2; the lists below are the design view.
 Once a catalogue's data is in `content/`, its section here points there instead of copying it (D56).
 
 ### §C.1 Classes and levels
 
-| Class (prototype name) | Its own stat | Points in it | Points rolled |
+| Class (full name) | Its own stat | Points in it | Points rolled |
 |---|---|---|---|
 | Warrior (Fish Fighter) | Fishing Skill | 2 | 2 |
 | Mage (Fishing Wizard) | Fish Find | 2 | 2 |
 | Rogue (Rogue Fisherman) | Loot Find | 2 | 2 |
 
 Each rolled point goes to Fishing Skill, Fish Find or Loot Find by a d3, so every character starts with 4 points, at
-least 2 in its own stat (D213, D221). The prototype rolled each stat within a range per class (Fighter Skill 2–7,
-Wizard Fish Find 5–10 on the d100, Rogue Treasure Find 5–10); rerolling until they were high paid off.
+least 2 in its own stat (D213, D221).
 
-XP to reach each level: 0, 10, 25, 50, 100, 250, 500, 1000, 2000, 5000 (level 9). The prototype names are the class
-names, with Rogue Fisherwoman for a female Rogue. *(D19)*
+XP to reach each level: 0, 10, 25, 50, 100, 250, 500, 1000, 2000, 5000 (level 9). The names in brackets are the
+class names, with Rogue Fisherwoman for a female Rogue. *(D19)*
 
-### §C.2 Perks (from the prototype's design notes)
+### §C.2 Perks
 
-Levels 1, 3, 6 and 9 per class; even levels draw from the universal list. Cooldowns count casts. *(As built, D96:
-level 6 moved to 5, level 9 and later wait; cooldowns count attempts at a catch.)*
+The perks as built are in `content/perks/`, one file each, with the class and level that offer them (D96, D214,
+D217, D222); the old design's perks not built yet are ideas (`docs/ideas.md`).
 
-**Warrior**
-- L1 active: jump in and beat up a fish that escaped, to catch it. Cooldown 10.
-- L3 passive: critical success on 18 and up.
-- L3 active: add your level to your fishing skill for the next cast. Cooldown 10 − level.
-- L6 passive: fish with advantage; advantage from different sources stacks (roll one extra die per source, keep the
-  best).
-- L6 active: use Fish Find + Fishing Skill for both rolls on the next cast. Cooldown 10 − level.
-- L9 passive: double your Fishing Skill, including skill from items.
-- L9 active: jump into the water to fight fish: for 5 casts, immediately fight anything found. Chance of underwater
-  events.
+### §C.3 Items
 
-**Mage**
-- L1 active: your next fish-find chance is 100%. Cooldown 10.
-- L3 passive: sometimes find fish from other dimensions.
-- L3 active: make sure your next fish comes from the pool of fish that escaped.
-- L6 passive: your L1 ability becomes passive, with cooldown 1.
-- L6 active: bend reality to make a caught fish bigger and special.
-- L9 passive: fish find 100%; treasure only rarely; choose between two fish when you catch one.
-- L9 active: choose 5 of 10 fish and catch them all immediately.
-- *(As built, D217: level 3 offers Recall or Look Underwater, which shows the pool's fish and gives +1, +2 or +3
-  Fishing Skill against a fish by how well it is known; Rift Fishing is offered on the universal levels, for certain
-  at level 4.)*
+Every item, with its effect and its downside, is in `content/items/` (5.3); `dist/content-overview.html` (from
+`npm run content`) lists them.
 
-**Rogue**
-- L1 active: gut a caught fish to look for junk or treasure. Cooldown 10.
-- L3 passive: sometimes find Greedy fish, which carry junk or treasure.
-- L3 active: make sure your next catch is not a fish. Cooldown 10.
-- L6 passive: choose between two treasures when you find one; L1 cooldown becomes 3.
-- L6 active: the next junk you'd find becomes jewellery or treasure. Cooldown 10.
-- L9 passive: ignore the downsides of treasure.
-- L9 active: bonuses to all rolls for 3 casts, scaling with your wealth. Cooldown 8.
-- *(As built, D214, D222: Fence offers two of a kind, two treasures or two white items; Polish turns the next junk
-  into a white item, never treasure; Gut finds whatever a cast without a fish would. The class gets XP for every
-  white item found, from level 1.)*
+### §C.4 The locations
 
-**Universal (even levels)**
-- A cow accompanies you; you can feed it weeds.
-- Double the chance of events.
-- A chance to find edible fish, which give temporary bonuses.
-- Immediately find a piece of treasure from the current location.
-- Reroll your base stats twice and keep one of the three sets.
-- See the barter value of everything; the elusive vendor fish is twice as likely.
-- Put any fish from your inventory into an aquarium.
-- Fish with two rods at once.
-- +level to your main stat; or +½ level to your main stat and another random stat.
-- Level 10: reset to level 0, empty your inventory, and start levelling a second class, keeping your abilities. Or:
-  level cap raised to 99, with some events only after level 10.
-
-### §C.3 Items (prototype treasure, with their downsides; 5.3)
-
-| Item | Effect in the prototype | Downside |
-|---|---|---|
-| Mega Mass Fish Chum | Fish size band +2 | −5 Treasure Find (Claude's; bigger fish are harder too, PORTING-NOTES §1.3) |
-| Fishing pole laser sight | +2 Fishing Skill | −2 Treasure Find (promised in text, missing in data) |
-| Heavy bait | +5 Fishing Skill | Disadvantage on the fishing roll |
-| Industrial-strength gelatin | Fish roll with disadvantage | −2 Fish Find (−10 on the old d100, D213) |
-| Four-leaf underwater clover | Advantage on the fishing roll | +3 fish difficulty |
-| Fish and where to find them (compendium) | +6 Fish Find (+30 on the old d100, D213), and what each fish needs shows (R5.2) | Fish give 1 less XP |
-| Eight-leaf underwater clover | "Strong" advantage | +5 fish difficulty (and advantage doesn't stack yet: §C.2 Warrior L6) |
-
-### §C.4 The Lake and the River
-
-- **Fish:** 80, from the owner's spawn table (D101), from the Central mudminnow (5–14 cm) to the Wels catfish
-  (80–270 cm), each with what it prefers. The data is in `content/fish/`; `dist/content-overview.html` (from
-  `npm run content`) lists it.
-- **Spots:** The Lake: the reedy shore (where a new game starts), the swamp, still water, the rocky shore, open water,
-  deep water. The River: the upper river, the lower river, the river mouth. Each holds its fish, rarer down the list:
-  `content/locations/`.
-- **Non-fish:** the prototype's junk (Vendor trash, Soggy treasure map, Dwarven stein…), the seven items in §C.3, and
-  since then placeholder gear, rods, baits, map fragments and set pieces: `content/items/`, shared by the locations
-  through `content/tables/`.
-- **Rift fish:** 42 fish from another world, 3 to 6 in each spot's `rift` table, for the wizard's Rift Fishing (D104).
-- **The Mage Tower pools,** a placeholder (8.4, D110): hidden until three map fragments are found, one pool holding six
-  of the fish above until the owner's list.
+Every spot, its painting, fish and events, is in `docs/locations.md`; the data is in `content/locations/` (spots and
+their tables), `content/fish/` (80 fish from the owner's spawn table, D101, and 42 rift fish, D104) and
+`content/items/`, shared by the locations through `content/tables/`.
 
 ### §C.5 Weather
 
 Four seasons × 19 weathers, on a hex map per season: `content/weather/`, with the words for each level in
-`content/rules/weather-scales.json`. The engine is `src/engine/weather.js`; PORTING-NOTES §1.1 has its history.
+`content/rules/weather-scales.json`. The engine is `src/engine/weather.js`.
 
 ### §C.6 Events
 
 In `content/events/`, one file each, in the format of `docs/events.md` (D84). The first is **A froggy encounter**
-(`frog.md`, the prototype's sketch): observe the frog for +2 Luck, ignore it, or, as a Rogue, try to catch it for −1
+(`frog.md`): observe the frog for +2 Luck, ignore it, or, as a Rogue, try to catch it for −1
 Luck. Luck is the hidden fourth stat (R6.7). *(D21)*

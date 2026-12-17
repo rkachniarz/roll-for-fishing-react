@@ -52,6 +52,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 
 **Decisions:**
 
+- D1 Fresh start
 - D4 Seeded randomness, one stream per consumer
 - D5 The dice stay named functions:
 - D7 The engine is pure
@@ -197,6 +198,7 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 
 **Decisions:**
 
+- D1 Fresh start
 - D4 Seeded randomness, one stream per consumer
 - D7 The engine is pure
 - D22 Leaving mid-cast voids the cast
@@ -270,7 +272,7 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 - D222 How 16.5 and 16.7 were built: the Rogue's XP for white items, and Fence and Polish on white items
 - D223 How 16.8, 16.9 and 16.10 were built: perks off the old numbers, lighting after a full bucket, Summon Fish for 3 casts
 - D225 How 16.12 was built: Jump In waits in the save for its click; the dive is Deep Dive's
-- D226 How 16.13 was built: no XP for a fish caught again after being let go
+- D226 How 16.13 was built: no XP for a fish caught again after being let go _(refined by D266)_
 - D228 A demo with fewer spots, and a dwarf at the inn who shows the way to the river mouth _(refined by D229, D231, D247)_
 - D232 Every fish has a speed from the real fish: `speed: { burst, cruise }`, whole steps 0-5
 
@@ -358,7 +360,7 @@ A spot's pool of fish, its turns with the time, spawning, predators, shoals, cla
 - D212 A pool's predator grows a size band for every fish it eats, any night _(refined by D219)_
 - D217 Look Underwater gives Skill against the fish it has shown; it is the Wizard's level-3 active _(refined by D224)_
 - D218 Jump In as first meant; the dive a level-5 upgrade; Overwhelm at level 7 _(refined by D219 and D225)_
-- D224 How 16.11 was built: Look Underwater's Skill on the roll, Recall or Look Underwater at level 3, Rift Fishing for certain at level 4
+- D224 How 16.11 was built: Look Underwater's Skill on the roll, Recall or Look Underwater at level 3, Rift Fishing for certain at level 4 _(refined by D266)_
 - D225 How 16.12 was built: Jump In waits in the save for its click; the dive is Deep Dive's
 - D230 Every fish seen from above and from behind
 - D233 Blackscale has art of his own, and a legendary fish may glow
@@ -496,6 +498,7 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 - `docs/sources.md`: Fish and item icons (D97, D98, D104)
 - `docs/sources.md`: Fish drawn to swim (D131)
 - `docs/sources.md`: The painted spots (D115-D118, D158, D159)
+- `docs/sources.md`: The inn's hearth (D252, CR-21)
 - `docs/sources.md`: The species behind the made-up names (D104, D136)
 - `docs/sources.md`: Sizes, difficulty and rarity (D101, D104)
 - `docs/sources.md`: Spawning (D149)
@@ -617,6 +620,7 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 **Read also:**
 
 - `docs/sources.md`: Fish and item icons (D97, D98, D104)
+- `docs/sources.md`: The inn's hearth (D252, CR-21)
 - `docs/sources.md`: The species behind the made-up names (D104, D136)
 - `docs/sources.md`: Sizes, difficulty and rarity (D101, D104)
 - `docs/sources.md`: Fight styles (D141)
@@ -701,7 +705,7 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 - D217 Look Underwater gives Skill against the fish it has shown; it is the Wizard's level-3 active _(refined by D224)_
 - D221 How 16.3 and 16.4 were built: the fixed total on a d3, fish a point easier with XP one over the difficulty
 - D223 How 16.8, 16.9 and 16.10 were built: perks off the old numbers, lighting after a full bucket, Summon Fish for 3 casts
-- D224 How 16.11 was built: Look Underwater's Skill on the roll, Recall or Look Underwater at level 3, Rift Fishing for certain at level 4
+- D224 How 16.11 was built: Look Underwater's Skill on the roll, Recall or Look Underwater at level 3, Rift Fishing for certain at level 4 _(refined by D266)_
 - D228 A demo with fewer spots, and a dwarf at the inn who shows the way to the river mouth _(refined by D229, D231, D247)_
 - D229 The main questline begins with the innkeeper's watershield, which shows the still water _(refined by D231)_
 - D241 Anything that happens once a day happens at sunrise
@@ -731,6 +735,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 - `docs/sources.md`: The view, the sun and the moon (D166, D167, D169)
 - `docs/sources.md`: Fish and item icons (D97, D98, D104)
 - `docs/sources.md`: The painted spots (D115-D118, D158, D159)
+- `docs/sources.md`: The inn's hearth (D252, CR-21)
 - `docs/sources.md`: The map (D161)
 - `docs/sources.md`: The species behind the made-up names (D104, D136)
 - `docs/sources.md`: Sizes, difficulty and rarity (D101, D104)
@@ -868,6 +873,7 @@ Small games an event switches to (`play:`, 14.1): what each rolls when it starts
 **Read also:**
 
 - `docs/sources.md`: The view, the sun and the moon (D166, D167, D169)
+- `docs/sources.md`: The inn's hearth (D252, CR-21)
 - `docs/sources.md`: How fast each fish swims (D232)
 - `docs/ui.md`: Sizes and the page's scale (D121, D10, D119)
 - `docs/ui.md`: Whole pixels (D10, R7.3)
@@ -1031,6 +1037,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - `docs/sources.md`: The moon and the fish (D168)
 - `docs/sources.md`: Fish and item icons (D97, D98, D104)
 - `docs/sources.md`: The painted spots (D115-D118, D158, D159)
+- `docs/sources.md`: The inn's hearth (D252, CR-21)
 - `docs/sources.md`: The map (D161)
 - `docs/sources.md`: Sizes, difficulty and rarity (D101, D104)
 - `docs/sources.md`: Weight from length (D146)
@@ -1190,7 +1197,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D218 Jump In as first meant; the dive a level-5 upgrade; Overwhelm at level 7 _(refined by D219 and D225)_
 - D219 No XP for a fish caught again after being let go; the sim keeps every catch
 - D225 How 16.12 was built: Jump In waits in the save for its click; the dive is Deep Dive's
-- D226 How 16.13 was built: no XP for a fish caught again after being let go
+- D226 How 16.13 was built: no XP for a fish caught again after being let go _(refined by D266)_
 - D227 Minigames start as prototypes in Claude Desktop, already in the game's shape
 - D228 A demo with fewer spots, and a dwarf at the inn who shows the way to the river mouth _(refined by D229, D231, D247)_
 - D231 Three ways to the swamp, one per game
@@ -1224,7 +1231,7 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 
 **Tests:** `test/content.test.js`, `test/docs.test.js`, `test/events.test.js`, `test/gear.test.js`, `test/sim.test.js`.
 
-**Requirements** (`docs/spec.md`): R8.5, R8.7, R10.2, R16.4, R17, R17.3, R18, R19.1, R20.3, R21.1.
+**Requirements** (`docs/spec.md`): R8.5, R8.7, R10.2, R11.3, R16.4, R17, R17.3, R18, R19.1, R20.3, R21.1.
 
 **Read also:**
 

@@ -4,8 +4,7 @@
 // A location lists what can be found there, each with a weight; the spot the
 // player is at adds its own lists, and shared lists from content/tables/ are
 // expanded in place. The prototype's tables needed a filler entry with
-// `chance: 0` exactly once, or the picker returned undefined (PORTING-NOTES
-// §4); here every entry has an explicit weight, and an empty hook is an entry
+// `chance: 0` exactly once, or the picker returned undefined (D1); here every entry has an explicit weight, and an empty hook is an entry
 // of its own.
 //
 // Trap: The spots hold the fish, not the locations (D101): a location's `fish` list is empty on

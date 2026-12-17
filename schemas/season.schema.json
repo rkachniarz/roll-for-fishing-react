@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "A season's weather map: 19 weathers on a hex map (R11.3, PORTING-NOTES §1.1)",
+  "title": "A season's weather map: 19 weathers on a hex map (R11.3)",
   "definitions": {
     "level": {
       "description": "A fixed level, or a range rolled each time the weather turns to this cell.",

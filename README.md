@@ -6,40 +6,18 @@ World of Warcraft fishing, crossed with tabletop dice. Plays on phones and deskt
 **Not here:** rules for working on the code (`CLAUDE.md`), reasons (`docs/decisions.md`), plans (`DEV_PLAN.md`).
 
 The game is in early development: see [DEV_PLAN.md](DEV_PLAN.md) for where things stand, and
-[docs/spec.md](docs/spec.md) for what it's meant to become. The original React prototype is at the tag
-`legacy-prototype`.
+[docs/spec.md](docs/spec.md) for what it's meant to become.
 
 ## Running it
 
 ```bash
 npm install
 npm run dev      # then open http://localhost:8001 (add ?dev for the dev bench)
-                 # and http://localhost:8001/art.html for the art sheet
-                 # and http://localhost:8001/editor.html for the content editor (Chrome, Edge)
-npm run content  # after editing content/: checks it and regenerates the game's copy
 npm test         # unit tests
-npm run verify   # browser checks (headless Chromium); `npm run verify strike` runs only those
-npm run build    # single-file copy in dist/artifact.html
-npm run check    # all three in turn: test, verify, build (what ends a phase)
-npm run sim      # balance: seeded games per class (casts=500 games=20 class=rogue-fisher …)
-npm run prompts  # how many prompts this project has taken, kept in docs/prompts.json
-npm run planks   # the light theme's tabletop tile into styles.css (`pine` or `oak`, D143)
-npm run obsidian # the dark theme's obsidian tile into styles.css (`banded`: the art trial, D145)
-npm run map      # the map's paper and outline into src/generated/map-paper.js (D161)
-npm run areas    # rebuild docs/areas.md, the index of where to look by area (D184)
-npm run knobs    # rebuild docs/knobs.md, every tunable number with its value and where it lives (D202)
-npm run names    # the owner's name lists (docs/names/, local only) into content/names/, then npm run content
-npm run face-template   # art/face-template.pdf to print and art/face-template-64.png for Pixel Studio, to draw face parts on
-
-npm run sprite list                    # the sprites that can go out to MS Paint
-npm run sprite export bobber           # -> art/bobber.png, to draw on
-npm run sprite import art/bobber.png   # a drawing back into code (PNG or 24-bit BMP)
-npm run photo-icon docs/design/photo-carp.jpg name=icon-fish-carp   # a photo to a first-draft 32×32 icon
-npm run cutout setup                         # once: the Python tools' environment (.venv-cutout/)
-npm run cutout docs/design/refs/Ruffe.jpg    # cut the subject out of a busy photo, onto magenta
-npm run commons search ruffe "Category:Gymnocephalus cernua" shape=wide   # Commons pictures to pick from
-npm run commons fetch ruffe 3 name=Ruffe   # one of them at 1280 px, with its licence
+npm run check    # test, verify (browser checks) and build in turn: what ends a phase
 ```
+
+Every command, with what it takes: the Commands section of [CLAUDE.md](CLAUDE.md).
 
 How the art is made, and drawing for the game in MS Paint: [docs/art.md](docs/art.md).
 
@@ -204,12 +182,11 @@ and the art sheet at `/art.html` there.
 | `tools/commons.py` | Wikimedia Commons pictures: search to a contact sheet, fetch a pick with its licence |
 | `tools/py.mjs` | Runs the Python tools in their own environment, `.venv-cutout/` (`npm run cutout setup`); `tools/python-requirements.txt` lists what it installs |
 | `tools/build-artifact.mjs` | Builds `dist/artifact.html` |
-| `docs/` | Spec, decisions, history, porting notes; `docs/design/` holds sketches and photos, local only (D97); `docs/events.md` is how to write an event, `docs/art.md` how the art is made, `docs/ideas.md` the owner's ideas for events and the story, `docs/locations.md` every spot, in the demo or out of it, and its progress (D228), `docs/placeholders.md` every placeholder (generated, D124), `docs/quests.md` every quest's flags, counters and timers, chain by chain (generated, D238), `docs/REVIEW.md` calls the owner hasn't checked yet (D76), `docs/areas.md` the index of where to look by area (generated, D184), `docs/knobs.md` every tunable number (generated, D202), `docs/sources.md` where the real-world facts and Claude's numbers came from (D182), `docs/prompts.json` the prompt count and `docs/prompts-creative.json` the creative project's own; `docs/town-questions.md`, `docs/brainstorm-2026-11-14.md` and `docs/ideas/items.md` are dated records; `docs/ideas/kashubian-lore.md` is the folklore behind the setting |
+| `docs/` | The docs; [CLAUDE.md](CLAUDE.md) maps them. `docs/design/` holds sketches and photos, local only (D97) |
 | `.claude/skills/photo-to-icon/SKILL.md` | The photo-to-icon skill: a photo to a 32×32 icon (D97, D98) |
 | `.claude/skills/draw-sprite/` | The draw-sprite skill: a sprite or icon drawn as code with no photo, a pixel canvas (`draw.mjs`) and PNG previews (`preview.mjs`) |
 | `.claude/skills/minigame-port/SKILL.md` | The minigame-port skill: a prototype from the Claude Desktop skill into the game (D227) |
 | `.github/workflows/` | `pages.yml` publishes to GitHub Pages (D91); `ci.yml` is disabled on GitHub (D133) |
 | `assets/CREDITS.md` | Where outside pictures the art is drawn from came from, with their licences |
-| `OLD-CONCEPT.md` | The prototype's concept, kept for reference |
 | `jsconfig.json` | Type checking in the editor |
 | `drafts/` | Local drafts, ignored by git |

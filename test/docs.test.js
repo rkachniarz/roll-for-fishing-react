@@ -22,10 +22,7 @@ const FILES = git('ls-files', '-z', '-co', '--exclude-standard')
 const DOCS = FILES.filter((f) => f.endsWith('.md') && !f.startsWith('content/'));
 
 /** The records of the past: they may name files and paths that have since gone. */
-const RECORDS = new Set(['docs/decisions.md', 'docs/history.md', 'docs/PORTING-NOTES.md', 'docs/brainstorm-2026-11-14.md', 'docs/town-questions.md', 'OLD-CONCEPT.md']);
-
-/** The owner's own documents, kept as they wrote them. */
-const OWNERS = new Set(['OLD-CONCEPT.md']);
+const RECORDS = new Set(['docs/decisions.md', 'docs/history.md']);
 
 /** Docs that are instructions for an agent rather than part of the project's documentation: the project skills, and
  * the Claude Desktop skill built from tools/minigame-skill/ (D227). */
@@ -115,7 +112,7 @@ test('every doc says what it is for and what is not here, and CLAUDE.md names it
   const names = (/** @type {string} */ f) => new RegExp(`(?<![\\w./-])${f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w/-]|\\.\\w)`).test(claude);
   const bad = [];
   for (const f of DOCS.filter((f) => !AGENTS(f))) {
-    if (!OWNERS.has(f) && !read(f).split('\n').slice(0, 20).some((l) => l.startsWith('**Not here:**'))) bad.push(`${f}: no **Not here:** line near the top`);
+    if (!read(f).split('\n').slice(0, 20).some((l) => l.startsWith('**Not here:**'))) bad.push(`${f}: no **Not here:** line near the top`);
     if (f !== 'CLAUDE.md' && !names(f)) bad.push(`${f}: not named in CLAUDE.md`);
   }
   assert.deepEqual(bad, [], 'a doc nobody knows of is knowledge nobody finds');

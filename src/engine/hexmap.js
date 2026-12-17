@@ -1,5 +1,5 @@
 // @ts-check
-// The hex map layout of the weather (PORTING-NOTES §1.1) and of the wind's
+// The hex map layout of the weather (R11.3) and of the wind's
 // compass flower (D176), on its own so that
 // tools/content.mjs can check the maps without loading the generated content
 // it is about to write.

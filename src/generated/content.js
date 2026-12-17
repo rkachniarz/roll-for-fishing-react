@@ -30761,7 +30761,7 @@ export const strings = {
     "perk.jump-in.name": "Jump In",
     "perk.jump-in.description": "When a fish gets away, jump in after it and beat it into submission. It goes in your bucket.",
     "perk.look-underwater.name": "Look Underwater",
-    "perk.look-underwater.description": "Look under the water at the fish that are there. The first look at a fish shows its shadow, the second its colours, and from the third you know what it is. The better you know a fish, the better you fight it: +1 Fishing Skill against one you have seen as a shadow, +2 in its colours, +3 once you know what it is.",
+    "perk.look-underwater.description": "Look under the water at the fish that are there. The first look at a fish shows its shadow, the second its colours, and from the third you know what it is. The better you know a fish, the better you fight it.",
     "perk.magpie-eye.name": "Magpie Eye",
     "perk.magpie-eye.description": "+1 Loot Find.",
     "perk.overwhelm.name": "Overwhelm",

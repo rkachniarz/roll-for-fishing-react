@@ -177,12 +177,19 @@ Wikimedia Commons, used for shapes only, never traced or shipped. A contact shee
   in its photo, so it was mirrored and turned 58°, which leaves it thin.
 - **Weakest icons:** the Ferrstad carp's eye is lost in its bright head, the brown bullhead's is faint; the black
   crappie, smallmouth bass and walleye lost most of their pattern; the yellow perch is murky; the carp's scales come
-  out as spots. The local checklist is `docs/design/fish-image-hunt.md`.
+  out as spots. Also weak: the frostfin sturgeon (a pale blob), the lake sturgeon (thin and dark, the eye far
+  back), the sea lamprey (a brown stick, from a museum specimen), the mainland mudminnow (a light patch at the tail),
+  the bluegill (a dark blob without its markings).
+- **What a better picture would be:** the whole fish side on, fins spread, on a plain background (white best), either
+  way round; old atlas plates and drawings work best. Note where it came from and its licence.
 - **No icon of their own:** the mainland eel, golomyanka, Grasslands silverside and Wildlands pejerrey; their
-  swimming colours are Claude's (D131).
+  swimming colours are Claude's (D131). Searched for: Commons had the eel only coiled or among stones, the golomyanka
+  in one blurry underwater photo, the silverside only several in a bucket; nothing on Wikipedia or Commons for the
+  pejerrey.
 - **Odd rift icons:** the coelacanth is green from an aquarium's light; the strange shark comes from a line drawing,
   so it is mostly white; the giant freshwater stingray is seen from above; the goonch is small, its long fins taking
-  the room.
+  the room; the silver arowana and the four-eyed fish are plain grey shapes; for the snailfish, Commons' *Liparis*
+  is mostly the orchid of that name.
 - **The eight plants** are drawn as code from Commons pictures (`docs/design/refs/`, local only), not by the tool,
   whose drafts blurred thin plants into blobs. Each is drawn from what the plant is known by (the waterweed's
   whorls of three, the hornwort's forked needles, the lobelia's nodding lilac flowers…). The waterwheel plant's
@@ -271,6 +278,50 @@ Which photo gave what is in the comments at the head of `src/scene/pond.js`, `re
   water-crowfoot (common in mountain rivers, but in no photo here). The other seasons, the riffle's place and the
   colours are Claude's, by eye. Places worth the owner's own photos, by the fact-finder: the Białka's mouth at
   Jezioro Czorsztyńskie and the Wisełka at Wisła Czarne (it found no Polish aquarium with a mountain-stream tank).
+
+## The inn's hearth (D252, CR-21)
+
+The art direction behind the old cat's petting background (`src/scene/cat-petting-art.js`), researched by Claude on
+2026-12-12 for the owner's prototype, from museum pages and the sources below; the pick for the scene is Claude's.
+
+- **The hearth:** an inn would have a **wide, floor-level wall fireplace under a big smoke hood**, brick or stone,
+  much bigger than the fire in it (an older layout is the open floor hearth mid-hall, the Low German *Flett*, the only
+  cooking place and winter heat). Logs on two **firedogs** over a thick bed of ash; sometimes benches inside the
+  opening (the **inglenook**). Hams and sausages hung to smoke under the hood; the Ammerland farmhouse's hood is
+  soot-blackened oak ending in two carved horse heads (1655), a good folk detail for a fantasy Kashubia.
+- **How the pot hangs**, oldest to newest, all plausible side by side: chain and S-hooks from a crossbeam (Rundāle);
+  the **trammel** (*Kätelhaken*), a notched iron bar raised or lowered a notch at a time, the most readable silhouette
+  in pixel art (in Ammerland deals and weddings were sealed by touching its three tips); the **crane**, an iron arm
+  hinged to the side wall that swings the pot over the fire and out (18th–19th century Europe); pots on three short
+  legs or a trivet standing in raked coals. **The pick:** a cauldron on a trammel from a crane, a small pot on legs in
+  the coals beside it.
+- **Around it:** poker, tongs, ash shovel and bellows by the jamb; worn hearthstones with ash; a high-backed settle;
+  split wood; a mantle beam with jugs, a salt box, herbs or onions.
+- **At night:** a medieval fire was **covered**, not left blazing (the *curfew*, from *couvre-feu*: a domed cover kept
+  the embers till morning). So historians doubt a real perpetual stew could boil all night (Jenni Lares, via
+  Wikipedia); the game keeps its stew anyway. The honest night: low embers, the pot swung half off the fire, steam,
+  not boiling. One warm light, low down; the room nearly black; objects lit from below and the fire's side, the pot a
+  dark silhouette rimmed in orange; coals deep red with orange cores, flame tips bluish-white (the owner's photo).
+- **The cat** takes the warmest spot that isn't too hot: the hearthstones or rug in front of the fire.
+
+Reference objects: trammels at The Henry Ford (https://www.thehenryford.org/collections/explore/artifact/29506,
+https://www.thehenryford.org/collections/explore/artifact/481923) and Colonial Williamsburg
+(https://emuseum.history.org/objects/24317/lug--hole-trammel); a pot crane, Museum Wales
+(https://museum.wales/collections/online/object/29119426-a87a-3dc3-9443-d08bf920ce16); hearth hooks, Rundāle
+(https://rundale.net/en/museum/collection/the-tales-of-things/hearth-hooks/); a cauldron holder, Science Museum
+(https://collection.sciencemuseumgroup.org.uk/objects/co8061430/cauldron-holder-from-a-selection-of-ancient-turnspit-utensils);
+an andiron with pots and tongs (https://smartify.org/artworks/andiron-with-cooking-pots-and-a-pair-of-fire-tongs-2);
+a brass curfew, the Netherlands c. 1685, V&A (https://collections.vam.ac.uk/item/O89972/curfew-unknown); a 1785
+kitchen with crane and spits, NLM
+(https://digitalgallery.nlm.nih.gov/gallery/fireandfreedom/explore/18thcenturykitchens/2); real Kashubian cottages at
+the Wdzydze open-air museum (https://exploregdansk.info/around-gdansk/open-air-museum-in-wdzydze/).
+
+Sources: the Ammerland farmhouse audio guide on the Flett and pot hanger
+(https://www.museum.de/public/de/audioguide/447/104/EN/0) and the smoke frame
+(https://www.museum.de/de/audioguide/447/105/EN/0); the Museum of Warsaw on the kitchen
+(https://muzeumwarszawy.pl/en/for-here-and-to-go-warsaws-cuisine-audioguide/2-the-evolution-of-a-kitchen-2); Fort
+Scott NHS on hearth tools (https://home.nps.gov/fosc/learn/education/cooktools.htm); Wikipedia on the pot crane,
+the perpetual stew and the inglenook; Wikiwand on the curfew bell.
 
 ## The map (D161)
 
@@ -779,7 +830,7 @@ allspice potent at 45, 30 and 45 and gone at 480 (a day or two ×6), dill and ch
 sausage 240, onion and potato as the base's row. **Delivery sizes** (how many bowls one guest's item makes) are
 Claude's guesses from a typical household amount over the portion here: a cabbage 25, a sack of potatoes 30, a bird
 10 (a goose 20), a joint of lamb or goat 12, a dozen eggs 10, a bunch of herbs 10, a bag of groats or dried pulses
-15, a twist of spice 10 (salt 30), a fish by its weight. Not checked by the owner (REVIEW.md).
+15, a twist of spice 10 (salt 30), a fish by its weight. Claude's guess, unchecked.
 
 ### Columns
 

@@ -720,7 +720,7 @@ function checkPerks(all, errors, warnings) {
 }
 
 /**
- * The weather maps (D26, PORTING-NOTES §1.1). Every season has the same 19
+ * The weather maps (D26, R11.3). Every season has the same 19
  * cells; each move either goes to the hex map's neighbour (wrapping round the
  * edge) or, across an edge line, stays put; and every move can be made back.
  * @param {Record<string, any>} seasons

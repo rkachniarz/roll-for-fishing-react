@@ -1,5 +1,5 @@
 // @ts-check
-// The weather engine (R11.3, PORTING-NOTES §1.1).
+// The weather engine (R11.3).
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

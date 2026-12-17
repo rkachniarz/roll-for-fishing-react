@@ -10,7 +10,7 @@ taken for.
 
 **Before the fresh start:** a React + Vite prototype (2023–2026), tag `legacy-prototype`: one-button casts with the d20
 roll, fish with sizes and weather preferences, junk and treasure, a weather engine with four seasons, a record book,
-localStorage saves. Its review, and what carries over, are in [PORTING-NOTES.md](PORTING-NOTES.md).
+localStorage saves.
 
 **Since Phase 0 (2026-10-28):** a new codebase without a framework or build step, seeded dice, the docs below, CI (switched off
 since D133: `npm run check` runs locally before a push, and Pages runs `npm test`). Later phases are below, one
@@ -29,8 +29,8 @@ section each.
 - **0.5** `tools/verify.mjs`: Playwright checks that start their own server; `tools/build-artifact.mjs`: the single-file
   copy (about 26 kB, PixiJS from the CDN); `.github/workflows/ci.yml`: tests, checks and build on every push.
 - **0.6** Docs: [spec.md](spec.md) from OLD-CONCEPT.md, the prototype's design notes and the decisions so far;
-  [decisions.md](decisions.md) D1–D18; DEV_PLAN.md; CLAUDE.md; README.md. The first review of the prototype became
-  PORTING-NOTES.md.
+  [decisions.md](decisions.md) D1–D18; DEV_PLAN.md; CLAUDE.md; README.md. The first review of the prototype was
+  written up (since deleted; at tag `legacy-prototype`).
 
 ## Phase 1: Feel trial (2026-10-28 to 2026-11-02)
 
@@ -74,7 +74,7 @@ section each.
 - **2.2** Weighted tables (`src/engine/tables.js`) built from a location's lists plus its spot's, with shared tables
   expanded, retired content and found unique items skipped, the weather bonuses added to fish, and the empty hook as an
   entry of its own.
-- **2.3** Fish generation (`src/engine/fish.js`), the prototype's algorithm with the PORTING-NOTES §1.3 fixes: the
+- **2.3** Fish generation (`src/engine/fish.js`), the prototype's algorithm with three fixes: the
   difficulty follows the shifted band, Medium has a name, plain weights. Sizes are whole centimetres in non-overlapping
   slices. Writing the rarity test showed that D63's band shifts didn't match the owner's examples (a Humongous roach came
   out Rare); D73 corrects them.
@@ -583,6 +583,24 @@ How it works is D96.
   `bottle-done`, the four `background-…`), now marked `kept:`. Nothing was read and never set. The Guild, the
   escaped prisoner and the inn come out as one chain, since the innkeeper's chatter reads the Guild's trust.
 
+- **8.16** Dialogue apart from events (2026-11-30), a finding, not code: [docs/dialogue.md](dialogue.md) weighs
+  whether the event format (D84) can carry everyday talk by mood, needs and personality, recommends a home of its own
+  for talk and for trades, and ends with the owner's questions.
+- **8.24** Will the tech stack keep up? (2026-11-30, refreshed 2026-12-10 after the fish race), a finding, measured:
+  [docs/tech-stack.md](tech-stack.md), with the owner's questions at its end; the answers so far are D235.
+- **8.26** The demo (2026-12-09, D228): fewer spots for now, switched off in `content/rules/demo.json`, greyed on the
+  map and tracked in `docs/locations.md`; what only those spots hold is out of play. The dwarf gourmet at the inn's
+  corner table wants one of each of the shores' 34 fish, handed in with a tally each, and done shows the way to the
+  river mouth; nightfall no longer opens the river.
+- **8.29** The main questline's first step (2026-12-09, D229): from day 4 (`needs: days`, kept as `startedAt`) the
+  innkeeper asks for three watershield for the stew and shows the still water, which is no longer noticed by casting
+  (`toldOnly`). The hand-in gives 50 XP and sets `main-herb-done`, which the next steps need; the owner writes them.
+- **8.27** The dwarves' path to the upper river (2026-12-13, D247): the dwarf gourmet's supper, four river-mouth fish
+  (lake sturgeon, sterlet, sea lamprey, mainland eel), then he meets the player at the river mouth and walks them up
+  to the upper river, fishing beside them a few casts (`dwarf-gourmet`, `gourmet-walk`, `gourmet-riverside`,
+  `gourmet-heads-home`). The upper river is `toldOnly`, and stays off in the demo (the owner), so the walk can't start
+  until `content/rules/demo.json` switches it on. Never played in a browser.
+
 - **Known gaps, a sweep** (2026-12-10, the owner's picks). The old schools' code is gone (D203): a feature brings one
   fish now, a big fish's (`bringFeature`), `rules/pool.json`'s `school` and the scene's milling shadows went, and
   the feature tests use `big-pike` instead of `roach-school` (whose id, as every school's, stays retired, D44); the
@@ -640,7 +658,7 @@ finding checked before it was fixed.
 
 ## Phase 10: The night, the town and the stew (built 2026-11-14, overnight)
 
-The owner's brainstorm (`docs/brainstorm-2026-11-14.md`, D123), built with placeholders while the owner slept.
+The owner's brainstorm (D123; the file since deleted), built with placeholders while the owner slept.
 
 - **10.1** Placeholders marked where they live (D124): `"placeholder"` in content, `placeholder: true` in events,
   `PLACEHOLDER_UI` for the game's own text; `npm run content` writes `docs/placeholders.md` and the bundle carries
@@ -1484,12 +1502,10 @@ and D219 (the last with all of the phase stood in on the engine before it); what
   master, his child (the same two faces every time, placeholder roles) and 2–5 (spring) or 4–9 (autumn) dwarves lodge
   two nights, and eight days later one night on the way back; no dwarf travels alone while it is about. Lodgers are
   back in before the evening (a d6 of morning to sunset) and in through supper and the night. **Measured** (eight seeds,
-  three years each, a throwaway script; checks in `test/inn.test.js`): 8.8 guests from outside a day over the year,
-  11.1 with the regulars; by season spring 9.5, summer 8.0, autumn 11.4, winter 6.3 (single days 1 to 28); 16.3 on
-  the days the caravan lodges (six days a year, 28 at most); 6.6 in at once at mid-evening, 7.0 at the evening's
-  busiest moment on average (23 at most, with the autumn caravan); 74% of a later caravan's dwarves met before;
-  about 127 new faces a year. A game three years on keeps 12.6 kB for the inn (4.1 kB the people, 7.7 kB the
-  memories of 112 people), against 3.4 kB at the start.
+  three years each, a throwaway script): 8.8 guests from outside a day and 6.6 in at once at mid-evening, too many
+  for the owner, so the next entry's numbers replace these; 74% of a later caravan's dwarves met before. A game three
+  years on keeps 12.6 kB for the inn (4.1 kB the people, 7.7 kB the memories of 112 people), against 3.4 kB at the
+  start.
 
 - **The owner's answers on 8.36 and the stew** (2026-12-16; D254, D255 updated). Fewer travellers: a d6 of 0, 0, 1,
   1, 1, 2 a sunrise (0, 0, 0, 1, 1, 1 in winter), the tax rounds and the caravan on top, the caravan's nights kept.
@@ -1528,11 +1544,9 @@ and D219 (the last with all of the phase stood in on the engine before it); what
   minutes, Hearty on 2%. **With the player's fish** put in at 15:00: a 1.2 kg bream (4 portions) 4.0 kinds potent, a
   bowl of 223 minutes, Hearty on 26%; a 0.7 kg bream (2 portions) a bowl of 135 minutes, Hearty on 24%; a 25 cm perch
   (1 portion) 112 minutes, Hearty on 22%, and it reached the pot every time (99% counted, the last day's fish still
-  cooking when the run ended). The pot never held more than 27 items. **First measured** (before the rework): 11.5
-  things a day, 4% protein; 2.9 kinds potent of an evening; bowls of 37 minutes without the player's fish and 73 with
-  the big bream; Hearty on 1% and 34%; at most 23 items. Before that first tuning (a kind counting for half its
-  stretch from full to gone, Hearty over 175 g, 10 minutes a portion): 2.3 kinds potent of an evening, Hearty on 11%
-  with the player's fish and never without; so `potent` went to 75, Hearty's solids to 150 g.
+  cooking when the run ended). The pot never held more than 27 items. Two earlier rounds, before the rework, took
+  `potent` to 75 and Hearty's solids to 150 g (from 175 g, when Hearty never came without the player's fish), and
+  had bowls of only 37 minutes without the player's fish.
   **After the people pool's rework (8.36) and the inn's crowd (8.34)** fewer guests came and lodgers brought only on
   their first day: about 7 things a day, Hearty with the 1.2 kg bream on 1 evening in 9 (12% once D256 made the Drunk
   eat every supper). The owner chose more per guest: **each arriving guest brings one or two items** (`items`). With
@@ -1557,16 +1571,14 @@ and D219 (the last with all of the phase stood in on the engine before it); what
   figure of their own is a placeholder figure tinted by group, placed as they walk in and kept till they go
   (`seatDay`), mostly at the big table, about six figures at most with the named ones; a tap shows their name and
   `<job>` over a line from their group's chatter for their mood (`content/chatter/guest-*.json`, a line key
-  `moods`), and guests speak only then. **Measured** (five seeds, twenty days each from a new game, in
-  `test/crowd.test.js`): of 734 visits by the crowd, 501 got a place (68%), 403 of those at the big table (80%), 12
-  on to another kind of place than the one they wanted, 233 in the list only; at most 8 figures in the main room at
-  once. With the Drunk in at every supper the stew's Hearty with a 1.2 kg bream went from 18% of evenings to 12%
+  `moods`), and guests speak only then. A first count of the seating was
+  replaced after the review below. With the Drunk in at every supper the stew's Hearty with a 1.2 kg bream went from 18% of evenings to 12%
   (`test/stew.test.js`, two seasons). No save change.
   **After an independent review:** the cap had counted the named figures at each arrival by today's flags and timers,
   so giving the scholar his page or the gourmet leaving for his walk re-seated the whole day (177 guests moved, 34
   vanished, 2,420 appeared over five seeds and thirty days); the seating now reads the day's visits only, the
   regulars counted by the list and the gourmet and the scholar never, and a test toggles those flags and timers and
-  the bog's mid-evening and finds nobody moved. Measured again (same five seeds and twenty days, the game stepped
+  the bog's mid-evening and finds nobody moved. **Measured** (five seeds, twenty days each from a new game, `test/crowd.test.js`, the game stepped
   sunrise to sunrise): 574 of 734 got a place (78%), 464 of those at the big table (81%), 160 in the list only; at
   most 9 figures at once. Also: the Onion Grandma's madman tale waited for nothing and could come with her figure
   gone (now `needs: in-inn onion-grandma`, and `npm run content` refuses `in-inn` for anyone never on the list by

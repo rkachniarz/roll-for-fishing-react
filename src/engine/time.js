@@ -1,7 +1,7 @@
 // @ts-check
 // Game time: its own clock, moved on only by resolved casts (docs/spec.md,
-// R11.4). It never depends on the weather, as the prototype's did
-// (PORTING-NOTES §1.1). Real time while the game is open is a separate thing,
+// R11.4). It never depends on the weather, as the prototype's did (its day
+// moved on only when the weather changed). Real time while the game is open is a separate thing,
 // used only by timed buffs (D32).
 //
 // Time is kept as whole game minutes since the first midnight of the first

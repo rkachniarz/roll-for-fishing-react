@@ -22,8 +22,10 @@ people a mood to talk about.
   belong to nobody in particular.
 - **Chatter** (D199, `content/chatter/`): a list of short lines per speaker, each with optional `needs:`. One line
   floats over the speaker once a minute. No window, no choices, no effects.
-- **People** (D187, `src/engine/people.js`): a face and a name. Nothing else about a person is in the game:
-  no mood, no needs, no personality, no memory of the player.
+- **People** (D187, D240, `src/engine/people.js`): a face and a name, a group and role, two or three traits, a mood
+  and goals (D240); a memory of their visits, last mood and standing with the player (D243); and the player's
+  standing with each group, on the journal's Reputation tab (D261). Chatter already picks lines by group, mood and
+  who else is in (D256, D258, D261). Still no needs, and nothing yet picks what a person *says to* the player.
 - **Vendors** (`content/vendors/`): offers that give something and cost something, each with `needs:` in the
   event words. Every trade counts up a counter events can read.
 
@@ -54,7 +56,8 @@ Grandma's greeting alone:
 That is four lines for one person, one number and one flag. Thirty villagers means thirty such files, and a
 generated villager, who has no file at all, can't be written this way.
 
-**2. Needs only mean "all of these".** There is no "or". "A good mood, or a generous person in an ordinary mood"
+**2. Needs only mean "all of these".** There is no "or" (half covered since by `tally`, D197: a choice with tallies
+shows only while one would take something). "A good mood, or a generous person in an ordinary mood"
 must be written as two copies of the same choice. The bird already has this in a small way: three "Take the bag"
 choices, one per order, the same but for the table. The dwarves' haggling would look like:
 
@@ -159,7 +162,7 @@ wool, come winter").
 
 ## Questions for the owner
 
-Each has Claude's recommendation first. Answer under each, as in `docs/town-questions.md`.
+Each has Claude's recommendation first. Answer under each question, written as a quote (`> `).
 
 1. **Where does everyday talk live?**
    - a) Talk lines by topic, apart from events (B), with trades as offers (C). *Recommended.*
@@ -178,7 +181,8 @@ Each has Claude's recommendation first. Answer under each, as in `docs/town-ques
    - c) Only the named people, and the rest stay silent.
 5. **How does the player learn someone's mood?**
    - a) Only from what they say and how they greet. *Recommended.*
-   - b) From words, and a standing line in the book as well ("Farmers: liked").
+   - b) From words, and a standing line in the book as well ("Farmers: liked"). *The standing line is built since:
+     the journal's Reputation tab, D261.*
    - c) A visible number or bar.
 6. **Do personality traits change the words, or only the mood?**
    - a) Both: a line can need a trait, and a plain line is the fallback. *Recommended.*

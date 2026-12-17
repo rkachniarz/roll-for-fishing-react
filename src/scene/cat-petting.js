@@ -1,6 +1,6 @@
 // @ts-check
 // cat-petting's drawing (8.9, D252): the old cat asleep on the rug before the inn's fire, a close-up of its own, as
-// the owner's prototype drew it (`prototypes/cat-petting/`): the hearth lit for day or night, its flames, steam and
+// the owner's prototype drew it (D252; in git history): the hearth lit for day or night, its flames, steam and
 // glow; the cat in its pose, breathing, pleased when petted well; sparkles where a stroke was good; the pixel hand
 // following the finger. All of it a first draft drawn as code (CR-21), the art's data in
 // src/scene/cat-petting-art.js. Drawn whole each frame on a 256 × 256 canvas in the play area, as the prototype

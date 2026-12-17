@@ -101,26 +101,8 @@ what each touches and what it leaves alone.
 
 ### 1. `src/main.js` keeps growing
 
-2,643 lines and about 200 more every five days. It holds the wiring, but also the log's words for every kind of event
-(`describeEvent`, about 190 lines), the panes, the bag, the flyout, drag and drop, the town and the dive, character
-creation and the hook cursor. Every new feature adds a piece. Dialogue, the villagers, the standing book, raid orders
-and the bounty board would each add another. A file this long is slow to read for Claude too: each change needs more of
-it loaded to be safe.
-
-1. **Split it along its own section headers** into modules in `src/ui/` (or a new folder beside it): the log's words, the
-   town and the dive, character creation, the panes and the bag. Touches `main.js` and the new files' imports;
-   leaves the engine, the scene, the tests and the save alone. Best done as the first step of the next task that adds a
-   window (dialogue), so the new window gets its own file from the start.
-2. **Split it now, as a task of its own.** The same work, before it is needed.
-3. **Leave it.** Works, but every feature makes the next one slower to place.
-
-**2026-12-10:** 544 lines in ten days, faster than before. About 400 of them are the minigames' section, where
-every function branches on the game (`if (game.game === 'fish-bombs') … 'fish-race'`); `src/scene/minigames.js` names
-the games 19 times. Each new minigame adds a branch in each place. **Answered (D235):** before the next minigame
-(the first step of 14.5), a minigame interface (each game one rules file and one drawing file with the same parts,
-dispatched without a branch per game) and the split above. **Done (14.5, D236):** `src/main.js` is 376 lines, the
-rest in 13 files in `src/ui/`, the largest `panes.js` at 471; each minigame is a rules file and a drawing file, and
-the page and the scene name the games only in one list each (`RULES`, `DRAWINGS`).
+**Answered and done (D235, D236):** before the next minigame, `src/main.js` was split into 13 files in `src/ui/`,
+and each minigame became one rules file and one drawing file, named in one list each (`RULES`, `DRAWINGS`).
 
 ### 2. The world sim's save
 
@@ -201,22 +183,13 @@ slowest part of ending a task, and the one to watch.
 
 ### 7. Quest chains that nothing checks
 
-Quests are flags, counters and timers in events' words (`docs/events.md`), and the one-of-several-ways pattern
-(D231) is plain content too. That keeps them simple to write, but `npm run content` checks schemas, not whether a
-flag one event reads is set by any other. A grep on 2026-12-10 (`set:`/`clear:` against `flag`/`no-flag` in
-`content/`) found about 18 names set and seemingly never read; most are likely read as timers, in `[flag …]` text or
-in code, which the grep misses, so it shows the need for a check, not 18 bugs. With the racing league and the main
-questline coming, a dangling flag is a quest that silently never starts. **Answered (D235, 8.31):** a check in
-`npm run content`, with a way to mark a name kept on purpose, and a generated `quests.md` beside the other docs (not yet written), mapping each chain.
-Touches `tools/content.mjs` and a test; leaves the event format alone.
+**Answered and done (D235, D238, 8.31):** `npm run content` checks every flag, counter and timer, and writes the map
+of chains to `docs/quests.md`.
 
 ### 8. A minigame's own view on a phone
 
-The fish race draws as the owner's prototype did: every pixel of the visible scene with `fillRect` into a canvas,
-each frame, uploaded to Pixi as one texture (D234). Cheap on the desktop; on a phone, not measured, and the file is
-`@ts-nocheck` (kept line for line with the prototype). **Answered (D235):** the owner plays it on their phone; made
-faster (an `ImageData` buffer written directly, or the still lakebed drawn once) only if it stutters. Known gaps in
-DEV_PLAN.md holds it until then.
+**Answered (D235):** the owner plays the fish race on their phone, and it is made faster only if it stutters; Known
+gaps in DEV_PLAN.md holds it until then.
 
 ### Things that don't strain
 
@@ -232,7 +205,7 @@ DEV_PLAN.md holds it until then.
 
 ## Questions for the owner
 
-Each with Claude's recommendation first. Question 1 and the new points 7 and 8 are answered (D235); 2 to 6 are open.
+Each with Claude's recommendation first. Points 1, 7 and 8 are answered (D235, D236, D238); 2 to 6 are open.
 
 2. **Windows:** (a) stay plain DOM, one module per window, with D179's rule to revisit; (b) move `src/ui/` to Preact
    before dialogue is built.

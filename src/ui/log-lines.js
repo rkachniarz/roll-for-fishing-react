@@ -32,13 +32,6 @@ const itemLink = (id) => link({ kind: 'item', id });
 const withXp = (parts, xp) => (xp ? [...parts, ' ' + t('log.item-xp', { xp })] : parts);
 
 /**
- * A catch's log line, with why it gave no XP if the fish was let go before (D219, D226).
- * @param {(string | Node)[]} parts
- * @param {{ released?: boolean }} fish
- */
-const noXpAgain = (parts, fish) => (fish.released ? [...parts, ' ' + t('log.no-xp-released')] : parts);
-
-/**
  * The log line for an event, or null for none.
  * @param {GameEvent} e
  * @returns {(string | Node)[] | null}
@@ -48,14 +41,13 @@ function describeEvent(e) {
     case 'caught': {
       // With its weight, if its species has a formula (D146).
       const weight = fishWeight(e.fish);
-      // A fish let go before gives no XP caught again (D219, D226): the line says why in place of the XP.
+      // A fish let go before gives no XP caught again (D219, D226): its line leaves the XP out, and says nothing of why.
       const again = e.fish.released ? '-again' : '';
       const caught =
         weight === null
           ? tParts(`log.caught${again}`, { fish: fishLink(e.fish), size: e.fish.size, xp: e.fish.xp })
           : tParts(`log.caughtWeight${again}`, { fish: fishLink(e.fish), size: e.fish.size, weight: weightText(weight), xp: e.fish.xp });
-      const parts = noXpAgain(caught, e.fish);
-      return e.seenBefore ? [...parts, ' ' + t('log.seenBefore')] : parts;
+      return e.seenBefore ? [...caught, ' ' + t('log.seenBefore')] : caught;
     }
     case 'escaped':
       return tParts(e.snapped ? 'log.snapped' : e.thrown ? 'log.thrown' : 'log.escaped', { fish: fishLink(e.fish) });
@@ -90,7 +82,7 @@ function describeEvent(e) {
       return withXp(tParts('log.kept', { item: itemLink(e.item) }), e.xp);
     case 'bent':
       // The fish as it is now, its new band in its name (D208).
-      if (e.again) return [...tParts('log.bent-again', { fish: fishLink(e.fish), size: e.fish.size }), ' ' + t('log.no-xp-released')];
+      if (e.again) return tParts('log.bent-again', { fish: fishLink(e.fish), size: e.fish.size });
       return tParts('log.bent', { fish: fishLink(e.fish), size: e.fish.size, xp: e.xp });
     case 'bait-saved':
       return tParts('log.bait-saved', { bait: itemLink(e.bait) });
@@ -170,7 +162,7 @@ function describeEvent(e) {
     case 'dive-started':
       return [t('log.dive-started', { seconds: e.seconds })];
     case 'jump-caught':
-      return noXpAgain(tParts('log.jump-caught', { fish: fishLink(e.fish) }), e.fish);
+      return tParts('log.jump-caught', { fish: fishLink(e.fish) });
     case 'event-released':
       return tParts('log.event-released', { fish: fishLink(e.fish) });
     case 'event-catch':
@@ -179,10 +171,8 @@ function describeEvent(e) {
       // Into the bucket with no catch roll (8.30, D231, `gain: fish`).
       return tParts('log.event-landed', { fish: fishLink(e.fish) });
     case 'dive-caught':
-    case 'dive-escaped': {
-      const parts = tParts(`log.${e.type}`, { fish: fishLink(e.fish), player: e.player, total: e.total, required: e.required });
-      return e.type === 'dive-caught' ? noXpAgain(parts, e.fish) : parts;
-    }
+    case 'dive-escaped':
+      return tParts(`log.${e.type}`, { fish: fishLink(e.fish), player: e.player, total: e.total, required: e.required });
     case 'slept':
     case 'time-slip':
     case 'dive-ended':

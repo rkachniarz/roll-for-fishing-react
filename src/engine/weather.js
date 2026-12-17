@@ -1,7 +1,7 @@
 // @ts-check
-// Weather: the prototype's engine, ported faithfully (docs/spec.md, R11.3;
-// PORTING-NOTES §1.1). Each season is a map of 19 weathers on a hex grid, and
-// the weather drifts one cell at a time:
+// Weather: the old prototype's engine, ported faithfully (docs/spec.md, R11.3).
+// Each season is a map of 19 weathers on a hex grid, and the weather drifts
+// one cell at a time:
 //
 //   roll12: 4-12, nothing changes (the prototype's d6 at 4-6 changed the
 //   weather twice as often; D92).
@@ -10,7 +10,8 @@
 //
 // The maps live in content/weather/. A cell's `changeSet` lists its neighbour
 // in each direction (layout: src/engine/hexmap.js), or the cell itself where an
-// edge line holds the weather.
+// edge line holds the weather. At a season change the weather keeps its cell
+// index on the new season's map, which is why every map has the same layout.
 
 import { content } from '../generated/content.js';
 
@@ -37,7 +38,8 @@ export function seasons() {
 
 /**
  * The weather as it turns to a cell: ranged levels and the description are
- * rolled now, so they hold while the weather stays (PORTING-NOTES §1.1).
+ * rolled now, so they hold while the weather stays (the prototype rolled
+ * them once per page load instead).
  * @param {string} season
  * @param {number} cell
  * @param {Dice} dice  The `weather` stream.

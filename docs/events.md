@@ -570,11 +570,6 @@ The `?dev` bench has an Events section: start any event straight away (its needs
 the next cast fires it, forget which events have been seen, and clear flags and timers (the line under it lists the timers running). The Character section can change the
 class, for choices like the rogue's.
 
-## Not there yet
-
-These are code work first (D42): starting another event as an effect. (A background never changes the character's
-stats, D130.)
-
 ## Vendors and their windows
 
 A vendor is a file in `content/vendors/`: a name, the place in town where they are, their hours (`schedule`: the days,
@@ -582,3 +577,8 @@ the hours asleep, the chance of being away), and their `offers`. An offer `gives
 `costs` items and fish: `{ "item": "shiny-pebble", "count": 1 }`, `{ "fish": "any", "rarity": "rare", "count": 1 }`.
 An offer's `needs` are the words above: `"count trades-alchemist 5+"`. Every trade counts up `trades-<vendor>` and
 `trades-<vendor>-<offer>`, counters any event can read. The place's event opens the window with `shop:`.
+
+## Not there yet
+
+These are code work first (D42): starting another event as an effect. (A background never changes the character's
+stats, D130.)
