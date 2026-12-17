@@ -60,7 +60,7 @@ and the art sheet at `/art.html` there.
 | `src/generated/content.js` | Built from `content/` by `npm run content`; don't edit |
 | `src/generated/map-paper.js` | The map's picture as a data URL, baked by `npm run map`; don't edit |
 | `src/strings.js` | `t()`: all player-facing text goes through it |
-| `src/save.js` | The three save slots in the browser's storage |
+| `src/save.js` | The three save slots in the browser's storage, and the player record beside them (D262): opening a game joins it, saving writes back what changed, a character written over or deleted goes into the guest book |
 | `src/settings.js` | Settings, kept per device: the theme, the background (D144), the font (D132), Show dice, the volume |
 | `src/ui/buffbar.js` | The buff and debuff bar over the scene's top right |
 | `src/ui/actionbar.js` | The action bar on the scene's bottom left (D120): abilities, cooldowns, glows; statuses such as the line's depth (D148) |
@@ -91,6 +91,7 @@ and the art sheet at `/art.html` there.
 | `src/engine/stew.js` | The stew's shared pot (D255): each ingredient's life (prep, building up, potent, tapering, gone) and portions, the guests who eat and bring by home, season and traits, the innkeeper's wife, the bowl, Hearty, the half-hour step; a good pot's mood and standing, the pot's picture (D258) |
 | `src/engine/harvest.js` | The farms' harvest (8.35, D259): the year's spring and summer weather tallied in the save, each ring graded bad, good or exceptional late in summer from its rule and a die, what a grade does to what the ring's guests bring, the innkeeper's words over the stew |
 | `src/engine/city.js` | The City's mood (8.38, D260): Calm, Tense, Celebrating or Grieving with a reason, rolled once a game week and pushed by the omens and the harvest; the news a traveller carries, what the inn has heard, and who travels by it |
+| `src/engine/player.js` | The player record (8.40, D262): which flags and names are the player's, not the character's (`content/rules/player.json`, the old cat's arc), laid over a game and kept out of its slot; the guest book's lines |
 | `src/engine/standings.js` | Standings in play (8.39, D261): the player's standing with each group as points on the ladder, the green acts and the see-saw that spreads them, the dials between groups that the City's mood and the omens move, and the groups met at the inn |
 | `src/engine/inn-jobs.js` | The inn jobs (8.37, D258): filleting and the dishes for everyone, a job for each people on some days (wood, foraging, the larder), each job's effect on the pot apart from how it is played |
 | `src/engine/buffs.js` | Buffs from `content/buffs/`: potions, a night's rest; using a potion from the bags |

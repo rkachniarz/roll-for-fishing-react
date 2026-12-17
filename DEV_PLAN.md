@@ -20,9 +20,11 @@ per task, the main session rerunning `npm run check` and committing each. Done a
 and 8.38 (D260, f1eda98); nothing is half-done or uncommitted. Next: 8.39, then 8.40, then push once at the end
 (night work). On restart: `git status`, `npm run check`, build 8.39, and delete this note once acted on.
 
-**Next (2026-12-17):** 8.39 is in (D261). The next task: 8.40, refined with the owner. Still to refine: Tier 1's caravan as a sim of its own, and Tier 2/3 (the event words for the threads,
+**Next (2026-12-17):** 8.39 (D261) and 8.40 (D262) are in. The next task: 8.42, Ferrstad's mood, refined with the owner
+2026-12-17. Still to refine: Tier 1's caravan as a sim of its own, and Tier 2/3 (the event words for the threads,
 Q-40, 8.15, 8.3, the Mage Tower, the fish lover, the lost fishers). The owner hasn't looked at the new inn and stew
-(8.32 to 8.37), the harvest (8.35), the City's mood (8.38) or the standings (8.39) in a browser yet.
+(8.32 to 8.37), the harvest (8.35), the City's mood (8.38), the standings (8.39) or the player record (8.40) in a
+browser yet.
 
 **Where things stand:** Phases 1 to 7, 10, 12 and 13 are done, with the testers' fixes (T.1–T.4). Phase 14, minigames
 from events, is done: fish-swim, the helped fish coming back, the water devil with fish-bombs, the fish race, and
@@ -40,7 +42,9 @@ shared pot, where the player gives a fish to take a bowl (8.32, D255); the farms
 year's weather, changes what their guests bring until the next (8.35, D259); the City's mood, rolled weekly and pushed by
 the omens and the harvest, reaches the inn late with travellers and changes who comes and what they say (8.38, D260); the player's standing with each group shows on the journal's
 Reputation tab, moved by green acts and spread by a see-saw, and dials between groups, moved by the City and the
-omens, decide who sits with whom and what they say of each other (8.39, D261). The room follows the list: the regulars stand
+omens, decide who sits with whom and what they say of each other (8.39, D261); the old cat is the player's, not the
+character's, kept in a player record beside the slots, so a new character finds it where it was, and a character
+written over leaves a line in the guest book (8.40, D262). The room follows the list: the regulars stand
 only while it has them in, and the guests, each with a job, sit as placeholder figures, mostly at the big table, a
 tap for their name, job and a line (8.34, D256). The old cat's whole trust arc is in town, from the first meeting to its
 naming and its place by the inn's fire, with the petting minigame ported (8.9, D249–D252). The rest of the stew as the world sim's end result (the inn jobs, the pot's picture, the guests' mood) is
@@ -391,7 +395,7 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
     player record; read them through `standingsOf`, `standingWith`, `pointsWith` and `dial`, never
     `state.standings` straight. All words placeholders.
 
-- [ ] **8.40** The player record: progress kept across characters (`docs/ideas.md`, "The player, not the
+- [x] **8.40** The player record: progress kept across characters (`docs/ideas.md`, "The player, not the
   character", its calls approved 2026-12-15; the owner's answers of 2026-12-16).
   - **A player record in storage beside the three slots** (`src/save.js`): the old cat's trust, whether it is at the
     inn, its name and its grudge; the achievements' storage (empty: the achievements themselves are a task of their
@@ -406,6 +410,16 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
     character is at least level 1, the book gets a line for them with "Never heard from again."
   - **An exported save carries only its character,** not the player record (exporting the record is later).
   - The book's page to read comes with the lost fishers.
+  - **Built** (D262; in history.md): the record in storage as `roll-for-fishing:player` (`src/save.js`; its shape and
+    the list in `src/engine/player.js`), the list in `content/rules/player.json` (the cat's four names and `{cat}`).
+    The page lays it over a game opened or made (`joinPlayer` in `src/ui/page.js`), saves it apart from the slot
+    (`savePlaying`, writing back only what the game changed) and takes another tab's change in at once.
+    `old-cat-meets` needs `no-flag cat-met`. The guest book on a new or imported game over a level-1 character
+    (`retireGame`), `deleteGame` ready for a button there isn't yet. **For later tasks:** a flag that should outlive
+    the character goes in `content/rules/player.json`, never a timer; the achievements go in the record's
+    `achievements` (empty now), an ending's line through `bookLine(state, ending)` with a `book.ending.<id>` string;
+    the cat's grudge joins the list with its enemy branch; the record has a version (`RECORD_VERSION`) for when its
+    shape changes.
 
 - [ ] **8.42** Ferrstad's mood, a sister to the City's (8.38, D260; the owner's answers of 2026-12-17). The dwarven
   city state (`docs/ideas.md`, "Ferrstad" and "The last war with Ferrstad") has no mood of its own: today it only
@@ -533,7 +547,8 @@ from the project's threads.
 **Progress kept across characters** (the owner, 2026-12-15; `docs/ideas.md`, "The player, not the character"): the
 old cat's trust, achievements and the guest book's ended characters belong to the player, in a record shared by all
 three slots; every other standing stays per character. An ending frees its slot. Needs a player record beside the
-slots and a way for events to read and write it. Now task 8.40.
+slots and a way for events to read and write it. Built as task 8.40 (D262); the achievements, the endings, the
+book's page and exporting the record are still to come.
 
 **Laptop mode for the browser checks** (the owner, 2026-12-09): `npm run verify` on the owner's laptop (weaker than
 the main PC), run after 8.30 on top of D230, failed 12 checks, all of them waiting on time rather than on what the
@@ -668,6 +683,12 @@ Not scheduled, and with less behind them than the above.
 
 Loose ends, limits and things never seen working, found along the way (D182). Not tasks yet; each wants a word from
 the owner or a place in a phase.
+
+- **The player record (8.40, D262):** there is no way to delete a save in the game (`deleteGame` in `src/save.js`
+  is ready for a button), so the guest book only gets its lines from a slot written over. The book has no page to read
+  yet (with the lost fishers), and the record can't be exported (the owner: later). The cat's grudge isn't in the
+  record's list, since the enemy branch that would set it isn't built. Two tabs at once were tried only in node
+  (`test/player.test.js`), not in two real browser tabs.
 
 - **The stew's shared pot (8.32, D255):** the stew window's new list, the Hearty line, the give line and the
   innkeeper's refusal are seen in no browser, only in node; `tools/verify.mjs` has no check of eating a bowl. A new

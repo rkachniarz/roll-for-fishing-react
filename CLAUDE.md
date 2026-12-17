@@ -164,6 +164,11 @@ belongs to one area is a `Trap:` line in the header comment of the file where th
   (R7.3): depth uses separate sprites per band (`BOBBER` / `BOBBER_FAR`), and positions are rounded every frame. The
   scene is wider than the play area (D93): everything the engine places lives in the `play` container in 256×256
   coordinates, so convert pointer positions with `scene.toScene` / `scene.toClient`, never by dividing by 256.
+- **The player's flags live in the player record, not the slot (D262).** The names in `content/rules/player.json`
+  (the old cat's arc) are kept beside the three slots and shared by every character: a slot's save and an exported
+  save never hold them. A game opened or made goes through `joinPlayer` (`src/ui/page.js`) before play, and the page's
+  `save` writes them back; a test or tool reading a slot straight sees no cat. A flag that should outlive the
+  character goes in that list, never a timer.
 - **The demo switches spots off (D228, `content/rules/demo.json`).** Anything that sends the player to a spot, or
   picks one, asks `spotInDemo` (`src/engine/knowledge.js`); `travel`, `go:` and the map already do. A spot that is
   merely known (`spotKnown`) may still be off.

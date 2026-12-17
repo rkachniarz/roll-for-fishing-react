@@ -12,6 +12,9 @@
 //  Saves are held back only while a cast is in progress; equipment can't change then, nor in the
 //   pause after a missed splash (`lineOut()`).
 //
+// Trap: A game opened or started goes through `joinPlayer` before `setState` (D262): the slot's save holds none of
+//   the player's flags and names (the old cat's), so without it the cat is a stranger again.
+//
 // Trap: A cast in the phase `fight` (D141) is a line still out; the scene is given it as `waiting`,
 // then `bite`.
 
@@ -20,7 +23,8 @@ import { MISS_LIMIT } from '../engine/game.js';
 import { hasPerk } from '../engine/perks.js';
 import { GAME_VALUES } from '../engine/values.js';
 import { createRng, deriveSeed, randomSeed } from '../rng.js';
-import { guardedStorage, saveGame, slotKey } from '../save.js';
+import { withPlayer } from '../engine/player.js';
+import { PLAYER_KEY, guardedStorage, joinGame, loadPlayer, savePlaying, slotKey } from '../save.js';
 import { createScene } from '../scene/scene.js';
 import { applySettings, loadSettings } from '../settings.js';
 import { t } from '../strings.js';
@@ -106,13 +110,42 @@ export const setSlot = (value) => {
 };
 /** Another tab has played this slot since: this tab stops saving over it. */
 let stale = false;
+/**
+ * The player's part of the game as this tab last saw the player record (D262): a save writes back only what changed
+ * since, so another tab's change to the cat isn't undone by this one's older value.
+ * @type {import('../save.js').Seen}
+ */
+let playerSeen = { flags: {}, names: {} };
+/**
+ * A game opened or started, with the player record laid over it (D262): the old cat as the player left it, in any slot.
+ * @param {GameState} s
+ */
+export const joinPlayer = (s) => {
+  const joined = joinGame(storage, s);
+  playerSeen = joined.seen;
+  return joined.state;
+};
 /** @param {GameState} s */
 export const save = (s) => {
-  if (!stale) saveGame(storage, slot, s);
+  if (!stale) playerSeen = savePlaying(storage, slot, s, playerSeen);
+};
+/** Told when another tab changed the player record and this game has taken it in (src/main.js renders). */
+let playerChanged = () => {};
+/** @param {() => void} fn */
+export const whenPlayerChanges = (fn) => {
+  playerChanged = fn;
 };
 // Two tabs on one slot would overwrite each other's progress. The tab that
 // didn't write last stops: it says so and starts again at the title screen.
 window.addEventListener('storage', (e) => {
+  // Another slot, in another tab, did something to the cat (D262): this game sees it at once.
+  // What this tab last saw (`playerSeen`) stays: a state from before this, still held by a cast under way, then
+  // writes nothing back over the other tab's change.
+  if (state && !stale && e.key === PLAYER_KEY) {
+    state = withPlayer(state, loadPlayer(storage));
+    playerChanged();
+    return;
+  }
   if (!state || stale || e.key !== slotKey(slot)) return;
   stale = true;
   alert(t('title.otherTab'));

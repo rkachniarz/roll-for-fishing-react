@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "The player record (8.40, D262): which of the flags and counters events set and read, and which of the names the player types, are the player's, kept beside the three save slots for every character, not in a slot",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "const": "player"
+    },
+    "flags": {
+      "description": "Flags and counters that belong to the player, not the character (D262): events read and write them in the player record, so every slot sees the same, a new game starts with them, and a slot's save and an exported save never hold them. Timers stay in the slot (the cat's daily feeding is once a day per slot), so a timer's name is refused here. The old cat's arc (8.9) for now; its grudge joins when the enemy branch is built.",
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/definitions/id"
+      },
+      "uniqueItems": true
+    },
+    "names": {
+      "description": "Names the player types (an event's `name:`, D250) that belong to the player, not the character (D262): kept in the player record as the flags are, read as `{cat}` in every slot.",
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/definitions/id"
+      },
+      "uniqueItems": true
+    }
+  },
+  "required": ["id", "flags", "names"],
+  "additionalProperties": false
+}

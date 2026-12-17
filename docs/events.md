@@ -188,6 +188,13 @@ They are checked when the slide opens. If a condition shows nothing, the spaces 
 Flags and counters are free-form names; use them to link events into quests (R10.7). Taking fish or items takes as
 many as there are, up to the amount, so give the choice a `needs:` if it should only show when there are enough.
 
+**The player's flags (D262).** A flag, counter or typed name listed in `content/rules/player.json` belongs to the
+player, not the character: the events write it as any other, but it is kept in the player record beside the save
+slots, so every slot and every new character sees it (the old cat's `cat-met`, `cat-trust`, `cat-named`, `cat-at-inn`
+and `{cat}`). An event that only a new player should see guards against such a flag (`needs: no-flag cat-met`), as
+its `once` is the character's. Timers are never the player's: they stay in the slot. `docs/quests.md` marks the
+player's names.
+
 **Showing a counter:** write `{#cat-trust}` in the text, and it becomes the number: `The raid has {#raid-perch} of 25
 perch.`
 

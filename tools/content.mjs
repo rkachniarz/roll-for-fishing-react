@@ -502,6 +502,7 @@ export async function buildContent(root = ROOT) {
   // Every flag, counter and timer set and read (8.31, D238), once events, chatter, spots and vendors are parsed.
   const names = questNames(all);
   checkQuests(names, errors, warnings);
+  checkPlayer(all, names, errors);
   const quests = questsMarkdown(names, all);
 
   // Champions (D114): their size band and the weathers the shaman calls up.
@@ -851,6 +852,32 @@ function checkReputation(all, errors) {
   }
   if (rep.warm <= rep.cool) errors.push(`${where}: warm must be above cool`);
   for (const act of ['small-fish', 'hid-runaway', 'turned-in-runaway']) if (!rep.acts[act]) errors.push(`${where}: acts: the game needs "${act}"`);
+}
+
+/**
+ * The player record's list (8.40, D262): each flag a flag or counter the content sets or reads, never a timer (the
+ * cat's daily feeding is once a day per slot), and each name one an event's `name:` gives.
+ * @param {Record<string, any>} all
+ * @param {Map<string, import('./quests.mjs').Name>} names
+ * @param {string[]} errors
+ */
+function checkPlayer(all, names, errors) {
+  const player = all.rules.player;
+  const where = 'content/rules/player.json';
+  if (!player) return void errors.push(`${where}: missing`);
+  for (const flag of player.flags) {
+    const n = names.get(flag);
+    if (!n) errors.push(`${where}: no event sets or reads "${flag}"`);
+    else if (n.kinds.has('timer')) errors.push(`${where}: "${flag}" is a timer; timers stay in the slot`);
+  }
+  const typed = new Set(
+    Object.values(all.events).flatMap((/** @type {any} */ ev) =>
+      Object.values(ev.slides ?? {}).flatMap((/** @type {any} */ slide) =>
+        (slide.choices ?? []).flatMap((/** @type {any} */ c) => (c.effects ?? []).filter((/** @type {any} */ e) => e.kind === 'name').map((/** @type {any} */ e) => e.id)),
+      ),
+    ),
+  );
+  for (const id of player.names) if (!typed.has(id)) errors.push(`${where}: no event's \`name:\` gives "${id}"`);
 }
 
 /**

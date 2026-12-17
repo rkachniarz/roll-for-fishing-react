@@ -1,0 +1,6 @@
+{
+  "$schema": "../../schemas/player.schema.json",
+  "id": "player",
+  "flags": ["cat-met", "cat-trust", "cat-named", "cat-at-inn"],
+  "names": ["cat"]
+}

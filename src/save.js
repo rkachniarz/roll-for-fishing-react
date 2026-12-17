@@ -6,7 +6,15 @@
 //
 // Storage is passed in, so tests can use a plain object instead of
 // localStorage.
+//
+// Beside the slots, the player record (8.40, D262; src/engine/player.js): what belongs to the person at the screen,
+// shared by every slot (the old cat's arc, the achievements' storage, the guest book). A slot's save and an exported
+// save never hold it.
+//
+// Trap: A slot written over or deleted leaves its character in the guest book (`retireGame`) when they reached level
+//   1: call it before a new game or an imported one takes the slot, never after, or the old character is gone unread.
 
+import { bookLine, emptyRecord, keptPlayer, playerPart, wholeRecord, withPlayer, withoutPlayer } from './engine/player.js';
 import { deserialize, serialize } from './engine/state.js';
 
 /** The slots, numbered from 1 as the title screen shows them. */
@@ -22,6 +30,8 @@ export const slotKey = (slot) => `roll-for-fishing:save:${slot}`;
 const key = slotKey;
 /** The slot saved to last, for Continue on the title screen. */
 const LAST_KEY = 'roll-for-fishing:last-slot';
+/** Where the player record lives (D262); the page watches it for another tab's writes. */
+export const PLAYER_KEY = 'roll-for-fishing:player';
 
 /**
  * @typedef {{ getItem(key: string): string | null, setItem(key: string, value: string): void,
@@ -98,7 +108,8 @@ function moveOldSave(storage) {
  * @param {import('./engine/state.js').GameState} state
  */
 export function saveGame(storage, slot, state) {
-  storage.setItem(key(slot), serialize(state));
+  // The player's flags and names are the record's, not the slot's (D262).
+  storage.setItem(key(slot), serialize(withoutPlayer(state)));
   storage.setItem(LAST_KEY, String(slot));
 }
 
@@ -148,7 +159,8 @@ export function listSlots(storage) {
 export function exportGame(state, today) {
   const who = state.character.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'game';
   const day = today.toISOString().slice(0, 10);
-  return { name: `roll-for-fishing-${who}-${day}.json`, text: serialize(state) };
+  // Only the character goes in the file, not the player record (D262): the cat stays on this device.
+  return { name: `roll-for-fishing-${who}-${day}.json`, text: serialize(withoutPlayer(state)) };
 }
 
 /**
@@ -165,4 +177,91 @@ export function importGame(text) {
   } catch (e) {
     return { state: null, error: e instanceof Error ? e.message : String(e) };
   }
+}
+
+// ---------- The player record (8.40, D262) ----------
+
+/**
+ * The player record, or an empty one: none written yet, or one that can't be read (left in storage, never
+ * overwritten until the next write).
+ * @param {Storage} storage
+ * @returns {import('./engine/player.js').PlayerRecord}
+ */
+export function loadPlayer(storage) {
+  const text = storage.getItem(PLAYER_KEY);
+  if (text === null) return emptyRecord();
+  try {
+    return wholeRecord(JSON.parse(text));
+  } catch {
+    return emptyRecord();
+  }
+}
+
+/**
+ * @param {Storage} storage
+ * @param {import('./engine/player.js').PlayerRecord} record
+ */
+export function savePlayer(storage, record) {
+  storage.setItem(PLAYER_KEY, JSON.stringify(record));
+}
+
+/**
+ * @typedef {ReturnType<typeof playerPart>} Seen  The player's part of a game as it last saw the player record.
+ */
+
+/**
+ * A game opened or started (D262): the player record laid over it, and the player's part as it now sees it, for
+ * `savePlaying` to write back only what the game changes since.
+ * @param {Storage} storage
+ * @param {import('./engine/state.js').GameState} state
+ * @returns {{ state: import('./engine/state.js').GameState, seen: Seen }}
+ */
+export function joinGame(storage, state) {
+  const joined = withPlayer(state, loadPlayer(storage));
+  return { state: joined, seen: playerPart(joined) };
+}
+
+/**
+ * A game being played, saved (D262): its slot without the player's part, and the player record with what the game
+ * changed of it since `seen`, so another tab's change made meanwhile stays.
+ * @param {Storage} storage
+ * @param {number} slot
+ * @param {import('./engine/state.js').GameState} state
+ * @param {Seen} seen
+ * @returns {Seen}  What the game has now seen, for the next save.
+ */
+export function savePlaying(storage, slot, state, seen) {
+  saveGame(storage, slot, state);
+  const record = loadPlayer(storage);
+  const next = keptPlayer(record, state, seen);
+  if (JSON.stringify(next) !== JSON.stringify(record)) savePlayer(storage, next);
+  return playerPart(state);
+}
+
+/**
+ * A slot's character leaving it, before a new game or an imported one takes the slot or the slot is deleted: one of
+ * level 1 or more goes into the guest book, "Never heard from again." (`gone`). An empty slot, a save that can't be
+ * read and a character still at level 0 leave no line.
+ * @param {Storage} storage
+ * @param {number} slot
+ * @returns {import('./engine/player.js').BookLine | null}  The line written, if any.
+ */
+export function retireGame(storage, slot) {
+  const { state } = loadGame(storage, slot);
+  const line = state && bookLine(state, 'gone');
+  if (!line) return null;
+  const record = loadPlayer(storage);
+  savePlayer(storage, { ...record, book: [...record.book, line] });
+  return line;
+}
+
+/**
+ * A slot emptied, its character into the guest book first (`retireGame`).
+ * @param {Storage} storage
+ * @param {number} slot
+ */
+export function deleteGame(storage, slot) {
+  retireGame(storage, slot);
+  storage.removeItem(key(slot));
+  if (lastSlot(storage) === slot) storage.removeItem(LAST_KEY);
 }

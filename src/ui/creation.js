@@ -14,7 +14,8 @@ import { paintFace } from '../scene/faces.js';
 import { paintIcon } from '../scene/icons.js';
 import { t } from '../strings.js';
 import { forgetEventLog, promptPlayer } from './dialogs.js';
-import { $, log, save, seedParam, setCast, setSlot, setState, state } from './page.js';
+import { $, joinPlayer, log, save, seedParam, setCast, setSlot, setState, state, storage } from './page.js';
+import { retireGame } from '../save.js';
 import { render } from './render.js';
 import { openTitle } from './title.js';
 import { resetMinigamePage } from './minigame-page.js';
@@ -209,8 +210,11 @@ export function openCreation(chosen) {
   $('createForm').onsubmit = (e) => {
     e.preventDefault();
     const name = nameInput.value.trim() || generateName(dice);
+    // The character this game writes over goes into the guest book, if they reached level 1 (D262).
+    retireGame(storage, chosen);
     setSlot(chosen);
-    setState(newGame({ seed, character: { name, gender, classId, stats, luck: 0, xp: 0, perks: {}, look }, month: new Date().getMonth() }));
+    // The cat finds the new character where the last one left it (D262).
+    setState(joinPlayer(newGame({ seed, character: { name, gender, classId, stats, luck: 0, xp: 0, perks: {}, look }, month: new Date().getMonth() })));
     // The player arrives at the start: a welcome, if there is one (D89).
     arrive(state);
     save(state);

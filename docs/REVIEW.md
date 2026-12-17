@@ -27,6 +27,19 @@ Items with no note are left alone.
 
 Newest first.
 
+## The player record: Claude's calls (8.40, D262)
+
+- **No delete button yet.** The game has never had a way to delete a save, only to write a new game or an imported
+  one over it, so the guest book's line comes from those two today; `deleteGame` is ready for a button. Should the
+  title screen's Load page get one (WoW's character screen has Delete Character)?
+- **An imported game written over a slot counts as written over:** the character it replaces gets "Never heard from
+  again." too, as a new game's would. Fine?
+- **The guest book line keeps the gender as well** (name, people, class, gender, level, ending), so the class can be
+  named as the title screen names it, by gender (`className`). Fine?
+- **Two slots in two tabs:** each tab writes back only what it changed of the cat, and takes the other's change in at
+  once. A tab with a cast under way takes it in too; nothing about a cast depends on the cat. Fine?
+- **An old save's cat, if it had one, is dropped on opening** (the record starts empty, as you said none exist). Fine?
+
 ## Standings in play: Claude's calls (8.39, D261)
 
 Every number is a knob in `content/rules/reputation.json` (`docs/knobs.md`); the measurements are in

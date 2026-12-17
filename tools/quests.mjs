@@ -215,13 +215,16 @@ export function questsMarkdown(names, all) {
     'into a name sets it (`set:`, `add:`, `timer:`, `pick:`, a `tally`), an arrow out of it reads it (`needs:`, conditional',
     'text, `{#name}`), a dotted one clears it. `npm run content` warns of a name set and never read, unless the event',
     'says `kept:` (a hook for a quest to come, marked *kept* here), and refuses one read and never set. Retired events',
-    'are left out. The words are in [events.md](events.md).',
+    'are left out. A kind marked *the player\'s* is kept in the player record beside the save slots, shared by every',
+    'character (D262, `content/rules/player.json`). The words are in [events.md](events.md).',
     '',
     '**Not here:** anything written by hand; this file is rebuilt from `content/`. How to write a quest\'s words is',
     '[events.md](events.md); the quests still to write, [DEV_PLAN.md](../DEV_PLAN.md) and [ideas.md](ideas.md).',
     '',
   ];
-  const kinds = (/** @type {Name} */ n) => [...n.kinds].sort().join(', ');
+  // The player's (D262, content/rules/player.json): kept in the player record beside the slots, shared by them all.
+  const players = new Set(all.rules?.player?.flags ?? []);
+  const kinds = (/** @type {Name} */ n) => [...n.kinds].sort().join(', ') + (players.has(n.name) ? ", the player's" : '');
   for (const { chain, start } of sorted) {
     out.push(`## ${start ? `${title(start)} (\`${start}\`)` : chain[0].name}`, '');
     out.push('```mermaid', 'flowchart LR');

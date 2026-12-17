@@ -20,8 +20,8 @@ import { fileURLToPath } from 'node:url';
 export const AREAS = [
   {
     name: 'Randomness, dice and saves',
-    about: 'The seeded streams, the named dice, the game state and its save, migrations, settings.',
-    files: ['src/rng.js', 'src/dice.js', 'src/engine/state.js', 'src/save.js', 'src/settings.js', 'src/engine/values.js', 'src/engine/schedule.js', 'content/rules/new-game.json', 'schemas/new-game.schema.json', 'schemas/common.schema.json', 'schemas/game-values.schema.json'],
+    about: "The seeded streams, the named dice, the game state and its save, migrations, settings, and the player record beside the slots (the old cat's arc, the guest book: D262).",
+    files: ['src/rng.js', 'src/dice.js', 'src/engine/state.js', 'src/save.js', 'src/engine/player.js', 'content/rules/player.json', 'schemas/player.schema.json', 'src/settings.js', 'src/engine/values.js', 'src/engine/schedule.js', 'content/rules/new-game.json', 'schemas/new-game.schema.json', 'schemas/common.schema.json', 'schemas/game-values.schema.json'],
   },
   {
     name: 'The cast, the bite and the catch',

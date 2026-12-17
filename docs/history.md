@@ -1745,3 +1745,20 @@ and D219 (the last with all of the phase stood in on the engine before it); what
   |---|---|---|
   | Without the feelings (as 8.34) | 82% | 175 |
   | With them | 77% | 0 |
+
+## The player record (2026-12-17)
+
+- **8.40** The player record: progress kept across characters (D262). **A record beside the three slots**
+  (`roll-for-fishing:player`, `src/save.js`; its shape and the list's reading in `src/engine/player.js`): the
+  player's flags and names, the achievements' storage (empty) and the guest book's lines. **Which flags and names are
+  the player's** is `content/rules/player.json`: the old cat's `cat-met`, `cat-trust`, `cat-named`, `cat-at-inn` and
+  its name; `npm run content` refuses a timer or an unknown name there, and `docs/quests.md` marks them. The events
+  are unchanged but one: `old-cat-meets` needs `no-flag cat-met`, so a new character finds the cat already met (and
+  by the fire, named, if it was). **The page** lays the record over a game when it is opened or made (`joinPlayer`),
+  never saves the player's part in a slot, writes back only what the game changed of it (`savePlaying`), and takes
+  another tab's change in at once. **The guest book:** a character of level 1 or more written over by a new game or
+  an imported one gets a line, "Never heard from again." (`retireGame`; `deleteGame` ready for a delete button).
+  **Exports** carry only the character. No save version (the slot's shape is the same). `test/player.test.js` covers
+  the list, the record surviving a new game in another slot, two tabs, the guest book on overwrite and delete, and the
+  export; a verify check writes a new game over a level-1 character and finds the cat asleep by the fire, by its
+  name. The old cat's verify check now puts the cat in the record.

@@ -5,7 +5,8 @@ events (and chatter, spots, hotspots and vendors) linked through the flags, coun
 into a name sets it (`set:`, `add:`, `timer:`, `pick:`, a `tally`), an arrow out of it reads it (`needs:`, conditional
 text, `{#name}`), a dotted one clears it. `npm run content` warns of a name set and never read, unless the event
 says `kept:` (a hook for a quest to come, marked *kept* here), and refuses one read and never set. Retired events
-are left out. The words are in [events.md](events.md).
+are left out. A kind marked *the player's* is kept in the player record beside the save slots, shared by every
+character (D262, `content/rules/player.json`). The words are in [events.md](events.md).
 
 **Not here:** anything written by hand; this file is rebuilt from `content/`. How to write a quest's words is
 [events.md](events.md); the quests still to write, [DEV_PLAN.md](../DEV_PLAN.md) and [ideas.md](ideas.md).
@@ -394,6 +395,7 @@ flowchart LR
   n_cat_met["cat-met"]
   u_old_cat_meets(["old-cat-meets"])
   u_old_cat_meets --> n_cat_met
+  n_cat_met --> u_old_cat_meets
   n_cat_met --> u_old_cat
   n_cat_met --> u_hotspot_town_cat_stranger
   n_cat_met --> u_hotspot_town_cat_wary
@@ -441,12 +443,12 @@ flowchart LR
 | Name | Kind | Set by | Read by | Cleared by |
 |---|---|---|---|---|
 | `bounty-board` | flag | [prisoner-guard](../content/events/prisoner-guard.md) (set) | *kept* |  |
-| `cat-at-inn` | flag | [old-cat-trusts](../content/events/old-cat-trusts.md) (set) | [old-cat-hearth](../content/events/old-cat-hearth.md) (flag), [old-cat-trusts](../content/events/old-cat-trusts.md) (no-flag), [old-cat](../content/events/old-cat.md) (no-flag), chatter innkeeper (no-flag), chatter innkeeper (flag), chatter old-cat (no-flag), chatter old-cat (flag), hotspot town/cat-stranger (no-flag), hotspot town/cat-wary (no-flag), hotspot town/cat-curious (no-flag), hotspot town/cat-friend (no-flag), hotspot town/cat-trusted (no-flag), hotspot town/inn/cat-asleep (flag) |  |
+| `cat-at-inn` | flag, the player's | [old-cat-trusts](../content/events/old-cat-trusts.md) (set) | [old-cat-hearth](../content/events/old-cat-hearth.md) (flag), [old-cat-trusts](../content/events/old-cat-trusts.md) (no-flag), [old-cat](../content/events/old-cat.md) (no-flag), chatter innkeeper (no-flag), chatter innkeeper (flag), chatter old-cat (no-flag), chatter old-cat (flag), hotspot town/cat-stranger (no-flag), hotspot town/cat-wary (no-flag), hotspot town/cat-curious (no-flag), hotspot town/cat-friend (no-flag), hotspot town/cat-trusted (no-flag), hotspot town/inn/cat-asleep (flag) |  |
 | `cat-fed` | timer | [old-cat-meets](../content/events/old-cat-meets.md) (timer), [old-cat](../content/events/old-cat.md) (timer) | [old-cat](../content/events/old-cat.md) (no-timer), [old-cat](../content/events/old-cat.md) (timer), chatter old-cat (no-timer) |  |
-| `cat-met` | flag | [old-cat-meets](../content/events/old-cat-meets.md) (set) | [old-cat](../content/events/old-cat.md) (flag), hotspot town/cat-stranger (flag), hotspot town/cat-wary (flag), hotspot town/cat-curious (flag), hotspot town/cat-friend (flag), hotspot town/cat-trusted (flag) |  |
-| `cat-named` | flag | [old-cat-trusts](../content/events/old-cat-trusts.md) (set) | [old-cat-trusts](../content/events/old-cat-trusts.md) (no-flag), [old-cat-trusts](../content/events/old-cat-trusts.md) (flag) |  |
+| `cat-met` | flag, the player's | [old-cat-meets](../content/events/old-cat-meets.md) (set) | [old-cat-meets](../content/events/old-cat-meets.md) (no-flag), [old-cat](../content/events/old-cat.md) (flag), hotspot town/cat-stranger (flag), hotspot town/cat-wary (flag), hotspot town/cat-curious (flag), hotspot town/cat-friend (flag), hotspot town/cat-trusted (flag) |  |
+| `cat-named` | flag, the player's | [old-cat-trusts](../content/events/old-cat-trusts.md) (set) | [old-cat-trusts](../content/events/old-cat-trusts.md) (no-flag), [old-cat-trusts](../content/events/old-cat-trusts.md) (flag) |  |
 | `cat-petted` | timer | [old-cat-hearth](../content/events/old-cat-hearth.md) (timer) | [old-cat-hearth](../content/events/old-cat-hearth.md) (timer), [old-cat-hearth](../content/events/old-cat-hearth.md) (no-timer), chatter innkeeper (timer) |  |
-| `cat-trust` | counter | [old-cat-meets](../content/events/old-cat-meets.md) (add), [old-cat](../content/events/old-cat.md) (add) | [old-cat-trusts](../content/events/old-cat-trusts.md) (count), [old-cat](../content/events/old-cat.md) (count), chatter old-cat (count), hotspot town/cat-stranger (count), hotspot town/cat-wary (count), hotspot town/cat-curious (count), hotspot town/cat-friend (count), hotspot town/cat-trusted (count) |  |
+| `cat-trust` | counter, the player's | [old-cat-meets](../content/events/old-cat-meets.md) (add), [old-cat](../content/events/old-cat.md) (add) | [old-cat-trusts](../content/events/old-cat-trusts.md) (count), [old-cat](../content/events/old-cat.md) (count), chatter old-cat (count), hotspot town/cat-stranger (count), hotspot town/cat-wary (count), hotspot town/cat-curious (count), hotspot town/cat-friend (count), hotspot town/cat-trusted (count) |  |
 | `guard` | timer | [escaped-prisoner](../content/events/escaped-prisoner.md) (timer) | [prisoner-guard](../content/events/prisoner-guard.md) (timer-done) | [prisoner-guard](../content/events/prisoner-guard.md) (clear) |
 | `guard-rep` | counter | [prisoner-guard](../content/events/prisoner-guard.md) (add) | *kept* |  |
 | `guild-call` | timer | [guild-offer](../content/events/guild-offer.md) (timer), the engine | [guild-man-back](../content/events/guild-man-back.md) (timer-done), the engine | [guild-man-back](../content/events/guild-man-back.md) (clear) |

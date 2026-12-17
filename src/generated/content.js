@@ -20723,6 +20723,18 @@ export const content = {
       "factor": 2,
       "luck": 1
     },
+    "player": {
+      "id": "player",
+      "flags": [
+        "cat-met",
+        "cat-trust",
+        "cat-named",
+        "cat-at-inn"
+      ],
+      "names": [
+        "cat"
+      ]
+    },
     "pool": {
       "id": "pool",
       "placeholder": true,
@@ -27026,6 +27038,10 @@ export const content = {
       "once": true,
       "trigger": "arrive",
       "needs": [
+        {
+          "kind": "no-flag",
+          "name": "cat-met"
+        },
         {
           "kind": "location",
           "id": "town"

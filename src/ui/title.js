@@ -11,14 +11,14 @@ import { finishMinigame, leaveDemo } from '../engine/events.js';
 import { owedLevels, settlePerks } from '../engine/perks.js';
 import { levelFor } from '../engine/state.js';
 import { content } from '../generated/content.js';
-import { exportGame, importGame, lastSlot, listSlots, saveGame } from '../save.js';
+import { exportGame, importGame, lastSlot, listSlots, retireGame, saveGame } from '../save.js';
 import { t } from '../strings.js';
 import { openCreation } from './creation.js';
 import { dropDice } from './desk-dice.js';
 import { forgetEventLog, promptPlayer } from './dialogs.js';
 import { showError } from './errors.js';
 import { logEvents } from './log-lines.js';
-import { $, castInProgress, log, save, scenery, setBagOpen, setCast, setPane, setSlot, setState, state, storage } from './page.js';
+import { $, castInProgress, joinPlayer, log, save, scenery, setBagOpen, setCast, setPane, setSlot, setState, state, storage } from './page.js';
 import { finishDive } from './places.js';
 import { render } from './render.js';
 import { resetMinigamePage } from './minigame-page.js';
@@ -83,7 +83,8 @@ export function openTitle(view = 'main', imported) {
       setSlot(saved.slot);
       // A character from before perks, or one that levelled up with an old
       // version, gets what its level gives at once (D96).
-      const settled = settlePerks(saved.state);
+      // The player record laid over the slot's game (D262): the old cat as the player left it, in any slot.
+      const settled = settlePerks(joinPlayer(saved.state));
       setState(settled.state);
       if (settled.taken.length) save(state);
       // A dive under way when the game was left is over: up for air (R20.3).
@@ -159,6 +160,8 @@ export function openTitle(view = 'main', imported) {
               ? t('title.importOverwriteBroken', { slot: saved.slot, imported: imported.character.name })
               : null;
           if (taken && !confirm(taken)) return;
+          // The character written over goes into the guest book, if they reached level 1 (D262).
+          retireGame(storage, saved.slot);
           saveGame(storage, saved.slot, imported);
           play({ slot: saved.slot, state: imported });
         };

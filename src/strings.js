@@ -337,6 +337,9 @@ const UI_STRINGS = {
   'title.overwrite': 'Slot {slot} holds {name}. Start a new game there? {name} will be lost for good.',
   'title.overwriteBroken': "Slot {slot} can't be read. Start a new game there? What's in it will be lost.",
   'title.otherTab': 'This game was played on in another tab. Back to the title screen, to carry on from there.',
+  // The guest book (8.40, D262): how a character left it. "Never heard from again." is the owner's (2026-12-16), for a
+  // save deleted or overwritten; the endings add theirs when they come. The book's page to read comes later.
+  'book.ending.gone': 'Never heard from again.',
   'error.saveFailed': "The game can't be saved: this browser's storage is blocked or full. Export it from the menu to keep it.",
 
   // ---- Tooltips ----

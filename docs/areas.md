@@ -9,11 +9,11 @@ Which files make an area is kept in `tools/areas.mjs`; a test fails if a file is
 
 ## Randomness, dice and saves
 
-The seeded streams, the named dice, the game state and its save, migrations, settings.
+The seeded streams, the named dice, the game state and its save, migrations, settings, and the player record beside the slots (the old cat's arc, the guest book: D262).
 
-**Files:** `content/rules/new-game.json`, `schemas/common.schema.json`, `schemas/game-values.schema.json`, `schemas/new-game.schema.json`, `src/dice.js`, `src/engine/schedule.js`, `src/engine/state.js`, `src/engine/values.js`, `src/rng.js`, `src/save.js`, `src/settings.js`.
+**Files:** `content/rules/new-game.json`, `content/rules/player.json`, `schemas/common.schema.json`, `schemas/game-values.schema.json`, `schemas/new-game.schema.json`, `schemas/player.schema.json`, `src/dice.js`, `src/engine/player.js`, `src/engine/schedule.js`, `src/engine/state.js`, `src/engine/values.js`, `src/rng.js`, `src/save.js`, `src/settings.js`.
 
-**Tests:** `test/abilities.test.js`, `test/audio.test.js`, `test/buffbar.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/city.test.js`, `test/clouds.test.js`, `test/content.test.js`, `test/crowd.test.js`, `test/demo.test.js`, `test/dice.test.js`, `test/effects.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/fish-race.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/harvest.test.js`, `test/inn-jobs.test.js`, `test/inn.test.js`, `test/league.test.js`, `test/main-quest.test.js`, `test/minigame-skill.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/old-cat.test.js`, `test/omens.test.js`, `test/people.test.js`, `test/perks.test.js`, `test/rng.test.js`, `test/sky.test.js`, `test/standings.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
+**Tests:** `test/abilities.test.js`, `test/audio.test.js`, `test/buffbar.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/city.test.js`, `test/clouds.test.js`, `test/content.test.js`, `test/crowd.test.js`, `test/demo.test.js`, `test/dice.test.js`, `test/effects.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/fish-race.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/harvest.test.js`, `test/inn-jobs.test.js`, `test/inn.test.js`, `test/league.test.js`, `test/main-quest.test.js`, `test/minigame-skill.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/old-cat.test.js`, `test/omens.test.js`, `test/people.test.js`, `test/perks.test.js`, `test/player.test.js`, `test/rng.test.js`, `test/sky.test.js`, `test/standings.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
 
 **Requirements** (`docs/spec.md`): R1, R2.2, R2.3, R2.4, R3.1, R3.3, R3.4, R3.5, R3.6, R4.2, R5.1, R5.2, R5.3, R6.1, R6.6, R8.5, R8.6, R9.1, R10, R10.8, R11.1, R11.8, R12, R13.1, R14, R15.5, R17.3, R17.5, R17.6, R18.2, R19.1, R19.2, R19.4, R19.5, R20.3.
 
@@ -45,7 +45,10 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 
 **Traps** (each file's `Trap:` lines; the file has the detail):
 
+- `src/engine/player.js`: The player's flags and names live in the player record, not the slot. A state read from a slot (or a file)
+- `src/engine/player.js`: Timers stay in the slot: the cat's daily feeding (`cat-fed`) and petting (`cat-petted`) are once a day per
 - `src/engine/values.js`: Loot Find is a stat that feeds two others (D213): `deriveValues` adds it to Stuff Find and Treasure Find by `LOOT_FIND`, so the loot rolls read those two, never `lootFind`.
+- `src/save.js`: A slot written over or deleted leaves its character in the guest book (`retireGame`) when they reached level
 
 **Decisions:**
 
@@ -135,6 +138,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - D259 The harvest feeds the pot
 - D260 The City's mood, the first simple form of news
 - D261 Standings in play: the reputation pane, the see-saw and the dials between groups
+- D262 The player record: progress kept across characters
 
 ## The cast, the bite and the catch
 
@@ -715,7 +719,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 
 **Files:** `content/chatter/`, `content/events/`, `content/locations/`, `content/rules/demo.json`, `docs/quests.md`, `schemas/chatter.schema.json`, `schemas/demo.schema.json`, `schemas/location.schema.json`, `src/engine/chatter.js`, `src/engine/events.js`, `src/engine/hotspots.js`, `src/scene/blockout.js`, `src/ui/event-words.js`, `src/ui/map.js`, `tools/event-text.mjs`, `tools/map.py`, `tools/quests.mjs`.
 
-**Tests:** `test/blockout.test.js`, `test/chatter.test.js`, `test/city.test.js`, `test/crowd.test.js`, `test/demo.test.js`, `test/docs.test.js`, `test/events.test.js`, `test/fish-race.test.js`, `test/game.test.js`, `test/harvest.test.js`, `test/inn.test.js`, `test/league.test.js`, `test/main-quest.test.js`, `test/minigames.test.js`, `test/old-cat.test.js`, `test/standings.test.js`, `test/swamp-ways.test.js`, `test/town.test.js`.
+**Tests:** `test/blockout.test.js`, `test/chatter.test.js`, `test/city.test.js`, `test/crowd.test.js`, `test/demo.test.js`, `test/docs.test.js`, `test/events.test.js`, `test/fish-race.test.js`, `test/game.test.js`, `test/harvest.test.js`, `test/inn.test.js`, `test/league.test.js`, `test/main-quest.test.js`, `test/minigames.test.js`, `test/old-cat.test.js`, `test/player.test.js`, `test/standings.test.js`, `test/swamp-ways.test.js`, `test/town.test.js`.
 
 **Requirements** (`docs/spec.md`): R2.8, R3.1, R3.4, R4.2, R4.5, R6.7, R7.3, R8.10, R10, R10.2, R10.7, R10.8, R11.1, R11.2, R11.8, R12, R14, R15.2, R16.4, R17.1, R17.2, R17.3, R17.4, R17.6, R18.2, R18.4, R19.1.
 
@@ -845,6 +849,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 - D259 The harvest feeds the pot
 - D260 The City's mood, the first simple form of news
 - D261 Standings in play: the reputation pane, the see-saw and the dials between groups
+- D262 The player record: progress kept across characters
 
 ## Minigames
 
@@ -1010,7 +1015,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 
 **Files:** `src/ui/`, `index.html`, `src/audio.js`, `src/dev.js`, `src/main.js`, `src/strings.js`, `styles.css`, `tools/obsidian.py`, `tools/planks.py`.
 
-**Tests:** `test/audio.test.js`, `test/buffbar.test.js`, `test/content.test.js`, `test/demo.test.js`, `test/effects.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/gear.test.js`, `test/harvest.test.js`, `test/hud.test.js`, `test/old-cat.test.js`, `test/people.test.js`, `test/swamp-ways.test.js`, `test/weather.test.js`.
+**Tests:** `test/audio.test.js`, `test/buffbar.test.js`, `test/content.test.js`, `test/demo.test.js`, `test/effects.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/gear.test.js`, `test/harvest.test.js`, `test/hud.test.js`, `test/old-cat.test.js`, `test/people.test.js`, `test/player.test.js`, `test/swamp-ways.test.js`, `test/weather.test.js`.
 
 **Requirements** (`docs/spec.md`): R2.1, R2.6, R4.2, R4.3, R4.4, R4.5, R5, R5.2, R5.3, R6.6, R6.7, R7.3, R7.6, R8.1, R8.6, R8.7, R9.5, R10, R10.8, R12.3, R12.4, R13.4, R15.5, R16.2, R16.3, R16.4, R16.5, R17, R17.1, R17.5, R18.2, R18.7, R18.8, R19.2, R19.3, R19.4, R19.5, R20.2, R20.3, R20.4, R21.1.
 
@@ -1071,6 +1076,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - `src/ui/minigame-page.js`: A run is the page's alone, never saved (D206): a reload, or leaving for the title, is a loss
 - `src/ui/minigame-page.js`: Words timed to land later (a toss-back's die, D99) check `runs` first: the run they belong to
 - `src/ui/page.js`: `castInProgress()` is not `lineOut()`.
+- `src/ui/page.js`: A game opened or started goes through `joinPlayer` before `setState` (D262): the slot's save holds none of
 - `src/ui/page.js`: A cast in the phase `fight` (D141) is a line still out; the scene is given it as `waiting`, then `bite`.
 - `src/ui/panels.js`: The bag pane sits over the log, not over the scene (D83), so it can be open with the character pane on a phone.
 - `src/ui/panes.js`: A tap or left click on a paper-doll slot opens its list (D164), WoW's flyout, and relies on the click after a long press or right-click being swallowed (`src/ui/drag.js`): one that fired a click would open the list too.
@@ -1201,6 +1207,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D259 The harvest feeds the pot
 - D260 The City's mood, the first simple form of news
 - D261 Standings in play: the reputation pane, the see-saw and the dials between groups
+- D262 The player record: progress kept across characters
 
 ## Tools, checks and publishing
 
@@ -1330,3 +1337,4 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D258 The stew's second part: a good pot's mood, the inn jobs, the pot's picture
 - D260 The City's mood, the first simple form of news
 - D261 Standings in play: the reputation pane, the see-saw and the dials between groups
+- D262 The player record: progress kept across characters

@@ -36,7 +36,7 @@ import { castLine, strikeLine, tick, tickBuffs } from './engine/game.js';
 import { hotspotAt } from './engine/hotspots.js';
 import { content } from './generated/content.js';
 import { describeRoll, floatStrike, logEvents } from './ui/log-lines.js';
-import { $, audio, canvas, cast, castInProgress, chatterClocks, chatterLayer, extraSources, isWide, log, looking, pausing, reducedMotion, save, scene, sceneryDraw, setCast, setLooking, setState, settings, state } from './ui/page.js';
+import { $, audio, canvas, cast, castInProgress, chatterClocks, chatterLayer, extraSources, isWide, log, looking, pausing, reducedMotion, save, scene, sceneryDraw, setCast, setLooking, setState, settings, state, whenPlayerChanges } from './ui/page.js';
 import { closedByTap, closePane, menuOpen, setupPanes } from './ui/panes.js';
 import { actInView, setupCursor, tapSpot, updateDive, updateJump } from './ui/places.js';
 import { setupHud } from './ui/hud.js';
@@ -384,6 +384,9 @@ $('create').addEventListener('cancel', (e) => {
 window.addEventListener('popstate', () => cancelCreation({ fromHistory: true }));
 // A reload during creation opens the title screen: the creator's address goes with it.
 if (location.hash === '#new') history.replaceState(null, '', `${location.pathname}${location.search}`);
+
+// Another tab changed the player record (the old cat, D262): this game shows it at once.
+whenPlayerChanges(render);
 
 render();
 openTitle();

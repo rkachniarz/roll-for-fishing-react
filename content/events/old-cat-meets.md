@@ -5,6 +5,9 @@ trigger: arrive
 # The old cat's first meeting (8.9, D251; docs/ideas.md, "The trust arc", step 1): the first time the player walks
 # onto the square with fish in the bucket, the cat has smelled them. Feeding it here counts as the day's fish, as
 # on the square (old-cat): a poor or common fish +1, uncommon +2, rare +3; epic and legendary never asked for.
+# `cat-met` is the player's (D262, content/rules/player.json): a new character finds the cat already met, so the
+# first meeting isn't played again.
+needs: no-flag cat-met
 needs: location town
 needs: spot square
 needs: fish

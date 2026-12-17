@@ -1799,9 +1799,55 @@ await check("who is in the inn: the big table opens the list of names and roles,
   report('who is in the inn: back in the main room, the list closed', 'table' in back && (await page.isHidden('#pane')), Object.keys(back).join());
 });
 
+await check('the player record: a new character finds the cat by the fire; the one written over goes into the guest book (8.40)', DESKTOP, '?seed=1', async (page) => {
+  page.on('dialog', (d) => d.accept());
+  // Slot 1's character at level 1, and the cat by the inn's fire, named, in the player record.
+  await page.evaluate(() => {
+    const save = JSON.parse(localStorage.getItem('roll-for-fishing:save:1') ?? '{}');
+    save.character.xp = 10;
+    localStorage.setItem('roll-for-fishing:save:1', JSON.stringify(save));
+    localStorage.setItem('roll-for-fishing:player', JSON.stringify({ version: 1, flags: { 'cat-met': true, 'cat-trust': 14, 'cat-named': true, 'cat-at-inn': true }, names: { cat: 'Smudge' }, achievements: {}, book: [] }));
+  });
+  await page.reload();
+  await page.waitForSelector('#title[open]', { timeout: 15000 });
+  const name = await page.evaluate(() => JSON.parse(localStorage.getItem('roll-for-fishing:save:1') ?? '{}').character.name);
+  // A new game over slot 1.
+  await newGameIn(page, 1);
+  const after = await page.evaluate(() => ({ record: JSON.parse(localStorage.getItem('roll-for-fishing:player') ?? '{}'), slot: JSON.parse(localStorage.getItem('roll-for-fishing:save:1') ?? '{}') }));
+  const line = after.record.book?.[0];
+  report('the player record: the character written over is in the guest book, never heard from again', after.record.book?.length === 1 && line.name === name && line.ending === 'gone' && line.level >= 1, JSON.stringify(after.record.book));
+  report('the player record: the cat kept in the record', after.record.flags?.['cat-at-inn'] === true && after.record.names?.cat === 'Smudge', JSON.stringify(after.record));
+  report("the player record: none of the cat's in the new slot's save", !['cat-met', 'cat-trust', 'cat-named', 'cat-at-inn'].some((f) => f in (after.slot.flags ?? {})) && !after.slot.names?.cat, JSON.stringify({ flags: after.slot.flags, names: after.slot.names }));
+  report('the player record: no first meeting to play again', !after.slot.eventsSeen?.['old-cat-meets']);
+  // The new character in the inn: the cat asleep by the fire, by its name.
+  await page.evaluate(() => {
+    const save = JSON.parse(localStorage.getItem('roll-for-fishing:save:1') ?? '{}');
+    save.location = 'town';
+    save.spot = 'inn';
+    save.time = Math.floor(save.time / 1440) * 1440 + 11 * 60;
+    save.places = { ...save.places, town: 'open' };
+    save.flags = { ...save.flags, 'town-open': true, 'met-innkeeper': true };
+    save.eventsSeen = { ...save.eventsSeen, 'innkeeper-first': 1, 'innkeeper-herb': 1 };
+    save.event = null;
+    localStorage.setItem('roll-for-fishing:save:1', JSON.stringify(save));
+  });
+  await page.reload();
+  await loadFrom(page, 1);
+  await page.waitForSelector('body[data-phase="idle"]', { timeout: 15000 });
+  if (await page.isVisible('#event[open]')) await passWelcome(page);
+  const here = /** @type {Record<string, { x: number, y: number }>} */ (JSON.parse((await page.getAttribute('body', 'data-hotspots')) ?? '{}'));
+  report('the player record: the new character finds the cat asleep by the fire', Boolean(here['cat-asleep']), Object.keys(here).join());
+  if (!here['cat-asleep']) return;
+  await page.mouse.click(here['cat-asleep'].x, here['cat-asleep'].y);
+  await page.waitForSelector('#event[open]', { timeout: 2000 });
+  report('the player record: by its name', ((await page.textContent('#eventTitle')) ?? '').startsWith('Smudge by the fire'));
+  await page.screenshot({ path: 'dist/verify/player-record.png' });
+});
+
 await check("the old cat: on the square by its stage, fed from a tap; asleep by the inn's fire, the petting opens, Leave ends it (8.9)", DESKTOP, '?seed=1', async (page) => {
   /**
-   * The saved game, changed and loaded again: in town by day, the old cat met, with these flags and names.
+   * The saved game, changed and loaded again: in town by day, the old cat met, with these flags and names (the player
+   * record's, D262).
    * @param {string} spot @param {Record<string, any>} flags @param {Record<string, string>} names
    */
   const loadWith = async (spot, flags, names) => {
@@ -1811,11 +1857,12 @@ await check("the old cat: on the square by its stage, fed from a tap; asleep by 
       save.spot = spot;
       save.time = Math.floor(save.time / 1440) * 1440 + 11 * 60;
       save.places = { ...save.places, town: 'open' };
-      save.flags = { ...save.flags, 'town-open': true, 'met-innkeeper': true, 'cat-met': true, ...flags };
-      save.names = { ...save.names, ...names };
+      save.flags = { ...save.flags, 'town-open': true, 'met-innkeeper': true };
       save.eventsSeen = { ...save.eventsSeen, 'old-cat-meets': 1 };
       save.event = null;
       localStorage.setItem('roll-for-fishing:save:1', JSON.stringify(save));
+      // The cat's flags and name are the player's, in the player record beside the slots (D262).
+      localStorage.setItem('roll-for-fishing:player', JSON.stringify({ version: 1, flags: { 'cat-met': true, ...flags }, names, achievements: {}, book: [] }));
     }, /** @type {const} */ ([spot, flags, names]));
     await page.reload();
     await loadFrom(page, 1);

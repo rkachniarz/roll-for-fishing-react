@@ -1266,8 +1266,11 @@ and now and then a gift; the small fish it would have taken as a toll is dropped
 
 ## The player, not the character: progress kept across characters (the owner, 2026-12-15)
 
-Settled in a design talk with the owner; Claude's calls below were approved by the owner the same day. Nothing
-here is built: every save slot today is a whole game of its own (`src/save.js`), and nothing is shared between them.
+Settled in a design talk with the owner; Claude's calls below were approved by the owner the same day. **Built in
+8.40 (D262):** the player record beside the slots with the old cat's arc in it, a new character finding the cat where
+it was, the guest book's line for a character written over or deleted, and exports without the record. Still to
+come: the achievements, the endings and their lines, the cat's grudge (with its enemy branch), the book's page to
+read and exporting the record.
 
 - **Only the cat remembers you.** The old cat's trust belongs to the player, the person at the screen, not to the
   character. Every other standing (`content/rules/standings.json`) starts at Neutral with each new character, as now.
