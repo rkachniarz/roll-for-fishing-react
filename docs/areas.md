@@ -140,6 +140,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - D261 Standings in play: the reputation pane, the see-saw and the dials between groups
 - D262 The player record: progress kept across characters
 - D263 Ferrstad's mood, a sister to the City's
+- D264 Deleting a save: WoW's typed confirmation
 
 ## The cast, the bite and the catch
 
@@ -1213,6 +1214,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D261 Standings in play: the reputation pane, the see-saw and the dials between groups
 - D262 The player record: progress kept across characters
 - D263 Ferrstad's mood, a sister to the City's
+- D264 Deleting a save: WoW's typed confirmation
 
 ## Tools, checks and publishing
 
@@ -1222,7 +1224,7 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 
 **Tests:** `test/content.test.js`, `test/docs.test.js`, `test/events.test.js`, `test/gear.test.js`, `test/sim.test.js`.
 
-**Requirements** (`docs/spec.md`): R8.5, R10.2, R16.4, R17, R17.3, R18, R19.1, R20.3, R21.1.
+**Requirements** (`docs/spec.md`): R8.5, R8.7, R10.2, R16.4, R17, R17.3, R18, R19.1, R20.3, R21.1.
 
 **Read also:**
 
@@ -1344,3 +1346,4 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D261 Standings in play: the reputation pane, the see-saw and the dials between groups
 - D262 The player record: progress kept across characters
 - D263 Ferrstad's mood, a sister to the City's
+- D264 Deleting a save: WoW's typed confirmation

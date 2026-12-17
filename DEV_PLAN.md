@@ -15,16 +15,12 @@ a plain generic sentence, a stand-in rule. A town of placeholder squares is bett
 listed under the creative task that will replace it, so nothing is forgotten; a placeholder that fits no task gets a
 new one.
 
-**Resume here (2026-12-16, the owner shut the PC down):** night work on the refined tasks, one fresh Opus subagent
-per task, the main session rerunning `npm run check` and committing each. Done and committed: 8.35 (D259, 09d1fdc)
-and 8.38 (D260, f1eda98); nothing is half-done or uncommitted. Next: 8.39, then 8.40, then push once at the end
-(night work). On restart: `git status`, `npm run check`, build 8.39, and delete this note once acted on.
-
-**Next (2026-12-17):** 8.39 (D261), 8.40 (D262) and 8.42 (D263) are in: every refined task is built. Next is
-refining with the owner: Tier 1's caravan as a sim of its own (Ferrstad's mood stands ready for its "what has happened
+**Next (2026-12-17):** 8.39 (D261), 8.40 (D262), 8.42 (D263) and 8.43 (D264) are in: every refined task is built.
+Next is refining with the owner: Tier 1's caravan as a sim of its own (Ferrstad's mood stands ready for its "what has happened
 in Ferrstad"), and Tier 2/3 (the event words for the threads, Q-40, 8.15, 8.3, the Mage Tower, the fish lover, the
 lost fishers). The owner hasn't looked at the new inn and stew (8.32 to 8.37), the harvest (8.35), the City's mood
-(8.38), the standings (8.39), the player record (8.40) or Ferrstad's mood (8.42) in a browser yet.
+(8.38), the standings (8.39), the player record (8.40), Ferrstad's mood (8.42) or deleting a save (8.43) in a browser
+yet.
 
 **Where things stand:** Phases 1 to 7, 10, 12 and 13 are done, with the testers' fixes (T.1–T.4). Phase 14, minigames
 from events, is done: fish-swim, the helped fish coming back, the water devil with fish-bombs, the fish race, and
@@ -46,7 +42,8 @@ the inn later still, with dwarves only (8.42, D263); the player's standing with 
 Reputation tab, moved by green acts and spread by a see-saw, and dials between groups, moved by the City and the
 omens, decide who sits with whom and what they say of each other (8.39, D261); the old cat is the player's, not the
 character's, kept in a player record beside the slots, so a new character finds it where it was, and a character
-written over leaves a line in the guest book (8.40, D262). The room follows the list: the regulars stand
+written over or deleted (a Delete on the title's Load page, WoW's typed DELETE, 8.43, D264) leaves a line in the
+guest book (8.40, D262). The room follows the list: the regulars stand
 only while it has them in, and the guests, each with a job, sit as placeholder figures, mostly at the big table, a
 tap for their name, job and a line (8.34, D256). The old cat's whole trust arc is in town, from the first meeting to its
 naming and its place by the inn's fire, with the petting minigame ported (8.9, D249–D252). The rest of the stew as the world sim's end result (the inn jobs, the pot's picture, the guests' mood) is
@@ -453,11 +450,15 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
     and the Kingdom (`moves`' `ferrstad`, D261). **For the caravan's mood:** read `cityMood(state, 'ferrstad')` (or
     the caravan's dwarves' `ferrstadNews`) for "what has happened in Ferrstad". All words placeholders.
 
-- [ ] **8.43** Deleting a save (the owner, 2026-12-17, answering 8.40's REVIEW item): a Delete button per slot on the
+- [x] **8.43** Deleting a save (the owner, 2026-12-17, answering 8.40's REVIEW item): a Delete button per slot on the
   title screen's Load page, as WoW's character screen has Delete Character (D29), with a confirmation before it
   goes. It calls `deleteGame` (`src/save.js`, D262), so a character of level 1 or more gets the guest book's "Never
   heard from again." The player record stays. A verify check: delete asks first, cancel keeps the slot, confirm
   empties it and writes the book's line.
+  - **Built** (D264; in history.md): a Delete beside each slot on the Load page (`src/ui/title.js`, `askDelete`),
+    greyed on an empty one; it asks in the title's own window, WoW's way, its Delete asleep until DELETE is typed
+    (any case), Cancel back to the Load page. `deleteGame` now returns the book's line, and the Load page says what
+    happened. The verify check runs on the desktop and at the Pixel 9 Pro's 427 px. Words placeholders.
 
 - [ ] **8.15** The peoples in play (D188): what being a dwarf, a human or an orc changes for the player beyond looks,
   and an event branching on the player's people (`{race}` in event text came with 8.30, D231). Questions for
@@ -704,8 +705,7 @@ Not scheduled, and with less behind them than the above.
 Loose ends, limits and things never seen working, found along the way (D182). Not tasks yet; each wants a word from
 the owner or a place in a phase.
 
-- **The player record (8.40, D262):** there is no way to delete a save in the game (`deleteGame` in `src/save.js`
-  is ready for a button), so the guest book only gets its lines from a slot written over. The book has no page to read
+- **The player record (8.40, D262):** the guest book has no page to read
   yet (with the lost fishers), and the record can't be exported (the owner: later). The cat's grudge isn't in the
   record's list, since the enemy branch that would set it isn't built. Two tabs at once were tried only in node
   (`test/player.test.js`), not in two real browser tabs.

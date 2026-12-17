@@ -27,6 +27,21 @@ Items with no note are left alone.
 
 Newest first.
 
+## Deleting a save: Claude's calls (8.43, D264)
+
+- **How it confirms:** the title's own window asks "Delete {name}, level {level} {class}, in slot {slot}? They will
+  be gone for good.", and its Delete wakes only once DELETE is typed (any case). As far as Claude remembers, WoW asks
+  for the word only above some level and a plain Okay/Cancel below it, but isn't sure. Typing it for every save, or a
+  plain Delete/Cancel for a level 0 character? (`dist/verify/delete-ask-Pixel-9-Pro.png`)
+- **Delete sits beside each slot,** greyed on an empty one, not one Delete under the list for the slot picked as WoW
+  has it (there is no picked slot here: a tap loads). Fine? (`dist/verify/delete-slots-Pixel-9-Pro.png`)
+- **A save that can't be read can be deleted too,** with "Delete what's in slot {slot}? It can't be read, and will be
+  gone for good." Fine?
+- **The words** (placeholders): the button "Delete", "Type DELETE to confirm.", "Cancel", and after it "{name} is gone.
+  The guest book keeps their name." or "Slot {slot} is empty." on the Load page.
+- **New game and import still ask with the browser's own box** when they write over a game; only Delete has the
+  window's own. Move those two into the window too?
+
 ## The player record: Claude's calls (8.40, D262)
 
 - **An imported game written over a slot counts as written over:** the character it replaces gets "Never heard from

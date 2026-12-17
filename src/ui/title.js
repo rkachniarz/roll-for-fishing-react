@@ -1,6 +1,6 @@
 // @ts-check
 // The title screen (D80, D134): continue, a new game, load one, or read one from a file (9.3), each into
-// one of three save slots; the water behind it with fish from every slot. Loading settles what a game
+// one of three save slots, or delete one (8.43); the water behind it with fish from every slot. Loading settles what a game
 // left under way: a dive is over, Jump In's fish landed, a minigame lost (14.1), a spot since switched
 // off for the demo left (D228). And the way back to it from the menu, and a game written to a file.
 
@@ -11,7 +11,7 @@ import { finishMinigame, leaveDemo } from '../engine/events.js';
 import { owedLevels, settlePerks } from '../engine/perks.js';
 import { levelFor } from '../engine/state.js';
 import { content } from '../generated/content.js';
-import { exportGame, importGame, lastSlot, listSlots, retireGame, saveGame } from '../save.js';
+import { deleteGame, exportGame, importGame, lastSlot, listSlots, retireGame, saveGame } from '../save.js';
 import { t } from '../strings.js';
 import { openCreation } from './creation.js';
 import { dropDice } from './desk-dice.js';
@@ -64,8 +64,9 @@ function pickSaveFile() {
 /**
  * @param {'main' | 'new' | 'load' | 'import'} view
  * @param {GameState} [imported]  For 'import': the game from a file, to put in a slot.
+ * @param {string} [said]  Words in place of the usual prompt: what a delete just did (8.43).
  */
-export function openTitle(view = 'main', imported) {
+export function openTitle(view = 'main', imported, said) {
   const dialog = /** @type {HTMLDialogElement} */ ($('title'));
   $('titleName').textContent = t('title.name');
   /** @param {string} text @param {() => void} onclick @param {string} [id] */
@@ -119,6 +120,50 @@ export function openTitle(view = 'main', imported) {
       promptPlayer();
     });
 
+  /**
+   * Deleting a save (8.43, D264): WoW's way, the word DELETE typed before the button wakes, in the title's own window
+   * (never the browser's confirm). Cancel goes back to the Load page with the slot as it was. Deleting writes the
+   * character into the guest book first if they reached level 1 (`deleteGame`, D262); the player record stays.
+   * @param {import('../save.js').Loaded & { slot: number }} saved
+   */
+  const askDelete = (saved) => {
+    const c = saved.state?.character;
+    $('titlePrompt').textContent = c
+      ? t('title.deleteAsk', { name: c.name, level: levelFor(c.xp), className: t(className(c.classId, c.gender)), slot: saved.slot })
+      : t('title.deleteAskBroken', { slot: saved.slot });
+    const field = document.createElement('label');
+    field.className = 'delete-word';
+    const hint = document.createElement('span');
+    hint.textContent = t('title.deleteType');
+    const input = Object.assign(document.createElement('input'), { type: 'text', id: 'deleteWord', autocomplete: 'off', spellcheck: false });
+    // A phone's keyboard starts in capitals; the word is taken in any case.
+    input.setAttribute('autocapitalize', 'characters');
+    field.append(hint, input);
+    const typed = () => input.value.trim().toUpperCase() === t('title.deleteWord').toUpperCase();
+    const yes = button(
+      t('title.deleteYes'),
+      () => {
+        if (!typed()) return;
+        const line = deleteGame(storage, saved.slot);
+        openTitle('load', undefined, line ? t('title.deletedBook', { name: line.name }) : t('title.deleted', { slot: saved.slot }));
+      },
+      'deleteYes',
+    );
+    yes.disabled = true;
+    input.oninput = () => {
+      yes.disabled = !typed();
+    };
+    input.onkeydown = (e) => {
+      if (e.key === 'Enter') yes.click();
+    };
+    const no = button(t('title.deleteNo'), () => openTitle('load'), 'deleteNo');
+    const buttons = document.createElement('div');
+    buttons.className = 'delete-buttons';
+    buttons.append(yes, no);
+    $('titleMenu').replaceChildren(field, buttons);
+    input.focus();
+  };
+
   if (view === 'main') {
     $('titlePrompt').textContent = '';
     // Continue: the game played last, if it's still there.
@@ -131,7 +176,8 @@ export function openTitle(view = 'main', imported) {
     );
   } else {
     $('titlePrompt').textContent =
-      view === 'import' ? t('title.pickImport', { name: imported?.character.name ?? '' }) : t(view === 'new' ? 'title.pickNew' : 'title.pickLoad');
+      said ??
+      (view === 'import' ?t('title.pickImport', { name: imported?.character.name ?? '' }) : t(view === 'new' ? 'title.pickNew' : 'title.pickLoad'));
     const slots = listSlots(storage).map((saved) => {
       const b = button('', () => {}, `slot-${saved.slot}`);
       b.className = 'slot-choice';
@@ -152,6 +198,15 @@ export function openTitle(view = 'main', imported) {
       if (view === 'load') {
         b.disabled = !saved.state;
         b.onclick = () => play(saved);
+        // Delete beside each slot, as WoW's character screen has Delete Character (8.43, D264); greyed on an empty one.
+        const del = button(t('title.delete'), () => askDelete(saved), `delete-${saved.slot}`);
+        del.className = 'slot-delete';
+        del.disabled = !saved.state && !saved.error;
+        del.setAttribute('aria-label', t('title.deleteLabel', { slot: saved.slot }));
+        const row = document.createElement('div');
+        row.className = 'slot-row';
+        row.append(b, del);
+        return row;
       } else if (view === 'import' && imported) {
         b.onclick = () => {
           const taken = saved.state

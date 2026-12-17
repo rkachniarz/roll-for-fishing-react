@@ -1634,6 +1634,44 @@ body[data-title] .hud {
   cursor: default;
 }
 
+/* Deleting a save (8.43, D264): Delete beside each slot on the Load page, as
+   WoW's character screen has Delete Character; then the word typed to confirm. */
+.slot-row {
+  display: flex;
+  gap: 8px;
+}
+
+.slot-row .slot-choice {
+  flex: 1;
+  min-width: 0;
+}
+
+.title .slot-delete {
+  flex: none;
+}
+
+.title .slot-delete:disabled,
+.delete-buttons button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.delete-word {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--muted);
+}
+
+.delete-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.delete-buttons button {
+  flex: 1;
+}
+
 /* ---------- Perks (D96) ---------- */
 
 /* A perk to choose: the character button glows, as WoW's does for a talent point. */

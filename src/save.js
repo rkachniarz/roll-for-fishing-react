@@ -256,12 +256,14 @@ export function retireGame(storage, slot) {
 }
 
 /**
- * A slot emptied, its character into the guest book first (`retireGame`).
+ * A slot emptied, its character into the guest book first (`retireGame`); the title screen's Delete (8.43).
  * @param {Storage} storage
  * @param {number} slot
+ * @returns {import('./engine/player.js').BookLine | null}  The guest book's line written, if any.
  */
 export function deleteGame(storage, slot) {
-  retireGame(storage, slot);
+  const line = retireGame(storage, slot);
   storage.removeItem(key(slot));
   if (lastSlot(storage) === slot) storage.removeItem(LAST_KEY);
+  return line;
 }

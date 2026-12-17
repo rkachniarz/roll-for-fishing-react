@@ -150,12 +150,12 @@ test('a character of level 1 or more written over or deleted goes into the guest
   // Deleted: the line, then the slot empty, and Continue no longer points at it.
   saveGame(storage, 2, level1);
   assert.equal(lastSlot(storage), 2);
-  deleteGame(storage, 2);
+  assert.equal(deleteGame(storage, 2)?.name, 'Borek', 'the line written, for the title screen to say');
   assert.equal(storage.data[slotKey(2)], undefined);
   assert.equal(lastSlot(storage), null);
   assert.equal(loadPlayer(storage).book.length, 2);
-  deleteGame(storage, 1);
-  assert.equal(loadPlayer(storage).book.length, 2, 'level 0 deleted: no line');
+  assert.equal(deleteGame(storage, 1), null, 'level 0 deleted: no line');
+  assert.equal(loadPlayer(storage).book.length, 2);
 
   // A save that can't be read leaves no line, and can still be deleted.
   storage.setItem(slotKey(3), '{broken');

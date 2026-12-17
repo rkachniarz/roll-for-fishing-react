@@ -1844,6 +1844,74 @@ await check('the player record: a new character finds the cat by the fire; the o
   await page.screenshot({ path: 'dist/verify/player-record.png' });
 });
 
+for (const [name, device] of [
+  ['desktop', DESKTOP],
+  ['Pixel 9 Pro', PIXEL],
+]) {
+  await check(`deleting a save on ${name}: asks first, Cancel keeps it, DELETE typed empties it into the guest book, the cat stays (8.43)`, device, '?seed=1', async (page) => {
+    // The confirmation is the title's own window, never the browser's (D264).
+    let browserDialogs = 0;
+    page.on('dialog', (d) => {
+      browserDialogs++;
+      d.dismiss();
+    });
+    // Slot 1's character at level 1, and the cat by the inn's fire in the player record.
+    await page.evaluate(() => {
+      const save = JSON.parse(localStorage.getItem('roll-for-fishing:save:1') ?? '{}');
+      save.character.xp = 10;
+      localStorage.setItem('roll-for-fishing:save:1', JSON.stringify(save));
+      localStorage.setItem('roll-for-fishing:player', JSON.stringify({ version: 1, flags: { 'cat-met': true, 'cat-trust': 14, 'cat-named': true, 'cat-at-inn': true }, names: { cat: 'Smudge' }, achievements: {}, book: [] }));
+    });
+    await page.reload();
+    await page.waitForSelector('#title[open]', { timeout: 15000 });
+    const who = await page.evaluate(() => JSON.parse(localStorage.getItem('roll-for-fishing:save:1') ?? '{}').character.name);
+    const stored = () =>
+      page.evaluate(() => ({ slot: localStorage.getItem('roll-for-fishing:save:1'), record: JSON.parse(localStorage.getItem('roll-for-fishing:player') ?? '{}') }));
+    /** Every button and the field inside the title window, inside the screen, at least 44 tall (R8.7). */
+    const fits = () =>
+      page.evaluate(() => {
+        const w = /** @type {Element} */ (document.getElementById('title')).getBoundingClientRect();
+        const bad = [...document.querySelectorAll('#titleMenu button, #deleteWord')]
+          .map((e) => ({ id: e.id || e.textContent, r: e.getBoundingClientRect() }))
+          .filter(({ r }) => r.left < w.left - 0.5 || r.right > w.right + 0.5 || r.height < 43.5);
+        return { ok: !bad.length && w.right <= innerWidth && w.left >= 0, detail: bad.map((b) => b.id).join() };
+      });
+    await page.click('#titleLoad');
+    const row = await fits();
+    report(`deleting a save on ${name}: a Delete beside each slot, greyed on an empty one, inside the window`, (await page.isEnabled('#delete-1')) && (await page.isDisabled('#delete-2')) && row.ok, row.detail);
+    await page.screenshot({ path: `dist/verify/delete-slots-${name.replace(/ /g, '-')}.png` });
+
+    await page.click('#delete-1');
+    const ask = (await page.textContent('#titlePrompt')) ?? '';
+    const asking = await fits();
+    report(
+      `deleting a save on ${name}: Delete asks first, naming the character, its button asleep until the word is typed`,
+      ask.includes(who) && (await page.isVisible('#deleteWord')) && (await page.isDisabled('#deleteYes')) && browserDialogs === 0 && asking.ok,
+      `${ask} ${asking.detail}`,
+    );
+    await page.screenshot({ path: `dist/verify/delete-ask-${name.replace(/ /g, '-')}.png` });
+    await page.click('#deleteNo');
+    const kept = await stored();
+    report(`deleting a save on ${name}: Cancel keeps the slot, back on the Load page`, kept.slot !== null && !kept.record.book?.length && (await page.isEnabled('#slot-1')));
+
+    await page.click('#delete-1');
+    await page.fill('#deleteWord', 'delet');
+    const half = await page.isDisabled('#deleteYes');
+    await page.fill('#deleteWord', 'delete');
+    report(`deleting a save on ${name}: the word wakes the button, in any case`, half && (await page.isEnabled('#deleteYes')));
+    await page.click('#deleteYes');
+    const gone = await stored();
+    const line = gone.record.book?.[0];
+    report(`deleting a save on ${name}: the slot empty`, gone.slot === null && (await page.isDisabled('#slot-1')) && (await page.isDisabled('#delete-1')));
+    report(`deleting a save on ${name}: the guest book's line, never heard from again`, gone.record.book?.length === 1 && line.name === who && line.ending === 'gone' && line.level >= 1, JSON.stringify(gone.record.book));
+    report(`deleting a save on ${name}: the page says so`, ((await page.textContent('#titlePrompt')) ?? '').includes(who));
+    report(`deleting a save on ${name}: the cat stays in the player record`, gone.record.flags?.['cat-at-inn'] === true && gone.record.names?.cat === 'Smudge', JSON.stringify(gone.record));
+    report(`deleting a save on ${name}: never the browser's confirm`, browserDialogs === 0);
+    await page.click('#titleBack');
+    report(`deleting a save on ${name}: no Continue to the game deleted`, !(await page.isVisible('#titleContinue')));
+  });
+}
+
 await check("the old cat: on the square by its stage, fed from a tap; asleep by the inn's fire, the petting opens, Leave ends it (8.9)", DESKTOP, '?seed=1', async (page) => {
   /**
    * The saved game, changed and loaded again: in town by day, the old cat met, with these flags and names (the player

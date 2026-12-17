@@ -1793,3 +1793,15 @@ and D219 (the last with all of the phase stood in on the engine before it); what
   the list, the record surviving a new game in another slot, two tabs, the guest book on overwrite and delete, and the
   export; a verify check writes a new game over a level-1 character and finds the cat asleep by the fire, by its
   name. The old cat's verify check now puts the cat in the record.
+
+## Deleting a save (2026-12-17)
+
+- **8.43** Deleting a save (D264). A Delete beside each slot on the title screen's Load page (`src/ui/title.js`,
+  `askDelete`), greyed on an empty slot, live on a saved game and on a save that can't be read. It asks in the title's
+  own window, as WoW's Delete Character does: the character's name, level and class, then its Delete wakes only once
+  DELETE is typed (any case); Cancel goes back to the Load page with the slot untouched. Deleting calls `deleteGame`
+  (D262), which now returns the guest book's line, and the Load page says what happened. `test/player.test.js` checks
+  the returned line; a verify check, on the desktop and at the Pixel 9 Pro's 427 px, checks that Delete asks first and
+  fits the window, that Cancel keeps the slot, that a half-typed word keeps Delete asleep, and that DELETE empties the
+  slot, writes "Never heard from again." for the level-1 character, keeps the cat in the player record, drops Continue
+  and never opens the browser's own box.
