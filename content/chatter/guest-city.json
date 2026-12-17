@@ -26,6 +26,7 @@
     { "id": "news-green-sun", "text": "The priests call the green sun a blessing. Feast days, one after another.", "reasons": ["green-sun"] },
     { "id": "news-grieving", "text": "Black cloth on every door in the City.", "city": ["grieving"] },
     { "id": "news-plague", "text": "The plague's in the low quarter. I left as soon as I could.", "reasons": ["capital-plague"] },
-    { "id": "news-incursion", "text": "A lord's son killed out on the frontier. The City blames the Wild Folk.", "reasons": ["incursion-death"] }
+    { "id": "news-incursion", "text": "A lord's son killed out on the frontier. The City blames the Wild Folk.", "reasons": ["incursion-death"] },
+    { "id": "friends-kingdom", "text": "The King's men about. The roads will be safe, then.", "with": ["kingdom"], "feel": "warm" }
   ]
 }

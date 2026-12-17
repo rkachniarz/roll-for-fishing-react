@@ -16,7 +16,9 @@
 //   where what they came for takes them (`GOAL_SEATS`), else on round the room (`OVERFLOW`). At most `CROWD_MOST`
 //   figures stand in the room besides the innkeeper, the regulars' own figures counted by the day's list; anyone who
 //   walks in to a full room is in the list only until a place frees, and takes the next that does, from that moment,
-//   quietly (8.41, D257): nobody seated moves.
+//   quietly (8.41, D257): nobody seated moves. Who sits with whom (8.39, D261): someone whose group is cool with the
+//   group of anyone at the big table keeps away from it, and someone warm with another group sitting there joins
+//   them, by how the groups felt as the day was rolled (`InnDay.feel`, standings.js).
 // Trap: The seating reads the day's visits only, never flags, timers or bags: a regular counts against the cap while
 //   the day's list has them in, whatever else their figure needs (the Drunk still counts once the bog has him), and
 //   the people their events bring (`listed`) never count. Reading today's flags at a past arrival would re-seat the
@@ -40,6 +42,7 @@ import { meetsAll } from './events.js';
 import { dayParts, inTheInn, memoryKey, visitor } from './inn.js';
 import { jobName } from './people.js';
 import { gradeOf } from './harvest.js';
+import { pairKey } from './standings.js';
 import { t } from '../strings.js';
 
 /** @typedef {import('./state.js').GameState} GameState */
@@ -102,6 +105,14 @@ export const TABLE_SHARE = 2 / 3;
  * @knob
  */
 export const GOAL_SEATS = { drink: 'bar', trade: 'dice', news: 'dice', rest: 'fire' };
+
+/**
+ * Where someone kept from the big table goes when their errand names no place (D261): their group is cool with
+ * someone's sitting there, so they take the bar. Claude's.
+ * @type {Seat}
+ * @knob
+ */
+export const COOL_SEAT = 'bar';
 
 /** Where someone goes on to when the place they wanted is full, in turn (8.34): the next free place. @knob */
 export const OVERFLOW = /** @type {Seat[]} */ (['table', 'bar', 'fire', 'dice']);
@@ -240,8 +251,11 @@ export function seatDay(state) {
   const crowd = day.visits.filter((v) => !v.id || !own.has(v.id)).sort((a, b) => a.arrive - b.arrive || memoryKey(a).localeCompare(memoryKey(b)));
   const regulars = day.visits.filter((v) => v.id && own.has(v.id));
   const standing = (/** @type {number} */ t) => regulars.filter((r) => r.arrive <= t && t < r.leave).length;
-  /** @type {Map<string, { place: string, leave: number }>} */
+  /** @type {Map<string, { place: string, leave: number, group: Group }>} */
   const taken = new Map();
+  // How the groups felt as the day began (D261): kept on the day, so a dial moved mid-day re-seats nobody.
+  const feelBetween = (/** @type {Group} */ a, /** @type {Group} */ b) => (a === b ? 'warm' : day.feel?.[pairKey(a, b)] ?? 'neutral');
+  const atTable = () => [...taken.values()].filter((s) => PLACES.find((p) => p.id === s.place)?.at === 'table').map((s) => s.group);
   /** @type {Visit[]} The list only, waiting for a place, in the order they came. */
   const waiting = [];
   // The moments a place can free: anyone leaving, the crowd or a regular.
@@ -249,22 +263,31 @@ export function seatDay(state) {
   let next = 0;
   /** A free place for someone, the one just left first, else the one they want, else on in turn. @param {Visit} v @param {string[]} left */
   const placeFor = (v, left) => {
-    const free = left.find((id) => !taken.has(id));
-    if (free) return free;
     const npc = visitor(state.seed, v, state.inn?.memories);
-    const want = wantedSeat(state.seed, memoryKey(v), npc.goals.visit);
-    for (const at of [want, ...OVERFLOW.filter((s) => s !== want)]) {
+    // Who sits with whom (D261): someone whose group is cool with anyone's at the big table keeps away from it, and
+    // goes where their errand takes them; someone not wanting it joins a warm group of another kind sitting there.
+    const table = atTable();
+    const cool = table.some((g) => feelBetween(npc.group, g) === 'cool');
+    const warm = table.some((g) => g !== npc.group && feelBetween(npc.group, g) === 'warm');
+    const allowed = (/** @type {string} */ id) => !cool || PLACES.find((p) => p.id === id)?.at !== 'table';
+    const free = left.find((id) => !taken.has(id) && allowed(id));
+    if (free) return { place: free, group: npc.group };
+    let want = wantedSeat(state.seed, memoryKey(v), npc.goals.visit);
+    if (cool && want === 'table') want = GOAL_SEATS[npc.goals.visit] ?? COOL_SEAT;
+    else if (!cool && warm) want = 'table';
+    for (const at of [want, ...OVERFLOW.filter((s) => s !== want && (!cool || s !== 'table'))]) {
       const place = PLACES.find((p) => p.at === at && !taken.has(p.id))?.id;
-      if (place) return place;
+      if (place) return { place, group: npc.group };
     }
     return null;
   };
   /** Seat `v` at `t` if the room has room. @param {Visit} v @param {number} t @param {string[]} left */
   const seat = (v, t, left) => {
     if (taken.size + standing(t) >= CROWD_MOST) return false;
-    const place = placeFor(v, left);
-    if (!place) return false;
-    taken.set(place, { place, leave: v.leave });
+    const found = placeFor(v, left);
+    if (!found) return false;
+    const { place } = found;
+    taken.set(place, { place, leave: v.leave, group: found.group });
     seating.set(memoryKey(v), { place, from: t });
     return true;
   };
@@ -344,8 +367,8 @@ export const crowdChatter = (group) => `guest-${group}`;
 export function guestTap(state, key, rand) {
   const who = guestName(state, key);
   if (!who) return null;
-  const { name, job, group, mood, harvest, news } = who;
-  return { name, job, who: t('crowd.who', { name, job }), line: pickLine(state, crowdChatter(group), rand, null, mood, harvest, news) };
+  const { name, job, group, mood, harvest, news, company } = who;
+  return { name, job, who: t('crowd.who', { name, job }), line: pickLine(state, crowdChatter(group), rand, null, mood, harvest, news, company) };
 }
 
 /**
@@ -353,9 +376,11 @@ export function guestTap(state, key, rand) {
  * null if they aren't in. Draws nothing, so the pointer passing over them changes nothing.
  * @param {GameState} state
  * @param {string} key  `memoryKey`.
- * @returns {{ name: string, job: string, group: Group, mood: string, harvest?: import('./chatter.js').HomeHarvest, news?: import('./city.js').News } | null}
+ * @returns {{ name: string, job: string, group: Group, mood: string, harvest?: import('./chatter.js').HomeHarvest, news?: import('./city.js').News,
+ *   company: import('./chatter.js').Company } | null}
  *   `harvest`: a farm guest's ring and its harvest, for their lines about it (8.35, D259). `news`: a traveller's
- *   news of the City, as their face in the people pool carries it, for their lines about it (8.38, D260).
+ *   news of the City, as their face in the people pool carries it, for their lines about it (8.38, D260). `company`:
+ *   who else is in, for their lines about them (8.39, D261).
  */
 export function guestName(state, key) {
   const visit = whoIsIn(state).find((v) => memoryKey(v) === key);
@@ -364,7 +389,29 @@ export function guestName(state, key) {
   const name = t('person.fullName', { name: t(npc.name), surname: npc.surname ? t(npc.surname) : '' }).trim();
   const harvest = npc.home === 'farms' && npc.ring ? { harvest: { ring: npc.ring, grade: gradeOf(state, npc.ring) } } : {};
   const news = visit.guest !== undefined ? state.inn?.folk?.faces.find((f) => f.n === visit.guest)?.news : undefined;
-  return { name, job: jobOf(npc), group: npc.group, mood: npc.mood, ...harvest, ...(news ? { news } : {}) };
+  return { name, job: jobOf(npc), group: npc.group, mood: npc.mood, ...harvest, ...(news ? { news } : {}), company: companyOf(state, key, npc.group) };
+}
+
+/**
+ * Who else is in the inn with someone (8.39, D261), for their lines about them: the others' groups, the named people
+ * among them, and what those are to the speaker's group (a tie's `as`, D240: the Onion Grandma is the Wild Folk's khan).
+ * @param {GameState} state
+ * @param {string} key  The speaker's `memoryKey`.
+ * @param {Group} group  The speaker's.
+ * @returns {import('./chatter.js').Company}
+ */
+export function companyOf(state, key, group) {
+  const others = whoIsIn(state).filter((v) => memoryKey(v) !== key).map((v) => ({ v, npc: visitor(state.seed, v, state.inn?.memories) }));
+  /** @type {Record<string, Group>} */
+  const groupOf = {};
+  for (const { v, npc } of others) if (v.id) groupOf[v.id] = npc.group;
+  return {
+    group,
+    groups: [...new Set(others.map(({ npc }) => npc.group))],
+    people: Object.keys(groupOf),
+    groupOf,
+    as: others.flatMap(({ npc }) => (npc.relationships ?? []).filter((r) => r.group === group && r.as).map((r) => /** @type {string} */ (r.as))),
+  };
 }
 
 /**

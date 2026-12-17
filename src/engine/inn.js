@@ -76,7 +76,9 @@ import { fewerTravellers, hear, moodPull, newsFor, travelMood, travelWeight } fr
  * @property {number} arrive
  * @property {number} leave
  *
- * @typedef {{ from: number, to: number, visits: Visit[] }} InnDay  From a sunrise to the next.
+ * @typedef {{ from: number, to: number, visits: Visit[], feel?: Record<string, 'warm' | 'cool'> }} InnDay  From a
+ *   sunrise to the next. `feel`: the pairs of groups warm or cool as the day was rolled (D261, standings.js's
+ *   `feelings`), which its seating reads; a day without it seats as if every pair were neutral.
  * @typedef {{ part: PartOfDay, from: number, to: number }} Stretch
  *
  * @typedef {Object} Memory  What the seed can't give back about a person who has come (D243): plain numbers and

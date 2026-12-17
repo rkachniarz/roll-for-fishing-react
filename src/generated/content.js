@@ -8038,6 +8038,15 @@ export const content = {
       "rarity": "poor",
       "value": 0
     },
+    "chunk-of-amber": {
+      "id": "chunk-of-amber",
+      "category": "stuff",
+      "name": "item.chunk-of-amber.name",
+      "flavor": "item.chunk-of-amber.flavor",
+      "rarity": "common",
+      "value": 10,
+      "placeholder": true
+    },
     "clump-of-hair": {
       "id": "clump-of-hair",
       "category": "junk",
@@ -9356,6 +9365,15 @@ export const content = {
         }
       ]
     },
+    "small-piece-of-amber": {
+      "id": "small-piece-of-amber",
+      "category": "stuff",
+      "name": "item.small-piece-of-amber.name",
+      "flavor": "item.small-piece-of-amber.flavor",
+      "rarity": "common",
+      "value": 4,
+      "placeholder": true
+    },
     "small-wheel": {
       "id": "small-wheel",
       "category": "junk",
@@ -10026,6 +10044,14 @@ export const content = {
             {
               "id": "waterwheel-plant",
               "weight": 2
+            },
+            {
+              "id": "small-piece-of-amber",
+              "weight": 4
+            },
+            {
+              "id": "chunk-of-amber",
+              "weight": 1
             }
           ],
           "events": [
@@ -17322,6 +17348,15 @@ export const content = {
             "incursion-death"
           ],
           "needs": []
+        },
+        {
+          "id": "friends-kingdom",
+          "text": "chatter.guest-city.lines.friends-kingdom.text",
+          "with": [
+            "kingdom"
+          ],
+          "feel": "warm",
+          "needs": []
         }
       ]
     },
@@ -17534,6 +17569,24 @@ export const content = {
             "grieving"
           ],
           "needs": []
+        },
+        {
+          "id": "side-eye-wild",
+          "text": "chatter.guest-kingdom.lines.side-eye-wild.text",
+          "with": [
+            "wildlands"
+          ],
+          "feel": "cool",
+          "needs": []
+        },
+        {
+          "id": "friends-city",
+          "text": "chatter.guest-kingdom.lines.friends-city.text",
+          "with": [
+            "city"
+          ],
+          "feel": "warm",
+          "needs": []
         }
       ]
     },
@@ -17627,6 +17680,15 @@ export const content = {
           "city": [
             "grieving"
           ],
+          "needs": []
+        },
+        {
+          "id": "side-eye-wild",
+          "text": "chatter.guest-settlers.lines.side-eye-wild.text",
+          "with": [
+            "wildlands"
+          ],
+          "feel": "cool",
           "needs": []
         }
       ]
@@ -17840,6 +17902,21 @@ export const content = {
             2
           ],
           "needs": []
+        },
+        {
+          "id": "friends-town",
+          "text": "chatter.guest-villagers.lines.friends-town.text",
+          "with": [
+            "townsfolk"
+          ],
+          "feel": "warm",
+          "needs": []
+        },
+        {
+          "id": "side-eye",
+          "text": "chatter.guest-villagers.lines.side-eye.text",
+          "feel": "cool",
+          "needs": []
         }
       ]
     },
@@ -17909,6 +17986,27 @@ export const content = {
             "glad",
             "content"
           ],
+          "needs": []
+        },
+        {
+          "id": "khan",
+          "text": "chatter.guest-wildlands.lines.khan.text",
+          "as": "khan",
+          "needs": []
+        },
+        {
+          "id": "side-eye-kingdom",
+          "text": "chatter.guest-wildlands.lines.side-eye-kingdom.text",
+          "with": [
+            "kingdom"
+          ],
+          "feel": "cool",
+          "needs": []
+        },
+        {
+          "id": "side-eye",
+          "text": "chatter.guest-wildlands.lines.side-eye.text",
+          "feel": "cool",
           "needs": []
         }
       ]
@@ -20658,6 +20756,266 @@ export const content = {
         "x": 16,
         "y": 6
       }
+    },
+    "reputation": {
+      "id": "reputation",
+      "placeholder": true,
+      "groups": [
+        {
+          "id": "villagers",
+          "name": "rules.reputation.groups.villagers.name"
+        },
+        {
+          "id": "townsfolk",
+          "name": "rules.reputation.groups.townsfolk.name"
+        },
+        {
+          "id": "dwarves",
+          "name": "rules.reputation.groups.dwarves.name"
+        },
+        {
+          "id": "kingdom",
+          "name": "rules.reputation.groups.kingdom.name"
+        },
+        {
+          "id": "city",
+          "name": "rules.reputation.groups.city.name"
+        },
+        {
+          "id": "settlers",
+          "name": "rules.reputation.groups.settlers.name"
+        },
+        {
+          "id": "wildlands",
+          "name": "rules.reputation.groups.wildlands.name"
+        }
+      ],
+      "widths": {
+        "hated": 400,
+        "wary": 200,
+        "neutral": 200,
+        "liked": 400,
+        "beloved": 800
+      },
+      "acts": {
+        "small-fish": {
+          "wildlands": 2
+        },
+        "hid-runaway": {
+          "wildlands": 60,
+          "kingdom": -60,
+          "city": -30
+        },
+        "turned-in-runaway": {
+          "kingdom": 40,
+          "wildlands": -40
+        },
+        "amber": {
+          "wildlands": 15,
+          "city": -5
+        },
+        "honest": {
+          "wildlands": 10
+        },
+        "lie": {
+          "wildlands": -20
+        }
+      },
+      "smallBands": [
+        "tiny",
+        "small"
+      ],
+      "seesaw": 0.25,
+      "dials": [
+        {
+          "between": [
+            "villagers",
+            "townsfolk"
+          ],
+          "base": 50
+        },
+        {
+          "between": [
+            "villagers",
+            "dwarves"
+          ],
+          "base": 20
+        },
+        {
+          "between": [
+            "villagers",
+            "kingdom"
+          ],
+          "base": -10
+        },
+        {
+          "between": [
+            "villagers",
+            "city"
+          ],
+          "base": 40
+        },
+        {
+          "between": [
+            "villagers",
+            "settlers"
+          ],
+          "base": 10
+        },
+        {
+          "between": [
+            "villagers",
+            "wildlands"
+          ],
+          "base": 10
+        },
+        {
+          "between": [
+            "townsfolk",
+            "dwarves"
+          ],
+          "base": 30
+        },
+        {
+          "between": [
+            "townsfolk",
+            "kingdom"
+          ],
+          "base": 0
+        },
+        {
+          "between": [
+            "townsfolk",
+            "city"
+          ],
+          "base": 20
+        },
+        {
+          "between": [
+            "townsfolk",
+            "settlers"
+          ],
+          "base": 10
+        },
+        {
+          "between": [
+            "townsfolk",
+            "wildlands"
+          ],
+          "base": 0
+        },
+        {
+          "between": [
+            "dwarves",
+            "kingdom"
+          ],
+          "base": -10
+        },
+        {
+          "between": [
+            "dwarves",
+            "city"
+          ],
+          "base": 10
+        },
+        {
+          "between": [
+            "dwarves",
+            "settlers"
+          ],
+          "base": 0
+        },
+        {
+          "between": [
+            "dwarves",
+            "wildlands"
+          ],
+          "base": -10
+        },
+        {
+          "between": [
+            "kingdom",
+            "city"
+          ],
+          "base": 50
+        },
+        {
+          "between": [
+            "kingdom",
+            "settlers"
+          ],
+          "base": 30
+        },
+        {
+          "between": [
+            "kingdom",
+            "wildlands"
+          ],
+          "base": -50
+        },
+        {
+          "between": [
+            "city",
+            "settlers"
+          ],
+          "base": 10
+        },
+        {
+          "between": [
+            "city",
+            "wildlands"
+          ],
+          "base": -20
+        },
+        {
+          "between": [
+            "settlers",
+            "wildlands"
+          ],
+          "base": -30
+        }
+      ],
+      "moves": [
+        {
+          "id": "city-tense",
+          "city": "tense",
+          "between": [
+            "kingdom",
+            "wildlands"
+          ],
+          "by": -20
+        },
+        {
+          "id": "incursion-death",
+          "reason": "incursion-death",
+          "between": [
+            "villagers",
+            "wildlands"
+          ],
+          "by": -15
+        },
+        {
+          "id": "blood-moon",
+          "omen": "blood",
+          "between": [
+            "villagers",
+            "wildlands"
+          ],
+          "by": -30
+        },
+        {
+          "id": "green-sun",
+          "omen": "green",
+          "between": [
+            "villagers",
+            "wildlands"
+          ],
+          "by": 10
+        }
+      ],
+      "drift": 2,
+      "warm": 30,
+      "cool": -20
     },
     "size-bands": {
       "id": "size-bands",
@@ -27499,6 +27857,10 @@ export const content = {
                   "kind": "flag",
                   "name": "bounty-board",
                   "set": true
+                },
+                {
+                  "kind": "act",
+                  "id": "turned-in-runaway"
                 }
               ]
             },
@@ -27526,6 +27888,10 @@ export const content = {
                   "add": 2,
                   "unit": "casts",
                   "here": false
+                },
+                {
+                  "kind": "act",
+                  "id": "hid-runaway"
                 }
               ]
             }
@@ -29626,6 +29992,8 @@ export const strings = {
     "item.canadian-waterweed.flavor": "Grows fast enough to choke a lake, and breathes out bubbles in the sun.",
     "item.candle-stump.name": "A candle stump",
     "item.candle-stump.flavor": "Waxy.",
+    "item.chunk-of-amber.name": "Chunk of Amber",
+    "item.chunk-of-amber.flavor": "A fist of golden amber with a gnat caught in it forever. The Wild Folk would carve it; the City would sell it.",
     "item.clump-of-hair.name": "A clump of hair",
     "item.clump-of-hair.flavor": "You hope this was a wig.",
     "item.cork-bobber.name": "Cork bobber",
@@ -29789,6 +30157,8 @@ export const strings = {
     "item.small-bag-of-tiny-rocks.flavor": "Looks like someone lost their collection.",
     "item.small-fish.name": "Small fish",
     "item.small-fish.flavor": "A Tiny catch, still wriggling. Something bigger will want it.",
+    "item.small-piece-of-amber.name": "Small Piece of Amber",
+    "item.small-piece-of-amber.flavor": "A drop of old honey turned to stone, warm in the hand. The Wild Folk prize it.",
     "item.small-wheel.name": "Small wheel",
     "item.small-wheel.flavor": "Hopefully it was a third.",
     "item.snail-shell.name": "Snail shell",
@@ -30738,6 +31108,7 @@ export const strings = {
     "chatter.guest-city.lines.news-grieving.text": "Black cloth on every door in the City.",
     "chatter.guest-city.lines.news-plague.text": "The plague's in the low quarter. I left as soon as I could.",
     "chatter.guest-city.lines.news-incursion.text": "A lord's son killed out on the frontier. The City blames the Wild Folk.",
+    "chatter.guest-city.lines.friends-kingdom.text": "The King's men about. The roads will be safe, then.",
     "chatter.guest-dwarves.lines.road.text": "Long road. Good ale, though.",
     "chatter.guest-dwarves.lines.stone.text": "Soft stone round here. Soft everything.",
     "chatter.guest-dwarves.lines.glad.text": "Ha! A fine table, this.",
@@ -30763,6 +31134,8 @@ export const strings = {
     "chatter.guest-kingdom.lines.news-blood-moon.text": "Red moon. The captain's doubled the watch at the forts.",
     "chatter.guest-kingdom.lines.news-celebrating.text": "The City's celebrating, I hear. Maybe we'll see an extra ration.",
     "chatter.guest-kingdom.lines.news-grieving.text": "Bad news from the City. The men are quiet.",
+    "chatter.guest-kingdom.lines.side-eye-wild.text": "Wild Folk under this roof? Mind your purse.",
+    "chatter.guest-kingdom.lines.friends-city.text": "Good to see City faces this far out.",
     "chatter.guest-settlers.lines.west.text": "West tomorrow, if the axle holds.",
     "chatter.guest-settlers.lines.land.text": "They say the land out there is free.",
     "chatter.guest-settlers.lines.glad.text": "A roof for the night. Bless this place.",
@@ -30774,6 +31147,7 @@ export const strings = {
     "chatter.guest-settlers.lines.news-tense.text": "Folk on the road say the City's on edge.",
     "chatter.guest-settlers.lines.news-celebrating.text": "They were dancing in every village we passed. Some news from the City.",
     "chatter.guest-settlers.lines.news-grieving.text": "We passed mourners on the road from the City.",
+    "chatter.guest-settlers.lines.side-eye-wild.text": "Those steppe folk. They want the land we were promised.",
     "chatter.guest-townsfolk.lines.evening.text": "Same faces, same stew. I like it.",
     "chatter.guest-townsfolk.lines.news.text": "Heard there's a caravan coming. Or going.",
     "chatter.guest-townsfolk.lines.busy.text": "Busy day. Busy, busy.",
@@ -30797,6 +31171,8 @@ export const strings = {
     "chatter.guest-villagers.lines.lean-rye.text": "The rye came in poor. Bread'll be dear by spring.",
     "chatter.guest-villagers.lines.fat-year.text": "A year to remember. I brought a little extra for the pot.",
     "chatter.guest-villagers.lines.fat-potatoes.text": "Potatoes the size of your fist this year. Both fists.",
+    "chatter.guest-villagers.lines.friends-town.text": "Town folk at the table. Pass the bread, neighbour.",
+    "chatter.guest-villagers.lines.side-eye.text": "Some I'd not sit down with, mind.",
     "chatter.guest-wildlands.lines.steppe.text": "The steppe is wide. This room is small.",
     "chatter.guest-wildlands.lines.horses.text": "Your horses here are fat.",
     "chatter.guest-wildlands.lines.glad.text": "Good food. You share it well.",
@@ -30805,6 +31181,9 @@ export const strings = {
     "chatter.guest-wildlands.lines.worried.text": "The moon has been red in my dreams.",
     "chatter.guest-wildlands.lines.drunk.text": "Kyzył Kagan sees all! Even this.",
     "chatter.guest-wildlands.lines.good-stew.text": "Good pot. Warm in the belly.",
+    "chatter.guest-wildlands.lines.khan.text": "Ah, the khan is here.",
+    "chatter.guest-wildlands.lines.side-eye-kingdom.text": "Soldiers. Keep your hands where we can see them.",
+    "chatter.guest-wildlands.lines.side-eye.text": "Some here look at us like wolves at the fold.",
     "chatter.guild-man.lines.a-moment.text": "A moment of your time.",
     "chatter.guild-man.lines.rats-returned.text": "The rat problem has returned.",
     "chatter.guild-man.lines.not-nineteen.text": "Twenty ratfish. Not nineteen.",
@@ -30990,6 +31369,13 @@ export const strings = {
     "rules.pantry.ingredients.berries.name": "Bilberries",
     "rules.pantry.ingredients.rosehips.name": "Rosehips",
     "rules.pantry.ingredients.prunes.name": "Prunes",
+    "rules.reputation.groups.villagers.name": "Villagers",
+    "rules.reputation.groups.townsfolk.name": "Townsfolk",
+    "rules.reputation.groups.dwarves.name": "Dwarves of Ferrstad",
+    "rules.reputation.groups.kingdom.name": "The Kingdom",
+    "rules.reputation.groups.city.name": "The City",
+    "rules.reputation.groups.settlers.name": "Settlers",
+    "rules.reputation.groups.wildlands.name": "The Wildlands",
     "rules.size-bands.bands.tiny.name": "Tiny",
     "rules.size-bands.bands.small.name": "Small",
     "rules.size-bands.bands.medium.name": "Medium",
@@ -31642,6 +32028,7 @@ export const placeholderKeys = [
   "chatter.guest-city.lines.angry.text",
   "chatter.guest-city.lines.bored.text",
   "chatter.guest-city.lines.drunk.text",
+  "chatter.guest-city.lines.friends-kingdom.text",
   "chatter.guest-city.lines.glad.text",
   "chatter.guest-city.lines.good-stew.text",
   "chatter.guest-city.lines.market.text",
@@ -31675,6 +32062,7 @@ export const placeholderKeys = [
   "chatter.guest-dwarves.lines.tired.text",
   "chatter.guest-dwarves.lines.worried.text",
   "chatter.guest-kingdom.lines.drunk.text",
+  "chatter.guest-kingdom.lines.friends-city.text",
   "chatter.guest-kingdom.lines.glad.text",
   "chatter.guest-kingdom.lines.good-stew.text",
   "chatter.guest-kingdom.lines.impatient.text",
@@ -31686,6 +32074,7 @@ export const placeholderKeys = [
   "chatter.guest-kingdom.lines.news-tense.text",
   "chatter.guest-kingdom.lines.orders.text",
   "chatter.guest-kingdom.lines.road.text",
+  "chatter.guest-kingdom.lines.side-eye-wild.text",
   "chatter.guest-kingdom.lines.tired.text",
   "chatter.guest-kingdom.lines.worried.text",
   "chatter.guest-settlers.lines.drunk.text",
@@ -31696,6 +32085,7 @@ export const placeholderKeys = [
   "chatter.guest-settlers.lines.news-celebrating.text",
   "chatter.guest-settlers.lines.news-grieving.text",
   "chatter.guest-settlers.lines.news-tense.text",
+  "chatter.guest-settlers.lines.side-eye-wild.text",
   "chatter.guest-settlers.lines.tired.text",
   "chatter.guest-settlers.lines.west.text",
   "chatter.guest-settlers.lines.worried.text",
@@ -31711,6 +32101,7 @@ export const placeholderKeys = [
   "chatter.guest-villagers.lines.fat-potatoes.text",
   "chatter.guest-villagers.lines.fat-year.text",
   "chatter.guest-villagers.lines.feet.text",
+  "chatter.guest-villagers.lines.friends-town.text",
   "chatter.guest-villagers.lines.good-stew.text",
   "chatter.guest-villagers.lines.harvest.text",
   "chatter.guest-villagers.lines.lean-garden.text",
@@ -31719,6 +32110,7 @@ export const placeholderKeys = [
   "chatter.guest-villagers.lines.lean-rye.text",
   "chatter.guest-villagers.lines.lean-year.text",
   "chatter.guest-villagers.lines.long-walk.text",
+  "chatter.guest-villagers.lines.side-eye.text",
   "chatter.guest-villagers.lines.taxes.text",
   "chatter.guest-villagers.lines.weather.text",
   "chatter.guest-villagers.lines.worry.text",
@@ -31728,6 +32120,9 @@ export const placeholderKeys = [
   "chatter.guest-wildlands.lines.glad.text",
   "chatter.guest-wildlands.lines.good-stew.text",
   "chatter.guest-wildlands.lines.horses.text",
+  "chatter.guest-wildlands.lines.khan.text",
+  "chatter.guest-wildlands.lines.side-eye-kingdom.text",
+  "chatter.guest-wildlands.lines.side-eye.text",
   "chatter.guest-wildlands.lines.steppe.text",
   "chatter.guest-wildlands.lines.worried.text",
   "chatter.guild-man.lines.ladder.text",
@@ -32326,6 +32721,8 @@ export const placeholderKeys = [
   "item.calming-draught.flavor",
   "item.calming-draught.name",
   "item.canadian-waterweed.flavor",
+  "item.chunk-of-amber.flavor",
+  "item.chunk-of-amber.name",
   "item.elven-cogwheel.flavor",
   "item.elven-cogwheel.name",
   "item.floating-water-plantain.flavor",
@@ -32380,6 +32777,8 @@ export const placeholderKeys = [
   "item.race-starter.name",
   "item.shiny-fish-scales.flavor",
   "item.shiny-pebble.flavor",
+  "item.small-piece-of-amber.flavor",
+  "item.small-piece-of-amber.name",
   "item.snap-elixir.flavor",
   "item.snap-elixir.name",
   "item.veil-elixir.flavor",
@@ -32550,6 +32949,13 @@ export const placeholderKeys = [
   "rules.pantry.ingredients.turnip.name",
   "rules.pantry.ingredients.white-cabbage.name",
   "rules.pantry.ingredients.young-carrots.name",
+  "rules.reputation.groups.city.name",
+  "rules.reputation.groups.dwarves.name",
+  "rules.reputation.groups.kingdom.name",
+  "rules.reputation.groups.settlers.name",
+  "rules.reputation.groups.townsfolk.name",
+  "rules.reputation.groups.villagers.name",
+  "rules.reputation.groups.wildlands.name",
   "rules.stew.hearty.name",
   "rules.stew.name",
   "vendor.alchemist.name",

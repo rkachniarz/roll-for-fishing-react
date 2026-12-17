@@ -16,7 +16,10 @@
 // The inn's crowd (8.34, D256): a guest speaks only when tapped (`tapOnly`, `sayNow`), a line from their group's
 // file for their mood (a line's `moods`), with their name and job over it (`tag`); a farm guest's lines about the
 // harvest only for their own ring's grade (a line's `harvests` and `rings`, 8.35, D259); a traveller's lines about the
-// City only for the news they carry (a line's `city` and `reasons`, 8.38, D260).
+// City only for the news they carry (a line's `city` and `reasons`, 8.38, D260); lines about who else is in (8.39,
+// D261) only while they are: a line's `with` (a group or a named person in the room), `feel` (how the speaker's group
+// feels about that group now, warm or cool, standings.js) and `as` (someone in whose tie to the speaker's group has
+// that `as`, D240: the Onion Grandma, the Wild Folk's khan).
 //
 // Calls (8.25, D201): a line marked `"call": true` is a person calling the
 // player over. While a speaker has a call whose needs are met and it isn't
@@ -40,6 +43,7 @@
 import { content } from '../generated/content.js';
 import { meetsAll } from './events.js';
 import { championClass, championsHere } from './champions.js';
+import { feel } from './standings.js';
 
 /** @typedef {import('./state.js').GameState} GameState */
 /** @typedef {import('./hotspots.js').Hotspot} Hotspot */
@@ -117,15 +121,42 @@ function linesOf(id) {
  *   harvest (8.35, D259), for the lines with `harvests` and `rings`.
  * @typedef {import('./city.js').News} News  A traveller's news of the City (8.38, D260), for the lines with `city`
  *   and `reasons`.
+ * @typedef {Object} Company  Who else is in the inn with a guest (8.39, D261), for the lines with `with`, `feel` and
+ *   `as`.
+ * @property {import('./people.js').Group} group  The speaker's own.
+ * @property {import('./people.js').Group[]} groups  The groups of the others in.
+ * @property {string[]} people  The named people among them, by id.
+ * @property {Record<string, import('./people.js').Group>} groupOf  Each named person's group, by id.
+ * @property {string[]} as  What the others are to the speaker's group (a tie's `as`, D240): `khan`.
  */
+
+/**
+ * Whether a line about who else is in can be said (8.39, D261): someone it names (`with`, a group or a named person)
+ * is in, and, with `feel`, the speaker's group feels so about theirs now; `feel` alone, any other group in felt so;
+ * `as`, someone in is that to the speaker's group.
+ * @param {GameState} state @param {any} line @param {Company} [company]
+ */
+function companyMet(state, line, company) {
+  if (!line.with && !line.feel && !line.as) return true;
+  if (!company) return false;
+  if (line.as && !company.as.includes(line.as)) return false;
+  const named = line.with
+    ? line.with.flatMap((/** @type {string} */ w) => (company.people.includes(w) ? [company.groupOf[w]] : company.groups.includes(w) ? [w] : []))
+    : company.groups.filter((g) => g !== company.group);
+  if (line.with && !named.length) return false;
+  return !line.feel || named.some((g) => g !== company.group && feel(state, company.group, g) === line.feel);
+}
 
 /**
  * Whether a line can be said now: its needs met, and for a guest at the inn, in a mood it is for (8.34) and, for a
  * line about the harvest, from a ring whose harvest it is for (8.35, D259) and, for a line about the City, by a
- * traveller carrying news of a mood (`city`) and a reason (`reasons`) it is for (8.38, D260).
+ * traveller carrying news of a mood (`city`) and a reason (`reasons`) it is for (8.38, D260); and with the company it
+ * is about in (8.39, D261, `companyMet`).
  * @param {GameState} state @param {any} line @param {string} [mood] @param {HomeHarvest} [harvest] @param {News} [news]
+ * @param {Company} [company]
  */
-const metNow = (state, line, mood, harvest, news) =>
+const metNow = (state, line, mood, harvest, news, company) =>
+  companyMet(state, line, company) &&
   (!line.moods || (mood !== undefined && line.moods.includes(mood))) &&
   (!line.harvests || (harvest !== undefined && line.harvests.includes(harvest.grade) && (!line.rings || line.rings.includes(harvest.ring)))) &&
   (!(line.city || line.reasons) || (news !== undefined && (!line.city || line.city.includes(news.mood)) && (!line.reasons || line.reasons.includes(news.reason)))) &&
@@ -230,12 +261,13 @@ export function quietCalls(state, id) {
  * @param {string} [mood]
  * @param {HomeHarvest} [harvest]
  * @param {News} [news]
+ * @param {Company} [company]  Who else is in with a guest (8.39).
  * @returns {string[]}
  */
-export function choicesNow(state, id, mood, harvest, news) {
+export function choicesNow(state, id, mood, harvest, news, company) {
   const calls = callsNow(state, id);
   if (calls.length && !quieted(state, id)) return calls;
-  return linesOf(id).filter((l) => !l.call && metNow(state, l, mood, harvest, news)).map((l) => l.text);
+  return linesOf(id).filter((l) => !l.call && metNow(state, l, mood, harvest, news, company)).map((l) => l.text);
 }
 
 /**
@@ -248,9 +280,10 @@ export function choicesNow(state, id, mood, harvest, news) {
  * @param {string} [mood]
  * @param {HomeHarvest} [harvest]
  * @param {News} [news]
+ * @param {Company} [company]  Who else is in with a guest (8.39).
  */
-export function pickLine(state, id, rand, last = null, mood, harvest, news) {
-  const lines = choicesNow(state, id, mood, harvest, news);
+export function pickLine(state, id, rand, last = null, mood, harvest, news, company) {
+  const lines = choicesNow(state, id, mood, harvest, news, company);
   const fresh = lines.length > 1 && last ? lines.filter((l) => l !== last) : lines;
   if (!fresh.length) return null;
   return fresh[Math.floor(rand() * fresh.length)];

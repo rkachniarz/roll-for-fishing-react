@@ -337,6 +337,14 @@
         {
           "id": "waterwheel-plant",
           "weight": 2
+        },
+        {
+          "id": "small-piece-of-amber",
+          "weight": 4
+        },
+        {
+          "id": "chunk-of-amber",
+          "weight": 1
         }
       ],
       "events": [

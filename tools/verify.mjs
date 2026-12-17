@@ -1506,6 +1506,35 @@ await check("the City's mood: the dev bench shows the true mood and what the inn
   report("the City's mood: the inn has heard only the start's Calm", /the inn has heard: calm \(The taxes collected without trouble\)/.test(text), text.match(/the inn has heard:[^.]*\./)?.[0] ?? 'no heard line');
 });
 
+await check('the reputation pane: the groups met, each a bar through its step, no numbers (8.39)', PHONE, '?seed=1', async (page) => {
+  // The saved game: three groups met, the Wildlands a quarter into Liked, the Kingdom most of the way through Wary.
+  await page.evaluate(() => {
+    const save = JSON.parse(localStorage.getItem('roll-for-fishing:save:1') ?? '{}');
+    save.standings = { ...save.standings, met: ['wildlands', 'kingdom', 'villagers'], points: { wildlands: 300, kingdom: -60 } };
+    localStorage.setItem('roll-for-fishing:save:1', JSON.stringify(save));
+  });
+  await page.reload();
+  await loadFrom(page, 1);
+  await page.waitForSelector('body[data-phase="idle"]', { timeout: 15000 });
+  if (await page.isVisible('#event[open]')) await page.keyboard.press('Escape');
+  await page.click('#journal');
+  report('the reputation pane: the journal opens on its catches', (await page.getAttribute('#journal-tab-catches', 'aria-selected')) === 'true');
+  await page.click('#journal-tab-reputation');
+  const rows = await page.$$eval('#reputation .rep-row', (els) =>
+    els.map((el) => ({ group: /** @type {HTMLElement} */ (el).dataset.group, step: el.querySelector('.rep-step')?.textContent, fill: /** @type {HTMLElement} */ (el.querySelector('.rep-fill'))?.style.width, colour: getComputedStyle(/** @type {Element} */ (el.querySelector('.rep-fill'))).backgroundColor })),
+  );
+  report('the reputation pane: the groups met, in the rules\' order', rows.map((r) => r.group).join() === 'villagers,kingdom,wildlands', JSON.stringify(rows));
+  report('the reputation pane: each step named on its bar', rows.map((r) => r.step).join() === 'Neutral,Wary,Liked', JSON.stringify(rows));
+  report('the reputation pane: the bar how far through the step', rows.map((r) => r.fill).join() === '0%,70%,25%', JSON.stringify(rows));
+  report('the reputation pane: coloured by the step', new Set(rows.map((r) => r.colour)).size === 3, JSON.stringify(rows));
+  const text = (await page.textContent('#reputation')) ?? '';
+  report('the reputation pane: no numbers', !/\d/.test(text), text);
+  const box = await page.locator('#reputation').boundingBox();
+  const pane = await page.locator('#paneBody').boundingBox();
+  report('the reputation pane: fits the phone\'s pane', Boolean(box && pane && box.width <= pane.width + 1), JSON.stringify({ box, pane }));
+  await page.screenshot({ path: 'dist/verify/reputation.png' });
+});
+
 await check('the aquarium: Feed takes live bait, then the smallest fish a hunter could eat, then is refused (13.14)', DESKTOP, '?seed=1', async (page) => {
   // The saved game, in the room with the aquarium, a pike in the tank, worms in the bags and two fish in the bucket.
   await page.evaluate(() => {

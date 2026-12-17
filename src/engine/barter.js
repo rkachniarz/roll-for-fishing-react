@@ -9,8 +9,8 @@
 // `trades-alchemist`, and per offer `trades-alchemist-potion-of-breath`.
 //
 // Trap: Conservation (D140) counts in the flag `endangered-released` through `conserve`, called
-// from both release paths, `letGo` and `releaseFish`. Each marks the fish `released` as it goes back
-// into the pool, so letting it go again counts nothing (D203).
+// from both release paths, `letGo` and `releaseFish`, as a small fish's green act is (`releasedSmall`, D261). Each
+// marks the fish `released` as it goes back into the pool, so letting it go again counts nothing (D203).
 //  A test wants two endangered kinds per spot (one in the tower's pool), so adding a fish to a spot
 //   or marking one endangered can fail it.
 
@@ -27,6 +27,7 @@ import { fishInBucket, valuesFor } from './game.js';
 import { bowlOf, canEat, emptyStew, ladle, potentNow, putFish, stewEffects, tasteFactor } from './stew.js';
 import { doJob, jobsHere } from './inn-jobs.js';
 import { stepTime } from './passage.js';
+import { releasedSmall } from './standings.js';
 
 export { bowlOf, stewEffects, tasteFactor };
 
@@ -195,7 +196,8 @@ export function letGo(state, index) {
   const { champion, ...plain } = /** @type {FishInstance & { champion?: string }} */ (fish);
   // Marked as let go: it counts for the Conservationist only once, however often it comes back (D203).
   joinPool(next, { ...plain, tries: 0, released: true });
-  return { state: next, events: [{ type: 'released', fish }, ...conserve(next, fish)] };
+  // A small fish let go is a green act (8.39, D261), once a fish as the Conservationist counts.
+  return { state: next, events: [{ type: 'released', fish }, ...conserve(next, fish), ...releasedSmall(next, fish)] };
 }
 
 /** The counter among the flags (R18.4's kind): endangered fish a Conservationist has let go. */

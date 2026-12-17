@@ -276,7 +276,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | yellow-perch | stew |
 | zander | stew |
 
-## items (43)
+## items (45)
 
 | id | what is a placeholder |
 |---|---|
@@ -285,6 +285,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | arcana-of-fish-explosions | flavor |
 | calming-draught | all of it |
 | canadian-waterweed | flavor |
+| chunk-of-amber | all of it |
 | elven-cogwheel | all of it |
 | floating-water-plantain | flavor |
 | glimmer-draught | all of it |
@@ -317,6 +318,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | race-starter | all of it |
 | shiny-fish-scales | flavor |
 | shiny-pebble | flavor |
+| small-piece-of-amber | all of it |
 | snap-elixir | all of it |
 | veil-elixir | all of it |
 | warm-woolen-hat | all of it |
@@ -400,7 +402,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | polish | description |
 | sushi-enjoyer | description |
 
-## rules (17)
+## rules (18)
 
 | id | what is a placeholder |
 |---|---|
@@ -417,6 +419,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | personality | all of it |
 | plants | factor |
 | pool | all of it |
+| reputation | all of it |
 | sky | all of it |
 | spawning | all of it |
 | stew | all of it |

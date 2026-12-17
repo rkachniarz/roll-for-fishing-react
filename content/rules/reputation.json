@@ -1,0 +1,57 @@
+{
+  "$schema": "../../schemas/reputation.schema.json",
+  "id": "reputation",
+  "placeholder": true,
+  "groups": [
+    { "id": "villagers", "name": "Villagers" },
+    { "id": "townsfolk", "name": "Townsfolk" },
+    { "id": "dwarves", "name": "Dwarves of Ferrstad" },
+    { "id": "kingdom", "name": "The Kingdom" },
+    { "id": "city", "name": "The City" },
+    { "id": "settlers", "name": "Settlers" },
+    { "id": "wildlands", "name": "The Wildlands" }
+  ],
+  "widths": { "hated": 400, "wary": 200, "neutral": 200, "liked": 400, "beloved": 800 },
+  "acts": {
+    "small-fish": { "wildlands": 2 },
+    "hid-runaway": { "wildlands": 60, "kingdom": -60, "city": -30 },
+    "turned-in-runaway": { "kingdom": 40, "wildlands": -40 },
+    "amber": { "wildlands": 15, "city": -5 },
+    "honest": { "wildlands": 10 },
+    "lie": { "wildlands": -20 }
+  },
+  "smallBands": ["tiny", "small"],
+  "seesaw": 0.25,
+  "dials": [
+    { "between": ["villagers", "townsfolk"], "base": 50 },
+    { "between": ["villagers", "dwarves"], "base": 20 },
+    { "between": ["villagers", "kingdom"], "base": -10 },
+    { "between": ["villagers", "city"], "base": 40 },
+    { "between": ["villagers", "settlers"], "base": 10 },
+    { "between": ["villagers", "wildlands"], "base": 10 },
+    { "between": ["townsfolk", "dwarves"], "base": 30 },
+    { "between": ["townsfolk", "kingdom"], "base": 0 },
+    { "between": ["townsfolk", "city"], "base": 20 },
+    { "between": ["townsfolk", "settlers"], "base": 10 },
+    { "between": ["townsfolk", "wildlands"], "base": 0 },
+    { "between": ["dwarves", "kingdom"], "base": -10 },
+    { "between": ["dwarves", "city"], "base": 10 },
+    { "between": ["dwarves", "settlers"], "base": 0 },
+    { "between": ["dwarves", "wildlands"], "base": -10 },
+    { "between": ["kingdom", "city"], "base": 50 },
+    { "between": ["kingdom", "settlers"], "base": 30 },
+    { "between": ["kingdom", "wildlands"], "base": -50 },
+    { "between": ["city", "settlers"], "base": 10 },
+    { "between": ["city", "wildlands"], "base": -20 },
+    { "between": ["settlers", "wildlands"], "base": -30 }
+  ],
+  "moves": [
+    { "id": "city-tense", "city": "tense", "between": ["kingdom", "wildlands"], "by": -20 },
+    { "id": "incursion-death", "reason": "incursion-death", "between": ["villagers", "wildlands"], "by": -15 },
+    { "id": "blood-moon", "omen": "blood", "between": ["villagers", "wildlands"], "by": -30 },
+    { "id": "green-sun", "omen": "green", "between": ["villagers", "wildlands"], "by": 10 }
+  ],
+  "drift": 2,
+  "warm": 30,
+  "cool": -20
+}

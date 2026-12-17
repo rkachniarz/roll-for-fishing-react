@@ -10,6 +10,9 @@
     { "id": "angry", "text": "They checked my name on the list twice.", "moods": ["angry", "impatient"] },
     { "id": "worried", "text": "The moon has been red in my dreams.", "moods": ["worried", "sad"] },
     { "id": "drunk", "text": "Kyzył Kagan sees all! Even this.", "moods": ["drunk"] },
-    { "id": "good-stew", "text": "Good pot. Warm in the belly.", "moods": ["glad", "content"] }
+    { "id": "good-stew", "text": "Good pot. Warm in the belly.", "moods": ["glad", "content"] },
+    { "id": "khan", "text": "Ah, the khan is here.", "as": "khan" },
+    { "id": "side-eye-kingdom", "text": "Soldiers. Keep your hands where we can see them.", "with": ["kingdom"], "feel": "cool" },
+    { "id": "side-eye", "text": "Some here look at us like wolves at the fold.", "feel": "cool" }
   ]
 }

@@ -1,7 +1,7 @@
 // @ts-check
-// The panes over the scene (R16.4): the character, the journal, the bucket, the barter window, who is in
-// the inn (D248), the menu, the settings and the dev bench, one at a time, and the bag beside them over the log (D83); the
-// map over the whole screen (12.1). What each pane holds is drawn by panels.js; this opens and closes
+// The panes over the scene (R16.4): the character, the journal (and its reputation tab, D261), the bucket, the barter
+// window, who is in the inn (D248), the menu, the settings and the dev bench, one at a time, and the bag beside them
+// over the log (D83); the map over the whole screen (12.1). What each pane holds is drawn by panels.js; this opens and closes
 // them, goes where the map says, and moves items: drag and drop and right-click (R8.1, R8.7, D83, D163),
 // and a paper-doll slot's list, WoW's flyout (T.3, D164).
 //
@@ -33,7 +33,7 @@ import { bagTab, rarityColour } from './links.js';
 import { fishLink, logEvents } from './log-lines.js';
 import { createMap } from './map.js';
 import { $, audio, bagOpen, castInProgress, DEV, devOverrides, extraSources, isWide, lineOut, log, pane, reducedMotion, save, setBagOpen, setPane, setSettings, setState, settings, state, storage } from './page.js';
-import { bagPane, bucketPane, guestsPane, journalPane, menuPane, playerPane, settingsPane, shopPane, slotFlyout } from './panels.js';
+import { bagPane, bucketPane, guestsPane, journalPane, journalTabs, menuPane, playerPane, reputationPane, settingsPane, shopPane, slotFlyout } from './panels.js';
 import { changeState, learnPerk, render } from './render.js';
 import { exportSave, toTitle } from './title.js';
 import { hideTip } from './tooltip.js';
@@ -47,6 +47,9 @@ let flyoutKey = /** @type {string | null} */ (null);
 
 /** @type {import('./panels.js').BagTab} */
 let bagTabShown = 'equipment';
+
+/** The journal's tab shown (8.39, D261): kept while the page is open, as the bag's is. @type {import('./panels.js').JournalTab} */
+let journalTabShown = 'catches';
 
 /** The game menu, or the settings opened from it, is over the scene. */
 export function menuOpen() {
@@ -152,7 +155,14 @@ export function renderPane() {
       if (flyoutKey) showFlyout(s);
       break;
     case 'journal':
-      body.replaceChildren(...journalPane(s, completionShown(s, valuesFor(s, extraSources()))));
+      // Two tabs (8.39, D261): what was caught and found, and the reputation pane.
+      body.replaceChildren(
+        journalTabs(journalTabShown, (tab) => {
+          journalTabShown = tab;
+          renderPane();
+        }),
+        ...(journalTabShown === 'reputation' ? reputationPane(s) : journalPane(s, completionShown(s, valuesFor(s, extraSources())))),
+      );
       break;
     case 'bucket':
       body.replaceChildren(...bucketPane(s, valuesFor(s, extraSources()).flat.bucketSize));

@@ -20,10 +20,9 @@ per task, the main session rerunning `npm run check` and committing each. Done a
 and 8.38 (D260, f1eda98); nothing is half-done or uncommitted. Next: 8.39, then 8.40, then push once at the end
 (night work). On restart: `git status`, `npm run check`, build 8.39, and delete this note once acted on.
 
-**Next (2026-12-16):** 8.38 is in (D260). The next tasks, in order: 8.39, 8.40, all refined with
-the owner. Still to refine: Tier 1's caravan as a sim of its own, and Tier 2/3 (the event words for the threads,
+**Next (2026-12-17):** 8.39 is in (D261). The next task: 8.40, refined with the owner. Still to refine: Tier 1's caravan as a sim of its own, and Tier 2/3 (the event words for the threads,
 Q-40, 8.15, 8.3, the Mage Tower, the fish lover, the lost fishers). The owner hasn't looked at the new inn and stew
-(8.32 to 8.37), the harvest (8.35) or the City's mood (8.38) in a browser yet.
+(8.32 to 8.37), the harvest (8.35), the City's mood (8.38) or the standings (8.39) in a browser yet.
 
 **Where things stand:** Phases 1 to 7, 10, 12 and 13 are done, with the testers' fixes (T.1–T.4). Phase 14, minigames
 from events, is done: fish-swim, the helped fish coming back, the water devil with fish-bombs, the fish race, and
@@ -39,7 +38,9 @@ remember (D240–D244), and the inn list in the game, rolled at sunrise and open
 pool of people about who come and go by the season (8.33, D254), and each of them eats from and adds to the stew's
 shared pot, where the player gives a fish to take a bowl (8.32, D255); the farms' harvest, graded late each summer from the
 year's weather, changes what their guests bring until the next (8.35, D259); the City's mood, rolled weekly and pushed by
-the omens and the harvest, reaches the inn late with travellers and changes who comes and what they say (8.38, D260). The room follows the list: the regulars stand
+the omens and the harvest, reaches the inn late with travellers and changes who comes and what they say (8.38, D260); the player's standing with each group shows on the journal's
+Reputation tab, moved by green acts and spread by a see-saw, and dials between groups, moved by the City and the
+omens, decide who sits with whom and what they say of each other (8.39, D261). The room follows the list: the regulars stand
 only while it has them in, and the guests, each with a job, sit as placeholder figures, mostly at the big table, a
 tap for their name, job and a line (8.34, D256). The old cat's whole trust arc is in town, from the first meeting to its
 naming and its place by the inn's fire, with the petting minigame ported (8.9, D249–D252). The rest of the stew as the world sim's end result (the inn jobs, the pot's picture, the guests' mood) is
@@ -352,7 +353,7 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
     <mood | reason>`; the dev bench shows both moods. Every change is a game event (`city`), logging nothing. All
     words placeholders.
 
-- [ ] **8.39** Standings in play: the reputation pane, the see-saw and the dials between groups (`docs/ideas.md`,
+- [x] **8.39** Standings in play: the reputation pane, the see-saw and the dials between groups (`docs/ideas.md`,
   "Standing, a see-saw" under "Frontier and Wildlands people"; D240's standings; the owner's answers of
   2026-12-16).
   - **A reputation pane in the book** (not the character pane), as WoW's Reputation tab (D29): each group the player
@@ -377,6 +378,18 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
   - **What the dials change:** chatter between groups when both are in the inn (D240's `as`: "Ah, the khan is
     here."; side-eye when cool), and who sits with whom (8.34's places: groups that like each other share the big
     table, cool ones keep apart).
+  - **Built** (D261; measured in history.md): `state.standings` (`src/engine/standings.js`, save version 48, no
+    stream): the player's points with each group on the ladder (`content/rules/reputation.json`, `widths`), the groups
+    met (in the inn while the player is, `groupsInInn` in `passage.js`, or named by an act), and the dials moved off
+    their base. The journal's Reputation tab (`reputationPane`, `src/ui/panels.js`). Green acts: a small fish let go
+    (`releasedSmall`, both release paths), the prisoner hidden or given up through a new effect word, `act:`
+    (`prisoner-guard.md`); `amber`, `honest`, `lie` ready, nothing giving them yet; the two ambers in the swamp's
+    white pool. The see-saw (`moveStanding`, `seesaw`); the dials moved by `city` and `omen` game events (`moves`),
+    drifting back each midnight. The seating by the feelings kept on the inn's day as rolled (`InnDay.feel`,
+    `feelings`); three new chatter line keys, `with`, `feel` and `as` (`companyOf` in `crowd.js`). A step crossed is a
+    game event, `standing`, told in the log. **For 8.40:** the standings stay in the slot (`state.standings`), not the
+    player record; read them through `standingsOf`, `standingWith`, `pointsWith` and `dial`, never
+    `state.standings` straight. All words placeholders.
 
 - [ ] **8.40** The player record: progress kept across characters (`docs/ideas.md`, "The player, not the
   character", its calls approved 2026-12-15; the owner's answers of 2026-12-16).
@@ -394,11 +407,23 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
   - **An exported save carries only its character,** not the player record (exporting the record is later).
   - The book's page to read comes with the lost fishers.
 
-- [ ] **8.42** Ferrstad's mood, a sister to the City's (8.38, D260); not refined yet (the owner, 2026-12-16). The
-  dwarven city state (`docs/ideas.md`, "Ferrstad" and "The last war with Ferrstad") has no mood of its own: today
-  it only appears in two of the City's Tense reasons. Questions for the owner before it starts: Ferrstad's moods and
-  reasons, whether it and the City's mood push each other, and what it changes at the inn (dwarf travellers' chatter,
-  who comes with the caravan). Most of the machinery carries over from `src/engine/city.js`.
+- [ ] **8.42** Ferrstad's mood, a sister to the City's (8.38, D260; the owner's answers of 2026-12-17). The dwarven
+  city state (`docs/ideas.md`, "Ferrstad" and "The last war with Ferrstad") has no mood of its own: today it only
+  appears in two of the City's Tense reasons. Most of the machinery carries over from `src/engine/city.js`.
+  - **The same four moods as the City** (Calm, Tense, Celebrating, Grieving), rolled weekly, each with a dwarven
+    reason (a new deep vein, a mine collapse, a grudge stirred up, the mages' great project…; placeholders, Claude's).
+  - **Shared reasons push both ways:** the tariff and war reasons belong to both. Either side turning Tense for one of
+    them gives the other a chance to turn Tense for the same reason the next week, as the omens push the City.
+    Reasons of its own (a plague, a mine collapse) stay at home.
+  - **Nothing else pushes it:** not the omens, not the harvest. Only the weekly roll and the City's shared reasons.
+  - **A grudge doesn't simply fade:** the same kind of weekly table as the City's, but once Tense, Ferrstad is slower
+    to calm down. Otherwise steady.
+  - **The news comes late with dwarf travellers,** as the City's comes with its travellers: a heard mood beside the
+    true one.
+  - **What it changes at the inn:** the dwarves' chatter leans on the mood and its reason; the innkeeper repeats it a
+    little once the news has arrived; Tense and Grieving bring fewer dwarf travellers, Celebrating more.
+  - **The caravan is left for later:** when the caravan's mood is built (`docs/ideas.md`, "The caravan's mood"),
+    Ferrstad's mood stands in for "what has happened in Ferrstad" there, instead of the d100. 8.42 doesn't touch it.
 
 - [ ] **8.15** The peoples in play (D188): what being a dwarf, a human or an orc changes for the player beyond looks,
   and an event branching on the player's people (`{race}` in event text came with 8.30, D231). Questions for
@@ -656,6 +681,14 @@ the owner or a place in a phase.
   scholar, the gourmet) are never remembered, so a good pot neither cheers nor warms them. Foraged and larder finds
   aren't a give: only a fish lets the player eat. The pork due and the fire's heat are kept in the pot, not shown
   anywhere. The picture's fleck places are drawn afresh as the pot changes, so they jump when an item comes or goes.
+- **Standings in play (8.39, D261):** a person's standing with the player is not yet inherited from their group's
+  (D240's "Them and the player"): the stew's warming (D258) still starts from the player's starting standing.
+  Nothing gives `amber`, `honest` or `lie` yet: amber has no use and no Wild Folk trader, and no event has a lie or an
+  honest answer to the Wild Folk. A group is met only at a half-hour step with the player in the inn, so walking in
+  and straight out meets nobody. A tie's `as` is matched by group only: the Onion Grandma's tie names the role "Wild
+  Folk", which no guest's job is, so any Wildlands guest greets her as the khan. Low standing costs nothing yet
+  beyond the bounty board the prisoner's flag already closes. The pane and the chatter lines are seen only in
+  headless Chromium (the pane) and node (the lines).
 - **The inn's crowd (8.34, D256):** the figures, their places, the tap's name and line, and the art sheet's "The inn's
   crowd" are seen in no browser, only in node; `tools/verify.mjs` taps a guest at the big table only when one sits
   there. The places were set by eye on the block-outs. A regular who walks in to a full room, and the gourmet and the
@@ -836,7 +869,8 @@ The owner's list of 2026-12-13, CR-23 and CR-24, is done.
   (D101) and Small fish (5.8), the Alchemist's potions and ingredients (8.6), the set pieces (8.7). *From Phase 10:
   the ten potions, the eight plants (the owner's names, Claude's flavour), the Shiny pebble, Alchemist's vial, Shiny
   fish scales, Mysterious resin and the Old torn doll, all on default icons. From Phase 11: the Warm woolen hat,
-  Heavyweight heavy weights, the Paralysing rod and the Adjustable line.*
+  Heavyweight heavy weights, the Paralysing rod and the Adjustable line. From 8.39: the Small Piece of Amber and the
+  Chunk of Amber, on default icons, their flavour Claude's.*
 - [ ] **CR-5** The town and its people (8.3, 8.6, 8.9): the inn, the scrap dealer, the Alchemist, the cat, and the
   portraits. *Replaces the squares and triangles: the town's buildings, the room and the aquarium (the room and the inn's main room now 3D
   box block-outs after the owner's plans, `src/scene/blockout.js`, still placeholders; the inn's big table, its own spot,
@@ -890,7 +924,8 @@ The owner's list of 2026-12-13, CR-23 and CR-24, is done.
 - [ ] **CR-20** The UI's art (`docs/ui.md`): the frames, buttons and window edges, which are all flat CSS today, with no
   drawing planned until the owner answers ui.md's question 2. *Placeholders:* the reading window (13.8, D202;
   `#book` in `index.html`, `.book` in `styles.css`), WoW's book frame as a flat parchment page (`#ead9ae`, a
-  `#a8875a` edge) in the dialogs' plain frame, with text buttons for Prev and Next where WoW has arrows.
+  `#a8875a` edge) in the dialogs' plain frame, with text buttons for Prev and Next where WoW has arrows. The
+  Reputation tab's bars (8.39, D261; `.rep-*` in `styles.css`): flat bars in WoW's reputation colours.
   *8.13's placeholders, all in
   `src/scene/faces.js` unless named: every head, ear, eye, brow, nose, mouth, beard, tusk, hair, hat and hood shape
   (plain ellipses, boxes and triangles); the shoulders and neck; the skin, hair, eye and clothes palettes
@@ -960,6 +995,10 @@ The owner's list of 2026-12-13, CR-23 and CR-24, is done.
   (`content/rules/fight-styles.json`), and six placeholder taste lines (`docs/placeholders.md` lists them).*
 - [ ] **CR-13** What the town's people say: the inn, the scrap dealer, the junk collector, the Alchemist, the raid
   orders (8.3, 8.6, 8.8, 8.12).
+  *From 8.39: the groups' names on the Reputation tab (`content/rules/reputation.json`), the tab's words and the
+  log's line for a step crossed (`journal.tab.*`, `reputation.none`, `log.standing` in `PLACEHOLDER_UI`), and the
+  guests' lines about who else is in (the `with`, `feel` lines in `content/chatter/guest-*.json`; the khan's is the
+  owner's).*
   *From 8.38: the City's mood's reasons and their names (`content/rules/city.json`), and the news lines of the
   travellers and the innkeeper (the `news-*` lines in `content/chatter/guest-city.json`, `guest-kingdom.json`,
   `guest-settlers.json`, `guest-dwarves.json` and `innkeeper.json`).*

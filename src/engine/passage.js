@@ -18,11 +18,12 @@ import { stepWater } from './spawning.js';
 import { stepWind, windStart } from './wind.js';
 import { partKey, stepPools } from './pool.js';
 import { omenNow, rollOmens } from './omens.js';
-import { stepInn } from './inn.js';
+import { inTheInn, stepInn, visitor } from './inn.js';
 import { stepStew } from './stew.js';
 import { stepJobs } from './inn-jobs.js';
 import { stepHarvest } from './harvest.js';
 import { stepCity } from './city.js';
+import { feelings, meet, stepStandings } from './standings.js';
 import { content } from '../generated/content.js';
 
 /** @typedef {import('./state.js').GameState} GameState */
@@ -34,7 +35,8 @@ import { content } from '../generated/content.js';
  * @param {GameState} state
  * @param {Record<string, Dice>} dice  The state's dice (diceFrom): the weather from `weather`, its direction from
  *   `wind`, the pools from `pool` and `condition`, the inn's day from `inn`, the pot from `stew`, today's
- *   inn jobs from `jobs`, the farms' harvest from `harvest`, the City's mood from `city`.
+ *   inn jobs from `jobs`, the farms' harvest from `harvest`, the City's mood from `city`. The standings (D261)
+ *   draw nothing.
  * @param {{ asleep?: boolean }} [how]  Asleep, buffs that hold (D172) don't run down, wherever the player is.
  * @returns {GameEvent[]}
  */
@@ -74,9 +76,14 @@ export function stepTime(state, dice, how = {}) {
   // The City's mood (D260), from its own stream: the omens and the harvest above push it, and once a week it is rolled,
   // before the inn's sunrise so the travellers arriving see this week's.
   events.push(...stepCity(state, events, dice.city));
-  // Who is in the inn, rolled at sunrise for the day ahead (D241, D248), from its own stream.
+  // The dials between groups (D261): moved by the City's mood and the omens above, drifting back each midnight.
+  stepStandings(state, events);
+  // Who is in the inn, rolled at sunrise for the day ahead (D241, D248), from its own stream; the day keeps how the
+  // groups feel about each other as it begins, for its seating (D261).
   const innDay = state.inn?.day;
-  stepInn(state, dice.inn);
+  if (stepInn(state, dice.inn) && state.inn) state.inn = { ...state.inn, day: { ...state.inn.day, feel: feelings(state) } };
+  // The groups in the inn while the player is there are met (D261): the reputation pane lists them.
+  meet(state, groupsInInn(state));
   // The shared pot (D255): the guests who walked in this step eat and bring, from its own stream.
   events.push(...stepStew(state, before, [innDay, state.inn?.day], dice.stew));
   // Today's inn jobs at sunrise (D258), from their own stream.
@@ -89,6 +96,19 @@ export function stepTime(state, dice, how = {}) {
   if (partKey(state) !== part) events.push(...stepPools(state, dice));
   events.push(...expireBuffs(state));
   return events;
+}
+
+/** The inn's views: its main room and its big table (D253). */
+const INN_SPOTS = ['inn', 'inn-table'];
+
+/**
+ * The groups of the people in the inn now, if the player is in it (D261); none anywhere else.
+ * @param {GameState} state
+ * @returns {import('./people.js').Group[]}
+ */
+export function groupsInInn(state) {
+  if (state.location !== 'town' || !INN_SPOTS.includes(/** @type {string} */ (state.spot)) || !state.inn) return [];
+  return inTheInn(state.inn.day, state.time).map((v) => visitor(state.seed, v, state.inn.memories).group);
 }
 
 /**

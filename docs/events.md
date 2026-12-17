@@ -180,6 +180,7 @@ They are checked when the slide opens. If a condition shows nothing, the spaces 
 | `trade: junk junk-collector` | every useless junk item in the bags goes, and their values, added up, pick the reward from the table (below) |
 | `pick: junk-tale 10` | one of 1 to 10 not picked before, at random from the `events` stream: sets the flag `junk-tale-3` and the counter `junk-tale` to 3; once all ten are picked, the counter goes to 0. A line told once each, in no set order (13.22, below) |
 | `buff: hornwort-tonic` | the player gets a buff from `content/buffs/` (it starts over if they have it already) |
+| `act: hid-runaway` | an act that moves the player's standing with the groups (8.39, D261): its points by group in `content/rules/reputation.json`'s `acts`, spread by the see-saw to each group's friends and rivals; the groups it names are met, and a step crossed is told in the log. `hid-runaway` and `turned-in-runaway` (the escaped prisoner, 8.18), `amber` (a piece brought to the Wild Folk), `honest` and `lie` (an answer to the Wild Folk; a lie told to anyone else counts for nothing, so give it only there) |
 | `wait: 2 hours` / `wait: morning` | time passes, as in waiting at the inn: the clock, the weather once per half hour, buffs that last game time (R17.2) |
 | `sleep:` | the player sleeps until the next morning and wakes with the buff `rested` (R17.4) |
 | `shop: alchemist` | the vendor's barter window opens once the event closes (`content/vendors/`, R18.2); `shop: stew` is the stew's pot, `shop: aquarium` the room's tank, `shop: inn-jobs` the inn jobs (8.37, D258) |
@@ -467,6 +468,9 @@ be said in two places: the Guild's man on the street and in the sewers is `guild
 | `rings` | a list | With `harvests`: only by a guest from one of these rings (1 to 4), for a line about that ring's crop. |
 | `city` | a list | For a traveller at the inn (8.38, D260): said only by one carrying news of the City in one of these moods (`calm`, `tense`, `celebrating`, `grieving`), the City's mood as it was when they left home. Left out, whatever the news; a local, or a traveller from beyond the news's reach (the Wildlands), never says a line that has it or `reasons`. |
 | `reasons` | a list | For a traveller at the inn (8.38, D260): only by one whose news is for one of these reasons (content/rules/city.json). With `city` too, both must hold. |
+| `with` | a list | For a guest at the inn (8.39, D261): said only while someone of one of these groups (`villagers`, `townsfolk`, `dwarves`, `kingdom`, `city`, `settlers`, `wildlands`) or one of these named people (`content/people/`) is in the inn with them. With `feel`, only of a group the speaker's feels so about. |
+| `feel` | `warm` / `cool` | For a guest at the inn (8.39, D261): said only while someone of another group is in whom the speaker's group feels so about now, by the dial between them (content/rules/reputation.json): a nod to friends, side-eye for rivals. |
+| `as` | a word | For a guest at the inn (8.39, D261): said only while someone is in whose tie to the speaker's group (a person's relationship to a whole group, D240) has this `as`: `"as": "khan"` for the Wild Folk's "Ah, the khan is here." with the Onion Grandma in. |
 | `placeholder` | `true` | A placeholder line (D124), listed in `docs/placeholders.md`; on the whole file, every line. |
 
 Each speaker speaks once a minute, the first time a moment after the player arrives, the speakers in a view spread

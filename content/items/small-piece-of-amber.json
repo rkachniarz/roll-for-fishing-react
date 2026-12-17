@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/item.schema.json",
+  "id": "small-piece-of-amber",
+  "category": "stuff",
+  "name": "Small Piece of Amber",
+  "flavor": "A drop of old honey turned to stone, warm in the hand. The Wild Folk prize it.",
+  "rarity": "common",
+  "value": 4,
+  "placeholder": true
+}

@@ -99,6 +99,7 @@ const TEXT = {
     ['hearty', 'name'],
     ['ingredients', '@', 'name'],
     ['jobs', '@', 'name'],
+    ['groups', '@', 'name'],
   ],
 };
 
@@ -377,6 +378,7 @@ export async function buildContent(root = ROOT) {
   checkPantry(all, errors);
   checkJobs(all, errors);
   checkCity(all, errors);
+  checkReputation(all, errors);
 
   // The demo's spots switched off (D228): each one real, and never where a new game starts.
   const demo = all.rules.demo;
@@ -814,6 +816,43 @@ function checkCity(all, errors) {
   for (const [m, p] of Object.entries(city.pull)) if (!moods.includes(p.mood)) errors.push(`${where}: pull.${m}: no mood "${p.mood}" in content/rules/personality.json`);
 }
 
+/** The groups the player has standing with (D240). */
+const GROUPS = ['villagers', 'townsfolk', 'dwarves', 'kingdom', 'city', 'settlers', 'wildlands'];
+
+/**
+ * Standings in play (8.39, D261): every step of the ladder has a width and every width a step, each group is listed
+ * once, a pair has one dial and never a group with itself, the small bands are real, a move names a real reason.
+ * @param {Record<string, any>} all
+ * @param {string[]} errors
+ */
+function checkReputation(all, errors) {
+  const rep = all.rules.reputation;
+  if (!rep) return errors.push('content/rules/reputation.json: missing');
+  const where = 'content/rules/reputation.json';
+  const steps = (all.rules.standings?.standings ?? []).map((/** @type {{ id: string }} */ s) => s.id);
+  for (const s of steps) if (!(s in rep.widths)) errors.push(`${where}: widths: none for "${s}"`);
+  for (const s of Object.keys(rep.widths)) if (!steps.includes(s)) errors.push(`${where}: widths: "${s}" is no standing in content/rules/standings.json`);
+  const listed = rep.groups.map((/** @type {{ id: string }} */ g) => g.id);
+  for (const g of GROUPS) if (listed.filter((/** @type {string} */ x) => x === g).length !== 1) errors.push(`${where}: groups: "${g}" must be listed once`);
+  const pairs = new Set();
+  for (const d of rep.dials) {
+    const [a, b] = d.between;
+    if (a === b) errors.push(`${where}: dials: "${a}" with itself`);
+    const key = [a, b].sort().join('/');
+    if (pairs.has(key)) errors.push(`${where}: dials: two for ${key}`);
+    pairs.add(key);
+  }
+  const bands = (all.rules['size-bands']?.bands ?? []).map((/** @type {{ id: string }} */ b) => b.id);
+  for (const b of rep.smallBands) if (!bands.includes(b)) errors.push(`${where}: smallBands: no band "${b}" in content/rules/size-bands.json`);
+  const reasons = new Set(['calm', 'tense', 'celebrating', 'grieving'].flatMap((m) => (all.rules.city?.reasons?.[m] ?? []).map((/** @type {{ id: string }} */ r) => r.id)));
+  for (const m of rep.moves) {
+    if (Number(Boolean(m.city)) + Number(Boolean(m.reason)) + Number(Boolean(m.omen)) !== 1) errors.push(`${where}: moves (${m.id}): give one of city, reason or omen`);
+    if (m.reason && !reasons.has(m.reason)) errors.push(`${where}: moves (${m.id}): no reason "${m.reason}" in content/rules/city.json`);
+  }
+  if (rep.warm <= rep.cool) errors.push(`${where}: warm must be above cool`);
+  for (const act of ['small-fish', 'hid-runaway', 'turned-in-runaway']) if (!rep.acts[act]) errors.push(`${where}: acts: the game needs "${act}"`);
+}
+
 /**
  * A guest's jobs (8.34, D256): every list names jobs there are, every group has a list of its own to fall back on,
  * and a more particular list is for a group and a home there are (and a ring of the farms).
@@ -1060,6 +1099,11 @@ function checkEvents(all, errors, warnings, root) {
       ids.add(line.id);
       for (const mood of line.moods ?? []) if (!all.rules.personality?.moods.includes(mood)) errors.push(`${at}: no mood "${mood}" in content/rules/personality.json`);
       for (const reason of line.reasons ?? []) if (!cityReasons.has(reason)) errors.push(`${at}: no reason "${reason}" in content/rules/city.json`);
+      // Lines about who else is in (8.39, D261): `with` a group or a named person, `as` a tie's word someone has.
+      for (const w of line.with ?? []) if (!GROUPS.includes(w) && !all.people?.[w]) errors.push(`${at}: with: "${w}" is no group nor person in content/people/`);
+      if (line.as && !Object.values(all.people ?? {}).some((p) => (p.relationships ?? []).some((/** @type {{ as?: string }} */ r) => r.as === line.as))) {
+        errors.push(`${at}: as: no one in content/people/ is "${line.as}" to a group`);
+      }
       line.needs = (line.needs ?? []).map((/** @type {string} */ words) => {
         const need = parseNeed(words);
         if (typeof need === 'string') errors.push(`${at}: ${need}`);
@@ -1138,6 +1182,7 @@ function checkEvents(all, errors, warnings, root) {
           if (effect.kind === 'place' && !all.locations[effect.location]) errors.push(`${where} (${id}): no location "${effect.location}"`);
           if (effect.kind === 'set' && !all.sets?.[effect.set]) errors.push(`${where} (${id}): no set "${effect.set}"`);
           if (effect.kind === 'buff' && !all.buffs?.[effect.id]) errors.push(`${where} (${id}): no buff "${effect.id}"`);
+          if (effect.kind === 'act' && !all.rules.reputation?.acts?.[effect.id]) errors.push(`${where} (${id}): no act "${effect.id}" in content/rules/reputation.json`);
           if (effect.kind === 'shop' && !all.vendors?.[effect.id]) errors.push(`${where} (${id}): no vendor "${effect.id}"`);
           if (effect.kind === 'sleep' && !all.buffs?.rested) errors.push(`${where} (${id}): sleeping gives the buff "rested", and there is none`);
           if (effect.kind === 'learn') {

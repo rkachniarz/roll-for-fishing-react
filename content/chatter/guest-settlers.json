@@ -13,6 +13,7 @@
     { "id": "good-stew", "text": "A meal like this makes the road worth it.", "moods": ["glad", "content"] },
     { "id": "news-tense", "text": "Folk on the road say the City's on edge.", "city": ["tense"] },
     { "id": "news-celebrating", "text": "They were dancing in every village we passed. Some news from the City.", "city": ["celebrating"] },
-    { "id": "news-grieving", "text": "We passed mourners on the road from the City.", "city": ["grieving"] }
+    { "id": "news-grieving", "text": "We passed mourners on the road from the City.", "city": ["grieving"] },
+    { "id": "side-eye-wild", "text": "Those steppe folk. They want the land we were promised.", "with": ["wildlands"], "feel": "cool" }
   ]
 }

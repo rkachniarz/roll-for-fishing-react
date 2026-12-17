@@ -76,6 +76,7 @@ import { joinPool } from './pool.js';
 import { inTheInn } from './inn.js';
 import { RINGS, gradeOf } from './harvest.js';
 import { heardIs } from './city.js';
+import { standingAct } from './standings.js';
 
 /** @typedef {import('./state.js').GameState} GameState */
 /** @typedef {import('./game.js').GameEvent} GameEvent */
@@ -948,6 +949,9 @@ function applyEffect(state, effect, dice) {
     }
     case 'buff':
       return giveBuff(state, effect.id);
+    case 'act':
+      // An act that moves the player's standing with the groups, and the see-saw (8.39, D261).
+      return standingAct(state, effect.id);
     case 'shop':
       // The barter window, once the event has closed (R18.2).
       state.shop = effect.id;

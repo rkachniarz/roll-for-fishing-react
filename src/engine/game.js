@@ -69,6 +69,7 @@ import { aimedAt, driftPool, joinPool, lookSkill, lookUnderwater, tended } from 
 import { waterNow } from './spawning.js';
 import { moonNow } from './moon.js';
 import { conserve, tankMeals } from './barter.js';
+import { releasedSmall } from './standings.js';
 import { championAt, championClass, championSources, championsHere, findChampion, poolKey, removeChampion, updateChampions } from './champions.js';
 
 export { poolKey };
@@ -1320,7 +1321,7 @@ export function releaseFish(state, choice) {
   const { champion, ...plain } = released;
   joinPool(next, { ...plain, tries: 0, released: true });
   /** @type {GameEvent[]} */
-  const events = [{ type: 'released', fish: released }, ...conserve(next, released)];
+  const events = [{ type: 'released', fish: released }, ...conserve(next, released), ...releasedSmall(next, released)];
   lightKept(next, choice !== 'new', events);
   return { state: next, events };
 }

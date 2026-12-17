@@ -27,6 +27,47 @@ Items with no note are left alone.
 
 Newest first.
 
+## Standings in play: Claude's calls (8.39, D261)
+
+Every number is a knob in `content/rules/reputation.json` (`docs/knobs.md`); the measurements are in
+`docs/history.md`. To see it in the game: the journal's Reputation tab, once you've sat in the inn with someone in;
+hide or give up the escaped prisoner at the reedy shore, or let small fish go, and watch the bars.
+
+- **The bar's size:** Neutral and Wary 200 points wide, Hated and Liked 400, Beloved 800, the player starting at
+  Neutral's bottom. A small fish let go is +2 with the Wildlands, so a hundred of them reach Liked; hiding the
+  runaway is +60 (Wildlands), -60 (Kingdom), -30 (City). Too slow, too fast?
+- **The Wildlands as one group:** the green acts raise the Wildlands, D240's group for orcs, goblins, the Wild Folk,
+  adventurers and scholars alike, named "The Wildlands" on the pane. Should the Wild Folk be a group of their own, or
+  the row called "Wild Folk"? The other names (Villagers, Townsfolk, Dwarves of Ferrstad, The Kingdom, The City,
+  Settlers) are placeholders too.
+- **Giving the runaway up** is an act too, the other way (Kingdom +40, Wildlands -40), beside the guard's own
+  `guard-rep`. Or should only the green side count?
+- **Small fish:** the Tiny and Small bands, once a fish, on both ways of letting one go (from the bucket, or the one
+  just caught when the bucket is full). Any species, or only some?
+- **The see-saw's strength:** a quarter of each change, times the dial between the groups: hiding the runaway also
+  costs the settlers about 10 points. Enough to feel, or should friends and rivals move more?
+- **The dials' starting values:** the villagers and the townsfolk 50, the Kingdom and the City 50, the City and the
+  villagers 40, the townsfolk and the dwarves 30, the Kingdom and the settlers 30; the Kingdom and the Wildlands -50,
+  the settlers and the Wildlands -30, the City and the Wildlands -20; the villagers and the Wildlands 10 (mild
+  curiosity); the Kingdom with the villagers and the dwarves -10 (taxes, the old war); the rest near 0. Warm at 30,
+  cool at -20. Which feel wrong?
+- **What moves them:** the City turning Tense cools the Kingdom and the Wildlands (-20); a death blamed on an
+  incursion cools the villagers' curiosity (-15); a blood moon makes the villagers wary of the Wildlands (-30); the
+  green sun warms them (+10, Claude's addition). Each drifts back 2 a day. The dials read the City's true mood, not
+  what the inn has heard: right?
+- **Met:** a group shows on the pane once someone of it was in the inn while you were there, or an act named it.
+  The pane starts empty. Should the villagers and the townsfolk be known from the start?
+- **The log's line:** "Standing with The Wildlands: Liked." when a step is crossed, either way, as WoW's "You are now
+  Friendly with…". Words placeholders.
+- **The bars' colours:** WoW's reputation colours (red, orange, yellow, green, teal), the same in both themes.
+- **Who sits with whom:** someone cool with a group at the big table takes the bar or where their errand takes them;
+  someone warm with another group sitting there joins them. Measured: the table goes from four in five of the crowd
+  to three in four.
+- **The chatter lines** about who else is in: one side-eye and one nod per group or so, and the owner's "Ah, the khan
+  is here." for the Wild Folk with the Onion Grandma in. All but the khan's are placeholders (`?ph`).
+- **Amber:** "Small Piece of Amber" and "Chunk of Amber" in the swamp's white items, weights 4 and 1 against the
+  hornwort's 20, worth 4 and 10. Their flavour text is a placeholder.
+
 ## The City's mood: Claude's calls (8.38, D260)
 
 Every number is a knob in `content/rules/city.json` (`docs/knobs.md`); the measurements are in `docs/history.md`. To

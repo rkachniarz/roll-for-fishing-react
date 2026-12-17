@@ -7,6 +7,7 @@ import { championClass } from '../engine/champions.js';
 import { fishWeight } from '../engine/fish.js';
 import { lookStage } from '../engine/pool.js';
 import { ingredient } from '../engine/stew.js';
+import { groupName, stepName } from '../engine/standings.js';
 import { content } from '../generated/content.js';
 import { t, tParts } from '../strings.js';
 import { floatText } from './floater.js';
@@ -206,6 +207,9 @@ function describeEvent(e) {
       return [t('log.tank-hungry')];
     case 'depth-set':
       return [e.depth ? t('log.depth-set', { depth: t(`depth.${e.depth}`) }) : t('log.depth-cleared')];
+    case 'standing':
+      // A step crossed with a group (8.39, D261), as WoW's "You are now Friendly with…".
+      return [t('log.standing', { group: t(groupName(e.group)), step: t(stepName(e.step)) })];
     case 'conserved':
       // An endangered fish let go (D140): XP, or Luck, which is never shown (R5.2).
       return [e.xp ? t('log.conserved-xp', { xp: e.xp }) : t('log.conserved-luck')];

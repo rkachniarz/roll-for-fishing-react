@@ -27,9 +27,10 @@ import { emptyStew, fishPortions } from './stew.js';
 import { rollJobsDay } from './inn-jobs.js';
 import { startHarvest } from './harvest.js';
 import { startCity } from './city.js';
+import { feelings, startStandings } from './standings.js';
 
 /** Bump with a migration below whenever the shape changes. */
-export const SAVE_VERSION = 47;
+export const SAVE_VERSION = 48;
 
 /**
  * One stream per consumer (D4): drawing more from one never shifts another.
@@ -170,6 +171,8 @@ export const STREAMS = ['cast-timing', 'fishing', 'line', 'effects', 'weather', 
  *   tallied so far, each ring's grade from the last grading late in summer, and when that was.
  * @property {import('./city.js').City} city  The City's mood (D260): its latest moods with their reasons, rolled once a
  *   game week from the `city` stream, the pushes waiting for the next roll, and what the inn has heard of it.
+ * @property {import('./standings.js').Standings} standings  The player's standing with each group and the groups met,
+ *   and the dials between groups that the world has moved (D261); no stream: nothing in it is rolled.
  * @property {import('./inn.js').Inn} inn  Who is in the inn today, rolled at sunrise from the `inn` stream, what
  *   is remembered of everyone who has come, and the people about, who come and go (D242, D243, D248, D254).
  * @property {Record<string, string>} names  What the player has named, by the word an event's `name:` gives it
@@ -220,8 +223,11 @@ export function newGame({ seed, character, month }) {
   // The City's mood (D260), the start's, no die rolled: the inn's first travellers carry it.
   const city = startCity(time, firstWeekday);
   const innRng = createRng(streams.inn);
-  const inn = startInn(seed, time, diceFor(innRng), city);
+  const rolledInn = startInn(seed, time, diceFor(innRng), city);
   streams.inn = innRng.state;
+  // Standings (D261): every group at the start, none met; the first day keeps how the groups feel, for its seating.
+  const standings = startStandings(time);
+  const inn = { ...rolledInn, day: { ...rolledInn.day, feel: feelings({ standings, time }) } };
   // Today's inn jobs (D258), rolled at once as the inn's day is.
   const jobsRng = createRng(streams.jobs);
   const look = character.look ?? playerLook(seed, character.gender);
@@ -292,6 +298,7 @@ export function newGame({ seed, character, month }) {
     inn,
     harvest: startHarvest(time),
     city,
+    standings,
   };
 }
 
@@ -351,6 +358,13 @@ const easier = (fish) => (typeof fish?.difficulty === 'number' ? { ...fish, diff
  * @type {Record<number, (save: any) => any>}
  */
 const MIGRATIONS = {
+  // 47 -> 48 (D261): standings in play, every group at the start and none met, every dial at its base, as in a new
+  // game; today's inn day keeps the dials' feelings for its seating. No stream: nothing in it is rolled.
+  47: (save) => {
+    const standings = startStandings(save.time ?? 0);
+    const day = save.inn?.day ? { ...save.inn.day, feel: feelings({ standings, time: save.time ?? 0 }) } : undefined;
+    return { ...save, standings, ...(day ? { inn: { ...save.inn, day } } : {}) };
+  },
   // 46 -> 47 (D260): the City's mood, with its own stream, derived; the start's mood, known to the inn, as in a new
   // game, and the travellers who arrived this morning carry it, as a new game's do; those come before carry none.
   46: (save) => {

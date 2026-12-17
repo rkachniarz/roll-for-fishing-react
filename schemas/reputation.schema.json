@@ -1,0 +1,109 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Standings in play (8.39, D261): the player's standing with each group as points on the ladder of content/rules/standings.json, the green acts that move it, the see-saw, and the dials between groups",
+  "type": "object",
+  "definitions": {
+    "group": { "enum": ["villagers", "townsfolk", "dwarves", "kingdom", "city", "settlers", "wildlands"] },
+    "pair": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/group" },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "changes": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/definitions/group" },
+      "additionalProperties": { "type": "number" },
+      "minProperties": 1
+    }
+  },
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "const": "reputation" },
+    "placeholder": { "$ref": "common.schema.json#/definitions/placeholder" },
+    "groups": {
+      "description": "The groups the player has standing with (D240's seven), in the order the reputation pane in the journal lists them (D261), each with its name there. Every group once. The names are placeholders.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "$ref": "#/definitions/group" },
+          "name": { "$ref": "common.schema.json#/definitions/text" }
+        },
+        "required": ["id", "name"],
+        "additionalProperties": false
+      },
+      "minItems": 7,
+      "maxItems": 7
+    },
+    "widths": {
+      "description": "How many points each step of the ladder (content/rules/standings.json) is wide, as WoW's reputation bars (D261): the player starts at the bottom of their starting step (Neutral) with 0 points, and the bar in the pane shows how far through its step they are, never the number. Below Hated's bottom and above Beloved's top the points stop. Neutral 200: a hundred small fish let go to reach Liked with the Wildlands, from nothing else. Claude's.",
+      "type": "object",
+      "propertyNames": { "$ref": "common.schema.json#/definitions/id" },
+      "additionalProperties": { "type": "number", "exclusiveMinimum": 0 }
+    },
+    "acts": {
+      "description": "What an act does to the player's standing, in points by group (D261), before the see-saw spreads it: the green acts raise the Wildlands and lower the Kingdom and the City (docs/ideas.md, \"Standing, a see-saw\"). `small-fish`, each fish of a small band (`smallBands`) let go, once a fish (as the Conservationist counts, D203); `hid-runaway` and `turned-in-runaway`, the escaped prisoner's guard answered (8.18, `act:` in content/events/prisoner-guard.md); `amber`, a piece brought to the Wild Folk (nothing brings it yet); `honest` and `lie`, an answer given to the Wild Folk (only a lie told to them counts, the owner, 2026-12-16; no event asks yet). Events give any of them with the effect word `act:` (docs/events.md). Claude's numbers.",
+      "type": "object",
+      "propertyNames": { "$ref": "common.schema.json#/definitions/id" },
+      "additionalProperties": { "$ref": "#/definitions/changes" }
+    },
+    "smallBands": {
+      "description": "The size bands (content/rules/size-bands.json) whose fish count as small when let go (`acts.small-fish`, D261): Tiny and Small. Claude's.",
+      "type": "array",
+      "items": { "$ref": "common.schema.json#/definitions/id" },
+      "minItems": 1
+    },
+    "seesaw": {
+      "description": "The see-saw (D261, the owner, 2026-12-16: every dial is a see-saw): each change to the player's standing with one group moves every other group the act doesn't name by this share of it times the dial between the two (a dial of 100 the full share, -100 the share the other way), so friends follow a little and rivals fall a little. 0.25: hiding the runaway (+60 Wildlands, -60 Kingdom, -30 City) costs the settlers about 10 points. Claude's.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "dials": {
+      "description": "How each pair of groups feels about each other when nothing has moved them (D261), from -100 (bitter rivals) to 100 (close friends); a pair not listed is 0. The villagers and the Wildlands at mild curiosity (10), the City and the villagers friendly (40), the Kingdom and the Wildlands rivals (-50)… What a pair feels shows at the inn: chatter between them (a chatter line's `with` and `feel`) and who sits with whom. Claude's numbers.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "between": { "$ref": "#/definitions/pair" },
+          "base": { "type": "number", "minimum": -100, "maximum": 100 }
+        },
+        "required": ["between", "base"],
+        "additionalProperties": false
+      }
+    },
+    "moves": {
+      "description": "What moves a dial off its base (D261), each a game event: a change of the City's true mood to `city` or for `reason` (8.38, D260: Tense, the Kingdom and the Wildlands cool; a death blamed on an incursion, the villagers' curiosity drops), or an `omen` (D211: a blood moon, the villagers wary of the Wildlands; the green sun, a little warmer). `by` points, the dial staying within -100 to 100; then it drifts back (`drift`). Claude's numbers.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "$ref": "common.schema.json#/definitions/id" },
+          "city": { "enum": ["calm", "tense", "celebrating", "grieving"] },
+          "reason": { "$ref": "common.schema.json#/definitions/id" },
+          "omen": { "enum": ["green", "blood"] },
+          "between": { "$ref": "#/definitions/pair" },
+          "by": { "type": "number" }
+        },
+        "required": ["id", "between", "by"],
+        "additionalProperties": false
+      }
+    },
+    "drift": {
+      "description": "How many points a moved dial drifts back towards its base each game day (D261), at midnight: a blood moon's -30 is gone in about two weeks. Claude's.",
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "warm": {
+      "description": "A dial this high or higher is warm (D261): the pair's people share the big table at the inn, and their lines for a friend in the room (`feel: warm`) can be said. Claude's.",
+      "type": "number"
+    },
+    "cool": {
+      "description": "A dial this low or lower is cool (D261): the pair's people keep apart at the inn, one not taking the big table while the other sits there, and their side-eye lines (`feel: cool`) can be said. Claude's.",
+      "type": "number"
+    }
+  },
+  "required": ["id", "groups", "widths", "acts", "smallBands", "seesaw", "dials", "moves", "drift", "warm", "cool"],
+  "additionalProperties": false
+}

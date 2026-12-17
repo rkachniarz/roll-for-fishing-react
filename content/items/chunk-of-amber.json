@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/item.schema.json",
+  "id": "chunk-of-amber",
+  "category": "stuff",
+  "name": "Chunk of Amber",
+  "flavor": "A fist of golden amber with a gnat caught in it forever. The Wild Folk would carve it; the City would sell it.",
+  "rarity": "common",
+  "value": 10,
+  "placeholder": true
+}

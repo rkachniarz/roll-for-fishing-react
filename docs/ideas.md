@@ -597,7 +597,7 @@ from it, and these come back to the player as consumables that give stew buffs (
 fish, get a jar or two back. Helping raises the player's standing with the villagers.
 
 **Standing, later perhaps:** a line in the log or book for each group the player knows. "Farmers: liked", "Dwarven
-caravan: suspicious".
+caravan: suspicious". **Built** as the journal's Reputation tab (8.39, D261).
 
 **After a good harvest** they gather too, but in a different mood: more sharing, so more variety in the stew and the
 preserves. Fish isn't what they need then; they want more, so they ask for unique white items and are open to crafting
@@ -734,7 +734,8 @@ the soldiers, taxes, the harvest, news, the list, the blood moon).
   else's.
 - **Someday, parked as scope creep:** a hidden event around him (getting that smile?).
 
-**Standing, a see-saw:**
+**Standing, a see-saw:** **Built** (8.39, D261): the reputation pane, the green acts but selling fairly, the see-saw and the
+dials between groups (`src/engine/standings.js`); the reward and the Wild Folk's own trade wait.
 - **Gaining standing with the Wild Folk costs standing with the military** and those who work for the City.
 - **Low standing with the City's people costs little:** the bounty board is closed (as it already is if you hid the
   runaway prisoner), and chatter like "watch where your hands are". They don't trust you; nothing worse.
@@ -773,7 +774,9 @@ the player; the player steers the bird down onto a fish, a minigame.
 
 **How the villagers feel about them:** like every relationship between groups, a dial the sim moves. It starts at
 mild curiosity, pushed up or down by the pilgrimage's outcome and the like. The kingdom always makes a big deal of
-anyone killed in an incursion: the collector's minions repeat it at the inn, and curiosity drops.
+anyone killed in an incursion: the collector's minions repeat it at the inn, and curiosity drops. **Built** as the
+dial between the villagers and the Wildlands (8.39, D261), starting at 10, cooled by a blood moon and by the City
+grieving a death blamed on an incursion; the pilgrimage waits for its sim.
 
 ### What a person holds (2026-12-10)
 

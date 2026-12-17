@@ -1239,6 +1239,63 @@ body {
   border-color: var(--accent);
 }
 
+/* The reputation pane (8.39, D261), as WoW's Reputation tab: a group's name, then a bar through its step with the
+   step's name on it, coloured by the step in WoW's reputation colours (Hostile red to Exalted teal), the same in
+   both themes as the XP bar's purple is. No numbers. */
+.reputation {
+  display: grid;
+  gap: 6px;
+}
+
+.rep-row {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.rep-bar {
+  position: relative;
+  height: calc(18px * var(--ui));
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+}
+
+.rep-fill {
+  height: 100%;
+}
+
+.rep-step {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(13px * var(--type));
+  color: #ffffff;
+  text-shadow: 1px 1px 0 #000;
+}
+
+.rep-row[data-step='hated'] .rep-fill {
+  background: #cc2222;
+}
+
+.rep-row[data-step='wary'] .rep-fill {
+  background: #ee6622;
+}
+
+.rep-row[data-step='neutral'] .rep-fill {
+  background: #c8a800;
+}
+
+.rep-row[data-step='liked'] .rep-fill {
+  background: #1f9e1f;
+}
+
+.rep-row[data-step='beloved'] .rep-fill {
+  background: #00a88a;
+}
+
 /* ---------- The paper doll and the bag (D83) ---------- */
 
 .doll {

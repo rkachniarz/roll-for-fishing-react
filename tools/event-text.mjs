@@ -131,6 +131,7 @@ export const EFFECTS = {
   open: 'open: <location id>: a hidden location shows on the map (8.2)',
   close: "close: <location id>: a quest's location is gone from the map; a player there goes back to the start (R11.2)",
   buff: 'buff: <buff id>: the player gets a buff from content/buffs/ (R12)',
+  act: "act: <act id>: an act that moves the player's standing with the groups, from content/rules/reputation.json's acts: hid-runaway (8.39, D261)",
   wait: 'wait: <n> hours | morning: time passes, as in waiting at the inn (R17.2)',
   sleep: 'sleep: the player sleeps until the next morning, and wakes rested (R17.4)',
   shop: "shop: <vendor id>: the vendor's barter window opens when the event ends (R18.2)",
@@ -178,7 +179,7 @@ const INT = /^-?\d+$/;
  *   | { kind: 'learn', what: 'spot' | 'fish' | 'item', location: string, id: string }
  *   | { kind: 'place', location: string, open: boolean } | { kind: 'set', set: string }
  *   | { kind: 'buff', id: string } | { kind: 'wait', hours: number | 'morning' } | { kind: 'sleep' }
- *   | { kind: 'shop', id: string } | { kind: 'table', table: string }
+ *   | { kind: 'shop', id: string } | { kind: 'act', id: string } | { kind: 'table', table: string }
  *   | { kind: 'roll', die: string, luck: boolean, add: number, target: number, else: string }
  *   | { kind: 'timer', name: string, die: string | null, add: number, unit: 'casts' | 'days' | 'half-year' | 'sunrise', here: boolean }
  *   | { kind: 'pick', name: string, of: number } | { kind: 'name', id: string }
@@ -417,7 +418,7 @@ function parseEffect(verb, words) {
     if (args.length !== 3 || !['spot', 'fish', 'item'].includes(args[0])) return '"learn" takes spot, fish or item, a location id and an id: learn: spot river lower-river';
     return { kind: 'learn', what: /** @type {'spot' | 'fish' | 'item'} */ (args[0]), location: args[1], id: args[2] };
   }
-  if (verb === 'buff' || verb === 'shop') {
+  if (verb === 'buff' || verb === 'shop' || verb === 'act') {
     if (args.length !== 1 || !ID.test(args[0])) return `"${verb}" takes one id`;
     return { kind: verb, id: args[0] };
   }

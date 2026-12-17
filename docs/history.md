@@ -1721,3 +1721,27 @@ and D219 (the last with all of the phase stood in on the engine before it); what
   Grieving's Kingdom share rises because the tax rounds' travellers come on top of the d6, which Grieving lowers. A
   City guest carrying a Celebrating City's news walks in glad about 7 times in 16 (200 seeds in the test), against 1
   in 10 otherwise.
+
+## Standings in play (2026-12-17)
+
+- **8.39** Standings in play: the reputation pane, the see-saw and the dials between groups (D261). **The player's
+  standing** with each of the seven groups is points in the save (`state.standings`, `src/engine/standings.js`,
+  save version 48, no stream), each step of the ladder `widths` points wide (`content/rules/reputation.json`).
+  **The reputation pane** is the journal's second tab (Catches, Reputation), as WoW's Reputation tab: each group met,
+  a bar through its step with the step's name on it in WoW's reputation colours, no numbers (`reputationPane`,
+  `src/ui/panels.js`). A group is met when its people are in the inn while the player is there, or an act names it.
+  **The green acts:** a small fish let go (Tiny or Small, once a fish, both release paths), the escaped prisoner
+  hidden or given up (a new effect word, `act:`, in `prisoner-guard.md`); `amber`, `honest` and `lie` ready for
+  events, none giving them yet; two amber items in the swamp's white pool. **The see-saw:** each change moves the
+  other groups by a quarter of it times the dial between them. **The dials** between each pair of groups, from a base,
+  moved by the City turning Tense, a death blamed on an incursion, a blood moon and the green sun, drifting back 2 a
+  day. **At the inn:** who sits at the big table by how the groups felt as the day was rolled (`InnDay.feel`), and
+  three new chatter line keys, `with`, `feel` and `as` ("Ah, the khan is here." with the Onion Grandma in). A step
+  crossed is told in the log. `test/standings.test.js` covers the ladder, the see-saw, the acts, the dials and their
+  drift, meeting at the inn, the seating, the chatter and the migration; a verify check opens the pane on a phone.
+  **Measured** (200 game days, 8 seeds of 25 days, `seatDay` on each day's visits as rolled; a throwaway script):
+
+  | Seating | Of the crowd seated, at the big table | Times a cool pair sat there together |
+  |---|---|---|
+  | Without the feelings (as 8.34) | 82% | 175 |
+  | With them | 77% | 0 |

@@ -349,6 +349,11 @@ const UI_STRINGS = {
   'journal.plants.spawns': 'Spawns on water plants.',
   'journal.plants.lives-spawns': 'Lives and spawns among water plants.',
   'journal.heaviest': 'Heaviest: {weight} ({size} cm), at {place}',
+  // The journal's tabs and its reputation pane (8.39, D261), as WoW's Reputation tab.
+  'journal.tab.catches': 'Catches',
+  'journal.tab.reputation': 'Reputation',
+  'reputation.none': "You haven't met anyone yet.",
+  'log.standing': 'Standing with {group}: {step}.',
   'tip.unique': 'Unique',
   'tip.consumable': 'Consumable',
 
@@ -683,6 +688,11 @@ export const PLACEHOLDER_UI = new Set([
   // A name the player types (D250): plain words until the owner's.
   'log.event-named',
   'event.name-placeholder',
+  // The reputation pane and the log's line for a step crossed (8.39, D261): plain words until the owner's.
+  'journal.tab.catches',
+  'journal.tab.reputation',
+  'reputation.none',
+  'log.standing',
   // Who is in the inn (D248): plain words until the owner's.
   'hud.guests',
   'guests.none',

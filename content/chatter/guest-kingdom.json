@@ -16,6 +16,8 @@
     { "id": "news-ferrstad-war", "text": "If it comes to war with the dwarves, I'd rather be here than at the pass.", "reasons": ["ferrstad-war"] },
     { "id": "news-blood-moon", "text": "Red moon. The captain's doubled the watch at the forts.", "reasons": ["blood-moon"] },
     { "id": "news-celebrating", "text": "The City's celebrating, I hear. Maybe we'll see an extra ration.", "city": ["celebrating"] },
-    { "id": "news-grieving", "text": "Bad news from the City. The men are quiet.", "city": ["grieving"] }
+    { "id": "news-grieving", "text": "Bad news from the City. The men are quiet.", "city": ["grieving"] },
+    { "id": "side-eye-wild", "text": "Wild Folk under this roof? Mind your purse.", "with": ["wildlands"], "feel": "cool" },
+    { "id": "friends-city", "text": "Good to see City faces this far out.", "with": ["city"], "feel": "warm" }
   ]
 }

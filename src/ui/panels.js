@@ -1,6 +1,6 @@
 // @ts-check
 // What the panes over the scene show (docs/spec.md, R16.4): the character,
-// the journal, the map, the bucket, the bag, the menu, and who is in the inn (D248). Each is drawn afresh
+// the journal and its reputation tab (D261), the map, the bucket, the bag, the menu, and who is in the inn (D248). Each is drawn afresh
 // from the state; none changes it except through the callbacks it is given.
 //
 // Trap: The bag pane sits over the log, not over the scene (D83), so it can be open with the
@@ -27,6 +27,7 @@ import { completion, knownKey, locationList } from '../engine/knowledge.js';
 import { setPieces } from '../engine/events.js';
 import { visitor } from '../engine/inn.js';
 import { jobOf, whoIsIn } from '../engine/crowd.js';
+import { groupName, groups, pointsWith, standingsOf, stepAt, stepName } from '../engine/standings.js';
 import { whenWords } from './event-words.js';
 
 /** @typedef {import('../engine/state.js').GameState} GameState */
@@ -265,6 +266,59 @@ export function journalPane(state, showCompletion = false) {
     ]),
     ...(places.length ? places : [el('p', { className: 'muted', textContent: t('journal.none') })]),
     ...(sets.length ? [el('h3', { textContent: t('journal.sets') }), ...sets] : []),
+  ];
+}
+
+/** @typedef {'catches' | 'reputation'} JournalTab */
+export const JOURNAL_TABS = /** @type {JournalTab[]} */ (['catches', 'reputation']);
+
+/**
+ * The journal's tabs (8.39, D261): what the player has caught and found, and their reputation, as WoW's Character
+ * frame has its Reputation tab (D29); the reputation is here, not in the character pane (the owner, 2026-12-16).
+ * @param {JournalTab} tab
+ * @param {(tab: JournalTab) => void} onTab
+ */
+export function journalTabs(tab, onTab) {
+  return el(
+    'div',
+    { className: 'tabs', role: 'tablist' },
+    JOURNAL_TABS.map((name) => {
+      const b = el('button', { type: 'button', id: `journal-tab-${name}`, className: 'tab', textContent: t(`journal.tab.${name}`), onclick: () => onTab(name) });
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', String(name === tab));
+      return b;
+    }),
+  );
+}
+
+/**
+ * The reputation pane (8.39, D261), as WoW's Reputation tab (D29): each group the player has met, in the rules'
+ * order, its name, and a bar of how far through its step they are with the step's name on it, coloured by the step
+ * (Hated red to Beloved teal); no numbers (the owner, 2026-12-16).
+ * @param {GameState} state
+ */
+export function reputationPane(state) {
+  const met = standingsOf(state).met;
+  const shown = groups().filter((g) => met.includes(g));
+  if (!shown.length) return [el('p', { className: 'muted', id: 'reputationNone', textContent: t('reputation.none') })];
+  return [
+    el(
+      'div',
+      { className: 'reputation', id: 'reputation' },
+      shown.map((g) => {
+        const { step, fill } = stepAt(pointsWith(state, g));
+        const bar = el('div', { className: 'rep-fill' });
+        bar.style.width = `${Math.round(fill * 100)}%`;
+        const row = el('div', { className: 'rep-row' }, [
+          el('span', { className: 'rep-name', textContent: t(groupName(g)) }),
+          el('div', { className: 'rep-bar' }, [bar, el('span', { className: 'rep-step', textContent: t(stepName(step)) })]),
+        ]);
+        row.dataset.group = g;
+        row.dataset.step = step;
+        row.setAttribute('aria-label', `${t(groupName(g))}: ${t(stepName(step))}`);
+        return row;
+      }),
+    ),
   ];
 }
 
