@@ -13,7 +13,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 
 **Files:** `content/rules/new-game.json`, `content/rules/player.json`, `schemas/common.schema.json`, `schemas/game-values.schema.json`, `schemas/new-game.schema.json`, `schemas/player.schema.json`, `src/dice.js`, `src/engine/player.js`, `src/engine/schedule.js`, `src/engine/state.js`, `src/engine/values.js`, `src/rng.js`, `src/save.js`, `src/settings.js`.
 
-**Tests:** `test/abilities.test.js`, `test/audio.test.js`, `test/buffbar.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/city.test.js`, `test/clouds.test.js`, `test/content.test.js`, `test/crowd.test.js`, `test/demo.test.js`, `test/dice.test.js`, `test/effects.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/fish-race.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/harvest.test.js`, `test/inn-jobs.test.js`, `test/inn.test.js`, `test/league.test.js`, `test/main-quest.test.js`, `test/minigame-skill.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/old-cat.test.js`, `test/omens.test.js`, `test/people.test.js`, `test/perks.test.js`, `test/player.test.js`, `test/rng.test.js`, `test/sky.test.js`, `test/standings.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
+**Tests:** `test/abilities.test.js`, `test/audio.test.js`, `test/buffbar.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/city.test.js`, `test/clouds.test.js`, `test/content.test.js`, `test/crowd.test.js`, `test/demo.test.js`, `test/dice.test.js`, `test/effects.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/ferrstad.test.js`, `test/fish-race.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/harvest.test.js`, `test/inn-jobs.test.js`, `test/inn.test.js`, `test/league.test.js`, `test/main-quest.test.js`, `test/minigame-skill.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/old-cat.test.js`, `test/omens.test.js`, `test/people.test.js`, `test/perks.test.js`, `test/player.test.js`, `test/rng.test.js`, `test/sky.test.js`, `test/standings.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
 
 **Requirements** (`docs/spec.md`): R1, R2.2, R2.3, R2.4, R3.1, R3.3, R3.4, R3.5, R3.6, R4.2, R5.1, R5.2, R5.3, R6.1, R6.6, R8.5, R8.6, R9.1, R10, R10.8, R11.1, R11.8, R12, R13.1, R14, R15.5, R17.3, R17.5, R17.6, R18.2, R19.1, R19.2, R19.4, R19.5, R20.3.
 
@@ -139,6 +139,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - D260 The City's mood, the first simple form of news
 - D261 Standings in play: the reputation pane, the see-saw and the dials between groups
 - D262 The player record: progress kept across characters
+- D263 Ferrstad's mood, a sister to the City's
 
 ## The cast, the bite and the catch
 
@@ -369,7 +370,7 @@ The clock and the seasons, the weather hexflower, the wind, the water temperatur
 
 **Files:** `content/weather/`, `content/rules/cold.json`, `content/rules/moon.json`, `content/rules/omens.json`, `content/rules/weather-scales.json`, `content/rules/wind.json`, `schemas/cold.schema.json`, `schemas/moon.schema.json`, `schemas/omens.schema.json`, `schemas/season.schema.json`, `schemas/weather-scales.schema.json`, `schemas/wind.schema.json`, `src/engine/conditions.js`, `src/engine/hexmap.js`, `src/engine/moon.js`, `src/engine/omens.js`, `src/engine/passage.js`, `src/engine/sky.js`, `src/engine/time.js`, `src/engine/weather.js`, `src/engine/wind.js`.
 
-**Tests:** `test/city.test.js`, `test/crowd.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/harvest.test.js`, `test/inn-jobs.test.js`, `test/inn.test.js`, `test/moon.test.js`, `test/old-cat.test.js`, `test/omens.test.js`, `test/sky.test.js`, `test/standings.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
+**Tests:** `test/city.test.js`, `test/crowd.test.js`, `test/events.test.js`, `test/ferrstad.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/harvest.test.js`, `test/inn-jobs.test.js`, `test/inn.test.js`, `test/moon.test.js`, `test/old-cat.test.js`, `test/omens.test.js`, `test/sky.test.js`, `test/standings.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
 
 **Requirements** (`docs/spec.md`): R11.3, R11.4, R12.3, R16.4, R17.1, R17.2, R17.6, R19.2, R19.3, R19.5.
 
@@ -433,6 +434,7 @@ The clock and the seasons, the weather hexflower, the wind, the water temperatur
 - D259 The harvest feeds the pot
 - D260 The City's mood, the first simple form of news
 - D261 Standings in play: the reputation pane, the see-saw and the dials between groups
+- D263 Ferrstad's mood, a sister to the City's
 
 ## The sky, the light and the waves on screen
 
@@ -719,7 +721,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 
 **Files:** `content/chatter/`, `content/events/`, `content/locations/`, `content/rules/demo.json`, `docs/quests.md`, `schemas/chatter.schema.json`, `schemas/demo.schema.json`, `schemas/location.schema.json`, `src/engine/chatter.js`, `src/engine/events.js`, `src/engine/hotspots.js`, `src/scene/blockout.js`, `src/ui/event-words.js`, `src/ui/map.js`, `tools/event-text.mjs`, `tools/map.py`, `tools/quests.mjs`.
 
-**Tests:** `test/blockout.test.js`, `test/chatter.test.js`, `test/city.test.js`, `test/crowd.test.js`, `test/demo.test.js`, `test/docs.test.js`, `test/events.test.js`, `test/fish-race.test.js`, `test/game.test.js`, `test/harvest.test.js`, `test/inn.test.js`, `test/league.test.js`, `test/main-quest.test.js`, `test/minigames.test.js`, `test/old-cat.test.js`, `test/player.test.js`, `test/standings.test.js`, `test/swamp-ways.test.js`, `test/town.test.js`.
+**Tests:** `test/blockout.test.js`, `test/chatter.test.js`, `test/city.test.js`, `test/crowd.test.js`, `test/demo.test.js`, `test/docs.test.js`, `test/events.test.js`, `test/ferrstad.test.js`, `test/fish-race.test.js`, `test/game.test.js`, `test/harvest.test.js`, `test/inn.test.js`, `test/league.test.js`, `test/main-quest.test.js`, `test/minigames.test.js`, `test/old-cat.test.js`, `test/player.test.js`, `test/standings.test.js`, `test/swamp-ways.test.js`, `test/town.test.js`.
 
 **Requirements** (`docs/spec.md`): R2.8, R3.1, R3.4, R4.2, R4.5, R6.7, R7.3, R8.10, R10, R10.2, R10.7, R10.8, R11.1, R11.2, R11.8, R12, R14, R15.2, R16.4, R17.1, R17.2, R17.3, R17.4, R17.6, R18.2, R18.4, R19.1.
 
@@ -850,6 +852,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 - D260 The City's mood, the first simple form of news
 - D261 Standings in play: the reputation pane, the see-saw and the dials between groups
 - D262 The player record: progress kept across characters
+- D263 Ferrstad's mood, a sister to the City's
 
 ## Minigames
 
@@ -932,11 +935,11 @@ Small games an event switches to (`play:`, 14.1): what each rolls when it starts
 
 ## People: faces and names
 
-How people look and what they are called: the parts and colours of a face, portraits drawn from them, the peoples' names, the named people and what they hold (group, home, traits, goals: D240), the generator that rolls it for anyone else and their jobs, who is in the inn (the dice mock, D242) and where they stand in it (the crowd, D256), the City's mood that travellers bring to it (D260), the player's standing with each group and the dials between groups (the see-saw, D261), strangers, the player's look.
+How people look and what they are called: the parts and colours of a face, portraits drawn from them, the peoples' names, the named people and what they hold (group, home, traits, goals: D240), the generator that rolls it for anyone else and their jobs, who is in the inn (the dice mock, D242) and where they stand in it (the crowd, D256), the City's mood that travellers bring to it (D260) and Ferrstad's that dwarves bring (D263), the player's standing with each group and the dials between groups (the see-saw, D261), strangers, the player's look.
 
-**Files:** `content/names/`, `content/people/`, `content/rules/city.json`, `content/rules/homes.json`, `content/rules/jobs.json`, `content/rules/personality.json`, `content/rules/reputation.json`, `content/rules/standings.json`, `schemas/city.schema.json`, `schemas/homes.schema.json`, `schemas/jobs.schema.json`, `schemas/name-list.schema.json`, `schemas/person.schema.json`, `schemas/personality.schema.json`, `schemas/reputation.schema.json`, `schemas/standings.schema.json`, `src/engine/city.js`, `src/engine/crowd.js`, `src/engine/inn.js`, `src/engine/looks.js`, `src/engine/people.js`, `src/engine/standings.js`, `src/scene/faces.js`, `tools/face-template.mjs`, `tools/names.mjs`.
+**Files:** `content/names/`, `content/people/`, `content/rules/city.json`, `content/rules/ferrstad.json`, `content/rules/homes.json`, `content/rules/jobs.json`, `content/rules/personality.json`, `content/rules/reputation.json`, `content/rules/standings.json`, `schemas/city.schema.json`, `schemas/ferrstad.schema.json`, `schemas/homes.schema.json`, `schemas/jobs.schema.json`, `schemas/name-list.schema.json`, `schemas/person.schema.json`, `schemas/personality.schema.json`, `schemas/reputation.schema.json`, `schemas/standings.schema.json`, `src/engine/city.js`, `src/engine/crowd.js`, `src/engine/inn.js`, `src/engine/looks.js`, `src/engine/people.js`, `src/engine/standings.js`, `src/scene/faces.js`, `tools/face-template.mjs`, `tools/names.mjs`.
 
-**Tests:** `test/city.test.js`, `test/crowd.test.js`, `test/harvest.test.js`, `test/inn-jobs.test.js`, `test/inn.test.js`, `test/people.test.js`, `test/standings.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`.
+**Tests:** `test/city.test.js`, `test/crowd.test.js`, `test/ferrstad.test.js`, `test/harvest.test.js`, `test/inn-jobs.test.js`, `test/inn.test.js`, `test/people.test.js`, `test/standings.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`.
 
 **Requirements** (`docs/spec.md`): R7.3.
 
@@ -956,8 +959,8 @@ How people look and what they are called: the parts and colours of a face, portr
 
 **Traps** (each file's `Trap:` lines; the file has the detail):
 
-- `src/engine/city.js`: Draw only from the `city` stream here, and only in `stepCity` (D4, D53): it came with save version 47, so an
-- `src/engine/city.js`: Read the mood through `cityMood(state)` (the true one) or `heardMood(state)` (the inn's), never
+- `src/engine/city.js`: Draw only from the place's own stream here (`city`, `ferrstad`), and only in `stepCity` (D4, D53): `city` came
+- `src/engine/city.js`: Read a mood through `cityMood(state[, place])` (the true one) or `heardMood(state[, place])` (the inn's), never
 - `src/engine/crowd.js`: The seating reads the day's visits only, never flags, timers or bags: a regular counts against the cap while
 - `src/engine/crowd.js`: Placement is looks only, and stable: the table or not is drawn from the game's seed and the person, never
 - `src/engine/crowd.js`: A place has a box in each view it shows in (`inn`, the main room; `table`, the big table's own spot): the
@@ -1008,6 +1011,7 @@ How people look and what they are called: the parts and colours of a face, portr
 - D259 The harvest feeds the pot
 - D260 The City's mood, the first simple form of news
 - D261 Standings in play: the reputation pane, the see-saw and the dials between groups
+- D263 Ferrstad's mood, a sister to the City's
 
 ## The page: layout, UI and text
 
@@ -1208,6 +1212,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D260 The City's mood, the first simple form of news
 - D261 Standings in play: the reputation pane, the see-saw and the dials between groups
 - D262 The player record: progress kept across characters
+- D263 Ferrstad's mood, a sister to the City's
 
 ## Tools, checks and publishing
 
@@ -1338,3 +1343,4 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D260 The City's mood, the first simple form of news
 - D261 Standings in play: the reputation pane, the see-saw and the dials between groups
 - D262 The player record: progress kept across characters
+- D263 Ferrstad's mood, a sister to the City's

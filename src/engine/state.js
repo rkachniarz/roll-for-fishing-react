@@ -30,7 +30,7 @@ import { startCity } from './city.js';
 import { feelings, startStandings } from './standings.js';
 
 /** Bump with a migration below whenever the shape changes. */
-export const SAVE_VERSION = 48;
+export const SAVE_VERSION = 49;
 
 /**
  * One stream per consumer (D4): drawing more from one never shifts another.
@@ -48,9 +48,9 @@ export const SAVE_VERSION = 48;
  * stew: what the inn's guests and the innkeeper's wife bring to the shared pot (D255) ·
  * jobs: the inn jobs, which is offered today and what one finds or brings (D258) ·
  * harvest: the farms' harvest graded late in summer, a die per ring (D259) ·
- * city: the City's mood, rolled once a game week (D260).
+ * city: the City's mood, rolled once a game week (D260) · ferrstad: Ferrstad's mood, the same (D263).
  */
-export const STREAMS = ['cast-timing', 'fishing', 'line', 'effects', 'weather', 'scatter', 'bait', 'features', 'events', 'abilities', 'champions', 'taste', 'pool', 'fight', 'condition', 'tank', 'wind', 'gear', 'minigames', 'omens', 'inn', 'stew', 'jobs', 'harvest', 'city'];
+export const STREAMS = ['cast-timing', 'fishing', 'line', 'effects', 'weather', 'scatter', 'bait', 'features', 'events', 'abilities', 'champions', 'taste', 'pool', 'fight', 'condition', 'tank', 'wind', 'gear', 'minigames', 'omens', 'inn', 'stew', 'jobs', 'harvest', 'city', 'ferrstad'];
 
 /**
  * @typedef {import('./fish.js').FishInstance & { tries?: number, wild?: boolean, looks?: number, since?: number,
@@ -171,6 +171,8 @@ export const STREAMS = ['cast-timing', 'fishing', 'line', 'effects', 'weather', 
  *   tallied so far, each ring's grade from the last grading late in summer, and when that was.
  * @property {import('./city.js').City} city  The City's mood (D260): its latest moods with their reasons, rolled once a
  *   game week from the `city` stream, the pushes waiting for the next roll, and what the inn has heard of it.
+ * @property {import('./city.js').City} ferrstad  Ferrstad's mood (D263), the same, from the `ferrstad` stream, heard of
+ *   from dwarf travellers.
  * @property {import('./standings.js').Standings} standings  The player's standing with each group and the groups met,
  *   and the dials between groups that the world has moved (D261); no stream: nothing in it is rolled.
  * @property {import('./inn.js').Inn} inn  Who is in the inn today, rolled at sunrise from the `inn` stream, what
@@ -220,10 +222,11 @@ export function newGame({ seed, character, month }) {
   const weather = weatherAt(clock(time).season, start.weather.cell, diceFor(weatherRng));
   streams.weather = weatherRng.state;
   // The inn's first people about (D254) and first day, rolled at once (D248): the first sunrise may be a day away.
-  // The City's mood (D260), the start's, no die rolled: the inn's first travellers carry it.
+  // The City's mood (D260) and Ferrstad's (D263), the start's, no die rolled: the inn's first travellers carry them.
   const city = startCity(time, firstWeekday);
+  const ferrstad = startCity(time, firstWeekday, 'ferrstad');
   const innRng = createRng(streams.inn);
-  const rolledInn = startInn(seed, time, diceFor(innRng), city);
+  const rolledInn = startInn(seed, time, diceFor(innRng), city, ferrstad);
   streams.inn = innRng.state;
   // Standings (D261): every group at the start, none met; the first day keeps how the groups feel, for its seating.
   const standings = startStandings(time);
@@ -298,6 +301,7 @@ export function newGame({ seed, character, month }) {
     inn,
     harvest: startHarvest(time),
     city,
+    ferrstad,
     standings,
   };
 }
@@ -358,6 +362,16 @@ const easier = (fish) => (typeof fish?.difficulty === 'number' ? { ...fish, diff
  * @type {Record<number, (save: any) => any>}
  */
 const MIGRATIONS = {
+  // 48 -> 49 (D263): Ferrstad's mood, with its own stream, derived; the start's mood, known to the inn, as in a new
+  // game, and the dwarves who arrived this morning carry it, as a new game's do; those come before carry none.
+  48: (save) => {
+    if (typeof save.seed !== 'number') return save;
+    const ferrstad = startCity(save.time ?? 0, save.firstWeekday ?? 0, 'ferrstad');
+    const streams = { ...save.streams, ferrstad: deriveSeed(save.seed, 'ferrstad') };
+    if (!save.inn?.folk) return { ...save, ferrstad, streams };
+    const folk = carryNews(save.inn.folk, save.seed, ferrstad, dayParts(save.time ?? 0)[0].from, 'ferrstad');
+    return { ...save, ferrstad, inn: { ...save.inn, folk }, streams };
+  },
   // 47 -> 48 (D261): standings in play, every group at the start and none met, every dial at its base, as in a new
   // game; today's inn day keeps the dials' feelings for its seating. No stream: nothing in it is rolled.
   47: (save) => {

@@ -1,0 +1,86 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Ferrstad's mood (8.42, D263), a sister to the City's (D260): Calm, Tense, Celebrating or Grieving, rolled once a game week on tabletop ranges, pushed only by the City's turns for the reasons the two share, carried to the inn late by dwarf travellers",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "const": "ferrstad" },
+    "placeholder": { "$ref": "common.schema.json#/definitions/placeholder" },
+    "start": {
+      "description": "Ferrstad's mood and its reason as a game starts, known to the inn too, and held until the first week's roll: Calm, the forges burning steady. No die is rolled for it. Claude's.",
+      "type": "object",
+      "properties": { "mood": { "$ref": "city.schema.json#/definitions/mood" }, "reason": { "$ref": "common.schema.json#/definitions/id" } },
+      "required": ["mood", "reason"],
+      "additionalProperties": false
+    },
+    "week": {
+      "description": "The week's roll (D263), a d20 from the `ferrstad` stream at the first step of each game week, read as the City's is (content/rules/city.json): for each mood now, how many of the twenty faces bring each mood next, in the order calm, tense, celebrating, grieving. A dwarven grudge does not simply fade (the owner, 2026-12-17): once Tense, Ferrstad keeps it on 16 faces of 20 against the City's 13, so a Tense spell lasts about 5 weeks against the City's 3, and only 2 faces bring Calm back against the City's 5; the other rows are the City's. Over a long game Ferrstad is Tense about three weeks in ten against the City's one in five, Calm a little under half (measured, docs/history.md, 8.42). Claude's.",
+      "type": "object",
+      "properties": {
+        "calm": { "$ref": "city.schema.json#/definitions/faces" },
+        "tense": { "$ref": "city.schema.json#/definitions/faces" },
+        "celebrating": { "$ref": "city.schema.json#/definitions/faces" },
+        "grieving": { "$ref": "city.schema.json#/definitions/faces" }
+      },
+      "required": ["calm", "tense", "celebrating", "grieving"],
+      "additionalProperties": false
+    },
+    "reasons": {
+      "description": "Each mood's dwarven reasons (D263): a new deep vein, a mine collapse, a grudge stirred up, the mages' great project…, one rolled evenly from the mood's list when the week's roll changes the mood. The war rumours and the tariff trouble are the City's too (`shared`). The `name` is for the dev bench; the player hears a reason only through chatter (a chatter line's `ferrstadReasons`, the need word `news ferrstad`). All placeholders, Claude's.",
+      "type": "object",
+      "properties": {
+        "calm": { "$ref": "city.schema.json#/definitions/reasons" },
+        "tense": { "$ref": "city.schema.json#/definitions/reasons" },
+        "celebrating": { "$ref": "city.schema.json#/definitions/reasons" },
+        "grieving": { "$ref": "city.schema.json#/definitions/reasons" }
+      },
+      "required": ["calm", "tense", "celebrating", "grieving"],
+      "additionalProperties": false
+    },
+    "shared": {
+      "description": "The reasons Ferrstad shares with the City (D263, the owner's answers of 2026-12-17): the war rumours and the tariff trouble. The City turning to one of them queues a push of the same id (`pushes`) for Ferrstad's next week's roll (queued after both have rolled, so never counting in the week it came); Ferrstad turning to one pushes the City the same way. Its own reasons (a mine collapse, a sickness below) stay at home. Each must be one of Ferrstad's reasons and the City's.",
+      "type": "array",
+      "items": { "$ref": "common.schema.json#/definitions/id" }
+    },
+    "pushes": {
+      "description": "What pushes Ferrstad's mood (D263): only the City's turns for a shared reason (`shared`), nothing else, not the omens, not the harvest (the owner, 2026-12-17). A push waits for the next week's roll; then, in this list's order, each waiting rolls a d20 and on `chance` or less brings its mood and reason; else the week's table is rolled as ever. Chance 10: about one in two, so a war scare in the City spreads to Ferrstad about half the time. Claude's.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "description": "A reason in `shared`.", "$ref": "common.schema.json#/definitions/id" },
+          "mood": { "$ref": "city.schema.json#/definitions/mood" },
+          "reason": { "$ref": "common.schema.json#/definitions/id" },
+          "chance": { "type": "integer", "minimum": 1, "maximum": 20 }
+        },
+        "required": ["id", "mood", "reason", "chance"],
+        "additionalProperties": false
+      }
+    },
+    "travel": {
+      "description": "Who travels by Ferrstad's mood (D263), multipliers on the inn's arrival weights by group (`ARRIVAL_WEIGHTS`, D254), each weight rounded to a whole number: Tense and Grieving, half as many dwarves travelling alone (4 to 2); Celebrating, half as many more (4 to 6). The mood read is Ferrstad's as it was when a dwarf would have set out (homes.json's days for `ferrstad`). The caravan is not touched. Claude's.",
+      "type": "object",
+      "properties": {
+        "calm": { "$ref": "city.schema.json#/definitions/multipliers" },
+        "tense": { "$ref": "city.schema.json#/definitions/multipliers" },
+        "celebrating": { "$ref": "city.schema.json#/definitions/multipliers" },
+        "grieving": { "$ref": "city.schema.json#/definitions/multipliers" }
+      },
+      "required": ["calm", "tense", "celebrating", "grieving"],
+      "additionalProperties": false
+    },
+    "carriers": {
+      "description": "The homes (homes.json) whose travellers carry Ferrstad's news (D263): only Ferrstad's own, the dwarves, so it reaches the inn five days late at the soonest and only when a dwarf comes; a caravan hand on the way home from the City carries none. Humans hear of the dwarves' troubles from dwarves. Claude's.",
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" }
+    },
+    "kept": {
+      "description": "How many of Ferrstad's moods are kept in the save, the latest (D263), so a dwarf's news can be looked up as it was when they left home: as the City's. Claude's.",
+      "type": "integer",
+      "minimum": 4
+    }
+  },
+  "required": ["id", "start", "week", "reasons", "shared", "pushes", "travel", "carriers", "kept"],
+  "additionalProperties": false
+}

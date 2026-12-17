@@ -17451,6 +17451,94 @@ export const content = {
             "ferrstad-war"
           ],
           "needs": []
+        },
+        {
+          "id": "home-calm",
+          "text": "chatter.guest-dwarves.lines.home-calm.text",
+          "ferrstad": [
+            "calm"
+          ],
+          "needs": []
+        },
+        {
+          "id": "home-tense",
+          "text": "chatter.guest-dwarves.lines.home-tense.text",
+          "ferrstad": [
+            "tense"
+          ],
+          "needs": []
+        },
+        {
+          "id": "home-celebrating",
+          "text": "chatter.guest-dwarves.lines.home-celebrating.text",
+          "ferrstad": [
+            "celebrating"
+          ],
+          "needs": []
+        },
+        {
+          "id": "home-grieving",
+          "text": "chatter.guest-dwarves.lines.home-grieving.text",
+          "ferrstad": [
+            "grieving"
+          ],
+          "needs": []
+        },
+        {
+          "id": "home-war",
+          "text": "chatter.guest-dwarves.lines.home-war.text",
+          "ferrstadReasons": [
+            "ferrstad-war"
+          ],
+          "needs": []
+        },
+        {
+          "id": "home-tariffs",
+          "text": "chatter.guest-dwarves.lines.home-tariffs.text",
+          "ferrstadReasons": [
+            "ferrstad-tariffs"
+          ],
+          "needs": []
+        },
+        {
+          "id": "home-grudge",
+          "text": "chatter.guest-dwarves.lines.home-grudge.text",
+          "ferrstadReasons": [
+            "old-grudge"
+          ],
+          "needs": []
+        },
+        {
+          "id": "home-vein",
+          "text": "chatter.guest-dwarves.lines.home-vein.text",
+          "ferrstadReasons": [
+            "deep-vein"
+          ],
+          "needs": []
+        },
+        {
+          "id": "home-mages",
+          "text": "chatter.guest-dwarves.lines.home-mages.text",
+          "ferrstadReasons": [
+            "mages-project"
+          ],
+          "needs": []
+        },
+        {
+          "id": "home-collapse",
+          "text": "chatter.guest-dwarves.lines.home-collapse.text",
+          "ferrstadReasons": [
+            "mine-collapse"
+          ],
+          "needs": []
+        },
+        {
+          "id": "home-sickness",
+          "text": "chatter.guest-dwarves.lines.home-sickness.text",
+          "ferrstadReasons": [
+            "lower-halls-sickness"
+          ],
+          "needs": []
         }
       ]
     },
@@ -18280,6 +18368,42 @@ export const content = {
             }
           ],
           "placeholder": true
+        },
+        {
+          "id": "ferrstad-tense",
+          "text": "chatter.innkeeper.lines.ferrstad-tense.text",
+          "needs": [
+            {
+              "kind": "news",
+              "word": "tense",
+              "place": "ferrstad"
+            }
+          ],
+          "placeholder": true
+        },
+        {
+          "id": "ferrstad-celebrating",
+          "text": "chatter.innkeeper.lines.ferrstad-celebrating.text",
+          "needs": [
+            {
+              "kind": "news",
+              "word": "celebrating",
+              "place": "ferrstad"
+            }
+          ],
+          "placeholder": true
+        },
+        {
+          "id": "ferrstad-grieving",
+          "text": "chatter.innkeeper.lines.ferrstad-grieving.text",
+          "needs": [
+            {
+              "kind": "news",
+              "word": "grieving",
+              "place": "ferrstad"
+            }
+          ],
+          "placeholder": true
         }
       ]
     },
@@ -18676,7 +18800,23 @@ export const content = {
           "mood": "calm",
           "reason": "good-harvest",
           "chance": 8
+        },
+        {
+          "id": "ferrstad-war",
+          "mood": "tense",
+          "reason": "ferrstad-war",
+          "chance": 10
+        },
+        {
+          "id": "ferrstad-tariffs",
+          "mood": "tense",
+          "reason": "ferrstad-tariffs",
+          "chance": 10
         }
+      ],
+      "shared": [
+        "ferrstad-war",
+        "ferrstad-tariffs"
       ],
       "harvest": {
         "bad": 2
@@ -18831,6 +18971,120 @@ export const content = {
       "chosen": 2,
       "others": -2,
       "bottomNonFish": 5
+    },
+    "ferrstad": {
+      "id": "ferrstad",
+      "placeholder": true,
+      "start": {
+        "mood": "calm",
+        "reason": "steady-forges"
+      },
+      "week": {
+        "calm": {
+          "calm": 15,
+          "tense": 2,
+          "celebrating": 2,
+          "grieving": 1
+        },
+        "tense": {
+          "calm": 2,
+          "tense": 16,
+          "celebrating": 1,
+          "grieving": 1
+        },
+        "celebrating": {
+          "calm": 7,
+          "tense": 1,
+          "celebrating": 12,
+          "grieving": 0
+        },
+        "grieving": {
+          "calm": 5,
+          "tense": 2,
+          "celebrating": 0,
+          "grieving": 13
+        }
+      },
+      "reasons": {
+        "calm": [
+          {
+            "id": "steady-forges",
+            "name": "The forges burn steady"
+          },
+          {
+            "id": "full-storehouses",
+            "name": "Timber and grain in the storehouses"
+          }
+        ],
+        "tense": [
+          {
+            "id": "ferrstad-war",
+            "name": "Rumours of war with the Kingdom"
+          },
+          {
+            "id": "ferrstad-tariffs",
+            "name": "Tariff trouble with the Kingdom"
+          },
+          {
+            "id": "old-grudge",
+            "name": "An old grudge stirred up in the halls"
+          }
+        ],
+        "celebrating": [
+          {
+            "id": "deep-vein",
+            "name": "A new deep vein struck"
+          },
+          {
+            "id": "mages-project",
+            "name": "The mages' great project finished"
+          }
+        ],
+        "grieving": [
+          {
+            "id": "mine-collapse",
+            "name": "A mine collapse"
+          },
+          {
+            "id": "lower-halls-sickness",
+            "name": "A sickness in the lower halls"
+          }
+        ]
+      },
+      "shared": [
+        "ferrstad-war",
+        "ferrstad-tariffs"
+      ],
+      "pushes": [
+        {
+          "id": "ferrstad-war",
+          "mood": "tense",
+          "reason": "ferrstad-war",
+          "chance": 10
+        },
+        {
+          "id": "ferrstad-tariffs",
+          "mood": "tense",
+          "reason": "ferrstad-tariffs",
+          "chance": 10
+        }
+      ],
+      "travel": {
+        "calm": {},
+        "tense": {
+          "dwarves": 0.5
+        },
+        "celebrating": {
+          "dwarves": 1.5
+        },
+        "grieving": {
+          "dwarves": 0.5
+        }
+      },
+      "carriers": [
+        "ferrstad"
+      ],
+      "kept": 8
     },
     "fight-styles": {
       "id": "fight-styles",
@@ -20994,6 +21248,15 @@ export const content = {
           "between": [
             "kingdom",
             "wildlands"
+          ],
+          "by": -20
+        },
+        {
+          "id": "ferrstad-tense",
+          "ferrstad": "tense",
+          "between": [
+            "dwarves",
+            "kingdom"
           ],
           "by": -20
         },
@@ -31136,6 +31399,17 @@ export const strings = {
     "chatter.guest-dwarves.lines.news-tense.text": "The guards at the City gate searched my cart twice.",
     "chatter.guest-dwarves.lines.news-tariffs.text": "Tariffs! Your king squeezes us, then wonders why the beer is dear.",
     "chatter.guest-dwarves.lines.news-ferrstad-war.text": "War? With Ferrstad? Humans talk a lot of nonsense on the road.",
+    "chatter.guest-dwarves.lines.home-calm.text": "All quiet under the mountain. The forges hum, the ale flows.",
+    "chatter.guest-dwarves.lines.home-tense.text": "Bad air in the halls when I left. Nobody says it out loud.",
+    "chatter.guest-dwarves.lines.home-celebrating.text": "They'll be singing in Ferrstad for a month, and I'm stuck out here.",
+    "chatter.guest-dwarves.lines.home-grieving.text": "The halls are hung with black. I drink to the ones we lost.",
+    "chatter.guest-dwarves.lines.home-war.text": "The elders count the axes again. We remember the Sea Road, even if you don't.",
+    "chatter.guest-dwarves.lines.home-tariffs.text": "Your king's tariffs are the talk of every hall. A grudge for each copper.",
+    "chatter.guest-dwarves.lines.home-grudge.text": "Two old clans at each other's throats again. Don't ask. Really, don't.",
+    "chatter.guest-dwarves.lines.home-vein.text": "A new vein, deep down! Silver-shot, they say. Drinks are on me. Well, one.",
+    "chatter.guest-dwarves.lines.home-mages.text": "The mages finally finished their great work. Nobody knows what it is. Grand, though.",
+    "chatter.guest-dwarves.lines.home-collapse.text": "A gallery came down in the east shafts. Twelve under the stone.",
+    "chatter.guest-dwarves.lines.home-sickness.text": "There's a cough going round the lower halls. I left before it found me.",
     "chatter.guest-kingdom.lines.orders.text": "Orders are orders.",
     "chatter.guest-kingdom.lines.road.text": "Quiet road, this. Too quiet.",
     "chatter.guest-kingdom.lines.glad.text": "A bed and a hot meal. Can't ask for more.",
@@ -31221,6 +31495,9 @@ export const strings = {
     "chatter.innkeeper.lines.news-blood-moon.text": "Since the red moon, every soldier through here looks over his shoulder.",
     "chatter.innkeeper.lines.news-celebrating.text": "The City's celebrating something. Merchants spend freely when it does.",
     "chatter.innkeeper.lines.news-grieving.text": "Bad news from the City. Folk drink quietly tonight.",
+    "chatter.innkeeper.lines.ferrstad-tense.text": "The dwarves are tight-lipped about home lately. That's never good.",
+    "chatter.innkeeper.lines.ferrstad-celebrating.text": "A dwarf bought the whole room a round. Something good happened under that mountain.",
+    "chatter.innkeeper.lines.ferrstad-grieving.text": "Bad news from Ferrstad, the dwarf said. I didn't ask more.",
     "chatter.old-cat.lines.meow.text": "Mrrow?",
     "chatter.old-cat.lines.purr.text": "Prrrr…",
     "chatter.old-cat.lines.asleep.text": "Z z z",
@@ -32069,6 +32346,17 @@ export const placeholderKeys = [
   "chatter.guest-dwarves.lines.glad.text",
   "chatter.guest-dwarves.lines.good-stew.text",
   "chatter.guest-dwarves.lines.grumble.text",
+  "chatter.guest-dwarves.lines.home-calm.text",
+  "chatter.guest-dwarves.lines.home-celebrating.text",
+  "chatter.guest-dwarves.lines.home-collapse.text",
+  "chatter.guest-dwarves.lines.home-grieving.text",
+  "chatter.guest-dwarves.lines.home-grudge.text",
+  "chatter.guest-dwarves.lines.home-mages.text",
+  "chatter.guest-dwarves.lines.home-sickness.text",
+  "chatter.guest-dwarves.lines.home-tariffs.text",
+  "chatter.guest-dwarves.lines.home-tense.text",
+  "chatter.guest-dwarves.lines.home-vein.text",
+  "chatter.guest-dwarves.lines.home-war.text",
   "chatter.guest-dwarves.lines.news-ferrstad-war.text",
   "chatter.guest-dwarves.lines.news-tariffs.text",
   "chatter.guest-dwarves.lines.news-tense.text",
@@ -32146,6 +32434,9 @@ export const placeholderKeys = [
   "chatter.guild-man.lines.remembers.text",
   "chatter.innkeeper.lines.alchemist-owes.text",
   "chatter.innkeeper.lines.fat-harvest.text",
+  "chatter.innkeeper.lines.ferrstad-celebrating.text",
+  "chatter.innkeeper.lines.ferrstad-grieving.text",
+  "chatter.innkeeper.lines.ferrstad-tense.text",
   "chatter.innkeeper.lines.larder-rat.text",
   "chatter.innkeeper.lines.late.text",
   "chatter.innkeeper.lines.lean-harvest.text",

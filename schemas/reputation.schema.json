@@ -74,13 +74,14 @@
       }
     },
     "moves": {
-      "description": "What moves a dial off its base (D261), each a game event: a change of the City's true mood to `city` or for `reason` (8.38, D260: Tense, the Kingdom and the Wildlands cool; a death blamed on an incursion, the villagers' curiosity drops), or an `omen` (D211: a blood moon, the villagers wary of the Wildlands; the green sun, a little warmer). `by` points, the dial staying within -100 to 100; then it drifts back (`drift`). Claude's numbers.",
+      "description": "What moves a dial off its base (D261), each a game event: a change of the City's true mood to `city` or for `reason` (8.38, D260: Tense, the Kingdom and the Wildlands cool; a death blamed on an incursion, the villagers' curiosity drops), a change of Ferrstad's true mood to `ferrstad` (8.42, D263: Tense, the dwarves and the Kingdom cool), or an `omen` (D211: a blood moon, the villagers wary of the Wildlands; the green sun, a little warmer). `by` points, the dial staying within -100 to 100; then it drifts back (`drift`). Claude's numbers.",
       "type": "array",
       "items": {
         "type": "object",
         "properties": {
           "id": { "$ref": "common.schema.json#/definitions/id" },
           "city": { "enum": ["calm", "tense", "celebrating", "grieving"] },
+          "ferrstad": { "enum": ["calm", "tense", "celebrating", "grieving"] },
           "reason": { "$ref": "common.schema.json#/definitions/id" },
           "omen": { "enum": ["green", "blood"] },
           "between": { "$ref": "#/definitions/pair" },

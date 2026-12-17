@@ -47,6 +47,7 @@
   ],
   "moves": [
     { "id": "city-tense", "city": "tense", "between": ["kingdom", "wildlands"], "by": -20 },
+    { "id": "ferrstad-tense", "ferrstad": "tense", "between": ["dwarves", "kingdom"], "by": -20 },
     { "id": "incursion-death", "reason": "incursion-death", "between": ["villagers", "wildlands"], "by": -15 },
     { "id": "blood-moon", "omen": "blood", "between": ["villagers", "wildlands"], "by": -30 },
     { "id": "green-sun", "omen": "green", "between": ["villagers", "wildlands"], "by": 10 }

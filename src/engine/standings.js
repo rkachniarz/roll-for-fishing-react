@@ -229,7 +229,7 @@ export function releasedSmall(state, fish) {
 
 /**
  * The dial moves a step's game events bring (D261, `moves`): a change of the City's true mood (`city`, D260) to a
- * mood or for a reason, an omen (D211).
+ * mood or for a reason, of Ferrstad's to a mood (`ferrstad`, D263), an omen (D211).
  * @param {GameEvent[]} events
  * @returns {{ between: Group[], by: number }[]}
  */
@@ -240,6 +240,7 @@ export function movesFrom(events) {
     for (const m of rules().moves) {
       const hit =
         (e.type === 'city' && ((m.city && m.city === e.mood) || (m.reason && m.reason === e.reason))) ||
+        (e.type === 'ferrstad' && m.ferrstad && m.ferrstad === e.mood) ||
         (e.type === 'omen' && m.omen && m.omen === e.omen);
       if (hit) out.push({ between: m.between, by: m.by });
     }

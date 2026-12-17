@@ -20,11 +20,11 @@ per task, the main session rerunning `npm run check` and committing each. Done a
 and 8.38 (D260, f1eda98); nothing is half-done or uncommitted. Next: 8.39, then 8.40, then push once at the end
 (night work). On restart: `git status`, `npm run check`, build 8.39, and delete this note once acted on.
 
-**Next (2026-12-17):** 8.39 (D261) and 8.40 (D262) are in. The next task: 8.42, Ferrstad's mood, refined with the owner
-2026-12-17. Still to refine: Tier 1's caravan as a sim of its own, and Tier 2/3 (the event words for the threads,
-Q-40, 8.15, 8.3, the Mage Tower, the fish lover, the lost fishers). The owner hasn't looked at the new inn and stew
-(8.32 to 8.37), the harvest (8.35), the City's mood (8.38), the standings (8.39) or the player record (8.40) in a
-browser yet.
+**Next (2026-12-17):** 8.39 (D261), 8.40 (D262) and 8.42 (D263) are in: every refined task is built. Next is
+refining with the owner: Tier 1's caravan as a sim of its own (Ferrstad's mood stands ready for its "what has happened
+in Ferrstad"), and Tier 2/3 (the event words for the threads, Q-40, 8.15, 8.3, the Mage Tower, the fish lover, the
+lost fishers). The owner hasn't looked at the new inn and stew (8.32 to 8.37), the harvest (8.35), the City's mood
+(8.38), the standings (8.39), the player record (8.40) or Ferrstad's mood (8.42) in a browser yet.
 
 **Where things stand:** Phases 1 to 7, 10, 12 and 13 are done, with the testers' fixes (T.1–T.4). Phase 14, minigames
 from events, is done: fish-swim, the helped fish coming back, the water devil with fish-bombs, the fish race, and
@@ -40,7 +40,9 @@ remember (D240–D244), and the inn list in the game, rolled at sunrise and open
 pool of people about who come and go by the season (8.33, D254), and each of them eats from and adds to the stew's
 shared pot, where the player gives a fish to take a bowl (8.32, D255); the farms' harvest, graded late each summer from the
 year's weather, changes what their guests bring until the next (8.35, D259); the City's mood, rolled weekly and pushed by
-the omens and the harvest, reaches the inn late with travellers and changes who comes and what they say (8.38, D260); the player's standing with each group shows on the journal's
+the omens and the harvest, reaches the inn late with travellers and changes who comes and what they say (8.38, D260),
+and Ferrstad's, its sister, holds a grudge longer, shares the war and the tariffs with the City both ways and reaches
+the inn later still, with dwarves only (8.42, D263); the player's standing with each group shows on the journal's
 Reputation tab, moved by green acts and spread by a see-saw, and dials between groups, moved by the City and the
 omens, decide who sits with whom and what they say of each other (8.39, D261); the old cat is the player's, not the
 character's, kept in a player record beside the slots, so a new character finds it where it was, and a character
@@ -421,7 +423,7 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
     the cat's grudge joins the list with its enemy branch; the record has a version (`RECORD_VERSION`) for when its
     shape changes.
 
-- [ ] **8.42** Ferrstad's mood, a sister to the City's (8.38, D260; the owner's answers of 2026-12-17). The dwarven
+- [x] **8.42** Ferrstad's mood, a sister to the City's (8.38, D260; the owner's answers of 2026-12-17). The dwarven
   city state (`docs/ideas.md`, "Ferrstad" and "The last war with Ferrstad") has no mood of its own: today it only
   appears in two of the City's Tense reasons. Most of the machinery carries over from `src/engine/city.js`.
   - **The same four moods as the City** (Calm, Tense, Celebrating, Grieving), rolled weekly, each with a dwarven
@@ -438,6 +440,24 @@ of the planned placeholder shapes; the town, the inn, barter, the stew and the A
     little once the news has arrived; Tense and Grieving bring fewer dwarf travellers, Celebrating more.
   - **The caravan is left for later:** when the caravan's mood is built (`docs/ideas.md`, "The caravan's mood"),
     Ferrstad's mood stands in for "what has happened in Ferrstad" there, instead of the d100. 8.42 doesn't touch it.
+  - **Built** (D263; measured in history.md): `src/engine/city.js` steps any place with a mood (`PLACES`), Ferrstad's
+    from `content/rules/ferrstad.json` into `state.ferrstad` (save version 49, a new stream, `ferrstad`), each change a
+    `ferrstad` game event; read it through `cityMood(state, 'ferrstad')` / `ferrstadMood`, `heardMood(state,
+    'ferrstad')` / `heardFerrstad`, never `state.ferrstad` straight. The City's table but Tense kept on 16 faces, so
+    Tense lasts about 5 weeks and holds three weeks in ten. `shared` reasons (`ferrstad-war`, `ferrstad-tariffs`, the
+    same ids in both files) queue a push for the other place's next roll (`stepMoods`, `sharedPushes`). Only dwarves
+    carry it (`carriers`, `Face.ferrstadNews`; a caravan hand going home carries none): the inn hears a change about
+    17 days late at the median. Dwarves travelling alone halve when Tense or Grieving, grow by half when Celebrating
+    (`arrivalWeights`' third argument). The dwarves' chatter by a line's `ferrstad` and `ferrstadReasons`, the
+    innkeeper's by `needs: news ferrstad <mood | reason>`; the dev bench shows both. Ferrstad Tense cools the dwarves
+    and the Kingdom (`moves`' `ferrstad`, D261). **For the caravan's mood:** read `cityMood(state, 'ferrstad')` (or
+    the caravan's dwarves' `ferrstadNews`) for "what has happened in Ferrstad". All words placeholders.
+
+- [ ] **8.43** Deleting a save (the owner, 2026-12-17, answering 8.40's REVIEW item): a Delete button per slot on the
+  title screen's Load page, as WoW's character screen has Delete Character (D29), with a confirmation before it
+  goes. It calls `deleteGame` (`src/save.js`, D262), so a character of level 1 or more gets the guest book's "Never
+  heard from again." The player record stays. A verify check: delete asks first, cancel keeps the slot, confirm
+  empties it and writes the book's line.
 
 - [ ] **8.15** The peoples in play (D188): what being a dwarf, a human or an orc changes for the player beyond looks,
   and an event branching on the player's people (`{race}` in event text came with 8.30, D231). Questions for
@@ -689,6 +709,12 @@ the owner or a place in a phase.
   yet (with the lost fishers), and the record can't be exported (the owner: later). The cat's grudge isn't in the
   record's list, since the enemy branch that would set it isn't built. Two tabs at once were tried only in node
   (`test/player.test.js`), not in two real browser tabs.
+
+- **Ferrstad's mood (8.42, D263):** seen only in node and on the dev bench's line, never in play. The dwarves who
+  come with the caravan carry Ferrstad's news on the way out, as any dwarf does, though the caravan's own mood is left
+  for later; a hand coming back from the City carries none of home, but still carries the City's news as if they had
+  left Ferrstad five days before (D260's rule for every traveller). A dwarf's mood as they walk in isn't pulled by
+  Ferrstad's. The dev bench can't set either mood.
 
 - **The stew's shared pot (8.32, D255):** the stew window's new list, the Hearty line, the give line and the
   innkeeper's refusal are seen in no browser, only in node; `tools/verify.mjs` has no check of eating a bowl. A new
@@ -1020,6 +1046,8 @@ The owner's list of 2026-12-13, CR-23 and CR-24, is done.
   log's line for a step crossed (`journal.tab.*`, `reputation.none`, `log.standing` in `PLACEHOLDER_UI`), and the
   guests' lines about who else is in (the `with`, `feel` lines in `content/chatter/guest-*.json`; the khan's is the
   owner's).*
+  *From 8.42: Ferrstad's mood's reasons and their names (`content/rules/ferrstad.json`), the dwarves' lines about
+  home (the `home-*` lines in `content/chatter/guest-dwarves.json`) and the innkeeper's three `ferrstad-*` lines.*
   *From 8.38: the City's mood's reasons and their names (`content/rules/city.json`), and the news lines of the
   travellers and the innkeeper (the `news-*` lines in `content/chatter/guest-city.json`, `guest-kingdom.json`,
   `guest-settlers.json`, `guest-dwarves.json` and `innkeeper.json`).*

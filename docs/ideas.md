@@ -974,6 +974,8 @@ before it sees daylight it is the dwarves' water. They are miners and crafters: 
 and instruments to the Kolradians for timber and food. Not long ago the two kingdoms were at war, a war that began
 with a grudge over tariffs. Soon enough everyone saw that living side by side made more sense than endless squabbling.
 Still, a dwarven grudge does not simply fade, and that is a conversation best left unstarted.
+- **Built:** Ferrstad's mood, a sister to the City's, Tense held longer, sharing the war and the tariffs with the
+  City both ways, heard at the inn from dwarves only (8.42, D263).
 
 **The last war with Ferrstad** (the owner, 2026-12-11) was fought away from the town, on the Sea Road on the far side
 of the lake, which the dwarves built long ago through the crushed mountains. Fought with magic, it became a bloodbath

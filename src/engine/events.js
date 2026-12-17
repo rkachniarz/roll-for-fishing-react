@@ -188,8 +188,9 @@ export function meets(state, need) {
       // A ring's harvest now (8.35, D259), or any ring's: good until a game's first is graded.
       return (need.ring === null ? RINGS : [need.ring]).some((ring) => gradeOf(state, ring) === need.grade);
     case 'news':
-      // The City's mood or its reason as the inn has heard it from travellers (8.38, D260), not the true one.
-      return heardIs(state, need.word);
+      // The City's mood or its reason as the inn has heard it from travellers (8.38, D260), not the true one; or
+      // Ferrstad's, as heard from dwarves (8.42, D263).
+      return heardIs(state, need.word, need.place);
     case 'junk':
     case 'no-junk':
       // What `trade: junk` would take (13.22): the junk collector with nothing to trade only asks for some.

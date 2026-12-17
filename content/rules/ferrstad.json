@@ -1,0 +1,44 @@
+{
+  "$schema": "../../schemas/ferrstad.schema.json",
+  "id": "ferrstad",
+  "placeholder": true,
+  "start": { "mood": "calm", "reason": "steady-forges" },
+  "week": {
+    "calm": { "calm": 15, "tense": 2, "celebrating": 2, "grieving": 1 },
+    "tense": { "calm": 2, "tense": 16, "celebrating": 1, "grieving": 1 },
+    "celebrating": { "calm": 7, "tense": 1, "celebrating": 12, "grieving": 0 },
+    "grieving": { "calm": 5, "tense": 2, "celebrating": 0, "grieving": 13 }
+  },
+  "reasons": {
+    "calm": [
+      { "id": "steady-forges", "name": "The forges burn steady" },
+      { "id": "full-storehouses", "name": "Timber and grain in the storehouses" }
+    ],
+    "tense": [
+      { "id": "ferrstad-war", "name": "Rumours of war with the Kingdom" },
+      { "id": "ferrstad-tariffs", "name": "Tariff trouble with the Kingdom" },
+      { "id": "old-grudge", "name": "An old grudge stirred up in the halls" }
+    ],
+    "celebrating": [
+      { "id": "deep-vein", "name": "A new deep vein struck" },
+      { "id": "mages-project", "name": "The mages' great project finished" }
+    ],
+    "grieving": [
+      { "id": "mine-collapse", "name": "A mine collapse" },
+      { "id": "lower-halls-sickness", "name": "A sickness in the lower halls" }
+    ]
+  },
+  "shared": ["ferrstad-war", "ferrstad-tariffs"],
+  "pushes": [
+    { "id": "ferrstad-war", "mood": "tense", "reason": "ferrstad-war", "chance": 10 },
+    { "id": "ferrstad-tariffs", "mood": "tense", "reason": "ferrstad-tariffs", "chance": 10 }
+  ],
+  "travel": {
+    "calm": {},
+    "tense": { "dwarves": 0.5 },
+    "celebrating": { "dwarves": 1.5 },
+    "grieving": { "dwarves": 0.5 }
+  },
+  "carriers": ["ferrstad"],
+  "kept": 8
+}

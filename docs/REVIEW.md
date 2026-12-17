@@ -29,16 +29,12 @@ Newest first.
 
 ## The player record: Claude's calls (8.40, D262)
 
-- **No delete button yet.** The game has never had a way to delete a save, only to write a new game or an imported
-  one over it, so the guest book's line comes from those two today; `deleteGame` is ready for a button. Should the
-  title screen's Load page get one (WoW's character screen has Delete Character)?
 - **An imported game written over a slot counts as written over:** the character it replaces gets "Never heard from
   again." too, as a new game's would. Fine?
 - **The guest book line keeps the gender as well** (name, people, class, gender, level, ending), so the class can be
   named as the title screen names it, by gender (`className`). Fine?
 - **Two slots in two tabs:** each tab writes back only what it changed of the cat, and takes the other's change in at
   once. A tab with a cast under way takes it in too; nothing about a cast depends on the cat. Fine?
-- **An old save's cat, if it had one, is dropped on opening** (the record starts empty, as you said none exist). Fine?
 
 ## Standings in play: Claude's calls (8.39, D261)
 
@@ -80,6 +76,34 @@ hide or give up the escaped prisoner at the reedy shore, or let small fish go, a
   is here." for the Wild Folk with the Onion Grandma in. All but the khan's are placeholders (`?ph`).
 - **Amber:** "Small Piece of Amber" and "Chunk of Amber" in the swamp's white items, weights 4 and 1 against the
   hornwort's 20, worth 4 and 10. Their flavour text is a placeholder.
+
+## Ferrstad's mood: Claude's calls (8.42, D263)
+
+Every number is a knob in `content/rules/ferrstad.json` (`docs/knobs.md`); the measurements are in `docs/history.md`.
+To see it in the game: the dev bench's clock line (`?dev`) shows Ferrstad's true mood and what the inn has heard; the
+player hears it only from dwarves tapped at the inn and a little from the innkeeper.
+
+- **How long a grudge holds:** once Tense, Ferrstad keeps it on 16 faces of the d20 (the City 13) and turns Calm on
+  only 2 (the City 5); the other rows are the City's. So a Tense spell lasts about 5 weeks (the City's 3) and
+  Ferrstad is Tense about three weeks in ten (the City's one in five), Calm a little under half. Too grim, or not
+  grim enough?
+- **The dwarven reasons** (all placeholders, `?ph`): the forges steady, full storehouses (Calm); war rumours, tariff
+  trouble, an old grudge stirred up (Tense); a new deep vein, the mages' great project finished (Celebrating); a mine
+  collapse, a sickness in the lower halls (Grieving). Which do you want?
+- **Shared reasons:** the City and Ferrstad share the war rumours and the tariff trouble, by the same ids. One side
+  turning to one of them gives the other a d20 of 10 or less at the next Monday's roll (about one in two) to turn
+  Tense for the same reason. Should the chance be higher, or should it work only towards war and not the tariffs?
+- **Late, and seldom:** only dwarves carry the news (five days on the road), and dwarves are rare: one travelling
+  alone comes about once in seven weeks; most of the news comes with the caravan's hands on their way out, twice a
+  year (a hand on the way home from the City carries none). Measured with a change every 30 days, the inn heard about
+  four in five of them before the next, after about 17 days at the median and 31 for nine in ten. Too slow?
+- **Fewer or more dwarves:** dwarves travelling alone halve when Ferrstad is Tense or Grieving and grow by half when it
+  celebrates (4 to 2 or 6 in the arrival weights). The caravan is not touched (left for later). Enough to notice?
+- **The dwarves' dial with the Kingdom** (D261): Ferrstad turning Tense cools it by 20, drifting back 2 a day, as the
+  City turning Tense cools the Kingdom and the Wild Folk. Right pair, or should it be the dwarves and the City too?
+- **The innkeeper repeats it a little:** three lines, for Tense, Celebrating and Grieving as heard, none for Calm.
+- **A dwarf's own mood isn't pulled** by Ferrstad's as a City guest's is by the City's. Should a dwarf walk in sad
+  when the halls grieve?
 
 ## The City's mood: Claude's calls (8.38, D260)
 

@@ -13,6 +13,17 @@
     { "id": "good-stew", "text": "A stew a dwarf could stand a spoon in!", "moods": ["glad", "content"] },
     { "id": "news-tense", "text": "The guards at the City gate searched my cart twice.", "city": ["tense"] },
     { "id": "news-tariffs", "text": "Tariffs! Your king squeezes us, then wonders why the beer is dear.", "reasons": ["ferrstad-tariffs"] },
-    { "id": "news-ferrstad-war", "text": "War? With Ferrstad? Humans talk a lot of nonsense on the road.", "reasons": ["ferrstad-war"] }
+    { "id": "news-ferrstad-war", "text": "War? With Ferrstad? Humans talk a lot of nonsense on the road.", "reasons": ["ferrstad-war"] },
+    { "id": "home-calm", "text": "All quiet under the mountain. The forges hum, the ale flows.", "ferrstad": ["calm"] },
+    { "id": "home-tense", "text": "Bad air in the halls when I left. Nobody says it out loud.", "ferrstad": ["tense"] },
+    { "id": "home-celebrating", "text": "They'll be singing in Ferrstad for a month, and I'm stuck out here.", "ferrstad": ["celebrating"] },
+    { "id": "home-grieving", "text": "The halls are hung with black. I drink to the ones we lost.", "ferrstad": ["grieving"] },
+    { "id": "home-war", "text": "The elders count the axes again. We remember the Sea Road, even if you don't.", "ferrstadReasons": ["ferrstad-war"] },
+    { "id": "home-tariffs", "text": "Your king's tariffs are the talk of every hall. A grudge for each copper.", "ferrstadReasons": ["ferrstad-tariffs"] },
+    { "id": "home-grudge", "text": "Two old clans at each other's throats again. Don't ask. Really, don't.", "ferrstadReasons": ["old-grudge"] },
+    { "id": "home-vein", "text": "A new vein, deep down! Silver-shot, they say. Drinks are on me. Well, one.", "ferrstadReasons": ["deep-vein"] },
+    { "id": "home-mages", "text": "The mages finally finished their great work. Nobody knows what it is. Grand, though.", "ferrstadReasons": ["mages-project"] },
+    { "id": "home-collapse", "text": "A gallery came down in the east shafts. Twelve under the stone.", "ferrstadReasons": ["mine-collapse"] },
+    { "id": "home-sickness", "text": "There's a cough going round the lower halls. I left before it found me.", "ferrstadReasons": ["lower-halls-sickness"] }
   ]
 }

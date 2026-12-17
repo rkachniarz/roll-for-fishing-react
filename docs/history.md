@@ -1746,6 +1746,37 @@ and D219 (the last with all of the phase stood in on the engine before it); what
   | Without the feelings (as 8.34) | 82% | 175 |
   | With them | 77% | 0 |
 
+## Ferrstad's mood (2026-12-17)
+
+- **8.42** Ferrstad's mood, a sister to the City's (D263). **The same machine:** `src/engine/city.js` steps every
+  place with a mood (`PLACES`, `stepMoods` from `stepTime`), Ferrstad's from `content/rules/ferrstad.json` (its
+  schema reusing the City's definitions) into `state.ferrstad`, on a new stream, `ferrstad` (save version 49); each
+  change a `ferrstad` game event. The City's readers take a place as an optional last argument. **A grudge holds:**
+  the City's table but for Tense, kept on 16 faces and calmed on 2. **Pushed only by the City:** the shared reasons
+  (`ferrstad-war`, `ferrstad-tariffs`) queue a push for the other place's next Monday, both ways, after both have
+  rolled; the omens and the harvest push only the City. **Heard late, from dwarves:** a rules file may name its
+  `carriers` instead of a `reach`; Ferrstad's are its own, kept on a face as `ferrstadNews`; a caravan hand going
+  home carries none. **At the inn:** dwarves travelling alone halve when Tense or Grieving, grow by half when
+  Celebrating; the dwarves' chatter by a line's `ferrstad` and `ferrstadReasons`; the innkeeper's by
+  `needs: news ferrstad <word>`. Ferrstad Tense cools the dwarves and the Kingdom (D261's `moves`). The dev bench
+  shows both moods. All words placeholders. `test/ferrstad.test.js` covers the weekly roll, Tense holding longer,
+  nothing outside pushing it, shared reasons both ways (and its own not), the news with dwarves only, the delay, the
+  dwarves travelling by it, the chatter and the need word, the dial, the stream and the migration.
+  **Measured.** The week's table alone over 20,000 weeks (seed 12, `test/ferrstad.test.js`), the City's beside it:
+
+  | Mood | Ferrstad's share | Lasts on average | The City's share | Lasts on average |
+  |---|---|---|---|---|
+  | Calm | 45% | 4.1 weeks | 54% | 4.1 weeks |
+  | Tense | 31% | 5.0 weeks | 21% | 2.9 weeks |
+  | Celebrating | 14% | 2.4 weeks | 16% | 2.4 weeks |
+  | Grieving | 10% | 2.7 weeks | 10% | 2.7 weeks |
+
+  **Dwarves travelling alone** over a game year (8 seeds, `tendPeople` with Ferrstad's mood held, the City Calm, the
+  caravan left out; a throwaway script): 0.63 a month when Calm, 0.42 when Tense or Grieving, 0.96 when Celebrating.
+  **How late the inn hears** (40 seeds, 400 days each, `stepInn` with Ferrstad's mood changed every 30 days; a
+  throwaway script): with the caravan's hands, about 5.7 dwarves arrive a month, 3.1 of them carrying news; 79% of the
+  changes were heard before the next, after 17 days at the median, 19 on average, 31 for nine in ten.
+
 ## The player record (2026-12-17)
 
 - **8.40** The player record: progress kept across characters (D262). **A record beside the three slots**

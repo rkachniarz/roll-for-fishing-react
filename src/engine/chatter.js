@@ -16,7 +16,8 @@
 // The inn's crowd (8.34, D256): a guest speaks only when tapped (`tapOnly`, `sayNow`), a line from their group's
 // file for their mood (a line's `moods`), with their name and job over it (`tag`); a farm guest's lines about the
 // harvest only for their own ring's grade (a line's `harvests` and `rings`, 8.35, D259); a traveller's lines about the
-// City only for the news they carry (a line's `city` and `reasons`, 8.38, D260); lines about who else is in (8.39,
+// City only for the news they carry (a line's `city` and `reasons`, 8.38, D260), a dwarf's about Ferrstad likewise (a
+// line's `ferrstad` and `ferrstadReasons`, 8.42, D263); lines about who else is in (8.39,
 // D261) only while they are: a line's `with` (a group or a named person in the room), `feel` (how the speaker's group
 // feels about that group now, warm or cool, standings.js) and `as` (someone in whose tie to the speaker's group has
 // that `as`, D240: the Onion Grandma, the Wild Folk's khan).
@@ -151,15 +152,18 @@ function companyMet(state, line, company) {
  * Whether a line can be said now: its needs met, and for a guest at the inn, in a mood it is for (8.34) and, for a
  * line about the harvest, from a ring whose harvest it is for (8.35, D259) and, for a line about the City, by a
  * traveller carrying news of a mood (`city`) and a reason (`reasons`) it is for (8.38, D260); and with the company it
- * is about in (8.39, D261, `companyMet`).
+ * is about in (8.39, D261, `companyMet`); for a line about Ferrstad, by a dwarf carrying news of it (`ferrstad`,
+ * `ferrstadReasons`, 8.42, D263).
  * @param {GameState} state @param {any} line @param {string} [mood] @param {HomeHarvest} [harvest] @param {News} [news]
- * @param {Company} [company]
+ * @param {Company} [company] @param {News} [ferrstad]
  */
-const metNow = (state, line, mood, harvest, news, company) =>
+const metNow = (state, line, mood, harvest, news, company, ferrstad) =>
   companyMet(state, line, company) &&
   (!line.moods || (mood !== undefined && line.moods.includes(mood))) &&
   (!line.harvests || (harvest !== undefined && line.harvests.includes(harvest.grade) && (!line.rings || line.rings.includes(harvest.ring)))) &&
   (!(line.city || line.reasons) || (news !== undefined && (!line.city || line.city.includes(news.mood)) && (!line.reasons || line.reasons.includes(news.reason)))) &&
+  (!(line.ferrstad || line.ferrstadReasons) ||
+    (ferrstad !== undefined && (!line.ferrstad || line.ferrstad.includes(ferrstad.mood)) && (!line.ferrstadReasons || line.ferrstadReasons.includes(ferrstad.reason)))) &&
   (!line.needs?.length || meetsAll(state, line.needs));
 
 /**
@@ -255,19 +259,20 @@ export function quietCalls(state, id) {
 /**
  * The lines a speaker would pick from now: its active calls while they aren't
  * quieted, else the rest (life goes on, 8.25); a guest's, those for their mood (8.34), their ring's harvest (8.35) and
- * the City's news they carry (8.38).
+ * the City's news they carry (8.38) and Ferrstad's (8.42).
  * @param {GameState} state
  * @param {string} id
  * @param {string} [mood]
  * @param {HomeHarvest} [harvest]
  * @param {News} [news]
  * @param {Company} [company]  Who else is in with a guest (8.39).
+ * @param {News} [ferrstad]  A dwarf's news of Ferrstad (8.42, D263).
  * @returns {string[]}
  */
-export function choicesNow(state, id, mood, harvest, news, company) {
+export function choicesNow(state, id, mood, harvest, news, company, ferrstad) {
   const calls = callsNow(state, id);
   if (calls.length && !quieted(state, id)) return calls;
-  return linesOf(id).filter((l) => !l.call && metNow(state, l, mood, harvest, news, company)).map((l) => l.text);
+  return linesOf(id).filter((l) => !l.call && metNow(state, l, mood, harvest, news, company, ferrstad)).map((l) => l.text);
 }
 
 /**
@@ -281,9 +286,10 @@ export function choicesNow(state, id, mood, harvest, news, company) {
  * @param {HomeHarvest} [harvest]
  * @param {News} [news]
  * @param {Company} [company]  Who else is in with a guest (8.39).
+ * @param {News} [ferrstad]  A dwarf's news of Ferrstad (8.42, D263).
  */
-export function pickLine(state, id, rand, last = null, mood, harvest, news, company) {
-  const lines = choicesNow(state, id, mood, harvest, news, company);
+export function pickLine(state, id, rand, last = null, mood, harvest, news, company, ferrstad) {
+  const lines = choicesNow(state, id, mood, harvest, news, company, ferrstad);
   const fresh = lines.length > 1 && last ? lines.filter((l) => l !== last) : lines;
   if (!fresh.length) return null;
   return fresh[Math.floor(rand() * fresh.length)];

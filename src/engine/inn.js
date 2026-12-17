@@ -26,6 +26,8 @@
 //   (`carryNews`, kept on their face as `news`), and the inn hears the newest of it (`hear`, in `stepInn`); the mood
 //   as City travellers would have set out decides who travels (`arrivalWeights`) and how many (`tendPeople`), and a
 //   City guest's news pulls the mood they walk in with (`rollInnDay`). None of it draws more from the `inn` stream.
+//   Ferrstad's mood (8.42, D263) the same way, with only the dwarves carrying it (`Face.ferrstadNews`) and moving
+//   only how many dwarves travel alone (`arrivalWeights`).
 //
 // What changes about a person is remembered (D243): a guest is rebuilt from the seed whenever needed, so a small
 // record per person (`Memory`) keeps what the seed can't: how often they came, when last, the mood they were last
@@ -54,7 +56,7 @@ import { content } from '../generated/content.js';
 import { clock } from './time.js';
 import { deriveSeed } from '../rng.js';
 import { namedNpc, rolledGroup, rollNpc } from './people.js';
-import { fewerTravellers, hear, moodPull, newsFor, travelMood, travelWeight } from './city.js';
+import { PLACES, fewerTravellers, hear, moodPull, newsField, newsFor, travelMood, travelWeight } from './city.js';
 
 /** @typedef {import('./time.js').PartOfDay} PartOfDay */
 /** @typedef {ReturnType<import('../dice.js').diceFor>} Dice */
@@ -102,6 +104,7 @@ import { fewerTravellers, hear, moodPull, newsFor, travelMood, travelWeight } fr
  * @property {boolean} [caravan]  One of the dwarves' caravan (D254): kept in `crew`, not sent to `away` as they go.
  * @property {News} [news]  A traveller's news of the City (8.38, D260): its mood as it was when they left home, set
  *   at the sunrise they arrive (`carryNews`); none from beyond the news's reach, nor for a local.
+ * @property {News} [ferrstadNews]  A dwarf's news of Ferrstad (8.42, D263), the same way; only Ferrstad's own carry it.
  *
  * @typedef {Object} Away  A traveller gone home, who may come back (D254).
  * @property {number} n
@@ -477,13 +480,18 @@ const seasoned = (group, w, c) => w * (ARRIVAL_SEASONS[group]?.[c.season] ?? 1);
 
 /**
  * The travellers' arrival weights on a day (D254): `ARRIVAL_WEIGHTS`, with no dwarves travelling alone while the
- * caravan is about, each times the City's mood's multiplier (8.38, D260: Tense, fewer City folk and more soldiers).
+ * caravan is about, each times the City's mood's multiplier (8.38, D260: Tense, fewer City folk and more soldiers)
+ * and Ferrstad's (8.42, D263: Tense and Grieving, fewer dwarves; Celebrating, more).
  * @param {{ season: string, day: number }} c  The day's clock.
  * @param {CityMood} [mood]  The City's mood as its travellers set out (`travelMood`); Calm changes nothing.
+ * @param {CityMood} [ferrstad]  Ferrstad's as its dwarves set out; Calm changes nothing.
  * @returns {[Group, number][]}
  */
-export function arrivalWeights(c, mood = 'calm') {
-  return /** @type {[Group, number][]} */ (Object.entries(ARRIVAL_WEIGHTS)).map(([group, w]) => [group, group === 'dwarves' && caravanAbout(c) ? 0 : travelWeight(group, seasoned(group, w, c), mood)]);
+export function arrivalWeights(c, mood = 'calm', ferrstad = 'calm') {
+  return /** @type {[Group, number][]} */ (Object.entries(ARRIVAL_WEIGHTS)).map(([group, w]) => [
+    group,
+    group === 'dwarves' && caravanAbout(c) ? 0 : travelWeight(group, travelWeight(group, seasoned(group, w, c), mood), ferrstad, 'ferrstad'),
+  ]);
 }
 
 /**
@@ -540,14 +548,15 @@ export function firstFolk(seed, minutes, count = 60) {
  * top, `TAX_ROUNDS`), one time in `RETURN_ONE_IN` a face of that group gone home (not this morning) if there is one,
  * else a new face with the next number, and each rolls their nights; last the caravan (`tendCaravan`). Returns new
  * folk; the old are left as they were. The City's mood (8.38, D260) moves the weights and, Grieving, takes so much off
- * the travellers' d6 (`fewerTravellers`), drawing no more dice.
+ * the travellers' d6 (`fewerTravellers`), drawing no more dice; Ferrstad's (8.42, D263) moves the dwarves' weight.
  * @param {Folk} folk
  * @param {number} minutes
  * @param {Dice} dice  The `inn` stream.
  * @param {CityMood} [mood]  The City's mood as its travellers set out (`travelMood`); Calm changes nothing.
+ * @param {CityMood} [ferrstad]  Ferrstad's as its dwarves set out; Calm changes nothing.
  * @returns {Folk}
  */
-export function tendPeople(folk, minutes, dice, mood = 'calm') {
+export function tendPeople(folk, minutes, dice, mood = 'calm', ferrstad = 'calm') {
   const now = dayParts(minutes)[0].from;
   const c = clock(now);
   /** @type {Face[]} */
@@ -564,7 +573,7 @@ export function tendPeople(folk, minutes, dice, mood = 'calm') {
   for (let have = faces.filter((f) => isLocal(f.group)).length; have < LOCALS_SIZE; have++) {
     faces.push({ n: next++, group: pickWeighted(locals, dice), since: now });
   }
-  const weights = arrivalWeights(c, mood);
+  const weights = arrivalWeights(c, mood, ferrstad);
   const table = TRAVELLERS_A_DAY[c.season] ?? [0];
   const tax = TAX_ROUNDS[c.season];
   const count = table[Math.max(0, dice.roll6() - 1 - fewerTravellers(mood))] ?? 0;
@@ -661,42 +670,57 @@ export function forget(memories, folk) {
 }
 
 /**
- * The travellers who arrived at a sunrise carry the City's news (8.38, D260): each face come at `now` from outside,
- * without news yet, gets the City's mood as it was when they left home (`newsFor`, by their home's days); none from
- * beyond its reach. Draws nothing. Returns new folk.
+ * The travellers who arrived at a sunrise carry a place's news (8.38, D260; Ferrstad's, 8.42, D263): each face come at
+ * `now` from outside, without that news yet, gets the place's mood as it was when they left home (`newsFor`, by their
+ * home's days), kept in the face's field for it (`newsField`: `news`, `ferrstadNews`); none from a home that doesn't
+ * carry it. A caravan hand on the way back (the caravan `done`) has come from the City, not from home, so carries no
+ * news of home. Draws nothing. Returns new folk.
  * @param {Folk} folk
  * @param {number} seed  The game's.
- * @param {import('./city.js').City} city
+ * @param {import('./city.js').City} city  The place's mood.
  * @param {number} now  The sunrise.
+ * @param {import('./city.js').Place} [place]
  * @returns {Folk}
  */
-export function carryNews(folk, seed, city, now) {
+export function carryNews(folk, seed, city, now, place = 'city') {
+  const field = /** @type {'news' | 'ferrstadNews'} */ (newsField(place));
+  const homeward = folk.caravan?.stage === 'done';
   const faces = folk.faces.map((face) => {
-    if (face.since !== now || face.news || isLocal(face.group)) return face;
+    if (face.since !== now || face[field] || isLocal(face.group)) return face;
     const npc = guestNpc(seed, face.n, face.group);
-    const news = newsFor(city, npc.home, now, npc.ring);
-    return news ? { ...face, news } : face;
+    if (face.caravan && homeward && npc.home === place) return face;
+    const news = newsFor(city, npc.home, now, npc.ring, place);
+    return news ? { ...face, [field]: news } : face;
   });
   return { ...folk, faces };
 }
 
-/** The news the travellers arriving at a sunrise brought (8.38, D260). @param {Folk} folk @param {number} now */
-const arrivingNews = (folk, now) => folk.faces.filter((f) => f.since === now).map((f) => f.news);
+/**
+ * The news of a place the travellers arriving at a sunrise brought (8.38, D260).
+ * @param {Folk} folk @param {number} now @param {import('./city.js').Place} [place]
+ */
+const arrivingNews = (folk, now, place = 'city') => {
+  const field = /** @type {'news' | 'ferrstadNews'} */ (newsField(place));
+  return folk.faces.filter((f) => f.since === now).map((f) => f[field]);
+};
 
 /**
  * The inn as a game starts (D248): the first people about (D254), tended once so travellers may be lodging, and the
- * day the moment falls in, rolled at once, so the first day has guests too. Given the City (8.38, D260), the
- * travellers arriving carry its news.
+ * day the moment falls in, rolled at once, so the first day has guests too. Given the City (8.38, D260) and Ferrstad
+ * (8.42, D263), the travellers arriving carry their news.
  * @param {number} seed  The game's.
  * @param {number} minutes
  * @param {Dice} dice  The `inn` stream.
  * @param {import('./city.js').City} [city]
+ * @param {import('./city.js').City} [ferrstad]
  * @returns {Inn}
  */
-export function startInn(seed, minutes, dice, city) {
+export function startInn(seed, minutes, dice, city, ferrstad) {
   const now = dayParts(minutes)[0].from;
-  const tended = tendPeople(firstFolk(seed, minutes), minutes, dice, city ? travelMood({ city }, now) : undefined);
-  const folk = city ? carryNews(tended, seed, city, now) : tended;
+  const moods = { ...(city ? { city } : {}), ...(ferrstad ? { ferrstad } : {}) };
+  const tended = tendPeople(firstFolk(seed, minutes), minutes, dice, city ? travelMood(moods, now) : undefined, ferrstad ? travelMood(moods, now, 'ferrstad') : undefined);
+  const withCity = city ? carryNews(tended, seed, city, now) : tended;
+  const folk = ferrstad ? carryNews(withCity, seed, ferrstad, now, 'ferrstad') : withCity;
   const day = rollInnDay(minutes, dice, folk);
   return { day, memories: remember({}, day), folk };
 }
@@ -707,19 +731,26 @@ export function startInn(seed, minutes, dice, city) {
  * state whose day is not today's (one from the dev bench) is caught up the same way, with one tending and one roll
  * for today (a traveller whose nights ran out meanwhile goes home then). The City's mood (8.38, D260): who travels
  * by it as City travellers set out (`travelMood`), the travellers arriving carry its news (`carryNews`), and the inn
- * hears the newest (`hear`, into `state.city.heard`). Changes `state` in place.
- * @param {{ time: number, seed: number, inn?: Inn, city?: import('./city.js').City }} state
+ * hears the newest (`hear`, into `state.city.heard`). Ferrstad's (8.42, D263) the same, into `state.ferrstad.heard`.
+ * Changes `state` in place.
+ * @param {{ time: number, seed: number, inn?: Inn, city?: import('./city.js').City, ferrstad?: import('./city.js').City }} state
  * @param {Dice} dice  The `inn` stream.
  * @returns {boolean}  Whether a day was rolled.
  */
 export function stepInn(state, dice) {
   const now = dayParts(state.time)[0].from;
   if (state.inn && state.inn.day.from === now) return false;
-  const tended = tendPeople(state.inn?.folk ?? firstFolk(state.seed, state.time), state.time, dice, travelMood(state, now));
-  const folk = state.city ? carryNews(tended, state.seed, state.city, now) : tended;
+  let folk = tendPeople(state.inn?.folk ?? firstFolk(state.seed, state.time), state.time, dice, travelMood(state, now), travelMood(state, now, 'ferrstad'));
+  for (const place of PLACES) {
+    const city = state[place];
+    if (city) folk = carryNews(folk, state.seed, city, now, place);
+  }
   const day = rollInnDay(state.time, dice, folk);
   state.inn = { day, memories: remember(forget(state.inn?.memories ?? {}, folk), day), folk };
-  if (state.city) state.city = hear(state.city, arrivingNews(folk, now));
+  for (const place of PLACES) {
+    const city = state[place];
+    if (city) state[place] = hear(city, arrivingNews(folk, now, place));
+  }
   return true;
 }
 

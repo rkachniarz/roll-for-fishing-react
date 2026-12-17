@@ -71,12 +71,12 @@
       "additionalProperties": false
     },
     "pushes": {
-      "description": "What pushes the mood (D260): a blood moon (Tense: to humans it means the Wild Folk will fight), the green sun (Celebrating, taken for a blessing), a bad harvest (Tense) and a good one (Calm) as the farms are graded (D259, `harvest`). A push waits for the next week's roll; then, in this list's order, each push waiting rolls a d20 and on `chance` or less brings its mood and reason, and the first to do so wins; if none does, the week's table is rolled as ever. Either way the pushes are spent. Claude's.",
+      "description": "What pushes the mood (D260): a blood moon (Tense: to humans it means the Wild Folk will fight), the green sun (Celebrating, taken for a blessing), a bad harvest (Tense) and a good one (Calm) as the farms are graded (D259, `harvest`), and Ferrstad turning Tense for a reason the two share (`shared`, D263: war rumours, the tariffs), chance 10, about one in two, the same as Ferrstad's for the City's. A push waits for the next week's roll; then, in this list's order, each push waiting rolls a d20 and on `chance` or less brings its mood and reason, and the first to do so wins; if none does, the week's table is rolled as ever. Either way the pushes are spent. Claude's.",
       "type": "array",
       "items": {
         "type": "object",
         "properties": {
-          "id": { "enum": ["blood-moon", "green-sun", "bad-harvest", "good-harvest"] },
+          "id": { "description": "What pushes: `blood-moon`, `green-sun`, `bad-harvest`, `good-harvest`, or a reason in `shared`, pushed when Ferrstad turns to it (D263).", "$ref": "common.schema.json#/definitions/id" },
           "mood": { "$ref": "#/definitions/mood" },
           "reason": { "$ref": "common.schema.json#/definitions/id" },
           "chance": { "type": "integer", "minimum": 1, "maximum": 20 }
@@ -84,6 +84,11 @@
         "required": ["id", "mood", "reason", "chance"],
         "additionalProperties": false
       }
+    },
+    "shared": {
+      "description": "The reasons the City shares with Ferrstad (D263, the owner's answers of 2026-12-17): the war rumours and the tariff trouble belong to both. Ferrstad turning to one of them queues a push of the same id (`pushes`) for the City's next week's roll (queued after both have rolled, so never counting in the week it came), and the City turning to one pushes Ferrstad the same way (content/rules/ferrstad.json). Each must be one of the City's reasons and Ferrstad's.",
+      "type": "array",
+      "items": { "$ref": "common.schema.json#/definitions/id" }
     },
     "harvest": {
       "description": "When the farms' grading (D259) pushes the City (D260): at least `bad` rings graded bad push `bad-harvest`; no ring bad pushes `good-harvest`; one bad ring, nothing. With each ring bad about 1 year in 5 but the rings sharing the weather, two or more bad come about 1 year in 5 and none bad about 2 in 5 (measured, docs/history.md, 8.38). Claude's.",

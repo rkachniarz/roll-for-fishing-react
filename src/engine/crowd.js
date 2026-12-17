@@ -367,8 +367,8 @@ export const crowdChatter = (group) => `guest-${group}`;
 export function guestTap(state, key, rand) {
   const who = guestName(state, key);
   if (!who) return null;
-  const { name, job, group, mood, harvest, news, company } = who;
-  return { name, job, who: t('crowd.who', { name, job }), line: pickLine(state, crowdChatter(group), rand, null, mood, harvest, news, company) };
+  const { name, job, group, mood, harvest, news, company, ferrstad } = who;
+  return { name, job, who: t('crowd.who', { name, job }), line: pickLine(state, crowdChatter(group), rand, null, mood, harvest, news, company, ferrstad) };
 }
 
 /**
@@ -377,10 +377,10 @@ export function guestTap(state, key, rand) {
  * @param {GameState} state
  * @param {string} key  `memoryKey`.
  * @returns {{ name: string, job: string, group: Group, mood: string, harvest?: import('./chatter.js').HomeHarvest, news?: import('./city.js').News,
- *   company: import('./chatter.js').Company } | null}
+ *   ferrstad?: import('./city.js').News, company: import('./chatter.js').Company } | null}
  *   `harvest`: a farm guest's ring and its harvest, for their lines about it (8.35, D259). `news`: a traveller's
  *   news of the City, as their face in the people pool carries it, for their lines about it (8.38, D260). `company`:
- *   who else is in, for their lines about them (8.39, D261).
+ *   who else is in, for their lines about them (8.39, D261). `ferrstad`: a dwarf's news of Ferrstad (8.42, D263).
  */
 export function guestName(state, key) {
   const visit = whoIsIn(state).find((v) => memoryKey(v) === key);
@@ -388,8 +388,10 @@ export function guestName(state, key) {
   const npc = visitor(state.seed, visit, state.inn?.memories);
   const name = t('person.fullName', { name: t(npc.name), surname: npc.surname ? t(npc.surname) : '' }).trim();
   const harvest = npc.home === 'farms' && npc.ring ? { harvest: { ring: npc.ring, grade: gradeOf(state, npc.ring) } } : {};
-  const news = visit.guest !== undefined ? state.inn?.folk?.faces.find((f) => f.n === visit.guest)?.news : undefined;
-  return { name, job: jobOf(npc), group: npc.group, mood: npc.mood, ...harvest, ...(news ? { news } : {}), company: companyOf(state, key, npc.group) };
+  const face = visit.guest !== undefined ? state.inn?.folk?.faces.find((f) => f.n === visit.guest) : undefined;
+  const news = face?.news;
+  const ferrstad = face?.ferrstadNews;
+  return { name, job: jobOf(npc), group: npc.group, mood: npc.mood, ...harvest, ...(news ? { news } : {}), ...(ferrstad ? { ferrstad } : {}), company: companyOf(state, key, npc.group) };
 }
 
 /**

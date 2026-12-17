@@ -69,7 +69,7 @@ export const NEEDS = {
   junk: 'junk: at least one useless junk item (grey, the kind trade: junk takes) is in the bags (13.22)',
   'no-junk': 'no-junk: no useless junk item is in the bags (13.22)',
   harvest: "harvest <ring 1-4 | any> bad | good | exceptional: that ring of farms' harvest (or any ring's) was graded so; good before a game's first (8.35, D259)",
-  news: "news <mood | reason>: the City's mood (calm, tense, celebrating, grieving) or its reason, as the inn has heard it from travellers (8.38, D260)",
+  news: "news [ferrstad] <mood | reason>: the City's mood (calm, tense, celebrating, grieving) or its reason, as the inn has heard it from travellers (8.38, D260); with ferrstad, Ferrstad's, as heard from dwarves (8.42, D263)",
 };
 
 /** Fish rarities, lowest first, as src/engine/fish.js has them (a test checks the two agree). */
@@ -168,7 +168,7 @@ const INT = /^-?\d+$/;
  *   | { kind: 'set', set: string, count: number | 'all' } | { kind: 'timer' | 'timer-done' | 'no-timer', name: string }
  *   | { kind: 'vendor', id: string, status: string } | { kind: 'perk', id: string } | { kind: 'weekday', day: number }
  *   | { kind: 'days', min: number | null, max: number | null } | { kind: 'junk' | 'no-junk' } | { kind: 'in-inn', id: string }
- *   | { kind: 'harvest', ring: number | null, grade: 'bad' | 'good' | 'exceptional' } | { kind: 'news', word: string }} Need
+ *   | { kind: 'harvest', ring: number | null, grade: 'bad' | 'good' | 'exceptional' } | { kind: 'news', word: string, place?: 'city' | 'ferrstad' }} Need
  * @typedef {{ name: string, to: number | string }} Tally  A hand-in counted up to a number or another counter (8.22).
  * @typedef {{ kind: 'luck' | 'xp', add: number } | { kind: 'item', id: string, add: number, tally?: Tally }
  *   | { kind: 'flag', name: string, set: boolean } | { kind: 'count', name: string, add: number }
@@ -224,8 +224,10 @@ function parseNeed(words) {
       return { kind: 'harvest', ring, grade: /** @type {'bad' | 'good' | 'exceptional'} */ (args[1]) };
     }
     case 'news':
-      // The City's mood or its reason as the inn has heard it (8.38, D260): `news tense`, `news royal-wedding`.
-      if (args.length !== 1) return '"news" takes a mood (calm, tense, celebrating, grieving) or a reason from content/rules/city.json';
+      // The City's mood or its reason as the inn has heard it (8.38, D260): `news tense`, `news royal-wedding`; or
+      // Ferrstad's (8.42, D263): `news ferrstad tense`, `news ferrstad mine-collapse`.
+      if (args.length === 2 && (args[0] === 'city' || args[0] === 'ferrstad')) return { kind: 'news', word: args[1], place: args[0] };
+      if (args.length !== 1) return '"news" takes a mood (calm, tense, celebrating, grieving) or a reason from content/rules/city.json, or ferrstad and one of Ferrstad\'s (content/rules/ferrstad.json)';
       return { kind: 'news', word: args[0] };
     case 'vendor':
       if (args.length !== 2 || !VENDOR_STATES.includes(args[1])) return `"vendor" takes a vendor id and one of ${VENDOR_STATES.join(', ')}`;

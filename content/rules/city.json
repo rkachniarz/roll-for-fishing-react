@@ -36,8 +36,11 @@
     { "id": "blood-moon", "mood": "tense", "reason": "blood-moon", "chance": 14 },
     { "id": "green-sun", "mood": "celebrating", "reason": "green-sun", "chance": 12 },
     { "id": "bad-harvest", "mood": "tense", "reason": "bad-harvest", "chance": 10 },
-    { "id": "good-harvest", "mood": "calm", "reason": "good-harvest", "chance": 8 }
+    { "id": "good-harvest", "mood": "calm", "reason": "good-harvest", "chance": 8 },
+    { "id": "ferrstad-war", "mood": "tense", "reason": "ferrstad-war", "chance": 10 },
+    { "id": "ferrstad-tariffs", "mood": "tense", "reason": "ferrstad-tariffs", "chance": 10 }
   ],
+  "shared": ["ferrstad-war", "ferrstad-tariffs"],
   "harvest": { "bad": 2 },
   "travel": {
     "calm": {},

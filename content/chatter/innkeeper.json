@@ -17,6 +17,9 @@
     { "id": "news-ferrstad-war", "text": "War with Ferrstad, they're saying. I hope it's only talk.", "needs": ["news ferrstad-war"], "placeholder": true },
     { "id": "news-blood-moon", "text": "Since the red moon, every soldier through here looks over his shoulder.", "needs": ["news blood-moon"], "placeholder": true },
     { "id": "news-celebrating", "text": "The City's celebrating something. Merchants spend freely when it does.", "needs": ["news celebrating"], "placeholder": true },
-    { "id": "news-grieving", "text": "Bad news from the City. Folk drink quietly tonight.", "needs": ["news grieving"], "placeholder": true }
+    { "id": "news-grieving", "text": "Bad news from the City. Folk drink quietly tonight.", "needs": ["news grieving"], "placeholder": true },
+    { "id": "ferrstad-tense", "text": "The dwarves are tight-lipped about home lately. That's never good.", "needs": ["news ferrstad tense"], "placeholder": true },
+    { "id": "ferrstad-celebrating", "text": "A dwarf bought the whole room a round. Something good happened under that mountain.", "needs": ["news ferrstad celebrating"], "placeholder": true },
+    { "id": "ferrstad-grieving", "text": "Bad news from Ferrstad, the dwarf said. I didn't ask more.", "needs": ["news ferrstad grieving"], "placeholder": true }
   ]
 }
