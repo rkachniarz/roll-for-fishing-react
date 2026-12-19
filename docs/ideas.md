@@ -334,6 +334,9 @@ Nothing here is decided yet: once every group is in, they become world-sim data 
 
 ### The dwarven caravan
 
+**Refined (2026-12-19, D272):** the journey, the mood, the size and the stew are task 8.44; the numbers there replace
+the guesses below. The orders, the haggling and the gifts are still ideas.
+
 **The route.** The caravan sets out from Ferrstad, stays two nights in town, goes on to the City (Kolradia's capital),
 comes back, stays one night, and goes home. Spring and autumn take the same route.
 
@@ -816,6 +819,28 @@ Still, a dwarven grudge does not simply fade, and that is a conversation best le
 - **Built:** Ferrstad's mood, a sister to the City's, Tense held longer, sharing the war and the tariffs with the
   City both ways, heard at the inn from dwarves only (8.42, D263).
 
+**What the dwarves eat** (the owner, 2026-12-19; the real-world grounding in `docs/sources.md`, "The dwarves'
+food": the Górale and the Alpine Swiss both lived poor at home and sold their dairy to buy lowland grain).
+- **Everyday food is plain:** porridge, soured milk, butter, goat's whey, oat cakes. The fine things are for trade.
+- **Goats give the milk,** on the high pastures in summer, up in spring and down in autumn as the Górale's flocks
+  go; the Giant Dwarven Rams pull the carts and carry the packs, and their manure feeds the mushroom beds.
+- **The halls:** mushroom farms on the rams' manure in cool steady halls (as in the Paris quarries); cheese caves
+  where the trade wheels age (as Roquefort's and Gruyère's); bimber and mead cellars, the bimber's still by the
+  forges; pale chicory and rhubarb forced in the dark, a dwarven oddity humans find strange.
+- **Kept for the road:** dried and smoked goat, smoked cheese, dried mushrooms, bimber (the owner: "I want that
+  dwarven bimber"). Spirits and dried meat are later than the real Middle Ages; kept on purpose.
+- **They buy:** grain, onions and beer and wine (they love human beer and wine). The caravan buys at the inn on its
+  way home (8.44, D272).
+
+**The grain trade** (the owner, 2026-12-19, D273): the mountain can't feed itself, so the dwarves need the
+Breadbasket's grain, which is why the kingdom guards its grain and why the last war began over tariffs. A grain
+trader from the Breadbasket meets the caravan at the Old Crossroads, where the west road meets the south road
+(8.44); the Breadbasket's harvest drives tariff trouble (8.45). Still ideas:
+- **A customs man at the crossroads** in a tense year, coming with the tax collectors: a cheap extra face and ugly
+  scenes at the inn.
+- **A real parallel, from Claude's memory and not yet checked:** in 1531 Zurich and Bern blockaded grain and salt to
+  the five inner Swiss cantons, who answered with war (the Second Kappel War). Look it up before leaning on it.
+
 **The last war with Ferrstad** (the owner, 2026-12-11) was fought away from the town, on the Sea Road on the far side
 of the lake, which the dwarves built long ago through the crushed mountains. Fought with magic, it became a bloodbath
 on the scale of a nuclear war, until both sides saw their mages were now so powerful there was no point fighting any
@@ -882,7 +907,8 @@ shared pot, its guests, traits, the wife's larder and give to take (8.32, D255);
 the pot's picture (8.37, D258); the harvest shifting what the rings bring (8.35, D259). **What each home brings, by
 season** is now `content/rules/pantry.json`. Still open:
 
-- **The caravans** shifting the lists, as the harvests do.
+- **The caravans** shifting the lists, as the harvests do (8.44, D272).
+- **The grain trader bringing to the larder** too, not only to the pot (the owner's note for later, D273).
 - **The innkeeper's wife** is never seen, but she cooks the more complicated dishes; they just appear on the table in
   the other section of the back rooms.
 - **A good pot** should also bring better gossip, not only a better mood and standing.

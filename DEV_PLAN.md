@@ -19,8 +19,8 @@ its own; it never blocks the other two.
 
 **Where things stand (2026-12-19):** Phases 1 to 7, 10 and 12 to 16 are done, with the testers' fixes (T.1–T.4);
 Phases 8, 9 and 11 are partly done. Every refined task is built, the latest 8.43 (D264). The game plays as a demo
-with fewer spots ([docs/locations.md](docs/locations.md), D228). **Open:** refining with the owner: the caravan as a
-sim of its own (Tier 1), then Tier 2/3 (the event words for the threads, Q-40, 8.15, 8.3, the Mage Tower, the fish
+with fewer spots ([docs/locations.md](docs/locations.md), D228). **Open:** the caravan as a sim of its own (8.44,
+D272, refined and ready to build), then refining Tier 2/3 (the event words for the threads, Q-40, 8.15, 8.3, the Mage Tower, the fish
 lover, the lost fishers); then the lower river (8.28), the rest of the town, supplies, 3D figures and the peoples
 (8.3, 8.8, 8.14, 8.15), the dice's feel and the installable game (9.5, 9.6), folklore events and balance by simulation
 (11.10, 11.15), and the creative track (`CR-n`). **New (2026-12-19, D267):** the owner's 3D direction, Phase 17
@@ -83,6 +83,28 @@ Done, each in history.md: 8.1, 8.2, 8.4–8.7, 8.9, 8.12, 8.13, 8.16–8.27 and 
 the stew and the Alchemist came with Phase 10 (D123); the owner's map (D161) took the place of 8.1's placeholder
 shapes.
 
+- [ ] **8.44** The dwarves' caravan as a sim of its own (D272; `docs/ideas.md`, "The dwarven caravan"). Its own state
+  and stream (`caravan`, a save version and a migration), in place of `tendCaravan`'s rolled day (D254):
+  - [ ] The journey: leaving Ferrstad (spring d4; autumn d4 after Ferrstad's harvest, +0–3 after a wet summer), four
+    legs (5, 4, 4, 5 days), two nights in town out, 2 days in the City, one night back; each heavy rain, storm or snow
+    day on the road costs half a day (the town's weather); late, the City stay and then the town's first night give way.
+  - [ ] Ferrstad's harvest (its own die, nudged by the town's year) and the spring goods (the town's winter, nudged).
+  - [ ] The accident (1–2 on a d20 a journey, a rolled leg; d3÷2 days; bandits beaten off clean half the time; a hurt
+    dwarf stays at the inn to heal until the way back).
+  - [ ] The size (autumn d12+8, spring d4+3, ±d4 by Ferrstad's mood), a third at the carts each night in shifts, the
+    rest lodging through the people pool.
+  - [ ] The grain trader (D273): a named regular from the Breadbasket (placeholder, `content/people/`), autumn only,
+    in for the caravan's planned return night and waiting at the inn until it comes; brings from the Breadbasket's list.
+  - [ ] The mood, 1–5, from its causes, at each arrival in town, kept with its reasons for Tier 2's event words.
+  - [ ] The stew: the caravan's own lists by season, harvest, goods, lateness and mood (`content/rules/pantry.json`),
+    with new placeholder ingredients (goat cheese, smoked cheese, butter, smoked goat, dried goat, mead, bimber);
+    the caravan buying at the inn on the way home, the wife's larder short for a few days after.
+  - [ ] Seen: an art sheet testbed stepping a year by seed; `npm run sim` running many years (how often late,
+    accidents, the mood's spread).
+- [ ] **8.45** The grain trade (D273): the Breadbasket's harvest, a die of its own nudged by the town's (D259), kept
+  in the save; a poor one makes tariff trouble likelier at the City's and Ferrstad's weekly rolls (D260, D263), a good
+  one rarer; the grain's price or plenty feeding the autumn caravan's mood. Seen on the art sheet and in `npm run sim`.
+  After 8.44.
 - [ ] **8.3** The rest of the town (R11.5, R10.4). Squares and triangles and plain lines until CR-5 and CR-13.
   - [ ] The scrap dealer (a codename, D180), who deals in equipment: unwanted gear traded for something they have,
     and equipment crafted from parts the player fishes up. Crafting is new to the engine: what the parts are, where

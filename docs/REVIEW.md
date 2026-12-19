@@ -27,6 +27,16 @@ Items with no note are left alone.
 
 Newest first.
 
+## The caravan's refinement: Claude's readings (8.44, D272)
+
+- **"Count days before leaving"** read as: rain in the two days before a leg sets out counts toward the wet road (the
+  road is still muddy). Two days, or a different number, or did you mean something else?
+- **A hurt ram** costs only the delay and the news; nobody stays behind for it. Fine?
+- **The guards at the carts** are about a third each night, a fresh draw each night. Fine?
+- **The caravan's shopping:** on its way home it buys at the inn, and for d4 days after, the innkeeper's wife's larder
+  gives nothing to the pot (the base of onions and potatoes stays). Beer and wine aren't in the sim, so they're only
+  words for now. Fine, or should it bite harder (thin the base too)?
+
 ## The close-up at the water: Claude's calls (17.2, D270)
 
 Parked with the close-up behind `?closeup` (D271): for when the 3D game takes it up.
@@ -166,7 +176,7 @@ player hears it only from dwarves tapped at the inn and a little from the innkee
   year (a hand on the way home from the City carries none). Measured with a change every 30 days, the inn heard about
   four in five of them before the next, after about 17 days at the median and 31 for nine in ten. Too slow?
 - **Fewer or more dwarves:** dwarves travelling alone halve when Ferrstad is Tense or Grieving and grow by half when it
-  celebrates (4 to 2 or 6 in the arrival weights). The caravan is not touched (left for later). Enough to notice?
+  celebrates (4 to 2 or 6 in the arrival weights). The caravan now shrinks or grows by d4 (D272). Enough to notice?
 - **The dwarves' dial with the Kingdom** (D261): Ferrstad turning Tense cools it by 20, drifting back 2 a day, as the
   City turning Tense cools the Kingdom and the Wild Folk. Right pair, or should it be the dwarves and the City too?
 - **The innkeeper repeats it a little:** three lines, for Tense, Celebrating and Grieving as heard, none for Calm.

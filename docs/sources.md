@@ -745,6 +745,111 @@ south of the lake, up a mountain road, 5; the Breadbasket to the west, 6; the fo
 Wildlands beyond them, 20. The rings of farms are "a day's walk or less" (`docs/ideas.md`, "The villagers"): ring 1
 by the lake counts as 0, the next two half a day, the outermost a day.
 
+## The dwarves' food (8.44, D272, 2026-12-19)
+
+Looked up for the caravan's stew lists and to give Ferrstad's dwarves a real-world grounding: three fact-finder
+lookups (Sonnet), the Górale, late-medieval Alpine Switzerland, and food grown or kept underground. Marks: **S**
+scholarly (a journal, the Historisches Lexikon der Schweiz, HLS), **E** encyclopedic (Wikipedia), **P** popular or
+official page, **T** tourism. Some facts were read from search summaries only, said where so. Nothing here is in the
+content yet: the owner's picks come first.
+
+### The Górale (Podhale, the Tatras)
+
+- **The best source describes the 19th century, not earlier:** Walczak, "Góralska kuchnia", Zeszyty Wiejskie 2024
+  (**S**), quoting eyewitnesses of 1858, 1901 and 1914:
+  https://czasopisma.uni.lodz.pl/zwiej/article/download/23673/23692/56459. It warns that today's restaurant
+  "highlander cuisine" differs a lot from what was eaten. Nothing found in detail before 1800.
+- **The everyday food (S, Walczak):** soured milk, butter, buttermilk, sheep cheese; oat flour; potatoes ("grule",
+  18th–19th century, no date found for Podhale); cabbage; sometimes swede, turnip, broad beans, pork fat, flax oil.
+  Oats, potatoes and cabbage grown at home; maize (from Spisz), barley and rice bought. Meat rare, from the farm's own
+  pigs, sheep or calves. Dishes: kluska (thick oat porridge cooked a day or two to save fuel, with browned butter and
+  soured milk), bryja (oat crumbs in boiling water, a Lent dish), moskol (oat cakes baked in the ashes; potato moskol
+  is later), Lenten noodles in a sour broth with dried mushrooms. Kwaśnica with meat is probably modern (P/T).
+- **Cheese and whey were sold, not eaten at home** (S, Walczak): oscypek, bryndza and eggs fetched good prices.
+  Żentyca (sheep whey) was drunk for strength and doesn't keep. Matlakowski (1901): highlanders made no cow cheese.
+- **The shepherds' season (E, https://pl.wikipedia.org/wiki/Redyk):** up to the high pastures on St Adalbert's
+  (23 April), down on St Michael's (29 September), earlier in a warm summer. Shepherding in the Tatras is presumed
+  from the 14th century, Wallachian shepherds reaching Podhale late in it (P,
+  https://www.etnozagroda.pl/gorale-podhalanscy/gospodarka-wiejska-na-podhalu). A shepherd tends about 100 sheep,
+  each ewe giving a quarter to half a litre a milking, three milkings a day; the head shepherd (baca) is paid in
+  cheese, owners get shares tallied on a stick (P, same page). Oscypek: salted curd in wooden moulds, brined a night
+  or two, smoked under the hut's roof over conifer wood up to 14 days (E, https://en.wikipedia.org/wiki/Oscypek);
+  made late April to early October; cheese in the Tatras first mentioned 1416, a first recipe 1748 (E). Bundz is
+  fresh; bryndza is made from it, said to be kept in barrels under melted butter (P, unconfirmed). Redykołki, small
+  decorated cheeses, were shepherds' pay and gifts brought down in autumn (T,
+  https://visitmalopolska.pl/-/bacowskie-delikatesy-310).
+- **Trade:** sold dairy, eggs, garlic (to Gdańsk), linen; bought maize, barley, rice; shepherds carried salt for the
+  flock (P, etnozagroda). No source on the salt or grain trade before 1800.
+- **Foraged:** mushrooms cooked and thickened with flour, dried mushrooms for Lent (S, Walczak); berries and autumn
+  mushrooms (rydze, boletes) (T). Better sources not read: Köhler 2018 and Kustosz 2018 (S,
+  https://journals.ur.edu.pl/ep/article/view/8127).
+- **Drinks:** soured milk, buttermilk, żentyca. No source for mead, beer or spirits in Podhale; vodka is known in
+  Poland from the 15th–16th century (P); śliwowica łącka is from Łącko, not Podhale (E).
+- **Fish:** trout and grayling in the streams (T, undated); Walczak's diet has no fish. A minor item at most.
+
+### Alpine Switzerland, about 1300–1550
+
+- **Porridge and bread, not cheese, was everyday food** ("Mus und Brot"): grain the main food (chestnuts in the
+  south), pulses, vegetables and dried fruit beside it; dairy did not dominate even where cattle were raised for the
+  market (S, HLS "Ernährung", https://hls-dhs-dss.ch/de/articles/016224/). Millet as porridge; "Paschi", a mixed
+  porridge grain of barley, lentils, peas, vetch and oats (S, snippet, https://hls-dhs-dss.ch/de/articles/013926/).
+  Rye the Valais staple, baked in a shared oven a few times a year to save wood (E/P, snippet,
+  https://www.vallesiana.ch/data/documents/RoggenanbauundRoggenbrotbacken.pdf).
+- **Cattle and cheese for grain:** from the late Middle Ages the Alps turned to cattle, cheese and Ziger (S,
+  https://hls-dhs-dss.ch/de/articles/013952); the inner cantons traded livestock and cheese for grain, wine and rice
+  (S, https://hls-dhs-dss.ch/de/articles/007466/); Graubünden bought much of its grain (E, snippet).
+- **Ziger came first:** a drained, herb-seasoned curd cheese, keeping longer and dearer than the soft cheeses; rennet
+  ("fat") cheese from the 13th–14th century in places; hard cheese spread from the 15th century, its salted rind what
+  let it travel; Engadin about 1530, from Italy (S, HLS "Käse", https://hls-dhs-dss.ch/de/articles/013951). Cheese,
+  butter and Ziger paid as rent (1309, 1363; S). Butter the main cooking fat (S, "Ernährung"). Glarus Schabziger's
+  rules of 1463 are the oldest sure record (E/P).
+- **Meat** a feast-day food below the well-off; Basel's cathedral works spent 54% of its food money (grain aside) on
+  meat in 1438, 27% on salted and dried sea fish (S, "Ernährung"). Air-dried beef (Bündnerfleisch: made in winter,
+  dried 3–6 months at 12–18 °C) has **no medieval source**; the name is 20th century (E,
+  https://en.wikipedia.org/wiki/B%C3%BCndnerfleisch).
+- **Drinks:** wine, Most, spiced wine, mead and beer (Ekkehard IV, before 1025; S); beer brewed mostly in monasteries
+  (S, https://hls-dhs-dss.ch/de/articles/013991). **Spirits are too late:** distilling regulated only after 1600 (S,
+  https://hls-dhs-dss.ch/de/articles/013995/).
+- **The mule trains (Säumerei):** farmers carrying in stages, station to station (Sust), each with their own pack
+  animal, in a fixed rotation, a fee paying for the road; horses, mules, donkeys; more traffic in winter; commercial
+  from the early 14th century (S, https://hls-dhs-dss.ch/de/articles/014053/). About 170 t a year over the Gotthard,
+  1493–1503 (S, 007466). An ox sledge in winter carrying up to 600 kg, four times the summer load (P, snippet, not
+  confirmed by the HLS, https://www.viastoria.ch/wp-content/uploads/2019/10/Schiedt_Langsamverkehr_2009.pdf). Cheese
+  went south in barrels on mules over the Grimsel and Gries, 10–15 days, traded at Domodossola for wine, rice and oil
+  (P/E, https://en.wikipedia.org/wiki/Sbrinz; the sources disagree whether that is late medieval or 17th century).
+- **Fish** stood in for meat on fast days, but year-round mostly for monasteries and the well-off (S,
+  https://hls-dhs-dss.ch/de/articles/013943).
+- **Rock cellars:** cheese stores in rock crevices, and a water-cooled rock cellar at Braunwald, Glarus (S, HLS
+  "Käse"). Raclette first mentioned 1574 (P).
+- **Not found:** whey drinks, sausages, the salt trade, mule loads and day stages, mushrooms and wild plants.
+
+### Food underground
+
+- **Caves:** deep ones sit near the place's mean yearly temperature at 90–100% humidity, steadier away from the
+  entrance (S, https://www.nps.gov/grba/learn/nature/airflow-and-cave-climate.htm,
+  https://nckri.org/about-caves/cave-environment/). Root cellars aim at 0–2 °C and 90–95% (E,
+  https://en.wikipedia.org/wiki/Root_cellar).
+- **Mushrooms need no light;** they feed on their bed (E, https://en.wikipedia.org/wiki/Mushroom_farming). Button
+  mushrooms in the Paris quarries at about 12 °C, on fermented horse manure under a thin layer of quarry dust, from
+  about 1780 or the 19th century (accounts differ) (P, https://atlasobscura.com/articles/paris-catacomb-mushrooms;
+  https://www.ars-grin.gov/npgs/pi_books/scans/7/pi007_042.pdf); oyster mushrooms on straw or sawdust, in old rail
+  tunnels and mines today (P). Penn State Extension calls caves and old mines unreliable farms without much work (S,
+  https://extension.psu.edu/basic-procedures-for-agaricus-mushroom-growing).
+- **Forcing in the dark:** chicory roots grown outside, lifted, then sprouted pale in the dark (Belgium, 1850s; E,
+  https://en.wikipedia.org/wiki/Witloof); rhubarb crowns forced in dark sheds, picked by candlelight, sweeter (E,
+  https://en.wikipedia.org/wiki/Rhubarb).
+- **Better for a cave:** Roquefort must ripen in the Combalou caves, a monopoly since 1411 (E,
+  https://en.wikipedia.org/wiki/Roquefort); Gruyère wants 94–98% humidity at 13–14 °C, "close to a natural cave" (E);
+  Kaltbach's sandstone cave ages Gruyère and Emmentaler at about 12.5 °C and 95% (modern, P); lager was cold-aged in
+  caves in the Middle Ages (E, https://en.wikipedia.org/wiki/Lager); Champagne matures in chalk cellars (E).
+  Sauerkraut keeps months at 15 °C or below (E). Potatoes, roots, cabbage and squash keep through winter in a
+  cellar (squash 6–8 months); apples apart, for their ethylene (E).
+- **Animals:** the Wieliczka salt mine's horses lived underground from the 16th century to 2002, about 60 in the
+  18th (P, https://artsandculture.google.com/story/LQWBoGwI0OCwKg); what they and the miners ate, not found.
+  Derinkuyu's underground city had stables, wine and oil presses, kitchens and air shafts (E,
+  https://en.wikipedia.org/wiki/Derinkuyu_underground_city). Cave fish eaten only once on record: cave mollies at a
+  yearly ceremony in Mexico (S, search summary, https://pmc.ncbi.nlm.nih.gov/articles/PMC4407882).
+
 ## The villagers (the world sim, not built yet)
 
 ### The farms around the town (2026-11-28)

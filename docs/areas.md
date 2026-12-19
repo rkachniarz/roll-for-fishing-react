@@ -140,7 +140,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - D260 The City's mood, the first simple form of news
 - D261 Standings in play: the reputation pane, the see-saw and the dials between groups
 - D262 The player record: progress kept across characters
-- D263 Ferrstad's mood, a sister to the City's
+- D263 Ferrstad's mood, a sister to the City's _(refined by D272)_
 - D264 Deleting a save: WoW's typed confirmation
 
 ## The cast, the bite and the catch
@@ -441,7 +441,7 @@ The clock and the seasons, the weather hexflower, the wind, the water temperatur
 - D259 The harvest feeds the pot
 - D260 The City's mood, the first simple form of news
 - D261 Standings in play: the reputation pane, the see-saw and the dials between groups
-- D263 Ferrstad's mood, a sister to the City's
+- D263 Ferrstad's mood, a sister to the City's _(refined by D272)_
 
 ## The sky, the light and the waves on screen
 
@@ -865,7 +865,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 - D260 The City's mood, the first simple form of news
 - D261 Standings in play: the reputation pane, the see-saw and the dials between groups
 - D262 The player record: progress kept across characters
-- D263 Ferrstad's mood, a sister to the City's
+- D263 Ferrstad's mood, a sister to the City's _(refined by D272)_
 
 ## Minigames
 
@@ -962,6 +962,7 @@ How people look and what they are called: the parts and colours of a face, portr
 - `docs/sources.md`: People's names (D187)
 - `docs/sources.md`: Faces (D187, D188)
 - `docs/sources.md`: Days of travel to the lake (D240, 2026-12-11)
+- `docs/sources.md`: The dwarves' food (8.44, D272, 2026-12-19)
 - `docs/sources.md`: The stew's cooking times (8.32, D255)
 - `docs/sources.md`: The inn jobs' finds (8.37, D258)
 - `docs/sources.md`: The harvest (8.35, D259)
@@ -1025,7 +1026,8 @@ How people look and what they are called: the parts and colours of a face, portr
 - D259 The harvest feeds the pot
 - D260 The City's mood, the first simple form of news
 - D261 Standings in play: the reputation pane, the see-saw and the dials between groups
-- D263 Ferrstad's mood, a sister to the City's
+- D263 Ferrstad's mood, a sister to the City's _(refined by D272)_
+- D272 The dwarves' caravan, a sim of its own
 
 ## The page: layout, UI and text
 
@@ -1227,7 +1229,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D260 The City's mood, the first simple form of news
 - D261 Standings in play: the reputation pane, the see-saw and the dials between groups
 - D262 The player record: progress kept across characters
-- D263 Ferrstad's mood, a sister to the City's
+- D263 Ferrstad's mood, a sister to the City's _(refined by D272)_
 - D264 Deleting a save: WoW's typed confirmation
 - D270 The water is fished from a close-up, and only the bobber strikes _(refined by D271)_
 - D271 The simulation first; presentation waits for the 3D game
@@ -1361,7 +1363,7 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D260 The City's mood, the first simple form of news
 - D261 Standings in play: the reputation pane, the see-saw and the dials between groups
 - D262 The player record: progress kept across characters
-- D263 Ferrstad's mood, a sister to the City's
+- D263 Ferrstad's mood, a sister to the City's _(refined by D272)_
 - D264 Deleting a save: WoW's typed confirmation
 - D269 The rod names its casting mechanic
 - D270 The water is fished from a close-up, and only the bobber strikes _(refined by D271)_
