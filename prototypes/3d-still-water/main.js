@@ -14,6 +14,7 @@
 //
 // URL: ?seed=N  ?wait=MS (fixes the bite delay, as the game's)  ?rod=click-scatter|tap-release|drag-throw
 //      ?snap=0 (no palette snap)  ?outline=0  ?box (outline the engine's water box)
+//      ?swing=MS (the swing's pace, whatever the wind)  ?channel (WoW's "Fishing" channel bar, aim.js)
 
 import * as THREE from 'three';
 import { newGame, diceFrom } from '../../src/engine/state.js';
@@ -392,6 +393,8 @@ const aim = createAim({
   setRod: (id) => setRod(id),
   log,
   lastLog: () => logLines.at(-1) ?? '',
+  // The engine's wind now (0 none to 5 extreme): the swing's pace (aim.js SWING_WIND_MS).
+  wind: () => state.weather?.wind ?? 0,
 });
 
 // ---------- Rods ----------

@@ -91,13 +91,31 @@ function say(text) {
 const MOUSE = typeof matchMedia === 'function' && matchMedia('(pointer: fine)').matches && !matchMedia('(any-pointer: coarse)').matches;
 
 /**
- * The swing's needle: once across the bar, in ms, and back the same (a ping-pong, so it passes the
- * green twice a round).
+ * The swing's needle in a calm: once across the bar, in ms, and back the same (a ping-pong, so it
+ * passes the green twice a round).
  * @knob
  */
 export const SWING_MS = 1100;
-/** `?swing=MS` slows (or speeds) the needle, for the checks and for trying a speed by hand. */
-const swingMs = () => Number(new URLSearchParams(location.search).get('swing')) || SWING_MS;
+/**
+ * How much quicker the needle crosses per level of the engine's wind (`state.weather.wind`, 0 none
+ * to 5 extreme, content/rules/weather-scales.json), in ms: the wind tugs at the line, so a swing
+ * is harder to time in it (the owner, 2026-12-19: "wind should be considered"). Calm 1100, light
+ * 1000, moderate 900, considerable 800, strong 700 (the summer's strongest: "Fierce wind",
+ * "Torrential rain"), extreme 600. The green keeps its width.
+ * @knob
+ */
+export const SWING_WIND_MS = 100;
+/**
+ * The needle's pace for a swing starting now, read once at the press (a swing keeps its pace while
+ * held). `?swing=MS` fixes it outright, whatever the wind, for the checks and for trying a speed.
+ * @param {number} wind  The engine's wind level.
+ */
+function swingMs(wind) {
+  const fixed = Number(new URLSearchParams(location.search).get('swing'));
+  return fixed || SWING_MS - SWING_WIND_MS * Math.max(0, Math.min(5, wind || 0));
+}
+/** From this wind level up the idle line says the swing is quick (moderate: 900 ms a pass). */
+const WINDY = 2;
 /** The green band: half its width, as a share of the bar (the needle within it is a clean swing). */
 const SWEET = 0.08;
 /** The gold band beyond it: half its width (a fair swing). */
@@ -122,29 +140,28 @@ const FULL_PULL = 0.3;
 const DEAD_PULL = 0.09;
 
 /**
- * A 5×7 pixel font for words on the water (floating text, the throw's metres): drawn into the
- * low-res canvas like everything else on the lake, so it is as pixely as the scene. Upper case
- * (lower case is drawn as upper), digits, a little punctuation, and an `m` for metres.
+ * Words on the water (WoW's floating combat text: "Clean cast!", the throw's metres, "Cancelled")
+ * are set in the log's font, Alegreya Sans, bold, with the log's dark shadow (the owner,
+ * 2026-12-19: "use the log font"), drawn crisp at the device's own pixels on a canvas of their own
+ * over the pixel canvas, never into it: a TTF shrunk to the scene's art pixels (1.6 CSS px each)
+ * would smear or break up. Sizes in CSS px: the log is 15.
  */
-const FONT = Object.fromEntries(
-  Object.entries({
-    A: '.###.#...##...#######...##...##...#', B: '####.#...##...#####.#...##...#####.', C: '.###.#...##....#....#....#...#.###.',
-    D: '####.#...##...##...##...##...#####.', E: '######....#....####.#....#....#####', F: '######....#....####.#....#....#....',
-    G: '.###.#...##....#.####...##...#.####', H: '#...##...##...#######...##...##...#', I: '.###...#....#....#....#....#...###.',
-    J: '..###...#....#....#....#.#..#..##..', K: '#...##..#.#.#..##...#.#..#..#.#...#', L: '#....#....#....#....#....#....#####',
-    M: '#...###.###.#.##.#.##...##...##...#', N: '#...##...###..##.#.##..###...##...#', O: '.###.#...##...##...##...##...#.###.',
-    P: '####.#...##...#####.#....#....#....', Q: '.###.#...##...##...##.#.##..#..##.#', R: '####.#...##...#####.#.#..#..#.#...#',
-    S: '.#####....#.....###.....#....#####.', T: '#####..#....#....#....#....#....#..', U: '#...##...##...##...##...##...#.###.',
-    V: '#...##...##...##...##...#.#.#...#..', W: '#...##...##...##.#.##.#.##.#.#.#.#.', X: '#...##...#.#.#...#...#.#.#...##...#',
-    Y: '#...##...#.#.#...#....#....#....#..', Z: '#####....#...#...#...#...#....#####',
-    0: '.###.#...##..###.#.###..##...#.###.', 1: '..#...##....#....#....#....#...###.', 2: '.###.#...#....#...#...#...#...#####',
-    3: '#####...#...#.....#.....##...#.###.', 4: '...#...##..#.#.#..#.#####...#....#.', 5: '######....####.....#....##...#.###.',
-    6: '..##..#...#....####.#...##...#.###.', 7: '#####....#...#...#...#....#....#...', 8: '.###.#...##...#.###.#...##...#.###.',
-    9: '.###.#...##...#.####....#...#..##..', m: '..........##.#.#.#.##.#.##.#.##...#',
-    '!': '..#....#....#....#....#.........#..', '.': '................................#..',
-    ':': '.......#..............#............', '-': '...............###.................', ' ': '...................................',
-  }).map(([k, v]) => [k, { rows: Array.from({ length: 7 }, (_, r) => v.slice(r * 5, r * 5 + 5)), narrow: '!.: '.includes(k) }]),
-);
+const WORDS_FONT = "'Alegreya Sans', sans-serif";
+const WORDS_SIZE = 20;
+const WORDS_SIZE_SMALL = 16;
+/** How long a floating word lives (ms), when it starts to fade, and how far it rises (CSS px). */
+const WORDS_MS = 1300;
+const WORDS_FADE_AT = 800;
+const WORDS_RISE = 46;
+
+/**
+ * WoW's "Fishing" channel bar while the bobber is out waiting: off unless `?channel` (`?channel=0`
+ * off again), as the owner asked for it as an option (2026-12-19). It drains from full at the cast
+ * to empty at the longest the engine's wait for this line can last (`cast.timing.biteDelayMax`,
+ * flight included), never the hidden bite time, so it tells only that something will come by then.
+ * @knob
+ */
+export const CHANNEL_BAR = false;
 
 /** The game's colours over the scene (docs/ui.md: one look in both themes). */
 const C = {
@@ -179,6 +196,14 @@ const STYLE = `
   #coach.show { opacity: 1; }
   #coach b { display: block; color: #ffd36b; font-size: 16px; margin-bottom: 3px; }
   #coach p { margin: 0 0 3px; }
+  #words { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 1; image-rendering: auto; }
+  #channel { position: fixed; left: 50%; bottom: 176px; transform: translateX(-50%); width: min(220px, 56vw); height: 17px; box-sizing: border-box;
+    background: rgba(8, 7, 6, 0.78); border: 1px solid #000; box-shadow: 0 0 0 2px #8a6a2a, 0 0 0 3px #000; pointer-events: none; z-index: 2; display: none; }
+  #channel.show { display: block; }
+  #channel .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; transform-origin: left; background: linear-gradient(#ffe08a, #e0a826 55%, #b07c14); }
+  #channel .fill::after { content: ''; position: absolute; right: -1px; top: 0; bottom: 0; width: 2px; background: #fff6d0; }
+  #channel span { position: absolute; inset: 0; text-align: center; font: 700 13px/15px 'Alegreya Sans', sans-serif; color: #fff6d0;
+    text-shadow: 1px 1px 0 #000, 0 0 3px #000; }
 `;
 
 /**
@@ -205,6 +230,7 @@ const STYLE = `
  *   setRod: (id: string) => void,
  *   log: (text: string) => void,
  *   lastLog: () => string,
+ *   wind: () => number,                     the engine's wind level now (state.weather.wind, 0..5)
  * }} ctx
  */
 export function createAim(ctx) {
@@ -219,9 +245,31 @@ export function createAim(ctx) {
   const coachEl = document.createElement('div');
   coachEl.id = 'coach';
   document.body.append(coachEl);
-  /** Words rising off the water, drawn in the pixel font: { text, col, x, y, born }. */
+  // The words' own canvas, at device pixels, over the pixel canvas.
+  const wordsCanvas = document.createElement('canvas');
+  wordsCanvas.id = 'words';
+  canvas.after(wordsCanvas);
+  const wg = /** @type {CanvasRenderingContext2D} */ (wordsCanvas.getContext('2d'));
+  let dpr = 1;
+  /** Words rising off the water: { text, col, x, y (art pixels), born, size }. */
   const floaters = [];
+  // The font must be in before a word is drawn (a canvas falls back to another font silently, and
+  // does not redraw): until then the words still age, they just aren't drawn.
+  let fontReady = false;
+  const fontLoad = document.fonts?.load(`700 ${WORDS_SIZE}px ${WORDS_FONT}`) ?? Promise.resolve();
+  fontLoad.then(
+    () => (fontReady = true),
+    () => (fontReady = true),
+  );
   const params = new URLSearchParams(location.search);
+  // WoW's "Fishing" channel bar, an option (CHANNEL_BAR, ?channel).
+  const channelOn = params.has('channel') ? params.get('channel') !== '0' : CHANNEL_BAR;
+  const channelEl = document.createElement('div');
+  channelEl.id = 'channel';
+  channelEl.innerHTML = '<div class="fill"></div><span>Fishing</span>';
+  document.body.append(channelEl);
+  const channelFill = /** @type {HTMLElement} */ (channelEl.firstElementChild);
+  let channelK = -1;
   const tag = document.getElementById('tag');
   if (tag) tag.textContent = 'prototype · Space: cast, hold to swing, strike · Esc: cancel, reel in · 1 2 3: rods';
 
@@ -357,9 +405,11 @@ export function createAim(ctx) {
 
   // ---------- The swing ----------
 
-  /** Where the needle is (0 left, 1 right), which way it moves, and how far from the middle (`q`, 0..1). */
-  function swingOf(t0, now) {
-    const ms = swingMs();
+  /**
+   * Where the needle is (0 left, 1 right), which way it moves, and how far from the middle (`q`, 0..1),
+   * for a swing pressed at `t0` with a pass of `ms`.
+   */
+  function swingOf(t0, now, ms) {
     const k = ((now - t0) % (2 * ms)) / ms;
     const pos = k < 1 ? k : 2 - k;
     return { pos, rightward: k < 1, q: Math.abs(1 - 2 * pos) };
@@ -422,9 +472,12 @@ export function createAim(ctx) {
     const y = ((clientY - r.top) / r.height) * h;
     return { x, y, ndc: new THREE.Vector2((x / w) * 2 - 1, 1 - (y / h) * 2) };
   }
-  /** WoW's floating combat text, as pixels: rises off a point, then dithers away. */
-  function floater(text, col, x, y) {
-    floaters.push({ text: say(text), col, x, y, born: performance.now() });
+  /**
+   * WoW's floating combat text, in the log's font: rises off a point (art pixels) and fades. The
+   * grades and metres at full size, the asides ("Cancelled", "Touch the water") smaller.
+   */
+  function floater(text, col, x, y, size = col === C.muted ? WORDS_SIZE_SMALL : WORDS_SIZE) {
+    floaters.push({ text: say(text), col, x, y, born: performance.now(), size });
   }
 
   function begin(e) {
@@ -450,7 +503,7 @@ export function createAim(ctx) {
         floater('Touch the water', C.muted, p.x, p.y - 12);
         return;
       }
-      hold = { kind: rod === 'click-scatter' ? 'click' : 'swing', id: e.pointerId, at: clampToBox(at), off: false, low: p, aimLow: aimP, lift, t0: performance.now() };
+      hold = { kind: rod === 'click-scatter' ? 'click' : 'swing', id: e.pointerId, at: clampToBox(at), off: false, low: p, aimLow: aimP, lift, t0: performance.now(), ms: swingMs(ctx.wind()) };
     }
     dismissCoach(false);
   }
@@ -486,7 +539,7 @@ export function createAim(ctx) {
       if (ctx.cast().phase !== 'idle') coachDone('click-scatter');
     } else if (hd.kind === 'swing') {
       if (hd.off) return cancelled(hd.aimLow);
-      const s = swingOf(hd.t0, now);
+      const s = swingOf(hd.t0, now, hd.ms);
       const grade = swingGrade(s);
       const s0 = ctx.onScreen(hd.at);
       if (s0) floater(grade.text, grade.col, s0.x, s0.y - 10);
@@ -557,7 +610,7 @@ export function createAim(ctx) {
         } else if (rod === 'tap-release') {
           const at = hover?.at ? clampToBox(hover.at) : toWorld({ x: (ctx.water.x0 + ctx.water.x1) / 2, y: (ctx.water.y0 + ctx.water.y1) / 2 });
           const s = ctx.onScreen(at) ?? { x: w / 2, y: h / 2 };
-          hold = { kind: 'swing', id: 'key', at, off: false, low: s, aimLow: s, lift: 0, t0: performance.now() };
+          hold = { kind: 'swing', id: 'key', at, off: false, low: s, aimLow: s, lift: 0, t0: performance.now(), ms: swingMs(ctx.wind()) };
         } else floater('Drag with the mouse to throw', C.muted, w / 2, h * 0.55);
       }
     } else if (e.code === 'Escape') {
@@ -641,7 +694,7 @@ export function createAim(ctx) {
       if (hold.kind === 'click') return hold.off ? ['Let go to cancel', 'warn'] : ['Let go to cast · it lands in the ring', ''];
       if (hold.kind === 'swing') {
         if (hold.off) return ['Let go to cancel', 'warn'];
-        const s = swingOf(hold.t0, now);
+        const s = swingOf(hold.t0, now, hold.ms);
         return [`Let go in the green · lands within ${metres(radiusAt(hold.at, swingK(s.q)))}`, ''];
       }
       const th = throwOf(hold);
@@ -649,7 +702,7 @@ export function createAim(ctx) {
       if (th.over > 0) return [`Too far: it will wobble off line`, 'warn'];
       return [`Let go to throw · ${metres(th.dist)} out`, ''];
     }
-    if (c.phase === 'idle') return [MODES[rod].idle, ''];
+    if (c.phase === 'idle') return [rod === 'tap-release' && ctx.wind() >= WINDY ? `${MODES[rod].idle} Windy: the swing is quick.` : MODES[rod].idle, ''];
     if (c.phase === 'waiting') return ['Watch the bobber. Tap it when it splashes.', ''];
     if (c.phase === 'bite') return ['Splash! Tap the bobber!', 'alert'];
     if (c.phase === 'fight') return now >= c.fightAt ? ['It fights! Tap the bobber again!', 'alert'] : ['On the line… wait for its next splash.', ''];
@@ -668,6 +721,13 @@ export function createAim(ctx) {
     canvas.style.height = `${size.cssH}px`;
     cssPerPx = size.cssW / w;
     g.imageSmoothingEnabled = false;
+    // The words' canvas: the same CSS size, at whole device pixels, drawn in CSS px.
+    dpr = window.devicePixelRatio || 1;
+    wordsCanvas.width = Math.round(size.cssW * dpr);
+    wordsCanvas.height = Math.round(size.cssH * dpr);
+    wordsCanvas.style.width = `${size.cssW}px`;
+    wordsCanvas.style.height = `${size.cssH}px`;
+    wg.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
   /** The swing's bar, above the thumb: whole pixels, the green in its middle, gold either side. */
@@ -701,24 +761,32 @@ export function createAim(ctx) {
   }
 
   /**
-   * Words in the pixel font, centred on `cx`, their foot at `y`, `k` art pixels a font pixel, with a
-   * dark outline all round; `dither` leaves out every other pixel (a fade without soft alpha).
+   * Words in the log's font on the words canvas, centred on `cx` (CSS px), their foot at `y`, kept on
+   * the screen: the log's look (index.html #log: a hard shadow down-right and a soft dark halo),
+   * with a thin dark outline so they read on bright water too.
    */
-  function text(str, cx, y, col, k = 1, dither = false) {
-    const glyphs = [...String(str)].map((ch) => FONT[ch] ?? FONT[ch.toUpperCase()] ?? FONT[' ']);
-    const width = glyphs.reduce((sum, gl) => sum + (gl.narrow ? 3 : 5) + 1, -1) * k;
-    let x = Math.round(Math.max(2, Math.min(w - width - 2, cx - width / 2)));
-    const top = Math.round(y - 7 * k);
-    const on = [];
-    for (const gl of glyphs) {
-      const c0 = gl.narrow ? 1 : 0;
-      const cw = gl.narrow ? 3 : 5;
-      for (let r = 0; r < 7; r++) for (let c = 0; c < cw; c++) if (gl.rows[r][c0 + c] === '#') on.push([x + c * k, top + r * k]);
-      x += (cw + 1) * k;
-    }
-    const keep = (px0, py0) => !dither || (px0 + py0) % 2 === 0;
-    for (const [ox, oy] of on) for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1], [1, 1]]) if (keep(ox, oy)) rect(ox + dx, oy + dy, k, k, C.ink);
-    for (const [ox, oy] of on) if (keep(ox, oy)) rect(ox, oy, k, k, col);
+  function drawWords(str, cx, y, col, size, alpha = 1) {
+    wg.font = `700 ${size}px ${WORDS_FONT}`;
+    wg.textAlign = 'center';
+    wg.textBaseline = 'alphabetic';
+    const half = wg.measureText(str).width / 2;
+    const x = Math.round(Math.max(half + 4, Math.min(w * cssPerPx - half - 4, cx)) * dpr) / dpr;
+    y = Math.round(y * dpr) / dpr;
+    wg.globalAlpha = alpha;
+    // The halo (a shadow's offset and blur are in device pixels, not the transform's).
+    wg.shadowColor = 'rgba(0, 0, 0, 0.9)';
+    wg.shadowBlur = 3 * dpr;
+    wg.lineJoin = 'round';
+    wg.lineWidth = 2.5;
+    wg.strokeStyle = '#000';
+    wg.strokeText(str, x, y);
+    wg.shadowBlur = 0;
+    wg.shadowColor = 'transparent';
+    wg.fillStyle = '#000';
+    wg.fillText(str, x + 1, y + 1);
+    wg.fillStyle = col;
+    wg.fillText(str, x, y);
+    wg.globalAlpha = 1;
   }
 
   /**
@@ -765,6 +833,7 @@ export function createAim(ctx) {
 
   function draw(now) {
     g.clearRect(0, 0, w, h);
+    wg.clearRect(0, 0, wordsCanvas.width, wordsCanvas.height);
     const view = ctx.view();
     const c = ctx.cast();
 
@@ -781,7 +850,7 @@ export function createAim(ctx) {
         if (s) cross(s.x, s.y, C.cream);
       }
     } else if (hold?.kind === 'swing') {
-      const s = swingOf(hold.t0, now);
+      const s = swingOf(hold.t0, now, hold.ms);
       const at = ctx.onScreen(hold.at);
       // The aim's tether up from the thumb, when it is lifted above it.
       if (hold.lift) poly([hold.low, hold.aimLow], C.muted, { dash: 1, edge: false });
@@ -832,7 +901,7 @@ export function createAim(ctx) {
         const s = ctx.onScreen(th.at);
         if (s) {
           cross(s.x, s.y, col);
-          text(th.over ? 'TOO FAR' : metres(th.dist), s.x, s.y - 7, col, 1);
+          if (fontReady) drawWords(th.over ? 'Too far' : metres(th.dist), s.x * cssPerPx, (s.y - 5) * cssPerPx, col, WORDS_SIZE_SMALL);
         }
         gauge(a, th);
       }
@@ -852,17 +921,28 @@ export function createAim(ctx) {
       if (Math.floor(now / 160) % 2 === 0) brackets(b, wants ? C.accent : C.line);
     }
 
-    // Words rising off the water: up a pixel every 70 ms, dithered away in the last third.
+    // Words rising off the water, as WoW's combat text: a little pop as they appear, a steady
+    // rise, a fade in the last part; kept below the status line.
     for (let i = floaters.length - 1; i >= 0; i--) {
       const fl = floaters[i];
       const t = now - fl.born;
-      if (t > 1300) {
+      if (t > WORDS_MS) {
         floaters.splice(i, 1);
         continue;
       }
-      const k = cssPerPx < 1.8 ? 2 : 1;
-      text(fl.text, fl.x, Math.max(Math.round(130 / cssPerPx), fl.y) - Math.floor(t / 70), fl.col, k, t > 870);
+      if (!fontReady) continue;
+      const pop = 1 + 0.25 * Math.max(0, 1 - t / 120);
+      const alpha = t < WORDS_FADE_AT ? 1 : 1 - (t - WORDS_FADE_AT) / (WORDS_MS - WORDS_FADE_AT);
+      const y = Math.max(130, fl.y * cssPerPx) - (t / WORDS_MS) * WORDS_RISE;
+      drawWords(fl.text, fl.x * cssPerPx, y, fl.col, Math.round(fl.size * pop), alpha);
     }
+
+    // WoW's "Fishing" channel bar (an option): full at the cast, empty at the longest the wait can
+    // last for this line (the engine's `biteDelayMax`), never telling the hidden bite time.
+    const channel = channelOn && c.phase === 'waiting' && c.timing ? Math.max(0, 1 - (now - c.castAt) / c.timing.biteDelayMax) : -1;
+    if (channel < 0 !== channelK < 0) channelEl.classList.toggle('show', channel >= 0);
+    if (channel >= 0 && Math.abs(channel - channelK) > 0.001) channelFill.style.transform = `scaleX(${channel.toFixed(4)})`;
+    channelK = channel;
 
     // The status line, and the buttons (greyed while a line is out, as WoW greys what can't be used).
     const [words, cls] = status(now);
@@ -904,9 +984,11 @@ export function createAim(ctx) {
     get debug() {
       return {
         hold: hold && { kind: hold.kind, id: hold.id, off: Boolean(hold.off), cancel: hold.kind === 'pull' ? !throwOf(hold) : Boolean(hold.off) },
-        swing: hold?.kind === 'swing' ? swingOf(hold.t0, performance.now()) : null,
+        swing: hold?.kind === 'swing' ? swingOf(hold.t0, performance.now(), hold.ms) : null,
         status: statusEl.textContent,
         coach: coachEl.classList.contains('show') ? coachFor : '',
+        channel: channelK,
+        fontReady,
       };
     },
     cancel,

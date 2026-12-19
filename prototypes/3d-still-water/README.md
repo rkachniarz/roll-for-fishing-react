@@ -22,18 +22,22 @@ URL options: `?rod=click-scatter|tap-release|drag-throw` (the rod, and so the vi
 `?outline=0` (no outlines), `?box` (draws the engine's water box on the water, dotted yellow),
 `?weather=N` (the summer's weather cell, 0 to 18 in `content/weather/summer.json`, instead of the new game's own:
 14 clear and calm, 5 scattered cloud, 10 windy, 8 a storm with rain), `?season=autumn` (the autumn the
-prototype first had).
+prototype first had), `?channel` (WoW's "Fishing" channel bar while the bobber waits; off by default,
+`CHANNEL_BAR` in `aim.js`; `?channel=0` off).
 
 Keys: Space strikes with the line out; with it in, Space casts anywhere on the water (click & scatter) or swings
 while held, aimed at the mouse (tap & release). Escape cancels a cast being aimed, else gives the line up
-(`reelIn`). A right click cancels too. 1 2 3 switch rods. `?swing=MS` sets how long the swing's needle takes
-across the bar (default 1100); `?coach` shows the first-time cards again (`?coach=0` never).
+(`reelIn`). A right click cancels too. 1 2 3 switch rods. `?swing=MS` fixes how long the swing's needle takes
+across the bar, whatever the wind (by default 1100 in a calm, quicker in wind); `?coach` shows the first-time
+cards again (`?coach=0` never).
 
 **The check:** `node prototypes/3d-still-water/check.mjs` serves the repo on :8421 (`PROTO_PORT` to change it),
 plays every rod on a phone (427×900 CSS px, devicePixelRatio 2.625, touch) and a desktop (1280×800) in headless
 Chromium: casts, taps the water away from the bobber with the line out (must do nothing), waits for the
 splash, taps the bobber, answers a fish's manoeuvre, until a fish is caught or gets away. It fails on any page
-error. Screenshots land in `shots/` (untracked): `<device>-<rod>-idle|swing|pull|waiting|bite|outcome.png`.
+error. The phone runs with `?channel`, and fail if the channel bar isn't draining while the bobber waits or still
+shows on the bite. Screenshots land in `shots/` (untracked): `<device>-<rod>-idle|swing|pull|waiting|bite|outcome.png`
+(the phone's wait as `waiting-channel.png`, with the bar, as the aiming check has its own `waiting.png`).
 `PEEK=1` takes only the idle shots.
 
 **The aiming check:** `PROTO_PORT=8423 node prototypes/3d-still-water/check-aim.mjs` (default port 8423) plays
@@ -59,7 +63,7 @@ A screenshot on the phone takes longer than the catch's lift, so `caught-lift` s
 | Rod | View | How it casts |
 |---|---|---|
 | **Click & scatter** | **The close-up** (D270): first person on the bank, water filling the screen up to the far reed bed and the hill's foot. | WoW's (R2.1): touch the water and let go; the engine scatters the bobber round the aim by the rod's `castScatter`, a wild cast included. The real engine mechanic. |
-| **Tap & release** | **The middle view**, over the player's shoulder: the player, the near reeds, the water out to the far reeds. | Hold on the water where you aim: a needle swings back and forth along a bar above your thumb (1.1 s a pass). Let go in the green for a tight cast; the further off, the wider (0.3× to 2× the rod's scatter). You can slide the aim while holding. |
+| **Tap & release** | **The middle view**, over the player's shoulder: the player, the near reeds, the water out to the far reeds. | Hold on the water where you aim: a needle swings back and forth along a bar above your thumb (1.1 s a pass in a calm, quicker in wind). Let go in the green for a tight cast; the further off, the wider (0.3× to 2× the rod's scatter). You can slide the aim while holding. |
 | **Drag & throw** | **The wide view** of the whole spot from high behind the bank: the pond, the birch, the log, the reed bed, the hill. | A slingshot: press anywhere, pull back toward you and let go. The throw goes opposite the pull; how far you pull sets the distance (up to the box's far row), its angle where. Pulled past full, the throw wobbles off line (a wider scatter). |
 
 ### One rule for all three: press, aim, let go
@@ -88,12 +92,19 @@ All the aiming is in `aim.js` (main.js only wires it to the game). The calls, an
   Click & scatter keeps the aim under the finger: it is a tap, it lands where you tapped, and its ring is
   wider than a thumb. The slingshot's finger pulls away from everything it shows (the arc, the ring, the
   metres are up the water), and its power gauge sits beside the press point, which the thumb has left.
-- **Everything drawn on the water is pixel art** (the owner: "the game is pixely, the UI is not"): the rings,
-  arc, band, reticles, bar, gauge, brackets and the words rising off the water ("Clean cast!", the metres) are
-  drawn into one low-res canvas at the scene's own art pixels, shown at whole device pixels with no smoothing,
-  hard edges, dotted rather than smooth lines, a dark one-pixel edge for contrast, and the words in a 5×7
-  pixel font with a dark outline that dithers away instead of fading. Only the chrome stays as page text: the
-  rod buttons, the status line under them, the first-time card and the log. Whole art pixels, the game's
+- **Everything drawn on the water is pixel art, but its words are the log's** (the owner: "the game is pixely,
+  the UI is not"): the rings, arc, band, reticles, bar, gauge and brackets are drawn into one low-res canvas at
+  the scene's own art pixels, shown at whole device pixels with no smoothing, hard edges, dotted rather than
+  smooth lines, a dark one-pixel edge for contrast. **The words on the water** ("Clean cast!", the throw's
+  metres, "Too far", "Cancelled") are set in the log's font, Alegreya Sans bold (the owner, 2026-12-19: "use
+  the log font"; it replaced a 5×7 pixel font drawn as code), with the log's look: a hard dark shadow down
+  and right, a soft dark halo, and a thin dark outline so they read on the bright far water. They are drawn
+  crisp **at the device's own pixels on a canvas of their own** over the pixel canvas, never into it: a TTF
+  shrunk to the scene's art pixels (1.6 CSS px each, 4 device pixels on the phone) smears or breaks up, and
+  the log beside them is crisp page text. A canvas rather than a page element per word, because the words
+  move every frame with the aids drawn there; it waits for the font (`document.fonts.load`) before it draws a
+  word, since a canvas falls back to another font silently. The chrome stays as page text: the rod buttons,
+  the status line under them, the first-time card, the channel bar and the log. Whole art pixels, the game's
   colours (`docs/ui.md`: green `--good`, gold `--accent`): green in the middle, gold either side, a needle three
   pixels wide that turns green in the green, a pixel arrow for the way it moves. **A ping-pong, not a saw:** the
   old needle jumped back to the start each pass, so "too late" and "too early" were the same moment. The ring
@@ -106,9 +117,26 @@ All the aiming is in `aim.js` (main.js only wires it to the game). The calls, an
 - **The castable water shows while aiming in the wider views:** the engine's box, dotted grey, since there it is
   only part of the pond (the wedge in front of the player); a press outside it aims at its nearest edge, and the
   ring shows that. The close-up sees nearly all of the box, so it isn't drawn there.
-- **Words on release, WoW's floating combat text** (in the pixel font): "Clean cast!" (green), "A touch early/late" (gold), "Too
-  early!/Too late!" (red), "Overthrown!" (red), or the throw's metres, rising from the landing. The swing's grade
-  also goes to the log, with how far off the middle it was.
+- **Words on release, WoW's floating combat text** (in the log's font, 20 CSS px; the asides 16): "Clean
+  cast!" (green), "A touch early/late" (gold), "Too early!/Too late!" (red), "Overthrown!" (red), or the throw's
+  metres, rising from the landing with a little pop as they appear, 46 CSS px in 1.3 s, fading in the last
+  half second. The swing's grade also goes to the log, with how far off the middle it was.
+- **The swing's pace follows the wind** (the owner, 2026-12-19: "wind should be considered"): the needle
+  crosses the bar 100 ms quicker per level of the engine's wind (`state.weather.wind`, the same the scene's
+  ripples and reeds read; `SWING_WIND_MS` in `aim.js`): 1100 ms in a calm, 1000 light, 900 moderate, 800
+  considerable, 700 strong (the summer's strongest, "Fierce wind" and "Torrential rain"), 600 extreme. It is
+  read at the press, so a swing keeps its pace while held, even if the weather turns. The green keeps its
+  width. From a moderate wind up, tap & release's idle line adds "Windy: the swing is quick.", so the change
+  isn't a surprise; the aiming line stays as it was, not to crowd it. `?swing=MS` still fixes the pace.
+- **WoW's "Fishing" channel bar, an option** (`?channel`, off by default: `CHANNEL_BAR` in `aim.js`): while
+  the bobber is out waiting, a bar centred low over the scene, above the log (a dark frame edged in gold, a
+  gold fill, "Fishing" on it in the log's font), drains from full at the cast to empty at **the longest the
+  engine's wait for this line can last**: the cast's own `timing.biteDelayMax` (`timingFrom` in
+  `src/engine/game.js`, the game value `biteDelayMax`, 8000 ms from the cast, the bobber's flight included,
+  after anything that changes it), never the hidden `biteAt`, so it tells only that the bite will come by the
+  time it empties. It hides on the bite, when the line comes in, and on Escape (the engine's `reelIn`); a
+  recast after a missed splash fills it again. With `?wait=MS` the longest wait is that wait, so there the
+  bar runs out exactly on the bite: a check's setting, not the game's.
 - **What happens next is always said** on the status line under the rods: the rod's one-line instruction while
   idle, the live state while aiming ("Let go in the green · lands within 0.7 m", "Let go to throw · 27 m out"),
   "Watch the bobber. Tap it when it splashes." while waiting, "Splash! Tap the bobber!" in gold, blinking, on
@@ -135,18 +163,26 @@ manoeuvre (D141) shows as a second splash: tap the bobber again.
 
 ### Questions for the owner (aiming)
 
-1. Cast on the release for click & scatter too (one rule, and a cast can be taken back), or on the touch as WoW does?
-2. Drag & throw lands tight (half the rod's scatter) unless overpulled, and its distance is free: is it too
-   easy against the swing? A longer throw could scatter more, or the full pull could need holding still.
-3. Should the swing's bar move faster with the wind, as the idea in DEV_PLAN has it, and narrow its green with
-   the rod's quality?
-4. The tap & release aim sits 72 CSS px above the thumb: right height, and should click & scatter lift too when
-   the finger is held and slid (a quick tap still landing where it touched)?
-5. The pixel font for words on the water is a stand-in drawn as code (5×7, upper case): keep it, or use the
-   game's own pixel lettering once there is one?
-6. The tutorial card: once per rod for good, or every session, or only until the first catch?
-7. WoW shows a "Fishing" channel bar while the bobber is out. Show one (it would tell the most the wait can
-   last, never the hidden bite time), or keep only the words?
+The owner's answers (2026-12-19) to the first round:
+
+1. *Cast on the release for click & scatter too, or on the touch as WoW does?* Casting on the release is good
+   as it is: kept, one rule for all three rods.
+2. *Is drag & throw too easy against the swing?* Not too easy: unchanged (tight unless overpulled, its
+   distance free).
+3. *Should the swing move faster with the wind?* Yes, the wind should be considered: built, the needle 100 ms
+   a pass quicker per level of the engine's wind, 1100 ms in a calm to 700 in the summer's strongest (above,
+   "The swing's pace follows the wind"). The green's width was left alone.
+4. *Is the 72 px lift above the thumb right?* It feels fine: kept.
+5. *The pixel font for words on the water, or the game's own lettering?* Use the log's font: built (above).
+6. *The first-time card: how often?* Once: as it is, once per rod for good.
+7. *WoW's "Fishing" channel bar?* As an option: built, off by default, `?channel` (above).
+
+Still open:
+
+1. Should click & scatter lift its aim above the finger too when the finger is held and slid (a quick tap
+   still landing where it touched), as tap & release does?
+2. The channel bar's fill is gold, as asked; WoW's classic cast bar is gold for a cast but green for a
+   channel such as Fishing. Gold, or WoW's green?
 
 ## What is the engine's, and what is the prototype's
 

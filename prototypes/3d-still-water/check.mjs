@@ -49,7 +49,7 @@ for (const [device, opts] of Object.entries(DEVICES)) {
     page.on('pageerror', (e) => errors.push(String(e)));
     page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
     const shot = (name) => page.screenshot({ path: join(SHOTS, `${device}-${rod}-${name}.png`) });
-    await page.goto(`http://localhost:${PORT}/prototypes/3d-still-water/?rod=${rod}&wait=2600&seed=7`);
+    await page.goto(`http://localhost:${PORT}/prototypes/3d-still-water/?rod=${rod}&wait=2600&seed=7${device === 'phone' ? '&channel' : ''}`);
     await page.waitForSelector('body[data-ready]', { timeout: 30000, state: 'attached' }).catch(() => { console.log(device, rod, 'not ready:', errors.join(' // ')); throw new Error('not ready'); });
     await page.waitForTimeout(1200);
     await shot('idle');
@@ -105,12 +105,17 @@ for (const [device, opts] of Object.entries(DEVICES)) {
         if (away) await page.mouse.click(away.x, away.y);
         outcome.strayTapIgnored = before === (await phase());
         await page.waitForTimeout(900);
-        await shot('waiting');
+        // The phone runs with WoW's "Fishing" channel bar (?channel): shown, part drained, while waiting.
+        if (device === 'phone') outcome.channelWaiting = await page.evaluate(() => window.proto.aim.channel);
+        await shot(device === 'phone' ? 'waiting-channel' : 'waiting');
       }
       const bit = await waitPhase(['bite', 'done', 'idle'], 12000);
       if (bit === 'bite') {
         await page.waitForTimeout(120);
-        if (i === 0) await shot('bite');
+        if (i === 0) {
+          await shot('bite');
+          if (device === 'phone') outcome.channelBite = await page.evaluate(() => window.proto.aim.channel);
+        }
         const b = await page.evaluate(() => window.proto.bobberClient());
         outcome.bobber = b && { w: Math.round(b.w), h: Math.round(b.h), hit: Math.round(b.hit), row: await page.evaluate(() => window.proto.cast.landing?.y) };
         await page.mouse.click(b.x, b.y);
@@ -136,7 +141,9 @@ for (const [device, opts] of Object.entries(DEVICES)) {
     outcome.lastLog = await page.evaluate(() => window.proto.log.slice(-6));
     outcome.fish = await page.evaluate(() => window.proto.fishShown());
     outcome.scale = await page.evaluate(() => window.proto.pixelScale());
-    if (errors.length || !outcome.result) failures++;
+    if (device === 'phone' && outcome.channelWaiting !== undefined && !(outcome.channelWaiting > 0 && outcome.channelWaiting < 1)) outcome.note = `the channel bar is not draining while waiting (${outcome.channelWaiting})`;
+    if (device === 'phone' && outcome.channelBite !== undefined && outcome.channelBite >= 0) outcome.note = 'the channel bar still shows on the bite';
+    if (errors.length || !outcome.result || /channel/.test(outcome.note ?? '')) failures++;
     results.push(outcome);
     await context.close();
   }
@@ -145,7 +152,7 @@ for (const [device, opts] of Object.entries(DEVICES)) {
 await browser.close();
 server.close();
 for (const r of results) {
-  console.log(`${r.device} ${r.rod}: ${r.result ? 'OK' : 'NO FISH OUTCOME'} after ${r.casts} cast(s); bobber ${r.bobber ? `${r.bobber.w}x${r.bobber.h} CSS px at row ${r.bobber.row}, hit square ${r.bobber.hit}` : '-'}; stray tap ignored: ${r.strayTapIgnored}; fish shown ${r.fish}; scale ${r.scale}${r.note ? '; ' + r.note : ''}`);
+  console.log(`${r.device} ${r.rod}: ${r.result ? 'OK' : 'NO FISH OUTCOME'} after ${r.casts} cast(s); bobber ${r.bobber ? `${r.bobber.w}x${r.bobber.h} CSS px at row ${r.bobber.row}, hit square ${r.bobber.hit}` : '-'}; stray tap ignored: ${r.strayTapIgnored}; ${r.channelWaiting !== undefined ? `channel bar ${r.channelWaiting.toFixed(2)} waiting, ${r.channelBite ?? '-'} on the bite; ` : ''}fish shown ${r.fish}; scale ${r.scale}${r.note ? '; ' + r.note : ''}`);
   if (r.result) console.log('   ' + r.result);
   else console.log('   ' + r.lastLog.join(' | '));
   for (const e of r.errors) console.log('   ERROR ' + e);
