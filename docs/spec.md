@@ -55,16 +55,18 @@ decides. *(D29)*
 
 ### R2: The cast
 
-- **R2.1** The player casts by tapping (or clicking) the water; the bobber lands near where they tapped, kept within the
-  open water. How far off it may land is set by the rod's accuracy (R13.2). A key (Space or Enter) casts to a random
-  spot. *(D18, D34)*
+- **R2.1** The player casts by tapping (or clicking) the water in the close-up at the water (R22.1); the bobber lands
+  near where they tapped, kept within the open water. How far off it may land is set by the rod's accuracy (R13.2). A
+  key (Space or Enter) casts to a random spot. A spot's painting is the overview, where nothing is fished: a tap on its
+  water, or the key, goes to the close-up. *(D18, D34, D270)*
 - **R2.2** After the cast, a fish bites after a random delay. The bite is shown as a splash: the bobber is pulled under,
   with spray and ripples.
-- **R2.3** The player strikes by tapping anywhere on the scene, clicking, or pressing the key. Reaction time, from the
-  splash appearing on screen to the strike, modifies the fishing roll: **fast +1, ok +0, bad −1**. *(D11)*
+- **R2.3** The player strikes by tapping or clicking the bobber, or pressing the key; a tap elsewhere does nothing, and
+  a tap on a place in the close-up gives the line up (a strike too early before the bite, a missed fish after it).
+  Reaction time, from the splash appearing on screen to the strike, modifies the fishing roll: **fast +1, ok +0, bad −1**. *(D11, D270)*
 - **R2.4** No strike within **3 seconds** of the splash: whatever was on the line is gone, and no roll is made. The cast
   ends as resolved; then nothing happens to the bobber for 5 seconds, after which the line counts as freshly cast, a
-  new cast with new dice. A tap during those 5 seconds pulls the line out (R2.5). A second miss in a row reels the line
+  new cast with new dice. A tap on the bobber during those 5 seconds pulls the line out (R2.5). A second miss in a row reels the line
   in. *(D64)*
 - **R2.5** A strike before any bite pulls the line out: the cast ends with nothing, and no game time passes. *(D15,
   D85)*
@@ -462,7 +464,9 @@ From the owner's dictation of 2026-12-19 (D267).
 
 - **R22.1** Places, people and interesting spots in a scene can be clicked, at a fishing spot and in town, and take the
   player to a closer scene of them, as a hidden object game zooms in. Nothing is hidden to be found: what can be
-  clicked is never a hunt. The inn's table leading to the big table (D253) is the first.
+  clicked is never a hunt. The inn's table leading to the big table (D253) is the first. At a fishing spot, the water
+  leads to the close-up where the line goes out, the same spot seen closer, the water filling most of the screen, and
+  the bank along its bottom edge leads back. *(D270)*
 - **R22.2** A closer scene is a scene like any other, with a way back. The old cat's minigame and the fire with the
   stew are among them.
 - **R22.3** A setting makes what can be clicked glow faintly, so the player knows where to click. It is off by default

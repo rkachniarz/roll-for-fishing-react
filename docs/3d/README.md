@@ -50,7 +50,17 @@ screenshots stay reproducible.
 - **Places, people and interesting spots can be clicked,** in a fishing spot and in town, to go closer, as a hidden
   object game zooms in, though nothing is hidden to be found. A setting makes them glow faintly so the player knows
   where to click (R22). The closer scenes include the old cat's minigame and the fire with the stew.
+- **The water is fished from a close-up** (D270): a spot's scene is the overview, and a click on its water goes
+  closer, the water filling most of the screen, the bobber at WoW's size on the owner's phone (about 32×48 CSS pixels
+  of 427, from the owner's screenshot of WoW in a phone's resolution). Only a click on the bobber strikes. **From the
+  close-up the player can look up to see the weather** (the owner, 2026-12-19); this game's close-up is water to the
+  top, since looking around is the 3D game's only (D268). **A spot may have several close-ups** (the owner,
+  2026-12-19): with a plan of the scene, each is only another camera on the same water (the jetty, the reeds); this
+  game has one per spot.
 - **Full screen, with the log over the bottom of the scene** as WoW's chat frame, text with a shadow (R16.8, D268).
+- **The rod may decide the view too** (the owner, 2026-12-19): drag to cast fishing from the whole spot rather than
+  the close-up, or each type of rod with its own type of view, so that each feels its own; a camera per rod type on
+  the same plan.
 - **The rod decides how casting plays** (R2.9). Every rod rolls for fishing; the first casting mechanic is WoW's:
   click a spot and the bobber lands near it, scattered by the rod's accuracy (R2.1).
 

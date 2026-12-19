@@ -12,7 +12,7 @@ import { content } from '../generated/content.js';
 import { t, tParts } from '../strings.js';
 import { floatText } from './floater.js';
 import { hoursText, link, logFishName, weightText } from './links.js';
-import { cast, log, scene } from './page.js';
+import { cast, log, onScreen, scene } from './page.js';
 
 /** @typedef {import('../engine/game.js').GameEvent} GameEvent */
 
@@ -322,5 +322,5 @@ export function floatStrike() {
   const { result, grade } = cast.outcome;
   const tone = result === 'too-early' ? 'early' : grade === 'fast' || grade === 'ok' || grade === 'bad' ? grade : null;
   if (!tone) return;
-  floatText({ text: t(`float.${tone}`), tone, at: scene.toClient(cast.landing), scale: scene.pixelScale() });
+  floatText({ text: t(`float.${tone}`), tone, at: scene.toClient(onScreen(cast.landing)), scale: scene.pixelScale() });
 }

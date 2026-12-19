@@ -32,11 +32,12 @@ import { finishDice, rollDice, setHeldState, updateDice } from './ui/desk-dice.j
 import { promptPlayer } from './ui/dialogs.js';
 import { tickChatter } from './engine/chatter.js';
 import { waterAt } from './engine/features.js';
-import { castLine, strikeLine, tick, tickBuffs } from './engine/game.js';
+import { castLine, reelIn, strikeLine, tick, tickBuffs } from './engine/game.js';
+import { BACK, inBox, onBobber, onWater } from './scene/lens.js';
 import { hotspotAt } from './engine/hotspots.js';
 import { content } from './generated/content.js';
 import { describeRoll, floatStrike, logEvents } from './ui/log-lines.js';
-import { $, audio, canvas, cast, castInProgress, chatterClocks, chatterLayer, extraSources, isWide, log, looking, pausing, reducedMotion, save, scene, sceneryDraw, setCast, setLooking, setState, settings, state, whenPlayerChanges } from './ui/page.js';
+import { $, audio, canvas, cast, castInProgress, closeUp, lensHere, onScreen, setCloseUp, chatterClocks, chatterLayer, extraSources, isWide, log, looking, pausing, reducedMotion, save, scene, sceneryDraw, setCast, setLooking, setState, settings, state, whenPlayerChanges } from './ui/page.js';
 import { closedByTap, closePane, menuOpen, setupPanes } from './ui/panes.js';
 import { actInView, setupCursor, tapSpot, updateDive, updateJump } from './ui/places.js';
 import { setupHud } from './ui/hud.js';
@@ -152,10 +153,10 @@ function apply(out) {
   if (out.events.some((e) => e.type === 'cast') && !out.events.some((e) => e.type === 'recast')) audio.play('cast');
   setState(out.state);
   setCast(out.cast);
-  if (cast.landing && out.events.some((e) => e.type === 'cast')) scene.aimAt(cast.landing);
+  if (cast.landing && out.events.some((e) => e.type === 'cast')) scene.aimAt(onScreen(cast.landing));
   // One cast in a hundred flies way off (D85): said over where it landed.
   if (cast.landing && out.events.some((e) => e.type === 'wild-cast')) {
-    floatText({ text: t('float.wild'), tone: 'wild', at: scene.toClient(cast.landing), scale: scene.pixelScale() });
+    floatText({ text: t('float.wild'), tone: 'wild', at: scene.toClient(onScreen(cast.landing)), scale: scene.pixelScale() });
   }
   if (ended) floatStrike();
   if (out.events.some((e) => e.type === 'no-rod')) showError($('errors'), t('error.noRod'));
@@ -175,7 +176,7 @@ function apply(out) {
         flyIcon({
           icon: iconName(thing),
           rarity: e.type === 'caught' ? e.fish.rarity : content.items[e.item].rarity,
-          from: scene.toClient(landing),
+          from: scene.toClient(onScreen(landing)),
           to: $(e.type === 'caught' ? 'bucket' : 'bag'),
           scale: scene.pixelScale(),
         });
@@ -236,28 +237,50 @@ function act(now, point) {
     if (point) actInView(point);
     return;
   }
-  // A fishing spot's own hotspot (8.20, the sewers' ladder), tapped with the line in: its event, not a cast.
-  if (point && (cast.phase === 'idle' || (cast.phase === 'done' && !pausing())) && !menuOpen()) {
-    const spot = hotspotAt(state, point);
-    if (spot) {
-      tapSpot(spot.id);
-      return;
+  const lineIn = cast.phase === 'idle' || (cast.phase === 'done' && !pausing());
+  // The overview (17.2, D270): nothing is fished here. A hotspot is tapped (8.20, the sewers' ladder); the water,
+  // or the key, goes to the close-up.
+  if (!closeUp()) {
+    if (menuOpen()) return;
+    const spot = point ? hotspotAt(state, point) : null;
+    if (spot) tapSpot(spot.id);
+    else if (!point || onWater(point, waterAt(state.location, state.spot))) {
+      setCloseUp(true);
+      render();
     }
+    return;
+  }
+  // The bank behind the player goes back to the overview, giving up the line if it's out (D270).
+  if (point && inBox(point, BACK)) {
+    if (menuOpen() && lineIn) return;
+    if (!lineIn) {
+      const out = reelIn(state, cast, now);
+      setCloseUp(false);
+      apply(out);
+    } else {
+      setCloseUp(false);
+      render();
+    }
+    return;
   }
   // A double tap on the splash shouldn't strike and then instantly recast,
   // nor yank the hook from a fish about to make its move (D141).
   if ((cast.phase === 'done' || cast.phase === 'fight') && now - lastActAt < 500) return;
-  lastActAt = now;
-  if (cast.phase === 'idle' || (cast.phase === 'done' && !pausing())) {
+  if (lineIn) {
+    lastActAt = now;
     // No casting with the game menu open; a strike still lands, so opening
     // it mid-cast never costs a fish (D94).
     if (menuOpen()) return;
     // The depth is set before the line goes out (D148).
     document.getElementById('depthPicker')?.remove();
-    apply(castLine(state, now, { aim: point, bounds: waterAt(state.location, state.spot), extra: extraSources() }));
-  } else {
-    apply(strikeLine(state, cast, now));
+    const lens = lensHere();
+    apply(castLine(state, now, { aim: point && lens ? lens.unsee(point) : point, bounds: waterAt(state.location, state.spot), extra: extraSources() }));
+    return;
   }
+  // With the line out, only the bobber strikes (D270, as in WoW): a tap elsewhere does nothing. The key still strikes.
+  if (point && cast.landing && !onBobber(point, onScreen(cast.landing))) return;
+  lastActAt = now;
+  apply(strikeLine(state, cast, now));
 }
 
 canvas.addEventListener('pointerdown', (e) => {
@@ -331,7 +354,7 @@ scene.app.ticker.add((ticker) => {
       audio.play('splash');
       const line = cast.line;
       const style = line.kind === 'fish' ? content.rules['fight-styles'].styles.find((/** @type {{ id: string }} */ s) => s.id === line.fight?.style) : null;
-      if (style && cast.landing) floatText({ text: t(style.manoeuvre), tone: 'wild', at: scene.toClient(cast.landing), scale: scene.pixelScale() });
+      if (style && cast.landing) floatText({ text: t(style.manoeuvre), tone: 'wild', at: scene.toClient(onScreen(cast.landing)), scale: scene.pixelScale() });
     }
     if (out.cast !== cast || out.state !== state) apply(out);
 

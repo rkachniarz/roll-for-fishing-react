@@ -40,6 +40,8 @@ import {
   BOBBER,
   BOBBER_DIPPED,
   BOBBER_FAR,
+  BOBBER_CLOSE,
+  BOBBER_CLOSE_DIPPED,
   BOBBER_FAR_DIPPED,
   WATERLINE,
   PALETTE,
@@ -67,7 +69,7 @@ const FAR_LINE = 95;
  * @param {SpotLook | null} look
  */
 export function paintingOf(look) {
-  return look ? (look.painting ?? 'open') : null;
+  return look && !look.close ? (look.painting ?? 'open') : null;
 }
 /**
  * The painted spots (D115, D117): how each is painted, which of its own
@@ -119,10 +121,12 @@ const ROD_TIP = { x: SIZE / 2, y: SIZE + 6 };
  * defaults; a knob whose option the owner picks becomes the default and
  * leaves this list.
  * @typedef {{ tint?: string, tintAlpha?: number, shapes?: { shape: 'rect' | 'ellipse' | 'triangle' | 'band', x?: number, y: number,
- *   w?: number, h: number, colour: string }[], painting?: 'pond' | 'reedy' | 'swamp' | 'open' | 'sewers' | 'river', facing?: number }} SpotLook  A spot's placeholder look (4.2),
+ *   w?: number, h: number, colour: string }[], painting?: 'pond' | 'reedy' | 'swamp' | 'open' | 'sewers' | 'river', facing?: number, close?: boolean }} SpotLook  A spot's placeholder look (4.2),
  *   or a painting in its place (`painting`: src/scene/pond.js, D115; src/scene/reedy.js, D117; src/scene/swamp.js, D158;
  *   src/scene/sewers.js, 8.20; src/scene/river.js, CR-1).
  *   A spot without one shows the open water (`paintOpen`, D171), its `tint` washed over the water; the `shapes` don't show.
+ *   `close`: the close-up at the water (17.2, D270, `src/scene/lens.js`), the scene's own unpainted water under the
+ *   tint until each spot's is painted (CR-1); the bobber lands where the lens puts it, unclamped.
  *
  * @typedef {Object} SceneLook
  * (None at the moment.)
@@ -278,6 +282,8 @@ export async function createScene(canvas, rand, look = {}) {
       nearDipped: tex(paintGrid(BOBBER_DIPPED, keys)),
       far: tex(paintGrid(BOBBER_FAR, keys)),
       farDipped: tex(paintGrid(BOBBER_FAR_DIPPED, keys)),
+      close: tex(paintGrid(BOBBER_CLOSE, keys)),
+      closeDipped: tex(paintGrid(BOBBER_CLOSE_DIPPED, keys)),
     };
   };
   let bobberTextures = paintBobber(null);
@@ -414,6 +420,11 @@ export async function createScene(canvas, rand, look = {}) {
    */
   function aimAt(point) {
     const p = point ?? { x: 70 + rand() * (SIZE - 140), y: 70 + rand() * 90 };
+    // The close-up's lens has put it on the water already (D270).
+    if (point && spotLook?.close) {
+      target = { x: Math.round(point.x), y: Math.round(point.y) };
+      return;
+    }
     target = {
       x: Math.round(Math.min(Math.max(p.x, 40), SIZE - 40)),
       y: Math.round(Math.min(Math.max(p.y, 30), shoreY(p.x, SIZE) - 30)),
@@ -627,16 +638,12 @@ export async function createScene(canvas, rand, look = {}) {
 
     bobber.visible = shown;
     if (shown) {
-      bobber.texture = dipped
-        ? far
-          ? bobberTextures.farDipped
-          : bobberTextures.nearDipped
-        : far
-          ? bobberTextures.far
-          : bobberTextures.near;
+      // In the close-up (D270) the bobber is close to, far out too: WoW's barely shrinks over a short cast.
+      const band = spotLook?.close ? 'close' : far ? 'far' : 'near';
+      bobber.texture = dipped ? bobberTextures[`${band}Dipped`] : bobberTextures[band];
       // Anchored at the float's waterline (a dipped bobber's whole sprite is
       // above it), snapped to whole pixels (R7.3).
-      const waterline = Math.min(far ? WATERLINE.far : WATERLINE.near, bobber.texture.height);
+      const waterline = Math.min(WATERLINE[band], bobber.texture.height);
       bobber.position.set(Math.round(bx - bobber.texture.width / 2), Math.round(by - waterline));
     }
 

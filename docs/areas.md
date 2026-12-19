@@ -149,9 +149,9 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 
 **Files:** `content/fish/`, `content/features/`, `content/tables/`, `content/rules/depth.json`, `content/rules/fight-styles.json`, `content/rules/fish-preferences.json`, `content/rules/size-bands.json`, `content/rules/weight.json`, `schemas/depth.schema.json`, `schemas/feature.schema.json`, `schemas/fight-styles.schema.json`, `schemas/fish-preferences.schema.json`, `schemas/fish.schema.json`, `schemas/size-bands.schema.json`, `schemas/table.schema.json`, `schemas/weight.schema.json`, `src/engine/cast.js`, `src/engine/features.js`, `src/engine/fish.js`, `src/engine/game.js`, `src/engine/tables.js`.
 
-**Tests:** `test/abilities.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/demo.test.js`, `test/docs.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/old-cat.test.js`, `test/omens.test.js`, `test/perks.test.js`, `test/standings.test.js`, `test/stew.test.js`, `test/town.test.js`.
+**Tests:** `test/abilities.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/demo.test.js`, `test/docs.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/lens.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/old-cat.test.js`, `test/omens.test.js`, `test/perks.test.js`, `test/standings.test.js`, `test/stew.test.js`, `test/town.test.js`.
 
-**Requirements** (`docs/spec.md`): R1.5, R2, R2.1, R2.3, R2.4, R2.9, R3, R3.1, R3.2, R3.3, R3.4, R3.5, R3.6, R4.1, R4.2, R4.5, R5.1, R5.2, R8.10, R10.8, R11.4, R11.8, R12, R12.7, R14, R14.3, R15.2, R17.1, R19.1, R19.2, R19.3, R19.4, R19.5, R20.3, R21.1.
+**Requirements** (`docs/spec.md`): R1.5, R2, R2.1, R2.3, R2.4, R2.5, R2.9, R3, R3.1, R3.2, R3.3, R3.4, R3.5, R3.6, R4.1, R4.2, R4.5, R5.1, R5.2, R8.10, R10.8, R11.4, R11.8, R12, R12.7, R14, R14.3, R15.2, R17.1, R19.1, R19.2, R19.3, R19.4, R19.5, R20.3, R21.1.
 
 **Read also:**
 
@@ -277,6 +277,7 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 - D228 A demo with fewer spots, and a dwarf at the inn who shows the way to the river mouth _(refined by D229, D231, D247)_
 - D232 Every fish has a speed from the real fish: `speed: { burst, cruise }`, whole steps 0-5
 - D269 The rod names its casting mechanic
+- D270 The water is fished from a close-up, and only the bobber strikes
 
 ## Life under the surface
 
@@ -485,9 +486,9 @@ The sky layer, the sun and moon drawn, the clouds, the light of the hour, the wi
 
 The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, and the tools that turn photos and drawings into art.
 
-**Files:** `art.html`, `src/art-trials.js`, `src/art.js`, `src/scene/d20.js`, `src/scene/d6.js`, `src/scene/dice.js`, `src/scene/icons.js`, `src/scene/logo.js`, `src/scene/pond-under.js`, `src/scene/pond.js`, `src/scene/reedy-under.js`, `src/scene/reedy.js`, `src/scene/rings.js`, `src/scene/river-pixels.js`, `src/scene/river-under.js`, `src/scene/river.js`, `src/scene/scene.js`, `src/scene/sewers.js`, `src/scene/sprites.js`, `src/scene/swamp-pixels.js`, `src/scene/swamp-roots.js`, `src/scene/swamp-under.js`, `src/scene/swamp.js`, `tools/commons.py`, `tools/cutout.py`, `tools/photo-icon.mjs`, `tools/py.mjs`, `tools/python-requirements.txt`, `tools/sprite-png.mjs`.
+**Files:** `art.html`, `src/art-trials.js`, `src/art.js`, `src/scene/d20.js`, `src/scene/d6.js`, `src/scene/dice.js`, `src/scene/icons.js`, `src/scene/lens.js`, `src/scene/logo.js`, `src/scene/pond-under.js`, `src/scene/pond.js`, `src/scene/reedy-under.js`, `src/scene/reedy.js`, `src/scene/rings.js`, `src/scene/river-pixels.js`, `src/scene/river-under.js`, `src/scene/river.js`, `src/scene/scene.js`, `src/scene/sewers.js`, `src/scene/sprites.js`, `src/scene/swamp-pixels.js`, `src/scene/swamp-roots.js`, `src/scene/swamp-under.js`, `src/scene/swamp.js`, `tools/commons.py`, `tools/cutout.py`, `tools/photo-icon.mjs`, `tools/py.mjs`, `tools/python-requirements.txt`, `tools/sprite-png.mjs`.
 
-**Tests:** `test/d20.test.js`, `test/fish-art.test.js`, `test/hud.test.js`, `test/sprite-png.test.js`, `test/under.test.js`.
+**Tests:** `test/d20.test.js`, `test/fish-art.test.js`, `test/hud.test.js`, `test/lens.test.js`, `test/sprite-png.test.js`, `test/under.test.js`.
 
 **Requirements** (`docs/spec.md`): R7, R7.2, R7.3, R7.4, R7.5, R14, R15.5, R16.4, R17.1, R20.2, R20.3.
 
@@ -524,6 +525,7 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 - `art.html`: This page repeats `index.html`'s import map (a test checks the two agree). It is the art sheet, not part of the game, and the build leaves it out.
 - `src/scene/icons.js`: The grids above the `DRAWN_AT_16` line are 16 wide (drawn before D98) and `paintIcon` doubles them; new icons go after it, at 32.
 - `src/scene/icons.js`: Event pictures are icons too, 64×64 (D142), shown in a round portrait: draw them inside the circle.
+- `src/scene/lens.js`: Every position the engine gives the scene while the close-up shows goes through `see` (render.js's features and pool fish, main.js's landing for the bobber and the floating words), and every tap the engine reads goes through `unsee`; one that doesn't lands on the overview's water rows instead.
 - `src/scene/pond-under.js`: The extra columns draw from a stream of their own (`strip`), never the part shown's.
 - `src/scene/reedy-under.js`: The extra columns draw from a stream of their own (`strip`), never the part shown's.
 - `src/scene/river-under.js`: The extra columns draw from a stream of their own (`strip`), never the part shown's.
@@ -608,6 +610,7 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 - D254 The people pool: guests come and go like the fish
 - D256 The inn's figures follow the list, and the crowd sits mostly at the big table _(refined by D257)_
 - D258 The stew's second part: a good pot's mood, the inn jobs, the pot's picture
+- D270 The water is fished from a close-up, and only the bobber strikes
 
 ## The character, perks and items
 
@@ -1225,6 +1228,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D262 The player record: progress kept across characters
 - D263 Ferrstad's mood, a sister to the City's
 - D264 Deleting a save: WoW's typed confirmation
+- D270 The water is fished from a close-up, and only the bobber strikes
 
 ## Tools, checks and publishing
 
@@ -1292,7 +1296,6 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D106 The last level 3 and 5 perks _(refined by D202, D214, D215, D216, D217 and D222)_
 - D112 Junk and stuff
 - D114 Champions: class fish _(refined by D203)_
-- D117 The reedy shore painted
 - D119 Tooltips on hover; a fish's tooltip shows the fish
 - D120 The action bar is drawn on the scene, bottom left
 - D124 Placeholders are marked where they live
@@ -1358,3 +1361,4 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D263 Ferrstad's mood, a sister to the City's
 - D264 Deleting a save: WoW's typed confirmation
 - D269 The rod names its casting mechanic
+- D270 The water is fished from a close-up, and only the bobber strikes

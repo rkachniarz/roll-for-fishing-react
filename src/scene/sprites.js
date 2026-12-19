@@ -80,10 +80,48 @@ export const BOBBER_FAR = [
   '..bbbbb..',
 ];
 // Pulled under by a bite: only the feather shows above the water.
+/**
+ * The bobber close to, in the close-up at the water (17.2, D270): about the size WoW's shows on the owner's phone
+ * (the owner's screenshot of 2026-12-19, some 32×48 CSS pixels; this one, 19×29, the same at that width). A placeholder drawn
+ * as code, the near band's grown, until it is drawn (CR-26). It shows far out too: in the owner's
+ * screenshot of a far cast, WoW's is barely smaller (some 33×45).
+ */
+export const BOBBER_CLOSE = [
+  '.........r.........',
+  '........rR.........',
+  '........rR.........',
+  '.......rRR.........',
+  '.......rRRr........',
+  '.......rRRr........',
+  '......rRRRr........',
+  '......rRRRr........',
+  '......rRRRr........',
+  '......rRRRr........',
+  '......rRRRr........',
+  '.......rRRr........',
+  '.......rRRr........',
+  '........rRr........',
+  '........rr.........',
+  '.........r.........',
+  '.........r.........',
+  '.........r.........',
+  '.........r.........',
+  '.........r.........',
+  '.........r.........',
+  '..bbbbbbbbbbbbbbb..',
+  '.bYYYYYYYYYYYYYYYb.',
+  'bYYYYYYYYYYYYYYYYYb',
+  'bYYYYYYYYYYYYYYYYYb',
+  'bYYYYYYYYYYYYYYYYYb',
+  '.bYYYYYYYYYYYYYYYb.',
+  '..bYYYYYYYYYYYYYb..',
+  '....bbbbbbbbbbb....',
+];
 export const BOBBER_DIPPED = BOBBER.slice(0, 12);
+export const BOBBER_CLOSE_DIPPED = BOBBER_CLOSE.slice(0, 21);
 export const BOBBER_FAR_DIPPED = BOBBER_FAR.slice(0, 9);
 /** Rows from the sprite's top to where the float meets the water. */
-export const WATERLINE = { near: 14, far: 10 };
+export const WATERLINE = { near: 14, far: 10, close: 25 };
 
 // The splash when a fish bites: three frames, up and falling back.
 export const SPLASH = [

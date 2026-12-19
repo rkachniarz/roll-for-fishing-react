@@ -148,11 +148,10 @@ the owner before it is built.
   rod's; a second mechanic is a new value and its function in `CASTS`. Its tooltip line and the next mechanics wait
   for that (Ideas for later).
 - [ ] **17.2** Clickable places in a scene (R22.1, R22.2): a spot's painting and a town place can list hotspots, each
-  an area of the painting and the closer scene it opens, with a way back; the inn's table (D253) moves onto it. First
-  at the water: one hotspot per demo spot (placeholder closer scenes, squares and triangles, under CR-5 and CR-1).
-  Then the old cat's minigame and the fire with the stew as closer scenes. Open: whether a hotspot at the water may be
-  clicked while the line is out (a click on the water casts and strikes, R2.1, R2.3), what a closer scene at the water
-  shows, and whether time passes in one.
+  an area of the painting and the closer scene it opens, with a way back; the inn's table (D253) moves onto it.
+  **Done: the close-up at the water** (D270, history.md). Left: the old cat's minigame and the fire with the stew as
+  closer scenes, and things and people to click in the overviews (the owner: "current spots may in turn have things
+  or people to click"). Open: what those are, spot by spot.
 - [ ] **17.3** The faint glow (R22.3): a device setting, off by default on a phone (by touch), on elsewhere; a faint
   pulse round each hotspot, in whole pixels (R7.3). Open: the glow's look (an outline, a shimmer), a trial on the art
   sheet.
@@ -283,6 +282,9 @@ Not scheduled, and with less behind them than the above.
   tight, a miss scatters wide), **drag and throw** (drag back from the water and let go, like a slingshot). Each is a
   value of a rod's `cast` and its function in `CASTS`; the first of them brings the tooltip line naming a mechanic that
   isn't the default (D269). Nothing more decided: which rods get them, and how the keyboard casts with them.
+  **A view per mechanic** (the owner, 2026-12-19, after D270): drag to cast could fish from the full spot view, the
+  overview, rather than the close-up, or each type of rod could have its own type of view, so each feels its own;
+  much easier with the 3D game's scenes (`docs/3d/README.md`).
 
 - **Ice floes in winter** (the owner, 2026-12-13; `docs/ideas.md`): the water never freezes (D149), but winter could
   bring floes drifting on it. Nothing more decided.
@@ -522,7 +524,8 @@ The owner's list of 2026-12-13, CR-23 and CR-24, is done.
   `src/scene/pond.js` and `src/scene/reedy.js`; the swamp's sedge left plain; the owner's look is on REVIEW.md.
 - [ ] **CR-1** The spots painted from the owner's photos (D97, D100; was 8.10), working from the pond trial on the art
   sheet (`src/scene/pond.js`): a version per season for each of the nine spots, and the Mage Tower's pool. *Replaces
-  4.2's placeholder looks (each spot's `look` in `content/locations/`), and 17.4's added sky and shore: each painting
+  4.2's placeholder looks (each spot's `look` in `content/locations/`), each spot's close-up at the water (17.2,
+  D270: for now the scene's own unpainted water, tinted as the spot), and 17.4's added sky and shore: each painting
   grows taller to fill a phone's screen (D268).* Painted so far: still water (the pond, D115,
   D116, D245; autumn, summer and winter, the winter from the owner's photos `docs/design/photo-winter-pond.jpg` and
   `photo-winter-cattails.jpg`, its water kept open, D149) and the reedy shore (D117, D118; all four seasons). The swamp (D158; all four seasons,
@@ -693,6 +696,9 @@ The owner's list of 2026-12-13, CR-23 and CR-24, is done.
 - [ ] **CR-17** Swimming fish drawn for swimming (R20.1): each fish its own side view, in its icon's colours, with a
   real swim. *Done as code for all 122 after the owner liked the carp trial (D131); the owner's markup, fish by fish,
   is what's left: `npm run sprite export swim-<fish>`. The stingray (a disc from above) is the roughest.*
+- [ ] **CR-26** The bobber close to (17.2, D270): the close-up at the water's bobber, at WoW's size on the owner's
+  phone (about 32×48 CSS pixels), with its dipped frame, in each bobber item's colours. *Replaces `BOBBER_CLOSE` in
+  `src/scene/sprites.js`, the near bobber grown, drawn as code.*
 - [ ] **CR-18** The logo (D135). *Replaces the first one in `src/scene/logo.js`: Pixelify Sans cut to pixels, gold
   ROLL, cream "for fishing", the game's d20 as the O.*
 

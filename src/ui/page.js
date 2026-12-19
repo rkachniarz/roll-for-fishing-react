@@ -22,6 +22,9 @@ import { createAudio } from '../audio.js';
 import { MISS_LIMIT } from '../engine/game.js';
 import { hasPerk } from '../engine/perks.js';
 import { GAME_VALUES } from '../engine/values.js';
+import { content } from '../generated/content.js';
+import { waterAt } from '../engine/features.js';
+import { lensFor } from '../scene/lens.js';
 import { createRng, deriveSeed, randomSeed } from '../rng.js';
 import { withPlayer } from '../engine/player.js';
 import { PLAYER_KEY, guardedStorage, joinGame, loadPlayer, savePlaying, slotKey } from '../save.js';
@@ -169,6 +172,37 @@ export let cast = /** @type {GameCast} */ ({ phase: 'idle' });
 export const setCast = (value) => {
   cast = value;
 };
+
+/**
+ * The close-up at the water (17.2, D270, `src/scene/lens.js`): the spot it shows, as `location/spot`, or null for
+ * the overview. Kept by spot, so going anywhere else ends it; not saved, so a game opens on the overview.
+ * @type {string | null}
+ */
+let closeAt = null;
+/** The close-up shows: the line may go out. */
+export function closeUp() {
+  // Gone somewhere else since: coming back opens the overview.
+  if (closeAt && (!state || closeAt !== `${state.location}/${state.spot}`)) closeAt = null;
+  return Boolean(state && closeAt === `${state.location}/${state.spot}` && !state.dive && !state.jump && !content.locations[state.location]?.town);
+}
+/** @param {boolean} on */
+export const setCloseUp = (on) => {
+  closeAt = on && state ? `${state.location}/${state.spot}` : null;
+};
+
+/**
+ * The close-up's lens at this spot (D270), or null on the overview.
+ */
+export function lensHere() {
+  return closeUp() && state ? lensFor(waterAt(state.location, state.spot)) : null;
+}
+/**
+ * A point on the engine's water as the scene shows it now: closer in the close-up (D270).
+ * @param {{ x: number, y: number }} p
+ */
+export function onScreen(p) {
+  return lensHere()?.see(p) ?? p;
+}
 
 /** The pause after a first missed splash, before the line counts as cast again (D64). */
 export function pausing() {

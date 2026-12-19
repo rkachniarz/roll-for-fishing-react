@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { SAVE_VERSION, deserialize, levelFor, newGame, serialize } from '../src/engine/state.js';
 import { readFile } from 'node:fs/promises';
-import { CASTS, DEFAULT_CAST, MISS_LIMIT, cancelBuff, castLine, castMechanic, fishInBucket, momentOf, releaseFish, scatter, strikeLine, tick, tickBuffs, travel, valuesFor } from '../src/engine/game.js';
+import { CASTS, DEFAULT_CAST, MISS_LIMIT, cancelBuff, castLine, castMechanic, fishInBucket, momentOf, reelIn, releaseFish, scatter, strikeLine, tick, tickBuffs, travel, valuesFor } from '../src/engine/game.js';
 import { choose, openSlide } from '../src/engine/events.js';
 import { createRng } from '../src/rng.js';
 import { diceFor } from '../src/dice.js';
@@ -286,6 +286,29 @@ test('a tap during the pause pulls the line out', () => {
   assert.ok(tapped.cast.reeledIn);
   const later = tick(tapped.state, tapped.cast, missed.cast.endedAt + cast.missPause);
   assert.equal(later.cast.phase, 'done', 'no recast');
+});
+
+test('giving up the line to go back from the close-up (17.2, D270)', () => {
+  const start = game(7);
+  // Before the bite: a strike too early, so no time passes (R2.5).
+  const { state, cast } = castLine(start, 0);
+  const early = reelIn(state, cast, 1);
+  assert.equal(early.cast.phase === 'done' && early.cast.outcome.result, 'too-early');
+  assert.equal(early.state.time, start.time);
+  // On the splash: the fish is missed and the line comes straight in, no pause and no recast (R2.4).
+  const bitten = tick(state, cast, cast.biteAt);
+  const given = reelIn(bitten.state, bitten.cast, cast.biteAt + 100);
+  assert.equal(given.cast.phase === 'done' && given.cast.outcome.result, 'missed');
+  assert.ok(given.cast.phase === 'done' && given.cast.reeledIn);
+  assert.equal(given.state.missStreak, 1);
+  assert.equal(given.state.streams.fishing, bitten.state.streams.fishing, 'no die rolled');
+  assert.equal(tick(given.state, given.cast, cast.biteAt + 100 + cast.missPause * 2).cast, given.cast, 'no recast');
+  // In the pause after a missed splash: in it comes, as a tap did before.
+  const missed = tick(state, cast, cast.biteAt + cast.timing.lateMs);
+  assert.ok(reelIn(missed.state, missed.cast, missed.cast.endedAt + 100).cast.reeledIn);
+  // The line already in: nothing.
+  const idle = { phase: 'idle' };
+  assert.equal(reelIn(start, /** @type {any} */ (idle), 5).state, start);
 });
 
 test('a fish that got away can come back, marked as seen before (R3.6)', () => {

@@ -27,6 +27,20 @@ Items with no note are left alone.
 
 Newest first.
 
+## The close-up at the water: Claude's calls (17.2, D270)
+
+- **The close-up for now is the old unpainted water,** to the top of the view, tinted as the spot, until each spot's
+  close-up is painted (CR-1). Fine as a placeholder?
+- **The way back is the sand along the bottom edge,** drawn as nothing but the sand, as the big table's strip is. Is
+  that where you'd look for it, or should it be a button or an arrow?
+- **A reload opens the overview,** not the close-up: the close-up isn't saved. Fine?
+- **Space on the overview goes to the close-up,** and the next press casts. Or should it go closer and cast at once?
+- **The bobber is struck within 14 scene pixels of its middle** (about 23 CSS pixels on your phone). Generous enough?
+- **Giving up the line on the splash counts as a missed fish** (a miss in a row, time passes, no pause); before the
+  bite it is a strike too early (no time). Right?
+- **The action buttons stay as they are:** on your phone they're about 50 CSS pixels, a little bigger than WoW's
+  Fishing button in your screenshot (about 38). Shrink them to WoW's size?
+
 ## The 3D direction (D267, `docs/3d/README.md`)
 
 - **The faint glow is on by default on a desktop** (R22.3). You said off by default on mobile; on elsewhere is

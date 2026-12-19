@@ -1831,3 +1831,13 @@ and D219 (the last with all of the phase stood in on the engine before it); what
   value a function in `CASTS` (`src/engine/game.js`); every rod casts by the default, `click-scatter`. The wild cast is
   rolled before the mechanic, for every rod. Tests: each schema value has its function and no more, every rod casts by
   the default, and click-scatter lands on the same draws as before (seed 42).
+- **17.2, the close-up at the water** (R2.1, R2.3, R22.1, D270): a spot's painting is the overview, where nothing is
+  fished; a tap on its water, or the key, goes to the close-up (`closeUp`, `src/ui/page.js`), the scene's own unpainted
+  water to the top of the view under the spot's tint, the engine's water stretched onto rows 20-196 by a lens
+  (`src/scene/lens.js`) for the bobber, the features and the pool's shadows, and back for a tap. With the line out
+  only a tap on the bobber strikes (within 14 scene pixels of its middle); the sand along the bottom edge goes back,
+  giving the line up through `reelIn` (`src/engine/game.js`). A close-up bobber band, 19×29 (`BOBBER_CLOSE`, about
+  32×48 CSS pixels on the owner's phone, WoW's size from the owner's screenshot). Engine, saves and seeds unchanged.
+  Tests: the lens maps every spot's water corner to corner and back, the close-up is mostly water above the sand,
+  only a tap near the bobber strikes, and giving up the line before the bite, on the splash and in the pause; verify's
+  tap goes to the close-up first and strikes the bobber where the page says it floats (`data-water`, `data-bobber`).

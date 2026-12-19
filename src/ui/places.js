@@ -25,7 +25,8 @@ import { t } from '../strings.js';
 import { finishDice, setHeldState, showThrow } from './desk-dice.js';
 import { promptPlayer } from './dialogs.js';
 import { logEvents } from './log-lines.js';
-import { $, audio, canvas, castInProgress, chatterClocks, chatterLayer, looking, reducedMotion, save, scene, sceneryDraw, setState, settings, state } from './page.js';
+import { $, audio, canvas, cast, castInProgress, chatterClocks, chatterLayer, closeUp, lineOut, looking, onScreen, reducedMotion, save, scene, sceneryDraw, setState, settings, state } from './page.js';
+import { BACK, inBox, onBobber, onWater } from '../scene/lens.js';
 import { travelTo } from './panes.js';
 import { render } from './render.js';
 import { hideTip, showTipInCorner, tipOn } from './tooltip.js';
@@ -486,11 +487,14 @@ export function setupCursor() {
     if (state.dive) cursor = scene.viewHit(p)?.kind === 'fish' ? hookCursor : 'default';
     else if (state.jump) cursor = scene.viewHit(p)?.kind === 'target' ? hookCursor : 'default';
     else if (content.locations[state.location]?.town) cursor = hotspotAt(state, p) || scene.viewHit(p) ? 'pointer' : 'default';
-    else if (hotspotAt(state, p)) cursor = 'pointer';
-    else {
-      const w = waterAt(state.location, state.spot);
-      if (p.x >= w.x0 && p.x <= w.x1 && p.y >= w.y0 && p.y <= w.y1) cursor = hookCursor;
-    }
+    else if (!closeUp()) {
+      // The overview (D270): its hotspots, and its water, which goes closer.
+      if (hotspotAt(state, p) || onWater(p, waterAt(state.location, state.spot))) cursor = 'pointer';
+    } else if (inBox(p, BACK)) cursor = 'pointer';
+    else if (lineOut()) {
+      // Only the bobber strikes (D270).
+      if (cast.landing && onBobber(p, onScreen(cast.landing))) cursor = hookCursor;
+    } else cursor = hookCursor;
     if (canvas.style.cursor !== cursor) canvas.style.cursor = cursor;
   });
 }

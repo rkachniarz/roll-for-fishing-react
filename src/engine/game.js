@@ -893,6 +893,30 @@ export function strikeLine(state, cast, now) {
 }
 
 /**
+ * The player gives up the line to go somewhere else (17.2, D270): a tap on a place
+ * in the close-up while the line is out. Before the bite it is a strike too early
+ * (R2.5: nothing, no time); after it, or in a fish's manoeuvre, the fish is missed
+ * and the line comes straight in, with no pause (R2.4); in the pause, the line comes
+ * in. No die is rolled, so no stream moves.
+ * @param {GameState} state
+ * @param {GameCast} cast
+ * @param {number} now
+ * @returns {{ state: GameState, cast: GameCast, events: GameEvent[] }}
+ */
+export function reelIn(state, cast, now) {
+  const ticked = /** @type {GameCast} */ (tickCast(cast, now, cast.timing));
+  // The splash ran out just now: missed, and in it comes, with no pause.
+  if (cast.phase !== 'done' && ticked.phase === 'done') {
+    const out = resolveCast(state, ticked);
+    return { ...out, cast: /** @type {GameCast} */ ({ ...out.cast, reeledIn: true }) };
+  }
+  if (ticked.phase === 'idle') return { state, cast: ticked, events: [] };
+  if (ticked.phase === 'done' || ticked.phase === 'waiting') return strikeLine(state, ticked, now);
+  const { fightAt, held, ...rest } = /** @type {any} */ (ticked);
+  return resolveCast(state, /** @type {GameCast & { phase: 'done' }} */ ({ ...rest, phase: 'done', endedAt: now, reeledIn: true, outcome: { result: 'missed', rolls: [] } }));
+}
+
+/**
  * A finished cast's consequences: the catch, the records, XP, bait, and then
  * time and weather moving on, as for every cast that went out (R11.4).
  * @param {GameState} state
