@@ -485,6 +485,11 @@ stand in for what isn't modelled, as placeholder art does here (D105).
 
 **Done, in [docs/history.md](docs/history.md):** 3D.1, the brief's first draft.
 
+**Waiting on the owner (2026-12-19):** the three.js prototype of the still water's close-up
+([prototypes/3d-still-water/README.md](prototypes/3d-still-water/README.md)) has open questions: "Questions for the
+owner (aiming)" and "How it looks (the calls the owner should check)". The owner brings notes on it too; ask the
+questions as multiple-choice rounds, then fold the answers into the brief and the 3D.n tasks.
+
 - [ ] **3D.2** A plan for every demo spot: a block-out laid out after its painting and the owner's photos, with the
   important details drawn in and named (each with its photo), the camera (height, facing, field of view, how far it
   turns), the water's depth and what lies under it, and the hotspots with their closer scenes (17.2). The inn's
