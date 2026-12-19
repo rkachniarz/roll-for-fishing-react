@@ -20,6 +20,10 @@
       "description": "The equipment slot it goes in, if it can be equipped (R8.2, D83). Most items with effects are trinkets.",
       "enum": ["rod", "line", "bobber", "bait", "hat", "trinket"]
     },
+    "cast": {
+      "description": "A rod's casting mechanic (R2.9, D269): how a cast plays, a function in `CASTS` (src/engine/game.js). Left out, the rod casts as WoW does (click-scatter, R2.1). Only for the rod slot.",
+      "enum": ["click-scatter"]
+    },
     "bait": {
       "description": "A bait's kind, from rules/fish-preferences.json: the fish that prefer it are likelier (D101). Only for the bait slot.",
       "$ref": "common.schema.json#/definitions/id"

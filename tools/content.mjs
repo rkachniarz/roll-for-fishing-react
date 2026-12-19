@@ -471,6 +471,7 @@ export async function buildContent(root = ROOT) {
     if (!foundAt.has(item.id) && !item.retired && !item.devOnly) warnings.push(`${where}: no location lists it`);
     if (item.bobber && item.slot !== 'bobber') errors.push(`${where}: only a bobber has a bobber's looks`);
     if (item.bait && item.slot !== 'bait') errors.push(`${where}: only bait has a bait kind`);
+    if (item.cast && item.slot !== 'rod') errors.push(`${where}: only a rod has a casting mechanic (D269)`);
     if (item.set && !all.sets?.[item.set]) errors.push(`${where}: no set "${item.set}"`);
     // A piece of a map to nowhere would never open anything (8.2).
     if (item.fragmentOf && !all.locations[item.fragmentOf]) errors.push(`${where}: a map fragment of "${item.fragmentOf}", which isn't a location`);

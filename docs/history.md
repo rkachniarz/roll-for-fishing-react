@@ -1824,3 +1824,10 @@ and D219 (the last with all of the phase stood in on the engine before it); what
   game is, what carries over unchanged (`src/engine/` and `content/`), how the 3D game should look, scenes from plans
   and a table of the spots to plan. In the same change the dictation went into the spec (the Vision, R2.9, R16.8,
   R22), the plan (Q-43 to Q-45, Phase 17, the handoff's tasks 3D.2 to 3D.6) and CLAUDE.md.
+
+## The rod's cast (2026-12-19)
+
+- **17.1** The rod names its casting mechanic (R2.9, D269): `cast` on a rod item, an enum in the item schema, each
+  value a function in `CASTS` (`src/engine/game.js`); every rod casts by the default, `click-scatter`. The wild cast is
+  rolled before the mechanic, for every rod. Tests: each schema value has its function and no more, every rod casts by
+  the default, and click-scatter lands on the same draws as before (seed 42).

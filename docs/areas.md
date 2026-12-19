@@ -151,7 +151,7 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 
 **Tests:** `test/abilities.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/demo.test.js`, `test/docs.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/old-cat.test.js`, `test/omens.test.js`, `test/perks.test.js`, `test/standings.test.js`, `test/stew.test.js`, `test/town.test.js`.
 
-**Requirements** (`docs/spec.md`): R1.5, R2, R2.3, R2.4, R3, R3.1, R3.2, R3.3, R3.4, R3.5, R3.6, R4.1, R4.2, R4.5, R5.1, R5.2, R8.10, R10.8, R11.4, R11.8, R12, R12.7, R14, R14.3, R15.2, R17.1, R19.1, R19.2, R19.3, R19.4, R19.5, R20.3, R21.1.
+**Requirements** (`docs/spec.md`): R1.5, R2, R2.1, R2.3, R2.4, R2.9, R3, R3.1, R3.2, R3.3, R3.4, R3.5, R3.6, R4.1, R4.2, R4.5, R5.1, R5.2, R8.10, R10.8, R11.4, R11.8, R12, R12.7, R14, R14.3, R15.2, R17.1, R19.1, R19.2, R19.3, R19.4, R19.5, R20.3, R21.1.
 
 **Read also:**
 
@@ -187,6 +187,7 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 - `src/engine/fish.js`: A fish goes into the bucket with `stackFish` and comes out with `unstackFish`, never by `count++` or `count--` on a stack: a stack counts its fish let go once already (`released`, D203), and a slot that loses track counts a fish for the Conservationist twice, or never. Letting a fish go passes `{ unmarked: true }` (D208); every other removal takes a marked one first.
 - `src/engine/fish.js`: The fish schema requires only id, name, size, difficulty and rarity, and the code falls back quietly when `swim`, `fights`, `taste` or `lengthWeight` is missing: a new fish wants them all.
 - `src/engine/game.js`: Every item that comes to the player goes through `receive()` (D106).
+- `src/engine/game.js`: Where the bobber lands is the rod's casting mechanic (`CASTS`, R2.9, D269), after the wild-cast roll, which every mechanic keeps. Keep click-scatter's draws as they are (the roll, then x and y): any change shifts the `scatter` stream and every seeded cast after it.
 - `src/engine/game.js`: `strikeLine` may return a cast in phase `fight` instead of `done` (D141); the next strike, at or after `fightAt`, answers it.
 - `src/engine/game.js`: `timingFrom` must carry `fightMs`: it isn't a game value, and without it a manoeuvre never runs out (D141).
 - `src/engine/game.js`: Fish Find by depth (D137, D148) is one d20, checked once per depth's bonus; with no bonus the checks are one and nothing more is drawn (a test checks).
@@ -275,6 +276,7 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 - D226 How 16.13 was built: no XP for a fish caught again after being let go _(refined by D266)_
 - D228 A demo with fewer spots, and a dwarf at the inn who shows the way to the river mouth _(refined by D229, D231, D247)_
 - D232 Every fish has a speed from the real fish: `speed: { burst, cruise }`, whole steps 0-5
+- D269 The rod names its casting mechanic
 
 ## Life under the surface
 
@@ -615,7 +617,7 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 
 **Tests:** `test/abilities.test.js`, `test/demo.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/game.test.js`, `test/harvest.test.js`, `test/inn-jobs.test.js`, `test/inn.test.js`, `test/main-quest.test.js`, `test/minigames.test.js`, `test/perks.test.js`, `test/standings.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`, `test/town.test.js`.
 
-**Requirements** (`docs/spec.md`): R1.5, R3.6, R4.4, R4.5, R4.6, R5.2, R5.3, R6.1, R6.3, R8.1, R8.2, R8.4, R8.5, R8.10, R10.2, R11.2, R11.8, R12, R12.7, R13.4, R17.5, R17.6, R18, R18.2, R18.3, R18.4, R18.5, R18.7, R18.8, R19.4, R19.5, R21, R21.1.
+**Requirements** (`docs/spec.md`): R1.5, R2.1, R2.9, R3.6, R4.4, R4.5, R4.6, R5.2, R5.3, R6.1, R6.3, R8.1, R8.2, R8.4, R8.5, R8.10, R10.2, R11.2, R11.8, R12, R12.7, R13.4, R17.5, R17.6, R18, R18.2, R18.3, R18.4, R18.5, R18.7, R18.8, R19.4, R19.5, R21, R21.1.
 
 **Read also:**
 
@@ -719,6 +721,7 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 - D258 The stew's second part: a good pot's mood, the inn jobs, the pot's picture
 - D259 The harvest feeds the pot
 - D261 Standings in play: the reputation pane, the see-saw and the dials between groups
+- D269 The rod names its casting mechanic
 
 ## Places, events and the town
 
@@ -1354,3 +1357,4 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D262 The player record: progress kept across characters
 - D263 Ferrstad's mood, a sister to the City's
 - D264 Deleting a save: WoW's typed confirmation
+- D269 The rod names its casting mechanic

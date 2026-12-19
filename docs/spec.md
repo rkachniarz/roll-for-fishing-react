@@ -76,7 +76,7 @@ decides. *(D29)*
   (the d20, R2.6); anything else is landed by any strike in time. A "nothing" result is reported as an empty hook. No animation shows a fish or item being reeled in.
   *(D64, D69)*
 - **R2.9** The rod decides how casting plays; every rod still rolls for fishing (R2.6). The first casting mechanic,
-  and for now the only one, is WoW's click-and-scatter of R2.1. *(D267)*
+  and for now the only one, is WoW's click-and-scatter of R2.1. *(D267, D269)*
 
 ### R3: What is on the line
 

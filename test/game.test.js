@@ -5,7 +5,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { SAVE_VERSION, deserialize, levelFor, newGame, serialize } from '../src/engine/state.js';
-import { MISS_LIMIT, cancelBuff, castLine, fishInBucket, momentOf, releaseFish, scatter, strikeLine, tick, tickBuffs, travel, valuesFor } from '../src/engine/game.js';
+import { readFile } from 'node:fs/promises';
+import { CASTS, DEFAULT_CAST, MISS_LIMIT, cancelBuff, castLine, castMechanic, fishInBucket, momentOf, releaseFish, scatter, strikeLine, tick, tickBuffs, travel, valuesFor } from '../src/engine/game.js';
 import { choose, openSlide } from '../src/engine/events.js';
 import { createRng } from '../src/rng.js';
 import { diceFor } from '../src/dice.js';
@@ -198,6 +199,24 @@ test('one cast in a hundred flies way off target (D85)', () => {
     state = { ...state, streams: out.state.streams };
   }
   assert.ok(wild > 8 && wild < 40, `${wild} wild casts in 2000`);
+});
+
+test('the rod names its casting mechanic: every mechanic has its code, and every rod casts as WoW does for now (R2.9, D269)', async () => {
+  const schema = JSON.parse(await readFile(new URL('../schemas/item.schema.json', import.meta.url), 'utf8'));
+  assert.deepEqual(Object.keys(CASTS).sort(), [...schema.properties.cast.enum].sort(), 'each value in the schema has its function, and no more');
+  const rods = Object.values(content.items).filter((i) => i.slot === 'rod');
+  assert.ok(rods.length > 0);
+  for (const rod of rods) assert.equal(castMechanic({ ...game(), equipped: { ...game().equipped, rod: rod.id } }), DEFAULT_CAST, rod.id);
+  assert.equal(castMechanic({ ...game(), equipped: { ...game().equipped, rod: null } }), DEFAULT_CAST, 'no rod: the default, though no cast goes out');
+});
+
+test('click-scatter lands where the cast always has: the same draws from the same stream (D269)', () => {
+  const state = game(42);
+  const out = castLine(state, 0, { aim: { x: 60, y: 140 }, bounds: WATER });
+  // The cast by hand: the wild-cast roll first, then the scatter round the aim.
+  const stream = diceFrom(structuredClone(state)).dice.scatter;
+  assert.ok(stream.getRandomNumber(1, 100) > valuesFor(state).flat.wildCast, 'seed 42 casts true; pick another seed if not');
+  assert.deepEqual(out.cast.landing, scatter({ x: 60, y: 140 }, WATER, valuesFor(state).flat.castScatter, stream));
 });
 
 test('a big fish that gets away swims off with the same fish, then is a fish of the pool (D85, D156)', () => {

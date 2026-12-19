@@ -18,6 +18,10 @@
 //  An item found goes into the bags through `takeItem`, which gives the Rogue's XP for a white
 //   one (`whiteItemXp`, D214): a new way of finding an item must go through it too, or the XP is lost.
 //
+// Trap: Where the bobber lands is the rod's casting mechanic (`CASTS`, R2.9, D269), after the
+// wild-cast roll, which every mechanic keeps. Keep click-scatter's draws as they are (the roll,
+// then x and y): any change shifts the `scatter` stream and every seeded cast after it.
+//
 // Trap: `strikeLine` may return a cast in phase `fight` instead of `done` (D141); the next strike,
 // at or after `fightAt`, answers it.
 //  Anything that plays a cast (test helpers, the sim) must strike again then.
@@ -238,6 +242,40 @@ export function scatter(aim, bounds, radius, dice) {
 }
 
 /**
+ * Somewhere on the water, a whole pixel, from the `scatter` stream.
+ * @param {Bounds} bounds
+ * @param {Dice} dice
+ * @returns {Point}
+ */
+function anywhereOn(bounds, dice) {
+  return { x: dice.getRandomNumber(bounds.x0, bounds.x1), y: dice.getRandomNumber(bounds.y0, bounds.y1) };
+}
+
+/** The casting mechanic a rod names in `content/` (R2.9, D269); a rod that names none casts as WoW does. */
+export const DEFAULT_CAST = 'click-scatter';
+
+/**
+ * How each casting mechanic lands the bobber (R2.9, D269), keyed by a rod's `cast`. A new mechanic
+ * is a new value in `schemas/item.schema.json` and its function here. The wild cast is rolled
+ * before this, for every mechanic; a mechanic draws only from the `scatter` stream it is given.
+ * @type {Record<string, (cast: { aim: Point | null, bounds: Bounds, values: ReturnType<typeof valuesFor>, dice: Dice }) => Point>}
+ */
+export const CASTS = {
+  // WoW's (R2.1): aim with a click and land within the scatter of it. No aim (the keyboard):
+  // somewhere on the water, from the same stream, since where the bobber lands can change the odds (R14).
+  'click-scatter': ({ aim, bounds, values, dice }) => scatter(aim ?? anywhereOn(bounds, dice), bounds, values.flat.castScatter, dice),
+};
+
+/**
+ * The casting mechanic of the rod equipped (R2.9, D269).
+ * @param {GameState} state
+ * @returns {string}
+ */
+export function castMechanic(state) {
+  return content.items[state.equipped.rod ?? '']?.cast ?? DEFAULT_CAST;
+}
+
+/**
  * The line goes out.
  *
  * Returns, besides the new state, a `checkpoint`: the state as it should be
@@ -306,19 +344,14 @@ export function castLine(state, now, { aim = null, bounds = null, landing = null
   /** @type {GameEvent[]} */
   const events = [];
   if (!landing && bounds) {
-    const anywhere = () => ({
-      x: dice.scatter.getRandomNumber(bounds.x0, bounds.x1),
-      y: dice.scatter.getRandomNumber(bounds.y0, bounds.y1),
-    });
     if (dice.scatter.getRandomNumber(1, 100) <= values.flat.wildCast) {
-      // Way off target, wherever it was aimed (D85); more often under
+      // Way off target, wherever it was aimed, whatever the rod (D85, D269); more often under
       // Gravitational Chaos (D114).
-      landing = anywhere();
+      landing = anywhereOn(bounds, dice.scatter);
       events.push({ type: 'wild-cast' });
     } else {
-      // No aim (the keyboard): somewhere on the water, from the same stream,
-      // since where the bobber lands can change the odds (R14).
-      landing = scatter(aim ?? anywhere(), bounds, values.flat.castScatter, dice.scatter);
+      // The rod decides how the cast plays (R2.9, D269).
+      landing = CASTS[castMechanic(state)]({ aim, bounds, values, dice: dice.scatter });
     }
   }
   // Landing in a surface feature: its effects and tables for this cast, and

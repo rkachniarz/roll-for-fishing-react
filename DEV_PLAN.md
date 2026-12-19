@@ -144,9 +144,9 @@ Done: 15.1, 15.2 (D211), in history.md. What they do beyond the fishing waits un
 The owner's dictation of 2026-12-19: what of the 3D game's direction this game builds now. Each task is refined with
 the owner before it is built.
 
-- [ ] **17.1** The rod names its casting mechanic (R2.9): a rod's `cast` in `content/`, `click-scatter` for every rod
-  and the default, read where the cast is aimed, so a second mechanic is a new value and its code. Open: which
-  mechanics come next (an idea for each, the owner's), and whether the rod's tooltip names its mechanic.
+- [x] **17.1** The rod names its casting mechanic (R2.9, D269): a rod's `cast`, `click-scatter` the default and every
+  rod's; a second mechanic is a new value and its function in `CASTS`. Its tooltip line and the next mechanics wait
+  for that (Ideas for later).
 - [ ] **17.2** Clickable places in a scene (R22.1, R22.2): a spot's painting and a town place can list hotspots, each
   an area of the painting and the closer scene it opens, with a way back; the inn's table (D253) moves onto it. First
   at the water: one hotspot per demo spot (placeholder closer scenes, squares and triangles, under CR-5 and CR-1).
@@ -277,6 +277,12 @@ needs a little engine work of its own; none is scheduled.
 ## Ideas for later
 
 Not scheduled, and with less behind them than the above.
+
+- **More casting mechanics for rods** (the owner, 2026-12-19; R2.9, D269): **hold to charge** (a power bar; how full
+  it is sets how far the cast goes, then it scatters), **a timing ring** (a marker swings; a tap in the sweet spot lands
+  tight, a miss scatters wide), **drag and throw** (drag back from the water and let go, like a slingshot). Each is a
+  value of a rod's `cast` and its function in `CASTS`; the first of them brings the tooltip line naming a mechanic that
+  isn't the default (D269). Nothing more decided: which rods get them, and how the keyboard casts with them.
 
 - **Ice floes in winter** (the owner, 2026-12-13; `docs/ideas.md`): the water never freezes (D149), but winter could
   bring floes drifting on it. Nothing more decided.
