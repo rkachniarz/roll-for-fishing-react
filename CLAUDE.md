@@ -58,6 +58,8 @@ by number:
 - `docs/3d/README.md`: the brief for the 3D version of the game, a project of its own to come (D267): what carries
   over, how it should look, and a plan of every spot. Add to it when a decision touches how the game looks or what
   the engine tells the scene.
+- `prototypes/3d-still-water/README.md`: a three.js prototype of the close-up in 3D at the still water, on the real
+  engine, with three rods each with its own view; how to open and check it, what is real and what is faked, what it found.
 - `docs/ideas/kashubian-lore.md`: Kashubian folklore, calendar, social history and names, for the setting (a
   fantasy Kashubia); read it before writing events, creatures or names.
 - `art/README.md`: what the `art/` folder holds (drawings and exports for Paint); `assets/CREDITS.md`: the pictures

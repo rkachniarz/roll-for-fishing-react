@@ -148,6 +148,7 @@ and the art sheet at `/art.html` there.
 | `tools/knobs.mjs` | `npm run knobs`: `docs/knobs.md`, every key of `content/rules/` and every constant marked `@knob` in `src/`, with its value, by area (D202) |
 | `tools/minigame-skill.mjs` | `npm run minigame-skill`: the Claude Desktop skill for minigame prototypes into `dist/minigame-kit/` (published at `/minigame-kit/`): the zip, the game's RNG and dice in its template, a style reference from the content and docs, and pictures of every spot (D227) |
 | `tools/minigame-skill/SKILL.md`, `tools/minigame-skill/template.html` | That skill's instructions and its template page: a minigame in the game's shape, with a Knobs panel (D227) |
+| `prototypes/3d-still-water/` | A stand-alone three.js prototype of the close-up fishing view in 3D (docs/3d/README.md): the real engine at the still water, three rods each with its own view; its own README says how to open and check it |
 | `tools/prompts.mjs` | `npm run prompts`: the owner's prompts per Claude Code session, added to `docs/prompts.json`, plus the creative project's own tally in `docs/prompts-creative.json` |
 | `src/ui/event-words.js` | The placeholders in event text (`{name}`, `{class}`…), and putting a slide's text together |
 | `src/ui/effects.js` | An item's effects as tooltip lines, green or red |

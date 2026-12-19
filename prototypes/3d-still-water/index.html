@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Roll for Fishing: the still water in 3D (prototype)</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&display=swap">
+  <!-- Pinned, as index.html pins pixi (D2). -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #1e211d; }
+    body { font-family: 'Alegreya Sans', sans-serif; color: #f2ecd8; touch-action: none; user-select: none; -webkit-user-select: none; }
+    canvas { position: fixed; left: 0; top: 0; image-rendering: pixelated; image-rendering: crisp-edges; }
+    #hud { cursor: crosshair; }
+    /* The rods, along the top: WoW's buttons, plain. */
+    #rods { position: fixed; top: 8px; left: 8px; right: 8px; display: flex; gap: 6px; flex-wrap: wrap; z-index: 2; }
+    #rods button { font: 700 14px 'Alegreya Sans', sans-serif; color: #f2d98a; background: #3a1d12; border: 2px solid #8a6a2a; border-radius: 4px; padding: 5px 9px; text-shadow: 1px 1px 0 #000; }
+    #rods button.on { background: #6e2a14; border-color: #f2d98a; color: #fff6d0; }
+    #hint { position: fixed; top: 46px; left: 10px; right: 10px; font-size: 13px; text-shadow: 1px 1px 0 #000, 0 0 3px #000; z-index: 2; pointer-events: none; }
+    /* The log over the bottom of the scene, as WoW's chat frame (R16.8, D268): text with a shadow. */
+    #log { position: fixed; left: 10px; right: 10px; bottom: 36px; font-size: 15px; line-height: 1.25; text-shadow: 1px 1px 0 #000, 0 0 3px #000; pointer-events: none; z-index: 2; }
+    #log div:last-child { color: #fff6d0; }
+    #tag { position: fixed; right: 8px; bottom: 6px; font-size: 11px; opacity: 0.7; text-shadow: 1px 1px 0 #000; pointer-events: none; z-index: 2; }
+  </style>
+</head>
+<body>
+  <canvas id="gl"></canvas>
+  <canvas id="hud"></canvas>
+  <div id="rods"></div>
+  <div id="hint"></div>
+  <div id="log"></div>
+  <div id="tag">prototype · keys: Space strike/cast, Esc reel in, 1 2 3 rods</div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

@@ -64,6 +64,10 @@ screenshots stay reproducible.
 - **The rod decides how casting plays** (R2.9). Every rod rolls for fishing; the first casting mechanic is WoW's:
   click a spot and the bobber lands near it, scattered by the rod's accuracy (R2.1).
 
+**A first prototype** (2026-12-19): `prototypes/3d-still-water/`, the still water in three.js on the real engine,
+three rods each with its own view; its README says what it found, among it that the engine's scatter is a disc in
+the water box's pixels, which a 3D view stretches, so the plan's water (3D.2) wants scatter in metres.
+
 ## Scenes from plans
 
 Every spot of this game is a 2D painting, drawn from the owner's photos (D100). For the 3D game each becomes a **plan**:
