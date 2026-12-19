@@ -24,7 +24,8 @@ sim of its own (Tier 1), then Tier 2/3 (the event words for the threads, Q-40, 8
 lover, the lost fishers); then the lower river (8.28), the rest of the town, supplies, 3D figures and the peoples
 (8.3, 8.8, 8.14, 8.15), the dice's feel and the installable game (9.5, 9.6), folklore events and balance by simulation
 (11.10, 11.15), and the creative track (`CR-n`). **New (2026-12-19, D267):** the owner's 3D direction, Phase 17
-(looking closer, the rod's cast, full screen) for this game and the 3D handoff's track (`3D.n`); Q-43 to Q-45 first. **Not yet seen by the owner in a browser:** the inn and the stew
+(looking closer, the rod's cast, full screen by taller paintings) for this game and the 3D handoff's track (`3D.n`),
+in three.js (D268). **Not yet seen by the owner in a browser:** the inn and the stew
 (8.32 to 8.37), the harvest (8.35), the City's mood (8.38), the standings (8.39), the player record (8.40),
 Ferrstad's mood (8.42) and deleting a save (8.43).
 
@@ -53,25 +54,12 @@ Answered ones move into decisions.md (Q-1 → D9, Q-2 → D10, Q-3 → D19, Q-4 
 Q-7 → D12, Q-8 → D23, Q-9 → D1, Q-10 → D24, Q-11 → D25, Q-12 → D26, Q-13 → D2/D3/D8, Q-14 → "Ideas for later",
 Q-15 → D27, Q-16 → D37, Q-17 → D32, Q-18 → D38, Q-19 → D39, Q-20 → D40, Q-21 → D41, Q-24 → D48, Q-25 → D49,
 Q-26 → D50, Q-27 → D51, Q-28 → D52, Q-29 → D53, Q-30 → D54, Q-31 → D57, Q-32 → D55, Q-33 → D58, Q-34 → D59,
-Q-22 → D61, Q-23 → D62, Q-35 → D64, Q-36 → D65, Q-37 → D66, Q-38 → D79, Q-39 → D70, Q-41 → D167, Q-42 → D166).
+Q-22 → D61, Q-23 → D62, Q-35 → D64, Q-36 → D65, Q-37 → D66, Q-38 → D79, Q-39 → D70, Q-41 → D167, Q-42 → D166, Q-43 → D268, Q-44 → D268, Q-45 → D268).
 
 - **Q-40 How are hidden numbers revealed?** Hidden rolls stay hidden until something reveals them (R5.2). The number
   a fish needed shows from level 1 (D107). Still open: what reveals the bite and treasure rolls and Luck (a perk, an
   item, a class?), and where those rolls would show; the game values to reveal them are in. *The owner (2026-11-22):*
   information should come with the level, the same for every class (see "Progression" under From our talks).
-- **Q-43 Full screen, with the log over the scene** (R16.8, D267). The owner: a full-screen game, the log drawn over
-  the bottom of the scene, the scene carrying on beneath it, until the log's background is tapped. Open: how that
-  meets the whole-pixel square scene on a phone (D10, D93): does the painting grow to fill the screen (cropped, or with
-  more scenery at the sides and top), or stay its size with the log over its lower part; is the log see-through with
-  text only, or a dark band; what a tap on its background does (solid until tapped again, or until it scrolls away);
-  where the micro menu goes; and whether a wide screen keeps the UI beside the scene.
-- **Q-44 Looking around a little** (D267). In the 3D game the player can turn a little but always faces mostly one
-  way. Open: does this game get any of it now (dragging across the painting's strips of D93, wider paintings), or is
-  it the 3D game's only.
-- **Q-45 The 3D game's engine and home** (D267, `docs/3d/README.md`). Claude's recommendation: three.js in a
-  repository of its own, importing `src/engine/` and the generated content unchanged. Open: that, or Godot, Unity or
-  another engine (which would mean porting the engine, with this repo's tests as the check); and when the project
-  starts.
 
 ---
 
@@ -168,9 +156,11 @@ the owner before it is built.
 - [ ] **17.3** The faint glow (R22.3): a device setting, off by default on a phone (by touch), on elsewhere; a faint
   pulse round each hotspot, in whole pixels (R7.3). Open: the glow's look (an outline, a shimmer), a trial on the art
   sheet.
-- [ ] **17.4** Full screen with the log over the scene (R16.8), once Q-43 is answered: the layout (D79, D93), the log
-  over the scene and brought forward by a tap, the micro menu's place; `docs/ui.md` updated; verify checks at the
-  owner's phone's width (427 CSS px) and on a desktop.
+- [ ] **17.4** Full screen with the log over the scene (R16.8, D268): the scene at its whole-pixel scale filling the
+  height, the added sky and shore as placeholders until each spot is repainted (under CR-1); the log as WoW's chat
+  frame over the shore, a tap giving it a backing that fades; `docs/ui.md` updated; verify checks at the owner's
+  phone's width (427 CSS px) and on a desktop. Open: where the micro menu goes, whether a wide screen keeps the UI
+  beside the scene, and how long the backing stays.
 - [ ] **17.5** The quiet path (the Vision, D267): a game of only fishing and helping the neighbourhood is a full one.
   Look over what helping costs (time, fish, items) and what it gives back (reputation, events, the stew), list the
   gaps in Known gaps, and a `npm run sim` run of a player who only fishes and helps. Open: what the owner counts as
@@ -526,7 +516,8 @@ The owner's list of 2026-12-13, CR-23 and CR-24, is done.
   `src/scene/pond.js` and `src/scene/reedy.js`; the swamp's sedge left plain; the owner's look is on REVIEW.md.
 - [ ] **CR-1** The spots painted from the owner's photos (D97, D100; was 8.10), working from the pond trial on the art
   sheet (`src/scene/pond.js`): a version per season for each of the nine spots, and the Mage Tower's pool. *Replaces
-  4.2's placeholder looks (each spot's `look` in `content/locations/`).* Painted so far: still water (the pond, D115,
+  4.2's placeholder looks (each spot's `look` in `content/locations/`), and 17.4's added sky and shore: each painting
+  grows taller to fill a phone's screen (D268).* Painted so far: still water (the pond, D115,
   D116, D245; autumn, summer and winter, the winter from the owner's photos `docs/design/photo-winter-pond.jpg` and
   `photo-winter-cattails.jpg`, its water kept open, D149) and the reedy shore (D117, D118; all four seasons). The swamp (D158; all four seasons,
   from the photos in `docs/design/swamp/`), waiting on the owner's final pass, with the first picture under the

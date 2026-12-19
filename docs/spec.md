@@ -360,8 +360,11 @@ The game has no end goal; collecting is the long-term pull. *(D23)*
   roll goes in the log. *(D82)*
 - **R16.3** The player can keep fishing with a panel open; taps on a panel stay in it. On a phone the main view is the
   scene, a small log and the buttons, and inventory or equipment panels may take most of the screen. *(D71)*
-- **R16.8** The game fills the screen, and the log lies over the bottom of the scene, which carries on beneath it;
-  tapping the log's own background brings it forward to read. *(D267; open: Q-43)*
+- **R16.8** The game fills the screen, and the log lies over the bottom of the scene, which carries on beneath it. On
+  a phone the scene keeps its whole-pixel scale and fills the height by taller paintings: more sky above and more
+  shore below a 256×256 play area that keeps its place and size. The log is WoW's chat frame: text with a dark shadow
+  over the scene; a tap on its background gives it a dark backing to read, which fades back after a while. *(D267,
+  D268)*
 
 ### R17: The town and its people
 

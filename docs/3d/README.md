@@ -24,8 +24,10 @@ rewarded.** The measure of done is mechanical perfection, as the owner judges it
 classes, events, weather, time, the world sim) are kept as they are; only the presentation is new. They live in
 `src/engine/`, which was built to be carried: plain JavaScript with no DOM and no clock (D7), every random draw from a
 named seeded stream (D4, D53), the line's outcome rolled when it goes out (D63), and content as data in `content/`
-validated by schemas (D43). A 3D front end in JavaScript can import the engine and the generated content as they are;
-any other engine would have to port them, with this repo's tests (`test/`) as the check that the port behaves the same.
+validated by schemas (D43). The 3D front end imports them as they are.
+
+**The engine: three.js, in a repository of its own** (D268), importing `src/engine/` and the generated content as
+they are, with this repo's tests keeping the two in step.
 
 **What the scene is told, and what it must not decide.** The scene animates the engine's state and never holds the
 game up (R7.6); nothing it does may change an outcome (D4). Its cosmetic randomness comes from the `scenery` stream so
@@ -48,7 +50,7 @@ screenshots stay reproducible.
 - **Places, people and interesting spots can be clicked,** in a fishing spot and in town, to go closer, as a hidden
   object game zooms in, though nothing is hidden to be found. A setting makes them glow faintly so the player knows
   where to click (R22). The closer scenes include the old cat's minigame and the fire with the stew.
-- **Full screen, with the log over the bottom of the scene** (R16.8, open: Q-43 in DEV_PLAN.md).
+- **Full screen, with the log over the bottom of the scene** as WoW's chat frame, text with a shadow (R16.8, D268).
 - **The rod decides how casting plays** (R2.9). Every rod rolls for fishing; the first casting mechanic is WoW's:
   click a spot and the bobber lands near it, scattered by the rod's accuracy (R2.1).
 
@@ -79,7 +81,6 @@ The spots out of the demo (`docs/locations.md`) get plans once they are painted.
 
 ## Open questions
 
-- **Which engine, and where the project lives.** *(draft)* Claude's recommendation would be three.js in a repository of
-  its own, since it can import `src/engine/` unchanged; Godot or Unity would mean porting the engine. Q-45.
 - **The bobber's size** in the owner's WoW view, measured (3D.3).
-- **How far the player may look around** at a spot, and whether this game gets any of it (Q-44).
+- **How far the player may look around** at a spot (this game gets none of it, D268).
+- **When the project starts.**

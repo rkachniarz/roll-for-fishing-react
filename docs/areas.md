@@ -324,7 +324,7 @@ A spot's pool of fish, its turns with the time, spawning, predators, shoals, cla
 
 - D4 Seeded randomness, one stream per consumer
 - D7 The engine is pure
-- D10 Phone and desktop are both first-class _(refined by D93 and D98)_
+- D10 Phone and desktop are both first-class _(refined by D93, D98 and D268)_
 - D53 The save holds the position of every random stream
 - D59 A full bucket makes the player release a fish _(refined by D60 and D139)_
 - D63 Calls for Phase 2 _(refined by D73, D213 and D222)_
@@ -466,7 +466,7 @@ The sky layer, the sun and moon drawn, the clouds, the light of the hour, the wi
 
 - D4 Seeded randomness, one stream per consumer
 - D85 The owner's first review _(refined by D156)_
-- D93 A wider scene on a phone
+- D93 A wider scene on a phone _(refined by D268)_
 - D160 The map, then the sun and moon, then clouds that follow the weather
 - D166 Each spot that shows sky has a compass facing, and every spot sees the same 60° of it
 - D169 The sky is its own layer behind every painted spot that shows sky
@@ -536,7 +536,7 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 - D6 Tests:
 - D7 The engine is pure
 - D9 Pixel art, 2D with perspective; placeholder art is generated _(refined by D90 and D178)_
-- D10 Phone and desktop are both first-class _(refined by D93 and D98)_
+- D10 Phone and desktop are both first-class _(refined by D93, D98 and D268)_
 - D49 Rarity uses WoW's tiers and colours
 - D63 Calls for Phase 2 _(refined by D73, D213 and D222)_
 - D64 Every cast ends in a splash, and missing it costs time, not a recast
@@ -545,7 +545,7 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 - D85 The owner's first review _(refined by D156)_
 - D90 How the art is made _(refined by D97)_
 - D91 GitHub Pages, now
-- D93 A wider scene on a phone
+- D93 A wider scene on a phone _(refined by D268)_
 - D94 Second notes from the phone
 - D97 Art starts from a photo
 - D98 Icons are 32×32; fish lie tilted
@@ -657,7 +657,7 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 **Decisions:**
 
 - D4 Seeded randomness, one stream per consumer
-- D10 Phone and desktop are both first-class _(refined by D93 and D98)_
+- D10 Phone and desktop are both first-class _(refined by D93, D98 and D268)_
 - D19 Class names are the prototype's
 - D23 No end goal: the game is a collect-a-thon
 - D29 UI: when in doubt, copy World of Warcraft
@@ -775,7 +775,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 - D4 Seeded randomness, one stream per consumer
 - D5 The dice stay named functions:
 - D7 The engine is pure
-- D10 Phone and desktop are both first-class _(refined by D93 and D98)_
+- D10 Phone and desktop are both first-class _(refined by D93, D98 and D268)_
 - D40 How surface features behave _(refined by D62 and D102)_
 - D42 Game content is data, not code _(refined by D56)_
 - D44 Saves outlive content changes _(refined by D101)_
@@ -910,7 +910,7 @@ Small games an event switches to (`play:`, 14.1): what each rolls when it starts
 - D6 Tests:
 - D7 The engine is pure
 - D8 PixiJS v8 for the scene; plain DOM for the UI _(settled by D179)_
-- D10 Phone and desktop are both first-class _(refined by D93 and D98)_
+- D10 Phone and desktop are both first-class _(refined by D93, D98 and D268)_
 - D53 The save holds the position of every random stream
 - D56 The effect vocabulary comes in Phase 2, and content covers more kinds
 - D58 Spots stay, chosen on a map
@@ -922,7 +922,7 @@ Small games an event switches to (`play:`, 14.1): what each rolls when it starts
 - D67 The screen layout follows WoW's _(refined by D71 and D79)_
 - D73 Rarity by size band, corrected
 - D91 GitHub Pages, now
-- D93 A wider scene on a phone
+- D93 A wider scene on a phone _(refined by D268)_
 - D99 Dice rolled over the scene _(refined by D202)_
 - D105 Creative work never blocks development _(refined by D267)_
 - D128 Jump In becomes the dive _(refined by D130, D139, D202, D218 and D225)_
@@ -1103,7 +1103,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 
 - D2 Stack as in SuperRollies: no framework, no build step to run
 - D4 Seeded randomness, one stream per consumer
-- D10 Phone and desktop are both first-class _(refined by D93 and D98)_
+- D10 Phone and desktop are both first-class _(refined by D93, D98 and D268)_
 - D16 The reaction is timed from when the splash is on screen
 - D27 The Normal timing preset stays the default
 - D29 UI: when in doubt, copy World of Warcraft
@@ -1132,7 +1132,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D88 Placeholders and conditional text in events
 - D89 Events on arriving somewhere
 - D91 GitHub Pages, now
-- D93 A wider scene on a phone
+- D93 A wider scene on a phone _(refined by D268)_
 - D94 Second notes from the phone
 - D96 How classes, perks and abilities work _(refined by D106, D113, D128, D215, D218 and D224; partly replaced by D120)_
 - D98 Icons are 32×32; fish lie tilted
@@ -1279,7 +1279,7 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D84 The event format and the event engine _(refined by D87, D88 and D89)_
 - D85 The owner's first review _(refined by D156)_
 - D88 Placeholders and conditional text in events
-- D93 A wider scene on a phone
+- D93 A wider scene on a phone _(refined by D268)_
 - D94 Second notes from the phone
 - D96 How classes, perks and abilities work _(refined by D106, D113, D128, D215, D218 and D224; partly replaced by D120)_
 - D99 Dice rolled over the scene _(refined by D202)_
