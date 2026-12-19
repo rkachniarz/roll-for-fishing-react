@@ -51,6 +51,12 @@ Parked with the close-up behind `?closeup` (D271): for when the 3D game takes it
   top view and the camera. Is that what you meant by plans, or a drawn floor plan only?
 - **"Use placeholder models" read as the 3D project's,** and "scenes from picture references with important details
   drawn" as how its plans are made: this game goes on as it is. Right?
+- **The 3D prototype's new icons** (`prototypes/3d-still-water/README.md`, "How it looks" 16): a leather satchel
+  for the bag, a wooden pail with a fish's tail for the bucket, a linen bundle for an item with no art. Right
+  look? And for the default: the bundle, or WoW's red question mark (drawn too, `draw-icons.mjs`)?
+- **The prototype's bag and bucket windows stay open while fishing,** as WoW's bags do, and on the phone they
+  cover the log. Close them on a cast instead?
+- **B opens both together** (WoW's B opens only the backpack, Shift+B all bags). Fine, or a key each?
 - **The vision's new paragraph** (`docs/spec.md`, Vision) is your dictation put in the spec's words: the small
   kingdom, the quiet path, "empathy costs, but is rewarded", mechanical perfection as the aim. Does it say it?
 

@@ -112,6 +112,9 @@ function report(events) {
   }
 }
 
+/** The bucket and the bag (bag.js), made further down once the scene is up; null until then. */
+let slots = null;
+
 /**
  * An event or a full bucket would ask the player: the prototype answers for them, silently (an
  * event takes its last choice, a minigame is skipped, the new fish goes back). What that brings is
@@ -135,6 +138,8 @@ function closeEvents() {
     report(out.events ?? []);
   }
   setState(state);
+  // An event's gift lands in the bag with no flight: the counts and any open window catch up.
+  slots?.refresh();
 }
 
 {
@@ -363,7 +368,8 @@ function apply(out, now) {
 // ---------- The catch flies to the bucket, a find to the bag ----------
 
 // The log stops short of the bucket and bag's column, a little gap between.
-const { bag, bucket } = createSlots((width) => (document.getElementById('log').style.right = `${Math.ceil(width + 8)}px`));
+slots = createSlots((width) => (document.getElementById('log').style.right = `${Math.ceil(width + 8)}px`), () => state);
+const { bag, bucket } = slots;
 /** A caught fish waiting to fly to the bucket once its lift is done (frame()). */
 let liftFlight = null;
 /** How long after the catch a fish flies anyway, if its lift was never seen on screen, in ms. */

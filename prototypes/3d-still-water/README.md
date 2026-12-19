@@ -26,8 +26,8 @@ prototype first had), `?channel` (WoW's "Fishing" channel bar while the bobber w
 `CHANNEL_BAR` in `aim.js`; `?channel=0` off).
 
 Keys: Space strikes with the line out; with it in, Space casts anywhere on the water (click & scatter) or swings
-while held, aimed at the mouse (tap & release). Escape cancels a cast being aimed, else gives the line up
-(`reelIn`). A right click cancels too. 1 2 3 switch rods. `?swing=MS` fixes how long the swing's needle takes
+while held, aimed at the mouse (tap & release). Escape closes an open bag or bucket, else cancels a cast being aimed, else gives the line up
+(`reelIn`). B opens and closes the bucket and the bag together. A right click cancels too. 1 2 3 switch rods. `?swing=MS` fixes how long the swing's needle takes
 across the bar, whatever the wind (by default 1100 in a calm, quicker in wind); `?coach` shows the first-time
 cards again (`?coach=0` never).
 
@@ -37,8 +37,11 @@ Chromium: casts, taps the water away from the bobber with the line out (must do 
 splash, taps the bobber, answers a fish's manoeuvre, until a fish is caught or gets away. It fails on any page
 error, if the strike's d20 isn't thrown over the scene (`body[data-dice]`, as the 2D game's `tools/verify.mjs`
 reads it), if the log has no d20 line once the dice land, or if a caught fish's icon doesn't fly to the bucket
-and count there. The phone runs with `?channel`, and fail if the channel bar isn't draining while the bobber waits or still
-shows on the bite. Screenshots land in `shots/` (untracked): `<device>-<rod>-idle|swing|pull|waiting|bite|dice|outcome|flight|bucket.png`
+and count there; then, with the close-up's rod, it opens the bucket and the bag (tapping, on the phone), taps
+a fish, an item and the last thing named in the log, and fails if a window doesn't open, the bucket's doesn't
+sit above the bag's, a tap shows no tooltip, or Escape leaves a window open. The phone runs with `?channel`, and fail if the channel bar isn't draining while the bobber waits or still
+shows on the bite. Screenshots land in `shots/` (untracked): `<device>-<rod>-idle|swing|pull|waiting|bite|dice|outcome|flight|bucket.png`, and with click & scatter
+`bucket-open|bag-open|log-tip.png` (the two windows with a tooltip open in each, a log link's tooltip)
 (`dice` as the die is thrown, though on the phone a screenshot is slow enough that it has mostly landed;
 `outcome` once it has landed, its total over it, the log's roll line in; `flight` the fish's icon on its way to
 the bucket, the check holding its animation two thirds of the way since a phone screenshot takes longer than the
@@ -237,7 +240,10 @@ exactly as the game does, and stays in step when the game changes them):
   whole device pixels, edged in its rarity colour, popping up and flying to the bucket (a fish) or the bag (a
   thing found), as the 2D game's `src/main.js` sends them; and `src/ui/floater.js`
   for the total over the die and "Wild cast!" over a wild landing (D85).
-- Their CSS (`.flying-icon`, `.floater`, `.link`, the rarity colours) is copied into `index.html` from
+- **The slots and tooltips in the bucket and the bag, and on the log's links:** `src/ui/links.js` (`slot`,
+  `tipFor`, `link`) and `src/ui/tooltip.js`, as the 2D game's bag and bucket show them (below, "How it looks", 14
+  and 15).
+- Their CSS (`.flying-icon`, `.floater`, `.link`, `.tip`, the rarity colours) is copied into `index.html` from
   `styles.css`, as the prototype doesn't load the game's stylesheet.
 
 **The prototype's only:**
@@ -385,8 +391,8 @@ exactly as the game does, and stays in step when the game changes them):
    thrown from above. The status line waits for the dice, then says the outcome's line. No other roll is shown
    to the player during a cast here: the 2D game's other dice (goblin gear's own d20, an event's d6 in its
    pop-up, a dive's) belong to things the prototype doesn't have or answers for the player.
-13. **The bucket and the bag** (`bag.js`): the game's own icons (`ui/bucket`, `ui/bag`, the 2D action bar's),
-   each in a dark slot edged in the rod buttons' gold, in the lower right above the `#tag` line, **the bucket
+13. **The bucket and the bag** (`bag.js`): the prototype's own 32-pixel icons (`icons.js`, below), each in a
+   dark slot edged in the rod buttons' gold, in the lower right above the `#tag` line, **the bucket
    above the bag** so the log beside them keeps its width (a row of two would take a third of the phone's width
    from it). **About 48 CSS px an icon** (`SLOT_ICON_CSS`; the owner, 2026-12-19: like the active Fishing icon in
    their WoW phone screenshot, which is about the bobber's height there; a guess they agreed to, as the
@@ -394,9 +400,42 @@ exactly as the game does, and stays in step when the game changes them):
    icon stays crisp: 4 on the phone (128 device px, 48.8 CSS px; the slot with its edge and room 144 device px,
    54.9 CSS px), 2 on a desktop at devicePixelRatio 1 (64 CSS px: 32 and 64 are equally far from 48, and the
    tie goes to the larger), 2 at 1.5 (42.7). Edge, room and place are whole device pixels too. Before
-   (2026-12-19) the bag alone was 3 device pixels an icon pixel on the phone (36.6 CSS px). A count of what has
-   landed sits in each corner (WoW's stack count). When an icon lands its slot hops 2 and 1 icon pixels up and
-   back, in steps with no easing, so it stays on the pixel grid.
+   (2026-12-19) the bag alone was 3 device pixels an icon pixel on the phone (36.6 CSS px). The count in each
+   corner (WoW's stack count) is **what it holds now**, from the state: the fish in the bucket, the things in
+   the bag (an event's gift included, which comes with no flight). When an icon lands its slot hops 2 and 1
+   icon pixels up and back, in steps with no easing, so it stays on the pixel grid.
+14. **They open, as WoW's bags** (the owner, 2026-12-19: "make the bag and bucket openable"): a tap or a click
+   on the slot opens a small framed window beside the column (dark, edged in the same gold, the name in gold,
+   a × to close), and a second tap closes it; B opens and closes both, as WoW's "Open All Bags"; Escape closes
+   them first, before it cancels or gives up the line. They stay open while fishing, as WoW's bags do, and
+   stack upward from the bottom, the bag lowest. **What is in them is the game's own:** a slot per stack, made
+   by the 2D game's `slot` (`src/ui/links.js`), edged in the thing's rarity colour, its count in the corner;
+   the bucket shows its room left as empty slots, "1 of 16 fish" over them (the 2D `bucketPane`'s line, the
+   game's `bucketSize`); the bag shows whole rows of four, at least one, with "3 things found" over them. **One
+   grid for the bag, no tabs** (the 2D bag's four tabs, equipment to junk, are for a whole game's things; the
+   prototype finds a handful), and no options on a fish (the 2D bucket's right-click to release or eat): there
+   is nothing to do with them here. The windows' icons are the whole number of device pixels per icon pixel
+   nearest 32 CSS px (`WINDOW_ICON_CSS`): 3 on the phone (36.6 CSS px), 1 on a desktop.
+15. **Tooltips, by a tap** (the owner, 2026-12-19: "tap items and fish"): the 2D game's own
+   (`src/ui/tooltip.js`, `tipFor` in `src/ui/links.js`, D119): a tap on a slot in a window, or on a thing named
+   in the log ("[Small Bluegill]"), shows its tooltip, WoW's dark box: the name in its rarity colour, the
+   picture at twice the slot's size, then a fish's length and weight and what it adds to the stew, an item's
+   flavour text. A tap anywhere else, or a second tap on it, closes it; a mouse shows it on hover. The log
+   still lets every other tap through to the water: only its links take a tap. Its CSS is the 2D `.tip`'s in
+   the prototype's colours (gold edge, cream text).
+16. **The icons** (`icons.js`, drawn as code by `draw-icons.mjs` with no photo, the draw-sprite skill): 32 by 32
+   in the game's form (D98), registered into the game's `ICONS` and `OWN_KEYS` at load, so the game's own
+   `paintIcon`, `iconName`, flight and tooltips draw them with nothing in `src/` changed. **The bag** is a
+   brown leather satchel with a flap, a carrying loop, stitches and a brass buckle (the game's was a small pink
+   pouch); **the bucket** a wooden pail of staves with two iron hoops and a handle, water in it and a fish's
+   tail standing out (the game's was a grey tin pail). They are `proto/bag` and `proto/bucket`, since the
+   game's `ui/bag` and `ui/bucket` sit above its `DRAWN_AT_16` line and a 32-wide grid there would be doubled
+   to 64: into the game, they replace those two grids, moved below the line. **The default item** is
+   `default/stuff`, a linen bundle tied with twine, a thing of no telling shape: the name the game's `iconName`
+   already asks for an item of the category "stuff" with no icon, which the game doesn't have, so 20 such
+   items fell back to the boot (`default/junk`). Junk keeps its boot, treasure its chest, consumables their
+   potion. `draw-icons.mjs` also draws a second option for the default, WoW's red question mark on a dark
+   tile, to compare.
 
 ## What it found
 

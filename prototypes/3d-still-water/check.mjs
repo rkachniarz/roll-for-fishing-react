@@ -1,7 +1,8 @@
 // Plays the 3D still water prototype in headless Chromium: every rod's view on a phone (427 CSS px,
 // devicePixelRatio 2.625) and a desktop, a cast each, struck on the bobber, until a fish is
 // caught or gets away; checks that the strike's d20 is thrown over the scene, that the log has
-// its roll line, and that a caught fish flies to the bucket (not the bag); collects page errors and takes
+// its roll line, and that a caught fish flies to the bucket (not the bag); opens the bucket and the bag and
+// taps a fish, an item and a thing in the log for its tooltip; collects page errors and takes
 // screenshots into ./shots/.
 //
 //   node prototypes/3d-still-water/check.mjs        (from the repo root; serves it on :8421)
@@ -177,6 +178,43 @@ for (const [device, opts] of Object.entries(DEVICES)) {
       }
       await waitPhase(['idle'], 8000);
     }
+    // The bucket and the bag open (bag.js), and a tap on what is in them, or on a thing named in the
+    // log, shows its tooltip (src/ui/tooltip.js); once, with the close-up's rod. The phone taps (touch).
+    if (rod === 'click-scatter') {
+      const press = (sel) => (device === 'phone' ? page.tap(sel) : page.click(sel));
+      const tipTitle = () => page.evaluate(() => document.querySelector('.tip .tip-title')?.textContent ?? null);
+      await page.waitForTimeout(1200);
+      const bags = {};
+      await press('#bucket');
+      bags.bucketOpen = await page.isVisible('#bucket-window');
+      bags.fishSlots = await page.locator('#bucket-window .slot:not(.empty)').count();
+      if (bags.fishSlots) {
+        await press('#bucket-window .slot:not(.empty)');
+        bags.fishTip = await tipTitle();
+      }
+      await shot('bucket-open');
+      await press('#bag');
+      bags.bagOpen = await page.isVisible('#bag-window');
+      bags.itemSlots = await page.locator('#bag-window .slot:not(.empty)').count();
+      // The bucket's window sits above the bag's, clear of it.
+      bags.stacked = await page.evaluate(() => document.getElementById('bucket-window').getBoundingClientRect().bottom <= document.getElementById('bag-window').getBoundingClientRect().top);
+      if (bags.itemSlots) {
+        await press('#bag-window .slot:not(.empty)');
+        bags.itemTip = await tipTitle();
+      }
+      await shot('bag-open');
+      await page.keyboard.press('Escape');
+      bags.closedByEscape = !(await page.isVisible('#bag-window')) && !(await page.isVisible('#bucket-window'));
+      const link = page.locator('#log .link').last();
+      if (await link.count()) {
+        await (device === 'phone' ? link.tap() : link.click());
+        bags.logTip = await tipTitle();
+        await shot('log-tip');
+      }
+      outcome.bags = bags;
+      const ok = bags.bucketOpen && bags.bagOpen && bags.stacked && bags.closedByEscape && (!bags.fishSlots || bags.fishTip) && (!bags.itemSlots || bags.itemTip) && bags.logTip;
+      if (!ok || !bags.fishSlots) outcome.note = `the bags or their tooltips: ${JSON.stringify(bags)}`;
+    }
     outcome.lastLog = await page.evaluate(() => window.proto.log.slice(-6));
     outcome.fish = await page.evaluate(() => window.proto.fishShown());
     outcome.scale = await page.evaluate(() => window.proto.pixelScale());
@@ -185,7 +223,7 @@ for (const [device, opts] of Object.entries(DEVICES)) {
     if (outcome.result && !outcome.dice) outcome.note = 'no dice were thrown for the strike';
     else if (outcome.result && !outcome.rollLine) outcome.note = "the log has no d20 line";
     else if (outcome.flew === false || outcome.bucket === 0) outcome.note = 'the caught fish did not fly to the bucket';
-    if (errors.length || !outcome.result || /channel|dice|d20|bucket/.test(outcome.note ?? '')) failures++;
+    if (errors.length || !outcome.result || /channel|dice|d20|bucket|bags/.test(outcome.note ?? '')) failures++;
     results.push(outcome);
     await context.close();
   }
@@ -194,7 +232,7 @@ for (const [device, opts] of Object.entries(DEVICES)) {
 await browser.close();
 server.close();
 for (const r of results) {
-  console.log(`${r.device} ${r.rod}: ${r.result ? 'OK' : 'NO FISH OUTCOME'} after ${r.casts} cast(s); bobber ${r.bobber ? `${r.bobber.w}x${r.bobber.h} CSS px at row ${r.bobber.row}, hit square ${r.bobber.hit}` : '-'}; stray tap ignored: ${r.strayTapIgnored}; ${r.channelWaiting !== undefined ? `channel bar ${r.channelWaiting.toFixed(2)} waiting, ${r.channelBite ?? '-'} on the bite; ` : ''}dice ${r.dice ?? '-'}; ${r.flew !== undefined ? `flew to the bucket ${r.flew} (bucket ${r.bucket}, bag ${r.bag}); ` : ''}fish shown ${r.fish}; scale ${r.scale}${r.note ? '; ' + r.note : ''}`);
+  console.log(`${r.device} ${r.rod}: ${r.result ? 'OK' : 'NO FISH OUTCOME'} after ${r.casts} cast(s); bobber ${r.bobber ? `${r.bobber.w}x${r.bobber.h} CSS px at row ${r.bobber.row}, hit square ${r.bobber.hit}` : '-'}; stray tap ignored: ${r.strayTapIgnored}; ${r.channelWaiting !== undefined ? `channel bar ${r.channelWaiting.toFixed(2)} waiting, ${r.channelBite ?? '-'} on the bite; ` : ''}dice ${r.dice ?? '-'}; ${r.flew !== undefined ? `flew to the bucket ${r.flew} (bucket ${r.bucket}, bag ${r.bag}); ` : ''}${r.bags ? `bags: ${r.bags.fishSlots} fish [${r.bags.fishTip}], ${r.bags.itemSlots} items [${r.bags.itemTip}], log [${r.bags.logTip}]; ` : ''}fish shown ${r.fish}; scale ${r.scale}${r.note ? '; ' + r.note : ''}`);
   if (r.result) console.log('   ' + r.result);
   else console.log('   ' + r.lastLog.join(' | '));
   for (const e of r.errors) console.log('   ERROR ' + e);
