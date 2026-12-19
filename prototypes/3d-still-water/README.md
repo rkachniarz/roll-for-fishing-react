@@ -19,10 +19,15 @@ npx serve . --listen 8421
 
 URL options: `?rod=click-scatter|tap-release|drag-throw` (the rod, and so the view, to start with),
 `?seed=N` (default 7), `?wait=MS` (fixes the bite delay, as the game's `?wait`), `?snap=0` (no palette snap),
-`?outline=0` (no outlines), `?box` (draws the engine's water box on the water, dotted yellow).
+`?outline=0` (no outlines), `?box` (draws the engine's water box on the water, dotted yellow),
+`?weather=N` (the summer's weather cell, 0 to 18 in `content/weather/summer.json`, instead of the new game's own:
+14 clear and calm, 5 scattered cloud, 10 windy, 8 a storm with rain), `?season=autumn` (the autumn the
+prototype first had).
 
-Keys: Space strikes with the line out (casts anywhere on the water with it in), Escape gives the line up
-(`reelIn`), 1 2 3 switch rods.
+Keys: Space strikes with the line out; with it in, Space casts anywhere on the water (click & scatter) or swings
+while held, aimed at the mouse (tap & release). Escape cancels a cast being aimed, else gives the line up
+(`reelIn`). A right click cancels too. 1 2 3 switch rods. `?swing=MS` sets how long the swing's needle takes
+across the bar (default 1100); `?coach` shows the first-time cards again (`?coach=0` never).
 
 **The check:** `node prototypes/3d-still-water/check.mjs` serves the repo on :8421 (`PROTO_PORT` to change it),
 plays every rod on a phone (427×900 CSS px, devicePixelRatio 2.625, touch) and a desktop (1280×800) in headless
@@ -31,17 +36,113 @@ splash, taps the bobber, answers a fish's manoeuvre, until a fish is caught or g
 error. Screenshots land in `shots/` (untracked): `<device>-<rod>-idle|swing|pull|waiting|bite|outcome.png`.
 `PEEK=1` takes only the idle shots.
 
+**The aiming check:** `PROTO_PORT=8423 node prototypes/3d-still-water/check-aim.mjs` (default port 8423) plays
+each rod's aiming as a newcomer would, on the phone with real touch (CDP touch events, so the page sees
+`pointerType: touch`) and on the desktop with the mouse and the keyboard: the first-time card, a mouse's hover,
+a cancelled cast (slid off the water; pulled back to the press), aiming, a cast that misses the sweet spot (an
+early swing, an overpull) and the words it gets, a stray tap while waiting (must change nothing), the splash
+(the status must say to tap the bobber), the strike, a clean swing, Escape, Space held to swing. It slows the
+needle (`?swing=3000`) and times the swing's release inside the page, since a headless round trip is too slow
+and uneven to hit the green; what it checks is the grading, not a reflex. Fails on any page error. Shots:
+`<device>-<rod>-first-time|hover|cancel|aiming|overpull|release-feedback|waiting|bite|outcome|clean|keyboard-swing.png`.
+`ONLY=phone` or `ONLY=drag-throw` runs part of it.
+
+**The models and weather shots:** `node prototypes/3d-still-water/shots.mjs` (serves on :8422, `PROTO_PORT` to
+change it) plays casts in the close-up on the phone and the desktop and shoots each moment once:
+`<device>-summer-idle|waiting|nibble|bite|fight-run|fight-manoeuvre|caught-thrash|caught-lift|escaped.png`, then
+the phone in four weathers in every view, `phone-clear|scattered|windy|storm-<rod>.png`, and prints what a frame
+costs (draw calls and triangles per pass, from `window.protoStats`). Not a check: it fails only on page errors.
+A screenshot on the phone takes longer than the catch's lift, so `caught-lift` shows it on the desktop only.
+
 ## The three rods, each with its own view
 
 | Rod | View | How it casts |
 |---|---|---|
-| **Click & scatter** | **The close-up** (D270): first person on the bank, water filling the screen up to the far reed bed and the hill's foot. | WoW's (R2.1): tap the water, and the engine scatters the bobber round it by the rod's `castScatter`, a wild cast included. The real engine mechanic. |
-| **Tap & release** | **The middle view**, over the player's shoulder: the player, the near reeds, the water out to the far reeds. | Press on the water and hold: a needle sweeps the swing meter and back (1.4 s). Let go as it crosses the middle (the green band): the nearer, the tighter the scatter (0.3× to 2× the rod's `castScatter`). The scatter disc shows round the aim while held, solid in the sweet spot. You can slide the aim while holding. |
-| **Drag & throw** | **The wide view** of the whole spot from high behind the bank: the pond, the birch, the log, the reed bed, the hill. | A slingshot: press anywhere, drag back (down) and let go. The throw goes opposite the drag; how far you pull sets the distance (up to the box's far row), its angle where. A dotted arc and a ring show the landing while you pull. Pulled past full, the arc turns red and the throw wobbles off line (a wider scatter). |
+| **Click & scatter** | **The close-up** (D270): first person on the bank, water filling the screen up to the far reed bed and the hill's foot. | WoW's (R2.1): touch the water and let go; the engine scatters the bobber round the aim by the rod's `castScatter`, a wild cast included. The real engine mechanic. |
+| **Tap & release** | **The middle view**, over the player's shoulder: the player, the near reeds, the water out to the far reeds. | Hold on the water where you aim: a needle swings back and forth along a bar above your thumb (1.1 s a pass). Let go in the green for a tight cast; the further off, the wider (0.3× to 2× the rod's scatter). You can slide the aim while holding. |
+| **Drag & throw** | **The wide view** of the whole spot from high behind the bank: the pond, the birch, the log, the reed bed, the hill. | A slingshot: press anywhere, pull back toward you and let go. The throw goes opposite the pull; how far you pull sets the distance (up to the box's far row), its angle where. Pulled past full, the throw wobbles off line (a wider scatter). |
+
+### One rule for all three: press, aim, let go
+
+All the aiming is in `aim.js` (main.js only wires it to the game). The calls, and why:
+
+- **Nothing goes out on the press; it goes out when you let go.** Before, click & scatter cast on the touch,
+  while the other two cast on the release, so a newcomer had two rules and no way to take a tap back. Now every
+  rod shows what it will do while the finger is down, and the release casts. The cost: click & scatter is no
+  longer WoW's click-to-cast on the down stroke, but a tap is still one tap.
+- **The same cancel, said the same way:** let go where the aid shows a red cross, and the status line says
+  "Let go to cancel". For the two rods aimed at the water that is off the water (slide up to the hill, or onto
+  the bank); for the slingshot it is back at the press point (a small ring round it), or pulled upward.
+  Escape and a right click cancel too. A cancel says "Cancelled" where it happened.
+- **The ring is the real scatter, in true perspective.** Click & scatter's is the engine's own disc in the water
+  box, drawn through the mapping, so it is honest about what the engine does (and shows a finding, below: in the
+  close-up it is a tall teardrop, not a circle). Tap & release's and drag & throw's are round patches **in metres
+  on the water**, an ellipse on screen as the water is foreshortened: these two mechanics are the prototype's,
+  so instead of drawing the engine's box disc (a streak in depth in the wider views) they scatter in metres, and
+  what you see is what lands. Their radius is the rod's `castScatter` in the box's pixels **across**, in metres
+  at the aim's distance, times the swing's or the throw's share: a far cast scatters more metres than a near one.
+- **Nothing that matters sits under the thumb** (the owner, trying it on the Pixel 9 Pro: the thumb hid the
+  meter and the aim). Tap & release on a touch screen **aims 72 CSS px above the finger** (`AIM_LIFT`), with a
+  dotted tether down to the thumb, and its bar sits above that aim (below it if it would go under the rod
+  buttons), so the aim, the ring and the bar are all clear of the hand; slide to move the aim, as before.
+  Click & scatter keeps the aim under the finger: it is a tap, it lands where you tapped, and its ring is
+  wider than a thumb. The slingshot's finger pulls away from everything it shows (the arc, the ring, the
+  metres are up the water), and its power gauge sits beside the press point, which the thumb has left.
+- **Everything drawn on the water is pixel art** (the owner: "the game is pixely, the UI is not"): the rings,
+  arc, band, reticles, bar, gauge, brackets and the words rising off the water ("Clean cast!", the metres) are
+  drawn into one low-res canvas at the scene's own art pixels, shown at whole device pixels with no smoothing,
+  hard edges, dotted rather than smooth lines, a dark one-pixel edge for contrast, and the words in a 5×7
+  pixel font with a dark outline that dithers away instead of fading. Only the chrome stays as page text: the
+  rod buttons, the status line under them, the first-time card and the log. Whole art pixels, the game's
+  colours (`docs/ui.md`: green `--good`, gold `--accent`): green in the middle, gold either side, a needle three
+  pixels wide that turns green in the green, a pixel arrow for the way it moves. **A ping-pong, not a saw:** the
+  old needle jumped back to the start each pass, so "too late" and "too early" were the same moment. The ring
+  breathes with the needle (it is the scatter you would get now), with the tightest ring dotted inside for scale.
+- **The slingshot's band and gauge:** a bar beside the press point fills as you pull, a mark at a full pull,
+  red past it. The band runs from the press to the finger, gold up to a full pull, a mark across it where full
+  is (dotted on ahead while short of it), red past it. The dotted arc runs from the rod's tip to the landing,
+  with the scatter's ring and the distance in metres over it ("too far" when overpulled). The old full pull had
+  no mark, so an overpull came as a surprise. The throw's angle is held within the water the engine can land on.
+- **The castable water shows while aiming in the wider views:** the engine's box, dotted grey, since there it is
+  only part of the pond (the wedge in front of the player); a press outside it aims at its nearest edge, and the
+  ring shows that. The close-up sees nearly all of the box, so it isn't drawn there.
+- **Words on release, WoW's floating combat text** (in the pixel font): "Clean cast!" (green), "A touch early/late" (gold), "Too
+  early!/Too late!" (red), "Overthrown!" (red), or the throw's metres, rising from the landing. The swing's grade
+  also goes to the log, with how far off the middle it was.
+- **What happens next is always said** on the status line under the rods: the rod's one-line instruction while
+  idle, the live state while aiming ("Let go in the green · lands within 0.7 m", "Let go to throw · 27 m out"),
+  "Watch the bobber. Tap it when it splashes." while waiting, "Splash! Tap the bobber!" in gold, blinking, on
+  the splash (and "It fights! Tap the bobber again!" on a fish's move), the outcome after.
+- **The bobber is bracketed when it wants a tap** (gold corners, blinking) on the splash and a fish's move, and a
+  stray tap while waiting flashes the brackets in grey: it still does nothing (D270), but shows where to tap.
+- **A first-time card per rod** (a WoW tutorial tip: dark, gold-edged), over the near water, saying how to aim,
+  how to cancel, and to tap the bobber on the splash. It hides while a finger is down and goes for good after
+  the first cast with that rod (remembered in `localStorage`).
+- **The rod buttons** name the gesture and the view under the rod ("hold · middle view") and carry the key in the
+  corner, as WoW's action bar does; the other rods grey out while a line is out or a cast is being aimed (they
+  can't be switched then). With a mouse the words say "click" for "tap".
+- **Desktop:** a mouse's hover shows the aim before the click (click & scatter's whole scatter, tap & release's
+  tightest ring); the cursor is a crosshair, a grab hand for the slingshot, a pointer over the bobber.
 
 In every view, with the line out **only a tap on the bobber strikes** (D270); a tap anywhere else does nothing.
-The bobber's hit area is its sprite plus 8 art pixels round it (about 13 CSS px on the phone). A fish's
+The bobber's hit area is the box it stands in where it floats (32×49 CSS px on the phone in the close-up)
+plus 8 art pixels round it (about 13 CSS px), wherever the bite's animation has dragged it. A fish's
 manoeuvre (D141) shows as a second splash: tap the bobber again.
+
+### Questions for the owner (aiming)
+
+1. Cast on the release for click & scatter too (one rule, and a cast can be taken back), or on the touch as WoW does?
+2. Drag & throw lands tight (half the rod's scatter) unless overpulled, and its distance is free: is it too
+   easy against the swing? A longer throw could scatter more, or the full pull could need holding still.
+3. Should the swing's bar move faster with the wind, as the idea in DEV_PLAN has it, and narrow its green with
+   the rod's quality?
+4. The tap & release aim sits 72 CSS px above the thumb: right height, and should click & scatter lift too when
+   the finger is held and slid (a quick tap still landing where it touched)?
+5. The pixel font for words on the water is a stand-in drawn as code (5×7, upper case): keep it, or use the
+   game's own pixel lettering once there is one?
+6. The tutorial card: once per rod for good, or every session, or only until the first catch?
+7. WoW shows a "Fishing" channel bar while the bobber is out. Show one (it would tell the most the wait can
+   last, never the hidden bite time), or keep only the words?
 
 ## What is the engine's, and what is the prototype's
 
@@ -53,10 +154,11 @@ scatter, `landing` for the other two), `tick`, `strikeLine`, `reelIn`, `releaseF
 
 **The prototype's only:**
 
-- **Tap & release and drag & throw** (R2.9, D269: no such mechanic is in the engine yet). The page works out an
-  aim and a radius, draws the landing with the engine's own `scatter` from the state's `scatter` stream
-  (`tended` first, then `diceFrom`, its `commit()` stored: the trap in CLAUDE.md), and hands it to `castLine`
-  as `landing`. So the engine still rolls everything on the line, but **a given landing skips the wild cast**
+- **Tap & release and drag & throw** (R2.9, D269: no such mechanic is in the engine yet). `aim.js` works out an
+  aim on the water and a radius in metres; main.js's `scatterOnWater` draws the offset in tenths of a metre with
+  the engine's own `scatter` from the state's `scatter` stream (`tended` first, then `diceFrom`, its `commit()`
+  stored: the trap in CLAUDE.md), turns the point into the box's whole pixels (`toEngine`), and hands it to
+  `castLine` as `landing`. So the engine still rolls everything on the line, but **a given landing skips the wild cast**
   (`castLine` rolls it only when it chooses the landing itself); a real mechanic in `CASTS` would get it.
 - **The mapping between the engine's water and the 3D water** (`toWorld` / `toEngine` in `world.js`): the
   still water's box (40..216 × 128..185) laid on the pond as a wedge in front of the player, its far row 40 m
@@ -64,20 +166,29 @@ scatter, `landing` for the other two), `tick`, `strikeLine`, `reelIn`, `releaseF
   close-up's view at that distance. The close-up sees the whole box.
 - **Events and the bucket answer themselves**: the welcome and any event take their last choice, a minigame is
   skipped, a full bucket lets the new fish go. The log says so each time.
-- **The fish's movements**: where each fish is, and which show as shadows, is the engine's; their wandering
-  round that place, the line's fish coming to the bobber before the bite, being pulled to the bank or darting
-  off, are cosmetic, from the `scenery` stream (D4). Nothing uses `Math.random`.
+- **The fish's movements and the bobber's**: where each fish is, and which show as shadows, is the engine's;
+  their wandering, the line's fish coming to the bobber and nosing at it, its fight, its lift out of the water
+  or its dart away are cosmetic, from the `scenery` stream (D4), and follow the cast's phases: they show an
+  outcome the engine has already rolled, never make one. Nothing uses `Math.random`.
+- **Summer** (`season.js`): `newGame` starts on a random day, even odds of the season outside, so the page moves
+  the new game's clock to the same day of the summer at noon and rolls the summer's weather for it with the
+  engine's `weatherAt` from the state's own `weather` stream. The inn's day, the moon and the jobs keep the day
+  `newGame` rolled (none shows here). From then on time and weather are the engine's: each cast moves the clock
+  30 minutes (the sun moves) and may turn the weather.
 
 ## How it looks (the calls the owner should check)
 
 1. **Pixels.** The scene is rendered small and shown at a whole number of device pixels per art pixel (D10):
    about 1.6 CSS px each, like the 2D game's 256 across the phone's 427, so 4 device pixels on the owner's
    phone (a render 280 wide), 2 on a 1280-wide desktop (capped at 640 wide). No smoothing anywhere.
-2. **Palette snap and outlines.** A post pass snaps every pixel to the still water's autumn palette
-   (`palette.js`, a copy of `POND` from `src/scene/pond.js`, plus a few darks) and darkens the near side of
-   every jump in depth, as a drawn outline. Both can be turned off (`?snap=0`, `?outline=0`) to compare.
-3. **Flat-shaded block-out after the photo** (`docs/design/photo-autumn-pond.jpg`): a wooded hill of pines and
-   autumn broadleaves (some birches), a reed bed thick along the far shore, the birch leaning in on the left,
+2. **Palette snap and outlines.** A post pass snaps every pixel to the still water's palette for the season
+   (`palette.js`: `POND_SUMMER` copied from `src/scene/pond.js`, with a few of the prototype's own for clouds,
+   rain, dragonflies and a shade darker of the greens and the water for cloud shadows to land on), plus the
+   bobber's colours and every still-water fish's icon colours and a shade of each (about 190 colours), and
+   darkens the near side of every jump in depth, as a drawn outline. Both can be turned off (`?snap=0`,
+   `?outline=0`) to compare.
+3. **Flat-shaded block-out after the photos** (`docs/design/photo-summer-pond.png`, `photo-autumn-pond.jpg`):
+   a wooded hill of pines and broadleaves (some birches), a reed bed thick along the far shore, the birch leaning in on the left,
    the fallen log and a tangle of sticks, floating leaves, the beech spray hanging in at the top right of the
    close-up, common reeds in the near corners, grass tufts on the bank. Textures are canvas pixel art in the
    palette (reeds, birch bark, leaves); the ground is coloured per face from broad noise patches.
@@ -86,17 +197,56 @@ scatter, `landing` for the other two), `tick`, `strikeLine`, `reelIn`, `releaseF
    waterline) so the hill and the reeds hang upside down in it, toned down as the 2D painting tones its
    reflection down. Clearer near the bank, a mirror far off. Rings spread where the bobber lands, on a bite, and
    now and then where a fish rises.
-5. **The fish under the water** are the game's own fish seen from above (`aboveFrames` from
-   `src/scene/fish-art.js`, 8 swim frames) on a card lying flat at the fish's depth (from its `swims`: surface
-   0.18 m, upper 0.4, lower 0.75, bottom 1.25), so the 3D view foreshortens them. A fish the engine doesn't show
-   as a shadow keeps half a metre lower and dimmer. They are drawn after the surface and faded by depth and by
-   distance (the far water's glare hides them). **They are three times life size** (0.45 to 1.5 m), as the 2D
-   game's shadows are larger than life; at true size a roach in the middle of the box would be two pixels.
-6. **The bobber** is the 2D game's sprite, never scaled (R7.3), drawn over the render: the close-up's
-   `BOBBER_CLOSE` (19×29), which the check measures at **29×44 CSS px on the phone**, D270's WoW size; the
-   middle view uses `BOBBER` (17×27 CSS px there), the wide view `BOBBER_FAR` (14×20). Its size doesn't change
-   with distance in a view, as WoW's barely does. The line runs from the rod's tip (off the top right in the
-   close-up) to the feather.
+5. **The fish are 3D models** (`models.js`), one per species, built from the game's own data so each reads as
+   itself: the body is rings of eight round the centre line, the back's height, the belly's depth and the width
+   from above taken from the fish's shape (`shapeOf`, `src/scene/fish-shapes.js`: a bream deep and thin, a
+   zander long and low, a wels broad-headed), with flat cards for the tail and the dorsal and anal fins and two
+   paddling pectorals. The texture is the game's own side view of the fish (`sideGrid`, frame 0, no outline:
+   its icon's colours, its pattern, its eye, its fins) laid on from the side, so the back reads from above as
+   the icon's back band, and a texel with nothing in it isn't drawn, so the fins keep their pixel outline.
+   Flat-lit per face, about 200 triangles and one draw call a fish. They swim at their depth (from `swims`:
+   surface 0.18 m, upper 0.4, lower 0.75, bottom 1.25); the water's colour is laid over them by depth and
+   distance in their own shader (the far water's glare hides them), and none over a fish lifted out. A fish the
+   engine doesn't show as a shadow keeps half a metre lower and dimmer. **Two and a half times life size**
+   (0.4 to 1.4 m; the cards were three times): a body with depth and a lit back reads larger than a flat
+   silhouette, and at three times a big fish near the bank filled a third of the phone.
+6. **The bobber is a 3D model** (`models.js` `bobberModel`, `bobber.js`): one low lathe, a round cream float
+   with a brown rim and a red quill with its lit stripe, the 2D sprite's colours and proportions
+   (`BOBBER_CLOSE`), coloured from a pixel texture a row per segment, lit but glowing through so it never goes
+   dark against the sun. **WoW's size, whatever the distance** (D270): it is scaled every frame to stand 32 of
+   the render's pixels tall in the close-up, which the check measures at **32×49 CSS px on the phone** (D270
+   asks about 32×48), 22 in the middle view (23×34), 15 in the wide view (15×23). It shows in the water's
+   mirror. The line runs from the rod's tip (off the top right in the close-up) to the quill's tip, sagging
+   while it waits (and bowed by the wind), straight on the bite and in the fight, lying on the water rather
+   than under it.
+9. **The fishing, animated by the cast's phases** (`src/engine/cast.js`, never changing them):
+   - *The fish:* a body wave and a tail beat that quicken with speed, the body bending into its turns, the
+     pectorals paddling (faster while it hangs still); now and then a fish rests, darts off a little way, or
+     noses down at the bed.
+   - *Casting:* the bobber flies the arc from the rod's tip, tumbling; lands with a plop under and back, a ring
+     and a few drops; then bobs on the ripples and leans with the wind.
+   - *Waiting:* the line's fish (only a fish: junk and treasure just splash, see "What it found") swims up in
+     the last 1.8 s, hangs nose-up under the bait and pokes at it: each poke twitches the bobber down and aside.
+   - *The bite:* the bobber goes under to its quill, jerking, dragged a little toward the fish; a splash of
+     drops and a ring; the fish thrashes, pulling down and away.
+   - *A fight (D141):* the fish runs round in an arc, the bobber dragged after it half under, the line taut; at
+     the manoeuvre it surges to the surface and thrashes, rolling, the bobber under again, a splash.
+   - *Caught:* a moment's thrash at the surface, then the fish is lifted on the line to the rod's tip, nose up,
+     swinging and flapping, the bobber riding just above its mouth (inside the second before the page takes the
+     line in, on the page's clock).
+   - *Escaped:* it darts off deep; the bobber pops back up and is reeled in. *Missed or too early:* the fish
+     turns away (darting, if struck too early).
+10. **Summer weather, from the engine's state** (`weather.js`, every frame, easing as the engine's weather
+   turns): the sun's height from the engine's hour between the day's sunrise and sunset (high and warm at noon,
+   58° at most), its light dimmed by cloud; **clouds** as pixel sprites in the sky, as many as the cloud level
+   (a few to overcast), white or grey, drifting with the wind, seen in the wider views and in the water's mirror
+   in the close-up; their **shadows** drifting over the ground, the trees, the reeds and the water; overcast greys
+   the sky. **Wind** (by its level, from the engine's bearing; the scene faces south): shorter, faster, rougher
+   ripples across the wind and gusts of rough water crossing the pond, the reeds, grass and tree crowns swaying
+   in it in gusts, the clouds' drift. **Rain** (light and up): one-pixel streaks falling past the eye, slanted by
+   the wind, and rings where the drops land. **Sun glitter:** single pixels flickering on the crests of the
+   further water toward the sun, in the sun only. **Life** on a fine, calm day: three dragonflies hawking over
+   the near water, a cloud of midges by the near reeds.
 7. **The cameras.** The close-up looks 27° down from eye height on the bank, its field of view 72° tall
    (widened on a narrow screen so the box fits across); on a phone the far reeds and the foot of the hill show
    at the top, no sky (in the 3D game the player could look up for the weather). A tall phone would need a very
@@ -104,28 +254,46 @@ scatter, `landing` for the other two), `tick`, `strikeLine`, `reelIn`, `releaseF
    camera between views (0.7 s).
 8. **The log** sits over the bottom of the scene as WoW's chat frame (R16.8), white text with a shadow, the last
    seven lines.
+11. **What a frame costs** (`shots.mjs`, phone): about 80 draw calls and 90,000 triangles for the scene, about
+   the same again for the mirror (a quarter of the pixels), at a render of 280×591. Most of the triangles are
+   the ground sheet (68,000, from before) and the trees; the fish add about 2,600 and 13 calls, the bobber 176.
+   Each floating leaf is still its own draw call (40 in summer); instancing them and halving the ground sheet
+   would be the first savings if a phone struggles.
 
 ## What it found
 
 - **The engine's scatter is a disc in the box's pixels, and the box's rows cover far more metres in depth than
   its columns do across** (the far row is 40 m out, the near one 1.6 m; across, the box is about a metre wide near
-  and 24 m far). In the close-up that disc looks round, as it does in the 2D painting; seen from the middle or
-  wide view it is a tall ellipse (the tap & release ring shows it). A 3D game would want the scatter in metres
+  and 24 m far). Drawn honestly through the mapping, **even the close-up shows it as a tall teardrop**, about
+  four times as tall as wide on the phone (`shots/phone-click-scatter-aiming.png`): the box's 57 rows fill most
+  of the screen's height while its 176 columns fill its width. So click & scatter lands anywhere over a long
+  stretch in depth, which reads as imprecise against the two new rods' round patches. The fix belongs to the
+  mapping (rows spaced so a box pixel is as tall as it is wide in the close-up) or to the plan in metres. A 3D game would want the scatter in metres
   on the water, which means the engine's water box becoming a plan's water in metres (3D.2), or the mapping
   being part of each spot's plan.
 - **The fish's approach tells what is on the line before the bite**: only a fish swims up to the bobber; junk,
   treasure or an empty hook just splash. The 2D game shows nothing of the line before the splash (D63). Either
   keep it as a tell (a skill could even reveal it), or send a fish of the pool to nose at the bobber for every
   line.
+- **A screenshot in the close-up at noon puts the sun's true glitter at the player's feet** (the sun high and
+  ahead): the real reflection made a block of sparkle over the near fish. The glitter is a painter's path on
+  the further water instead.
+- **The pool is summer's now**, so the still water's lines differ from the autumn version's for the same seed:
+  more junk and treasure on the first casts (seed 7).
 - **The close-up wants the bobber nearer the middle distance**: with the rows spaced by distance, the middle of
   the box is about 8 m out; the near quarter of the screen is the bank and the water at the player's feet.
 
 ## What I'd do next
 
 - Look up from the close-up (drag up) to the sky and the weather, and a little round, as `docs/3d/README.md`
-  plans; clouds and rain from the game's weather; seasons from the pond's other palettes.
-- Fish as small 3D models (the `aboveModel` points already give a body) instead of flat cards, so they turn
-  and roll; the bite as the fish rising and taking the bait.
+  plans: the clouds, the sun and the rain are there now, but the close-up only shows them in the water.
+- Winter from `POND_WINTER` (snow on the bank and the reeds, ice at the edge), and spring as its own.
+- Fish models drawn by hand per species (CR) where the shape-built one doesn't read: the side view stretched
+  over the body blurs a pattern that runs along the back (a pike's spots from above). A real swim cycle per
+  body kind (an eel's whole-body wave is there; a ray's flap isn't).
+- A splash sprite for the bite, as the 2D game's, over the drops; foam on the water round a thrashing fish.
+- The rest of the scenery animated by the weather: the birch and the beech spray in the wind, the floating
+  leaves drifting with it, rain darkening the bank.
 - The pool's fish as shadows only at first, coloured at the wizard's second look, as the 2D game does (D139).
 - Put the two new mechanics into the engine's `CASTS` (R2.9), with the wild cast, so the page only hands in the
   aim and the swing or pull, and none of this file's casting maths is needed.

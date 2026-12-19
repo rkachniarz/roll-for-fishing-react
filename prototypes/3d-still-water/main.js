@@ -1,11 +1,11 @@
 // The 3D still water, a prototype (docs/3d/README.md): the game's own engine at the still water,
 // shown in three.js in the pixel style, with three rods each with its own view.
 //
-//   click-scatter  the close-up (D270): click the water, the engine scatters the bobber round it (R2.1)
-//   tap-release    the middle view: press on the water and hold, release as the swing meter
-//                  crosses its middle; the nearer, the tighter the scatter
-//   drag-throw     the wide view of the whole spot: drag back from where you press, like a
-//                  slingshot, and let go; the pull sets how far, its angle where
+//   click-scatter  the close-up (D270): touch the water, let go, the engine scatters the bobber round it (R2.1)
+//   tap-release    the middle view: hold on the water, let go as the swing's needle is in the green
+//   drag-throw     the wide view of the whole spot: pull back like a slingshot and let go
+//
+// How each is played and everything drawn while aiming is in aim.js; this file is the game.
 //
 // Everything that decides anything is the engine's (src/engine/): the cast, the bite's time,
 // the hidden rolls, the strike's d20, the catch, the pool's fish and where they are. The two
@@ -30,19 +30,32 @@ import { PLAYER, bankHeight, boxOutline, buildWorld, closePose, pondDistance, RE
 import { createFish } from './fish.js';
 import { createPixels } from './pixels.js';
 import { createHud } from './hud.js';
-import { POND } from './palette.js';
+import { createAim, MODES } from './aim.js';
+import { paletteFor, BOBBER_COLOURS } from './palette.js';
+import { fishColours } from './models.js';
+import { createBobber, BOBBER_PX } from './bobber.js';
+import { createWeather } from './weather.js';
+import { moveToSeason } from './season.js';
+import { ENV } from './world.js';
 
 const params = new URLSearchParams(location.search);
 const SEED = Number(params.get('seed') ?? 7);
 
 // ---------- The game ----------
 
-/** A Rogue as test/game.test.js makes one; October, so the still water is in its autumn. */
+/**
+ * A Rogue as test/game.test.js makes one, on a summer's day at noon (season.js; `?season=autumn`
+ * for the autumn, `?weather=N` for a summer weather cell).
+ */
+const SEASON = params.get('season') === 'autumn' ? 'autumn' : 'summer';
 let state = newGame({
   seed: SEED,
-  month: 9,
+  month: SEASON === 'autumn' ? 9 : 6,
   character: { name: 'Proto', gender: 'f', classId: 'rogue', stats: { fishingSkill: 3, fishFind: 5, lootFind: 7 }, luck: 0, xp: 0 },
 });
+state = moveToSeason(state, SEASON, params.has('weather') ? Number(params.get('weather')) : null);
+/** The season's palette (palette.js): the scene's colours and the snap's. */
+const P = paletteFor(SEASON);
 const logLines = [];
 state = travel(state, 'lake', 'still-water', { force: true }).state;
 closeEvents();
@@ -71,10 +84,11 @@ let fightShown = false;
 
 // ---------- Rods and views ----------
 
+/** Each rod's view and bobber band; its words, buttons and aiming are in aim.js (MODES). */
 const RODS = {
-  'click-scatter': { view: 'close', band: 'close', label: 'Click & scatter', hint: 'Tap the water to cast. Tap the bobber when it splashes.' },
-  'tap-release': { view: 'mid', band: 'near', label: 'Tap & release', hint: 'Press on the water and hold; let go as the swing crosses the middle.' },
-  'drag-throw': { view: 'wide', band: 'far', label: 'Drag & throw', hint: 'Drag back from anywhere and let go: the pull sets how far, its angle where.' },
+  'click-scatter': { view: 'close', band: 'close' },
+  'tap-release': { view: 'mid', band: 'near' },
+  'drag-throw': { view: 'wide', band: 'far' },
 };
 let rod = RODS[params.get('rod')] ? params.get('rod') : 'click-scatter';
 
@@ -96,12 +110,16 @@ function poseOf(view) {
 
 const glCanvas = /** @type {HTMLCanvasElement} */ (document.getElementById('gl'));
 const hudCanvas = /** @type {HTMLCanvasElement} */ (document.getElementById('hud'));
-const pixels = createPixels(glCanvas, { snap: params.get('snap') !== '0', outline: params.get('outline') !== '0' });
+// The snap's colours: the season's, the bobber's, and every fish's of the spot (their icons').
+const snapPalette = [...Object.values(P), ...Object.values(BOBBER_COLOURS), ...(content.locations.lake.spots.find?.((s) => s.id === 'still-water')?.fish ?? []).flatMap((f) => fishColours(f.id))];
+const pixels = createPixels(glCanvas, { snap: params.get('snap') !== '0', outline: params.get('outline') !== '0', palette: snapPalette });
 const hud = createHud(hudCanvas);
 const scene = new THREE.Scene();
 const scenery = createRng(deriveSeed(SEED, 'scenery'));
-const world = buildWorld(scene, scenery, water);
-const fish = createFish(scene, scenery);
+const world = buildWorld(scene, scenery, water, { palette: P, summer: SEASON === 'summer' });
+const fish = createFish(scene, scenery, { waterTint: P.waterDark });
+const bobber = createBobber(scene, scenery, P.glint);
+const weather = createWeather(scene, scenery, world, P, fish);
 const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 600);
 const look = new THREE.Vector3();
 let camFrom = null;
@@ -116,7 +134,7 @@ syncFish();
 // Rings on the water: where the bobber lands, the bite, and now and then a fish rising.
 const rings = [];
 const ringGeo = new THREE.RingGeometry(0.9, 1, 28).rotateX(-Math.PI / 2);
-function addRing(at, size, ms, colour = POND.glint) {
+function addRing(at, size, ms, colour = P.glint) {
   const mesh = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: new THREE.Color(colour), transparent: true, depthWrite: false }));
   mesh.position.set(at.x, 0.02, at.z);
   mesh.renderOrder = 6;
@@ -269,12 +287,23 @@ function doCast(opts, now = performance.now()) {
 }
 
 /** Where a prototype mechanic lands: round its aim, from the state's own `scatter` stream (D4, D53). */
-function scatterAround(aim, radius) {
+function scatterAround(aim, radius, bounds = water) {
   state = tended(state);
   const { dice, commit } = diceFrom(state);
-  const landing = scatter(aim, water, radius, dice.scatter);
+  const landing = scatter(aim, bounds, radius, dice.scatter);
   state = { ...state, streams: commit() };
   return landing;
+}
+
+/**
+ * Where a prototype mechanic lands when it scatters in metres on the water (aim.js): a round patch
+ * of `radiusM` round a world point, drawn from the `scatter` stream in tenths of a metre, then
+ * the box pixel under it (the engine's whole pixels).
+ */
+function scatterOnWater(at, radiusM) {
+  const r = Math.max(0, Math.round(radiusM * 10));
+  const off = scatterAround({ x: 0, y: 0 }, r, { x0: -r, y0: -r, x1: r, y1: r });
+  return toEngine(new THREE.Vector3(at.x + off.x / 10, 0, at.z + off.y / 10));
 }
 
 const castScatter = () => valuesFor(state, extra).flat.castScatter;
@@ -306,8 +335,8 @@ function apply(out, now) {
     doneAt = now;
     const result = cast.outcome.result;
     if (result === 'missed' && !out.events.some((e) => e.type === 'missed')) log('Too late: the fish is gone.');
-    if (cast.line.kind === 'fish' && (result === 'caught' || result === 'escaped')) fish.settle(result, new THREE.Vector3(PLAYER.x, 0, PLAYER.z - 1));
-    else fish.release();
+    if (cast.line.kind === 'fish' && (result === 'caught' || result === 'escaped')) fish.settle(result, new THREE.Vector3(PLAYER.x, 0, PLAYER.z - 1), tipOf());
+    else fish.release(result === 'too-early');
     closeEvents();
   }
 }
@@ -325,21 +354,12 @@ function giveUp() {
   apply(reelIn(state, cast, now), now);
 }
 
-// ---------- Input ----------
+// ---------- Input: the rods' aiming, in aim.js ----------
 
 const ray = new THREE.Raycaster();
 const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
 
-/** A pointer event in the low-res render's pixels, and as NDC. */
-function toLow(e) {
-  const r = hudCanvas.getBoundingClientRect();
-  const { w, h } = pixels.size;
-  const x = ((e.clientX - r.left) / r.width) * w;
-  const y = ((e.clientY - r.top) / r.height) * h;
-  return { x, y, ndc: new THREE.Vector2((x / w) * 2 - 1, 1 - (y / h) * 2) };
-}
-
-/** Where on the pond's water a pointer is, or null (sky, bank). */
+/** Where on the pond's water a pointer (as NDC) is, or null (sky, bank). */
 function waterUnder(ndc) {
   ray.setFromCamera(ndc, camera);
   const hit = new THREE.Vector3();
@@ -348,108 +368,37 @@ function waterUnder(ndc) {
   return hit;
 }
 
-/** The press in progress: tap-release's swing or drag-throw's pull. */
-let hold = null;
-
-hudCanvas.addEventListener('pointerdown', (e) => {
-  e.preventDefault();
-  hudCanvas.setPointerCapture(e.pointerId);
-  const p = toLow(e);
-  if (lineOut()) {
-    // With the line out only the bobber strikes (D270); elsewhere nothing.
-    if (hud.onBobber(p.x, p.y)) strike();
-    return;
-  }
-  if (cast.phase !== 'idle' || camTween < 1) return;
-  if (rod === 'click-scatter') {
-    const at = waterUnder(p.ndc);
-    if (at) doCast({ aim: toEngine(at) });
-  } else if (rod === 'tap-release') {
-    const at = waterUnder(p.ndc);
-    if (at) hold = { kind: 'swing', at, t0: performance.now() };
-  } else if (rod === 'drag-throw') {
-    hold = { kind: 'pull', x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY };
-  }
+const aim = createAim({
+  input: hudCanvas,
+  size: () => pixels.size,
+  rod: () => rod,
+  view: () => RODS[rod].view,
+  cast: () => cast,
+  lineOut,
+  ready: () => cast.phase === 'idle' && camTween >= 1,
+  water,
+  waterUnder,
+  onScreen: (v) => onScreen(v),
+  tip: () => tipOf(),
+  castScatter,
+  castAim: (at) => doCast({ aim: at }),
+  castLanding: (landing) => doCast({ landing }),
+  scatterOnWater,
+  strike,
+  giveUp,
+  bobberBox: () => hud.bobberBox,
+  onBobber: (x, y) => hud.onBobber(x, y),
+  setRod: (id) => setRod(id),
+  log,
+  lastLog: () => logLines.at(-1) ?? '',
 });
 
-hudCanvas.addEventListener('pointermove', (e) => {
-  if (!hold) return;
-  if (hold.kind === 'swing') {
-    const at = waterUnder(toLow(e).ndc);
-    if (at) hold.at = at;
-  } else {
-    hold.x = e.clientX;
-    hold.y = e.clientY;
-  }
-});
-
-hudCanvas.addEventListener('pointerup', () => {
-  if (!hold) return;
-  const h = hold;
-  hold = null;
-  const now = performance.now();
-  if (h.kind === 'swing') {
-    const { q, phase } = swing(h, now);
-    const radius = castScatter() * (0.3 + 1.7 * q);
-    log(q < 0.16 ? 'A clean swing.' : phase < 0.5 ? 'Let go too soon.' : 'Let go too late.');
-    doCast({ landing: scatterAround(toEngine(h.at), radius) }, now);
-  } else {
-    const th = throwOf(h);
-    if (!th) return;
-    const radius = castScatter() * (th.over > 0 ? 0.3 + th.over * 3 : 0.3);
-    if (th.over > 0) log('Overthrown: it wobbles off line.');
-    doCast({ landing: scatterAround(toEngine(th.at), radius) }, now);
-  }
-});
-
-/** The swing: a needle crossing the meter and back; `q` 0 at its middle, 1 at either end. */
-const SWING_MS = 1400;
-function swing(h, now) {
-  const phase = ((now - h.t0) % SWING_MS) / SWING_MS;
-  return { phase, q: Math.abs(1 - 2 * phase) };
-}
-
-/** The throw from a pull: opposite the drag, as far as it was pulled. */
-function throwOf(h) {
-  const dx = h.x - h.x0;
-  const dy = h.y - h.y0;
-  const pull = Math.hypot(dx, dy) / (0.3 * window.innerHeight);
-  if (dy <= 4 || pull < 0.08) return null;
-  const yaw = Math.max(-0.9, Math.min(0.9, Math.atan2(-dx, dy)));
-  const dist = 3 + Math.min(1, pull) * 42;
-  const at = new THREE.Vector3(PLAYER.x + Math.sin(yaw) * dist, 0, PLAYER.z - Math.cos(yaw) * dist);
-  return { at, power: pull, over: Math.max(0, pull - 1) };
-}
-
-window.addEventListener('keydown', (e) => {
-  if (e.code === 'Space') {
-    e.preventDefault();
-    if (lineOut()) strike();
-    // The keyboard casts anywhere on the water, as the game's does (R2.1).
-    else if (cast.phase === 'idle' && camTween >= 1) doCast({ aim: null });
-  } else if (e.code === 'Escape') giveUp();
-  else if (e.key === '1') setRod('click-scatter');
-  else if (e.key === '2') setRod('tap-release');
-  else if (e.key === '3') setRod('drag-throw');
-});
-
-// ---------- Rods: buttons ----------
-
-const buttons = document.getElementById('rods');
-const hintEl = document.getElementById('hint');
-for (const [id, r] of Object.entries(RODS)) {
-  const b = document.createElement('button');
-  b.textContent = r.label;
-  b.dataset.rod = id;
-  b.addEventListener('click', () => setRod(id));
-  buttons.append(b);
-}
+// ---------- Rods ----------
 
 function setRod(id, instant = false) {
-  if (!RODS[id] || lineOut() || hold) return;
+  if (!RODS[id] || lineOut() || aim.holding) return;
   rod = id;
-  for (const b of buttons.children) b.classList.toggle('on', b.dataset.rod === id);
-  hintEl.textContent = RODS[id].hint;
+  aim.rodChanged(id);
   const to = poseOf(RODS[id].view);
   camFrom = instant ? null : { pos: camera.position.clone(), target: look.clone(), fov: camera.fov };
   camTween = instant ? 1 : 0;
@@ -485,6 +434,7 @@ function placeCamera(to, k) {
 function resize() {
   const size = pixels.resize();
   hud.resize(size);
+  aim.resize(size);
   camera.aspect = size.w / size.h;
   placeCamera(camTo, 1);
 }
@@ -546,7 +496,7 @@ function frame() {
     nextRise = now + 900 + scenery.next() * 2600;
     const a = scenery.next() * Math.PI * 2;
     const r = Math.sqrt(scenery.next()) * 0.85;
-    addRing(new THREE.Vector3(Math.cos(a) * 30 * r, 0, -24 + Math.sin(a) * 25 * r), 0.8 + scenery.next(), 1800, POND.waterSheen);
+    addRing(new THREE.Vector3(Math.cos(a) * 30 * r, 0, -24 + Math.sin(a) * 25 * r), 0.8 + scenery.next(), 1800, P.waterSheen);
   }
   for (let i = rings.length - 1; i >= 0; i--) {
     const r = rings[i];
@@ -570,12 +520,29 @@ function frame() {
   world.spray.visible = RODS[rod].view === 'close' || camTween < 0.4;
 
   const biting = cast.phase === 'bite' || (cast.phase === 'fight' && now >= cast.fightAt);
-  fish.update(dt, secs, biting, camera.position);
+  fish.update(dt, secs, biting, camera.position, { phase: cast.phase, now, fightAt: cast.fightAt });
+  weather.update(dt, secs, state, camera);
+  // The bobber as a model (bobber.js): its pose, the line, its strike area.
+  const bobbed = bobber.update(now, dt, bob, {
+    phase: cast.phase,
+    fightAt: cast.fightAt,
+    pausing: pausing(),
+    band: RODS[rod].band,
+    camera,
+    renderH: pixels.size.h,
+    wind: ENV.wind.value,
+    windDir: ENV.windDir.value,
+    lastPoke: fish.lastPoke,
+    secs,
+    fishPos: fish.actorPos,
+    lifted: fish.liftedAt,
+    tip: tipOf(),
+  });
 
-  pixels.render(scene, camera, look, { waterMat: world.waterMat, hideInMirror: [world.water, fish.group, world.spray] });
+  pixels.render(scene, camera, look, { waterMat: world.waterMat, hideInMirror: [world.water, fish.group, world.spray, ...weather.hideInMirror, ...bobber.hideInMirror] });
 
   // The overlay: the bobber, the line, the aids.
-  const f = { bobber: null, tip: null, hand: null, ring: null, meter: null, arc: null, box: null };
+  const f = { bobber: null, tip: null, hand: null, box: null };
   if (RODS[rod].view !== 'close') {
     f.tip = onScreen(tipOf());
     f.hand = onScreen(hand());
@@ -583,65 +550,28 @@ function frame() {
     f.tip = onScreen(tipOf()) ?? { x: pixels.size.w + 20, y: -40 };
   }
   if (bob.shown) {
-    const { p, landed } = bobberWorld(now);
-    const s = onScreen(p);
+    const { landed } = bobberWorld(now);
+    // The line, and the strike area: a box round where the bobber floats, its height on the screen.
+    if (bobbed.line) f.line = bobbed.line.map(onScreen).filter(Boolean);
+    const s = bobbed.anchor && onScreen(landed ? bobbed.anchor : bobberWorld(now).p);
     if (s) {
-      const splashing = bob.splashAt >= 0 && now - bob.splashAt < 450;
-      const dipped = landed && (cast.phase === 'bite' || (cast.phase === 'fight' && now >= cast.fightAt));
-      f.bobber = {
-        x: s.x,
-        y: s.y,
-        band: RODS[rod].band,
-        dipped,
-        bob: landed && !dipped ? (Math.floor(secs * 1.6) % 2) : 0,
-        splash: splashing ? Math.floor((now - bob.splashAt) / 150) : null,
-      };
-      if (!landed) f.bobber.bob = 0;
+      const bh = BOBBER_PX[RODS[rod].band];
+      const bw = Math.round(bh * 0.66);
+      f.hit = { x: s.x - Math.floor(bw / 2), y: s.y - Math.round(bh * 0.87), w: bw, h: bh };
     }
     if (landed && bob.splashAt === -1 && !bob.ringed) {
       addRing(bob.to, 1.2, 800);
     }
     bob.ringed = landed;
   } else bob.ringed = false;
-  if (hold?.kind === 'swing') {
-    const { phase, q } = swing(hold, now);
-    const r = castScatter() * (0.3 + 1.7 * q);
-    const aim = toEngine(hold.at);
-    // The engine's scatter is a disc in its own pixels: drawn through the mapping, it shows
-    // where the bobber may land, foreshortened as the water is.
-    const pts = [];
-    for (let i = 0; i < 48; i++) {
-      const a = (i / 48) * Math.PI * 2;
-      const s = onScreen(toWorld({ x: Math.min(water.x1, Math.max(water.x0, aim.x + Math.cos(a) * r)), y: Math.min(water.y1, Math.max(water.y0, aim.y + Math.sin(a) * r)) }));
-      if (s) pts.push(s);
-    }
-    f.ring = { points: pts, good: q < 0.16 };
-    f.meter = { phase };
-  }
-  if (hold?.kind === 'pull') {
-    const th = throwOf(hold);
-    if (th) {
-      const from = tipOf();
-      const pts = [];
-      const land = toWorld(toEngine(th.at));
-      for (let i = 0; i <= 40; i++) {
-        const k = i / 40;
-        const p = from.clone().lerp(land, k);
-        p.y = from.y * (1 - k) + Math.sin(Math.PI * k) * (2 + from.distanceTo(land) * 0.12);
-        const s = onScreen(p);
-        if (s) pts.push(s);
-      }
-      f.arc = { points: pts, over: th.over > 0 };
-      const c = onScreen(land);
-      if (c) f.ring = { x: c.x, y: c.y, rx: 4, ry: 2, good: th.over === 0 };
-    }
-  }
   if (showBox) f.box = boxPts.map(onScreen).filter(Boolean);
   hud.draw(f);
+  // The aiming aids, the bobber's brackets, the status line: over the bobber (aim.js).
+  aim.draw(now);
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-log('At the still water. ' + RODS[rod].hint);
+log('At the still water. ' + MODES[rod].idle);
 
 // ---------- For the checks (tools in this folder) ----------
 
@@ -660,6 +590,10 @@ window.proto = {
   },
   get settled() {
     return camTween >= 1;
+  },
+  /** The aiming's state (aim.js): the press in progress, the status line, the first-time card. */
+  get aim() {
+    return aim.debug;
   },
   setRod,
   /** The bobber's middle in CSS pixels, or null. */

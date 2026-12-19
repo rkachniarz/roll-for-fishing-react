@@ -1,6 +1,6 @@
 // What is drawn over the 3D render, at the same low resolution and scale: the bobber (the 2D
-// game's own sprites, src/scene/sprites.js, never scaled: R7.3), the line, the splash, and the
-// casting aids of each rod (the tap-and-release ring and meter, the drag-and-throw arc). A
+// game's own sprites, src/scene/sprites.js, never scaled: R7.3), the line and the splash. The
+// casting aids of each rod are aim.js's, on a canvas of their own over this one. A
 // sprite drawn flat over the scene keeps WoW's rule from D270: the bobber barely shrinks
 // however far out it lands.
 
@@ -81,23 +81,10 @@ export function createHud(canvas) {
     }
   }
 
-  /** An ellipse one pixel thick, as the 2D game's rings. */
-  function ellipse(cx, cy, rx, ry, col, dash = 0) {
-    const n = Math.max(12, Math.ceil((rx + ry) * 3));
-    for (let i = 0; i < n; i++) {
-      if (dash && Math.floor(i / dash) % 2) continue;
-      const a = (i / n) * Math.PI * 2;
-      px(Math.round(cx + Math.cos(a) * rx), Math.round(cy + Math.sin(a) * ry), col);
-    }
-  }
-
   /**
    * @param {{
    *   bobber: null | { x: number, y: number, band: 'close'|'near'|'far', dipped: boolean, bob: number, splash: number | null },
    *   tip: null | { x: number, y: number }, hand: null | { x: number, y: number },
-   *   ring: null | { x: number, y: number, rx: number, ry: number, good: boolean } | { points: { x: number, y: number }[], good: boolean },
-   *   meter: null | { phase: number },
-   *   arc: null | { points: { x: number, y: number }[], over: boolean },
    *   box: null | { x: number, y: number }[],
    * }} f
    */
@@ -110,18 +97,9 @@ export function createHud(canvas) {
       line(f.hand.x, f.hand.y, f.tip.x, f.tip.y, '#3d2b1c');
       line(f.hand.x + 1, f.hand.y, f.tip.x + 1, f.tip.y, '#6b4a2c');
     }
-    if (f.arc) {
-      f.arc.points.forEach((p, i) => {
-        if (i % 3 === 0) px(Math.round(p.x), Math.round(p.y), f.arc.over ? '#c8502e' : '#d0cfd4');
-      });
-    }
-    if (f.ring?.points) {
-      const col = f.ring.good ? '#c4d68a' : '#d0cfd4';
-      f.ring.points.forEach((p, i) => {
-        const q = f.ring.points[(i + 1) % f.ring.points.length];
-        if (f.ring.good || i % 2 === 0) line(p.x, p.y, q.x, q.y, col);
-      });
-    } else if (f.ring) ellipse(f.ring.x, f.ring.y, Math.max(2, f.ring.rx), Math.max(1, f.ring.ry), f.ring.good ? '#c4d68a' : '#d0cfd4', f.ring.good ? 0 : 2);
+    // The 3D bobber's line and strike area (bobber.js), when the page draws the bobber as a model.
+    if (f.line) for (let i = 1; i < f.line.length; i++) line(f.line[i - 1].x, f.line[i - 1].y, f.line[i].x, f.line[i].y, '#e8e6e0');
+    if (f.hit) bobberBox = f.hit;
     if (f.bobber) {
       const s = SPRITES[f.bobber.band];
       const img = f.bobber.dipped ? s.dipped : s.up;
@@ -137,21 +115,6 @@ export function createHud(canvas) {
         g.drawImage(frame, sx, Math.round(f.bobber.y - frame.height - 1));
         if (f.bobber.band === 'close') g.drawImage(frame, sx - 6, Math.round(f.bobber.y - frame.height + 2));
       }
-    }
-    if (f.meter) {
-      // The swing: a bar along the bottom, the sweet spot in its middle.
-      const bw = Math.min(120, w - 20);
-      const bx = Math.round((w - bw) / 2);
-      const by = h - 26;
-      g.fillStyle = '#2b2a27';
-      g.fillRect(bx - 1, by - 1, bw + 2, 7);
-      g.fillStyle = '#4d4c51';
-      g.fillRect(bx, by, bw, 5);
-      g.fillStyle = '#7d8c42';
-      g.fillRect(bx + Math.round(bw * 0.42), by, Math.round(bw * 0.16), 5);
-      const mx = bx + Math.round(f.meter.phase * bw);
-      g.fillStyle = '#ecd9a0';
-      g.fillRect(Math.max(bx, Math.min(bx + bw - 2, mx - 1)), by - 2, 2, 9);
     }
   }
 

@@ -7,8 +7,10 @@
 import * as THREE from 'three';
 import { POND } from './palette.js';
 
-/** Colours the post pass snaps to: the pond's, and a few darks for outlines and the deep. */
-const SNAP = [...new Set([...Object.values(POND), '#1e211d', '#2a2c28', '#383a33', '#24282a', '#5a4a3a'])];
+/** A few darks every palette gets, for outlines and the deep. */
+const DARKS = ['#1e211d', '#2a2c28', '#383a33', '#24282a', '#5a4a3a'];
+/** The most colours the snap may hold (a uniform array: phones allow 224 vectors at least). */
+const MAX_SNAP = 200;
 
 /** About how many CSS pixels an art pixel is: the 2D game's 256 across the owner's 427-px phone. */
 const CSS_PER_PIXEL = 1.6;
@@ -17,9 +19,11 @@ const MAX_WIDTH = 640;
 
 /**
  * @param {HTMLCanvasElement} canvas  The WebGL canvas.
- * @param {{ snap: boolean, outline: boolean }} opts
+ * @param {{ snap: boolean, outline: boolean, palette?: string[] }} opts  `palette`: the colours to
+ *   snap to (the season's, the bobber's, the fish's); the autumn pond's if not given.
  */
 export function createPixels(canvas, opts) {
+  const SNAP = [...new Set([...(opts.palette ?? Object.values(POND)), ...DARKS].map((h) => h.toLowerCase()))].slice(0, MAX_SNAP);
   THREE.ColorManagement.enabled = false;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, preserveDrawingBuffer: true });
   renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
@@ -27,6 +31,9 @@ export function createPixels(canvas, opts) {
   renderer.autoClear = true;
 
   let size = { w: 1, h: 1, scale: 1, cssW: 1, cssH: 1, left: 0, top: 0 };
+  /** The last frame's draw calls and triangles, per pass (read by the tools as window.protoStats). */
+  const stats = { mirror: null, scene: null, size: '' };
+  window.protoStats = stats;
   let target = null;
   let mirrorTarget = null;
   const mirrorCam = new THREE.PerspectiveCamera();
@@ -122,6 +129,7 @@ export function createPixels(canvas, opts) {
     renderer.clippingPlanes = clipAbove;
     renderer.setRenderTarget(mirrorTarget);
     renderer.render(scene, mirrorCam);
+    const mirrorInfo = { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles };
     renderer.clippingPlanes = [];
     for (const [o, v] of hidden) o.visible = v;
     water.waterMat.uniforms.reflection.value = mirrorTarget.texture;
@@ -129,6 +137,10 @@ export function createPixels(canvas, opts) {
 
     renderer.setRenderTarget(target);
     renderer.render(scene, camera);
+    // What a frame costs, for the tools (shots.mjs): the mirror's pass and the scene's.
+    stats.mirror = mirrorInfo;
+    stats.scene = { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles };
+    stats.size = `${size.w}x${size.h}`;
 
     post.uniforms.tColor.value = target.texture;
     post.uniforms.tDepth.value = target.depthTexture;
