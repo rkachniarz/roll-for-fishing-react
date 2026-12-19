@@ -112,7 +112,7 @@ for (const [device, opts] of Object.entries(DEVICES)) {
         await page.waitForTimeout(120);
         if (i === 0) await shot('bite');
         const b = await page.evaluate(() => window.proto.bobberClient());
-        outcome.bobber = b && { w: Math.round(b.w), h: Math.round(b.h) };
+        outcome.bobber = b && { w: Math.round(b.w), h: Math.round(b.h), hit: Math.round(b.hit), row: await page.evaluate(() => window.proto.cast.landing?.y) };
         await page.mouse.click(b.x, b.y);
         // A fish's manoeuvre: strike again when it comes.
         for (let k = 0; k < 40 && (await phase()) === 'fight'; k++) {
@@ -145,7 +145,7 @@ for (const [device, opts] of Object.entries(DEVICES)) {
 await browser.close();
 server.close();
 for (const r of results) {
-  console.log(`${r.device} ${r.rod}: ${r.result ? 'OK' : 'NO FISH OUTCOME'} after ${r.casts} cast(s); bobber ${r.bobber ? `${r.bobber.w}x${r.bobber.h} CSS px` : '-'}; stray tap ignored: ${r.strayTapIgnored}; fish shown ${r.fish}; scale ${r.scale}${r.note ? '; ' + r.note : ''}`);
+  console.log(`${r.device} ${r.rod}: ${r.result ? 'OK' : 'NO FISH OUTCOME'} after ${r.casts} cast(s); bobber ${r.bobber ? `${r.bobber.w}x${r.bobber.h} CSS px at row ${r.bobber.row}, hit square ${r.bobber.hit}` : '-'}; stray tap ignored: ${r.strayTapIgnored}; fish shown ${r.fish}; scale ${r.scale}${r.note ? '; ' + r.note : ''}`);
   if (r.result) console.log('   ' + r.result);
   else console.log('   ' + r.lastLog.join(' | '));
   for (const e of r.errors) console.log('   ERROR ' + e);

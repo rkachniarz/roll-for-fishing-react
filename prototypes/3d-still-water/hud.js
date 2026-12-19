@@ -36,6 +36,8 @@ export function createHud(canvas) {
   let h = 1;
   /** Where the bobber was last drawn, for the strike's hit test. */
   let bobberBox = null;
+  /** The margin round bobberBox that still strikes: the sprite's; none round the 3D bobber's square. */
+  let margin = BOBBER_MARGIN;
 
   function resize(size) {
     w = size.w;
@@ -99,7 +101,10 @@ export function createHud(canvas) {
     }
     // The 3D bobber's line and strike area (bobber.js), when the page draws the bobber as a model.
     if (f.line) for (let i = 1; i < f.line.length; i++) line(f.line[i - 1].x, f.line[i - 1].y, f.line[i].x, f.line[i].y, '#e8e6e0');
-    if (f.hit) bobberBox = f.hit;
+    if (f.hit) {
+      bobberBox = f.hit;
+      margin = 0;
+    }
     if (f.bobber) {
       const s = SPRITES[f.bobber.band];
       const img = f.bobber.dipped ? s.dipped : s.up;
@@ -109,6 +114,7 @@ export function createHud(canvas) {
       if (f.tip) line(f.tip.x, f.tip.y, x + Math.floor(s.up.width / 2), y, '#e8e6e0');
       g.drawImage(img, x, y);
       bobberBox = { x, y: Math.round(f.bobber.y - s.waterline), w: s.up.width, h: s.up.height };
+      margin = BOBBER_MARGIN;
       if (f.bobber.splash !== null) {
         const frame = SPLASHES[Math.min(SPLASHES.length - 1, f.bobber.splash)];
         const sx = Math.round(f.bobber.x - Math.floor(frame.width / 2));
@@ -121,8 +127,8 @@ export function createHud(canvas) {
   /** Is a low-res point on (or near) the bobber as last drawn? */
   function onBobber(x, y) {
     if (!bobberBox) return false;
-    const m = BOBBER_MARGIN;
-    return x >= bobberBox.x - m && x <= bobberBox.x + bobberBox.w + m && y >= bobberBox.y - m && y <= bobberBox.y + bobberBox.h + m;
+    const m = margin;
+    return x >= bobberBox.x - m && x < bobberBox.x + bobberBox.w + m && y >= bobberBox.y - m && y < bobberBox.y + bobberBox.h + m;
   }
 
   return {

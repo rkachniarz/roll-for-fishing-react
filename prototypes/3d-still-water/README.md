@@ -125,8 +125,12 @@ All the aiming is in `aim.js` (main.js only wires it to the game). The calls, an
   tightest ring); the cursor is a crosshair, a grab hand for the slingshot, a pointer over the bobber.
 
 In every view, with the line out **only a tap on the bobber strikes** (D270); a tap anywhere else does nothing.
-The bobber's hit area is the box it stands in where it floats (32×49 CSS px on the phone in the close-up)
-plus 8 art pixels round it (about 13 CSS px), wherever the bite's animation has dragged it. A fish's
+The bobber's hit area is a square centred on its float, wherever the bite's animation has dragged it:
+1.8 times the bobber's height on the screen across, never less than 56 CSS px on a touch screen (36 with a
+mouse) so a small far bobber is still easy to tap (`main.js` `bobberHit`; the owner, 2026-12-19: a more
+generous, square hit area). On the phone that is about 88 CSS px in the close-up at the middle row (104 near
+the bank, 66 at the far row), 56 to 72 in the middle view, 56 in the wide one. The gold brackets on the splash
+sit on its corners. A fish's
 manoeuvre (D141) shows as a second splash: tap the bobber again.
 
 ### Questions for the owner (aiming)
@@ -211,11 +215,18 @@ scatter, `landing` for the other two), `tick`, `strikeLine`, `reelIn`, `releaseF
    (0.4 to 1.4 m; the cards were three times): a body with depth and a lit back reads larger than a flat
    silhouette, and at three times a big fish near the bank filled a third of the phone.
 6. **The bobber is a 3D model** (`models.js` `bobberModel`, `bobber.js`): one low lathe, a round cream float
-   with a brown rim and a red quill with its lit stripe, the 2D sprite's colours and proportions
+   with a brown rim and a red quill with its lit stripe, the 2D sprite's colours
    (`BOBBER_CLOSE`), coloured from a pixel texture a row per segment, lit but glowing through so it never goes
-   dark against the sun. **WoW's size, whatever the distance** (D270): it is scaled every frame to stand 32 of
-   the render's pixels tall in the close-up, which the check measures at **32×49 CSS px on the phone** (D270
-   asks about 32×48), 22 in the middle view (23×34), 15 in the wide view (15×23). It shows in the water's
+   dark against the sun. Taller and leaner than the sprite (the owner, 2026-12-19): the float 0.9 across
+   and the quill a seventh longer, about 22% taller for its width. **Its size** is set per view in the
+   render's pixels at the water box's middle row, as before (D270's WoW size: 32 in the close-up, 22 in the
+   middle view, 15 in the wide one), but now **larger near the bank and smaller far out** (the owner,
+   2026-12-19: the far bobber should look smaller): 1.2 times that at the near row, 0.75 at the far one,
+   linear by rows between (`bobber.js` `BOBBER_NEAR_FACTOR`, `BOBBER_FAR_FACTOR`), so the far bobber is about
+   60% of the near one, as the 2D game's far band is to its near one; whole pixels. On the phone
+   (CSS px, width × height; measured, but the middle rows and the wide view's near row worked out):
+   close-up 30×56 near, 26×49 middle, 20×37 far; middle view 21×40 near, 18×34 middle, 14×26 far; wide
+   view 15×27 near, 12×23 middle, 9×17 far. It shows in the water's
    mirror. The line runs from the rod's tip (off the top right in the close-up) to the quill's tip, sagging
    while it waits (and bowed by the wind), straight on the bite and in the fight, lying on the water rather
    than under it.

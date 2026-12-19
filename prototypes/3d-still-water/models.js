@@ -290,30 +290,33 @@ export function fishMaterial(model, shared) {
 // ---------- The bobber ----------
 
 /**
- * The float's profile, bottom to top, in widths of the float (1 across): the 2D bobber's
- * proportions (BOBBER_CLOSE: 19 wide, 29 tall; the float 8 rows, the bare stem 7, the feather
- * 14), each segment's colour beside it. The float sits on the water a little under its middle
- * (WATERLINE.close: 25 rows down of 29).
+ * The float's profile, bottom to top, in the model's units (the old float was 1 across): the 2D
+ * bobber's colours (BOBBER_CLOSE), each segment's colour beside it, but taller and leaner than its
+ * proportions (the owner, 2026-12-19): the float a tenth narrower (0.9 across) and the quill above
+ * it about a seventh longer, so it stands about 22% taller for its width. The float sits on the
+ * water a little under its middle.
  */
 const PROFILE = [
   [0.0, -0.26, 'rimDark'],
-  [0.2, -0.25, 'rim'],
-  [0.42, -0.17, 'floatShade'],
-  [0.5, -0.04, 'float'],
-  [0.47, 0.08, 'float'],
-  [0.34, 0.15, 'rim'],
+  [0.18, -0.25, 'rim'],
+  [0.38, -0.17, 'floatShade'],
+  [0.45, -0.04, 'float'],
+  [0.42, 0.08, 'float'],
+  [0.31, 0.15, 'rim'],
   [0.05, 0.18, 'quill'],
-  [0.04, 0.5, 'feather'],
-  [0.13, 0.64, 'feather'],
-  [0.17, 0.86, 'feather'],
-  [0.14, 1.06, 'feather'],
-  [0.06, 1.22, 'featherDark'],
-  [0.0, 1.27, null],
+  [0.04, 0.54, 'feather'],
+  [0.13, 0.7, 'feather'],
+  [0.17, 0.95, 'feather'],
+  [0.14, 1.18, 'feather'],
+  [0.06, 1.36, 'featherDark'],
+  [0.0, 1.42, null],
 ];
 /** Where the water meets the float, in the model's units (its bottom at PROFILE[0]). */
 export const BOBBER_WATERLINE = -0.06;
 /** The model's height and width, in its units. */
-export const BOBBER_SIZE = { h: 1.53, w: 1, bottom: -0.26 };
+export const BOBBER_SIZE = { h: 1.68, w: 0.9, bottom: -0.26 };
+/** The quill's tip, in the model's units, where the line is tied. */
+export const BOBBER_TOP = 1.42;
 
 /** The bobber's model: one lathe, its colours from a pixel texture (8 round, a row a segment). */
 export function bobberModel() {

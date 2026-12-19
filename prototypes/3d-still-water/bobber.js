@@ -1,11 +1,12 @@
 // The bobber as a 3D model (models.js bobberModel: a float with a quill, the 2D game's red and
 // yellow) on the water, with the line from the rod's tip and the splash's drops.
 //
-// Its size: WoW's rule from D270, the bobber barely shrinks however far out it lands. The model is
-// scaled every frame so it stands a set number of the render's pixels tall in each view: 32 in
-// the close-up (about 32×49 CSS px on the owner's 427-px phone, D270's 32×48), 22 in the middle
-// view, 15 in the wide one. Its strike area is that box round where it floats (as the 2D
-// sprite's was), plus hud.js's margin, wherever the animation has pulled it to.
+// Its size: a set number of the render's pixels tall per view at the water's middle row (32 in the
+// close-up, about D270's 32×48 CSS px on the owner's 427-px phone; 22 in the middle view, 15 in
+// the wide one), larger near the bank and smaller far out, as the 2D game's BOBBER and BOBBER_FAR
+// bands (the owner, 2026-12-19: the far bobber should look smaller). The model is scaled every
+// frame to that height, in whole pixels. Its strike area is a square round where it floats
+// (main.js), wherever the animation has pulled it to.
 //
 // How it moves, by the cast's phase (src/engine/cast.js; only shown, never decided here):
 //   flying   an arc from the rod's tip, tumbling
@@ -19,12 +20,25 @@
 // The line sags while it waits and pulls straight on the bite and in the fight.
 
 import * as THREE from 'three';
-import { BOBBER_SIZE, BOBBER_WATERLINE, bobberModel } from './models.js';
+import { BOBBER_SIZE, BOBBER_TOP, BOBBER_WATERLINE, bobberModel } from './models.js';
+import { nearShare } from './world.js';
 
-/** How tall the bobber stands in each view, in the render's pixels. */
+/** How tall the bobber stands in each view at the water box's middle row, in the render's pixels. */
 export const BOBBER_PX = { close: 32, near: 22, far: 15 };
-/** The float's top, in the model's units, where the line is tied (the quill's tip). */
-const TOP = 1.27;
+/**
+ * Its height at the box's near row and its far row, as shares of BOBBER_PX, in every view; in
+ * between it goes linearly by the rows (nearShare), 1 at the middle. 0.75 / 1.2 makes the far
+ * bobber about 60% of the near one, as the 2D game's far band is to its near one.
+ */
+export const BOBBER_NEAR_FACTOR = 1.2;
+export const BOBBER_FAR_FACTOR = 0.75;
+
+/** The bobber's height in the render's pixels, whole, for a view's band and a point on the water. */
+export function bobberPx(band, at) {
+  const v = nearShare(at);
+  const k = v < 0.5 ? BOBBER_FAR_FACTOR + (1 - BOBBER_FAR_FACTOR) * (v / 0.5) : 1 + (BOBBER_NEAR_FACTOR - 1) * ((v - 0.5) / 0.5);
+  return Math.max(1, Math.round(BOBBER_PX[band] * k));
+}
 
 /**
  * @param {THREE.Scene} scene
@@ -79,7 +93,7 @@ export function createBobber(scene, rng, dropColour) {
    * @param {{ phase: string, fightAt?: number, outcome?: any, pausing: boolean, band: 'close'|'near'|'far',
    *   camera: THREE.PerspectiveCamera, renderH: number, wind: number, windDir: THREE.Vector2,
    *   lastPoke: number, secs: number, fishPos: THREE.Vector3 | null, lifted?: THREE.Vector3 | null, tip: THREE.Vector3 }} ctx
-   * @returns {{ line: THREE.Vector3[] | null, anchor: THREE.Vector3 | null, scale: number }}
+   * @returns {{ line: THREE.Vector3[] | null, anchor: THREE.Vector3 | null, scale: number, px: number }}
    */
   function update(now, dt, bob, ctx) {
     // The drops, whatever else.
@@ -104,7 +118,7 @@ export function createBobber(scene, rng, dropColour) {
       landedAt = -1;
       doneFrom = null;
       drag.set(0, 0, 0);
-      return { line: null, anchor: null, scale: 0 };
+      return { line: null, anchor: null, scale: 0, px: 0 };
     }
     pivot.visible = true;
     const { camera, secs } = ctx;
@@ -191,18 +205,19 @@ export function createBobber(scene, rng, dropColour) {
       } else doneFrom = null;
     }
 
-    // Its size: a set height on the screen (WoW's, D270), from its distance along the view.
+    // Its size: a set height on the screen for the view and how far out it floats, whole pixels.
+    const px = bobberPx(ctx.band, anchor);
     const view = v.copy(anchor).applyMatrix4(camera.matrixWorldInverse);
     const depth = Math.max(0.5, -view.z);
     const perPx = (2 * depth * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) / ctx.renderH;
-    const scale = (BOBBER_PX[ctx.band] * perPx) / BOBBER_SIZE.h;
+    const scale = (px * perPx) / BOBBER_SIZE.h;
     pivot.scale.setScalar(scale);
     pivot.position.set(anchor.x, yWorld ?? y * scale, anchor.z);
     pivot.rotation.set(tiltX, spin, tiltZ);
     pivot.updateMatrixWorld();
 
     // The line: from the tip to the quill's top, sagging as slack as it is.
-    const end = mesh.localToWorld(new THREE.Vector3(0, TOP, 0));
+    const end = mesh.localToWorld(new THREE.Vector3(0, BOBBER_TOP, 0));
     const line = [];
     const span = ctx.tip.distanceTo(end);
     for (let i = 0; i <= 18; i++) {
@@ -216,7 +231,7 @@ export function createBobber(scene, rng, dropColour) {
       if (t > 0.05) p.y = Math.max(p.y, 0.02);
       line.push(p);
     }
-    return { line, anchor: anchor.clone(), scale };
+    return { line, anchor: anchor.clone(), scale, px };
   }
 
   return {

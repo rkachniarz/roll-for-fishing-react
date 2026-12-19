@@ -204,6 +204,17 @@ export function toEngine(w, clamp = true) {
   return { x, y };
 }
 
+/**
+ * How far out on the water a world point is, as a share of the box's rows: 0 at the far row, 1 at
+ * the near row, clamped (the rows' own spacing, so 0.5 is the box's middle row).
+ * @param {THREE.Vector3} w
+ */
+export function nearShare(w) {
+  const d = Math.max(0.01, PLAYER.z - w.z);
+  const v = 1 - Math.log(d / D_NEAR) / Math.log(D_FAR / D_NEAR);
+  return Math.min(1, Math.max(0, v));
+}
+
 /** The engine box's outline on the water, for a debug overlay. */
 export function boxOutline() {
   const pts = [];

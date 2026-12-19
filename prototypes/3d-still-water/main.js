@@ -33,7 +33,8 @@ import { createHud } from './hud.js';
 import { createAim, MODES } from './aim.js';
 import { paletteFor, BOBBER_COLOURS } from './palette.js';
 import { fishColours } from './models.js';
-import { createBobber, BOBBER_PX } from './bobber.js';
+import { createBobber } from './bobber.js';
+import { BOBBER_SIZE, BOBBER_WATERLINE } from './models.js';
 import { createWeather } from './weather.js';
 import { moveToSeason } from './season.js';
 import { ENV } from './world.js';
@@ -452,6 +453,34 @@ function onScreen(v) {
   return { x: Math.round(((p.x + 1) / 2) * w), y: Math.round(((1 - p.y) / 2) * h) };
 }
 
+/**
+ * The bobber's strike area: a square centred on its float, BOBBER_HIT_SCALE times its height on
+ * the screen across, never less than BOBBER_HIT_MIN_CSS CSS px (touch) or BOBBER_HIT_MIN_CSS_MOUSE
+ * (a mouse), so a small far bobber is still easy to tap (the owner, 2026-12-19: a more generous,
+ * square hit area). 1.8 reaches past the quill's tip above the float.
+ */
+const BOBBER_HIT_SCALE = 1.8;
+/** The strike square's least side on a touch screen, in CSS px (a fingertip and some). */
+const BOBBER_HIT_MIN_CSS = 56;
+/** The strike square's least side with a mouse, in CSS px. */
+const BOBBER_HIT_MIN_CSS_MOUSE = 36;
+const MOUSE_ONLY = typeof matchMedia === 'function' && matchMedia('(pointer: fine)').matches && !matchMedia('(any-pointer: coarse)').matches;
+/** The share of the bobber's height above the waterline (models.js PROFILE). */
+const ABOVE_WATER = (BOBBER_SIZE.h + BOBBER_SIZE.bottom - BOBBER_WATERLINE) / BOBBER_SIZE.h;
+/** Where the bobber was last drawn (its own box, render pixels), for the checks. */
+let shownBobber = null;
+
+/** The strike square round the float at screen point s, for a bobber bh render pixels tall. */
+function bobberHit(s, bh) {
+  const { w, cssW } = pixels.size;
+  const cssPerPx = cssW / w;
+  const min = Math.ceil((MOUSE_ONLY ? BOBBER_HIT_MIN_CSS_MOUSE : BOBBER_HIT_MIN_CSS) / cssPerPx);
+  const side = Math.max(min, Math.round(bh * BOBBER_HIT_SCALE));
+  // The float's middle: a little under the waterline point.
+  const cy = s.y + Math.round(bh * 0.04);
+  return { x: s.x - Math.floor(side / 2), y: cy - Math.floor(side / 2), w: side, h: side };
+}
+
 let last = performance.now();
 let nextRise = 0;
 const showBox = params.has('box');
@@ -551,14 +580,15 @@ function frame() {
   }
   if (bob.shown) {
     const { landed } = bobberWorld(now);
-    // The line, and the strike area: a box round where the bobber floats, its height on the screen.
+    // The line, and the strike area: a square round where the bobber floats (bobberHit).
     if (bobbed.line) f.line = bobbed.line.map(onScreen).filter(Boolean);
     const s = bobbed.anchor && onScreen(landed ? bobbed.anchor : bobberWorld(now).p);
     if (s) {
-      const bh = BOBBER_PX[RODS[rod].band];
-      const bw = Math.round(bh * 0.66);
-      f.hit = { x: s.x - Math.floor(bw / 2), y: s.y - Math.round(bh * 0.87), w: bw, h: bh };
-    }
+      const bh = bobbed.px;
+      const bw = Math.max(1, Math.round((bh * BOBBER_SIZE.w) / BOBBER_SIZE.h));
+      shownBobber = { x: s.x - Math.floor(bw / 2), y: s.y - Math.round(bh * ABOVE_WATER), w: bw, h: bh };
+      f.hit = bobberHit(s, bh);
+    } else shownBobber = null;
     if (landed && bob.splashAt === -1 && !bob.ringed) {
       addRing(bob.to, 1.2, 800);
     }
@@ -596,13 +626,19 @@ window.proto = {
     return aim.debug;
   },
   setRod,
-  /** The bobber's middle in CSS pixels, or null. */
+  /** The strike square's middle in CSS pixels, the bobber's own size (w, h) and the square's side, or null. */
   bobberClient() {
     const b = hud.bobberBox;
-    if (!b) return null;
+    if (!b || !shownBobber) return null;
     const r = hudCanvas.getBoundingClientRect();
     const { w, h } = pixels.size;
-    return { x: r.left + ((b.x + b.w / 2) / w) * r.width, y: r.top + ((b.y + b.h / 2) / h) * r.height, w: (b.w / w) * r.width, h: (b.h / h) * r.height };
+    return {
+      x: r.left + ((b.x + b.w / 2) / w) * r.width,
+      y: r.top + ((b.y + b.h / 2) / h) * r.height,
+      w: (shownBobber.w / w) * r.width,
+      h: (shownBobber.h / h) * r.height,
+      hit: (b.w / w) * r.width,
+    };
   },
   /** An engine water point in CSS pixels. */
   engineClient(x, y) {

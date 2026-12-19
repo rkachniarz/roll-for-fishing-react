@@ -740,9 +740,9 @@ export function createAim(ctx) {
     rect(x - 2, y + bh - full - 1, bw + 4, 1, C.cream);
   }
 
-  /** The brackets round the bobber: where to tap. */
+  /** The brackets on the corners of the bobber's strike square (main.js bobberHit): where to tap. */
   function brackets(b, col) {
-    const m = 3;
+    const m = 0;
     const x0 = b.x - m;
     const y0 = b.y - m;
     const x1 = b.x + b.w + m - 1;
