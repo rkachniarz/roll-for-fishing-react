@@ -5,12 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Roll for Fishing: the still water in 3D (prototype)</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&display=swap">
-  <!-- Pinned, as index.html pins pixi (D2). -->
+  <!-- Pinned, as index.html pins pixi (D2). The 2D game's dice, log lines and catch's flight run
+       here unchanged: pixi.js and the 2D page (src/ui/page.js, render.js) are stood in for by
+       pixi-shim.js and game-page.js, which give them only what they read. -->
   <script type="importmap">
   {
     "imports": {
       "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+      "pixi.js": "./pixi-shim.js",
+      "../../src/ui/page.js": "./game-page.js",
+      "../../src/ui/render.js": "./game-page.js"
     }
   }
   </script>
@@ -26,7 +31,30 @@
     #hint { position: fixed; top: 46px; left: 10px; right: 10px; font-size: 13px; text-shadow: 1px 1px 0 #000, 0 0 3px #000; z-index: 2; pointer-events: none; }
     /* The log over the bottom of the scene, as WoW's chat frame (R16.8, D268): text with a shadow. */
     #log { position: fixed; left: 10px; right: 10px; bottom: 36px; font-size: 15px; line-height: 1.25; text-shadow: 1px 1px 0 #000, 0 0 3px #000; pointer-events: none; z-index: 2; }
+    #log { right: 64px; }
     #log div:last-child { color: #fff6d0; }
+    /* The roll's line quieter, as the 2D log's (.log .roll); what the prototype does for the player dimmer and smaller. */
+    #log div.roll, #log div.roll:last-child { color: #cfc6ad; }
+    #log div.proto, #log div.proto:last-child { color: #a8a596; font-size: 13px; font-style: italic; }
+    /* A thing in the log, "[Roach]", in its rarity colour (the 2D game's .link, D49). */
+    .link { display: inline; padding: 0; font: inherit; background: none; border: 0; text-shadow: inherit; }
+    :root { --rarity-poor: #9d9d9d; --rarity-common: #ffffff; --rarity-uncommon: #1eff00; --rarity-rare: #0070dd; --rarity-epic: #a335ee; --rarity-legendary: #ff8000; }
+    /* The dice over the scene (dice-layer.js), over the aids, under the chrome. */
+    #dice { z-index: 1; pointer-events: none; }
+    /* The bag (bag.js): a WoW bag slot in the lower right, above #tag; sizes set in whole device pixels. */
+    #bag { position: fixed; z-index: 3; pointer-events: none; background: #1a120c; border: 0 solid #8a6a2a; border-radius: 2px; line-height: 0; }
+    #bag .icon { position: static; display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+    #bag .count { position: absolute; right: 3px; bottom: 2px; font: 700 13px 'Alegreya Sans', sans-serif; line-height: 1; color: #fff; text-shadow: 1px 1px 0 #000, -1px 1px 0 #000, 1px -1px 0 #000, -1px -1px 0 #000; }
+    /* The 2D game's catch's flight and floating totals (src/ui/flight.js, floater.js; styles.css). */
+    .flying-icon { position: fixed; z-index: 10; pointer-events: none; image-rendering: pixelated; background: rgb(20 35 43 / 0.85); }
+    .floater { position: fixed; z-index: 15; pointer-events: none; white-space: nowrap; font-weight: 700; line-height: 1; text-shadow: 1px 1px 0 #000, -1px 1px 0 #000, 1px -1px 0 #000, -1px -1px 0 #000; }
+    .floater.roll { color: #fbf1d3; }
+    .floater.crit { color: #ffd75e; }
+    /* The prototype's touch: the total over the die green when it landed the fish, red when it got away. */
+    body[data-outcome='caught'] .floater.roll { color: #8dff7a; }
+    body[data-outcome='escaped'] .floater.roll { color: #ff7070; }
+    .floater.fish { color: #7fd3e3; }
+    .floater.wild { color: #d2a8ff; }
     #tag { position: fixed; right: 8px; bottom: 6px; font-size: 11px; opacity: 0.7; text-shadow: 1px 1px 0 #000; pointer-events: none; z-index: 2; }
   </style>
 </head>

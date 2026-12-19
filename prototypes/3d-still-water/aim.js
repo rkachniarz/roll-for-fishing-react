@@ -543,7 +543,8 @@ export function createAim(ctx) {
       const grade = swingGrade(s);
       const s0 = ctx.onScreen(hd.at);
       if (s0) floater(grade.text, grade.col, s0.x, s0.y - 10);
-      ctx.log(`${grade.text} (the swing ${Math.round(Math.abs(s.pos - 0.5) * 200)}% off the middle)`);
+      // The grade in the log, as plain words: how far off the middle shows in the ring, not as a number.
+      ctx.log(grade.cls === 'good' ? 'Clean cast.' : grade.cls === 'warn' ? `${grade.text.slice(0, -1)} on the swing: a wide cast.` : `${grade.text} on the swing.`);
       ctx.castLanding(ctx.scatterOnWater(hd.at, radiusAt(hd.at, swingK(s.q))));
       if (ctx.cast().phase !== 'idle') coachDone('tap-release');
     } else {

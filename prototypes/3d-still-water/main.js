@@ -6,6 +6,8 @@
 //   drag-throw     the wide view of the whole spot: pull back like a slingshot and let go
 //
 // How each is played and everything drawn while aiming is in aim.js; this file is the game.
+// The roll, the log's lines and the catch's flight are the 2D game's own (src/ui/desk-dice.js,
+// log-lines.js, flight.js), run through game-page.js; the bag they fly to is bag.js.
 //
 // Everything that decides anything is the engine's (src/engine/): the cast, the bite's time,
 // the hidden rolls, the strike's d20, the catch, the pool's fish and where they are. The two
@@ -27,6 +29,16 @@ import { GAME_VALUES } from '../../src/engine/values.js';
 import { content } from '../../src/generated/content.js';
 import { createRng, deriveSeed } from '../../src/rng.js';
 import { t } from '../../src/strings.js';
+// The 2D game's own log lines, dice on the desk, catch's flight and floating words, run here
+// unchanged: index.html's import map stands game-page.js in for the 2D page they read.
+import { describeRoll, logEvents } from '../../src/ui/log-lines.js';
+import { finishDice, rollDice, updateDice } from '../../src/ui/desk-dice.js';
+import { flyIcon } from '../../src/ui/flight.js';
+import { floatText } from '../../src/ui/floater.js';
+import { iconName } from '../../src/scene/icons.js';
+import { bindLog, bindOnScreen, bindScene, setCast, setState } from './game-page.js';
+import { createDiceLayer } from './dice-layer.js';
+import { createBag } from './bag.js';
 import { PLAYER, bankHeight, boxOutline, buildWorld, closePose, pondDistance, REF, toEngine, toWorld } from './world.js';
 import { createFish } from './fish.js';
 import { createPixels } from './pixels.js';
@@ -59,7 +71,78 @@ state = moveToSeason(state, SEASON, params.has('weather') ? Number(params.get('w
 /** The season's palette (palette.js): the scene's colours and the snap's. */
 const P = paletteFor(SEASON);
 const logLines = [];
-state = travel(state, 'lake', 'still-water', { force: true }).state;
+bindLog((parts, tone) => log(parts, tone));
+
+// ---------- The log ----------
+
+/**
+ * A line in the log (index.html #log, over the bottom of the scene as WoW's chat frame): text, or
+ * the 2D game's parts (its links, "[Roach]" in the fish's rarity colour). `tone`: 'roll' for the
+ * d20's line, quieter as in the 2D log; 'proto' for what the prototype does in the player's place,
+ * dimmer, so it reads apart from the game's own lines.
+ * @param {string | (string | Node)[]} parts
+ * @param {string} [tone]
+ */
+function log(parts, tone = '') {
+  const logEl = document.getElementById('log');
+  const div = document.createElement('div');
+  if (tone) div.className = tone;
+  div.append(...(typeof parts === 'string' ? [parts] : parts));
+  logLines.push(div.textContent);
+  while (logLines.length > 60) logLines.shift();
+  logEl.append(div);
+  while (logEl.children.length > 7) logEl.firstChild.remove();
+}
+/** What the prototype does for the player: short, plain, dimmer. */
+const note = (text) => log(text, 'proto');
+
+/** The events that end a cast: their line is the status line's after (aim.js). */
+const OUTCOMES = new Set(['caught', 'escaped', 'found', 'empty', 'too-early', 'missed', 'reeled-in']);
+/** The cast's outcome as the log said it, for the status line; null until the dice land. */
+let outcomeLine = null;
+
+/**
+ * The engine's events as the 2D game's log says them (src/ui/log-lines.js `logEvents`, with t()):
+ * an event the 2D log says nothing of (the cast going out, a shadow hit) says nothing here.
+ */
+function report(events) {
+  for (const e of events) {
+    const n = logLines.length;
+    logEvents([e]);
+    if (OUTCOMES.has(e.type) && logLines.length > n) outcomeLine = logLines.at(-1);
+  }
+}
+
+/** An event or a full bucket would ask the player: the prototype answers for them, and says so. */
+function closeEvents() {
+  for (let i = 0; i < 20 && state.event; i++) {
+    const title = (content.events[state.event.id]?.title ?? []).map((k) => (typeof k === 'string' ? t(k) : '')).join(' ').trim() || state.event.id;
+    if (state.minigame) {
+      note(`${title}: its minigame is skipped here.`);
+      state = { ...state, minigame: null, event: null };
+      break;
+    }
+    const slide = openSlide(state);
+    if (!slide) break;
+    if (i === 0) note(`${slide.title.map((k) => t(k)).join(' ') || title}: answered with its last choice.`);
+    const out = choose(state, slide.choices.at(-1)?.index ?? 0);
+    state = out.state;
+    report(out.events ?? []);
+  }
+  if (state.pendingCatch) {
+    note('The new fish goes back for you.');
+    const out = releaseFish(state, 'new');
+    state = out.state;
+    report(out.events ?? []);
+  }
+  setState(state);
+}
+
+{
+  const moved = travel(state, 'lake', 'still-water', { force: true });
+  state = moved.state;
+  report(moved.events);
+}
 closeEvents();
 state = tended(state);
 const water = waterAt(state.location, state.spot);
@@ -116,8 +199,15 @@ const hudCanvas = /** @type {HTMLCanvasElement} */ (document.getElementById('hud
 const snapPalette = [...Object.values(P), ...Object.values(BOBBER_COLOURS), ...(content.locations.lake.spots.find?.((s) => s.id === 'still-water')?.fish ?? []).flatMap((f) => fishColours(f.id))];
 const pixels = createPixels(glCanvas, { snap: params.get('snap') !== '0', outline: params.get('outline') !== '0', palette: snapPalette });
 const hud = createHud(hudCanvas);
+/** The log's room over the bottom of the page, in CSS px: index.html's #log, 36 from the bottom, seven lines of 15 px at 1.25. */
+const LOG_ROOM_CSS = 36 + 7 * 19;
+// The 2D game's dice over the scene (dice-layer.js), resting above the log's room.
+const logTop = () => window.innerHeight - LOG_ROOM_CSS;
 const scene = new THREE.Scene();
 const scenery = createRng(deriveSeed(SEED, 'scenery'));
+const diceLayer = createDiceLayer(() => scenery.next(), logTop);
+bindScene({ rollDice: diceLayer.rollDice, clearDice: diceLayer.clear, toClient: diceLayer.toClient, pixelScale: diceLayer.pixelScale });
+bindOnScreen((p) => onScreen(toWorld(p)) ?? { x: -100, y: -100 });
 const world = buildWorld(scene, scenery, water, { palette: P, summer: SEASON === 'summer' });
 const fish = createFish(scene, scenery, { waterTint: P.waterDark });
 const bobber = createBobber(scene, scenery, P.glint);
@@ -169,112 +259,13 @@ function bobberWorld(now) {
   return { p, landed: k >= 1 };
 }
 
-// ---------- The log ----------
-
-
-function log(text) {
-  const logEl = document.getElementById('log');
-  logLines.push(text);
-  while (logLines.length > 60) logLines.shift();
-  const div = document.createElement('div');
-  div.textContent = text;
-  logEl.append(div);
-  while (logEl.children.length > 7) logEl.firstChild.remove();
-}
-
-const nameOf = (species) => t(content.fish[species]?.name ?? species);
-const itemName = (id) => t(content.items[id]?.name ?? id);
-function rollText(roll, required) {
-  if (!roll) return '';
-  const mods = (roll.mods ?? []).map((m) => `${m.value >= 0 ? '+' : ''}${m.value} ${m.label}`).join(' ');
-  const kept = roll.dropped?.length ? ` (dropped ${roll.dropped.join(', ')})` : '';
-  return ` d20 ${roll.result}${kept}${mods ? ' ' + mods : ''} = ${roll.total}${required !== undefined ? ` vs ${required}` : ''}.`;
-}
-
-/** The engine's events as plain log lines. */
-function report(events) {
-  for (const e of events) {
-    switch (e.type) {
-      case 'cast':
-        log('You cast.');
-        break;
-      case 'wild-cast':
-        log('A wild cast: way off target!');
-        break;
-      case 'shadow-hit':
-        log("Right over a fish's shadow.");
-        break;
-      case 'feature-hit':
-        log(`Into the ${t(content.features[e.feature]?.name ?? e.feature)}.`);
-        break;
-      case 'caught':
-        log(`Caught: ${nameOf(e.fish.species)}, ${e.fish.size} cm.${rollText(e.roll, e.required)}`);
-        break;
-      case 'escaped':
-        log(`It got away: ${nameOf(e.fish?.species)}.${rollText(e.roll, e.required)}`);
-        break;
-      case 'found':
-        log(`You reel in: ${itemName(e.item)}.`);
-        break;
-      case 'empty':
-        log('Nothing on the hook.');
-        break;
-      case 'too-early':
-        log('Too early: the line comes in.');
-        break;
-      case 'missed':
-        log('Too late: the fish is gone.');
-        break;
-      case 'recast':
-        log('The bobber settles again.');
-        break;
-      case 'reeled-in':
-        log('You reel in.');
-        break;
-      case 'level-up':
-        log(`Level up! (${e.level ?? ''})`);
-        break;
-      case 'weather':
-        log(`The weather turns: ${e.weather?.cell ?? ''}.`);
-        break;
-      case 'feature-appeared':
-        log('Something shows on the water.');
-        break;
-      case 'bucket-full':
-        log('The bucket is full.');
-        break;
-      case 'event-started':
-        break;
-      default:
-        log(`(${e.type})`);
-    }
-  }
-}
-
-/** An event or a full bucket would ask the player: the prototype answers for them. */
-function closeEvents() {
-  for (let i = 0; i < 20 && state.event; i++) {
-    if (state.minigame) {
-      log(`(event ${state.event.id}: its minigame is skipped in the prototype)`);
-      state = { ...state, minigame: null, event: null };
-      break;
-    }
-    const slide = openSlide(state);
-    if (!slide) break;
-    if (i === 0) log(`(event "${state.event.id}": the prototype takes its last choice)`);
-    state = choose(state, slide.choices.at(-1)?.index ?? 0).state;
-  }
-  if (state.pendingCatch) {
-    log('(the bucket is full: the new fish goes back)');
-    state = releaseFish(state, 'new').state;
-  }
-}
-
 // ---------- Casting, striking ----------
 
 /** The line goes out: the engine rolls everything on it now (D63). */
 function doCast(opts, now = performance.now()) {
   if (cast.phase !== 'idle') return;
+  // Whatever the last dice held back happens now (as the 2D game's apply): the game never waits for them (R7.6).
+  finishDice();
   const out = castLine(state, now, { ...opts, bounds: water, extra });
   report(out.events);
   if (out.cast.phase === 'idle') {
@@ -283,6 +274,15 @@ function doCast(opts, now = performance.now()) {
   }
   state = out.state;
   cast = out.cast;
+  setState(state);
+  setCast(cast);
+  outcomeLine = null;
+  delete document.body.dataset.outcome;
+  // One cast in a hundred flies way off (D85): said over where it landed, as the 2D game does.
+  if (out.events.some((e) => e.type === 'wild-cast')) {
+    const s = onScreen(toWorld(cast.landing));
+    if (s) floatText({ text: t('float.wild'), tone: 'wild', at: diceLayer.toClient(s), scale: diceLayer.pixelScale() });
+  }
   approached = false;
   fightShown = false;
   startBobber(cast.landing, now);
@@ -322,25 +322,90 @@ function apply(out, now) {
   const before = cast;
   state = out.state;
   cast = out.cast;
-  report(out.events);
+  setState(state);
+  setCast(cast);
+  const ended = before.phase !== 'done' && cast.phase === 'done';
+  // The roll first, then what came of it, when the dice land (D99): src/ui/desk-dice.js, as the 2D game's apply.
+  if (!ended) report(out.events);
   if (out.events.some((e) => e.type === 'recast')) {
     approached = false;
     fightShown = false;
     bob.splashAt = -1;
   }
   if (before.phase === 'waiting' && cast.phase === 'bite') {
-    log('Splash! Strike!');
     bob.splashAt = now;
     addRing(bob.to, 1.6, 900);
   }
   if (before.phase !== 'done' && cast.phase === 'done') {
     doneAt = now;
     const result = cast.outcome.result;
-    if (result === 'missed' && !out.events.some((e) => e.type === 'missed')) log('Too late: the fish is gone.');
     if (cast.line.kind === 'fish' && (result === 'caught' || result === 'escaped')) fish.settle(result, new THREE.Vector3(PLAYER.x, 0, PLAYER.z - 1), tipOf());
     else fish.release(result === 'too-early');
-    closeEvents();
+    // The total over the die in the outcome's colour (index.html, body[data-outcome]): the prototype's touch.
+    document.body.dataset.outcome = result;
+    const roll = describeRoll();
+    const bobberAt = shownBobber && { x: shownBobber.x + shownBobber.w / 2, y: shownBobber.y };
+    const reveal = () => {
+      if (roll) log(roll, 'roll');
+      report(out.events);
+      if (result === 'missed' && !out.events.some((e) => e.type === 'missed')) report([{ type: 'missed', fish: cast.line.kind === 'fish' ? cast.line.fish : null }]);
+      // A thing found flies from the bobber, where it came up (the 2D game's flight, from the landing).
+      for (const e of out.events) if (e.type === 'found' && !e.alt) fly({ kind: 'item', id: e.item }, content.items[e.item]?.rarity, bobberAt);
+      closeEvents();
+    };
+    // A caught fish flies to the bag once it has been lifted out (fish.js), from where it was last seen.
+    const caught = out.events.find((e) => e.type === 'caught');
+    if (caught) liftFlight = { thing: { kind: 'fish', id: caught.fish.species }, rarity: caught.fish.rarity, at: now, last: null, seen: false, fallback: bobberAt };
+    if (roll) rollDice(cast.outcome.rolls[0], reveal, () => {});
+    else reveal();
   }
+}
+
+// ---------- The catch flies to the bag ----------
+
+const bag = createBag();
+/** A caught fish waiting to fly to the bag once its lift is done (frame()). */
+let liftFlight = null;
+/** How long after the catch a fish flies anyway, if its lift was never seen on screen, in ms. */
+const LIFT_FLIGHT_LATEST_MS = 1600;
+/** How long src/ui/flight.js's icon takes from its pop to the bag (its POP_MS + FLIGHT_MS), when the bag hops. */
+const FLIGHT_LANDS_MS = 900;
+
+/**
+ * A fish's or item's icon flies from a point on the render to the bag (src/ui/flight.js, the game's
+ * own icon at whole device pixels, edged in its rarity colour); the bag hops and counts as it lands.
+ * @param {{ kind: 'fish' | 'item', id: string }} thing
+ * @param {string | undefined} rarity
+ * @param {{ x: number, y: number } | null} from  Render pixels.
+ */
+function fly(thing, rarity, from) {
+  const at = from ?? { x: pixels.size.w / 2, y: pixels.size.h / 2 };
+  flyIcon({ icon: iconName(thing), rarity: rarity ?? 'common', from: diceLayer.toClient(at), to: bag.el, scale: diceLayer.pixelScale() });
+  flights++;
+  setTimeout(() => bag.land(), FLIGHT_LANDS_MS);
+}
+let flights = 0;
+
+/** Each frame: the lifted fish's mouth while on screen; it flies when it leaves the screen or the lift ends. */
+function followLift(now) {
+  if (!liftFlight) return;
+  const m = fish.liftedAt;
+  const { w, h, cssW } = pixels.size;
+  // Clear of the screen's edges and of the rod buttons along the top.
+  const edge = 6;
+  const top = Math.round((64 * w) / cssW);
+  if (m) {
+    liftFlight.seen = true;
+    const s = onScreen(m);
+    if (s && s.x >= edge && s.x < w - edge && s.y >= top && s.y < h - edge) {
+      liftFlight.last = s;
+      return;
+    }
+    if (!liftFlight.last) return;
+  } else if (!liftFlight.seen && now - liftFlight.at < LIFT_FLIGHT_LATEST_MS) return;
+  const f = liftFlight;
+  liftFlight = null;
+  fly(f.thing, f.rarity, f.last ?? f.fallback);
 }
 
 function strike() {
@@ -392,7 +457,8 @@ const aim = createAim({
   onBobber: (x, y) => hud.onBobber(x, y),
   setRod: (id) => setRod(id),
   log,
-  lastLog: () => logLines.at(-1) ?? '',
+  // The status line after the outcome: the outcome's own line, once the dice have landed.
+  lastLog: () => outcomeLine ?? '',
   // The engine's wind now (0 none to 5 extreme): the swing's pace (aim.js SWING_WIND_MS).
   wind: () => state.weather?.wind ?? 0,
 });
@@ -438,6 +504,7 @@ function placeCamera(to, k) {
 function resize() {
   const size = pixels.resize();
   hud.resize(size);
+  diceLayer.resize(size);
   aim.resize(size);
   camera.aspect = size.w / size.h;
   placeCamera(camTo, 1);
@@ -510,14 +577,17 @@ function frame() {
     }
     if (cast.phase === 'fight' && now >= cast.fightAt && !fightShown) {
       fightShown = true;
-      log('It fights! Strike again!');
       bob.splashAt = now;
       addRing(bob.to, 1.8, 900);
     }
     if (cast.phase !== 'done' || pausing()) apply(tick(state, cast, now), now);
+    // The dice's own clock: the log's lines when they land, the end of the show when they go.
+    updateDice(now);
     // In, a moment after the outcome.
     if (cast.phase === 'done' && !pausing() && now - doneAt > 1000) {
+      updateDice(now);
       cast = { phase: 'idle' };
+      setCast(cast);
       bob.shown = false;
       syncFish();
     }
@@ -573,6 +643,9 @@ function frame() {
 
   pixels.render(scene, camera, look, { waterMat: world.waterMat, hideInMirror: [world.water, fish.group, world.spray, ...weather.hideInMirror, ...bobber.hideInMirror] });
 
+  followLift(now);
+  diceLayer.update(now);
+
   // The overlay: the bobber, the line, the aids.
   const f = { bobber: null, tip: null, hand: null, box: null };
   if (RODS[rod].view !== 'close') {
@@ -604,7 +677,6 @@ function frame() {
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-log('At the still water. ' + MODES[rod].idle);
 
 // ---------- For the checks (tools in this folder) ----------
 
@@ -650,6 +722,13 @@ window.proto = {
     const r = hudCanvas.getBoundingClientRect();
     const { w, h } = pixels.size;
     return { x: r.left + ((s.x + 0.5) / w) * r.width, y: r.top + ((s.y + 0.5) / h) * r.height };
+  },
+  /** How many icons have flown to the bag, and how many have landed in it. */
+  get flights() {
+    return flights;
+  },
+  get bagCount() {
+    return bag.count;
   },
   fishShown: () => fish.count,
   pixelScale: () => pixels.size.scale,

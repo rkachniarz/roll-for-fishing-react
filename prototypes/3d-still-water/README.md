@@ -35,8 +35,14 @@ cards again (`?coach=0` never).
 plays every rod on a phone (427×900 CSS px, devicePixelRatio 2.625, touch) and a desktop (1280×800) in headless
 Chromium: casts, taps the water away from the bobber with the line out (must do nothing), waits for the
 splash, taps the bobber, answers a fish's manoeuvre, until a fish is caught or gets away. It fails on any page
-error. The phone runs with `?channel`, and fail if the channel bar isn't draining while the bobber waits or still
-shows on the bite. Screenshots land in `shots/` (untracked): `<device>-<rod>-idle|swing|pull|waiting|bite|outcome.png`
+error, if the strike's d20 isn't thrown over the scene (`body[data-dice]`, as the 2D game's `tools/verify.mjs`
+reads it), if the log has no d20 line once the dice land, or if a caught fish's icon doesn't fly to the bag and
+count there. The phone runs with `?channel`, and fail if the channel bar isn't draining while the bobber waits or still
+shows on the bite. Screenshots land in `shots/` (untracked): `<device>-<rod>-idle|swing|pull|waiting|bite|dice|outcome|flight|bag.png`
+(`dice` as the die is thrown, though on the phone a screenshot is slow enough that it has mostly landed;
+`outcome` once it has landed, its total over it, the log's roll line in; `flight` the fish's icon on its way to
+the bag, the check holding its animation two thirds of the way since a phone screenshot takes longer than the
+whole flight; `bag` once it has landed and counted)
 (the phone's wait as `waiting-channel.png`, with the bar, as the aiming check has its own `waiting.png`).
 `PEEK=1` takes only the idle shots.
 
@@ -120,7 +126,9 @@ All the aiming is in `aim.js` (main.js only wires it to the game). The calls, an
 - **Words on release, WoW's floating combat text** (in the log's font, 20 CSS px; the asides 16): "Clean
   cast!" (green), "A touch early/late" (gold), "Too early!/Too late!" (red), "Overthrown!" (red), or the throw's
   metres, rising from the landing with a little pop as they appear, 46 CSS px in 1.3 s, fading in the last
-  half second. The swing's grade also goes to the log, with how far off the middle it was.
+  half second. The swing's grade also goes to the log in plain words ("Clean cast.", "A touch late on the
+  swing.", "Too early on the swing: a wide cast."); how far off the middle it was shows in the ring, so the
+  log no longer gives it as a percentage.
 - **The swing's pace follows the wind** (the owner, 2026-12-19: "wind should be considered"): the needle
   crosses the bar 100 ms quicker per level of the engine's wind (`state.weather.wind`, the same the scene's
   ripples and reeds read; `SWING_WIND_MS` in `aim.js`): 1100 ms in a calm, 1000 light, 900 moderate, 800
@@ -184,13 +192,53 @@ Still open:
 2. The channel bar's fill is gold, as asked; WoW's classic cast bar is gold for a cast but green for a
    channel such as Fishing. Gold, or WoW's green?
 
+### Questions for the owner (dice, bag, log; guesses made 2026-12-19)
+
+1. The dice rest over the near water on the left, just above the log. Is that a good place, or would you
+   rather have them in the middle low down, as the 2D game throws them, even if they cover the near water?
+2. The total over the die turns green when the fish is landed and red when it gets away (the 2D game keeps it
+   cream). Keep the colours, or keep the game's cream?
+3. One bag for everything, as asked, or a bucket for fish beside it, as the 2D game's action bar has?
+4. The bag is about 37 CSS px on the phone, with a count in its corner of everything that landed this visit.
+   Right size? Keep the count?
+5. A caught fish flies from where it leaves the screen on its lift (the close-up's rod tip is off the top).
+   Would you rather it turned into its icon at the bobber at once, as the 2D game does?
+6. The prototype's own lines in the log (an event answered for you, a fish let go) are dim italics. Plain
+   enough, or leave them out?
+
 ## What is the engine's, and what is the prototype's
 
 **The engine's, unchanged:** `newGame`, `travel` to `lake/still-water`, `castLine` (with `aim` for click &
 scatter, `landing` for the other two), `tick`, `strikeLine`, `reelIn`, `releaseFish`, the pool (`tended`,
-`shadowsOf`, `state.escaped`), `valuesFor` (the rod's `castScatter`), `scatter`, `diceFrom`, the content and
-`t()` for names. The log shows the engine's events; the d20 line is the fishing roll the game always shows
-(R5.1), the hidden rolls stay hidden.
+`shadowsOf`, `state.escaped`), `valuesFor` (the rod's `castScatter`), `scatter`, `diceFrom`, `choose` and
+`openSlide` for events, the content and `t()` for names.
+
+**The 2D game's own interface code, run unchanged** (so the 3D page shows a roll, says a line and flies a catch
+exactly as the game does, and stays in step when the game changes them):
+
+- **The dice:** `src/scene/dice.js` draws each die pixel by pixel into a canvas (the d20's faces, its 3×5
+  numbers, the four-step shading, the checkerboard shadow, the dithered fade), and `src/ui/desk-dice.js` throws
+  the strike's dice from the engine's roll (every die of it: a dropped one greys out when it lands; the fish's
+  teal die too when its roll is visible, 6.8), holds the log back until they land (D99), floats the total over
+  the kept die and ends the show at the next cast (R7.6). Both import things the prototype doesn't have, so
+  `index.html`'s import map sends `pixi.js` to `pixi-shim.js` (dice.js only hands its canvas to a Pixi sprite;
+  the shim's sprite just remembers whether it shows) and the 2D page (`src/ui/page.js`, `render.js`) to
+  `game-page.js`, which gives them only what they read: the cast and state now, the log, the scene's dice and
+  pixel conversions, no sound. `dice-layer.js` shows dice.js's canvas over the scene at the render's own size,
+  so a die's pixel is one of the scene's art pixels (17 pixels from its middle to a corner: about 55 CSS px
+  across on the phone, as in the 2D game). The tumble's randomness is the `scenery` stream's (D4); every number
+  shown is the engine's.
+- **The log's lines:** `src/ui/log-lines.js` (`logEvents`, `describeRoll`) through the same stand-in page: every
+  event in the 2D log's words (`t()`), things as links in brackets in their rarity colour ("You caught: [Grass
+  carp] (93 cm, 12 kg). +4 XP."), the weather in words, the roll as the game phrases it ("d20: 17 + 3 skill + 1
+  fast reaction − 2 its fight = 19, needed ?.", in the quieter colour; "needed" stays "?" while the fish's own
+  roll is hidden, R5.2, D107). An event the 2D log says nothing of (the cast going out, a shadow hit, an
+  event starting) says nothing here either.
+- **The catch's flight:** `src/ui/flight.js` (`flyIcon`): the game's own icon (`iconName`, `paintIcon`), at
+  whole device pixels, edged in its rarity colour, popping up and flying to the bag; and `src/ui/floater.js`
+  for the total over the die and "Wild cast!" over a wild landing (D85).
+- Their CSS (`.flying-icon`, `.floater`, `.link`, the rarity colours) is copied into `index.html` from
+  `styles.css`, as the prototype doesn't load the game's stylesheet.
 
 **The prototype's only:**
 
@@ -205,7 +253,17 @@ scatter, `landing` for the other two), `tick`, `strikeLine`, `reelIn`, `releaseF
   out, its near row 1.6 m out, each row the same share further than the last, its columns across the
   close-up's view at that distance. The close-up sees the whole box.
 - **Events and the bucket answer themselves**: the welcome and any event take their last choice, a minigame is
-  skipped, a full bucket lets the new fish go. The log says so each time.
+  skipped, a full bucket lets the new fish go. The log says so each time in one short line, dimmer, smaller
+  and in italics, so it reads apart from the game's own lines ("A familiar shore: answered with its last
+  choice.", "The new fish goes back for you."); what the choice or the release brings ("You receive: [Shiny
+  pebble]", "You let the [Roach] go.") is the game's own line, from the engine's events.
+- **When the catch flies**: the 2D game flies its catch from the bobber when the dice have gone; here a caught
+  fish flies once it has been lifted out (fish.js), from the last place its mouth was on the screen clear of the
+  edges and the rod buttons (in the close-up the rod's tip is off the top, so it is where the fish leaves the
+  view), and a thing found flies from the bobber as the dice land. Both go to one bag (`bag.js`), as the owner
+  asked; the 2D game sends fish to the bucket and things to the bags.
+- **The total over the die in the outcome's colour** (`body[data-outcome]` in `index.html`): green when the fish
+  is landed, red when it gets away. The 2D game's total is always cream (gold on a natural 20).
 - **The fish's movements and the bobber's**: where each fish is, and which show as shadows, is the engine's;
   their wandering, the line's fish coming to the bobber and nosing at it, its fight, its lift out of the water
   or its dart away are cosmetic, from the `scenery` stream (D4), and follow the cast's phases: they show an
@@ -300,12 +358,29 @@ scatter, `landing` for the other two), `tick`, `strikeLine`, `reelIn`, `releaseF
    tall view to fit the wider views across, so past 82° the sides are cut instead. Switching rods flies the
    camera between views (0.7 s).
 8. **The log** sits over the bottom of the scene as WoW's chat frame (R16.8), white text with a shadow, the last
-   seven lines.
+   seven lines, in the 2D game's words (above, "What is the engine's"): the roll's line quieter, what the
+   prototype does for the player dimmer and in italics. It stops 64 CSS px short of the right edge, for the bag.
+   Before (2026-12-19) it had the prototype's own lines: "You cast.", "Caught: Grass carp, 93 cm. d20 17 +3 skill
+   +1 fast reaction -2 its fight = 19.", "(event "welcome": the prototype takes its last choice)", "The weather
+   turns: ." with the weather's id, "Level up! ()", "(type)" for any other event, "Splash! Strike!".
 11. **What a frame costs** (`shots.mjs`, phone): about 80 draw calls and 90,000 triangles for the scene, about
    the same again for the mirror (a quarter of the pixels), at a render of 280×591. Most of the triangles are
    the ground sheet (68,000, from before) and the trees; the fish add about 2,600 and 13 calls, the bobber 176.
    Each floating leaf is still its own draw call (40 in summer); instancing them and halving the ground sheet
    would be the first savings if a phone struggles.
+12. **The dice** (`dice-layer.js`, above): on a strike that ends the cast with a roll, the 2D game's d20 is thrown
+   in from below and tumbles to rest on the engine's number in 0.7 s, its total floating over it, lies 0.55 s and
+   dithers away. They rest **over the near water on the left, just above the log's room** (28% across, 40 CSS px
+   above the top of seven lines of log), clear of the bobber (mid-screen) and of the caught fish's lift (up to
+   the rod's tip, on the right); the fish's teal die, when its roll shows, rests at 72% across on the same row,
+   thrown from above. The status line waits for the dice, then says the outcome's line. No other roll is shown
+   to the player during a cast here: the 2D game's other dice (goblin gear's own d20, an event's d6 in its
+   pop-up, a dive's) belong to things the prototype doesn't have or answers for the player.
+13. **The bag** (`bag.js`): the game's own bag icon (`ui/bag`, the 2D action bar's) in a dark slot edged in the
+   rod buttons' gold, in the lower right above the `#tag` line, clear of the log: 32 icon pixels at 3 device
+   pixels each on the phone (36.6 CSS px), 1 on a desktop (32), its edge, padding and place in whole device
+   pixels, so it stays crisp. A count of what has landed sits in its corner (WoW's stack count). When an icon
+   lands it hops 2 and 1 icon pixels up and back, in steps with no easing, so it stays on the pixel grid.
 
 ## What it found
 

@@ -1,6 +1,8 @@
 // Plays the 3D still water prototype in headless Chromium: every rod's view on a phone (427 CSS px,
 // devicePixelRatio 2.625) and a desktop, a cast each, struck on the bobber, until a fish is
-// caught or gets away; collects page errors and takes screenshots into ./shots/.
+// caught or gets away; checks that the strike's d20 is thrown over the scene, that the log has
+// its roll line, and that a caught fish flies to the bag; collects page errors and takes
+// screenshots into ./shots/.
 //
 //   node prototypes/3d-still-water/check.mjs        (from the repo root; serves it on :8421)
 //   PROTO_PORT=8422 node prototypes/3d-still-water/check.mjs
@@ -44,6 +46,22 @@ let failures = 0;
 for (const [device, opts] of Object.entries(DEVICES)) {
   for (const rod of RODS) {
     const context = await browser.newContext(opts);
+    // A screenshot takes longer than the catch's flight on the phone, so the check holds the fish's flight
+    // two thirds of the way (src/ui/flight.js's icon, its animation paused) while it shoots it.
+    await context.addInitScript(() => {
+      new MutationObserver((changes) => {
+        for (const c of changes)
+          for (const n of c.addedNodes) {
+            if (!window.__holdFlight || !(n instanceof HTMLElement) || !n.classList.contains('flying-icon')) continue;
+            window.__holdFlight = false;
+            for (const a of n.getAnimations()) {
+              a.pause();
+              a.currentTime = 600;
+            }
+            window.__held = n;
+          }
+      }).observe(document, { childList: true, subtree: true });
+    });
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', (e) => errors.push(String(e)));
@@ -129,11 +147,31 @@ for (const [device, opts] of Object.entries(DEVICES)) {
           }
           await page.waitForTimeout(60);
         }
-        await page.waitForTimeout(250);
-        const log = await page.evaluate(() => window.proto.log.slice(-4).join(' | '));
-        if (/Caught|got away/.test(log)) {
-          outcome.result = log;
+        await page.waitForTimeout(150);
+        const result = await page.evaluate(() => window.proto.cast.outcome?.result);
+        // The catch's flight comes about a second later: hold it for its screenshot (the init script below).
+        if (result === 'caught') await page.evaluate(() => (window.__holdFlight = true));
+        if (result === 'caught' || result === 'escaped') {
+          // The strike's d20 thrown over the scene (src/ui/desk-dice.js): body[data-dice] while it is out.
+          outcome.dice = await page.evaluate(() => 'dice' in document.body.dataset);
+          await shot('dice');
+          await page.waitForFunction(() => document.body.dataset.dice === 'landed' || !('dice' in document.body.dataset), null, { timeout: 5000 }).catch(() => {});
           await shot('outcome');
+          // The log's roll line and the outcome's, once the dice have landed.
+          const log = await page.evaluate(() => window.proto.log.slice(-5).join(' | '));
+          outcome.rollLine = /^d20: /m.test(await page.evaluate(() => window.proto.log.slice(-5).join('\n')));
+          if (result === 'caught') {
+            // The fish's icon flies to the bag once it is lifted out, and the bag counts it.
+            const flew = await page.waitForFunction(() => window.__held, null, { timeout: 4000 }).then(() => true, () => false);
+            if (flew) {
+              await shot('flight');
+              await page.evaluate(() => window.__held.getAnimations().forEach((a) => a.play()));
+            }
+            outcome.bag = await page.waitForFunction(() => window.proto.bagCount > 0, null, { timeout: 3000 }).then(() => page.evaluate(() => window.proto.bagCount), () => 0);
+            if (flew) await shot('bag');
+            outcome.flew = flew;
+          }
+          outcome.result = `${result}: ${log}`;
         }
       }
       await waitPhase(['idle'], 8000);
@@ -143,7 +181,10 @@ for (const [device, opts] of Object.entries(DEVICES)) {
     outcome.scale = await page.evaluate(() => window.proto.pixelScale());
     if (device === 'phone' && outcome.channelWaiting !== undefined && !(outcome.channelWaiting > 0 && outcome.channelWaiting < 1)) outcome.note = `the channel bar is not draining while waiting (${outcome.channelWaiting})`;
     if (device === 'phone' && outcome.channelBite !== undefined && outcome.channelBite >= 0) outcome.note = 'the channel bar still shows on the bite';
-    if (errors.length || !outcome.result || /channel/.test(outcome.note ?? '')) failures++;
+    if (outcome.result && !outcome.dice) outcome.note = 'no dice were thrown for the strike';
+    else if (outcome.result && !outcome.rollLine) outcome.note = "the log has no d20 line";
+    else if (outcome.flew === false || outcome.bag === 0) outcome.note = 'the caught fish did not fly to the bag';
+    if (errors.length || !outcome.result || /channel|dice|d20|bag/.test(outcome.note ?? '')) failures++;
     results.push(outcome);
     await context.close();
   }
@@ -152,7 +193,7 @@ for (const [device, opts] of Object.entries(DEVICES)) {
 await browser.close();
 server.close();
 for (const r of results) {
-  console.log(`${r.device} ${r.rod}: ${r.result ? 'OK' : 'NO FISH OUTCOME'} after ${r.casts} cast(s); bobber ${r.bobber ? `${r.bobber.w}x${r.bobber.h} CSS px at row ${r.bobber.row}, hit square ${r.bobber.hit}` : '-'}; stray tap ignored: ${r.strayTapIgnored}; ${r.channelWaiting !== undefined ? `channel bar ${r.channelWaiting.toFixed(2)} waiting, ${r.channelBite ?? '-'} on the bite; ` : ''}fish shown ${r.fish}; scale ${r.scale}${r.note ? '; ' + r.note : ''}`);
+  console.log(`${r.device} ${r.rod}: ${r.result ? 'OK' : 'NO FISH OUTCOME'} after ${r.casts} cast(s); bobber ${r.bobber ? `${r.bobber.w}x${r.bobber.h} CSS px at row ${r.bobber.row}, hit square ${r.bobber.hit}` : '-'}; stray tap ignored: ${r.strayTapIgnored}; ${r.channelWaiting !== undefined ? `channel bar ${r.channelWaiting.toFixed(2)} waiting, ${r.channelBite ?? '-'} on the bite; ` : ''}dice ${r.dice ?? '-'}; ${r.flew !== undefined ? `flew to the bag ${r.flew} (bag ${r.bag}); ` : ''}fish shown ${r.fish}; scale ${r.scale}${r.note ? '; ' + r.note : ''}`);
   if (r.result) console.log('   ' + r.result);
   else console.log('   ' + r.lastLog.join(' | '));
   for (const e of r.errors) console.log('   ERROR ' + e);
