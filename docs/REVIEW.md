@@ -54,6 +54,7 @@ Newest first.
 - **What it brings:** autumn 3 to 5 things on the way out, spring 2 or 3, one more after a good year and one fewer
   after a bad one, one more as a gift in a mood of 4 or 5 (on the way back too), fresh mushrooms left out when late;
   nothing else on the way back. Goat cheese and fresh mushrooms twice as likely in autumn, dried mushrooms in spring.
+  Too much, too little?
 - **The new ingredients:** goat cheese, smoked goat, dried goat and dried river fish are protein (so they lengthen a
   bowl); smoked cheese and butter flavour like lard; mead sweet like honey; bimber a spice. Their cooking times are
   guesses (`docs/sources.md`). The river fish is "Dried river fish". Right kinds?
@@ -61,11 +62,13 @@ Newest first.
   and honest, who likes the caravan master. He waits at the inn from the caravan's planned return
   night to the morning it leaves, bringing from the Breadbasket's list on his first day. His name, look and group?
 - **A hurt dwarf** is the caravan's last hand, never on watch, and lodges until the caravan comes back. Only one hurt on
-  the first leg stays; hurt on a later leg is only news.
+  the first leg stays; hurt on a later leg is only news. Should a later leg's hurt stay on the way back too?
 - **The spring goods' winter:** a winter averaging 2.7 degrees or less counts as cold (+1), 3.02 or more mild (-1), and
-  snow on 5% of its steps or more adds +1. Each about one winter in five.
+  snow on 5% of its steps or more adds +1. Each about one winter in five. Right cut-offs?
 - **Ferrstad's harvest** takes +1 when more of the town's rings were exceptional than bad, -1 when more were bad; so it
-  is bad a little more often (20%) than a single town ring.
+  is bad a little more often (20%) than a single town ring. Fine, or should the town's year weigh less?
+- **The grain and the caravan's mood:** 8.45 as first written had the Breadbasket's grain (its price or plenty)
+  feeding the autumn caravan's mood, but D273 doesn't say so, so it's out of the task for now. Should it be in?
 
 ## The close-up at the water: Claude's calls (17.2, D270)
 
@@ -175,15 +178,15 @@ hide or give up the escaped prisoner at the reedy shore, or let small fish go, a
 - **Met:** a group shows on the pane once someone of it was in the inn while you were there, or an act named it.
   The pane starts empty. Should the villagers and the townsfolk be known from the start?
 - **The log's line:** "Standing with The Wildlands: Liked." when a step is crossed, either way, as WoW's "You are now
-  Friendly with…". Words placeholders.
-- **The bars' colours:** WoW's reputation colours (red, orange, yellow, green, teal), the same in both themes.
+  Friendly with…". Words placeholders. Is it the right moment to log it?
+- **The bars' colours:** WoW's reputation colours (red, orange, yellow, green, teal), the same in both themes. Fine on the dark theme?
 - **Who sits with whom:** someone cool with a group at the big table takes the bar or where their errand takes them;
   someone warm with another group sitting there joins them. Measured: the table goes from four in five of the crowd
-  to three in four.
+  to three in four. Is that enough of a change to see?
 - **The chatter lines** about who else is in: one side-eye and one nod per group or so, and the owner's "Ah, the khan
   is here." for the Wild Folk with the Onion Grandma in. All but the khan's are placeholders (`?ph`).
 - **Amber:** "Small Piece of Amber" and "Chunk of Amber" in the swamp's white items, weights 4 and 1 against the
-  hornwort's 20, worth 4 and 10. Their flavour text is a placeholder.
+  hornwort's 20, worth 4 and 10. Their flavour text is a placeholder. Rarer, or worth more?
 
 ## Ferrstad's mood: Claude's calls (8.42, D263)
 

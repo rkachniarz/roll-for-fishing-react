@@ -281,3 +281,8 @@ test('an old save gets the caravan with its own stream; one the old rolled day a
   assert.equal(migrated.inn.folk.caravan?.lodged.length, 2);
   assert.deepEqual(migrated.inn.folk.caravan?.members, [7]);
 });
+
+test('the road\'s legs agree with how far Ferrstad and the City are (homes.json, D272)', () => {
+  const { places } = content.rules.homes;
+  assert.deepEqual(rules.legs, [places.ferrstad.days, places.city.days, places.city.days, places.ferrstad.days]);
+});

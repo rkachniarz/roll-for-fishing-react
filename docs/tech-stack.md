@@ -202,6 +202,9 @@ gaps in DEV_PLAN.md holds it until then.
   draw everything through Pixi.
 - **The three.js page for town figures** (8.14) is a separate page, as the editor is, so it adds nothing to the game's
   load.
+- **The 3D game** (D268, D271) is a project of its own in three.js, importing `src/engine/` and the content; this
+  repo's tests keep the two in step, and this game stays for prototypes and placeholders, so the stack here needn't
+  grow for it.
 
 ## Questions for the owner
 

@@ -64,7 +64,8 @@ decides. *(D29)*
   with spray and ripples.
 - **R2.3** The player strikes by tapping or clicking the bobber, or pressing the key; a tap elsewhere does nothing, and
   a tap on a place in the close-up gives the line up (a strike too early before the bite, a missed fish after it).
-  Reaction time, from the splash appearing on screen to the strike, modifies the fishing roll: **fast +1, ok +0, bad −1**. *(D11, D270)*
+  Reaction time, from the splash appearing on screen to the strike, modifies the fishing roll: **fast +1, ok +0, bad −1**.
+  *In this game, without `?closeup`, any tap strikes (D271).* *(D11, D270, D271)*
 - **R2.4** No strike within **3 seconds** of the splash: whatever was on the line is gone, and no roll is made. The cast
   ends as resolved; then nothing happens to the bobber for 5 seconds, after which the line counts as freshly cast, a
   new cast with new dice. A tap on the bobber during those 5 seconds pulls the line out (R2.5). A second miss in a row reels the line

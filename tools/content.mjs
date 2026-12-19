@@ -111,8 +111,11 @@ const GENERATED = 'src/generated/content.js';
  * generated last time; null, and the check skipped, if that can't be loaded (no content generated yet).
  */
 const ON_THE_LIST = await import('../src/engine/inn.js').then(
-  ({ REGULARS, CARAVAN_PEOPLE }) => new Set([...Object.keys(REGULARS), ...CARAVAN_PEOPLE]),
-  () => null,
+  ({ REGULARS, CARAVAN_PEOPLE, GRAIN_TRADER }) => new Set([...Object.keys(REGULARS), ...CARAVAN_PEOPLE, GRAIN_TRADER]),
+  (error) => {
+    console.warn(`in-inn not checked: src/engine/inn.js didn't load (${error.message})`);
+    return null;
+  },
 );
 const VALUES_SCHEMA = 'schemas/game-values.schema.json';
 const PLACEHOLDERS_DOC = 'docs/placeholders.md';
@@ -1044,7 +1047,7 @@ function checkEvents(all, errors, warnings, root) {
     if (need.kind === 'news' && !newsWords[need.place ?? 'city'].has(need.word)) errors.push(`${where}: "${need.word}" is no mood or reason of ${need.place ?? 'city'} (content/rules/${need.place ?? 'city'}.json)`);
     if (need.kind === 'in-inn' && !all.people[need.id]) errors.push(`${where}: no person "${need.id}" in content/people/`);
     else if (need.kind === 'in-inn' && ON_THE_LIST && !ON_THE_LIST.has(need.id)) {
-      errors.push(`${where}: "${need.id}" is never on the inn's list (REGULARS, CARAVAN_PEOPLE in src/engine/inn.js), so in-inn never holds`);
+      errors.push(`${where}: "${need.id}" is never on the inn's list (REGULARS, CARAVAN_PEOPLE, GRAIN_TRADER in src/engine/inn.js), so in-inn never holds`);
     }
   };
 

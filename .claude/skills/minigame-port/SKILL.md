@@ -49,7 +49,9 @@ page or the scene. fish-bombs' pair is the model (`src/engine/fish-bombs.js`, `s
   `start(game, view, setup)` from the roll (`game.seed`), the scene (`view.horizon`, `view.left`, `view.right`) and
   the setup; `tap(run, point)`, the point null for Space or Enter; `release(run)`, the same run if letting go means
   nothing; `step(run, dt, view)`; `status(run)`, one of waiting, countdown, playing, won, lost; and `setup(state,
-  game, options)` only if the game needs something from the state (fish-race's spot, fish and weather). Moments
+  game, options)` only if the game needs something from the state (fish-race's spot, fish and weather); `move(run,
+  point, down)` and `leave(run)` only if the prototype has them (cat-petting's drag and Leave button, D252); `status`
+  reads the prototype's `run.started`, `run.countdown` and `run.over`. Moments
   shown once go in `run.fx`, each with a new `id`. Then one line in `RULES` (`src/ui/minigame-page.js`).
 
 ## 3. Drawing: `src/scene/<game>.js`

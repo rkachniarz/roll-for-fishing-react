@@ -18,15 +18,14 @@ new one. The third track, **the 3D handoff** (`3D.n`), writes the brief for a 3D
 its own; it never blocks the other two.
 
 **Where things stand (2026-12-19):** Phases 1 to 7, 10 and 12 to 16 are done, with the testers' fixes (T.1–T.4);
-Phases 8, 9 and 11 are partly done. Every refined task is built, the latest 8.44, the dwarves' caravan as a sim of
+Phases 8, 9, 11 and 17 are partly done. Every refined task but 8.45 is built, the latest 8.44, the dwarves' caravan as a sim of
 its own (D272). The game plays as a demo
 with fewer spots ([docs/locations.md](docs/locations.md), D228). **Open:** the grain trade (8.45, D273, refined and
 ready to build), then refining Tier 2/3 (the event words for the threads, Q-40, 8.15, 8.3, the Mage Tower, the fish
 lover, the lost fishers); then the lower river (8.28), the rest of the town, supplies, 3D figures and the peoples
 (8.3, 8.8, 8.14, 8.15), the dice's feel and the installable game (9.5, 9.6), folklore events and balance by simulation
-(11.10, 11.15), and the creative track (`CR-n`). **New (2026-12-19, D267):** the owner's 3D direction, Phase 17
-(looking closer, the rod's cast, full screen by taller paintings) for this game and the 3D handoff's track (`3D.n`),
-in three.js (D268). **Since D271 (2026-12-19):** the simulation first, everything that isn't graphics; the 3D game is
+(11.10, 11.15), and the creative track (`CR-n`). **Since D267 and D268 (2026-12-19):** the owner's 3D direction, Phase 17
+(looking closer, the rod's cast, full screen by taller paintings) and the 3D handoff's track (`3D.n`), in three.js. **Since D271 (2026-12-19):** the simulation first, everything that isn't graphics; the 3D game is
 built afterwards and hooked up to the engine, and this game stays for prototypes and placeholders. Phase 17's
 presentation tasks are parked for the 3D game, and the close-up at the water is off, behind `?closeup`. **Not yet seen by the owner in a browser:** the inn and the stew
 (8.32 to 8.37), the harvest (8.35), the City's mood (8.38), the standings (8.39), the player record (8.40),
@@ -45,7 +44,7 @@ ideas under [From our talks](#from-our-talks-not-yet-planned) are the owner's to
 | `D1`… | Decisions and their reasons | [docs/decisions.md](docs/decisions.md) |
 | `R1.1`… `§C.1`… | Vision, requirements, catalogues | [docs/spec.md](docs/spec.md) |
 | `0.1`…, `T.n` | Finished phases and tasks, task by task | [docs/history.md](docs/history.md) |
-| `Q-n`, `8.x`, `9.x`, `11.x`, `14.x`, `16.x` | Open questions, development still to do | here |
+| `Q-n`, `8.x`, `9.x`, `11.x`, `17.x`, `3D.n` | Open questions, development still to do | here |
 | `CR-n` | Creative work: art, writing, sound | here, [Creative work](#creative-work) |
 | | The owner's loose ideas: events, people, the story, items | [docs/ideas.md](docs/ideas.md), [docs/ideas/kashubian-lore.md](docs/ideas/kashubian-lore.md) |
 | | Claude's guesses and calls, for the owner to check | [docs/REVIEW.md](docs/REVIEW.md) |
@@ -81,33 +80,13 @@ testers' fixes, T.1–T.4. The done tasks of the phases below are there too.
 
 ## Phase 8: World and town
 
-Done, each in history.md: 8.1, 8.2, 8.4–8.7, 8.9, 8.12, 8.13, 8.16–8.27 and 8.29–8.43. The town, the inn, barter,
+Done, each in history.md: 8.1, 8.2, 8.4–8.7, 8.9, 8.12, 8.13, 8.16–8.27 and 8.29–8.44. The town, the inn, barter,
 the stew and the Alchemist came with Phase 10 (D123); the owner's map (D161) took the place of 8.1's placeholder
 shapes.
 
-- [x] **8.44** The dwarves' caravan as a sim of its own (D272; `docs/ideas.md`, "The dwarven caravan"). Its own state
-  and stream (`caravan`, a save version and a migration), in place of `tendCaravan`'s rolled day (D254):
-  - [x] The journey: leaving Ferrstad (spring d4; autumn d4 after Ferrstad's harvest, +0–3 after a wet summer), four
-    legs (5, 4, 4, 5 days), two nights in town out, 2 days in the City, one night back; each heavy rain, storm or snow
-    day on the road costs half a day (the town's weather); late, the City stay and then the town's first night give way.
-  - [x] Ferrstad's harvest (its own die, nudged by the town's year) and the spring goods (the town's winter, nudged).
-  - [x] The accident (1–2 on a d20 a journey, a rolled leg; d3÷2 days; bandits beaten off clean half the time; a hurt
-    dwarf stays at the inn to heal until the way back).
-  - [x] The size (autumn d12+8, spring d4+3, ±d4 by Ferrstad's mood), a third at the carts each night in shifts, the
-    rest lodging through the people pool.
-  - [x] The grain trader (D273): a named regular from the Breadbasket (placeholder, `content/people/`), autumn only,
-    in for the caravan's planned return night and waiting at the inn until it comes; brings from the Breadbasket's list.
-  - [x] The mood, 1–5, from its causes, at each arrival in town, kept with its reasons for Tier 2's event words.
-  - [x] The stew: the caravan's own lists by season, harvest, goods, lateness and mood (`content/rules/pantry.json`),
-    with new placeholder ingredients (goat cheese, smoked cheese, butter, smoked goat, dried goat, mead, bimber);
-    the caravan buying at the inn on the way home, the wife's larder short for a few days after.
-  - [x] Seen: an art sheet testbed stepping a year by seed; `npm run sim` running many years (how often late,
-    accidents, the mood's spread).
-  Built 2026-12-19: `src/engine/caravan.js`, `content/rules/caravan.json`, save version 50; measured in
-  `docs/history.md`, Claude's numbers on REVIEW.md.
 - [ ] **8.45** The grain trade (D273): the Breadbasket's harvest, a die of its own nudged by the town's (D259), kept
   in the save; a poor one makes tariff trouble likelier at the City's and Ferrstad's weekly rolls (D260, D263), a good
-  one rarer; the grain's price or plenty feeding the autumn caravan's mood. Seen on the art sheet and in `npm run sim`.
+  one rarer. Seen on the art sheet and in `npm run sim`.
   After 8.44.
 - [ ] **8.3** The rest of the town (R11.5, R10.4). Squares and triangles and plain lines until CR-5 and CR-13.
   - [ ] The scrap dealer (a codename, D180), who deals in equipment: unwanted gear traded for something they have,
@@ -174,9 +153,6 @@ the owner before it is built. **Since D271** the simulation comes first: 17.5 is
 and 17.4 are presentation, parked for the 3D game (built here only as a prototype, if at all), and the close-up at
 the water is switched off, behind `?closeup`.
 
-- [x] **17.1** The rod names its casting mechanic (R2.9, D269): a rod's `cast`, `click-scatter` the default and every
-  rod's; a second mechanic is a new value and its function in `CASTS`. Its tooltip line and the next mechanics wait
-  for that (Ideas for later).
 - [ ] **17.2** Clickable places in a scene (R22.1, R22.2): a spot's painting and a town place can list hotspots, each
   an area of the painting and the closer scene it opens, with a way back; the inn's table (D253) moves onto it.
   **Done: the close-up at the water** (D270, history.md), switched off since D271 (`?closeup`). *Parked for the 3D
@@ -282,8 +258,7 @@ the dials between groups and the see-saw (8.39) are built. None of the rest is a
 - **Clouds lit orange from below at dusk** (left for later in 12.5; the tints do for now).
 
 **A busier town** (`docs/ideas.md`, 2026-11-18 and 2026-11-19):
-- **Visitors**, as events like the junk collector: settlers coming with the seasons, the villagers, the dwarven caravan
-  twice a year (before winter and after), soldiers, tax collectors, travellers from the Wildlands.
+- **Visitors**, as events like the junk collector: settlers coming with the seasons, the villagers, soldiers, tax collectors, travellers from the Wildlands.
 - **The stew as the world sim's end result** (`docs/ideas.md`, 2026-12-13) is built (8.32, 8.35, 8.37: D255,
   D258, D259); the caravan brings its own lists since 8.44 (D272).
 - **Delayed effects** such as D165's cooking and morning greeting, taken back by D172 until the town is busier.
@@ -310,7 +285,9 @@ Not scheduled, and with less behind them than the above.
 
 - **More casting mechanics for rods** (the owner, 2026-12-19; R2.9, D269): **hold to charge** (a power bar; how full
   it is sets how far the cast goes, then it scatters), **a timing ring** (a marker swings; a tap in the sweet spot lands
-  tight, a miss scatters wide), **drag and throw** (drag back from the water and let go, like a slingshot). Each is a
+  tight, a miss scatters wide), **drag and throw** (drag back from the water and let go, like a slingshot). For the timing ring, the owner's earlier take: a bar with a
+  marker running up and down, the target area set by the rod's quality, the marker's speed by the wind, the scatter
+  (D85) carried over. Each is a
   value of a rod's `cast` and its function in `CASTS`; the first of them brings the tooltip line naming a mechanic that
   isn't the default (D269). Nothing more decided: which rods get them, and how the keyboard casts with them.
   **A view per mechanic** (the owner, 2026-12-19, after D270): drag to cast could fish from the full spot view, the
@@ -320,15 +297,8 @@ Not scheduled, and with less behind them than the above.
 - **Ice floes in winter** (the owner, 2026-12-13; `docs/ideas.md`): the water never freezes (D149), but winter could
   bring floes drifting on it. Nothing more decided.
 
-- **A precision timing bar for the cast**: tap a spot, a bar appears with a marker running up and down; the target
-  area depends on the rod's quality, the marker's speed on the wind. The scatter (D85) would carry over to it. The
-  owner's idea.
 - **Consumables as a hand of cards** along the bottom of the screen, to make using them more tempting. A loose idea from
   the owner, not a decision.
-- **Full screen, with the UI drawn over the game, as in WoW** (the owner, 2026-11-14): the scene fills the whole
-  screen and the panes, the log, the buff bar and the action bar sit on top of it, instead of beside and below it as
-  now. Touches the layout (`styles.css`, `fit` in `src/main.js`), the scene's sizing (D10, D93) and every pane. To
-  look into later; nothing decided.
 - **Catching the same fish again and again**: a hidden event or achievement for catching one released fish several
   times (D60).
 - **Every string in one sheet, for bulk edits and translation** (the owner, 2026-12-16; builds on D46): a tool that
@@ -341,6 +311,13 @@ Not scheduled, and with less behind them than the above.
 
 Loose ends, limits and things never seen working, found along the way (D182). Not tasks yet; each wants a word from
 the owner or a place in a phase.
+
+- **Left from Review 5 (2026-12-19):** fish-race learns its guide (`learn()`, up to 160 tries of 18,000 ticks per
+  speed pair) on the first press, on the page's thread: unmeasured, it may stall visibly on the slower laptop.
+  fish-swim's obstacles start from the play area's edge, not `view.right`, so on a wide screen the first appear
+  inside the view (looks only). `play: … again` matches the last minigame by game alone, so "again" after another
+  event's race reuses that race's seed. `npm run sim` empties the bucket by hand rather than through the engine.
+  `data-jump` stays on the page if the title is reached during Jump In (the browser checks only).
 
 - **The player record (8.40, D262):** the guest book has no page to read
   yet (with the lost fishers), and the record can't be exported (the owner: later). The cat's grudge isn't in the
@@ -526,12 +503,12 @@ stand in for what isn't modelled, as placeholder art does here (D105).
 
 **Done, in [docs/history.md](docs/history.md):** 3D.1, the brief's first draft.
 
-**Waiting on the owner (2026-12-19):** the three.js prototype of the still water's close-up
-([prototypes/3d-still-water/README.md](prototypes/3d-still-water/README.md)) has open questions: "Questions for the
-owner (aiming)" and "How it looks (the calls the owner should check)". The owner brings notes on it too; ask the
-questions as multiple-choice rounds, then fold the answers into the brief and the 3D.n tasks.
-The owner's two rounds of notes (2026-12-19) are built and their answers are in that README ("The owner's answers
-(aiming)"). Left for the 3D game: the engine scattering in metres (3D.2), so a given landing no longer skips the wild cast.
+**The three.js prototype** of the still water's close-up
+([prototypes/3d-still-water/README.md](prototypes/3d-still-water/README.md)): the owner's two rounds of notes
+(2026-12-19) are built and their answers are in that README ("The owner's answers (aiming)"); its "How it looks" calls
+are still the owner's to check, as multiple-choice rounds, folded into the brief and the 3D.n tasks after. Left for the
+3D game: the engine scattering in metres, so a given landing no longer skips the wild cast (a Known gap until a 3D.n
+task takes it).
 
 - [ ] **3D.2** A plan for every demo spot: a block-out laid out after its painting and the owner's photos, with the
   important details drawn in and named (each with its photo), the camera (height, facing, field of view, how far it
@@ -574,7 +551,7 @@ The owner's list of 2026-12-13, CR-23 and CR-24, is done.
   sheet (`src/scene/pond.js`): a version per season for each of the nine spots, and the Mage Tower's pool. *Replaces
   4.2's placeholder looks (each spot's `look` in `content/locations/`), each spot's close-up at the water (17.2,
   D270: for now the scene's own unpainted water, tinted as the spot), and 17.4's added sky and shore: each painting
-  grows taller to fill a phone's screen (D268).* Painted so far: still water (the pond, D115,
+  grows taller to fill a phone's screen (D268). Those two are parked with 17.2 and 17.4 since D271.* Painted so far: still water (the pond, D115,
   D116, D245; autumn, summer and winter, the winter from the owner's photos `docs/design/photo-winter-pond.jpg` and
   `photo-winter-cattails.jpg`, its water kept open, D149) and the reedy shore (D117, D118; all four seasons). The swamp (D158; all four seasons,
   from the photos in `docs/design/swamp/`), waiting on the owner's final pass, with the first picture under the
@@ -744,7 +721,7 @@ The owner's list of 2026-12-13, CR-23 and CR-24, is done.
 - [ ] **CR-17** Swimming fish drawn for swimming (R20.1): each fish its own side view, in its icon's colours, with a
   real swim. *Done as code for all 122 after the owner liked the carp trial (D131); the owner's markup, fish by fish,
   is what's left: `npm run sprite export swim-<fish>`. The stingray (a disc from above) is the roughest.*
-- [ ] **CR-26** The bobber close to (17.2, D270): the close-up at the water's bobber, at WoW's size on the owner's
+- [ ] **CR-26** The bobber close to (17.2, D270; *parked for the 3D game since D271*): the close-up at the water's bobber, at WoW's size on the owner's
   phone (about 32×48 CSS pixels), with its dipped frame, in each bobber item's colours. *Replaces `BOBBER_CLOSE` in
   `src/scene/sprites.js`, the near bobber grown, drawn as code.*
 - [ ] **CR-18** The logo (D135). *Replaces the first one in `src/scene/logo.js`: Pixelify Sans cut to pixels, gold

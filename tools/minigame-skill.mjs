@@ -323,7 +323,8 @@ ${openCreative()}
  */
 export async function takePictures(dir) {
   const { chromium } = await import('playwright');
-  const PORT = 8124;
+  // `VERIFY_PORT` as verify reads it (some machines allow only certain ports), one above it so the two can run at once.
+  const PORT = (Number(process.env.VERIFY_PORT) || 8123) + 1;
   const BASE = `http://localhost:${PORT}/`;
   mkdirSync(dir, { recursive: true });
   // serve run by node itself, not through npx and a shell: then killing it ends it, on Windows too.

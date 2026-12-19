@@ -136,8 +136,15 @@ export function checkQuests(names, errors, warnings) {
   for (const n of names.values()) {
     const engineSets = inList(ENGINE_WRITES, n.name);
     const engineReads = inList(ENGINE_READS, n.name);
-    if (n.read.length && !n.set.length && !engineSets) {
-      for (const r of n.read) errors.push(`${where(r)}: nothing sets the ${r.kind} "${n.name}"`);
+    if (n.read.length && !engineSets) {
+      // Flags and counters share the state's flags, timers have their own (state.timers): a read is met only by a
+      // set in its own store.
+      for (const r of n.read) {
+        if (n.set.some((s) => store(s) === store(r))) continue;
+        errors.push(n.set.length
+          ? `${where(r)}: the ${r.kind} "${n.name}" is only ever set as a ${n.set[0].kind}, so this read never sees it`
+          : `${where(r)}: nothing sets the ${r.kind} "${n.name}"`);
+      }
     }
     const unread = !n.read.length && !engineReads;
     const bySetter = [...new Set(n.set.filter((s) => !s.picked).map((s) => s.by))];
@@ -152,6 +159,8 @@ export function checkQuests(names, errors, warnings) {
   }
 }
 
+/** Which part of the state a name lives in: timers apart, flags and counters together. @param {Use} u */
+const store = (u) => (u.kind === 'timer' ? 'timers' : 'flags');
 /** @param {Use} u */
 const where = (u) => (u.event ? `content/events/${u.event}.md` : u.by);
 /** @param {Name} n */

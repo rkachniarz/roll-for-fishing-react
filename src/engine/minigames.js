@@ -37,9 +37,10 @@ export const MINIGAMES = ['fish-swim', 'fish-bombs', 'fish-race', 'cat-petting']
 
 /**
  * @typedef {{ game: string, species: string | null, gaps: number[], seed?: number, setup?: Record<string, any> | null,
- *   win: string, lose: string, moved: boolean }} Minigame  One under way (14.1): what was rolled for it (fish-swim's
- *   gaps, fish-bombs' and fish-race's seed), what the event set for it (fish-race's course and rival, D234), and
- *   where the event goes after.
+ *   win: string, lose: string, moved: boolean, ended?: 'won' | 'lost' }} Minigame  One under way (14.1): what was
+ *   rolled for it (fish-swim's gaps, fish-bombs' and fish-race's seed), what the event set for it (fish-race's course
+ *   and rival, D234), and where the event goes after; `ended` once the run is over and the page holds its end on
+ *   screen, so a game left then keeps the result.
  * @typedef {{ horizon: number, left: number, right: number }} PlayView  What the scene tells a run: the spot's
  *   horizon row (D169) and the visible scene's edges, the strips either side included (D93), in the play area's
  *   pixels.

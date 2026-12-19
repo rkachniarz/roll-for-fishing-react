@@ -56,7 +56,7 @@ screenshots stay reproducible.
   close-up the player can look up to see the weather** (the owner, 2026-12-19); this game's close-up is water to the
   top, since looking around is the 3D game's only (D268). **A spot may have several close-ups** (the owner,
   2026-12-19): with a plan of the scene, each is only another camera on the same water (the jetty, the reeds); this
-  game has one per spot.
+  game has one per spot (behind `?closeup` since D271).
 - **Full screen, with the log over the bottom of the scene** as WoW's chat frame, text with a shadow (R16.8, D268).
 - **The rod may decide the view too** (the owner, 2026-12-19): drag to cast fishing from the whole spot rather than
   the close-up, or each type of rod with its own type of view, so that each feels its own; a camera per rod type on
@@ -79,7 +79,7 @@ matter drawn in. The inn already works this way here: a box block-out after the 
 A spot's plan holds *(draft)*: a top view (shore line, water, reeds, trees, buildings, where the player stands), the
 camera (height, facing, field of view, how far it may turn), the depth of the water and what lies under it, the
 important details from the photos (each named, with the photo it comes from), and the clickable places with the closer
-scene each opens. The plans are in `plans/`, one per spot, made by task 3D.2.
+scene each opens. The plans will be in `plans/`, one per spot, once task 3D.2 settles their form.
 
 | Spot | Painting in this game | Plan |
 |---|---|---|

@@ -157,7 +157,13 @@ export function updateMinigame(now) {
     reported.add(key);
   }
   if (!isOver(status)) return;
-  if (!doneAt) doneAt = now + MINIGAME_HOLD_MS;
+  if (!doneAt) {
+    doneAt = now + MINIGAME_HOLD_MS;
+    // The result kept in the game and saved at once, so a reload or the title during the hold keeps a win
+    // (`ended`, read on loading); the event goes on once the hold is done.
+    setState({ ...state, minigame: { ...game, ended: status } });
+    save(state);
+  }
   else if (now >= doneAt) endMinigame(status === 'won');
 }
 
@@ -172,7 +178,10 @@ const isOver = (status) => status === 'won' || status === 'lost';
 function say(word) {
   const scale = scene.pixelScale();
   const at = scene.toClient(word.at);
-  if (word.tally) document.body.dataset[word.tally] = String(Number(document.body.dataset[word.tally] ?? 0) + 1);
+  if (word.tally) {
+    document.body.dataset[word.tally] = String(Number(document.body.dataset[word.tally] ?? 0) + 1);
+    reported.add(word.tally);
+  }
   if (word.sound) audio.play(/** @type {any} */ (word.sound));
   if (word.text) floatText({ text: word.text, tone: /** @type {any} */ (word.tone ?? 'roll'), at, scale, big: word.big });
   const then = word.then;

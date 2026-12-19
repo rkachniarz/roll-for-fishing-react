@@ -25,7 +25,8 @@ import { hideTip } from './tooltip.js';
 // ---------- The buff bar (R12.3-R12.7) ----------
 
 export const buffBar = createBuffBar($('buffBar'), (id) => {
-  if (!state) return;
+  // A minigame holds the bars (D210).
+  if (!state || state.minigame) return;
   // The dice still rolling land now, so what is drawn next is the state acted on (R7.6, D202).
   finishDice();
   setState(cancelBuff(state, id));

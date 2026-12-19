@@ -104,6 +104,9 @@ const SLIDERS = {
 //   start(seed, view)       a new run, waiting for the first tap or key
 //   step(run, dt, view)     the run moved on by dt seconds (at most 1/120 at a time)
 //   tap(run, point | null)  a tap at a point in the play area, or a key (null); the first one starts the run
+//   release(run)            optional: the press let go, for a game played by holding
+//   move(run, point|null, down)  optional: the pointer moved (down while pressed; null once it left), for dragging
+//   leave(run)              optional: the Leave button or Escape, for a game that never ends by itself
 //   run.over                null while it plays, then 'won' or 'lost'
 //   run.fx                  what happened lately, for the page to show once: { id, kind, x, y, at, ... }
 //
@@ -349,11 +352,40 @@ canvas.addEventListener('pointerdown', (e) => {
   e.preventDefault();
   if (!doneAt) run = tap(run, toPlay(e));
 });
+// The optional parts of the rules (see RULES): called only when the game has them.
+// The script is a module, so they aren't on window: `typeof` asks for each by name, safe when it isn't declared.
+const OPTIONAL = {
+  release: typeof release === 'function' ? release : null,
+  move: typeof move === 'function' ? move : null,
+  leave: typeof leave === 'function' ? leave : null,
+};
+const optional = (name) => OPTIONAL[name];
+window.addEventListener('pointerup', () => {
+  if (!doneAt && optional('release')) run = optional('release')(run);
+});
+canvas.addEventListener('pointermove', (e) => {
+  if (!doneAt && optional('move')) run = optional('move')(run, toPlay(e), e.buttons > 0);
+});
+canvas.addEventListener('pointerleave', () => {
+  if (!doneAt && optional('move')) run = optional('move')(run, null, false);
+});
+if (optional('leave')) {
+  const leaveButton = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Leave' });
+  leaveButton.addEventListener('click', () => {
+    if (!doneAt) run = optional('leave')(run);
+  });
+  document.getElementById('bar').prepend(leaveButton);
+}
 window.addEventListener('keydown', (e) => {
   if (e.code === 'Space') {
     e.preventDefault();
     if (!doneAt) run = tap(run, null);
+  } else if (e.key === 'Escape' && optional('leave')) {
+    if (!doneAt) run = optional('leave')(run);
   } else if (e.key === 'k' || e.key === 'K') toggleKnobs();
+});
+window.addEventListener('keyup', (e) => {
+  if (e.code === 'Space' && !doneAt && optional('release')) run = optional('release')(run);
 });
 document.getElementById('again').addEventListener('click', () => {
   seed = (seed + 1) >>> 0;

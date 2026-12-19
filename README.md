@@ -85,7 +85,7 @@ and the art sheet at `/art.html` there.
 | `src/engine/fish-race.js` | The fish race's rules (14.4, D234), ported from the owner's prototype: the course built from the seed, both fish's physics, the rival that learns the course; the fish's speeds and a spot's predators read from content; its numbers the `@knob` object `FISH_RACE` |
 | `src/engine/looks.js` | How a person looks (D187, D188): the parts of a face and their options per people, the skin, hair, eye and clothes colours, a look rolled part by part from a seed |
 | `src/engine/people.js` | Who someone is: a look with a name from their people's lists, the named townsfolk (`content/people/`), what a person holds inside (D240) and the generator that rolls it (`rollNpc`), strangers, the player's look; `Name the Role` or `Name Surname` on screen |
-| `src/engine/inn.js` | Who is in the inn (D242): the dice mock of the day's visits, sunrise to sunrise (D241), who is in at a moment, and what is remembered of each person (D243) |
+| `src/engine/inn.js` | Who is in the inn (D242): the day's visits, sunrise to sunrise (D241), from the people pool (D254), the caravan lodged from its sim (D272) and the grain trader (D273), who is in at a moment, and what is remembered of each person (D243) |
 | `src/engine/crowd.js` | The inn's crowd (D256): who is in now as the Who list and the room both read it, and the place each guest takes in the inn and at its big table, kept until they leave; a guest's tap, their name, job and a line |
 | `src/engine/time.js` | Game time: minutes per cast, days, seasons, part of the day |
 | `src/engine/sky.js` | Which way each spot looks (`look.facing`) and the shared 60° width of view; where a compass bearing falls in the picture (D166); the sun's and the moon's height and bearing, and the moon's 14-day phase (D167) |
@@ -157,7 +157,7 @@ and the art sheet at `/art.html` there.
 | `src/ui/map.js` | The map over the whole screen (12.1, D161): the paper, a circle per spot, the name at the top |
 | `src/ui/panels.js` | The panes: character (the paper doll), journal, bucket, bag (over the log), menu, settings; the barter, stew, inn jobs and aquarium window (`shopPane`) |
 | `src/ui/pot-picture.js` | The pot's picture in the stew window (D258): the rim, the broth, fish balls and flecks, a placeholder |
-| `src/ui/page.js` | The page's shared state (D235): the game being played, the cast, the settings, the save slot and saving, the scene, the sound, the log, what is open; each read live by the other parts, changed by its setter |
+| `src/ui/page.js` | The page's shared state (D235), and `CLOSE_UP`, the close-up at the water behind `?closeup` (D270, D271): the game being played, the cast, the settings, the save slot and saving, the scene, the sound, the log, what is open; each read live by the other parts, changed by its setter |
 | `src/ui/desk-dice.js` | The dice on the desk (D99): the strike's dice over the scene, and what waits for them to land and go; `shown()`, the state from before the strike (D202) |
 | `src/ui/dialogs.js` | The dialogs that wait for the player: a full bucket, two finds, an event's slide and its rolled die (R10, D192) |
 | `src/ui/bars.js` | What the buff bar's and the action bar's buttons do (R12.3, D96), and the adjustable line's depth window (D148) |

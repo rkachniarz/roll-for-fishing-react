@@ -11,7 +11,7 @@ import { finishMinigame, leaveDemo } from '../engine/events.js';
 import { owedLevels, settlePerks } from '../engine/perks.js';
 import { levelFor } from '../engine/state.js';
 import { content } from '../generated/content.js';
-import { deleteGame, exportGame, importGame, lastSlot, listSlots, retireGame, saveGame } from '../save.js';
+import { deleteGame, exportGame, importGame, lastSlot, listSlots, loadGame, retireGame, saveGame } from '../save.js';
 import { t } from '../strings.js';
 import { openCreation } from './creation.js';
 import { dropDice } from './desk-dice.js';
@@ -82,10 +82,13 @@ export function openTitle(view = 'main', imported, said) {
   const play = (saved) =>
     leave(() => {
       setSlot(saved.slot);
+      // Read again as the button is pressed: another tab may have played the slot since the title listed it, and the
+      // list's copy would write over that (the code review of 2026-12-19).
+      const stored = loadGame(storage, saved.slot).state ?? saved.state;
       // A character from before perks, or one that levelled up with an old
       // version, gets what its level gives at once (D96).
       // The player record laid over the slot's game (D262): the old cat as the player left it, in any slot.
-      const settled = settlePerks(joinPlayer(saved.state));
+      const settled = settlePerks(joinPlayer(stored));
       setState(settled.state);
       if (settled.taken.length) save(state);
       // A dive under way when the game was left is over: up for air (R20.3).
@@ -98,9 +101,10 @@ export function openTitle(view = 'main', imported, said) {
         setState(landJump(state).state);
         save(state);
       }
-      // So is a minigame, and lost (14.1): the event goes on to its slide for a loss.
+      // So is a minigame, and lost (14.1): the event goes on to its slide for a loss, unless the run was already over
+      // and only holding its end on screen (`ended`): then as it ended.
       if (state.minigame) {
-        setState(finishMinigame(state, false).state);
+        setState(finishMinigame(state, state.minigame.ended === 'won').state);
         save(state);
       }
       // Saved at a spot since switched off for the demo: where a new game starts (D228).

@@ -617,19 +617,23 @@ function tendCaravan(folk, now, dice, sim) {
     return { since: now, nights };
   };
   const stay = (/** @type {'out' | 'back'} */ way) => !caravan?.lodged.includes(way) && j[way]?.arrive === today;
-  if (stay('out')) {
-    const out = /** @type {import('./caravan.js').Stop} */ (j.out);
-    crew = crew ?? { hands: [] };
+  // The journey's hands, picked at its first stay: some familiar from the crew, the rest new (D254).
+  const pickHands = () => {
+    const known = [...(crew?.hands ?? [])];
     const count = Math.max(0, j.size - CARAVAN_PEOPLE.length);
-    const known = [...crew.hands];
     /** @type {number[]} */
     const hands = [];
     for (let i = 0; i < count; i++) {
       if (known.length && dice.getRandomNumber(1, 4) <= CARAVAN_FAMILIAR) hands.push(known.splice(dice.getRandomNumber(0, known.length - 1), 1)[0]);
       else hands.push(next++);
     }
-    const kept = [...crew.hands.filter((h) => !hands.includes(h)), ...hands];
+    const kept = [...(crew?.hands ?? []).filter((h) => !hands.includes(h)), ...hands];
     crew = { hands: kept.slice(Math.max(0, kept.length - CREW_KEPT)) };
+    return hands;
+  };
+  if (stay('out')) {
+    const out = /** @type {import('./caravan.js').Stop} */ (j.out);
+    const hands = pickHands();
     // A dwarf hurt on the first leg heals at the inn until the caravan comes back (D272): the last hand, lodging until
     // the planned return, put right then.
     const hurt = j.accident?.leg === 1 && j.accident.kind === 'dwarf' && hands.length ? hands[hands.length - 1] : undefined;
@@ -639,7 +643,10 @@ function tendCaravan(folk, now, dice, sim) {
     const back = /** @type {import('./caravan.js').Stop} */ (j.back);
     // The hurt dwarf rejoins: they leave with the rest.
     faces = faces.filter((f) => f.n !== caravan?.hurt);
-    caravan = { ...caravan, lodged: [...caravan.lodged, 'back'], homeward: true, named: lodge(caravan.members, back.nights) };
+    // No stay on the way out (a save from before 50 whose caravan had passed through by the new sim's days, D272):
+    // the hands are picked now.
+    const members = caravan.lodged.includes('out') ? caravan.members : pickHands();
+    caravan = { ...caravan, members, lodged: [...caravan.lodged, 'back'], homeward: true, named: lodge(members, back.nights) };
   }
   return { ...rest, faces, next, ...kept(caravan), ...(crew ? { crew } : {}) };
 }

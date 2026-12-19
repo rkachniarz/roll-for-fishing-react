@@ -89,7 +89,7 @@ port works section by section.
 | WORDS | Every word the page shows | Words only, `{name}` to fill in |
 | KNOBS | Every number the game is tuned by, one comment each | Mark each one (owner) or (guess) |
 | SLIDERS | The Knobs panel's ranges | One entry per knob worth tuning by hand |
-| RULES | `start`, `step`, `tap` and their helpers | The contract below |
+| RULES | `start`, `step`, `tap` (and `release`, `move`, `leave` if needed) and their helpers | The contract below |
 | DRAW | `drawRun`, `speak`, `COLOURS`, pixel patterns | Whole pixels, never scaled |
 | BACKDROP | What the game draws behind | Over a spot: set `SPOT_PICTURE` and `HORIZON`. Own view: the whole scene |
 | PAGE | The loop, input, scale, Knobs panel | Change only what the game needs, and say why in the spec |
@@ -103,7 +103,12 @@ These are the game's rules, not preferences. Breaking one means the port has to 
 2. **The rules are pure functions.** `start(seed, view)` returns a new run, waiting for the first tap or key.
    `step(run, dt, view)` returns the run `dt` seconds later. `tap(run, point)` takes a tap at a point in the play area,
    or `null` for Space; the first tap or key only starts the run. `run.over` is `null` while it plays, then `'won'` or
-   `'lost'`. Nothing happens before the first tap.
+   `'lost'`. Nothing happens before the first tap. Only when the game needs them, three more, which the template's
+   page calls if they exist: `release(run)`, the press let go (a game played by holding); `move(run, point, down)`,
+   the pointer moved over the play area, `down` while pressed, `null` once it left (a game played by dragging); and
+   `leave(run)`, the Leave button or Escape, for a game that never ends by itself (the page shows the button only
+   then). A countdown before play starts lives in the run too (`run.countdown`, seconds left), so the port can tell
+   it apart from play.
 3. **The rules never read a clock** (`Date.now`, `performance.now`), never touch the page, and **never use
    `Math.random`.** Every random draw comes from the run's own stream through `draw(run)`, or from a named die such as
    `rollD20(run)`, so the same seed and the same taps replay the same game. The page may use other randomness only

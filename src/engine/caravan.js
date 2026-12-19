@@ -283,8 +283,9 @@ function walk(j, caravan, d, dice, events) {
 function arrival(j, caravan, d, late, nights, dice) {
   const r = rules();
   const way = j.leg === 1 ? 'out' : 'back';
-  // Home before winter? Only autumn has a deadline: the last day of autumn.
-  const grim = way === 'back' && j.season === 'autumn' && d + nights + r.legs[3] > seasonStart(d) + TIME.seasonDays;
+  // Home before winter? Only autumn has a deadline: the last day of the autumn it left in (from the day it left, as a
+  // late return may itself fall in winter).
+  const grim = way === 'back' && j.season === 'autumn' && d + nights + r.legs[3] > seasonStart(j.leave) + TIME.seasonDays;
   const before = j.leg === 1 ? r.road.before : j.city?.days ?? r.road.before;
   const { wet } = countDays(caravan, j.since - before, d - 1);
   const { mood, reasons } = moodAt(j, { late: late > 0, grim, wet: wet >= r.road.wet });

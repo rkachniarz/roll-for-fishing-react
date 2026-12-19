@@ -334,62 +334,24 @@ Nothing here is decided yet: once every group is in, they become world-sim data 
 
 ### The dwarven caravan
 
-**Refined (2026-12-19, D272), built the same day (8.44, `src/engine/caravan.js`):** the journey, the mood, the size and
-the stew; the numbers there replace the guesses below. The orders, the haggling and the gifts are still ideas, and
-the mood is kept with its reasons for them (Tier 2).
-
-**The route.** The caravan sets out from Ferrstad, stays two nights in town, goes on to the City (Kolradia's capital),
-comes back, stays one night, and goes home. Spring and autumn take the same route.
-
-**Twice a year, before and after winter.**
-
-- **Autumn:** they bring their harvest and trade it for supplies, mostly food and wood, and take crafting orders. They
-  must reach the City and get back home after their harvest but before the first day of winter. The window is tight,
-  with 28-day seasons and the cities some way apart, and a wet summer that delays the harvest makes it tighter. When
-  time runs short they cut their stay in town short. They carry goods their city needs, so they never give up on
-  getting home. (d12+8) dwarves.
-- **Over winter** the dwarves craft the goods ordered in autumn. A cold winter with a lot of snow keeps them inside the
-  mountain, so they make more goods, and better ones.
-- **Spring:** they set out from Ferrstad on day d4 of spring, carrying the winter's goods to sell. An easier journey.
-  (d4+3) dwarves.
-
-**What they bring to eat:** as in "What goes into the stew" in "The town and the lands around it" (below), for both
-caravans. That list gets polished before the requirements are written.
-
-**Carts and rams.** Mostly carts drawn by Giant Dwarven Rams, plus pack rams. The autumn caravan has at least two carts
-(food and wood); the spring one has one cart or none, and mostly packs. The numbers are still to be worked out. The
-rams walk at an ox's pace or a little faster, once the map gives the distances and the day's travel (`docs/sources.md`,
-"Caravan pace": a laden ox wagon makes about 12-15 miles, 19-24 km, a day).
-
-**The caravan's mood,** strongest first:
-
-1. **An accident on the road,** rare (1-2 on a d20, rolled once per journey; if it happens, a roll decides which of
-   the four legs). Bandits, or a ram or a dwarf hurt. An accident on the last leg, from town home to Ferrstad, costs
-   the town nothing, but it can come up in what they say next time ("Last time we travelled, things got rough"). Stronger than anything else, and it snowballs: it slows them, so they are likely to run late too, and a hurt
-   dwarf or ram means a smaller caravan arrives, with news of why. It never harms the player's order.
-2. **Autumn:** how good their summer harvest was. **Spring:** how good the goods they bring are, which follows how
-   harsh the winter was, with some wiggle.
-3. **What has happened in Ferrstad.** Later a source of gossip and dialogue; to begin with a d100 on a bell curve,
-   terrible on the left, amazing on the right, with generic lines. Since 8.42, Ferrstad's mood (D263) can stand in for
-   the d100: `cityMood(state, 'ferrstad')`, or the caravan dwarves' `ferrstadNews`.
-4. **Running late.** Arriving in town later than planned, they cut the first stay short, which sours the mood a
-   little but is no catastrophe. Real lateness bites on the way back, once they know they can't make it home before
-   winter and can do little about it: the one-night return stay is the grim one.
-5. **Rain on the road,** either way. They may grumble about the human lands' weather.
+**Built (8.44, D272, `src/engine/caravan.js`, `content/rules/caravan.json`):** the route, the two seasons, the
+journey and its lateness, the size, the accident, the mood and its causes, what they bring to the stew and the faces
+from the people pool (D254). What follows is what is still an idea; the mood is kept with its reasons for it (Tier 2).
 
 **What the mood does:** flavour in what they say. In a good mood they let the player haggle for a better price (a
 luck roll, at a lower DC). In a bad mood they take no orders at all, unless the player first gives them something they
 like for free: the same things orders are paid in (a fish they like, or an item of high quality), so in effect it
-adds to the price, and it can lift their mood. Food and drink (what they eat and drink at the inn, what they put in the stew) is for later.
+adds to the price, and it can lift their mood. An accident on the last leg can come up in what they say next time
+("Last time we travelled, things got rough"); they may grumble about the human lands' weather.
 
-**The people.** The dwarves stay at the inn, and some of them always guard the caravan, in shifts. The caravan master
-and his child come every time; the others are rolled from a pool and may come again in later caravans, the way the
-fish pool keeps its fish: a player seeing their second caravan should know most of the faces. The first caravan is
-the master, his child and a band of rolled dwarves. The child is a young adult (the game has no children), and since
-dwarves live long, everyone stays roughly the same over the years. Being the master's child is flavour and a constant,
-perhaps a source of events. How many come is
-mostly flavour: how packed the town and the inn are. A very early idea: any dwarf may carry an event of their own, so
-a bigger caravan means a better chance of one.
+**Over winter** the dwarves craft the goods ordered in autumn; a cold winter with a lot of snow keeps them inside the
+mountain, so they make more goods, and better ones (the spring goods' quality is built; the orders aren't).
+
+**Carts and rams.** Mostly carts drawn by Giant Dwarven Rams, plus pack rams. The autumn caravan has at least two carts
+(food and wood); the spring one has one cart or none, and mostly packs. The numbers are still to be worked out.
+
+**The people.** Being the master's child is flavour and a constant, perhaps a source of events. A very early idea:
+any dwarf may carry an event of their own, so a bigger caravan means a better chance of one.
 
 **For the player (first ideas):**
 
@@ -908,7 +870,6 @@ shared pot, its guests, traits, the wife's larder and give to take (8.32, D255);
 the pot's picture (8.37, D258); the harvest shifting what the rings bring (8.35, D259). **What each home brings, by
 season** is now `content/rules/pantry.json`. Still open:
 
-- **The caravans** shifting the lists, as the harvests do (8.44, D272).
 - **The grain trader bringing to the larder** too, not only to the pot (the owner's note for later, D273).
 - **The innkeeper's wife** is never seen, but she cooks the more complicated dishes; they just appear on the table in
   the other section of the back rooms.

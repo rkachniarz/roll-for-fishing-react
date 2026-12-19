@@ -1848,8 +1848,8 @@ and D219 (the last with all of the phase stood in on the engine before it); what
 ## The dwarves' caravan (2026-12-19)
 
 - **8.44** The caravan as a sim of its own (D272, D273): `src/engine/caravan.js`, kept in the save as `caravan` with
-  its own stream (save version 50; an old save gets it as a new game starts it, and a caravan the old rolled day
-  already brought this season is marked home so it doesn't come twice). Each journey is planned on its season's
+  its own stream (save version 50; stepped by `stepTime` after the moods and before the inn's sunrise;
+  an old save gets it as a new game starts it, and a caravan the old rolled day already brought this season is marked home so it doesn't come twice). Each journey is planned on its season's
   first day with every die rolled then (the day it leaves, the wet summer's delay, Ferrstad's harvest or the spring
   goods on 2d6 nudged by the town's year or winter, the size, the accident), and walked day by day on the town's
   weather, tallied per day (`dayClass`). The inn lodges it from the sim: the master, his child and its hands, a third
@@ -1873,3 +1873,32 @@ and D219 (the last with all of the phase stood in on the engine before it); what
 - **The pork's lift on the bowls** (8.37's season test, `test/inn-jobs.test.js`): with the caravan's own protein in
   the pot the plain bowls are longer (216 minutes) and the pork lengthens them to 241 (×1.12, from over ×1.2); the test
   now asks ×1.1.
+
+## Review 5 (2026-12-19)
+
+A code and doc review of everything since Review 4 (`881e6de`, 2026-12-06) up to the caravan (`d9a3850`), the 3D
+prototype left out: five reviewers (the engine's world and economy; the minigames; the page; the scene, tools and
+tests; the docs), each finding checked in the code before it was fixed. Measured: 712 unit tests and every browser
+check pass.
+
+- **The caravan (D272):** an autumn save from before version 50 whose caravan was still coming, taken up after the new
+  sim had already passed through town, lodged no hands on the way back (the out stay picks them); the inn now picks
+  them on the way back when there was no stay out. The return's "grim" (home after autumn's end) measured against the
+  season of the arrival, so a return slipped into winter was never grim; now against the autumn it left in. The
+  road's legs are tested against `content/rules/homes.json`, their other home.
+- **Minigames:** a run won and then left during the hold at its end (a reload, the title) was a loss on loading (D206
+  meant a run under way): the result is kept in `state.minigame.ended` and saved the moment it's over. The buff bar
+  could cancel a buff during one (D210 holds the bars). A toss's tally for the browser checks outlived the run.
+- **The title:** Continue and Load opened the slot as the title had listed it, so a slot played meanwhile in another
+  tab was written over; the slot is read again as the button is pressed.
+- **The content check:** `in-inn grain-trader` was refused though the trader is on the inn's list (D273); a broken
+  `src/engine/inn.js` switched the `in-inn` check off without a word. The quest check (8.31, D238) took a timer read
+  as met by a flag or counter of the same name and the other way round; a read is now met only in its own store
+  (`test/quests.test.js`).
+- **The minigame kit (D227):** its contract and template still taught only `start`, `step` and `tap`; they now have
+  `release`, `move` and `leave` (D236, D252) and the countdown. Its pictures served on a fixed port; it now follows
+  `VERIFY_PORT`.
+- **The docs:** done tasks out of DEV_PLAN (8.44, 17.1), D271 carried into R2.3, CR-1, CR-26 and the 3D brief, the
+  built half of the caravan's ideas cut, D272's "built" paragraph moved here, a requirement in 8.45 that no decision
+  held taken out (asked on REVIEW.md), REVIEW items that only stated a fact given a question, stale pointers (the
+  prototype's questions, `plans/`), README's rows for the inn and the page, tech-stack.md's word on the 3D game.
