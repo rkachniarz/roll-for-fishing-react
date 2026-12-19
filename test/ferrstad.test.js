@@ -177,9 +177,9 @@ test("only dwarves carry Ferrstad's news, as it was when they left home five day
   assert.equal(carried.faces[1].ferrstadNews, undefined, 'a City trader knows nothing of it');
   assert.equal(carried.faces[2].ferrstadNews, undefined, 'one come before carries none');
   assert.equal(carried.faces[0].news, undefined, "the City's news is a field of its own");
-  const homeward = { ...folk, faces: [{ ...folk.faces[0], caravan: true }], caravan: /** @type {any} */ ({ stage: 'done' }) };
+  const homeward = { ...folk, faces: [{ ...folk.faces[0], caravan: true }], caravan: /** @type {any} */ ({ homeward: true }) };
   assert.equal(carryNews(homeward, 1, f, now, 'ferrstad').faces[0].ferrstadNews, undefined, 'a caravan hand on the way home');
-  const outward = { ...homeward, caravan: /** @type {any} */ ({ stage: 'city' }) };
+  const outward = { ...homeward, caravan: /** @type {any} */ ({ lodged: ['out'] }) };
   assert.equal(carryNews(outward, 1, f, now, 'ferrstad').faces[0].ferrstadNews?.mood, 'grieving', 'a caravan hand on the way out');
   // The inn hears the newest, as of the City.
   assert.equal(hear(f, [carried.faces[0].ferrstadNews]).heard.mood, 'grieving');

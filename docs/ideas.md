@@ -334,8 +334,9 @@ Nothing here is decided yet: once every group is in, they become world-sim data 
 
 ### The dwarven caravan
 
-**Refined (2026-12-19, D272):** the journey, the mood, the size and the stew are task 8.44; the numbers there replace
-the guesses below. The orders, the haggling and the gifts are still ideas.
+**Refined (2026-12-19, D272), built the same day (8.44, `src/engine/caravan.js`):** the journey, the mood, the size and
+the stew; the numbers there replace the guesses below. The orders, the haggling and the gifts are still ideas, and
+the mood is kept with its reasons for them (Tier 2).
 
 **The route.** The caravan sets out from Ferrstad, stays two nights in town, goes on to the City (Kolradia's capital),
 comes back, stays one night, and goes home. Spring and autumn take the same route.

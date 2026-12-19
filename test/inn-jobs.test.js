@@ -10,6 +10,7 @@ import { passTime } from '../src/engine/passage.js';
 import { remember, standingWithPlayer, stepInn } from '../src/engine/inn.js';
 import { clock } from '../src/engine/time.js';
 import { bowlOf, eatenBy, emptyStew, ingredient, isHearty, lastSunrise, lifeOf, potPicture, putFish, quicken, stageOf, stepStew } from '../src/engine/stew.js';
+import { stepCaravan } from '../src/engine/caravan.js';
 import { JOB_EFFECTS, doJob, jobsHere, peopleJob, rollJobsDay, stepJobs, toFillet } from '../src/engine/inn-jobs.js';
 import { createRng, deriveSeed } from '../src/rng.js';
 import { diceFor } from '../src/dice.js';
@@ -333,7 +334,9 @@ test("over a season the jobs feed the pot and a good pot warms the guests: more 
   const bream = fish('common-bream', 45);
   /** @param {('fillet' | 'dishes' | 'larder')[]} doing */
   const season = (doing) => {
-    const state = { seed: s.seed, time: s.time, inn: structuredClone(s.inn), stew: structuredClone(s.stew), character: s.character, flags: {}, timers: {} };
+    // The caravan's sim as the game steps it (D272), on the start's weather.
+    const state = { seed: s.seed, time: s.time, inn: structuredClone(s.inn), stew: structuredClone(s.stew), character: s.character, flags: {}, timers: {}, weather: s.weather, harvest: s.harvest, ferrstad: s.ferrstad, caravan: structuredClone(s.caravan) };
+    const cd = diceFor(createRng(s.streams.caravan));
     const dice = diceFor(createRng(deriveSeed(s.seed, 'stew')));
     const inn = diceFor(createRng(s.streams.inn));
     const jd = diceFor(createRng(deriveSeed(s.seed, 'jobs')));
@@ -346,6 +349,7 @@ test("over a season the jobs feed the pot and a good pot warms the guests: more 
       const before = state.time;
       const day = state.inn.day;
       state.time += 30;
+      stepCaravan(state, cd);
       stepInn(state, inn);
       stepStew(state, before, [day, state.inn.day], dice);
       stepJobs(state, jd);
@@ -371,7 +375,8 @@ test("over a season the jobs feed the pot and a good pot warms the guests: more 
   const prep = content.rules.pantry.fish.balls.prep * rules.timeScale;
   assert.equal(plain.soonest - helped.soonest, Math.round((prep * jobs.fillet.prep) / 100), 'filleted, the fish reaches the pot sooner');
   assert.ok(helped.kinds > plain.kinds, `more kinds potent of an evening: ${plain.kinds.toFixed(1)} to ${helped.kinds.toFixed(1)}`);
-  assert.ok(helped.minutes > plain.minutes * 1.2, `longer bowls with the pork: ${plain.minutes.toFixed(0)} to ${helped.minutes.toFixed(0)} minutes`);
+  // ×1.1: since the caravan's sim (D272) brings its own protein, the plain pot's bowls are longer too (history.md, 8.44).
+  assert.ok(helped.minutes > plain.minutes * 1.1, `longer bowls with the pork: ${plain.minutes.toFixed(0)} to ${helped.minutes.toFixed(0)} minutes`);
   assert.ok(helped.pork > 0.05 && helped.pork < 0.2 && plain.pork === 0, `the pork potent at supper on ${(100 * helped.pork).toFixed(0)}% of evenings`);
   assert.ok(plain.glad > 0, 'guests turn glad at a good pot with the player\'s fish');
   assert.ok(plain.liked > 0, `a season of the player's fish: ${plain.liked} guests Liked`);

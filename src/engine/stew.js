@@ -38,7 +38,10 @@
 import { content } from '../generated/content.js';
 import { RARITIES, fishWeight } from './fish.js';
 import { clock } from './time.js';
-import { changeMemory, dayParts, isLocal, memoryKey, standingWithPlayer, visitor } from './inn.js';
+import { CARAVAN_PEOPLE, changeMemory, dayParts, isLocal, memoryKey, standingWithPlayer, visitor } from './inn.js';
+import { caravanBrings, larderShort } from './caravan.js';
+
+const DAY = 24 * 60;
 import { listedVisits, reallyIn } from './crowd.js';
 import { bringing, homeGrade } from './harvest.js';
 
@@ -419,7 +422,7 @@ export function eatsAt(visit) {
  * (`eatsAt`) eats a bowl; on a slow day (fewer than `wife.below` kinds of food in the pot) the innkeeper's wife may add
  * from her larder; a player's fish that turns potent in the
  * step is told (`stew-ready`); what is gone is taken out. Changes `state` in place.
- * @param {{ seed: number, time: number, stew?: Stew, inn?: import('./inn.js').Inn, flags?: Record<string, unknown>, bags?: unknown[], harvest?: import('./harvest.js').Harvest }} state
+ * @param {{ seed: number, time: number, stew?: Stew, inn?: import('./inn.js').Inn, flags?: Record<string, unknown>, bags?: unknown[], harvest?: import('./harvest.js').Harvest, caravan?: import('./caravan.js').Caravan }} state
  * @param {number} before
  * @param {(InnDay | undefined)[]} days  The days whose visits may fall in the step: the one before the step and the
  *   one after (the same at any step but a sunrise's).
@@ -441,7 +444,8 @@ export function stepStew(state, before, days, dice) {
   const grandmaIn = (/** @type {number} */ t) => visits.some((v) => v.id === 'onion-grandma' && v.arrive <= t && t < v.leave);
   for (const visit of visits) {
     // A lodger brings on the first day of their stay only, and eats every day of it (the owner, 2026-12-16).
-    if (within(visit.arrive) && !(visit.lodging && !visit.first)) happenings.push({ at: visit.arrive, eats: false, visit });
+    // The caravan's dwarves bring nothing of their own: the caravan brings for them, below (D272).
+    if (within(visit.arrive) && !(visit.lodging && !visit.first) && !visit.caravan) happenings.push({ at: visit.arrive, eats: false, visit });
     const meal = eatsAt(visit);
     if (within(meal)) happenings.push({ at: meal, eats: true, visit });
   }
@@ -465,9 +469,15 @@ export function stepStew(state, before, days, dice) {
   // The swineherd's pork, a few days after the player washed the dishes (D258).
   const due = (stew.pork ?? []).filter(within);
   for (const at of due) pot = [...pot, brought(content.rules.stew.jobs.dishes.brings, 'swineherd', at, stew)];
+  // The dwarves' caravan (D272): what it brings goes in at supper on the day it arrives in town.
+  for (const { day, items } of caravanBrings(state.caravan)) {
+    const at = dayParts(day * DAY + 12 * 60).find((p) => p.part === content.rules.stew.supper)?.from;
+    if (at !== undefined && within(at)) for (const id of items) pot = [...pot, brought(id, CARAVAN_PEOPLE[0], at, stew)];
+  }
   const { wife } = content.rules.stew;
   const kinds = new Set(pot.filter((i) => edible(i, now)).map(foodKind));
-  if (kinds.size < wife.below && dice.roll100() <= wife.chance) {
+  // For a few days after the caravan bought at the inn on its way home, her larder is short (D272): no draw at all.
+  if (!larderShort(state.caravan, Math.floor(now / DAY)) && kinds.size < wife.below && dice.roll100() <= wife.chance) {
     const larder = content.rules.pantry.larder;
     pot = [...pot, brought(larder[dice.getRandomNumber(0, larder.length - 1)], 'wife', now, stew)];
   }

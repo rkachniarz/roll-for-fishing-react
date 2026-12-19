@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/person.schema.json",
+  "id": "grain-trader",
+  "placeholder": true,
+  "people": "human",
+  "sex": "m",
+  "group": "kingdom",
+  "role": "Grain Trader",
+  "home": "breadbasket",
+  "land": false,
+  "born": -52,
+  "yearsByLake": 0,
+  "status": "alive",
+  "named": true,
+  "traits": ["talkative", "thrifty", "honest"],
+  "mood": "content",
+  "goals": { "visit": "trade", "life": "wealth" },
+  "relationships": [{ "person": "caravan-master", "standing": "liked" }]
+}

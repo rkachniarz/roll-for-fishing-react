@@ -4,8 +4,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  ARRIVAL_WEIGHTS, AWAY_KEPT, CARAVAN, CARAVAN_PEOPLE, CARAVAN_FAMILIAR, CARAVAN_NIGHTS, CARAVAN_SIZE, CARAVAN_TRIP, CREW_KEPT, GATHERING,
-  LEAVE_ONE_IN, LOCALS_SIZE, LODGING, REGULARS, TAX_ROUNDS, TRAVELLERS_A_DAY, WALK_IN, arrivalWeights, crewNumbers, caravanAbout, changeMemory, dayParts, firstFolk, forget, guestNpc, inTheInn, isLocal,
+  ARRIVAL_WEIGHTS, AWAY_KEPT, CARAVAN_PEOPLE, CARAVAN_FAMILIAR, CREW_KEPT, GATHERING, GRAIN_TRADER,
+  LEAVE_ONE_IN, LOCALS_SIZE, LODGING, REGULARS, TAX_ROUNDS, TRAVELLERS_A_DAY, WALK_IN, arrivalWeights, crewNumbers, changeMemory, dayParts, firstFolk, forget, guestNpc, inTheInn, isLocal,
   localWeights, memoryKey, remember, rollInnDay, standingWithPlayer, tendPeople, visitor, walkIn,
 } from '../src/engine/inn.js';
 import { GUEST_GROUPS, namedNpc, rollNpc, rollPerson } from '../src/engine/people.js';
@@ -17,6 +17,7 @@ import { SAVE_VERSION, deserialize, diceFrom, newGame, serialize } from '../src/
 import { stepTime } from '../src/engine/passage.js';
 import { paneHere } from '../src/engine/hotspots.js';
 import { eatsAt } from '../src/engine/stew.js';
+import { caravanAbout, runCaravan } from '../src/engine/caravan.js';
 
 const DAY = 24 * 60;
 const dice = (/** @type {number} */ seed) => diceFor(createRng(seed));
@@ -137,9 +138,10 @@ test('every named person reads whole', () => {
 /**
  * A run of days, the people about tended and each day remembered one after another, as the game does (D254).
  * @param {number} days
- * @param {{ seed?: number, each?: (d: number, folk: import('../src/engine/inn.js').Folk, day: import('../src/engine/inn.js').InnDay) => void }} [how]
+ * @param {{ seed?: number, each?: (d: number, folk: import('../src/engine/inn.js').Folk, day: import('../src/engine/inn.js').InnDay) => void, sims?: import('../src/engine/caravan.js').Caravan[] }} [how]
+ *   `sims`: the caravan's sim by day (`caravanDays`); without it no caravan comes.
  */
-function run(days, { seed = 1, each } = {}) {
+function run(days, { seed = 1, each, sims } = {}) {
   let folk = firstFolk(seed, 12 * 60);
   /** @type {import('../src/engine/inn.js').Memories} */
   let memories = {};
@@ -147,7 +149,7 @@ function run(days, { seed = 1, each } = {}) {
   const d6 = dice(seed * 1000 + 7);
   for (let d = 0; d < days; d++) {
     const noon = d * DAY + 12 * 60;
-    if (d) folk = tendPeople(folk, noon, d6);
+    if (d) folk = tendPeople(folk, noon, d6, 'calm', 'calm', sims?.[d]);
     const day = rollInnDay(noon, d6, folk);
     memories = remember(forget(memories, folk), day);
     rolled.push(day);
@@ -224,7 +226,20 @@ const MOST_NIGHTS = Math.max(...Object.values(LODGING).map(([, most]) => most));
 const mostAbout = (seed) =>
   Math.max(LOCALS_SIZE, firstFolk(seed, 12 * 60).faces.length) +
   (Math.max(...Object.values(TRAVELLERS_A_DAY).flat()) + 1) * MOST_NIGHTS +
-  2 + Math.max(...Object.values(CARAVAN_SIZE).map(([, most]) => most));
+  content.rules.caravan.size.autumn.die + content.rules.caravan.size.autumn.add + content.rules.caravan.size.mood;
+
+/**
+ * The caravan's sim (D272) day by day, on its own world from the start of spring: what `stepTime` would hand the inn
+ * at each day's sunrise.
+ * @param {number} seed @param {number} days
+ * @returns {import('../src/engine/caravan.js').Caravan[]}
+ */
+function caravanDays(seed, days) {
+  /** @type {import('../src/engine/caravan.js').Caravan[]} */
+  const sims = [];
+  runCaravan(seed, days, { day: (w) => sims.push(structuredClone(w.caravan)) });
+  return sims;
+}
 const locals = (/** @type {import('../src/engine/inn.js').Folk} */ folk) => folk.faces.filter((f) => isLocal(f.group));
 const lodgers = (/** @type {import('../src/engine/inn.js').Folk} */ folk) => folk.faces.filter((f) => !isLocal(f.group));
 
@@ -320,11 +335,10 @@ test('the locals stay for years, a newcomer for one who moves away (D254)', () =
   assert.ok(LEAVE_ONE_IN.villagers > 112 * 5);
 });
 
-test('the season shifts who arrives: the tax rounds, a quieter winter, no dwarf alone with the caravan about, the gathering (D254)', () => {
-  assert.ok(caravanAbout(on('spring', CARAVAN.spring[0])) && caravanAbout(on('autumn', CARAVAN.autumn[1] + CARAVAN_NIGHTS.out + CARAVAN_TRIP)));
-  assert.ok(!caravanAbout(on('summer', 5)) && !caravanAbout(on('winter', 20)) && !caravanAbout(on('autumn', 2)));
-  const w = (/** @type {{ season: string, day: number }} */ c) => Object.fromEntries(arrivalWeights(c));
-  assert.equal(w(on('spring', 3)).dwarves, 0);
+test('the season shifts who arrives: the tax rounds, a quieter winter, no dwarf alone with the caravan about, the gathering (D254, D272)', () => {
+  const w = (/** @type {{ season: string, day: number }} */ c, about = false) => Object.fromEntries(arrivalWeights(c, 'calm', 'calm', about));
+  assert.equal(w(on('spring', 3), true).dwarves, 0);
+  assert.equal(w(on('spring', 3)).dwarves, ARRIVAL_WEIGHTS.dwarves);
   assert.equal(w(on('summer', 3)).dwarves, ARRIVAL_WEIGHTS.dwarves);
   const lw = (/** @type {{ season: string, day: number }} */ c) => Object.fromEntries(localWeights(c));
   assert.ok(lw(on('autumn', 5)).villagers > lw(on('summer', 5)).villagers);
@@ -335,8 +349,10 @@ test('the season shifts who arrives: the tax rounds, a quieter winter, no dwarf 
   for (const seed of [1, 2, 3, 4]) {
     /** @type {Set<number>} */
     let before = new Set();
+    const sims = caravanDays(seed, 3 * 112);
     run(3 * 112, {
       seed,
+      sims,
       each: (d, folk) => {
         const c = clock(d * DAY + 12 * 60);
         const fresh = lodgers(folk).filter((f) => !f.caravan && !before.has(f.n));
@@ -346,7 +362,7 @@ test('the season shifts who arrives: the tax rounds, a quieter winter, no dwarf 
           b.kingdom += fresh.filter((f) => f.group === 'kingdom').length;
           b.days++;
         }
-        if (caravanAbout(c)) loneDwarvesWithCaravan += fresh.filter((f) => f.group === 'dwarves').length;
+        if (caravanAbout(sims[d], d)) loneDwarvesWithCaravan += fresh.filter((f) => f.group === 'dwarves').length;
         before = new Set(folk.faces.map((f) => f.n));
       },
     });
@@ -359,43 +375,46 @@ test('the season shifts who arrives: the tax rounds, a quieter winter, no dwarf 
   assert.equal(loneDwarvesWithCaravan, 0, 'no dwarf travelling alone while the caravan is about');
 });
 
-test('the caravan comes as a group twice a year: its master, his child and a few dwarves, two nights out and one back (D254)', () => {
-  /** @type {{ d: number, season: string, day: number, hands: import('../src/engine/inn.js').Face[], named?: { since: number, nights: number } }[]} */
+test('the caravan comes as its sim has it: its master, his child and its hands, a third at the carts each night (D254, D272)', () => {
+  const sims = caravanDays(6, 3 * 112);
+  /** @type {{ d: number, way: 'out' | 'back', journey: import('../src/engine/caravan.js').Journey, hands: import('../src/engine/inn.js').Face[], named?: { since: number, nights: number } }[]} */
   const comings = [];
   /** @type {Set<number>} */
   let before = new Set();
-  let beforeNamed = /** @type {{ since: number, nights: number } | undefined} */ (undefined);
+  const { watch } = content.rules.caravan;
   const { folk } = run(3 * 112, {
     seed: 6,
+    sims,
     each: (d, f, day) => {
-      const c = clock(d * DAY + 12 * 60);
+      const j = sims[d]?.journey;
       const hands = f.faces.filter((x) => x.caravan && !before.has(x.n));
-      const named = f.caravan?.named;
-      if (hands.length || (named && named !== beforeNamed)) comings.push({ d, season: c.season, day: c.day, hands, named });
+      for (const way of /** @type {const} */ (['out', 'back'])) if (d && j?.[way]?.arrive === d) comings.push({ d, way, journey: j, hands, named: f.caravan?.named });
       before = new Set(f.faces.map((x) => x.n));
-      beforeNamed = named;
-      // Everyone with the caravan is in the inn that day, lodging: the master and his child by name.
-      for (const x of f.faces.filter((y) => y.caravan)) assert.ok(day.visits.some((v) => v.guest === x.n && v.lodging), `guest/${x.n}`);
-      for (const id of CARAVAN_PEOPLE) assert.equal(day.visits.some((v) => v.id === id && v.lodging), Boolean(named), `${id} on day ${d}`);
+      // Every hand lodging is in the inn that day unless at the carts; about a third watch each night, never all.
+      const lodging = f.faces.filter((y) => y.caravan);
+      const watching = lodging.filter((y) => y.watch?.includes(d));
+      for (const x of lodging) assert.equal(day.visits.some((v) => v.guest === x.n && v.lodging && v.caravan), !watching.includes(x), `guest/${x.n} on day ${d}`);
+      if (lodging.length >= watch) assert.ok(watching.length >= 1 && watching.length <= Math.ceil(lodging.length / watch), `${watching.length} of ${lodging.length} watching`);
+      for (const id of CARAVAN_PEOPLE) assert.equal(day.visits.some((v) => v.id === id && v.lodging && v.caravan), Boolean(f.caravan?.named), `${id} on day ${d}`);
     },
   });
-  // Two comings a caravan (out and back), two caravans a year, three years.
-  assert.equal(comings.length, 2 * 2 * 3, comings.map((x) => `${x.season} ${x.day}`).join());
+  // Two comings a journey (out and back), two journeys a year, three years (the first spring's comes on day 6 or later).
+  assert.equal(comings.length, 2 * 2 * 3, comings.map((x) => `${x.way} ${x.d}`).join());
   /** @type {number[][]} */
   const hands = [];
   for (let k = 0; k < comings.length; k += 2) {
     const out = comings[k];
     const back = comings[k + 1];
-    const window = CARAVAN[out.season];
-    assert.ok(out.day >= window[0] && out.day <= window[1], `out on ${out.season} ${out.day}`);
-    assert.equal(back.d - out.d, CARAVAN_NIGHTS.out + CARAVAN_TRIP, 'back after its trip to the City');
-    assert.equal(out.named?.nights, CARAVAN_NIGHTS.out, 'the master and his child lodge with it');
-    assert.equal(back.named?.nights, CARAVAN_NIGHTS.back);
-    assert.ok(out.hands.every((f) => f.nights === CARAVAN_NIGHTS.out && f.group === 'dwarves'));
-    assert.ok(back.hands.every((f) => f.nights === CARAVAN_NIGHTS.back));
-    assert.deepEqual(back.hands.map((f) => f.n), out.hands.map((f) => f.n), 'the same faces on the way back');
-    const [fewest, most] = CARAVAN_SIZE[out.season];
-    assert.ok(out.hands.length >= fewest && out.hands.length <= most, `${out.hands.length} dwarves in ${out.season}`);
+    assert.equal(out.way, 'out');
+    assert.equal(back.way, 'back');
+    const j = back.journey;
+    assert.equal(out.named?.nights, j.out?.nights, 'the master and his child lodge its nights');
+    assert.equal(back.named?.nights, j.back?.nights);
+    const hurt = j.accident?.leg === 1 && j.accident.kind === 'dwarf';
+    assert.equal(out.hands.length, j.size - CARAVAN_PEOPLE.length, 'the whole caravan, less the master and his child');
+    assert.ok(out.hands.every((f) => f.group === 'dwarves' && (f.nights === j.out?.nights || hurt)));
+    assert.ok(back.hands.every((f) => f.nights === j.back?.nights));
+    if (!hurt) assert.deepEqual(back.hands.map((f) => f.n), out.hands.map((f) => f.n), 'the same faces on the way back');
     hands.push(out.hands.map((f) => f.n));
   }
   // Most of a later caravan has come before.
@@ -420,9 +439,53 @@ test('the caravan comes as a group twice a year: its master, his child and a few
   }
 });
 
-test('the caravan master and his child are remembered by name, visit after visit (D243, D254)', () => {
-  const { memories } = run(2 * 112, { seed: 6 });
-  for (const id of CARAVAN_PEOPLE) assert.ok((memories[id]?.visits ?? 0) >= 2 * 2 * (CARAVAN_NIGHTS.out + CARAVAN_NIGHTS.back), `${id}: ${memories[id]?.visits}`);
+test('a dwarf hurt on the first leg heals at the inn until the caravan comes back (D272)', () => {
+  // The sim's own journey, with a hurt dwarf put on its first leg.
+  const sims = caravanDays(6, 112).map((c) => (c.journey ? { ...c, journey: { ...c.journey, accident: { leg: 1, kind: /** @type {const} */ ('dwarf'), halves: 1, clean: false } } } : c));
+  /** @type {number | undefined} */
+  let hurt;
+  let days = 0;
+  run(56, {
+    seed: 6,
+    sims,
+    each: (d, f, day) => {
+      hurt ??= f.caravan?.hurt;
+      const j = /** @type {import('../src/engine/caravan.js').Journey} */ (sims[d]?.journey);
+      if (hurt === undefined || !j?.out || d < j.out.arrive) return;
+      const there = f.faces.some((x) => x.n === hurt);
+      // From the way out to the morning it leaves for home, never at the carts.
+      assert.equal(there, d < /** @type {import('../src/engine/caravan.js').Stop} */ (j.back ?? { arrive: 99, nights: 1 }).arrive + 1, `day ${d}`);
+      if (there) {
+        days++;
+        assert.ok(day.visits.some((v) => v.guest === hurt), `in on day ${d}`);
+      }
+    },
+  });
+  assert.ok(hurt !== undefined && days > 10, `${days} days`);
+});
+
+test('the master and his child are remembered by name, visit after visit (D243, D254)', () => {
+  const { memories } = run(2 * 112, { seed: 6, sims: caravanDays(6, 2 * 112) });
+  for (const id of CARAVAN_PEOPLE) assert.ok((memories[id]?.visits ?? 0) >= 2 * 2 * 2, `${id}: ${memories[id]?.visits}`);
+});
+
+test('the grain trader waits at the inn for the autumn caravan, from its planned return night until it leaves (D273)', () => {
+  const sims = caravanDays(3, 2 * 112);
+  let seen = 0;
+  run(2 * 112, {
+    seed: 3,
+    sims,
+    each: (d, f, day) => {
+      const j = sims[d]?.journey;
+      const waits = !!j && j.season === 'autumn' && d >= j.plan.back && (!j.back || d < j.back.arrive + j.back.nights);
+      assert.equal(day.visits.some((v) => v.id === GRAIN_TRADER && v.lodging), waits, `day ${d}`);
+      if (waits) seen++;
+    },
+  });
+  assert.ok(seen >= 2, `${seen} days`);
+  const p = visitor(3, { id: GRAIN_TRADER, arrive: 0, leave: 1 });
+  assert.equal(p.home, 'breadbasket');
+  assert.equal(p.named, true);
 });
 
 test("an earlier build's numbered master and child become the named people, their memories by the new keys (save 44, D254)", () => {
@@ -450,11 +513,14 @@ test("an earlier build's numbered master and child become the named people, thei
   assert.equal(visitor(41, /** @type {any} */ (s.inn.day.visits.find((v) => v.id === 'caravan-master')), s.inn.memories).memory?.standing, 'liked');
 });
 
-test('a game that starts after the caravan could come waits for the next season (D254)', () => {
-  // Spring day 10: past the last day the spring caravan comes.
-  const folk = tendPeople(firstFolk(3, 9 * DAY + 12 * 60), 9 * DAY + 12 * 60, dice(2));
-  assert.equal(folk.caravan?.stage, 'done');
-  assert.ok(!folk.faces.some((f) => f.caravan));
+test('a game that starts with the caravan on the road takes it as it is, and lodges no one until it arrives (D272)', () => {
+  // Spring day 10: the spring caravan set out on day 1 to 4, and has already been to the inn or is on its way.
+  const world = runCaravan(3, 0, {}, 9 * DAY + 12 * 60);
+  const j = /** @type {import('../src/engine/caravan.js').Journey} */ (world.caravan.journey);
+  assert.equal(j.season, 'spring');
+  assert.notEqual(j.at, 'ferrstad');
+  const folk = tendPeople(firstFolk(3, 9 * DAY + 12 * 60), 9 * DAY + 12 * 60, dice(2), 'calm', 'calm', world.caravan);
+  assert.equal(folk.faces.some((f) => f.caravan), j.out?.arrive === 9);
 });
 
 test('lodgers are in every evening and night, through supper, out in the dawn (D254, D255)', () => {

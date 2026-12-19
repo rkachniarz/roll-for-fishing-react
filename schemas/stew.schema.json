@@ -172,7 +172,7 @@
       ]
     },
     "wife": {
-      "description": "The innkeeper's wife: on a half-hour step when fewer than `below` kinds of food are in the pot (a slow day), a `chance` in a hundred she adds something from her larder.",
+      "description": "The innkeeper's wife: on a half-hour step when fewer than `below` kinds of food are in the pot (a slow day), a `chance` in a hundred she adds something from her larder; for `short` days after the dwarves' caravan bought at the inn on its way home (8.44, D272: grain, onions, beer), nothing.",
       "type": "object",
       "properties": {
         "below": {
@@ -183,11 +183,16 @@
           "type": "integer",
           "minimum": 0,
           "maximum": 100
+        },
+        "short": {
+          "type": "integer",
+          "minimum": 0
         }
       },
       "required": [
         "below",
-        "chance"
+        "chance",
+        "short"
       ],
       "additionalProperties": false
     },

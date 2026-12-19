@@ -16629,6 +16629,36 @@ export const content = {
         "dwarf-gourmet"
       ]
     },
+    "grain-trader": {
+      "id": "grain-trader",
+      "placeholder": true,
+      "people": "human",
+      "sex": "m",
+      "group": "kingdom",
+      "role": "person.grain-trader.role",
+      "home": "breadbasket",
+      "land": false,
+      "born": -52,
+      "yearsByLake": 0,
+      "status": "alive",
+      "named": true,
+      "traits": [
+        "talkative",
+        "thrifty",
+        "honest"
+      ],
+      "mood": "content",
+      "goals": {
+        "visit": "trade",
+        "life": "wealth"
+      },
+      "relationships": [
+        {
+          "person": "caravan-master",
+          "standing": "liked"
+        }
+      ]
+    },
     "innkeeper": {
       "id": "innkeeper",
       "placeholder": true,
@@ -18529,6 +18559,93 @@ export const content = {
     }
   },
   "rules": {
+    "caravan": {
+      "id": "caravan",
+      "placeholder": true,
+      "legs": [
+        5,
+        4,
+        4,
+        5
+      ],
+      "nights": {
+        "out": 2,
+        "back": 1
+      },
+      "city": {
+        "days": 2,
+        "least": 1
+      },
+      "leave": {
+        "spring": 4,
+        "autumn": 4,
+        "wetSummer": 0.95,
+        "wetDelay": 3
+      },
+      "road": {
+        "rain": {
+          "precipitation": 3,
+          "steps": 24
+        },
+        "heavy": {
+          "precipitation": 4,
+          "storm": 4,
+          "snow": 0,
+          "flakes": 2,
+          "steps": 24
+        },
+        "wet": 2,
+        "before": 2
+      },
+      "accident": {
+        "die": 20,
+        "chance": 2,
+        "kinds": [
+          "bandits",
+          "ram",
+          "dwarf"
+        ],
+        "halves": 3,
+        "clean": 2
+      },
+      "size": {
+        "spring": {
+          "die": 4,
+          "add": 3
+        },
+        "autumn": {
+          "die": 12,
+          "add": 8
+        },
+        "mood": 4,
+        "least": 3
+      },
+      "watch": 3,
+      "grade": {
+        "bad": 4,
+        "exceptional": 11
+      },
+      "winter": {
+        "cold": 2.7,
+        "mild": 3.02,
+        "snowy": 0.05
+      },
+      "mood": {
+        "start": 3,
+        "accident": -2,
+        "clean": 1,
+        "bad": -1,
+        "exceptional": 1,
+        "ferrstad": {
+          "tense": -1,
+          "grieving": -1,
+          "celebrating": 1
+        },
+        "late": -1,
+        "grim": -2,
+        "wet": -1
+      }
+    },
     "champions": {
       "id": "champions",
       "chance": 10,
@@ -20572,6 +20689,94 @@ export const content = {
           "grams": 25,
           "portions": 10,
           "colour": "#3a1a2a"
+        },
+        {
+          "id": "goat-cheese",
+          "name": "rules.pantry.ingredients.goat-cheese.name",
+          "kind": "protein",
+          "prep": 3,
+          "potency": 5,
+          "fallsApart": 40,
+          "grams": 25,
+          "portions": 12,
+          "colour": "#f0e8c8"
+        },
+        {
+          "id": "smoked-cheese",
+          "name": "rules.pantry.ingredients.smoked-cheese.name",
+          "kind": "smoked",
+          "prep": 3,
+          "potency": 5,
+          "fallsApart": 40,
+          "grams": 20,
+          "portions": 12,
+          "colour": "#d8a050"
+        },
+        {
+          "id": "butter",
+          "name": "rules.pantry.ingredients.butter.name",
+          "kind": "smoked",
+          "prep": 0,
+          "potency": 2,
+          "fallsApart": 120,
+          "grams": 0,
+          "portions": 10,
+          "colour": "#f0e080"
+        },
+        {
+          "id": "smoked-goat",
+          "name": "rules.pantry.ingredients.smoked-goat.name",
+          "kind": "protein",
+          "prep": 5,
+          "potency": 20,
+          "fallsApart": 120,
+          "grams": 30,
+          "portions": 10,
+          "colour": "#7a3a2a"
+        },
+        {
+          "id": "dried-goat",
+          "name": "rules.pantry.ingredients.dried-goat.name",
+          "kind": "protein",
+          "prep": 60,
+          "potency": 60,
+          "fallsApart": 180,
+          "grams": 25,
+          "portions": 12,
+          "colour": "#6a3a2a"
+        },
+        {
+          "id": "dried-river-fish",
+          "name": "rules.pantry.ingredients.dried-river-fish.name",
+          "kind": "protein",
+          "prep": 240,
+          "potency": 20,
+          "fallsApart": 60,
+          "grams": 30,
+          "portions": 8,
+          "colour": "#a89070"
+        },
+        {
+          "id": "mead",
+          "name": "rules.pantry.ingredients.mead.name",
+          "kind": "sweet",
+          "prep": 0,
+          "potency": 5,
+          "fallsApart": 120,
+          "grams": 0,
+          "portions": 12,
+          "colour": "#d8a030"
+        },
+        {
+          "id": "bimber",
+          "name": "rules.pantry.ingredients.bimber.name",
+          "kind": "spice",
+          "prep": 0,
+          "potency": 2,
+          "fallsApart": 60,
+          "grams": 0,
+          "portions": 15,
+          "colour": "#e8e0d0"
         }
       ],
       "fish": {
@@ -20816,6 +21021,44 @@ export const content = {
           "rosehips",
           "hare"
         ]
+      },
+      "caravan": {
+        "lists": {
+          "autumn": [
+            "goat-cheese",
+            "goat-cheese",
+            "smoked-cheese",
+            "butter",
+            "fresh-mushrooms",
+            "fresh-mushrooms",
+            "dried-mushrooms",
+            "smoked-goat",
+            "mead",
+            "dried-river-fish"
+          ],
+          "spring": [
+            "dried-mushrooms",
+            "dried-mushrooms",
+            "goat-cheese",
+            "dried-goat",
+            "smoked-goat",
+            "bimber"
+          ]
+        },
+        "items": {
+          "autumn": [
+            3,
+            5
+          ],
+          "spring": [
+            2,
+            3
+          ]
+        },
+        "fresh": [
+          "fresh-mushrooms"
+        ],
+        "gift": 4
       },
       "leftovers": [
         "carrots",
@@ -21976,7 +22219,8 @@ export const content = {
       "supper": "evening",
       "wife": {
         "below": 4,
-        "chance": 5
+        "chance": 5,
+        "short": 3
       },
       "effects": [
         {
@@ -31325,6 +31569,7 @@ export const strings = {
     "person.caravan-master.role": "Caravan Master",
     "person.drunk.role": "Drunk",
     "person.gourmet.role": "Gourmet",
+    "person.grain-trader.role": "Grain Trader",
     "person.innkeeper.role": "Innkeeper",
     "person.junk-collector.role": "Ragpicker",
     "person.onion-grandma.role": "Onion Grandma",
@@ -31662,6 +31907,14 @@ export const strings = {
     "rules.pantry.ingredients.berries.name": "Bilberries",
     "rules.pantry.ingredients.rosehips.name": "Rosehips",
     "rules.pantry.ingredients.prunes.name": "Prunes",
+    "rules.pantry.ingredients.goat-cheese.name": "Cave-aged goat cheese",
+    "rules.pantry.ingredients.smoked-cheese.name": "Smoked cheese",
+    "rules.pantry.ingredients.butter.name": "Butter",
+    "rules.pantry.ingredients.smoked-goat.name": "Smoked goat",
+    "rules.pantry.ingredients.dried-goat.name": "Dried goat",
+    "rules.pantry.ingredients.dried-river-fish.name": "Dried river fish",
+    "rules.pantry.ingredients.mead.name": "Mead",
+    "rules.pantry.ingredients.bimber.name": "Dwarven bimber",
     "rules.reputation.groups.villagers.name": "Villagers",
     "rules.reputation.groups.townsfolk.name": "Townsfolk",
     "rules.reputation.groups.dwarves.name": "Dwarves of Ferrstad",
@@ -33133,6 +33386,7 @@ export const placeholderKeys = [
   "person.caravan-master.role",
   "person.drunk.role",
   "person.gourmet.role",
+  "person.grain-trader.role",
   "person.innkeeper.role",
   "person.junk-collector.role",
   "person.onion-grandma.role",
@@ -33208,20 +33462,25 @@ export const placeholderKeys = [
   "rules.pantry.ingredients.bay-leaf.name",
   "rules.pantry.ingredients.beetroot.name",
   "rules.pantry.ingredients.berries.name",
+  "rules.pantry.ingredients.bimber.name",
   "rules.pantry.ingredients.buckwheat.name",
+  "rules.pantry.ingredients.butter.name",
   "rules.pantry.ingredients.carrots.name",
   "rules.pantry.ingredients.celeriac.name",
   "rules.pantry.ingredients.chicken.name",
   "rules.pantry.ingredients.chives.name",
   "rules.pantry.ingredients.dill.name",
   "rules.pantry.ingredients.dried-beans.name",
+  "rules.pantry.ingredients.dried-goat.name",
   "rules.pantry.ingredients.dried-herbs.name",
   "rules.pantry.ingredients.dried-mushrooms.name",
   "rules.pantry.ingredients.dried-peas.name",
+  "rules.pantry.ingredients.dried-river-fish.name",
   "rules.pantry.ingredients.duck.name",
   "rules.pantry.ingredients.eggs.name",
   "rules.pantry.ingredients.fresh-mushrooms.name",
   "rules.pantry.ingredients.garlic.name",
+  "rules.pantry.ingredients.goat-cheese.name",
   "rules.pantry.ingredients.goat.name",
   "rules.pantry.ingredients.goose.name",
   "rules.pantry.ingredients.green-peas.name",
@@ -33233,6 +33492,7 @@ export const placeholderKeys = [
   "rules.pantry.ingredients.lard.name",
   "rules.pantry.ingredients.leek.name",
   "rules.pantry.ingredients.marjoram.name",
+  "rules.pantry.ingredients.mead.name",
   "rules.pantry.ingredients.millet.name",
   "rules.pantry.ingredients.mutton.name",
   "rules.pantry.ingredients.nettle.name",
@@ -33250,6 +33510,8 @@ export const placeholderKeys = [
   "rules.pantry.ingredients.sauerkraut.name",
   "rules.pantry.ingredients.sea-salt.name",
   "rules.pantry.ingredients.smoked-bacon.name",
+  "rules.pantry.ingredients.smoked-cheese.name",
+  "rules.pantry.ingredients.smoked-goat.name",
   "rules.pantry.ingredients.smoked-goose-breast.name",
   "rules.pantry.ingredients.smoked-sausage.name",
   "rules.pantry.ingredients.sorrel.name",

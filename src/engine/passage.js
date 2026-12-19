@@ -23,6 +23,7 @@ import { stepStew } from './stew.js';
 import { stepJobs } from './inn-jobs.js';
 import { stepHarvest } from './harvest.js';
 import { stepMoods } from './city.js';
+import { stepCaravan } from './caravan.js';
 import { feelings, meet, stepStandings } from './standings.js';
 import { content } from '../generated/content.js';
 
@@ -35,7 +36,7 @@ import { content } from '../generated/content.js';
  * @param {GameState} state
  * @param {Record<string, Dice>} dice  The state's dice (diceFrom): the weather from `weather`, its direction from
  *   `wind`, the pools from `pool` and `condition`, the inn's day from `inn`, the pot from `stew`, today's
- *   inn jobs from `jobs`, the farms' harvest from `harvest`, the City's mood from `city`, Ferrstad's from `ferrstad`. The standings (D261)
+ *   inn jobs from `jobs`, the farms' harvest from `harvest`, the City's mood from `city`, Ferrstad's from `ferrstad`, the dwarves' caravan from `caravan`. The standings (D261)
  *   draw nothing.
  * @param {{ asleep?: boolean }} [how]  Asleep, buffs that hold (D172) don't run down, wherever the player is.
  * @returns {GameEvent[]}
@@ -77,6 +78,9 @@ export function stepTime(state, dice, how = {}) {
   // City's, each pushes the other for a reason they share, and once a week they are rolled, before the inn's sunrise
   // so the travellers arriving see this week's.
   events.push(...stepMoods(state, events, { city: dice.city, ferrstad: dice.ferrstad }));
+  // The dwarves' caravan (D272), from its own stream: the step's weather tallied for the road, and at a new day its
+  // journey moved on, after Ferrstad's mood (its size reads it) and before the inn's sunrise (who lodges reads it).
+  events.push(...stepCaravan(state, dice.caravan));
   // The dials between groups (D261): moved by the City's mood and the omens above, drifting back each midnight.
   stepStandings(state, events);
   // Who is in the inn, rolled at sunrise for the day ahead (D241, D248), from its own stream; the day keeps how the

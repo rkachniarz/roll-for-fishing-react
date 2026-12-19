@@ -49,6 +49,7 @@ import { CLOTHES, EYES, HAIR, PEOPLES, SKIN } from './engine/looks.js';
 import { personName, rollPerson, townsperson } from './engine/people.js';
 import { dayParts, firstFolk, forget, memoryKey, remember, rollInnDay, standingWithPlayer, stepInn, tendPeople, visitor } from './engine/inn.js';
 import { diceFor } from './dice.js';
+import { dayClass, runCaravan } from './engine/caravan.js';
 import { whenWords } from './ui/event-words.js';
 import { FISH_BOMBS, bombStart, bombStep, bombTap } from './engine/fish-bombs.js';
 import { drawBombRun } from './scene/fish-bombs.js';
@@ -1624,7 +1625,7 @@ section(
 section(
   'The inn, day by day',
   'The world sim’s first deliverable as a dice mock (D242): each day, from sunrise to the next sunrise (D241), the people ' +
-    'about are tended (D254: the locals stay for years, a newcomer replacing one who moves away; a few travellers arrive, more on the tax rounds, a face met before now and then, and lodge a few nights; twice a year the dwarves’ caravan, two nights out and one back) ' +
+    'about are tended (D254: the locals stay for years, a newcomer replacing one who moves away; a few travellers arrive, more on the tax rounds, a face met before now and then, and lodge a few nights; the dwarves’ caravan is a sim of its own, in the next section, and doesn’t come here) ' +
     'and every traveller lodging is in from the afternoon through the night, each local by their kind’s chance, in a mood rolled for the visit, the Onion Grandma every day and a few other regulars by chance; a d12 for the ' +
     'part of the day each walks in, a d4 parts for how long they stay, out by dawn at the latest. Each guest is rolled ' +
     'whole by the NPC generator (D240: group, home, traits, mood, goals), and what changes is remembered from the first day on (D243): visits, when first seen, standing with the player. In the game it is rolled at each sunrise from a stream of its own and listed at the inn’s big table (D248, D253); the dice here are the ' +
@@ -1654,7 +1655,6 @@ section(
       const groups = {};
       for (const f of folk.faces) groups[f.group] = (groups[f.group] ?? 0) + 1;
       const lodgers = folk.faces.filter((f) => f.nights !== undefined).length;
-      const withCaravan = folk.faces.filter((f) => f.caravan).length + (folk.caravan?.named ? 2 : 0);
       const back = inn.visits.filter((v) => v.guest && (memories[memoryKey(v)]?.visits ?? 0) > 1).length;
       // As the time and weather panel words it (D244).
       const when = (/** @type {number} */ m) => {
@@ -1668,7 +1668,7 @@ section(
       out.replaceChildren(
         el('h3', {}, ['The people about (D254)']),
         el('p', { class: 'size' }, [
-          `${folk.faces.length - lodgers} locals and ${lodgers} travellers lodging${withCaravan ? ` (${withCaravan} with the dwarves’ caravan)` : ''}: ${Object.entries(groups).map(([g, n]) => `${g} ${n}`).join(', ')}; ${folk.away.length} gone home who may come back; ` +
+          `${folk.faces.length - lodgers} locals and ${lodgers} travellers lodging: ${Object.entries(groups).map(([g, n]) => `${g} ${n}`).join(', ')}; ${folk.away.length} gone home who may come back; ` +
             `${folk.next - 1} faces so far. ${inn.visits.filter((v) => v.guest).length} guests today, ${back} of them seen before.`,
         ]),
         el('h3', {}, ['Who is in, part by part (in at any time during it)']),
@@ -1708,6 +1708,74 @@ section(
       return b;
     };
     body.append(el('p', {}, [step(-28, 'Season before'), ' ', step(-1, 'Day before'), ' ', step(1, 'Next day'), ' ', step(28, 'Next season'), ' ', label]), out);
+    draw();
+  },
+);
+
+// ---------- The dwarves' caravan (8.44, D272) ----------
+
+section(
+  'The dwarves’ caravan, a year by seed',
+  'The caravan as a sim of its own (D272, src/engine/caravan.js): twice a year it leaves Ferrstad (spring on day d4; autumn after Ferrstad’s harvest, later after a wet summer) and its arrival falls out of the road: five days to the town, two nights at the inn, four days to the City, two days there, four back, one night at the inn, five home. The town’s weather stands in for the road’s, day by day: a heavy day (intense rain, a storm, snow) costs half a day, rounded up at the leg’s end; a leg with two rainy days sours the mood. Late, the City stay shrinks first, then the town’s first stay loses a night; the return night is always kept. Its mood, 1 to 5, is worked out at each arrival in town, with its reasons; what it brings to the pot is rolled then. Here its world runs on its own (the weather, the farms’ harvest, the City’s and Ferrstad’s moods), from the start of spring of year 1 on the sheet’s seed (#seed=N), each from its own stream, as in a game; `npm run sim caravan` runs many years. The days’ strip: · dry, r rainy, H heavy; the road’s days in capitals.',
+  (body) => {
+    let year = 1;
+    /** @type {{ j: import('./engine/caravan.js').Journey, c: import('./engine/caravan.js').Caravan }[]} */
+    let journeys = [];
+    let ran = 0;
+    const out = el('div');
+    const label = el('span', { class: 'size' });
+    const when = (/** @type {number} */ d) => {
+      const c = clock(d * 24 * 60);
+      return `${c.season} ${c.day}`;
+    };
+    const draw = () => {
+      if (year > ran) {
+        journeys = [];
+        runCaravan(seed, 112 * year, { home: (j, w) => journeys.push({ j: structuredClone(j), c: structuredClone(/** @type {import('./engine/caravan.js').Caravan} */ (w.caravan)) }) });
+        ran = year;
+      }
+      label.textContent = `year ${year}, seed ${seed}`;
+      const these = journeys.filter((x) => x.j.year === year);
+      out.replaceChildren(
+        ...these.flatMap(({ j, c }) => {
+          const strip = [];
+          for (let d = j.leave - 2; d <= /** @type {number} */ (j.home); d++) {
+            const k = dayClass(c, d);
+            const mark = k === 'heavy' ? 'H' : k === 'rain' ? 'r' : '·';
+            const where = (j.out && d >= j.out.arrive && d < j.out.arrive + j.out.nights) || (j.back && d >= j.back.arrive && d < j.back.arrive + j.back.nights) ? 'inn' : j.city && d >= j.city.arrive && d < j.city.arrive + j.city.days ? 'city' : d < j.leave ? 'home' : 'road';
+            strip.push(where === 'road' ? mark.toUpperCase() : where === 'inn' ? `[${mark}]` : where === 'city' ? `{${mark}}` : mark);
+          }
+          const stop = (/** @type {import('./engine/caravan.js').Stop | undefined} */ s, /** @type {string} */ way) =>
+            s
+              ? el('li', {}, [
+                  el('b', {}, [`${way}: ${when(s.arrive)}`]),
+                  `, ${s.nights} night${s.nights > 1 ? 's' : ''}${s.late ? `, ${s.late} day${s.late > 1 ? 's' : ''} late` : ', on time'}${s.grim ? ', not home before winter' : ''}; mood ${s.mood} (${s.reasons.join(', ') || 'nothing moved it'}); brings ${s.brings.join(', ') || 'nothing'}`,
+                ])
+              : el('li', {}, [`${way}: not yet`]);
+          return [
+            el('h3', {}, [`${j.season === 'spring' ? 'Spring' : 'Autumn'}: ${j.size} dwarves, ${j.season === 'autumn' ? 'Ferrstad’s harvest' : 'the goods'} ${j.grade}, Ferrstad ${j.ferrstad}`]),
+            el('ul', {}, [
+              el('li', {}, [`leaves Ferrstad ${when(j.leave)} (planned: town ${when(j.plan.town)}, back ${when(j.plan.back)}, home ${when(j.plan.home)})`]),
+              el('li', {}, [j.accident ? `accident on leg ${j.accident.leg}: ${j.accident.clean ? 'bandits, beaten off clean' : `${j.accident.kind}, ${j.accident.halves / 2} days lost`}` : 'no accident']),
+              stop(j.out, 'into town'),
+              el('li', {}, [j.city ? `the City ${when(j.city.arrive)}, ${j.city.days} day${j.city.days > 1 ? 's' : ''}` : 'the City: not yet']),
+              stop(j.back, 'back in town'),
+              el('li', {}, [`home ${when(/** @type {number} */ (j.home))}; bought at the inn ${j.bought !== undefined ? when(j.bought) : '—'}`]),
+              el('li', { class: 'size' }, [el('code', {}, [strip.join(' ')])]),
+            ]),
+          ];
+        }),
+      );
+    };
+    const step = (/** @type {number} */ by, /** @type {string} */ text) => {
+      const b = /** @type {HTMLButtonElement} */ (el('button', { type: 'button', class: 'save' }, [text]));
+      b.addEventListener('click', () => {
+        year = Math.max(1, Math.min(20, year + by));
+        draw();
+      });
+      return b;
+    };
+    body.append(el('p', {}, [step(-1, 'Year before'), ' ', step(1, 'Next year'), ' ', label]), out);
     draw();
   },
 );

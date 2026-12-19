@@ -777,7 +777,9 @@ function checkPantry(all, errors) {
     for (const id of Object.values(list).flat()) if (!ids.has(id)) errors.push(`${where}: "${key}": no ingredient "${id}"`);
   }
   // The inn jobs' finds (8.37, D258): the orc's foraging by season, the human's leftovers, the swineherd's pork.
-  const finds = [...pantry.larder, pantry.nothing, ...Object.values(pantry.forage ?? {}).flat(), ...(pantry.leftovers ?? []), stew.jobs?.dishes?.brings].filter(Boolean);
+  // The caravan's lists (8.44, D272).
+  const caravan = Object.values(pantry.caravan?.lists ?? {}).flat().concat(pantry.caravan?.fresh ?? []);
+  const finds = [...caravan, ...pantry.larder, pantry.nothing, ...Object.values(pantry.forage ?? {}).flat(), ...(pantry.leftovers ?? []), stew.jobs?.dishes?.brings].filter(Boolean);
   for (const id of finds) if (!ids.has(id)) errors.push(`${where}: no ingredient "${id}"`);
   // A good pot's moods and standing (8.37, D258) are real ones.
   const moods = all.rules.personality?.moods ?? [];

@@ -1844,3 +1844,32 @@ and D219 (the last with all of the phase stood in on the engine before it); what
 - **The close-up switched off** (D271): the simulation comes first, so the close-up waits behind `?closeup` and the
   game plays as before it, a tap on the water casting and any tap striking. Verify's checks fish without it again;
   the close-up's own check runs with `?closeup`.
+
+## The dwarves' caravan (2026-12-19)
+
+- **8.44** The caravan as a sim of its own (D272, D273): `src/engine/caravan.js`, kept in the save as `caravan` with
+  its own stream (save version 50; an old save gets it as a new game starts it, and a caravan the old rolled day
+  already brought this season is marked home so it doesn't come twice). Each journey is planned on its season's
+  first day with every die rolled then (the day it leaves, the wet summer's delay, Ferrstad's harvest or the spring
+  goods on 2d6 nudged by the town's year or winter, the size, the accident), and walked day by day on the town's
+  weather, tallied per day (`dayClass`). The inn lodges it from the sim: the master, his child and its hands, a third
+  of the hands at the carts each night in shifts (`Face.watch`), a hurt dwarf from the first leg staying on; the grain
+  trader (`content/people/grain-trader.json`, a placeholder) waits from its planned return night. Its dwarves bring
+  nothing to the stew themselves; the caravan's own list goes in at supper as it arrives, and the wife's larder is
+  short 3 days after it bought. Seen on the art sheet ("The dwarves' caravan, a year by seed") and in
+  `npm run sim caravan`. Tests: `test/caravan.test.js`; the inn's caravan tests rewritten on the sim.
+- **The road's weather, measured first** (30 years on 6 seeds of the weather hexflower): the flower is wet, so a day
+  counts as rainy only with 12 hours of Constant rain or more (spring about 1 day in 8, autumn 1 in 5) and heavy only
+  with 12 hours of Intense rain, a storm or snow (spring about 1 in 50, autumn 1 in 10); with the first draft's 2 and
+  4 hours every leg was wet and nearly every caravan late, its mood pinned at 1. The town's winter averages 2.7 to
+  3.0 degrees between its 20th and 80th percentiles, snow on about 6% of its steps (8% at the 80th).
+- **Measured** (`npm run sim caravan years=60 seeds=5`, 600 journeys): spring reaches the town on days 6 to 9, late
+  8% of the time, never grim, an accident in 10%, mood out 1: 21%, 2: 36%, 3: 31%, 4: 10%, 5: 1%; autumn reaches it on
+  days 6 to 13 (mostly 7 to 10), late 34% (1 day nearly always), the City stay cut to one day half the time, the
+  town's first stay cut 3%, grim 3%, home after autumn's end 12%, an accident in 8%, Ferrstad's harvest bad 20% and
+  exceptional 7%, mood out 1: 39%, 2: 31%, 3: 24%, 4: 6%. The commonest reasons: late and a wet road (35% of autumn
+  arrivals each), Ferrstad Tense (a third). Size: spring 3 to 11 (3 in a quarter, Ferrstad Tense or Grieving), autumn
+  5 to 23. It brings 2.8 items a spring journey and 4.0 an autumn one.
+- **The pork's lift on the bowls** (8.37's season test, `test/inn-jobs.test.js`): with the caravan's own protein in
+  the pot the plain bowls are longer (216 minutes) and the pork lengthens them to 241 (×1.12, from over ×1.2); the test
+  now asks ×1.1.

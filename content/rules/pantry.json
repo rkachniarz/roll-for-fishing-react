@@ -54,7 +54,15 @@
     { "id": "hare", "name": "Hare", "kind": "protein", "prep": 20, "potency": 150, "fallsApart": 240, "grams": 70, "portions": 6, "weight": 1 },
     { "id": "berries", "name": "Bilberries", "kind": "sweet", "prep": 2, "potency": 5, "fallsApart": 20, "grams": 15, "portions": 8, "colour": "#3a3a7a" },
     { "id": "rosehips", "name": "Rosehips", "kind": "sweet", "prep": 10, "potency": 25, "fallsApart": 60, "grams": 10, "portions": 10, "colour": "#c83a2a" },
-    { "id": "prunes", "name": "Prunes", "kind": "sweet", "prep": 3, "potency": 18, "fallsApart": 50, "grams": 25, "portions": 10, "colour": "#3a1a2a" }
+    { "id": "prunes", "name": "Prunes", "kind": "sweet", "prep": 3, "potency": 18, "fallsApart": 50, "grams": 25, "portions": 10, "colour": "#3a1a2a" },
+    { "id": "goat-cheese", "name": "Cave-aged goat cheese", "kind": "protein", "prep": 3, "potency": 5, "fallsApart": 40, "grams": 25, "portions": 12, "colour": "#f0e8c8" },
+    { "id": "smoked-cheese", "name": "Smoked cheese", "kind": "smoked", "prep": 3, "potency": 5, "fallsApart": 40, "grams": 20, "portions": 12, "colour": "#d8a050" },
+    { "id": "butter", "name": "Butter", "kind": "smoked", "prep": 0, "potency": 2, "fallsApart": 120, "grams": 0, "portions": 10, "colour": "#f0e080" },
+    { "id": "smoked-goat", "name": "Smoked goat", "kind": "protein", "prep": 5, "potency": 20, "fallsApart": 120, "grams": 30, "portions": 10, "colour": "#7a3a2a" },
+    { "id": "dried-goat", "name": "Dried goat", "kind": "protein", "prep": 60, "potency": 60, "fallsApart": 180, "grams": 25, "portions": 12, "colour": "#6a3a2a" },
+    { "id": "dried-river-fish", "name": "Dried river fish", "kind": "protein", "prep": 240, "potency": 20, "fallsApart": 60, "grams": 30, "portions": 8, "colour": "#a89070" },
+    { "id": "mead", "name": "Mead", "kind": "sweet", "prep": 0, "potency": 5, "fallsApart": 120, "grams": 0, "portions": 12, "colour": "#d8a030" },
+    { "id": "bimber", "name": "Dwarven bimber", "kind": "spice", "prep": 0, "potency": 2, "fallsApart": 60, "grams": 0, "portions": 15, "colour": "#e8e0d0" }
   ],
   "fish": {
     "balls": { "prep": 30, "potency": 15, "fallsApart": 60, "grams": 120 },
@@ -123,6 +131,15 @@
     "summer": ["sorrel", "berries", "fresh-mushrooms"],
     "autumn": ["fresh-mushrooms", "berries", "hare"],
     "winter": ["rosehips", "hare"]
+  },
+  "caravan": {
+    "lists": {
+      "autumn": ["goat-cheese", "goat-cheese", "smoked-cheese", "butter", "fresh-mushrooms", "fresh-mushrooms", "dried-mushrooms", "smoked-goat", "mead", "dried-river-fish"],
+      "spring": ["dried-mushrooms", "dried-mushrooms", "goat-cheese", "dried-goat", "smoked-goat", "bimber"]
+    },
+    "items": { "autumn": [3, 5], "spring": [2, 3] },
+    "fresh": ["fresh-mushrooms"],
+    "gift": 4
   },
   "leftovers": ["carrots", "beetroot", "turnip", "celeriac", "parsley-root", "dried-mushrooms", "dried-peas", "bay-leaf", "peppercorns", "allspice", "marjoram", "dried-herbs"],
   "nothing": "onion"

@@ -18,9 +18,10 @@ new one. The third track, **the 3D handoff** (`3D.n`), writes the brief for a 3D
 its own; it never blocks the other two.
 
 **Where things stand (2026-12-19):** Phases 1 to 7, 10 and 12 to 16 are done, with the testers' fixes (T.1–T.4);
-Phases 8, 9 and 11 are partly done. Every refined task is built, the latest 8.43 (D264). The game plays as a demo
-with fewer spots ([docs/locations.md](docs/locations.md), D228). **Open:** the caravan as a sim of its own (8.44,
-D272, refined and ready to build), then refining Tier 2/3 (the event words for the threads, Q-40, 8.15, 8.3, the Mage Tower, the fish
+Phases 8, 9 and 11 are partly done. Every refined task is built, the latest 8.44, the dwarves' caravan as a sim of
+its own (D272). The game plays as a demo
+with fewer spots ([docs/locations.md](docs/locations.md), D228). **Open:** the grain trade (8.45, D273, refined and
+ready to build), then refining Tier 2/3 (the event words for the threads, Q-40, 8.15, 8.3, the Mage Tower, the fish
 lover, the lost fishers); then the lower river (8.28), the rest of the town, supplies, 3D figures and the peoples
 (8.3, 8.8, 8.14, 8.15), the dice's feel and the installable game (9.5, 9.6), folklore events and balance by simulation
 (11.10, 11.15), and the creative track (`CR-n`). **New (2026-12-19, D267):** the owner's 3D direction, Phase 17
@@ -29,7 +30,8 @@ in three.js (D268). **Since D271 (2026-12-19):** the simulation first, everythin
 built afterwards and hooked up to the engine, and this game stays for prototypes and placeholders. Phase 17's
 presentation tasks are parked for the 3D game, and the close-up at the water is off, behind `?closeup`. **Not yet seen by the owner in a browser:** the inn and the stew
 (8.32 to 8.37), the harvest (8.35), the City's mood (8.38), the standings (8.39), the player record (8.40),
-Ferrstad's mood (8.42) and deleting a save (8.43).
+Ferrstad's mood (8.42), deleting a save (8.43) and the caravan (8.44: its art sheet testbed, "The dwarves' caravan, a
+year by seed").
 
 **The owner's questions** are in three places: [docs/REVIEW.md](docs/REVIEW.md) (Claude's guesses, for the owner to
 check), [docs/dialogue.md](docs/dialogue.md) (where dialogue should live, 8.16) and
@@ -83,24 +85,26 @@ Done, each in history.md: 8.1, 8.2, 8.4–8.7, 8.9, 8.12, 8.13, 8.16–8.27 and 
 the stew and the Alchemist came with Phase 10 (D123); the owner's map (D161) took the place of 8.1's placeholder
 shapes.
 
-- [ ] **8.44** The dwarves' caravan as a sim of its own (D272; `docs/ideas.md`, "The dwarven caravan"). Its own state
+- [x] **8.44** The dwarves' caravan as a sim of its own (D272; `docs/ideas.md`, "The dwarven caravan"). Its own state
   and stream (`caravan`, a save version and a migration), in place of `tendCaravan`'s rolled day (D254):
-  - [ ] The journey: leaving Ferrstad (spring d4; autumn d4 after Ferrstad's harvest, +0–3 after a wet summer), four
+  - [x] The journey: leaving Ferrstad (spring d4; autumn d4 after Ferrstad's harvest, +0–3 after a wet summer), four
     legs (5, 4, 4, 5 days), two nights in town out, 2 days in the City, one night back; each heavy rain, storm or snow
     day on the road costs half a day (the town's weather); late, the City stay and then the town's first night give way.
-  - [ ] Ferrstad's harvest (its own die, nudged by the town's year) and the spring goods (the town's winter, nudged).
-  - [ ] The accident (1–2 on a d20 a journey, a rolled leg; d3÷2 days; bandits beaten off clean half the time; a hurt
+  - [x] Ferrstad's harvest (its own die, nudged by the town's year) and the spring goods (the town's winter, nudged).
+  - [x] The accident (1–2 on a d20 a journey, a rolled leg; d3÷2 days; bandits beaten off clean half the time; a hurt
     dwarf stays at the inn to heal until the way back).
-  - [ ] The size (autumn d12+8, spring d4+3, ±d4 by Ferrstad's mood), a third at the carts each night in shifts, the
+  - [x] The size (autumn d12+8, spring d4+3, ±d4 by Ferrstad's mood), a third at the carts each night in shifts, the
     rest lodging through the people pool.
-  - [ ] The grain trader (D273): a named regular from the Breadbasket (placeholder, `content/people/`), autumn only,
+  - [x] The grain trader (D273): a named regular from the Breadbasket (placeholder, `content/people/`), autumn only,
     in for the caravan's planned return night and waiting at the inn until it comes; brings from the Breadbasket's list.
-  - [ ] The mood, 1–5, from its causes, at each arrival in town, kept with its reasons for Tier 2's event words.
-  - [ ] The stew: the caravan's own lists by season, harvest, goods, lateness and mood (`content/rules/pantry.json`),
+  - [x] The mood, 1–5, from its causes, at each arrival in town, kept with its reasons for Tier 2's event words.
+  - [x] The stew: the caravan's own lists by season, harvest, goods, lateness and mood (`content/rules/pantry.json`),
     with new placeholder ingredients (goat cheese, smoked cheese, butter, smoked goat, dried goat, mead, bimber);
     the caravan buying at the inn on the way home, the wife's larder short for a few days after.
-  - [ ] Seen: an art sheet testbed stepping a year by seed; `npm run sim` running many years (how often late,
+  - [x] Seen: an art sheet testbed stepping a year by seed; `npm run sim` running many years (how often late,
     accidents, the mood's spread).
+  Built 2026-12-19: `src/engine/caravan.js`, `content/rules/caravan.json`, save version 50; measured in
+  `docs/history.md`, Claude's numbers on REVIEW.md.
 - [ ] **8.45** The grain trade (D273): the Breadbasket's harvest, a die of its own nudged by the town's (D259), kept
   in the save; a poor one makes tariff trouble likelier at the City's and Ferrstad's weekly rolls (D260, D263), a good
   one rarer; the grain's price or plenty feeding the autumn caravan's mood. Seen on the art sheet and in `npm run sim`.
@@ -281,7 +285,7 @@ the dials between groups and the see-saw (8.39) are built. None of the rest is a
 - **Visitors**, as events like the junk collector: settlers coming with the seasons, the villagers, the dwarven caravan
   twice a year (before winter and after), soldiers, tax collectors, travellers from the Wildlands.
 - **The stew as the world sim's end result** (`docs/ideas.md`, 2026-12-13) is built (8.32, 8.35, 8.37: D255,
-  D258, D259); the caravans still don't shift what guests bring (Known gaps).
+  D258, D259); the caravan brings its own lists since 8.44 (D272).
 - **Delayed effects** such as D165's cooking and morning greeting, taken back by D172 until the town is busier.
 - **The well**, fed by the lake: the lake's magic touching the townsfolk, and perhaps a player who stays long enough.
 - **Later vendors**, unlocked by events (R11.5).
@@ -344,15 +348,25 @@ the owner or a place in a phase.
   (`test/player.test.js`), not in two real browser tabs.
 
 - **Ferrstad's mood (8.42, D263):** seen only in node and on the dev bench's line, never in play. The dwarves who
-  come with the caravan carry Ferrstad's news on the way out, as any dwarf does, though the caravan's own mood is left
-  for later; a hand coming back from the City carries none of home, but still carries the City's news as if they had
+  come with the caravan carry Ferrstad's news on the way out, as any dwarf does (the caravan's own mood, 8.44, is
+  read by nothing yet); a hand coming back from the City carries none of home, but still carries the City's news as if they had
   left Ferrstad five days before (D260's rule for every traveller). A dwarf's mood as they walk in isn't pulled by
   Ferrstad's. The dev bench can't set either mood.
+
+- **The dwarves' caravan (8.44, D272):** seen only in node and on the art sheet's testbed (not in a browser yet), never
+  in play: nothing shows the player its mood or its reasons (kept for Tier 2's event words), and nothing tells them it
+  is coming or late. The dev bench can't move it. A hand's news of the City on the way back is still D260's rule (as if
+  they left Ferrstad five days before). Its world runs on the town's weather, so the City leg's weather is the town's
+  too. A game that starts with it on the road walks the days it missed as dry. The hurt dwarf is the last hand, and
+  lodges until the caravan's planned day home at most. Its mood mostly sits at 1 or 2 (measured, `docs/history.md`):
+  the owner's terms pull down more than up. The caravan buys at the inn but the grain, onions and beer aren't in the
+  sim; only the wife's larder feels it.
 
 - **The stew's shared pot (8.32, D255):** the stew window's new list, the Hearty line, the give line and the
   innkeeper's refusal are seen in no browser, only in node; `tools/verify.mjs` has no check of eating a bowl. A new
   game's pot starts with the base only, so the first hours' bowls are thin until guests have brought things. Guests
-  bring by their home and traits only: their job (8.34, now rolled, not yet read) and the caravans don't touch the lists yet, and the
+  bring by their home and traits only (the caravan's dwarves bring nothing themselves: the caravan brings its own list,
+  8.44): their job (8.34, now rolled, not yet read) doesn't touch the lists yet, and the
   dev bench can't show or jump the pot (the art sheet shows a new game's pot at supper since 8.37). A named regular
   brings from their home's list like a guest (the Drunk the town's), which nothing has decided.
 - **The stew's second part (8.37, D258):** the jobs window and the pot's picture are seen only in headless

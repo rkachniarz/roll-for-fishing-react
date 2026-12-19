@@ -26,10 +26,11 @@ import { emptyStew, fishPortions } from './stew.js';
 import { rollJobsDay } from './inn-jobs.js';
 import { startHarvest } from './harvest.js';
 import { startCity } from './city.js';
+import { startCaravan } from './caravan.js';
 import { feelings, startStandings } from './standings.js';
 
 /** Bump with a migration below whenever the shape changes. */
-export const SAVE_VERSION = 49;
+export const SAVE_VERSION = 50;
 
 /**
  * One stream per consumer (D4): drawing more from one never shifts another.
@@ -47,9 +48,10 @@ export const SAVE_VERSION = 49;
  * stew: what the inn's guests and the innkeeper's wife bring to the shared pot (D255) ·
  * jobs: the inn jobs, which is offered today and what one finds or brings (D258) ·
  * harvest: the farms' harvest graded late in summer, a die per ring (D259) ·
- * city: the City's mood, rolled once a game week (D260) · ferrstad: Ferrstad's mood, the same (D263).
+ * city: the City's mood, rolled once a game week (D260) · ferrstad: Ferrstad's mood, the same (D263) ·
+ * caravan: the dwarves' caravan, each journey rolled as it is planned and what it brings as it arrives (D272).
  */
-export const STREAMS = ['cast-timing', 'fishing', 'line', 'effects', 'weather', 'scatter', 'bait', 'features', 'events', 'abilities', 'champions', 'taste', 'pool', 'fight', 'condition', 'tank', 'wind', 'gear', 'minigames', 'omens', 'inn', 'stew', 'jobs', 'harvest', 'city', 'ferrstad'];
+export const STREAMS = ['cast-timing', 'fishing', 'line', 'effects', 'weather', 'scatter', 'bait', 'features', 'events', 'abilities', 'champions', 'taste', 'pool', 'fight', 'condition', 'tank', 'wind', 'gear', 'minigames', 'omens', 'inn', 'stew', 'jobs', 'harvest', 'city', 'ferrstad', 'caravan'];
 
 /**
  * @typedef {import('./fish.js').FishInstance & { tries?: number, wild?: boolean, looks?: number, since?: number,
@@ -172,6 +174,8 @@ export const STREAMS = ['cast-timing', 'fishing', 'line', 'effects', 'weather', 
  *   game week from the `city` stream, the pushes waiting for the next roll, and what the inn has heard of it.
  * @property {import('./city.js').City} ferrstad  Ferrstad's mood (D263), the same, from the `ferrstad` stream, heard of
  *   from dwarf travellers.
+ * @property {import('./caravan.js').Caravan} caravan  The dwarves' caravan (D272): the town's weather by day for its
+ *   road, the last winter's tally, and this season's journey or the last, from the `caravan` stream.
  * @property {import('./standings.js').Standings} standings  The player's standing with each group and the groups met,
  *   and the dials between groups that the world has moved (D261); no stream: nothing in it is rolled.
  * @property {import('./inn.js').Inn} inn  Who is in the inn today, rolled at sunrise from the `inn` stream, what
@@ -224,8 +228,13 @@ export function newGame({ seed, character, month }) {
   // The City's mood (D260) and Ferrstad's (D263), the start's, no die rolled: the inn's first travellers carry them.
   const city = startCity(time, firstWeekday);
   const ferrstad = startCity(time, firstWeekday, 'ferrstad');
+  // The dwarves' caravan (D272), before the inn: a game may start with it arriving or lodging.
+  const harvest = startHarvest(time);
+  const caravanRng = createRng(streams.caravan);
+  const caravan = startCaravan({ time, weather, harvest, ferrstad }, diceFor(caravanRng));
+  streams.caravan = caravanRng.state;
   const innRng = createRng(streams.inn);
-  const rolledInn = startInn(seed, time, diceFor(innRng), city, ferrstad);
+  const rolledInn = startInn(seed, time, diceFor(innRng), city, ferrstad, caravan);
   streams.inn = innRng.state;
   // Standings (D261): every group at the start, none met; the first day keeps how the groups feel, for its seating.
   const standings = startStandings(time);
@@ -298,9 +307,10 @@ export function newGame({ seed, character, month }) {
     startedAt: time,
     omens: {},
     inn,
-    harvest: startHarvest(time),
+    harvest,
     city,
     ferrstad,
+    caravan,
     standings,
   };
 }
@@ -361,6 +371,30 @@ const easier = (fish) => (typeof fish?.difficulty === 'number' ? { ...fish, diff
  * @type {Record<number, (save: any) => any>}
  */
 const MIGRATIONS = {
+  // 49 -> 50 (D272): the dwarves' caravan as a sim of its own, with its own stream, derived, started as a new game's
+  // (this season's journey planned at once). A caravan the old rolled day (D254) already brought this season counts as
+  // done: the new journey is marked home, so it doesn't come twice; one still to come is the new sim's. The inn's
+  // caravan takes the new shape; the master and his child lodge on as they were.
+  49: (save) => {
+    if (typeof save.seed !== 'number') return save;
+    const rng = createRng(deriveSeed(save.seed, 'caravan'));
+    const time = save.time ?? 0;
+    const world = { time, weather: save.weather ?? { precipitation: 0, wind: 0, temperature: 5 }, harvest: save.harvest, ferrstad: save.ferrstad };
+    let caravan = startCaravan(world, diceFor(rng));
+    const old = save.inn?.folk?.caravan;
+    const c = clock(time);
+    const came = old && old.year === c.year && old.season === c.season && old.stage !== 'coming';
+    if (came && caravan.journey) {
+      const { out: _o, city: _c, back: _b, until: _u, ...journey } = caravan.journey;
+      caravan = { ...caravan, journey: { ...journey, at: 'home', leave: -1, home: -1 } };
+    }
+    const streams = { ...save.streams, caravan: rng.state };
+    if (!old) return { ...save, caravan, streams };
+    /** @type {any} */
+    const inn = { year: old.year, season: old.season, members: old.members ?? [], lodged: came ? ['out', 'back'] : [], ...(old.stage === 'done' ? { homeward: true } : {}), ...(old.named ? { named: old.named } : {}) };
+    const folk = { ...save.inn.folk, caravan: inn };
+    return { ...save, caravan, inn: { ...save.inn, folk }, streams };
+  },
   // 48 -> 49 (D263): Ferrstad's mood, with its own stream, derived; the start's mood, known to the inn, as in a new
   // game, and the dwarves who arrived this morning carry it, as a new game's do; those come before carry none.
   48: (save) => {

@@ -1,0 +1,142 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "The dwarves' caravan, a sim of its own (8.44, D272): its journey from Ferrstad to the City and back past the town, on the town's weather, its accident, its size, Ferrstad's harvest or the spring goods, and its mood at each arrival in town",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "const": "caravan" },
+    "placeholder": { "$ref": "common.schema.json#/definitions/placeholder" },
+    "legs": {
+      "description": "The days each leg of the road takes with no delay, in order: Ferrstad to the town, the town to the City, the City to the town, the town home (D272; content/rules/homes.json has Ferrstad 5 days and the City 4). With `nights` and `city`, a journey of 23 days.",
+      "type": "array",
+      "items": { "type": "integer", "minimum": 1 },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "nights": {
+      "description": "Nights at the inn: `out` on the way to the City (two, the owner's notes), `back` on the way home (one, always kept, D272). Running late takes one of the `out` nights once the City stay can give no more.",
+      "type": "object",
+      "properties": { "out": { "type": "integer", "minimum": 1 }, "back": { "type": "integer", "minimum": 1 } },
+      "required": ["out", "back"],
+      "additionalProperties": false
+    },
+    "city": {
+      "description": "Days in the City (`days`, 2, D272) and the fewest it shrinks to when the caravan runs late (`least`): a day late at the City is a day off its stay, down to `least`; past what the City can give, the town's first stay loses a night instead. Claude's call that the City stay never goes below one day: they came to trade there.",
+      "type": "object",
+      "properties": { "days": { "type": "integer", "minimum": 1 }, "least": { "type": "integer", "minimum": 0 } },
+      "required": ["days", "least"],
+      "additionalProperties": false
+    },
+    "leave": {
+      "description": "When it sets out from Ferrstad: spring on day d`spring` (d4, the notes); autumn on day d`autumn` after Ferrstad's harvest, plus 0 to `wetDelay` days (a d4 less one) after a wet summer, a summer whose average rain in the town (the harvest's tally, D259) is at least `wetSummer` (the same line as the farms' wet summer, about one year in five). So it reaches the town about autumn 6 to 12 (D272). All from the `caravan` stream.",
+      "type": "object",
+      "properties": {
+        "spring": { "type": "integer", "minimum": 1 },
+        "autumn": { "type": "integer", "minimum": 1 },
+        "wetSummer": { "type": "number" },
+        "wetDelay": { "type": "integer", "minimum": 0 }
+      },
+      "required": ["spring", "autumn", "wetSummer", "wetDelay"],
+      "additionalProperties": false
+    },
+    "road": {
+      "description": "The town's weather stands in for the road's, day by day (D272). A half-hour step is rainy at `rain.precipitation` (Constant) or more; heavy at `heavy.precipitation` (Intense) or more, or a storm (rain with wind at `heavy.storm`, Strong, or more), or snow (precipitation of `heavy.flakes`, Light, or more at a temperature of `heavy.snow` or less). A day is rainy with at least `rain.steps` rainy steps (12 hours) and heavy with at least `heavy.steps` heavy ones (12 hours): on the weather hexflower about 1 day in 8 rainy in spring and 1 in 5 in autumn, heavy about 1 in 50 in spring and 1 in 10 in autumn (measured, docs/history.md; the flower is wet, so shorter spells would make every leg wet and every caravan late). Each heavy day on a leg costs half a day, rounded up at the leg's end; a leg with at least `wet` rainy days, counting the `before` days before it set out (the stay before it, or Ferrstad's last days), sours the mood. Claude's.",
+      "type": "object",
+      "properties": {
+        "rain": {
+          "type": "object",
+          "properties": { "precipitation": { "type": "integer" }, "steps": { "type": "integer", "minimum": 1 } },
+          "required": ["precipitation", "steps"],
+          "additionalProperties": false
+        },
+        "heavy": {
+          "type": "object",
+          "properties": {
+            "precipitation": { "type": "integer" },
+            "storm": { "type": "integer" },
+            "snow": { "type": "number" },
+            "flakes": { "type": "integer" },
+            "steps": { "type": "integer", "minimum": 1 }
+          },
+          "required": ["precipitation", "storm", "snow", "flakes", "steps"],
+          "additionalProperties": false
+        },
+        "wet": { "type": "integer", "minimum": 1 },
+        "before": { "type": "integer", "minimum": 0 }
+      },
+      "required": ["rain", "heavy", "wet", "before"],
+      "additionalProperties": false
+    },
+    "accident": {
+      "description": "An accident (D272): once a journey, `chance` or less on a d`die` (1-2 on a d20, the notes), on a leg rolled on a d4, of one of `kinds` (bandits, a hurt ram, a hurt dwarf, evenly); it costs d`halves` half-days (half a day to a day and a half), but bandits are beaten off with no delay on a 1 on a d`clean` (half the time). A hurt dwarf on the first leg stays at the inn to heal until the caravan comes back.",
+      "type": "object",
+      "properties": {
+        "die": { "type": "integer", "minimum": 1 },
+        "chance": { "type": "integer", "minimum": 0 },
+        "kinds": { "type": "array", "items": { "enum": ["bandits", "ram", "dwarf"] }, "minItems": 1 },
+        "halves": { "type": "integer", "minimum": 1 },
+        "clean": { "type": "integer", "minimum": 1 }
+      },
+      "required": ["die", "chance", "kinds", "halves", "clean"],
+      "additionalProperties": false
+    },
+    "size": {
+      "description": "The whole caravan, the master and his child among them (D272, the notes): spring d4+3, autumn d12+8; d`mood` fewer when Ferrstad is Tense or Grieving as it sets out, d`mood` more when it celebrates; never fewer than `least`.",
+      "type": "object",
+      "properties": {
+        "spring": { "$ref": "#/definitions/die" },
+        "autumn": { "$ref": "#/definitions/die" },
+        "mood": { "type": "integer", "minimum": 1 },
+        "least": { "type": "integer", "minimum": 3 }
+      },
+      "required": ["spring", "autumn", "mood", "least"],
+      "additionalProperties": false
+    },
+    "watch": {
+      "description": "One in so many of the caravan's hands keep watch at the carts each night, in shifts, so different faces lodge each night (D272: about a third). The master, his child and a hurt dwarf never watch.",
+      "type": "integer",
+      "minimum": 2
+    },
+    "grade": {
+      "description": "Ferrstad's harvest (autumn) and the spring goods: 2d6 plus a nudge, at most `bad` bad (poor goods), at least `exceptional` exceptional (fine goods), else good, as the farms' (D259). The harvest's nudge is the town's year (the same sky): +1 with more of the town's rings exceptional than bad, -1 with more bad. The goods' is the town's winter (`winter`). Claude's.",
+      "type": "object",
+      "properties": { "bad": { "type": "integer" }, "exceptional": { "type": "integer" } },
+      "required": ["bad", "exceptional"],
+      "additionalProperties": false
+    },
+    "winter": {
+      "description": "The town's winter, tallied step by step, nudges the spring goods (D272: a harsh winter keeps the dwarves at the forges, more and better goods): +1 for an average temperature of `cold` or less, -1 for `mild` or more, and +1 more when at least `snowy` of its steps snowed (rain at the snow line, `road.heavy.snow`). Each about one winter in five on the weather hexflower (measured, docs/history.md). A winter the game didn't see nudges nothing. Claude's.",
+      "type": "object",
+      "properties": { "cold": { "type": "number" }, "mild": { "type": "number" }, "snowy": { "type": "number" } },
+      "required": ["cold", "mild", "snowy"],
+      "additionalProperties": false
+    },
+    "mood": {
+      "description": "The caravan's mood, 1 to 5, worked out at each arrival in town (D272), from `start` plus: an accident so far `accident` (bandits beaten off clean `clean` instead); Ferrstad's harvest or the spring goods, `bad` or `exceptional`; Ferrstad's mood as it set out, by `ferrstad`; arriving later than planned `late`; on the way back, knowing they won't be home before winter, `grim`; a wet road `wet`. Kept with its reasons for the event words (Tier 2).",
+      "type": "object",
+      "properties": {
+        "start": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "accident": { "type": "integer" },
+        "clean": { "type": "integer" },
+        "bad": { "type": "integer" },
+        "exceptional": { "type": "integer" },
+        "ferrstad": { "type": "object", "additionalProperties": { "type": "integer" } },
+        "late": { "type": "integer" },
+        "grim": { "type": "integer" },
+        "wet": { "type": "integer" }
+      },
+      "required": ["start", "accident", "clean", "bad", "exceptional", "ferrstad", "late", "grim", "wet"],
+      "additionalProperties": false
+    }
+  },
+  "definitions": {
+    "die": {
+      "type": "object",
+      "properties": { "die": { "type": "integer", "minimum": 1 }, "add": { "type": "integer", "minimum": 0 } },
+      "required": ["die", "add"],
+      "additionalProperties": false
+    }
+  },
+  "required": ["id", "legs", "nights", "city", "leave", "road", "accident", "size", "watch", "grade", "winter", "mood"],
+  "additionalProperties": false
+}

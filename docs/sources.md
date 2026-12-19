@@ -750,8 +750,8 @@ by the lake counts as 0, the next two half a day, the outermost a day.
 Looked up for the caravan's stew lists and to give Ferrstad's dwarves a real-world grounding: three fact-finder
 lookups (Sonnet), the Górale, late-medieval Alpine Switzerland, and food grown or kept underground. Marks: **S**
 scholarly (a journal, the Historisches Lexikon der Schweiz, HLS), **E** encyclopedic (Wikipedia), **P** popular or
-official page, **T** tourism. Some facts were read from search summaries only, said where so. Nothing here is in the
-content yet: the owner's picks come first.
+official page, **T** tourism. Some facts were read from search summaries only, said where so. The owner's picks
+are in the content since 8.44 ("In the content", the end of this section).
 
 ### The Górale (Podhale, the Tatras)
 
@@ -849,6 +849,20 @@ content yet: the owner's picks come first.
   Derinkuyu's underground city had stables, wine and oil presses, kitchens and air shafts (E,
   https://en.wikipedia.org/wiki/Derinkuyu_underground_city). Cave fish eaten only once on record: cave mollies at a
   yearly ceremony in Mexico (S, search summary, https://pmc.ncbi.nlm.nih.gov/articles/PMC4407882).
+
+### In the content (8.44)
+
+- **The caravan's lists** (`caravan` in `content/rules/pantry.json`) are the owner's picks of D272, nothing more:
+  autumn's cave-aged goat cheese, smoked cheese, butter, fresh and dried mushrooms, smoked goat, mead and a little
+  river fish; spring's dried mushrooms, aged cheese, dried and smoked goat and bimber. How often each comes (an item
+  twice on a list) and how many a caravan brings are Claude's guesses.
+- **The eight new ingredients' cooking times, grams and portions are Claude's guesses by analogy, not looked up:**
+  goat cheese melts in a few minutes, like a soft cheese stirred in at the end; smoked cheese the same; butter and
+  bimber dissolve (no grams), like lard and the spices; smoked goat as the smoked goose breast, a little longer;
+  dried goat soaked an hour and simmered an hour, as jerky in a soup; dried river fish soaked four hours, as dried
+  stockfish is soaked for days, cut down for the game; mead dissolves as honey does. Kinds: goat cheese, smoked goat,
+  dried goat and the river fish are protein (as the smoked goose breast); smoked cheese and butter flavour (the
+  `smoked` kind, as lard); mead `sweet`; bimber a `spice`.
 
 ## The villagers (the world sim, not built yet)
 

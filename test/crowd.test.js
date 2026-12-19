@@ -350,8 +350,10 @@ test("a guest tapped: their name and job, and a line from their group's chatter 
   assert.equal(said?.who, `${said?.name} <${said?.job}>`);
   assert.ok(said?.name.includes(strings.en[npc.name]));
   assert.equal(guest.chatter, `guest-${npc.group}`);
-  assert.ok(choicesNow(s, `guest-${npc.group}`, npc.mood).includes(/** @type {string} */ (said?.line)), 'a line of their group, for their mood');
-  assert.equal(said?.line, pickLine(s, `guest-${npc.group}`, () => b.next(), null, npc.mood), 'drawn from the stream given (D4)');
+  // What they carry (a farm's harvest, the City's or Ferrstad's news, who else is in) as the tap reads it.
+  const w = /** @type {NonNullable<ReturnType<typeof guestName>>} */ (guestName(s, /** @type {string} */ (guest.guest)));
+  assert.ok(choicesNow(s, `guest-${npc.group}`, npc.mood, w.harvest, w.news, w.company, w.ferrstad).includes(/** @type {string} */ (said?.line)), 'a line of their group, for their mood');
+  assert.equal(said?.line, pickLine(s, `guest-${npc.group}`, () => b.next(), null, npc.mood, w.harvest, w.news, w.company, w.ferrstad), 'drawn from the stream given (D4)');
   assert.equal(guestTap(s, 'guest/999999', () => 0.5), null, 'only someone in');
   // Hovered (8.41): the same name and job, drawing nothing.
   const hover = guestName(s, /** @type {string} */ (guest.guest));

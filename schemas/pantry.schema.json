@@ -216,6 +216,31 @@
       ],
       "additionalProperties": false
     },
+    "caravan": {
+      "description": "What the dwarves' caravan puts in the pot as it arrives in town (8.44, D272; the owner's picks after docs/sources.md, \"The dwarves' food\"), drawn evenly from its season's list (`lists`; an item twice is twice as likely) by the caravan's sim (src/engine/caravan.js): on the way out, `items` (the fewest and the most), one more after an exceptional harvest or fine goods, one fewer after a bad one, none of `fresh` when it runs late; on the way back nothing of its own; a mood of `gift` or more adds one, either way. Claude's numbers.",
+      "type": "object",
+      "properties": {
+        "lists": {
+          "type": "object",
+          "properties": { "spring": { "$ref": "#/definitions/list" }, "autumn": { "$ref": "#/definitions/list" } },
+          "required": ["spring", "autumn"],
+          "additionalProperties": false
+        },
+        "items": {
+          "type": "object",
+          "properties": {
+            "spring": { "type": "array", "items": { "type": "integer", "minimum": 0 }, "minItems": 2, "maxItems": 2 },
+            "autumn": { "type": "array", "items": { "type": "integer", "minimum": 0 }, "minItems": 2, "maxItems": 2 }
+          },
+          "required": ["spring", "autumn"],
+          "additionalProperties": false
+        },
+        "fresh": { "$ref": "#/definitions/list" },
+        "gift": { "type": "integer", "minimum": 1, "maximum": 6 }
+      },
+      "required": ["lists", "items", "fresh", "gift"],
+      "additionalProperties": false
+    },
     "leftovers": {
       "description": "The old, forgotten leftovers the human's tidying of the larder finds for the pot (an inn job, 8.37, D258): extra vegetables and spices, drawn by weight.",
       "$ref": "#/definitions/list"
@@ -229,6 +254,7 @@
     "larder",
     "nothing",
     "forage",
+    "caravan",
     "leftovers"
   ],
   "additionalProperties": false

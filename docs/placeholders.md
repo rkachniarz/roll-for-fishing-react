@@ -374,7 +374,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | town / hotspot cat-friend | all of it |
 | town / hotspot cat-trusted | all of it |
 
-## people (10)
+## people (11)
 
 | id | what is a placeholder |
 |---|---|
@@ -383,6 +383,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | caravan-master | all of it |
 | drunk | all of it |
 | gourmet | all of it |
+| grain-trader | all of it |
 | innkeeper | all of it |
 | junk-collector | all of it |
 | onion-grandma | all of it |
@@ -405,10 +406,11 @@ their `CR-n` task in `DEV_PLAN.md`.
 | polish | description |
 | sushi-enjoyer | description |
 
-## rules (19)
+## rules (20)
 
 | id | what is a placeholder |
 |---|---|
+| caravan | all of it |
 | city | all of it |
 | cold | all of it |
 | depth | all of it |

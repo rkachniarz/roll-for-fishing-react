@@ -29,7 +29,7 @@
     "wasteful": { "other": 30 }
   },
   "supper": "evening",
-  "wife": { "below": 4, "chance": 5 },
+  "wife": { "below": 4, "chance": 5, "short": 3 },
   "effects": [{ "value": "warmth", "add": 2 }],
   "flavours": 3,
   "eatCasts": 5,

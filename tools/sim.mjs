@@ -6,6 +6,8 @@
 //   npm run sim -- class=fish-fighter stats=max   every rolled point on the class's own stat (min: spread over
 //                                                  the other two); stats=4,3,2 sets Skill, Fish Find, Loot Find
 //   npm run sim -- class=fish-fighter prefer=overwhelm   these perks whenever offered, before perks= picks
+//   npm run sim caravan [years=200 seeds=5]   the dwarves' caravan over many years (8.44, D272): how often it runs
+//                                              late, its accidents, its mood's spread, what it brings
 //
 // The simulated player strikes `strike` ms after each splash (a range, drawn
 // from its own stream), takes the first perk on offer (or the one named with
@@ -26,6 +28,7 @@ import { diveStrike, endDive, landJump } from '../src/engine/dive.js';
 import { STATS, rollStats } from '../src/engine/character.js';
 import { createRng, deriveSeed } from '../src/rng.js';
 import { diceFor } from '../src/dice.js';
+import { runCaravan } from '../src/engine/caravan.js';
 
 /** @typedef {import('../src/engine/state.js').GameState} GameState */
 
@@ -301,7 +304,63 @@ function parseArgs(argv) {
   return o;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+/**
+ * The dwarves' caravan over many years (8.44, D272), on its own world (`runCaravan`: the weather, the harvest, the
+ * moods), each seed from the start of spring: per season, how often it arrives late and by how much, the shrunk stays,
+ * the grim return nights, the accidents, the grades, the mood's spread at each arrival and its reasons, the size, and
+ * the day it reaches the town.
+ * @param {{ years: number, seeds: number }} o
+ */
+export function caravanReport(o) {
+  /** @type {import('../src/engine/caravan.js').Journey[]} */
+  const all = [];
+  for (let seed = 1; seed <= o.seeds; seed++) runCaravan(seed, 112 * o.years, { home: (j) => all.push(j) });
+  const pct = (/** @type {number} */ n, /** @type {number} */ of) => `${((100 * n) / Math.max(1, of)).toFixed(0)}%`;
+  /** @param {import('../src/engine/caravan.js').Journey[]} list @param {(j: import('../src/engine/caravan.js').Journey) => unknown} f */
+  const spread = (list, f) => {
+    /** @type {Map<string, number>} */
+    const m = new Map();
+    for (const j of list) m.set(String(f(j)), (m.get(String(f(j))) ?? 0) + 1);
+    return [...m].sort(([a], [b]) => (Number(a) - Number(b)) || a.localeCompare(b)).map(([k, n]) => `${k} ${pct(n, list.length)}`).join(', ');
+  };
+  const lines = [`The dwarves' caravan: ${all.length} journeys, ${o.years} years on each of ${o.seeds} seeds (D272)`];
+  for (const season of ['spring', 'autumn']) {
+    const list = all.filter((j) => j.season === season);
+    /** @type {Record<string, number>} */
+    const reasons = {};
+    for (const j of list) for (const r of [...(j.out?.reasons ?? []), ...(j.back?.reasons ?? [])]) reasons[r] = (reasons[r] ?? 0) + 1;
+    lines.push(
+      '',
+      `${season} (${list.length})`,
+      `  reaches the town on day   ${spread(list, (j) => ((j.out?.arrive ?? 0) % 28) + 1)}`,
+      `  days late, way out        ${spread(list, (j) => j.out?.late)}`,
+      `  days late, way back       ${spread(list, (j) => j.back?.late)}`,
+      `  nights in town, way out   ${spread(list, (j) => j.out?.nights)}`,
+      `  days in the City          ${spread(list, (j) => j.city?.days)}`,
+      `  grim return night         ${pct(list.filter((j) => j.back?.grim).length, list.length)}`,
+      `  home after its season     ${pct(list.filter((j) => Math.floor((j.home ?? 0) / 28) !== Math.floor(j.leave / 28)).length, list.length)}`,
+      `  accidents                 ${pct(list.filter((j) => j.accident).length, list.length)} (${spread(list.filter((j) => j.accident), (j) => j.accident?.clean ? 'bandits beaten off' : j.accident?.kind)})`,
+      `  ${season === 'autumn' ? "Ferrstad's harvest" : 'the goods'}${season === 'autumn' ? '        ' : '                 '}${spread(list, (j) => j.grade)}`,
+      `  mood, way out             ${spread(list, (j) => j.out?.mood)}`,
+      `  mood, way back            ${spread(list, (j) => j.back?.mood)}`,
+      `  reasons (both arrivals)   ${Object.entries(reasons).sort((a, b) => b[1] - a[1]).map(([r, n]) => `${r} ${pct(n, 2 * list.length)}`).join(', ')}`,
+      `  size                      ${spread(list, (j) => j.size)}`,
+      `  brought to the pot        ${(list.reduce((n, j) => n + (j.out?.brings.length ?? 0) + (j.back?.brings.length ?? 0), 0) / Math.max(1, list.length)).toFixed(1)} items a journey`,
+    );
+  }
+  return lines.join('\n');
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href && process.argv[2] === 'caravan') {
+  /** @type {{ years: number, seeds: number }} */
+  const o = { years: 200, seeds: 5 };
+  for (const arg of process.argv.slice(3)) {
+    const [k, v] = arg.split('=');
+    if ((k === 'years' || k === 'seeds') && Number(v) > 0) o[k] = Number(v);
+    else throw new Error(`unknown option "${arg}" (caravan years=, seeds=)`);
+  }
+  console.log(caravanReport(o));
+} else if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const given = parseArgs(process.argv.slice(2));
   const options = /** @type {Options} */ ({ casts: 500, games: 20, classes: Object.keys(content.classes), strike: [250, 900], perks: 'first', prefer: [], stats: 'rolled', ...given });
   console.log(report(simulate(options), options));

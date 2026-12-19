@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schemas/caravan.schema.json",
+  "id": "caravan",
+  "placeholder": true,
+  "legs": [5, 4, 4, 5],
+  "nights": { "out": 2, "back": 1 },
+  "city": { "days": 2, "least": 1 },
+  "leave": { "spring": 4, "autumn": 4, "wetSummer": 0.95, "wetDelay": 3 },
+  "road": {
+    "rain": { "precipitation": 3, "steps": 24 },
+    "heavy": { "precipitation": 4, "storm": 4, "snow": 0, "flakes": 2, "steps": 24 },
+    "wet": 2,
+    "before": 2
+  },
+  "accident": { "die": 20, "chance": 2, "kinds": ["bandits", "ram", "dwarf"], "halves": 3, "clean": 2 },
+  "size": {
+    "spring": { "die": 4, "add": 3 },
+    "autumn": { "die": 12, "add": 8 },
+    "mood": 4,
+    "least": 3
+  },
+  "watch": 3,
+  "grade": { "bad": 4, "exceptional": 11 },
+  "winter": { "cold": 2.7, "mild": 3.02, "snowy": 0.05 },
+  "mood": {
+    "start": 3,
+    "accident": -2,
+    "clean": 1,
+    "bad": -1,
+    "exceptional": 1,
+    "ferrstad": { "tense": -1, "grieving": -1, "celebrating": 1 },
+    "late": -1,
+    "grim": -2,
+    "wet": -1
+  }
+}

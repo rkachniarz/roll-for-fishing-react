@@ -32,10 +32,40 @@ Newest first.
 - **"Count days before leaving"** read as: rain in the two days before a leg sets out counts toward the wet road (the
   road is still muddy). Two days, or a different number, or did you mean something else?
 - **A hurt ram** costs only the delay and the news; nobody stays behind for it. Fine?
-- **The guards at the carts** are about a third each night, a fresh draw each night. Fine?
-- **The caravan's shopping:** on its way home it buys at the inn, and for d4 days after, the innkeeper's wife's larder
+- **The guards at the carts** are a third each night, in turns (each hand every third night), not a fresh draw. Fine?
+- **The caravan's shopping:** on its way home it buys at the inn, and for 3 days after, the innkeeper's wife's larder
   gives nothing to the pot (the base of onions and potatoes stays). Beer and wine aren't in the sim, so they're only
   words for now. Fine, or should it bite harder (thin the base too)?
+
+## The caravan as built: Claude's calls (8.44, D272)
+
+- **Its mood is mostly low:** 1 or 2 on about 60% of arrivals in spring and 70% in autumn, 4 or 5 on about 1 in 10
+  (`npm run sim caravan`). From 3, Ferrstad Tense (a third of journeys), a wet road and running late pull down far more
+  often than a fine harvest or a celebrating Ferrstad lift it. Start it at 4, or soften some terms?
+- **What counts as rain on the road:** a day of 12 hours' steady rain (Constant or more) is rainy; 12 hours of Intense
+  rain, a storm or snow is heavy and costs half a day. Shorter spells made every caravan late (the weather flower is
+  wet). Feel right?
+- **The City stay never drops below one day** (they came to trade). Late by more than a day at the town, the town's
+  first stay loses a night instead. Or may the City stay go to nothing?
+- **A late autumn caravan gets home after winter has begun** about 1 journey in 8 (only 3% know it on the return
+  night, the grim one; the rest are slowed on the last leg). Fine, or should leaving early be likelier?
+- **The size:** Ferrstad Tense or Grieving takes a d4 off, so a quarter of spring caravans are just the master, his
+  child and one hand (the least, 3). Too small?
+- **What it brings:** autumn 3 to 5 things on the way out, spring 2 or 3, one more after a good year and one fewer
+  after a bad one, one more as a gift in a mood of 4 or 5 (on the way back too), fresh mushrooms left out when late;
+  nothing else on the way back. Goat cheese and fresh mushrooms twice as likely in autumn, dried mushrooms in spring.
+- **The new ingredients:** goat cheese, smoked goat, dried goat and dried river fish are protein (so they lengthen a
+  bowl); smoked cheese and butter flavour like lard; mead sweet like honey; bimber a spice. Their cooking times are
+  guesses (`docs/sources.md`). The river fish is "Dried river fish". Right kinds?
+- **The grain trader** is a placeholder: a human man from the Breadbasket, of the Kingdom's group, talkative, thrifty
+  and honest, who likes the caravan master. He waits at the inn from the caravan's planned return
+  night to the morning it leaves, bringing from the Breadbasket's list on his first day. His name, look and group?
+- **A hurt dwarf** is the caravan's last hand, never on watch, and lodges until the caravan comes back. Only one hurt on
+  the first leg stays; hurt on a later leg is only news.
+- **The spring goods' winter:** a winter averaging 2.7 degrees or less counts as cold (+1), 3.02 or more mild (-1), and
+  snow on 5% of its steps or more adds +1. Each about one winter in five.
+- **Ferrstad's harvest** takes +1 when more of the town's rings were exceptional than bad, -1 when more were bad; so it
+  is bad a little more often (20%) than a single town ring.
 
 ## The close-up at the water: Claude's calls (17.2, D270)
 
