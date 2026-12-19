@@ -10,7 +10,8 @@ file map.
 ## Development plan
 
 **Read `DEV_PLAN.md` before starting work.** It holds the open questions and the remaining phases, with tickboxes. Tick
-tasks off as they land. It has two tracks (D105): development, and creative work (art, writing, sound, `CR-n`).
+tasks off as they land. It has two tracks (D105): development, and creative work (art, writing, sound, `CR-n`), and a third
+(D267): the 3D handoff (`3D.n`).
 **Creative work never blocks development:** when a task needs art or text that isn't there, build it with a
 placeholder (squares and triangles, a plain sentence, a stand-in rule in REVIEW.md) and list the placeholder under the
 `CR-n` task that will replace it. The rest is in `docs/`, read when a citation calls for it, since code comments cite all of these
@@ -27,7 +28,7 @@ by number:
   `npm run knobs` (a test fails while the list is behind or a knob has no description).
 - `docs/decisions.md`: the decision log, `D1` onwards. Record new decisions there rather than silently changing
   requirements.
-- `docs/spec.md`: the vision, requirements (`R1.1`–`R21.1`) and catalogues (`§C.1`–`§C.6`).
+- `docs/spec.md`: the vision, requirements (`R1.1`–`R22.3`) and catalogues (`§C.1`–`§C.6`).
 - `docs/history.md`: finished phases, task by task, with what was measured.
 - `docs/events.md`: how to write an event, and every word of the format (D84).
 - `docs/art.md`: how the art is made with the owner (D90): style rules, sizes, trials, drawings in MS Paint. Read it
@@ -54,6 +55,9 @@ by number:
 - `docs/dialogue.md`: where dialogue should live apart from events (8.16), a finding with questions for the owner.
 - `docs/tech-stack.md`: will the stack keep up as `ideas.md` lands (8.24), measured, a finding with questions for the
   owner.
+- `docs/3d/README.md`: the brief for the 3D version of the game, a project of its own to come (D267): what carries
+  over, how it should look, and a plan of every spot. Add to it when a decision touches how the game looks or what
+  the engine tells the scene.
 - `docs/ideas/kashubian-lore.md`: Kashubian folklore, calendar, social history and names, for the setting (a
   fantasy Kashubia); read it before writing events, creatures or names.
 - `art/README.md`: what the `art/` folder holds (drawings and exports for Paint); `assets/CREDITS.md`: the pictures

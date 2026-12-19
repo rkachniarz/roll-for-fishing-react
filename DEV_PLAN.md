@@ -9,12 +9,13 @@ the owner's answers that shaped it are in the decisions it cites.
 **Not here:** what's done (`docs/history.md`), why things are so (`docs/decisions.md`), where a fact came from
 (`docs/sources.md`), the owner's loose ideas (`docs/ideas.md`).
 
-**Two tracks (D105).** The plan is split in two: **development**, which builds the requirements and the owner's ideas,
+**Two tracks (D105), and a third (D267).** The plan is split in two: **development**, which builds the requirements and the owner's ideas,
 and **creative work**, the art, writing and sound. Development never waits for creative work. Where a task needs a
 picture, a name or a text that doesn't exist yet, it is built with a placeholder: squares and triangles, a flat colour,
 a plain generic sentence, a stand-in rule. A town of placeholder squares is better than no town. Each placeholder is
 listed under the creative task that will replace it, so nothing is forgotten; a placeholder that fits no task gets a
-new one.
+new one. The third track, **the 3D handoff** (`3D.n`), writes the brief for a 3D version of the game, a project of
+its own; it never blocks the other two.
 
 **Where things stand (2026-12-17):** Phases 1 to 7, 10 and 12 to 16 are done, with the testers' fixes (T.1–T.4);
 Phases 8, 9 and 11 are partly done. Every refined task is built, the latest 8.43 (D264). The game plays as a demo
@@ -22,7 +23,8 @@ with fewer spots ([docs/locations.md](docs/locations.md), D228). **Open:** refin
 sim of its own (Tier 1), then Tier 2/3 (the event words for the threads, Q-40, 8.15, 8.3, the Mage Tower, the fish
 lover, the lost fishers); then the lower river (8.28), the rest of the town, supplies, 3D figures and the peoples
 (8.3, 8.8, 8.14, 8.15), the dice's feel and the installable game (9.5, 9.6), folklore events and balance by simulation
-(11.10, 11.15), and the creative track (`CR-n`). **Not yet seen by the owner in a browser:** the inn and the stew
+(11.10, 11.15), and the creative track (`CR-n`). **New (2026-12-19, D267):** the owner's 3D direction, Phase 17
+(looking closer, the rod's cast, full screen) for this game and the 3D handoff's track (`3D.n`); Q-43 to Q-45 first. **Not yet seen by the owner in a browser:** the inn and the stew
 (8.32 to 8.37), the harvest (8.35), the City's mood (8.38), the standings (8.39), the player record (8.40),
 Ferrstad's mood (8.42) and deleting a save (8.43).
 
@@ -57,6 +59,19 @@ Q-22 → D61, Q-23 → D62, Q-35 → D64, Q-36 → D65, Q-37 → D66, Q-38 → D
   a fish needed shows from level 1 (D107). Still open: what reveals the bite and treasure rolls and Luck (a perk, an
   item, a class?), and where those rolls would show; the game values to reveal them are in. *The owner (2026-11-22):*
   information should come with the level, the same for every class (see "Progression" under From our talks).
+- **Q-43 Full screen, with the log over the scene** (R16.8, D267). The owner: a full-screen game, the log drawn over
+  the bottom of the scene, the scene carrying on beneath it, until the log's background is tapped. Open: how that
+  meets the whole-pixel square scene on a phone (D10, D93): does the painting grow to fill the screen (cropped, or with
+  more scenery at the sides and top), or stay its size with the log over its lower part; is the log see-through with
+  text only, or a dark band; what a tap on its background does (solid until tapped again, or until it scrolls away);
+  where the micro menu goes; and whether a wide screen keeps the UI beside the scene.
+- **Q-44 Looking around a little** (D267). In the 3D game the player can turn a little but always faces mostly one
+  way. Open: does this game get any of it now (dragging across the painting's strips of D93, wider paintings), or is
+  it the 3D game's only.
+- **Q-45 The 3D game's engine and home** (D267, `docs/3d/README.md`). Claude's recommendation: three.js in a
+  repository of its own, importing `src/engine/` and the generated content unchanged. Open: that, or Godot, Unity or
+  another engine (which would mean porting the engine, with this repo's tests as the check); and when the project
+  starts.
 
 ---
 
@@ -135,6 +150,31 @@ owner's prototypes (D227).
 ## Phase 15: The green sun and the blood moon in the game
 
 Done: 15.1, 15.2 (D211), in history.md. What they do beyond the fishing waits under "The sky in the game" below.
+
+## Phase 17: Looking closer, and the rod's cast (D267)
+
+The owner's dictation of 2026-12-19: what of the 3D game's direction this game builds now. Each task is refined with
+the owner before it is built.
+
+- [ ] **17.1** The rod names its casting mechanic (R2.9): a rod's `cast` in `content/`, `click-scatter` for every rod
+  and the default, read where the cast is aimed, so a second mechanic is a new value and its code. Open: which
+  mechanics come next (an idea for each, the owner's), and whether the rod's tooltip names its mechanic.
+- [ ] **17.2** Clickable places in a scene (R22.1, R22.2): a spot's painting and a town place can list hotspots, each
+  an area of the painting and the closer scene it opens, with a way back; the inn's table (D253) moves onto it. First
+  at the water: one hotspot per demo spot (placeholder closer scenes, squares and triangles, under CR-5 and CR-1).
+  Then the old cat's minigame and the fire with the stew as closer scenes. Open: whether a hotspot at the water may be
+  clicked while the line is out (a click on the water casts and strikes, R2.1, R2.3), what a closer scene at the water
+  shows, and whether time passes in one.
+- [ ] **17.3** The faint glow (R22.3): a device setting, off by default on a phone (by touch), on elsewhere; a faint
+  pulse round each hotspot, in whole pixels (R7.3). Open: the glow's look (an outline, a shimmer), a trial on the art
+  sheet.
+- [ ] **17.4** Full screen with the log over the scene (R16.8), once Q-43 is answered: the layout (D79, D93), the log
+  over the scene and brought forward by a tap, the micro menu's place; `docs/ui.md` updated; verify checks at the
+  owner's phone's width (427 CSS px) and on a desktop.
+- [ ] **17.5** The quiet path (the Vision, D267): a game of only fishing and helping the neighbourhood is a full one.
+  Look over what helping costs (time, fish, items) and what it gives back (reputation, events, the stew), list the
+  gaps in Known gaps, and a `npm run sim` run of a player who only fishes and helps. Open: what the owner counts as
+  helping, and what reward feels right for it.
 
 ## From our talks, not yet planned
 
@@ -438,6 +478,32 @@ the owner or a place in a phase.
   saving the same file. Firefox and Safari can't open a folder.
 
 ---
+
+# The 3D handoff
+
+The third track (D267): the brief for a 3D version of the game, a project of its own, in
+[docs/3d/README.md](docs/3d/README.md). It never blocks the other two; this game goes on as before. Placeholder models
+stand in for what isn't modelled, as placeholder art does here (D105).
+
+**Done, in [docs/history.md](docs/history.md):** 3D.1, the brief's first draft.
+
+- [ ] **3D.2** A plan for every demo spot: a block-out laid out after its painting and the owner's photos, with the
+  important details drawn in and named (each with its photo), the camera (height, facing, field of view, how far it
+  turns), the water's depth and what lies under it, and the hotspots with their closer scenes (17.2). The inn's
+  block-out (`src/scene/blockout.js`) is the model to follow; then the reedy shore, the still water, the swamp, the
+  river mouth, the outflow, the square, the room, the Alchemist. Open: the plan's form (a drawing on the art sheet, a
+  three.js block-out like 8.14's, or both), and which spot first.
+- [ ] **3D.3** The bobber's size: the owner's screenshots of WoW in first person with the enlarged bobber, at a known
+  screen size and distance, turned into the bobber's share of the screen's height and a field of view for the
+  camera. The owner's to take; Claude measures.
+- [ ] **3D.4** What the scene is told: the contract between `src/engine/` and a front end (the state it reads, the
+  events it animates, what it may never decide, the `scenery` stream), written into the brief from the code, so a 3D
+  front end can be built against it.
+- [ ] **3D.5** The placeholder models: everything a 3D scene needs (bobber, rod, line, each fish shape, reeds, trees,
+  figures, the inn's furniture), each mapped to the sprite or painting it replaces here, with CC0 models where they
+  fit (credited as in `assets/CREDITS.md`).
+- [ ] **3D.6** The first painting style, the pixel art in 3D: render size, whole-pixel scaling, flat shading,
+  outlines, palette snap; tried first by 8.14's figures, then on one spot's block-out.
 
 # Creative work
 

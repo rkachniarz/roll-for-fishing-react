@@ -331,7 +331,7 @@ A spot's pool of fish, its turns with the time, spawning, predators, shoals, cla
 - D85 The owner's first review _(refined by D156)_
 - D96 How classes, perks and abilities work _(refined by D106, D113, D128, D215, D218 and D224; partly replaced by D120)_
 - D98 Icons are 32×32; fish lie tilted
-- D105 Creative work never blocks development
+- D105 Creative work never blocks development _(refined by D267)_
 - D114 Champions: class fish _(refined by D203)_
 - D128 Jump In becomes the dive _(refined by D130, D139, D202, D218 and D225)_
 - D129 Fish that swim _(partly replaced by D131)_
@@ -792,7 +792,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 - D96 How classes, perks and abilities work _(refined by D106, D113, D128, D215, D218 and D224; partly replaced by D120)_
 - D102 Schools and big fish per spot _(refined by D154, D155 and D156)_
 - D104 Rift fish: the reverse of the grounded list _(refined by D106)_
-- D105 Creative work never blocks development
+- D105 Creative work never blocks development _(refined by D267)_
 - D112 Junk and stuff
 - D114 Champions: class fish _(refined by D203)_
 - D115 The pond trial is the reedy shore's scene, as a trial _(refined by D116 and D117)_
@@ -924,7 +924,7 @@ Small games an event switches to (`play:`, 14.1): what each rolls when it starts
 - D91 GitHub Pages, now
 - D93 A wider scene on a phone
 - D99 Dice rolled over the scene _(refined by D202)_
-- D105 Creative work never blocks development
+- D105 Creative work never blocks development _(refined by D267)_
 - D128 Jump In becomes the dive _(refined by D130, D139, D202, D218 and D225)_
 - D169 The sky is its own layer behind every painted spot that shows sky
 - D171 The open water is the default scene, for testing the sky in each spot's facing

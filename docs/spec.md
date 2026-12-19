@@ -1,6 +1,6 @@
 # Roll for Fishing: design and requirements
 
-What the game is meant to be: the vision, the requirements (`R1`–`R21`) and the catalogues. Code cites these by number
+What the game is meant to be: the vision, the requirements (`R1`–`R22`) and the catalogues. Code cites these by number
 (`R2.3`, `§C.2`). The reasons behind them are in [decisions.md](decisions.md); work still to do is in
 [DEV_PLAN.md](../DEV_PLAN.md). A requirement changes by recording a decision first, then editing it here.
 
@@ -21,6 +21,12 @@ with choices, places to discover, weather and seasons, and records to beat.
 
 Most of the dice are hidden at first. The d20 you roll to land a fish is always shown; the rest (is anything biting, which
 fish, how big, what else is down there) are revealed as you level up, learn and find the right gear.
+
+Around the fishing, the game simulates a small kingdom with its fish and plant life, in a fantasy land, on a map with
+other small kingdoms and forces. The world changes whether the player takes part or not, and simply fishing and helping
+the neighbourhood is a full way to play: **empathy costs, but is rewarded.** The aim is mechanical perfection, as the
+owner measures it. A 3D version will follow as a project of its own, with the same mechanics (`docs/3d/README.md`).
+*(D267)*
 
 It's a small game for a small audience, played in short sessions on a phone or a desktop browser, and you can leave at any
 moment without losing anything.
@@ -69,6 +75,8 @@ decides. *(D29)*
 - **R2.8** Every cast ends in a splash, whatever is on the line: junk and treasure bite too. Only a fish fights back
   (the d20, R2.6); anything else is landed by any strike in time. A "nothing" result is reported as an empty hook. No animation shows a fish or item being reeled in.
   *(D64, D69)*
+- **R2.9** The rod decides how casting plays; every rod still rolls for fishing (R2.6). The first casting mechanic,
+  and for now the only one, is WoW's click-and-scatter of R2.1. *(D267)*
 
 ### R3: What is on the line
 
@@ -352,6 +360,8 @@ The game has no end goal; collecting is the long-term pull. *(D23)*
   roll goes in the log. *(D82)*
 - **R16.3** The player can keep fishing with a panel open; taps on a panel stay in it. On a phone the main view is the
   scene, a small log and the buttons, and inventory or equipment panels may take most of the screen. *(D71)*
+- **R16.8** The game fills the screen, and the log lies over the bottom of the scene, which carries on beneath it;
+  tapping the log's own background brings it forward to read. *(D267; open: Q-43)*
 
 ### R17: The town and its people
 
@@ -442,6 +452,19 @@ From the owner's brainstorm of 2026-11-14 (D123).
   fish** is there everywhere but in town, which has no water; **Hook as bait** for a Tiny fish (D41); **Eat** with the Sushi enjoyer perk, which gives the
   fish's stew buff for 5 casts, fewer or more by its taste, with a hidden chance that a raw freshwater fish leaves the
   player queasy (D138); **Put in the stew** at the inn and **Put in the aquarium** in the room.
+
+### R22: Looking closer
+
+From the owner's dictation of 2026-12-19 (D267).
+
+- **R22.1** Places, people and interesting spots in a scene can be clicked, at a fishing spot and in town, and take the
+  player to a closer scene of them, as a hidden object game zooms in. Nothing is hidden to be found: what can be
+  clicked is never a hunt. The inn's table leading to the big table (D253) is the first.
+- **R22.2** A closer scene is a scene like any other, with a way back. The old cat's minigame and the fire with the
+  stew are among them.
+- **R22.3** A setting makes what can be clicked glow faintly, so the player knows where to click. It is off by default
+  on a phone, on by default elsewhere. Like every setting, it belongs to the device (R16.6).
+
 ---
 
 ## 3. Catalogues

@@ -27,6 +27,17 @@ Items with no note are left alone.
 
 Newest first.
 
+## The 3D direction (D267, `docs/3d/README.md`)
+
+- **The faint glow is on by default on a desktop** (R22.3). You said off by default on mobile; on elsewhere is
+  Claude's reading. Should it be off everywhere until switched on?
+- **"Plans" read as block-outs** (3D.2): a simple model of blocks laid out after the painting, as the inn's is, plus a
+  top view and the camera. Is that what you meant by plans, or a drawn floor plan only?
+- **"Use placeholder models" read as the 3D project's,** and "scenes from picture references with important details
+  drawn" as how its plans are made: this game goes on as it is. Right?
+- **The vision's new paragraph** (`docs/spec.md`, Vision) is your dictation put in the spec's words: the small
+  kingdom, the quiet path, "empathy costs, but is rewarded", mechanical perfection as the aim. Does it say it?
+
 ## The UI guide's questions (13.10, D202, `docs/ui.md`)
 
 Found while writing the UI guide; the mismatches themselves are in DEV_PLAN.md's "Known gaps". Claude's
@@ -58,20 +69,6 @@ recommendation is first in each.
   memory, not checked). (a) Keep the themes' own colours; copy WoW's ways, not its paint. (b) Make tooltips WoW's dark
   in both themes, as the buff bar and the scene's words are.
 
-## Deleting a save: Claude's calls (8.43, D264)
-
-- **How it confirms:** the title's own window asks "Delete {name}, level {level} {class}, in slot {slot}? They will
-  be gone for good.", and its Delete wakes only once DELETE is typed (any case). As far as Claude remembers, WoW asks
-  for the word only above some level and a plain Okay/Cancel below it, but isn't sure. Typing it for every save, or a
-  plain Delete/Cancel for a level 0 character? (`dist/verify/delete-ask-Pixel-9-Pro.png`)
-- **Delete sits beside each slot,** greyed on an empty one, not one Delete under the list for the slot picked as WoW
-  has it (there is no picked slot here: a tap loads). Fine? (`dist/verify/delete-slots-Pixel-9-Pro.png`)
-- **A save that can't be read can be deleted too,** with "Delete what's in slot {slot}? It can't be read, and will be
-  gone for good." Fine?
-- **The words** (placeholders): the button "Delete", "Type DELETE to confirm.", "Cancel", and after it "{name} is gone.
-  The guest book keeps their name." or "Slot {slot} is empty." on the Load page.
-- **New game and import still ask with the browser's own box** when they write over a game; only Delete has the
-  window's own. Move those two into the window too?
 
 ## The player record: Claude's calls (8.40, D262)
 
@@ -762,18 +759,6 @@ Start it from the `?dev` bench (Events: `fish-cant-swim`), at the reedy shore or
 - **Before the first tap nothing moves,** with "Tap to swim" over the water, so a phone player isn't caught out. A
   run's end holds 0.9 s, the fish belly up if lost, before the event's next slide.
 
-## The list of knobs: to look at in `docs/knobs.md`
-
-Claude's calls in 13.9 (D202). Delete a line once it looks right, or say what's off.
-
-- **Which constants count as knobs:** 42 in `src/`, the game's timings and chances, the sky's and the water's feel,
-  the UI's timings. Left out: positions and sizes in the pictures, colours, the sky's palette, the save's version.
-  Any you want added or dropped?
-- **A long value is summed up** ("a list of 6", "by spring, summer, autumn, winter") rather than written out, and
-  no line numbers, which would go stale with every edit. Enough to find them?
-- **Seven constants had no comment;** Claude wrote one for each (the long presses, the error messages, the catch's
-  flight, the floating text), and a description for six rules keys (the size bands, the fight styles, the champion
-  classes, the name parts, the stew's name). Do they say it right?
 
 ## The reading window: to look at in the game
 

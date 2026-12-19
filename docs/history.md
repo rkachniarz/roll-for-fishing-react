@@ -1817,3 +1817,10 @@ and D219 (the last with all of the phase stood in on the engine before it); what
   fits the window, that Cancel keeps the slot, that a half-typed word keeps Delete asleep, and that DELETE empties the
   slot, writes "Never heard from again." for the level-1 character, keeps the cat in the player record, drops Continue
   and never opens the browser's own box.
+
+## The 3D direction (2026-12-19)
+
+- **3D.1** The 3D handoff's brief, first draft (D267): `docs/3d/README.md`, from the owner's dictation, with what the
+  game is, what carries over unchanged (`src/engine/` and `content/`), how the 3D game should look, scenes from plans
+  and a table of the spots to plan. In the same change the dictation went into the spec (the Vision, R2.9, R16.8,
+  R22), the plan (Q-43 to Q-45, Phase 17, the handoff's tasks 3D.2 to 3D.6) and CLAUDE.md.
