@@ -22,7 +22,7 @@ import { finishDice, shown } from './desk-dice.js';
 import { promptPlayer } from './dialogs.js';
 import { renderHud } from './hud.js';
 import { logEvents } from './log-lines.js';
-import { $, cast, castInProgress, closeUp, chatterClocks, chatterLayer, extraSources, lineOut, looking, pausing, save, scene, setLooking, setState, state } from './page.js';
+import { $, CLOSE_UP, cast, castInProgress, closeUp, chatterClocks, chatterLayer, extraSources, lineOut, looking, pausing, save, scene, setLooking, setState, state } from './page.js';
 import { renderPane } from './panes.js';
 import { poolShadows, viewFor, viewHotspot, viewHotspots } from './places.js';
 import { forgetTitleBackdrop, titleBackdrop } from './title.js';
@@ -100,7 +100,7 @@ export function render() {
   document.body.dataset.close = close ? '1' : '';
   const water = waterAt(state.location, state.spot);
   const fishing = !content.locations[state.location]?.town && !state.dive && !state.jump && !state.minigame && !looking;
-  document.body.dataset.water = fishing && !close ? JSON.stringify(scene.toClient({ x: (water.x0 + water.x1) / 2, y: (water.y0 + water.y1) / 2 })) : '';
+  document.body.dataset.water = CLOSE_UP && fishing && !close ? JSON.stringify(scene.toClient({ x: (water.x0 + water.x1) / 2, y: (water.y0 + water.y1) / 2 })) : '';
   document.body.dataset.bobber = close && lineOut() && cast.landing ? JSON.stringify(scene.toClient(seen(cast.landing))) : '';
   document.body.dataset.spotLook = JSON.stringify(look);
   // The wind's direction rides beside the weather's strength (D176).

@@ -42,6 +42,11 @@ import { createLog } from './log.js';
 const params = new URLSearchParams(location.search);
 /** `?dev`: the dev bench in the menu. */
 export const DEV = params.has('dev');
+/**
+ * `?closeup`: the close-up at the water (17.2, D270), off by default (D271): without it a tap on the water casts and
+ * any tap strikes, as before D270. The 3D prototype carries the idea on; this game keeps to the simulation.
+ */
+export const CLOSE_UP = params.has('closeup');
 /** `?seed=N`: a new game from seed N (an existing save still wins). */
 export const seedParam = params.has('seed') ? Number(params.get('seed')) >>> 0 : null;
 
@@ -181,6 +186,7 @@ export const setCast = (value) => {
 let closeAt = null;
 /** The close-up shows: the line may go out. */
 export function closeUp() {
+  if (!CLOSE_UP) return false;
   // Gone somewhere else since: coming back opens the overview.
   if (closeAt && (!state || closeAt !== `${state.location}/${state.spot}`)) closeAt = null;
   return Boolean(state && closeAt === `${state.location}/${state.spot}` && !state.dive && !state.jump && !content.locations[state.location]?.town);

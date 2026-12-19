@@ -277,7 +277,8 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 - D228 A demo with fewer spots, and a dwarf at the inn who shows the way to the river mouth _(refined by D229, D231, D247)_
 - D232 Every fish has a speed from the real fish: `speed: { burst, cruise }`, whole steps 0-5
 - D269 The rod names its casting mechanic
-- D270 The water is fished from a close-up, and only the bobber strikes
+- D270 The water is fished from a close-up, and only the bobber strikes _(refined by D271)_
+- D271 The simulation first; presentation waits for the 3D game
 
 ## Life under the surface
 
@@ -610,7 +611,7 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 - D254 The people pool: guests come and go like the fish
 - D256 The inn's figures follow the list, and the crowd sits mostly at the big table _(refined by D257)_
 - D258 The stew's second part: a good pot's mood, the inn jobs, the pot's picture
-- D270 The water is fished from a close-up, and only the bobber strikes
+- D270 The water is fished from a close-up, and only the bobber strikes _(refined by D271)_
 
 ## The character, perks and items
 
@@ -1228,7 +1229,8 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D262 The player record: progress kept across characters
 - D263 Ferrstad's mood, a sister to the City's
 - D264 Deleting a save: WoW's typed confirmation
-- D270 The water is fished from a close-up, and only the bobber strikes
+- D270 The water is fished from a close-up, and only the bobber strikes _(refined by D271)_
+- D271 The simulation first; presentation waits for the 3D game
 
 ## Tools, checks and publishing
 
@@ -1296,6 +1298,7 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D106 The last level 3 and 5 perks _(refined by D202, D214, D215, D216, D217 and D222)_
 - D112 Junk and stuff
 - D114 Champions: class fish _(refined by D203)_
+- D117 The reedy shore painted
 - D119 Tooltips on hover; a fish's tooltip shows the fish
 - D120 The action bar is drawn on the scene, bottom left
 - D124 Placeholders are marked where they live
@@ -1361,4 +1364,5 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D263 Ferrstad's mood, a sister to the City's
 - D264 Deleting a save: WoW's typed confirmation
 - D269 The rod names its casting mechanic
-- D270 The water is fished from a close-up, and only the bobber strikes
+- D270 The water is fished from a close-up, and only the bobber strikes _(refined by D271)_
+- D271 The simulation first; presentation waits for the 3D game

@@ -25,7 +25,7 @@ import { t } from '../strings.js';
 import { finishDice, setHeldState, showThrow } from './desk-dice.js';
 import { promptPlayer } from './dialogs.js';
 import { logEvents } from './log-lines.js';
-import { $, audio, canvas, cast, castInProgress, chatterClocks, chatterLayer, closeUp, lineOut, looking, onScreen, reducedMotion, save, scene, sceneryDraw, setState, settings, state } from './page.js';
+import { $, CLOSE_UP, audio, canvas, cast, castInProgress, chatterClocks, chatterLayer, closeUp, lineOut, looking, onScreen, reducedMotion, save, scene, sceneryDraw, setState, settings, state } from './page.js';
 import { BACK, inBox, onBobber, onWater } from '../scene/lens.js';
 import { travelTo } from './panes.js';
 import { render } from './render.js';
@@ -487,7 +487,11 @@ export function setupCursor() {
     if (state.dive) cursor = scene.viewHit(p)?.kind === 'fish' ? hookCursor : 'default';
     else if (state.jump) cursor = scene.viewHit(p)?.kind === 'target' ? hookCursor : 'default';
     else if (content.locations[state.location]?.town) cursor = hotspotAt(state, p) || scene.viewHit(p) ? 'pointer' : 'default';
-    else if (!closeUp()) {
+    else if (!CLOSE_UP) {
+      // Without the close-up (D271): its hotspots, and its water, where the line goes out.
+      if (hotspotAt(state, p)) cursor = 'pointer';
+      else if (onWater(p, waterAt(state.location, state.spot))) cursor = hookCursor;
+    } else if (!closeUp()) {
       // The overview (D270): its hotspots, and its water, which goes closer.
       if (hotspotAt(state, p) || onWater(p, waterAt(state.location, state.spot))) cursor = 'pointer';
     } else if (inBox(p, BACK)) cursor = 'pointer';

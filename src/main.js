@@ -37,7 +37,7 @@ import { BACK, inBox, onBobber, onWater } from './scene/lens.js';
 import { hotspotAt } from './engine/hotspots.js';
 import { content } from './generated/content.js';
 import { describeRoll, floatStrike, logEvents } from './ui/log-lines.js';
-import { $, audio, canvas, cast, castInProgress, closeUp, lensHere, onScreen, setCloseUp, chatterClocks, chatterLayer, extraSources, isWide, log, looking, pausing, reducedMotion, save, scene, sceneryDraw, setCast, setLooking, setState, settings, state, whenPlayerChanges } from './ui/page.js';
+import { $, CLOSE_UP, audio, canvas, cast, castInProgress, closeUp, lensHere, onScreen, setCloseUp, chatterClocks, chatterLayer, extraSources, isWide, log, looking, pausing, reducedMotion, save, scene, sceneryDraw, setCast, setLooking, setState, settings, state, whenPlayerChanges } from './ui/page.js';
 import { closedByTap, closePane, menuOpen, setupPanes } from './ui/panes.js';
 import { actInView, setupCursor, tapSpot, updateDive, updateJump } from './ui/places.js';
 import { setupHud } from './ui/hud.js';
@@ -238,9 +238,18 @@ function act(now, point) {
     return;
   }
   const lineIn = cast.phase === 'idle' || (cast.phase === 'done' && !pausing());
-  // The overview (17.2, D270): nothing is fished here. A hotspot is tapped (8.20, the sewers' ladder); the water,
-  // or the key, goes to the close-up.
-  if (!closeUp()) {
+  // Without the close-up (D271): a fishing spot's own hotspot (8.20, the sewers' ladder), tapped with the line in, is
+  // its event, not a cast; everything else fishes.
+  if (!CLOSE_UP && point && lineIn && !menuOpen()) {
+    const spot = hotspotAt(state, point);
+    if (spot) {
+      tapSpot(spot.id);
+      return;
+    }
+  }
+  // The overview (17.2, D270, behind `?closeup`): nothing is fished here. A hotspot is tapped; the water, or the key,
+  // goes to the close-up.
+  if (CLOSE_UP && !closeUp()) {
     if (menuOpen()) return;
     const spot = point ? hotspotAt(state, point) : null;
     if (spot) tapSpot(spot.id);
@@ -251,7 +260,7 @@ function act(now, point) {
     return;
   }
   // The bank behind the player goes back to the overview, giving up the line if it's out (D270).
-  if (point && inBox(point, BACK)) {
+  if (closeUp() && point && inBox(point, BACK)) {
     if (menuOpen() && lineIn) return;
     if (!lineIn) {
       const out = reelIn(state, cast, now);
@@ -278,7 +287,7 @@ function act(now, point) {
     return;
   }
   // With the line out, only the bobber strikes (D270, as in WoW): a tap elsewhere does nothing. The key still strikes.
-  if (point && cast.landing && !onBobber(point, onScreen(cast.landing))) return;
+  if (closeUp() && point && cast.landing && !onBobber(point, onScreen(cast.landing))) return;
   lastActAt = now;
   apply(strikeLine(state, cast, now));
 }

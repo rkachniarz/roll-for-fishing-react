@@ -9,6 +9,10 @@ file map.
 
 ## Development plan
 
+**Focus (D271):** the world's simulation and everything that isn't graphics. The 3D game comes later, as its own
+project, hooked up to the engine; this 2D game is for prototypes and quick placeholders, and nothing it shows may
+get in the way of developing and testing the sim.
+
 **Read `DEV_PLAN.md` before starting work.** It holds the open questions and the remaining phases, with tickboxes. Tick
 tasks off as they land. It has two tracks (D105): development, and creative work (art, writing, sound, `CR-n`), and a third
 (D267): the 3D handoff (`3D.n`).
@@ -124,6 +128,7 @@ npm run prompts # record the owner's prompts per session in docs/prompts.json, a
 #   each section folds and builds when opened; #seed=N, #open=all (a # not a ?: serve redirects art.html and drops a ?)
 # http://localhost:8001/?ph          placeholder text marked with a ° (D124)
 # http://localhost:8001/?dev       dev bench; ?seed=N seeds a new game (a save wins); ?wait=MS fixes the bite delay
+# http://localhost:8001/?closeup   the close-up at the water (D270), off by default since D271
 # http://localhost:8001/editor.html   the content editor (7.5): forms from the schemas, saving into content/ (Chrome, Edge)
 ```
 

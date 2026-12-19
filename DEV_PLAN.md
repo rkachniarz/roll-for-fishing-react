@@ -17,7 +17,7 @@ listed under the creative task that will replace it, so nothing is forgotten; a 
 new one. The third track, **the 3D handoff** (`3D.n`), writes the brief for a 3D version of the game, a project of
 its own; it never blocks the other two.
 
-**Where things stand (2026-12-17):** Phases 1 to 7, 10 and 12 to 16 are done, with the testers' fixes (T.1–T.4);
+**Where things stand (2026-12-19):** Phases 1 to 7, 10 and 12 to 16 are done, with the testers' fixes (T.1–T.4);
 Phases 8, 9 and 11 are partly done. Every refined task is built, the latest 8.43 (D264). The game plays as a demo
 with fewer spots ([docs/locations.md](docs/locations.md), D228). **Open:** refining with the owner: the caravan as a
 sim of its own (Tier 1), then Tier 2/3 (the event words for the threads, Q-40, 8.15, 8.3, the Mage Tower, the fish
@@ -25,7 +25,9 @@ lover, the lost fishers); then the lower river (8.28), the rest of the town, sup
 (8.3, 8.8, 8.14, 8.15), the dice's feel and the installable game (9.5, 9.6), folklore events and balance by simulation
 (11.10, 11.15), and the creative track (`CR-n`). **New (2026-12-19, D267):** the owner's 3D direction, Phase 17
 (looking closer, the rod's cast, full screen by taller paintings) for this game and the 3D handoff's track (`3D.n`),
-in three.js (D268). **Not yet seen by the owner in a browser:** the inn and the stew
+in three.js (D268). **Since D271 (2026-12-19):** the simulation first, everything that isn't graphics; the 3D game is
+built afterwards and hooked up to the engine, and this game stays for prototypes and placeholders. Phase 17's
+presentation tasks are parked for the 3D game, and the close-up at the water is off, behind `?closeup`. **Not yet seen by the owner in a browser:** the inn and the stew
 (8.32 to 8.37), the harvest (8.35), the City's mood (8.38), the standings (8.39), the player record (8.40),
 Ferrstad's mood (8.42) and deleting a save (8.43).
 
@@ -142,20 +144,23 @@ Done: 15.1, 15.2 (D211), in history.md. What they do beyond the fishing waits un
 ## Phase 17: Looking closer, and the rod's cast (D267)
 
 The owner's dictation of 2026-12-19: what of the 3D game's direction this game builds now. Each task is refined with
-the owner before it is built.
+the owner before it is built. **Since D271** the simulation comes first: 17.5 is the one to build; 17.2's rest, 17.3
+and 17.4 are presentation, parked for the 3D game (built here only as a prototype, if at all), and the close-up at
+the water is switched off, behind `?closeup`.
 
 - [x] **17.1** The rod names its casting mechanic (R2.9, D269): a rod's `cast`, `click-scatter` the default and every
   rod's; a second mechanic is a new value and its function in `CASTS`. Its tooltip line and the next mechanics wait
   for that (Ideas for later).
 - [ ] **17.2** Clickable places in a scene (R22.1, R22.2): a spot's painting and a town place can list hotspots, each
   an area of the painting and the closer scene it opens, with a way back; the inn's table (D253) moves onto it.
-  **Done: the close-up at the water** (D270, history.md). Left: the old cat's minigame and the fire with the stew as
+  **Done: the close-up at the water** (D270, history.md), switched off since D271 (`?closeup`). *Parked for the 3D
+  game (D271).* Left: the old cat's minigame and the fire with the stew as
   closer scenes, and things and people to click in the overviews (the owner: "current spots may in turn have things
   or people to click"). Open: what those are, spot by spot.
-- [ ] **17.3** The faint glow (R22.3): a device setting, off by default on a phone (by touch), on elsewhere; a faint
+- [ ] **17.3** *Parked for the 3D game (D271).* The faint glow (R22.3): a device setting, off by default on a phone (by touch), on elsewhere; a faint
   pulse round each hotspot, in whole pixels (R7.3). Open: the glow's look (an outline, a shimmer), a trial on the art
   sheet.
-- [ ] **17.4** Full screen with the log over the scene (R16.8, D268): the scene at its whole-pixel scale filling the
+- [ ] **17.4** *Parked for the 3D game (D271).* Full screen with the log over the scene (R16.8, D268): the scene at its whole-pixel scale filling the
   height, the added sky and shore as placeholders until each spot is repainted (under CR-1); the log as WoW's chat
   frame over the shore, a tap giving it a backing that fades; `docs/ui.md` updated; verify checks at the owner's
   phone's width (427 CSS px) and on a desktop. Open: where the micro menu goes, whether a wide screen keeps the UI

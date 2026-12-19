@@ -9,7 +9,6 @@
 // each viewport go to dist/verify/ (not tracked) for a look by eye.
 
 import { chromium } from 'playwright';
-import { CLOSE_WATER } from '../src/scene/lens.js';
 import { spawn, spawnSync } from 'node:child_process';
 import { mkdir, readFile } from 'node:fs/promises';
 import { decodePng } from './sprite-png.mjs';
@@ -127,18 +126,6 @@ async function toCloseUp(page, touch = false) {
   await page.waitForSelector('body[data-close="1"]', { timeout: 2000 });
 }
 
-/**
- * Taps the bobber, where it floats in the close-up (D270): the only tap that strikes.
- * @param {import('playwright').Page} page
- * @param {boolean} [touch]
- */
-async function tapBobber(page, touch = false) {
-  const p = JSON.parse((await page.getAttribute('body', 'data-bobber')) || 'null');
-  if (!p) throw new Error('no bobber to tap');
-  if (touch) await page.touchscreen.tap(p.x, p.y);
-  else await page.mouse.click(p.x, p.y);
-}
-
 async function check(label, device, query, fn) {
   if (ONLY && !label.includes(ONLY)) return;
   const context = await browser.newContext(device);
@@ -154,7 +141,8 @@ async function check(label, device, query, fn) {
       // A fresh browser has no save: a new game in slot 1, with character creation's defaults.
       await newGameIn(page, 1);
     }
-    // A tap that fishes (D270): on the overview it goes to the close-up first; with the line out it strikes the bobber.
+    // A tap that fishes: with `?closeup` (D270, D271) on the overview it goes to the close-up first, and with the line
+    // out it strikes the bobber; without it, the middle of the scene.
     const tap = async () => {
       const at = (/** @type {number} */ x, /** @type {number} */ y) => (device.hasTouch ? page.touchscreen.tap(x, y) : page.mouse.click(x, y));
       await toCloseUp(page, device.hasTouch);
@@ -281,15 +269,12 @@ await check('panes: on a phone a tap on the scene closes them first (D162)', PHO
   await page.waitForTimeout(200);
   report('pane tap: the bag closes, and no line goes out', !(await page.isVisible('#bagPane')) && (await page.getAttribute('body', 'data-phase')) === 'idle');
   await page.waitForTimeout(400);
-  // The line goes out in the close-up (D270).
-  await toCloseUp(page, true);
   await tapBeside(page, true);
   await page.waitForSelector('body[data-phase="waiting"]', { timeout: 2000 });
   report('pane tap: the next tap casts', true);
 });
 
 await check('panes: on a wide screen a click on the scene casts with a pane open (D162)', DESKTOP, '?seed=1&wait=6000', async (page) => {
-  await toCloseUp(page);
   await page.click('#bucket');
   await tapBeside(page, false);
   await page.waitForSelector('body[data-phase="waiting"]', { timeout: 2000 });
@@ -545,8 +530,6 @@ await check("the fish's dice, once its roll shows (6.8)", PHONE, '?dev&seed=1&wa
 });
 
 await check('everything waits for the dice (D202)', DESKTOP, '?dev&seed=1&wait=600', async (page) => {
-  // The close-up first (D270): the bench covers the overview's water.
-  await toCloseUp(page);
   await openBench(page);
   // A catch for sure: every roll lands it.
   for (const [name, value] of [['fishFind', '100'], ['naturalCatch', '1'], ['fishingSkill', '99']]) {
@@ -562,7 +545,7 @@ await check('everything waits for the dice (D202)', DESKTOP, '?dev&seed=1&wait=6
   const water = () => page.mouse.click(box.x + box.width - 60, box.y + box.height * 0.6);
   await water();
   await page.waitForSelector('body[data-phase="bite"]', { timeout: 3000 });
-  await tapBobber(page);
+  await water();
   await page.waitForSelector('body[data-phase="done"]', { timeout: 2000 });
   const rolling = { dice: await page.getAttribute('body', 'data-dice'), count: await count(), xp: await xp() };
   report('waits for the dice: the bucket and the XP bar hold while they roll', rolling.dice === '' && rolling.count === before.count && rolling.xp === before.xp, JSON.stringify({ before, rolling }));
@@ -1148,7 +1131,7 @@ await check('settings: no dice (D99)', PHONE, '?seed=1&wait=700', async (page, t
   report('settings: no dice, kept after a reload', kept === false, String(kept));
 });
 
-await check('the close-up at the water (17.2, D270)', PIXEL, '?seed=2&wait=1500', async (page) => {
+await check('the close-up at the water (17.2, D270, behind ?closeup since D271)', PIXEL, '?closeup&seed=2&wait=1500', async (page) => {
   report('close-up: a new game opens on the overview', (await page.getAttribute('body', 'data-close')) === '' && Boolean(await page.getAttribute('body', 'data-water')));
   await toCloseUp(page, true);
   const box = await page.locator('#scene').boundingBox();
@@ -1170,9 +1153,6 @@ await check('the close-up at the water (17.2, D270)', PIXEL, '?seed=2&wait=1500'
 });
 
 await check('keyboard: space casts and strikes', DESKTOP, '?seed=2&wait=600', async (page) => {
-  // The first press goes to the close-up at the water (D270), the next casts.
-  await page.keyboard.press(' ');
-  await page.waitForSelector('body[data-close="1"]', { timeout: 2000 });
   await page.keyboard.press(' ');
   await page.waitForSelector('body[data-phase="bite"]', { timeout: 3000 });
   await page.keyboard.press(' ');
@@ -1227,10 +1207,8 @@ await check('surface features', PHONE, '?dev&seed=1&wait=600', async (page) => {
   await page.waitForTimeout(400);
   await page.screenshot({ path: 'dist/verify/surface-feature.png' });
   const box = await page.locator('#scene').boundingBox();
-  // The middle of the reedy shore's water, where the bench spawned it: the middle of the close-up's (D270).
-  await toCloseUp(page, true);
-  const middle = { x: (CLOSE_WATER.x0 + CLOSE_WATER.x1) / 2, y: (CLOSE_WATER.y0 + CLOSE_WATER.y1) / 2 };
-  await page.touchscreen.tap(box.x + (box.width * middle.x) / 256, box.y + (box.height * middle.y) / 256);
+  // The middle of the reedy shore's water (x 40-216, y 118-180, D117), where the bench spawned it.
+  await page.touchscreen.tap(box.x + (box.width * 128) / 256, box.y + (box.height * 149) / 256);
   await page.waitForSelector('body[data-phase="waiting"]', { timeout: 2000 });
   const log = await logText(page);
   report('surface features: landing in one says so', log.includes('Your bobber lands in something glinting in the water.'), log);

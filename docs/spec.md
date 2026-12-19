@@ -58,7 +58,8 @@ decides. *(D29)*
 - **R2.1** The player casts by tapping (or clicking) the water in the close-up at the water (R22.1); the bobber lands
   near where they tapped, kept within the open water. How far off it may land is set by the rod's accuracy (R13.2). A
   key (Space or Enter) casts to a random spot. A spot's painting is the overview, where nothing is fished: a tap on its
-  water, or the key, goes to the close-up. *(D18, D34, D270)*
+  water, or the key, goes to the close-up. *In this game the close-up waits behind `?closeup`, and a tap on the
+  water casts at once (D271).* *(D18, D34, D270, D271)*
 - **R2.2** After the cast, a fish bites after a random delay. The bite is shown as a splash: the bobber is pulled under,
   with spray and ripples.
 - **R2.3** The player strikes by tapping or clicking the bobber, or pressing the key; a tap elsewhere does nothing, and
@@ -460,7 +461,8 @@ From the owner's brainstorm of 2026-11-14 (D123).
 
 ### R22: Looking closer
 
-From the owner's dictation of 2026-12-19 (D267).
+From the owner's dictation of 2026-12-19 (D267). *For the 3D game (D271):* this game builds it only as a prototype,
+switched off by default; the close-up at the water is behind `?closeup`. R16.8 waits for the 3D game the same way.
 
 - **R22.1** Places, people and interesting spots in a scene can be clicked, at a fishing spot and in town, and take the
   player to a closer scene of them, as a hidden object game zooms in. Nothing is hidden to be found: what can be

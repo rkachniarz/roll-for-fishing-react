@@ -29,6 +29,8 @@ Newest first.
 
 ## The close-up at the water: Claude's calls (17.2, D270)
 
+Parked with the close-up behind `?closeup` (D271): for when the 3D game takes it up.
+
 - **The close-up for now is the old unpainted water,** to the top of the view, tinted as the spot, until each spot's
   close-up is painted (CR-1). Fine as a placeholder?
 - **The way back is the sand along the bottom edge,** drawn as nothing but the sand, as the big table's strip is. Is

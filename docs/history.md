@@ -1841,3 +1841,6 @@ and D219 (the last with all of the phase stood in on the engine before it); what
   Tests: the lens maps every spot's water corner to corner and back, the close-up is mostly water above the sand,
   only a tap near the bobber strikes, and giving up the line before the bite, on the splash and in the pause; verify's
   tap goes to the close-up first and strikes the bobber where the page says it floats (`data-water`, `data-bobber`).
+- **The close-up switched off** (D271): the simulation comes first, so the close-up waits behind `?closeup` and the
+  game plays as before it, a tap on the water casting and any tap striking. Verify's checks fish without it again;
+  the close-up's own check runs with `?closeup`.
