@@ -342,11 +342,11 @@ test('the season shifts who arrives: the tax rounds, a quieter winter, no dwarf 
   assert.equal(w(on('summer', 3)).dwarves, ARRIVAL_WEIGHTS.dwarves);
   const lw = (/** @type {{ season: string, day: number }} */ c) => Object.fromEntries(localWeights(c));
   assert.ok(lw(on('autumn', 5)).villagers > lw(on('summer', 5)).villagers);
-  // Travellers arriving a day, the caravan left out, by season, over three years and four seeds.
+  // Travellers arriving a day, the caravan left out, by season, over three years and six seeds (four sat on the edge of the winter margin).
   /** @type {Record<string, { came: number, days: number, kingdom: number }>} */
   const by = {};
   let loneDwarvesWithCaravan = 0;
-  for (const seed of [1, 2, 3, 4]) {
+  for (const seed of [1, 2, 3, 4, 5, 6]) {
     /** @type {Set<number>} */
     let before = new Set();
     const sims = caravanDays(seed, 3 * 112);

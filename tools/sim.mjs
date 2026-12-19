@@ -29,6 +29,8 @@ import { STATS, rollStats } from '../src/engine/character.js';
 import { createRng, deriveSeed } from '../src/rng.js';
 import { diceFor } from '../src/dice.js';
 import { runCaravan } from '../src/engine/caravan.js';
+import { breadbasketGrade, GRADES } from '../src/engine/harvest.js';
+import { cityMood } from '../src/engine/city.js';
 
 /** @typedef {import('../src/engine/state.js').GameState} GameState */
 
@@ -308,13 +310,37 @@ function parseArgs(argv) {
  * The dwarves' caravan over many years (8.44, D272), on its own world (`runCaravan`: the weather, the harvest, the
  * moods), each seed from the start of spring: per season, how often it arrives late and by how much, the shrunk stays,
  * the grim return nights, the accidents, the grades, the mood's spread at each arrival and its reasons, the size, and
- * the day it reaches the town.
+ * the day it reaches the town; and the grain trade (8.45, D273): the Breadbasket's grades, and how often the City and
+ * Ferrstad are Tense over the tariffs under each.
  * @param {{ years: number, seeds: number }} o
  */
 export function caravanReport(o) {
   /** @type {import('../src/engine/caravan.js').Journey[]} */
   const all = [];
-  for (let seed = 1; seed <= o.seeds; seed++) runCaravan(seed, 112 * o.years, { home: (j) => all.push(j) });
+  // The grain trade (8.45, D273): each day, the Breadbasket's grade and whether each place is Tense over the tariffs.
+  /** @type {Record<string, { days: number, city: number, ferrstad: number, cityTense: number, ferrstadTense: number }>} */
+  const grain = {};
+  /** @type {Record<string, number>} */
+  const grades = {};
+  const tariffs = content.rules.city.grain.reason;
+  const day = (/** @type {any} */ w) => {
+    const g = breadbasketGrade(w);
+    const b = (grain[g] ??= { days: 0, city: 0, ferrstad: 0, cityTense: 0, ferrstadTense: 0 });
+    b.days++;
+    for (const place of /** @type {const} */ (['city', 'ferrstad'])) {
+      const m = cityMood(w, place);
+      if (m.mood === 'tense') b[`${place}Tense`]++;
+      if (m.mood === 'tense' && m.reason === tariffs) b[place]++;
+    }
+  };
+  for (let seed = 1; seed <= o.seeds; seed++)
+    runCaravan(seed, 112 * o.years, {
+      home: (j) => all.push(j),
+      day,
+      graded: (g) => {
+        grades[g] = (grades[g] ?? 0) + 1;
+      },
+    });
   const pct = (/** @type {number} */ n, /** @type {number} */ of) => `${((100 * n) / Math.max(1, of)).toFixed(0)}%`;
   /** @param {import('../src/engine/caravan.js').Journey[]} list @param {(j: import('../src/engine/caravan.js').Journey) => unknown} f */
   const spread = (list, f) => {
@@ -348,6 +374,17 @@ export function caravanReport(o) {
       `  brought to the pot        ${(list.reduce((n, j) => n + (j.out?.brings.length ?? 0) + (j.back?.brings.length ?? 0), 0) / Math.max(1, list.length)).toFixed(1)} items a journey`,
     );
   }
+  const graded = Object.values(grades).reduce((a, b) => a + b, 0);
+  lines.push(
+    '',
+    `The grain trade (8.45, D273): the Breadbasket's harvest over ${graded} years`,
+    `  graded                    ${GRADES.map((g) => `${g} ${pct(grades[g] ?? 0, graded)}`).join(', ')}`,
+    '  days Tense over the tariffs (and Tense at all), by the grade then holding:',
+    ...GRADES.filter((g) => grain[g]).map((g) => {
+      const b = grain[g];
+      return `  ${g.padEnd(12)} the City ${pct(b.city, b.days)} (${pct(b.cityTense, b.days)}), Ferrstad ${pct(b.ferrstad, b.days)} (${pct(b.ferrstadTense, b.days)}), over ${b.days} days`;
+    }),
+  );
   return lines.join('\n');
 }
 

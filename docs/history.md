@@ -1904,3 +1904,23 @@ check pass.
   prototype's questions, `plans/`), README's rows for the inn and the page, tech-stack.md's word on the 3D game.
 - **The owner's calls (D274):** a backup of the same character imported over its slot no longer puts them in the
   guest book (`test/player.test.js`); 8.14's town figures parked for the 3D game.
+
+## The grain trade (2026-12-19)
+
+- **8.45** The Breadbasket's harvest and the tariffs (D273). **The harvest:** graded with the town's farms, on their
+  grading day, after the rings, from the same `harvest` stream (so no ring's die moved and no new save version): 2d6
+  plus the town's nudge (`townNudge` in `src/engine/harvest.js`, +1 with more of the town's rings exceptional than bad,
+  -1 with more bad; Ferrstad's harvest now uses the same function), graded on the rings' cut-offs. Kept in the save
+  beside the rings' (`Harvest.breadbasket`, read through `breadbasketGrade`, good before any grading and in an older
+  save) and carried on the `harvest` game event. **The tariffs** (`src/engine/city.js`, a `grain` rule in both
+  `content/rules/city.json` and `ferrstad.json`): at each weekly roll, in a bad Breadbasket year the Calm row's highest
+  Calm face turns Tense over `ferrstad-tariffs` with no reason rolled (`grainFace`), and when the table turns the mood
+  Tense the reason is rolled by weight (`reasonWeight`): the tariffs 6 after a bad year, 2 after a good one, 1 after an
+  exceptional one, every other Tense reason 2. Still one d20 and one reason die, so a good year rolls as before. The
+  shared pushes (D263) carry a tariff spell to the other side as ever. Seen on the art sheet ("The grain trade, years
+  by seed"), on the dev bench's clock line and in `npm run sim caravan`. Tests: `test/harvest.test.js`,
+  `test/city.test.js`; the inn's season test now runs six seeds, as four sat on the edge of its winter margin once the
+  moods' rolls moved.
+- **Measured** (`npm run sim caravan years=400 seeds=5`, 2,000 years): the Breadbasket bad 20%, good 73%,
+  exceptional 7%. The share of days Tense over the tariffs (and Tense at all) under each grade: the City 22% (33%) after
+  a bad year, 9% (26%) after a good one, 6% (23%) after an exceptional one; Ferrstad 32% (44%), 15% (37%), 10% (33%).

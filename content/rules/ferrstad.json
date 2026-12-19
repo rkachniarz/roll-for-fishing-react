@@ -33,6 +33,7 @@
     { "id": "ferrstad-war", "mood": "tense", "reason": "ferrstad-war", "chance": 10 },
     { "id": "ferrstad-tariffs", "mood": "tense", "reason": "ferrstad-tariffs", "chance": 10 }
   ],
+  "grain": { "reason": "ferrstad-tariffs", "faces": { "bad": 1, "good": 0, "exceptional": 0 }, "weight": { "others": 2, "bad": 6, "good": 2, "exceptional": 1 } },
   "travel": {
     "calm": {},
     "tense": { "dwarves": 0.5 },

@@ -57,6 +57,7 @@
         "additionalProperties": false
       }
     },
+    "grain": { "description": "The grain trade (8.45, D273), as the City's (content/rules/city.json): the same faces and weights at Ferrstad's weekly roll, so a bad Breadbasket year makes tariff trouble likelier on both sides, and each side's turning pushes the other (`shared`). Measured over 2,000 years (docs/history.md, 8.45): Ferrstad is Tense over the tariffs on 32% of the days after a bad Breadbasket harvest, 15% after a good one, 10% after an exceptional one. Claude's.", "$ref": "city.schema.json#/definitions/grain" },
     "travel": {
       "description": "Who travels by Ferrstad's mood (D263), multipliers on the inn's arrival weights by group (`ARRIVAL_WEIGHTS`, D254), each weight rounded to a whole number: Tense and Grieving, half as many dwarves travelling alone (4 to 2); Celebrating, half as many more (4 to 6). The mood read is Ferrstad's as it was when a dwarf would have set out (homes.json's days for `ferrstad`). The caravan is not touched. Claude's.",
       "type": "object",
@@ -81,6 +82,6 @@
       "minimum": 4
     }
   },
-  "required": ["id", "start", "week", "reasons", "shared", "pushes", "travel", "carriers", "kept"],
+  "required": ["id", "start", "week", "reasons", "shared", "pushes", "grain", "travel", "carriers", "kept"],
   "additionalProperties": false
 }

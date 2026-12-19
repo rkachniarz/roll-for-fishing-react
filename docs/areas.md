@@ -619,6 +619,7 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 - D258 The stew's second part: a good pot's mood, the inn jobs, the pot's picture
 - D270 The water is fished from a close-up, and only the bobber strikes _(refined by D271)_
 - D272 The dwarves' caravan, a sim of its own
+- D273 The grain trade: Ferrstad can't feed itself
 
 ## The character, perks and items
 
@@ -735,6 +736,7 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 - D261 Standings in play: the reputation pane, the see-saw and the dials between groups
 - D269 The rod names its casting mechanic
 - D272 The dwarves' caravan, a sim of its own
+- D273 The grain trade: Ferrstad can't feed itself
 
 ## Places, events and the town
 
@@ -1245,6 +1247,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D264 Deleting a save: WoW's typed confirmation
 - D270 The water is fished from a close-up, and only the bobber strikes _(refined by D271)_
 - D271 The simulation first; presentation waits for the 3D game _(refined by D274)_
+- D273 The grain trade: Ferrstad can't feed itself
 - D274 Two calls from Review 5
 
 ## Tools, checks and publishing

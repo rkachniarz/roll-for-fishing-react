@@ -50,6 +50,7 @@ import { personName, rollPerson, townsperson } from './engine/people.js';
 import { dayParts, firstFolk, forget, memoryKey, remember, rollInnDay, standingWithPlayer, stepInn, tendPeople, visitor } from './engine/inn.js';
 import { diceFor } from './dice.js';
 import { dayClass, runCaravan } from './engine/caravan.js';
+import { cityMood } from './engine/city.js';
 import { whenWords } from './ui/event-words.js';
 import { FISH_BOMBS, bombStart, bombStep, bombTap } from './engine/fish-bombs.js';
 import { drawBombRun } from './scene/fish-bombs.js';
@@ -1776,6 +1777,45 @@ section(
       return b;
     };
     body.append(el('p', {}, [step(-1, 'Year before'), ' ', step(1, 'Next year'), ' ', label]), out);
+    draw();
+  },
+);
+
+// ---------- The grain trade (8.45, D273) ----------
+
+section(
+  'The grain trade, years by seed',
+  'The Breadbasket’s harvest and the tariffs (8.45, D273): Ferrstad can’t feed itself, so the dwarves buy the Breadbasket’s grain. Its harvest is graded with the town’s farms, late in summer, on a 2d6 of its own nudged by the town’s year (+1 with more of the town’s rings exceptional than bad, −1 with more bad; the same sky a day later). A bad year makes tariff trouble likelier at the City’s and Ferrstad’s weekly rolls (one more Calm face turns Tense over the tariffs, and the tariffs weigh three times as much among the Tense reasons); an exceptional year halves their weight; still a roll. Here the caravan’s world runs on its own from the start of spring of year 1 on the sheet’s seed (#seed=N), as in the caravan’s testbed above; each year runs from one grading to the next (year 1 starts good, before any grading). Per place: the days Tense over the tariffs, and Tense at all. `npm run sim caravan` runs many years.',
+  (body) => {
+    const YEARS = 12;
+    const out = el('div');
+    const draw = () => {
+      /** @type {{ year: number, grade: string, rings: string, days: number, city: number, ferrstad: number, cityTense: number, ferrstadTense: number }[]} */
+      const rows = [{ year: 1, grade: 'good (before any grading)', rings: '—', days: 0, city: 0, ferrstad: 0, cityTense: 0, ferrstadTense: 0 }];
+      const tariffs = 'ferrstad-tariffs';
+      runCaravan(seed, 112 * YEARS, {
+        graded: (g, w) => rows.push({ year: clock(w.time).year, grade: g, rings: Object.values(w.harvest?.grades ?? {}).map((x) => x[0]).join(''), days: 0, city: 0, ferrstad: 0, cityTense: 0, ferrstadTense: 0 }),
+        day: (w) => {
+          const r = rows[rows.length - 1];
+          r.days++;
+          for (const place of /** @type {const} */ (['city', 'ferrstad'])) {
+            const m = cityMood(w, place);
+            if (m.mood === 'tense') r[`${place}Tense`]++;
+            if (m.mood === 'tense' && m.reason === tariffs) r[place]++;
+          }
+        },
+      });
+      out.replaceChildren(
+        el('ul', {}, rows.map((r) =>
+          el('li', {}, [
+            el('b', {}, [`from summer ${r.year === 1 && r.rings === '—' ? 'of year 1, the start' : `of year ${r.year}`}: the Breadbasket ${r.grade}`]),
+            r.rings === '—' ? '' : ` (the town’s rings ${r.rings}: b bad, g good, e exceptional)`,
+            `; over ${r.days} days the City Tense over the tariffs ${r.city} (Tense ${r.cityTense}), Ferrstad ${r.ferrstad} (Tense ${r.ferrstadTense})`,
+          ]),
+        )),
+      );
+    };
+    body.append(el('p', { class: 'size' }, [`${YEARS} years, seed ${seed}`]), out);
     draw();
   },
 );

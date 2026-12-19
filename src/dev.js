@@ -14,6 +14,7 @@ import { weatherWords } from './engine/tables.js';
 import { diceFrom, levelFor } from './engine/state.js';
 import { weatherAt } from './engine/weather.js';
 import { cityMood, heardMood, reasonName } from './engine/city.js';
+import { breadbasketGrade } from './engine/harvest.js';
 import { windFrom, windKind } from './engine/wind.js';
 import { clockOf, TIME } from './engine/time.js';
 import { EQUIPMENT_SLOTS, quickEquip } from './engine/equipment.js';
@@ -417,7 +418,9 @@ export function createBench(root, { getState, setState, overrides, extraSources,
         // The City's mood (D260): the true one and what the inn has heard, which may lag weeks behind.
         `City: ${cityMood(s).mood} (${t(reasonName(cityMood(s).reason))}); the inn has heard: ${heardMood(s).mood} (${t(reasonName(heardMood(s).reason))}). ` +
         // Ferrstad's (D263), heard only from dwarves.
-        `Ferrstad: ${cityMood(s, 'ferrstad').mood} (${t(reasonName(cityMood(s, 'ferrstad').reason, 'ferrstad'))}); the inn has heard: ${heardMood(s, 'ferrstad').mood} (${t(reasonName(heardMood(s, 'ferrstad').reason, 'ferrstad'))}).`;
+        `Ferrstad: ${cityMood(s, 'ferrstad').mood} (${t(reasonName(cityMood(s, 'ferrstad').reason, 'ferrstad'))}); the inn has heard: ${heardMood(s, 'ferrstad').mood} (${t(reasonName(heardMood(s, 'ferrstad').reason, 'ferrstad'))}). ` +
+        // The Breadbasket's harvest (8.45, D273), which moves the chance of tariff trouble at both.
+        `The Breadbasket's harvest: ${breadbasketGrade(s)}.`;
 
       const pool = s.escaped[poolKey(s)] ?? [];
       const meta = s.pools?.[poolKey(s)];

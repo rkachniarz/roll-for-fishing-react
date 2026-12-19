@@ -21,7 +21,7 @@
 
 import { content } from '../generated/content.js';
 import { advanceTime, clock, TIME } from './time.js';
-import { average, gradeOf, RINGS, startHarvest, stepHarvest } from './harvest.js';
+import { average, gradeOf, RINGS, startHarvest, stepHarvest, townNudge } from './harvest.js';
 import { cityMood, startCity, stepMoods } from './city.js';
 import { changeSeason, stepWeather, weatherAt } from './weather.js';
 import { createRng, deriveSeed } from '../rng.js';
@@ -161,9 +161,7 @@ function advance(caravan, state, today, dice) {
  * @param {CaravanWorld} state
  */
 export function harvestNudge(state) {
-  const grades = RINGS.map((r) => gradeOf(state, r));
-  const diff = grades.filter((g) => g === 'exceptional').length - grades.filter((g) => g === 'bad').length;
-  return Math.sign(diff);
+  return townNudge(Object.fromEntries(RINGS.map((r) => [String(r), gradeOf(state, r)])));
 }
 
 /**
@@ -410,11 +408,11 @@ export function larderShort(caravan, day) {
  * The caravan's world on its own, for the art sheet, the tests and `npm run sim caravan` (D272): from a game minute,
  * the weather, the farms' harvest, the City's and Ferrstad's moods and the caravan stepped half an hour at a time as
  * `stepTime` steps them (passage.js; no omens, no inn), each from its own stream of `seed`. `home` is called with
- * every journey as it gets home; `day` with the world at the first step of each new day (and at the start). Returns
- * the world as it ends.
+ * every journey as it gets home; `day` with the world at the first step of each new day (and at the start); `graded`
+ * with the Breadbasket's grade at each year's grading (8.45, D273). Returns the world as it ends.
  * @param {number} seed
  * @param {number} days  How long to run.
- * @param {{ home?: (j: Journey, world: CaravanWorld) => void, day?: (world: CaravanWorld & { caravan: Caravan }) => void }} [on]
+ * @param {{ home?: (j: Journey, world: CaravanWorld) => void, day?: (world: CaravanWorld & { caravan: Caravan }) => void, graded?: (grade: Grade, world: CaravanWorld) => void }} [on]
  * @param {number} [from]  The game minute to start at (the start of spring, by default).
  * @returns {CaravanWorld & { caravan: Caravan }}
  */
@@ -441,6 +439,7 @@ export function runCaravan(seed, days, on = {}, from = 0) {
     if (t.newSeason) world.weather = changeSeason(world.weather, t.newSeason, dice.weather);
     else world.weather = stepWeather({ ...world.weather, season: clock(world.time).season }, dice.weather).weather;
     const events = stepHarvest(world, dice.harvest);
+    for (const e of events) if (e.type === 'harvest') on.graded?.(e.breadbasket, world);
     stepMoods(world, events, { city: dice.city, ferrstad: dice.ferrstad });
     for (const e of stepCaravan(world, dice.caravan)) if (e.what === 'home') on.home?.(world.caravan.journey, world);
     if (newDay) on.day?.(world);

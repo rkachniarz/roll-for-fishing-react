@@ -13,6 +13,10 @@
 // of the same the next week. Nothing else pushes Ferrstad. A push waits for the next week's roll, where it may win
 // (`chance`); a shared one is queued after both have rolled (`stepMoods`), so it waits a full week.
 //
+// The grain trade (8.45, D273): the Breadbasket's harvest (harvest.js's `breadbasketGrade`) moves the chance of tariff
+// trouble at both places' weekly rolls (`grain`): a poor year turns some Calm faces Tense over the tariffs and weighs
+// the tariffs up among the Tense reasons, an exceptional one weighs them down. Still a roll, never a push.
+//
 // The inn hears a mood late (`newsFor`): a traveller carries it as it was when they left home, so many days before
 // they arrive (content/rules/homes.json's days: the City 4, Ferrstad 5, the forts 12). The City's news comes with
 // anyone from within `reach`; Ferrstad's only with its own (`carriers`: the dwarves). The save keeps the last few moods
@@ -31,9 +35,11 @@
 //   start's.
 
 import { content } from '../generated/content.js';
+import { breadbasketGrade } from './harvest.js';
 
 /** @typedef {ReturnType<import('../dice.js').diceFor>} Dice */
 /** @typedef {import('./game.js').GameEvent} GameEvent */
+/** @typedef {import('./harvest.js').Grade} Grade */
 /**
  * @typedef {'calm' | 'tense' | 'celebrating' | 'grieving'} Mood
  * @typedef {'city' | 'ferrstad'} Place  A place with a mood: its rules file, its key in the save, its stream and its
@@ -240,6 +246,27 @@ export const rolledReasons = (mood, place = 'city') =>
   rules(place).reasons[mood].filter((/** @type {{ push?: boolean }} */ r) => !r.push).map((/** @type {{ id: string }} */ r) => r.id);
 
 /**
+ * A Tense reason's weight in the week's reason roll (8.45, D273, `grain.weight`): the tariffs' by the Breadbasket's
+ * grade, every other's `others`.
+ * @param {string} reason @param {Grade} grain @param {Place} [place]
+ */
+export function reasonWeight(reason, grain, place = 'city') {
+  const g = rules(place).grain;
+  return reason === g.reason ? g.weight[grain] : g.weight.others;
+}
+
+/**
+ * Whether a d20 face on the Calm row turns Tense over the tariffs (8.45, D273, `grain.faces`): the row's highest Calm
+ * faces, as many as the Breadbasket's grade gives.
+ * @param {Mood} mood @param {number} face @param {Grade} grain @param {Place} [place]
+ */
+export function grainFace(mood, face, grain, place = 'city') {
+  if (mood !== 'calm') return false;
+  const calm = rules(place).week.calm.calm;
+  return face <= calm && face > calm - rules(place).grain.faces[grain];
+}
+
+/**
  * The week's table (D260): a d20 face and the mood now as the mood next, on the ranges in the order of `MOODS`.
  * @param {Mood} mood @param {number} face  1 to 20. @param {Place} [place]
  * @returns {Mood}
@@ -253,20 +280,26 @@ export function nextMood(mood, face, place = 'city') {
 
 /**
  * One week's roll (D260): the pushes waiting first, in the rules' order, a d20 each, the first on its `chance` or less
- * bringing its mood and reason; else a d20 on the week's table, a changed mood rolling a reason from its list (a
- * d of the list's length), a kept one keeping its reason.
+ * bringing its mood and reason; else a d20 on the week's table, a changed mood rolling a reason from its list, a kept
+ * one keeping its reason. The Breadbasket's grade (8.45, D273) may turn a Calm face Tense over the tariffs
+ * (`grainFace`), and weighs the tariffs among the Tense reasons (`reasonWeight`); other moods' reasons are even.
  * @param {Spell} now @param {string[]} pushes @param {Dice} dice  The place's stream. @param {Place} [place]
+ * @param {Grade} [grain]  The Breadbasket's grade, good if not given.
  * @returns {{ mood: Mood, reason: string }}
  */
-export function rollWeek(now, pushes, dice, place = 'city') {
+export function rollWeek(now, pushes, dice, place = 'city', grain = 'good') {
   for (const push of rules(place).pushes) {
     if (!pushes.includes(push.id)) continue;
     if (dice.roll20() <= push.chance) return { mood: push.mood, reason: push.reason };
   }
-  const mood = nextMood(now.mood, dice.roll20(), place);
+  const face = dice.roll20();
+  if (grainFace(now.mood, face, grain, place)) return { mood: 'tense', reason: rules(place).grain.reason };
+  const mood = nextMood(now.mood, face, place);
   if (mood === now.mood) return { mood, reason: now.reason };
   const reasons = rolledReasons(mood, place);
-  return { mood, reason: reasons[dice.getRandomNumber(0, reasons.length - 1)] };
+  const weights = reasons.map((r) => (mood === 'tense' ? reasonWeight(r, grain, place) : 1));
+  let n = dice.getRandomNumber(1, weights.reduce((a, b) => a + b, 0));
+  return { mood, reason: reasons.find((_, i) => (n -= weights[i]) <= 0) ?? reasons[0] };
 }
 
 /**
@@ -283,7 +316,7 @@ const queue = (city, pushes) => {
  * A half-hour step of one place's mood (D260), after the omens and the harvest: the pushes in the step's events wait,
  * and at the first step of a new week the mood is rolled (`rollWeek`); a change is a game event of the place's name
  * (`city`, `ferrstad`) that logs nothing. Changes `state` in place.
- * @param {{ time: number, firstWeekday?: number, city?: City, ferrstad?: City }} state
+ * @param {{ time: number, firstWeekday?: number, city?: City, ferrstad?: City, harvest?: import('./harvest.js').Harvest }} state
  * @param {GameEvent[]} events  The step's game events so far.
  * @param {Dice} dice  The place's stream.
  * @param {Place} [place]
@@ -296,7 +329,7 @@ export function stepCity(state, events, dice, place = 'city') {
   const out = [];
   if (week !== city.week) {
     const now = city.history[city.history.length - 1];
-    const next = rollWeek(now, city.pushes, dice, place);
+    const next = rollWeek(now, city.pushes, dice, place, breadbasketGrade(state));
     let { history } = city;
     if (next.mood !== now.mood || next.reason !== now.reason) {
       history = [...history, { ...next, from: state.time }].slice(-rules(place).kept);
@@ -312,7 +345,7 @@ export function stepCity(state, events, dice, place = 'city') {
  * A half-hour step of every place's mood (D263): each stepped in turn on its own stream (`stepCity`), then each
  * place's change for a reason they share queued as a push for the others' next week (`sharedPushes`), after the
  * rolls, so it never counts in the week it came. Changes `state` in place.
- * @param {{ time: number, firstWeekday?: number, city?: City, ferrstad?: City }} state
+ * @param {{ time: number, firstWeekday?: number, city?: City, ferrstad?: City, harvest?: import('./harvest.js').Harvest }} state
  * @param {GameEvent[]} events  The step's game events so far.
  * @param {Partial<Record<Place, Dice>>} dice  Each place's stream; a place without one is not stepped.
  * @returns {GameEvent[]}

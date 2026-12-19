@@ -4,6 +4,27 @@
   "type": "object",
   "definitions": {
     "mood": { "enum": ["calm", "tense", "celebrating", "grieving"] },
+    "grain": {
+      "description": "The grain trade (8.45, D273): how the Breadbasket's harvest (graded with the farms, src/engine/harvest.js) moves the chance of tariff trouble at this place's weekly roll; still a roll. `faces`: in a year of that grade, how many of the Calm row's Calm faces (its highest) turn Tense over `reason` instead, with no reason rolled. `weight`: when the week's table turns the mood Tense, the reason is rolled by weight, `reason` by its grade's and every other rolled reason by `others`. Claude's numbers: a bad year moves one face and triples the tariffs' weight, an exceptional one halves it; measured in docs/history.md (8.45).",
+      "type": "object",
+      "properties": {
+        "reason": { "description": "The tariff trouble's reason, one of the place's Tense reasons and shared with the other place.", "$ref": "common.schema.json#/definitions/id" },
+        "faces": {
+          "type": "object",
+          "properties": { "bad": { "type": "integer", "minimum": 0, "maximum": 10 }, "good": { "type": "integer", "minimum": 0, "maximum": 10 }, "exceptional": { "type": "integer", "minimum": 0, "maximum": 10 } },
+          "required": ["bad", "good", "exceptional"],
+          "additionalProperties": false
+        },
+        "weight": {
+          "type": "object",
+          "properties": { "others": { "type": "integer", "minimum": 1 }, "bad": { "type": "integer", "minimum": 0 }, "good": { "type": "integer", "minimum": 0 }, "exceptional": { "type": "integer", "minimum": 0 } },
+          "required": ["others", "bad", "good", "exceptional"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["reason", "faces", "weight"],
+      "additionalProperties": false
+    },
     "faces": {
       "type": "object",
       "properties": {
@@ -90,6 +111,7 @@
       "type": "array",
       "items": { "$ref": "common.schema.json#/definitions/id" }
     },
+    "grain": { "description": "The grain trade (8.45, D273): how the Breadbasket's harvest moves the chance of tariff trouble at the City's weekly roll. A bad year turns `faces.bad` (1) of the Calm row's Calm faces Tense over the tariffs and weighs the tariffs 6 against 2 for each other Tense reason (`weight`); an exceptional year weighs them 1. Measured over 2,000 years (docs/history.md, 8.45): the City is Tense over the tariffs on 22% of the days after a bad Breadbasket harvest, 9% after a good one, 6% after an exceptional one. Claude's.", "$ref": "#/definitions/grain" },
     "harvest": {
       "description": "When the farms' grading (D259) pushes the City (D260): at least `bad` rings graded bad push `bad-harvest`; no ring bad pushes `good-harvest`; one bad ring, nothing. With each ring bad about 1 year in 5 but the rings sharing the weather, two or more bad come about 1 year in 5 and none bad about 2 in 5 (measured, docs/history.md, 8.38). Claude's.",
       "type": "object",
@@ -135,6 +157,6 @@
       "minimum": 4
     }
   },
-  "required": ["id", "start", "week", "reasons", "pushes", "harvest", "travel", "fewer", "pull", "reach", "kept"],
+  "required": ["id", "start", "week", "reasons", "pushes", "grain", "harvest", "travel", "fewer", "pull", "reach", "kept"],
   "additionalProperties": false
 }

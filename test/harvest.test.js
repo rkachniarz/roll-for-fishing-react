@@ -19,6 +19,7 @@ import { meets } from '../src/engine/events.js';
 import { t } from '../src/strings.js';
 import {
   average,
+  breadbasketGrade,
   bringing,
   gradeFor,
   gradeOf,
@@ -30,6 +31,7 @@ import {
   startHarvest,
   stepHarvest,
   tallyStep,
+  townNudge,
 } from '../src/engine/harvest.js';
 import { createRng, deriveSeed } from '../src/rng.js';
 import { diceFor } from '../src/dice.js';
@@ -309,4 +311,25 @@ test('over many years each ring is mostly good, bad about one year in five, exce
     assert.ok(c.exceptional / years > 0.02 && c.exceptional / years < 0.16, `ring ${ring}: exceptional ${c.exceptional} of ${years}`);
   }
   assert.ok(anyBad / years > 0.4 && anyBad / years < 0.8, `a lean ring somewhere ${anyBad} years in ${years}`);
+});
+
+test("the Breadbasket is graded with the farms, after them: 2d6 of its own nudged by the town's year (8.45, D273)", () => {
+  // The nudge: +1 with more rings exceptional than bad, -1 with more bad, else 0.
+  assert.equal(townNudge({ 1: 'good', 2: 'good', 3: 'good', 4: 'good' }), 0);
+  assert.equal(townNudge({ 1: 'exceptional', 2: 'bad', 3: 'exceptional', 4: 'good' }), 1);
+  assert.equal(townNudge({ 1: 'bad', 2: 'bad', 3: 'exceptional', 4: 'good' }), -1);
+  // Good before any grading, and in a harvest from before 8.45.
+  assert.equal(breadbasketGrade({}), 'good');
+  assert.equal(breadbasketGrade({ harvest: { ...startHarvest(0), breadbasket: undefined } }), 'good');
+  // Graded on the grading day, in the same event, from the dice after the rings': the rings' grades are what they were.
+  const dice = (/** @type {number[]} */ pairs) => /** @type {any} */ ({ roll2d6: () => /** @type {number} */ (pairs.shift()) });
+  const eve = () => ({ time: at(1, 'summer', rules.day), weather: { precipitation: 1, temperature: 13, clouds: 2 }, harvest: { ...tallied(MIDDLING), year: 1 } });
+  const s = eve();
+  const events = stepHarvest(s, dice([12, 12, 12, 2, 4]));
+  assert.deepEqual(events[0].grades, { 1: 'exceptional', 2: 'exceptional', 3: 'exceptional', 4: 'bad' });
+  assert.equal(events[0].breadbasket, 'good', '4 plus the nudge of +1 is 5: good');
+  assert.equal(breadbasketGrade(s), 'good');
+  const t = eve();
+  stepHarvest(t, dice([2, 2, 7, 7, 5]));
+  assert.equal(breadbasketGrade(t), 'bad', '5 less the nudge of -1 is 4: bad');
 });

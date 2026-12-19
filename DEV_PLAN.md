@@ -18,10 +18,9 @@ new one. The third track, **the 3D handoff** (`3D.n`), writes the brief for a 3D
 its own; it never blocks the other two.
 
 **Where things stand (2026-12-19):** Phases 1 to 7, 10 and 12 to 16 are done, with the testers' fixes (T.1–T.4);
-Phases 8, 9, 11 and 17 are partly done. Every refined task but 8.45 is built, the latest 8.44, the dwarves' caravan as a sim of
-its own (D272). The game plays as a demo
-with fewer spots ([docs/locations.md](docs/locations.md), D228). **Open:** the grain trade (8.45, D273, refined and
-ready to build), then refining Tier 2/3 (the event words for the threads, Q-40, 8.15, 8.3, the Mage Tower, the fish
+Phases 8, 9, 11 and 17 are partly done. Every refined task is built, the latest 8.45, the grain trade (D273): the
+Breadbasket's harvest making tariff trouble likelier. The game plays as a demo
+with fewer spots ([docs/locations.md](docs/locations.md), D228). **Open:** refining Tier 2/3 (the event words for the threads, Q-40, 8.15, 8.3, the Mage Tower, the fish
 lover, the lost fishers); then the lower river (8.28), the rest of the town, supplies and the peoples
 (8.3, 8.8, 8.15), the dice's feel and the installable game (9.5, 9.6), folklore events and balance by simulation
 (11.10, 11.15), and the creative track (`CR-n`). **Since D267 and D268 (2026-12-19):** the owner's 3D direction, Phase 17
@@ -29,8 +28,8 @@ lover, the lost fishers); then the lower river (8.28), the rest of the town, sup
 built afterwards and hooked up to the engine, and this game stays for prototypes and placeholders. Phase 17's
 presentation tasks are parked for the 3D game, and the close-up at the water is off, behind `?closeup`. **Not yet seen by the owner in a browser:** the inn and the stew
 (8.32 to 8.37), the harvest (8.35), the City's mood (8.38), the standings (8.39), the player record (8.40),
-Ferrstad's mood (8.42), deleting a save (8.43) and the caravan (8.44: its art sheet testbed, "The dwarves' caravan, a
-year by seed").
+Ferrstad's mood (8.42), deleting a save (8.43), the caravan (8.44: its art sheet testbed, "The dwarves' caravan, a
+year by seed") and the grain trade (8.45: "The grain trade, years by seed").
 
 **The owner's questions** are in three places: [docs/REVIEW.md](docs/REVIEW.md) (Claude's guesses, for the owner to
 check), [docs/dialogue.md](docs/dialogue.md) (where dialogue should live, 8.16) and
@@ -80,14 +79,10 @@ testers' fixes, T.1–T.4. The done tasks of the phases below are there too.
 
 ## Phase 8: World and town
 
-Done, each in history.md: 8.1, 8.2, 8.4–8.7, 8.9, 8.12, 8.13, 8.16–8.27 and 8.29–8.44. The town, the inn, barter,
+Done, each in history.md: 8.1, 8.2, 8.4–8.7, 8.9, 8.12, 8.13, 8.16–8.27 and 8.29–8.45. The town, the inn, barter,
 the stew and the Alchemist came with Phase 10 (D123); the owner's map (D161) took the place of 8.1's placeholder
 shapes.
 
-- [ ] **8.45** The grain trade (D273): the Breadbasket's harvest, a die of its own nudged by the town's (D259), kept
-  in the save; a poor one makes tariff trouble likelier at the City's and Ferrstad's weekly rolls (D260, D263), a good
-  one rarer. Seen on the art sheet and in `npm run sim`.
-  After 8.44.
 - [ ] **8.3** The rest of the town (R11.5, R10.4). Squares and triangles and plain lines until CR-5 and CR-13.
   - [ ] The scrap dealer (a codename, D180), who deals in equipment: unwanted gear traded for something they have,
     and equipment crafted from parts the player fishes up. Crafting is new to the engine: what the parts are, where

@@ -18935,6 +18935,20 @@ export const content = {
         "ferrstad-war",
         "ferrstad-tariffs"
       ],
+      "grain": {
+        "reason": "ferrstad-tariffs",
+        "faces": {
+          "bad": 1,
+          "good": 0,
+          "exceptional": 0
+        },
+        "weight": {
+          "others": 2,
+          "bad": 6,
+          "good": 2,
+          "exceptional": 1
+        }
+      },
       "harvest": {
         "bad": 2
       },
@@ -19186,6 +19200,20 @@ export const content = {
           "chance": 10
         }
       ],
+      "grain": {
+        "reason": "ferrstad-tariffs",
+        "faces": {
+          "bad": 1,
+          "good": 0,
+          "exceptional": 0
+        },
+        "weight": {
+          "others": 2,
+          "bad": 6,
+          "good": 2,
+          "exceptional": 1
+        }
+      },
       "travel": {
         "calm": {},
         "tense": {

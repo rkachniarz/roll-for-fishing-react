@@ -9,8 +9,14 @@
 // over the stew (`potWords`), the villagers' chatter by their own ring's grade (a chatter line's `harvests`,
 // chatter.js) and anyone's by any ring's (`needs: harvest`, docs/events.md). No numbers are ever shown.
 //
+// The Breadbasket's harvest (8.45, D273) is graded with the rings, after them: 2d6 of its own, nudged by the town's
+// year (`townNudge`: the same sky a day later, another place), kept beside the rings' (`Harvest.breadbasket`) and read
+// through `breadbasketGrade`. What it does is read in city.js: tariff trouble likelier at the City's and Ferrstad's
+// weekly rolls after a poor one, rarer after an exceptional one (their rules' `grain`).
+//
 // Trap: Draw only from the `harvest` stream here, and only in `stepHarvest` (D4, D53): it came with save version 46,
-//   so an older save derives it in its migration. What a grade does at the stew draws from the `stew` stream instead.
+//   so an older save derives it in its migration. The Breadbasket's 2d6 come after the rings', so adding it moved no
+//   ring's die. What a grade does at the stew draws from the `stew` stream instead.
 // Trap: A grade is read through `gradeOf(state, ring)`, never `state.harvest.grades` straight: a state from a test or
 //   an old save may have no harvest yet, and every ring is `first` (good) until the first grading.
 
@@ -29,6 +35,8 @@ import { clock } from './time.js';
  *   missing.
  * @property {Record<string, Grade>} grades  Each ring's grade, by ring (`'1'` to `'4'`), from the last grading.
  * @property {number | null} graded  The game minute of the last grading, null before a game's first.
+ * @property {Grade} [breadbasket]  The Breadbasket's grade from the last grading (8.45, D273); none in a save from
+ *   before it, read as `first`.
  */
 
 /** The grades, worst first. @type {Grade[]} */
@@ -46,7 +54,7 @@ const rules = () => content.rules.harvest;
  * @returns {Harvest}
  */
 export function startHarvest(time) {
-  return { year: clock(time).year, tally: {}, grades: Object.fromEntries(RINGS.map((r) => [String(r), rules().first])), graded: null };
+  return { year: clock(time).year, tally: {}, grades: Object.fromEntries(RINGS.map((r) => [String(r), rules().first])), graded: null, breadbasket: rules().first };
 }
 
 /**
@@ -130,9 +138,20 @@ export function gradeRings(harvest, dice) {
 }
 
 /**
+ * The nudge of the town's year on a harvest elsewhere under the same sky (D272 for Ferrstad's, D273 for the
+ * Breadbasket's): +1 with more of the town's rings exceptional than bad, -1 with more bad, else 0.
+ * @param {Record<string, Grade>} grades  The rings' grades, by ring.
+ */
+export function townNudge(grades) {
+  const all = RINGS.map((r) => grades[String(r)] ?? rules().first);
+  return Math.sign(all.filter((g) => g === 'exceptional').length - all.filter((g) => g === 'bad').length);
+}
+
+/**
  * A half-hour step of the harvest (D259), after the weather moved: the step's weather into the tally, and on the
- * grading day's first step, once a year, every ring graded (`harvest`, a game event that logs nothing: the player hears
- * of it at the inn). Changes `state` in place.
+ * grading day's first step, once a year, every ring graded and then the Breadbasket (8.45, D273: 2d6 plus the town's
+ * nudge, `townNudge`), a game event (`harvest`) that logs nothing: the player hears of it at the inn. Changes `state`
+ * in place.
  * @param {{ time: number, weather: { precipitation: number, temperature: number, clouds: number }, harvest?: Harvest }} state
  * @param {Dice} dice  The `harvest` stream.
  * @returns {GameEvent[]}
@@ -149,8 +168,9 @@ export function stepHarvest(state, dice) {
     // The tally is this year's only if this year was tallied (a game begun on the grading day itself has none).
     const tallied = harvest.year === c.year ? harvest : { ...harvest, tally: {} };
     const grades = gradeRings(tallied, dice);
-    harvest = { ...harvest, grades, graded: state.time };
-    events.push({ type: 'harvest', grades });
+    const breadbasket = gradeFor(dice.roll2d6() + townNudge(grades));
+    harvest = { ...harvest, grades, graded: state.time, breadbasket };
+    events.push({ type: 'harvest', grades, breadbasket });
   }
   state.harvest = harvest;
   return events;
@@ -164,6 +184,15 @@ export function stepHarvest(state, dice) {
  */
 export function gradeOf(state, ring) {
   return (ring !== undefined && state.harvest?.grades?.[String(ring)]) || rules().first;
+}
+
+/**
+ * The Breadbasket's grade now (8.45, D273): from the last grading, `first` (good) before any or in an older save.
+ * @param {{ harvest?: Harvest }} state
+ * @returns {Grade}
+ */
+export function breadbasketGrade(state) {
+  return state.harvest?.breadbasket ?? rules().first;
 }
 
 /**

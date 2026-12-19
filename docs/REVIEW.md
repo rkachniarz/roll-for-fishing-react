@@ -69,6 +69,15 @@ Newest first.
   is bad a little more often (20%) than a single town ring. Fine, or should the town's year weigh less?
 - **The grain and the caravan's mood:** 8.45 as first written had the Breadbasket's grain (its price or plenty)
   feeding the autumn caravan's mood, but D273 doesn't say so, so it's out of the task for now. Should it be in?
+- **The Breadbasket's harvest (8.45)** is graded on the town's grading day, nudged by the town's rings as Ferrstad's
+  is, rather than tallied from the town's weather shifted by a day ("the same sky a day later"): bad 20% of years,
+  exceptional 7%. Close enough, or should it have its own rule on a shifted sky?
+- **How hard the grain pulls on the tariffs (8.45):** a bad Breadbasket year turns one more Calm face Tense over the
+  tariffs and weighs them three times among the Tense reasons; an exceptional one halves their weight. The City is
+  then Tense over the tariffs on 22% of the days after a bad year against 9% after a good one, Ferrstad 32% against 15%
+  (the two push each other). Too strong, too weak?
+- **Nobody says it yet (8.45):** the grade shows only on the dev bench and the art sheet. Should the grain trader or
+  the innkeeper grumble about the Breadbasket's year, and the tariff news carry the grain as its cause?
 
 ## The close-up at the water: Claude's calls (17.2, D270)
 

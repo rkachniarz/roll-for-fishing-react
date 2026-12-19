@@ -17,6 +17,7 @@ import {
   MOODS,
   cityMood,
   fewerTravellers,
+  grainFace,
   hear,
   heardMood,
   homeDays,
@@ -25,6 +26,7 @@ import {
   newsFor,
   nextMood,
   pushesFrom,
+  reasonWeight,
   rolledReasons,
   rollWeek,
   startCity,
@@ -361,4 +363,40 @@ test('over many weeks the mood mostly holds, a few weeks at a time, Calm the mos
   for (const m of MOODS) assert.ok(weeks[m] / N > 0.08, `${m} ${weeks[m] / N}`);
   assert.ok(mean(spells.calm) > 3 && mean(spells.calm) < 5, `Calm lasts ${mean(spells.calm)}`);
   assert.ok(mean(spells.celebrating) > 1.8 && mean(spells.celebrating) < 3.2, `Celebrating lasts ${mean(spells.celebrating)}`);
+});
+
+test("the grain trade: the Breadbasket's harvest moves the chance of tariff trouble, still a roll (8.45, D273)", () => {
+  const g = rules.grain;
+  const calm = rules.week.calm.calm;
+  const now = { mood: /** @type {Mood} */ ('calm'), reason: 'quiet-roads', from: 0 };
+  // A bad year turns the Calm row's highest Calm faces Tense over the tariffs, with no reason rolled; good and
+  // exceptional years turn none.
+  assert.ok(g.faces.bad > 0 && g.faces.good === 0 && g.faces.exceptional === 0);
+  assert.equal(grainFace('calm', calm, 'bad'), true);
+  assert.equal(grainFace('calm', calm - g.faces.bad, 'bad'), false);
+  assert.equal(grainFace('calm', calm, 'good'), false);
+  assert.equal(grainFace('tense', calm, 'bad'), false, 'only from Calm');
+  assert.deepEqual(rollWeek(now, [], fixed([calm]), 'city', 'bad'), { mood: 'tense', reason: g.reason });
+  assert.deepEqual(rollWeek(now, [], fixed([calm]), 'city', 'good'), { mood: 'calm', reason: 'quiet-roads' });
+  // A Tense reason is rolled by weight: the tariffs heavier in a bad year, lighter in an exceptional one.
+  assert.ok(reasonWeight(g.reason, 'bad') > reasonWeight(g.reason, 'good') && reasonWeight(g.reason, 'exceptional') < reasonWeight(g.reason, 'good'));
+  assert.equal(reasonWeight('ferrstad-war', 'bad'), g.weight.others);
+  // Tense on a face past Calm, the reason die landing on each weight in turn: the tariffs' share by the grade.
+  const reasons = rolledReasons('tense');
+  for (const grain of /** @type {const} */ (['bad', 'good', 'exceptional'])) {
+    const total = reasons.reduce((n, r) => n + reasonWeight(r, grain), 0);
+    let tariffs = 0;
+    for (let n = 1; n <= total; n++) {
+      const d = /** @type {any} */ ({ roll20: () => calm + 1, getRandomNumber: () => n });
+      if (rollWeek(now, [], d, 'city', grain).reason === g.reason) tariffs++;
+    }
+    assert.equal(tariffs, reasonWeight(g.reason, grain), grain);
+  }
+  // The week's roll reads the Breadbasket's grade from the state's harvest.
+  const state = { time: WEEK, firstWeekday: 0, city: startCity(0), harvest: /** @type {any} */ ({ breadbasket: 'bad' }) };
+  const events = stepCity(state, [], fixed([calm]));
+  assert.deepEqual(events, [{ type: 'city', mood: 'tense', reason: g.reason, was: 'calm' }]);
+  // Ferrstad's rules have the same.
+  assert.equal(content.rules.ferrstad.grain.reason, g.reason);
+  assert.ok(content.rules.ferrstad.reasons.tense.some((/** @type {{ id: string }} */ r) => r.id === g.reason));
 });
