@@ -140,10 +140,11 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - D259 The harvest feeds the pot
 - D260 The City's mood, the first simple form of news
 - D261 Standings in play: the reputation pane, the see-saw and the dials between groups
-- D262 The player record: progress kept across characters
+- D262 The player record: progress kept across characters _(refined by D274)_
 - D263 Ferrstad's mood, a sister to the City's _(refined by D272)_
 - D264 Deleting a save: WoW's typed confirmation
 - D272 The dwarves' caravan, a sim of its own
+- D274 Two calls from Review 5
 
 ## The cast, the bite and the catch
 
@@ -280,7 +281,7 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 - D232 Every fish has a speed from the real fish: `speed: { burst, cruise }`, whole steps 0-5
 - D269 The rod names its casting mechanic
 - D270 The water is fished from a close-up, and only the bobber strikes _(refined by D271)_
-- D271 The simulation first; presentation waits for the 3D game
+- D271 The simulation first; presentation waits for the 3D game _(refined by D274)_
 
 ## Life under the surface
 
@@ -872,7 +873,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 - D259 The harvest feeds the pot
 - D260 The City's mood, the first simple form of news
 - D261 Standings in play: the reputation pane, the see-saw and the dials between groups
-- D262 The player record: progress kept across characters
+- D262 The player record: progress kept across characters _(refined by D274)_
 - D263 Ferrstad's mood, a sister to the City's _(refined by D272)_
 
 ## Minigames
@@ -1239,11 +1240,12 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D259 The harvest feeds the pot
 - D260 The City's mood, the first simple form of news
 - D261 Standings in play: the reputation pane, the see-saw and the dials between groups
-- D262 The player record: progress kept across characters
+- D262 The player record: progress kept across characters _(refined by D274)_
 - D263 Ferrstad's mood, a sister to the City's _(refined by D272)_
 - D264 Deleting a save: WoW's typed confirmation
 - D270 The water is fished from a close-up, and only the bobber strikes _(refined by D271)_
-- D271 The simulation first; presentation waits for the 3D game
+- D271 The simulation first; presentation waits for the 3D game _(refined by D274)_
+- D274 Two calls from Review 5
 
 ## Tools, checks and publishing
 
@@ -1374,11 +1376,11 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D258 The stew's second part: a good pot's mood, the inn jobs, the pot's picture
 - D260 The City's mood, the first simple form of news
 - D261 Standings in play: the reputation pane, the see-saw and the dials between groups
-- D262 The player record: progress kept across characters
+- D262 The player record: progress kept across characters _(refined by D274)_
 - D263 Ferrstad's mood, a sister to the City's _(refined by D272)_
 - D264 Deleting a save: WoW's typed confirmation
 - D269 The rod names its casting mechanic
 - D270 The water is fished from a close-up, and only the bobber strikes _(refined by D271)_
-- D271 The simulation first; presentation waits for the 3D game
+- D271 The simulation first; presentation waits for the 3D game _(refined by D274)_
 - D272 The dwarves' caravan, a sim of its own
 - D273 The grain trade: Ferrstad can't feed itself

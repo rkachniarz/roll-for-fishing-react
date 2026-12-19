@@ -146,6 +146,9 @@ test('a character of level 1 or more written over or deleted goes into the guest
   assert.deepEqual(line, { name: 'Borek', people: 'dwarf', classId: 'fish-fighter', gender: 'f', level: 1, ending: 'gone' });
   assert.deepEqual(loadPlayer(storage).book, [line]);
   assert.equal(t(`book.ending.${line?.ending}`), 'Never heard from again.');
+  // A backup of the same character imported over its slot: no line (D274).
+  assert.equal(retireGame(storage, 2, level1), null, 'the same character back: no line');
+  assert.equal(loadPlayer(storage).book.length, 1);
 
   // Deleted: the line, then the slot empty, and Continue no longer points at it.
   saveGame(storage, 2, level1);

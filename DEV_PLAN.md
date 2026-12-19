@@ -22,8 +22,8 @@ Phases 8, 9, 11 and 17 are partly done. Every refined task but 8.45 is built, th
 its own (D272). The game plays as a demo
 with fewer spots ([docs/locations.md](docs/locations.md), D228). **Open:** the grain trade (8.45, D273, refined and
 ready to build), then refining Tier 2/3 (the event words for the threads, Q-40, 8.15, 8.3, the Mage Tower, the fish
-lover, the lost fishers); then the lower river (8.28), the rest of the town, supplies, 3D figures and the peoples
-(8.3, 8.8, 8.14, 8.15), the dice's feel and the installable game (9.5, 9.6), folklore events and balance by simulation
+lover, the lost fishers); then the lower river (8.28), the rest of the town, supplies and the peoples
+(8.3, 8.8, 8.15), the dice's feel and the installable game (9.5, 9.6), folklore events and balance by simulation
 (11.10, 11.15), and the creative track (`CR-n`). **Since D267 and D268 (2026-12-19):** the owner's 3D direction, Phase 17
 (looking closer, the rod's cast, full screen by taller paintings) and the 3D handoff's track (`3D.n`), in three.js. **Since D271 (2026-12-19):** the simulation first, everything that isn't graphics; the 3D game is
 built afterwards and hooked up to the engine, and this game stays for prototypes and placeholders. Phase 17's
@@ -100,7 +100,7 @@ shapes.
   consumables and gear as the reward (7.7 and 7.8 are built). Open: where orders come from (a notice board, a person),
   how many at once and how often a new one comes; which fish can be asked for (any size, or a minimum size or
   rarity); whether the rewards are fixed per order or rolled; whether a hand-in uses the Alchemist's barter screen.
-- [ ] **8.14** Town figures from a 3D stand-in (D187): a page in this repo (as `editor.html` is; three.js as an ES
+- [ ] **8.14** Town figures from a 3D stand-in (D187; *parked for the 3D game since D274*): a page in this repo (as `editor.html` is; three.js as an ES
   module, no build step) where a scene's painting sits behind a few boxes and sliders move the camera (height, angle,
   lens) and the light until the boxes sit on the painted floor, bar and table; blocky figures posed there with short
   idle loops (stirring, wiping a tankard, lifting a mug); renders at the scene's size, unsmoothed, flat-shaded,

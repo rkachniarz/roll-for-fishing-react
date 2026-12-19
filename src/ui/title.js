@@ -219,8 +219,9 @@ export function openTitle(view = 'main', imported, said) {
               ? t('title.importOverwriteBroken', { slot: saved.slot, imported: imported.character.name })
               : null;
           if (taken && !confirm(taken)) return;
-          // The character written over goes into the guest book, if they reached level 1 (D262).
-          retireGame(storage, saved.slot);
+          // The character written over goes into the guest book, if they reached level 1 (D262), unless the import
+          // is the same character coming back (D274).
+          retireGame(storage, saved.slot, imported);
           saveGame(storage, saved.slot, imported);
           play({ slot: saved.slot, state: imported });
         };

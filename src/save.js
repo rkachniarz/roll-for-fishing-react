@@ -241,13 +241,16 @@ export function savePlaying(storage, slot, state, seen) {
 /**
  * A slot's character leaving it, before a new game or an imported one takes the slot or the slot is deleted: one of
  * level 1 or more goes into the guest book, "Never heard from again." (`gone`). An empty slot, a save that can't be
- * read and a character still at level 0 leave no line.
+ * read and a character still at level 0 leave no line, and so does one coming back in an import of themselves (the
+ * same seed and name: a backup restored, D274).
  * @param {Storage} storage
  * @param {number} slot
+ * @param {import('./engine/state.js').GameState} [incoming]  The game about to take the slot, if one is.
  * @returns {import('./engine/player.js').BookLine | null}  The line written, if any.
  */
-export function retireGame(storage, slot) {
+export function retireGame(storage, slot, incoming) {
   const { state } = loadGame(storage, slot);
+  if (state && incoming && incoming.seed === state.seed && incoming.character.name === state.character.name) return null;
   const line = state && bookLine(state, 'gone');
   if (!line) return null;
   const record = loadPlayer(storage);

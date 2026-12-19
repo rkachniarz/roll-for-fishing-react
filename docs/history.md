@@ -1902,3 +1902,5 @@ check pass.
   built half of the caravan's ideas cut, D272's "built" paragraph moved here, a requirement in 8.45 that no decision
   held taken out (asked on REVIEW.md), REVIEW items that only stated a fact given a question, stale pointers (the
   prototype's questions, `plans/`), README's rows for the inn and the page, tech-stack.md's word on the 3D game.
+- **The owner's calls (D274):** a backup of the same character imported over its slot no longer puts them in the
+  guest book (`test/player.test.js`); 8.14's town figures parked for the 3D game.
