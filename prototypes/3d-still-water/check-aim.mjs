@@ -188,10 +188,20 @@ for (const [device, opts] of Object.entries(DEVICES)) {
     {
       const at = await press(120, 158);
       if (rod === 'click-scatter') {
+        // Held: on the phone the aim lifts AIM_LIFT (72 CSS px) above the finger once held past
+        // CLICK_LIFT_MS; a mouse aims under the pointer.
         await P.down(at.x, at.y);
-        await page.waitForTimeout(250);
+        await page.waitForTimeout(450);
+        const h = (await aim()).hold;
+        const want = device === 'phone' ? 72 : 0;
+        if (!h || h.lifted !== (device === 'phone')) bad(`a held press ${device === 'phone' ? "doesn't lift" : 'lifts'} the aim (${JSON.stringify(h)})`);
+        else if (Math.abs(h.finger.y - h.aim.y - want) > 3 || Math.abs(h.finger.x - h.aim.x) > 3) bad(`the held aim isn't ${want} px above the finger (${JSON.stringify(h)})`);
         await shot('aiming');
+        if (device === 'phone') await shot('held-lift');
         await P.up();
+        await page.waitForTimeout(60);
+        const la = (await aim()).lastAim;
+        if (!la || la.lifted !== (device === 'phone')) bad(`the held cast wasn't aimed as shown (${JSON.stringify(la)})`);
       } else if (rod === 'tap-release') {
         await P.down(at.x, at.y);
         await page.waitForTimeout(500);
@@ -283,7 +293,13 @@ for (const [device, opts] of Object.entries(DEVICES)) {
         await page.waitForTimeout(150);
         await shot('clean');
       } else {
+        // A quick tap lands where it touched: no lift, the aim under the finger.
         await P.tap(at.x, at.y);
+        await page.waitForTimeout(60);
+        const la = (await aim()).lastAim;
+        if (!la || la.lifted || Math.abs(la.x - at.x) > 3 || Math.abs(la.y - at.y) > 3) bad(`a quick tap wasn't aimed under the finger (${JSON.stringify(la)} vs ${JSON.stringify(at)})`);
+        else notes.push(`${tag}: a quick tap aimed at ${Math.round(la.x)},${Math.round(la.y)} for a tap at ${Math.round(at.x)},${Math.round(at.y)}`);
+        await shot('tap');
       }
       if ((await waitPhase(['waiting', 'bite', 'done'], 3000)) === 'idle') bad('the second cast did not go out');
       // Escape (desktop) gives the line up.

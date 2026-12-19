@@ -9,9 +9,9 @@
 // words. Letting go where the aid shows a red cross cancels. With the line out, only a tap on the
 // bobber strikes (D270), the same in every view, and the bobber is bracketed when it wants one.
 //
-//   click-scatter  touch the water (or hover a mouse): the ring is the engine's own scatter round
-//                  the aim (its disc in the water box, drawn through the mapping); let go to cast.
-//                  Off the water: cancel. The engine scatters the landing (R2.1), as before.
+//   click-scatter  touch the water (or hover a mouse): the ring is the rod's scatter round the aim;
+//                  let go to cast. A quick tap lands where it touched; a finger held or slid lifts
+//                  the aim above the thumb, as tap & release's. Off the water: cancel.
 //   tap-release    hold on the water: a needle sweeps the bar above your thumb, back and forth;
 //                  let go in the green for a tight cast. The ring breathes with the needle, it is
 //                  the scatter you would get now. Off the water: cancel.
@@ -19,10 +19,11 @@
 //                  and ring show the landing, the dotted line round the press is a full pull,
 //                  past it the throw wobbles off line. Back to the press point: cancel.
 //
-// The two new mechanics (R2.9, D269, not in the engine yet) scatter in metres on the water, a round
-// patch (an ellipse on screen, as the water is foreshortened), from the state's `scatter` stream,
-// and hand the engine the landing (main.js `scatterOnWater`). The engine's own click-scatter keeps
-// its disc in the box's pixels, which the close-up shows nearly round.
+// All three scatter in metres on the water, a round patch (an ellipse on screen, as the water is
+// foreshortened), from the state's `scatter` stream, and hand the engine the landing (main.js
+// `scatterOnWater`). Click & scatter too: the engine's own scatter is a disc in the box's pixels,
+// which the 3D water shows as a tall streak in depth (README "What it found"), until the engine
+// works in metres (3D.2). The keyboard's cast anywhere (Space) is still the engine's own.
 //
 // Nothing here uses Math.random (D4): the aids are drawn from the time and the pointer only.
 
@@ -130,11 +131,20 @@ const OVER_SCATTER = 3;
 const OVER_MAX = 0.5;
 /**
  * How far above the finger a held aim sits on a touch screen (CSS px), so the thumb doesn't hide the
- * aim, the ring and the bar (the owner, trying it on the Pixel 9 Pro). Tap & release only: click &
- * scatter is a tap, aimed where it lands, and its ring is wider than a thumb.
+ * aim, the ring and the bar (the owner, trying it on the Pixel 9 Pro). Tap & release from the press;
+ * click & scatter once the finger is held or slid (CLICK_LIFT_MS, CLICK_LIFT_SLIDE).
  * @knob
  */
 export const AIM_LIFT = 72;
+/**
+ * Click & scatter on a touch screen: a finger down this long (ms) is aiming, not tapping, and its
+ * aim lifts AIM_LIFT above the thumb (the owner, 2026-12-19: "lift when held"). A quick tap lets go
+ * sooner and lands where it touched. 250 ms is past a tap's usual 100 to 150 ms down.
+ * @knob
+ */
+export const CLICK_LIFT_MS = 250;
+/** Or slid this far from the press (CSS px), before the time is up: a slide is aiming too. @knob */
+export const CLICK_LIFT_SLIDE = 10;
 /** A full pull, as a share of the window's height (CSS px), and the dead zone round the press (cancel). */
 const FULL_PULL = 0.3;
 const DEAD_PULL = 0.09;
@@ -285,6 +295,8 @@ export function createAim(ctx) {
   let showBobberUntil = 0;
   /** The last status shown, to touch the DOM only on a change. */
   let statusKey = '';
+  /** Where click & scatter's last cast was aimed (CSS px), and whether lifted: for the checks. */
+  let lastAim = /** @type {null | { x: number, y: number, lifted: boolean }} */ (null);
 
   // ---------- Pixels ----------
 
@@ -372,7 +384,7 @@ export function createAim(ctx) {
   }
   /** A point of the water clamped into the box, as the engine will see it. */
   const clampToBox = (at) => toWorld(toEngine(at));
-  /** A swing's or a throw's scatter in metres round a world point: the rod's `castScatter` across, times k. */
+  /** A cast's scatter in metres round a world point: the rod's `castScatter` across, times k (1 for click & scatter). */
   const radiusAt = (at, k) => ctx.castScatter() * k * metresPerPx(toEngine(at).y);
 
   /** A round patch of water on screen (an ellipse in perspective), as points. */
@@ -381,19 +393,6 @@ export function createAim(ctx) {
     for (let i = 0; i < 40; i++) {
       const a = (i / 40) * Math.PI * 2;
       const s = ctx.onScreen(new THREE.Vector3(at.x + Math.cos(a) * radiusM, 0, at.z + Math.sin(a) * radiusM));
-      if (s) pts.push(s);
-    }
-    return pts;
-  }
-  /** The engine's own scatter round an aim: a disc in the box's pixels, clamped to the box, on screen. */
-  function engineDisc(at) {
-    const aim = toEngine(at);
-    const r = ctx.castScatter();
-    const { x0, x1, y0, y1 } = ctx.water;
-    const pts = [];
-    for (let i = 0; i < 40; i++) {
-      const a = (i / 40) * Math.PI * 2;
-      const s = ctx.onScreen(toWorld({ x: Math.min(x1, Math.max(x0, aim.x + Math.cos(a) * r)), y: Math.min(y1, Math.max(y0, aim.y + Math.sin(a) * r)) }));
       if (s) pts.push(s);
     }
     return pts;
@@ -494,8 +493,10 @@ export function createAim(ctx) {
     if (rod === 'drag-throw') {
       hold = { kind: 'pull', id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, low0: p };
     } else {
-      // A held swing on a touch screen aims a little above the thumb, so the thumb hides nothing.
-      const lift = rod === 'tap-release' && e.pointerType === 'touch' ? AIM_LIFT : 0;
+      // A held swing on a touch screen aims a little above the thumb, so the thumb hides nothing;
+      // click & scatter lifts too, but only once held or slid (liftIfHeld), so a tap lands under it.
+      const touch = e.pointerType === 'touch';
+      const lift = rod === 'tap-release' && touch ? AIM_LIFT : 0;
       const aimP = lift ? toLow(e.clientX, e.clientY - lift) : p;
       const at = ctx.waterUnder(aimP.ndc);
       // A press off the water starts nothing: there is nothing to aim at.
@@ -503,7 +504,23 @@ export function createAim(ctx) {
         floater('Touch the water', C.muted, p.x, p.y - 12);
         return;
       }
-      hold = { kind: rod === 'click-scatter' ? 'click' : 'swing', id: e.pointerId, at: clampToBox(at), off: false, low: p, aimLow: aimP, lift, t0: performance.now(), ms: swingMs(ctx.wind()) };
+      hold = {
+        kind: rod === 'click-scatter' ? 'click' : 'swing',
+        id: e.pointerId,
+        at: clampToBox(at),
+        off: false,
+        low: p,
+        aimLow: aimP,
+        lift,
+        // Click & scatter on touch: lifts later, when held or slid.
+        mayLift: rod === 'click-scatter' && touch,
+        cx0: e.clientX,
+        cy0: e.clientY,
+        cx: e.clientX,
+        cy: e.clientY,
+        t0: performance.now(),
+        ms: swingMs(ctx.wind()),
+      };
     }
     dismissCoach(false);
   }
@@ -519,13 +536,29 @@ export function createAim(ctx) {
       hold.x = e.clientX;
       hold.y = e.clientY;
     } else {
-      const aimP = hold.lift ? toLow(e.clientX, e.clientY - hold.lift) : p;
-      const at = ctx.waterUnder(aimP.ndc);
-      hold.low = p;
-      hold.aimLow = aimP;
-      hold.off = !at;
-      if (at) hold.at = clampToBox(at);
+      hold.cx = e.clientX;
+      hold.cy = e.clientY;
+      if (hold.mayLift && Math.hypot(hold.cx - hold.cx0, hold.cy - hold.cy0) > CLICK_LIFT_SLIDE) hold.lift = AIM_LIFT;
+      reaim();
     }
+  }
+
+  /** The aim from the finger's place now (CSS px), lifted above it or not. */
+  function reaim() {
+    const p = toLow(hold.cx, hold.cy);
+    const aimP = hold.lift ? toLow(hold.cx, hold.cy - hold.lift) : p;
+    const at = ctx.waterUnder(aimP.ndc);
+    hold.low = p;
+    hold.aimLow = aimP;
+    hold.off = !at;
+    if (at) hold.at = clampToBox(at);
+  }
+
+  /** Click & scatter's finger held past CLICK_LIFT_MS: the aim lifts above the thumb (each frame). */
+  function liftIfHeld(now) {
+    if (!hold?.mayLift || hold.lift || now - hold.t0 < CLICK_LIFT_MS) return;
+    hold.lift = AIM_LIFT;
+    reaim();
   }
 
   /** Lets go: casts as the aid shows, or cancels. */
@@ -535,7 +568,8 @@ export function createAim(ctx) {
     if (!hd) return;
     if (hd.kind === 'click') {
       if (hd.off) return cancelled(hd.aimLow);
-      ctx.castAim(toEngine(hd.at));
+      lastAim = { x: hd.aimLow.x * cssPerPx, y: hd.aimLow.y * cssPerPx, lifted: Boolean(hd.lift) };
+      ctx.castLanding(ctx.scatterOnWater(hd.at, radiusAt(hd.at, 1)));
       if (ctx.cast().phase !== 'idle') coachDone('click-scatter');
     } else if (hd.kind === 'swing') {
       if (hd.off) return cancelled(hd.aimLow);
@@ -692,7 +726,7 @@ export function createAim(ctx) {
     const c = ctx.cast();
     const rod = ctx.rod();
     if (hold) {
-      if (hold.kind === 'click') return hold.off ? ['Let go to cancel', 'warn'] : ['Let go to cast · it lands in the ring', ''];
+      if (hold.kind === 'click') return hold.off ? ['Let go to cancel', 'warn'] : [`Let go to cast · lands within ${metres(radiusAt(hold.at, 1))}`, ''];
       if (hold.kind === 'swing') {
         if (hold.off) return ['Let go to cancel', 'warn'];
         const s = swingOf(hold.t0, now, hold.ms);
@@ -843,11 +877,13 @@ export function createAim(ctx) {
       poly(boxPts.map(ctx.onScreen).filter(Boolean), C.muted, { closed: true, dash: 2, edge: false });
     }
 
+    liftIfHeld(now);
     if (hold?.kind === 'click') {
       const s = ctx.onScreen(hold.at);
-      if (hold.off) cross(hold.low.x, hold.low.y - 14, C.bad, 3, true);
+      if (hold.lift) poly([hold.low, hold.aimLow], C.muted, { dash: 1, edge: false });
+      if (hold.off) cross(hold.aimLow.x, hold.aimLow.y - (hold.lift ? 0 : 14), C.bad, 3, true);
       else {
-        poly(engineDisc(hold.at), C.cream, { closed: true });
+        poly(patch(hold.at, radiusAt(hold.at, 1)), C.cream, { closed: true });
         if (s) cross(s.x, s.y, C.cream);
       }
     } else if (hold?.kind === 'swing') {
@@ -910,7 +946,7 @@ export function createAim(ctx) {
       // A mouse's hover: where it would aim, and (click & scatter) the scatter round it.
       const at = clampToBox(hover.at);
       const s = ctx.onScreen(at);
-      if (ctx.rod() === 'click-scatter') poly(engineDisc(at), C.line, { closed: true, dash: 2, edge: false });
+      if (ctx.rod() === 'click-scatter') poly(patch(at, radiusAt(at, 1)), C.line, { closed: true, dash: 2, edge: false });
       else if (ctx.rod() === 'tap-release') poly(patch(at, radiusAt(at, SWING_TIGHT)), C.line, { closed: true, dash: 1, edge: false });
       if (s && ctx.rod() !== 'drag-throw') cross(s.x, s.y, C.line);
     }
@@ -984,7 +1020,17 @@ export function createAim(ctx) {
     /** For the checks. */
     get debug() {
       return {
-        hold: hold && { kind: hold.kind, id: hold.id, off: Boolean(hold.off), cancel: hold.kind === 'pull' ? !throwOf(hold) : Boolean(hold.off) },
+        hold: hold && {
+          kind: hold.kind,
+          id: hold.id,
+          off: Boolean(hold.off),
+          cancel: hold.kind === 'pull' ? !throwOf(hold) : Boolean(hold.off),
+          lifted: Boolean(hold.lift),
+          // The aim and the finger, CSS px.
+          aim: hold.aimLow && { x: hold.aimLow.x * cssPerPx, y: hold.aimLow.y * cssPerPx },
+          finger: hold.cx !== undefined ? { x: hold.cx, y: hold.cy } : null,
+        },
+        lastAim,
         swing: hold?.kind === 'swing' ? swingOf(hold.t0, performance.now(), hold.ms) : null,
         status: statusEl.textContent,
         coach: coachEl.classList.contains('show') ? coachFor : '',

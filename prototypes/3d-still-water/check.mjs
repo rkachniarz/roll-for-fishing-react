@@ -1,7 +1,7 @@
 // Plays the 3D still water prototype in headless Chromium: every rod's view on a phone (427 CSS px,
 // devicePixelRatio 2.625) and a desktop, a cast each, struck on the bobber, until a fish is
 // caught or gets away; checks that the strike's d20 is thrown over the scene, that the log has
-// its roll line, and that a caught fish flies to the bag; collects page errors and takes
+// its roll line, and that a caught fish flies to the bucket (not the bag); collects page errors and takes
 // screenshots into ./shots/.
 //
 //   node prototypes/3d-still-water/check.mjs        (from the repo root; serves it on :8421)
@@ -161,14 +161,15 @@ for (const [device, opts] of Object.entries(DEVICES)) {
           const log = await page.evaluate(() => window.proto.log.slice(-5).join(' | '));
           outcome.rollLine = /^d20: /m.test(await page.evaluate(() => window.proto.log.slice(-5).join('\n')));
           if (result === 'caught') {
-            // The fish's icon flies to the bag once it is lifted out, and the bag counts it.
+            // The fish's icon flies to the bucket once it is lifted out, and the bucket counts it (the bag doesn't).
             const flew = await page.waitForFunction(() => window.__held, null, { timeout: 4000 }).then(() => true, () => false);
             if (flew) {
               await shot('flight');
               await page.evaluate(() => window.__held.getAnimations().forEach((a) => a.play()));
             }
-            outcome.bag = await page.waitForFunction(() => window.proto.bagCount > 0, null, { timeout: 3000 }).then(() => page.evaluate(() => window.proto.bagCount), () => 0);
-            if (flew) await shot('bag');
+            outcome.bucket = await page.waitForFunction(() => window.proto.bucketCount > 0, null, { timeout: 3000 }).then(() => page.evaluate(() => window.proto.bucketCount), () => 0);
+            outcome.bag = await page.evaluate(() => window.proto.bagCount);
+            if (flew) await shot('bucket');
             outcome.flew = flew;
           }
           outcome.result = `${result}: ${log}`;
@@ -183,8 +184,8 @@ for (const [device, opts] of Object.entries(DEVICES)) {
     if (device === 'phone' && outcome.channelBite !== undefined && outcome.channelBite >= 0) outcome.note = 'the channel bar still shows on the bite';
     if (outcome.result && !outcome.dice) outcome.note = 'no dice were thrown for the strike';
     else if (outcome.result && !outcome.rollLine) outcome.note = "the log has no d20 line";
-    else if (outcome.flew === false || outcome.bag === 0) outcome.note = 'the caught fish did not fly to the bag';
-    if (errors.length || !outcome.result || /channel|dice|d20|bag/.test(outcome.note ?? '')) failures++;
+    else if (outcome.flew === false || outcome.bucket === 0) outcome.note = 'the caught fish did not fly to the bucket';
+    if (errors.length || !outcome.result || /channel|dice|d20|bucket/.test(outcome.note ?? '')) failures++;
     results.push(outcome);
     await context.close();
   }
@@ -193,7 +194,7 @@ for (const [device, opts] of Object.entries(DEVICES)) {
 await browser.close();
 server.close();
 for (const r of results) {
-  console.log(`${r.device} ${r.rod}: ${r.result ? 'OK' : 'NO FISH OUTCOME'} after ${r.casts} cast(s); bobber ${r.bobber ? `${r.bobber.w}x${r.bobber.h} CSS px at row ${r.bobber.row}, hit square ${r.bobber.hit}` : '-'}; stray tap ignored: ${r.strayTapIgnored}; ${r.channelWaiting !== undefined ? `channel bar ${r.channelWaiting.toFixed(2)} waiting, ${r.channelBite ?? '-'} on the bite; ` : ''}dice ${r.dice ?? '-'}; ${r.flew !== undefined ? `flew to the bag ${r.flew} (bag ${r.bag}); ` : ''}fish shown ${r.fish}; scale ${r.scale}${r.note ? '; ' + r.note : ''}`);
+  console.log(`${r.device} ${r.rod}: ${r.result ? 'OK' : 'NO FISH OUTCOME'} after ${r.casts} cast(s); bobber ${r.bobber ? `${r.bobber.w}x${r.bobber.h} CSS px at row ${r.bobber.row}, hit square ${r.bobber.hit}` : '-'}; stray tap ignored: ${r.strayTapIgnored}; ${r.channelWaiting !== undefined ? `channel bar ${r.channelWaiting.toFixed(2)} waiting, ${r.channelBite ?? '-'} on the bite; ` : ''}dice ${r.dice ?? '-'}; ${r.flew !== undefined ? `flew to the bucket ${r.flew} (bucket ${r.bucket}, bag ${r.bag}); ` : ''}fish shown ${r.fish}; scale ${r.scale}${r.note ? '; ' + r.note : ''}`);
   if (r.result) console.log('   ' + r.result);
   else console.log('   ' + r.lastLog.join(' | '));
   for (const e of r.errors) console.log('   ERROR ' + e);

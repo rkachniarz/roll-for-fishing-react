@@ -489,9 +489,8 @@ stand in for what isn't modelled, as placeholder art does here (D105).
 ([prototypes/3d-still-water/README.md](prototypes/3d-still-water/README.md)) has open questions: "Questions for the
 owner (aiming)" and "How it looks (the calls the owner should check)". The owner brings notes on it too; ask the
 questions as multiple-choice rounds, then fold the answers into the brief and the 3D.n tasks.
-The owner's first round of notes (2026-12-19) is built and its aiming answers are in that README; still open
-there: the click & scatter streak (explained to the owner, waiting on their pick), lifting click & scatter's aim
-when held, the channel bar's colour, and the dice, bag and log questions.
+The owner's two rounds of notes (2026-12-19) are built and their answers are in that README ("The owner's answers
+(aiming)"). Left for the 3D game: the engine scattering in metres (3D.2), so a given landing no longer skips the wild cast.
 
 - [ ] **3D.2** A plan for every demo spot: a block-out laid out after its painting and the owner's photos, with the
   important details drawn in and named (each with its photo), the camera (height, facing, field of view, how far it

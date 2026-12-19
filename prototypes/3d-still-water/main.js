@@ -7,12 +7,13 @@
 //
 // How each is played and everything drawn while aiming is in aim.js; this file is the game.
 // The roll, the log's lines and the catch's flight are the 2D game's own (src/ui/desk-dice.js,
-// log-lines.js, flight.js), run through game-page.js; the bag they fly to is bag.js.
+// log-lines.js, flight.js), run through game-page.js; the bucket and bag they fly to are bag.js.
 //
 // Everything that decides anything is the engine's (src/engine/): the cast, the bite's time,
-// the hidden rolls, the strike's d20, the catch, the pool's fish and where they are. The two
-// new mechanics (R2.9, D269, not in the engine yet) only work out a landing here, drawing their
-// scatter from the state's own `scatter` stream, and hand it to `castLine` as `landing`.
+// the hidden rolls, the strike's d20, the catch, the pool's fish and where they are. All three
+// rods work out a landing here, scattered in metres on the water from the state's own `scatter`
+// stream (the engine's scatter is a disc in the box's pixels, a streak in depth on the 3D water:
+// README "What it found"), and hand it to `castLine` as `landing`.
 //
 // URL: ?seed=N  ?wait=MS (fixes the bite delay, as the game's)  ?rod=click-scatter|tap-release|drag-throw
 //      ?snap=0 (no palette snap)  ?outline=0  ?box (outline the engine's water box)
@@ -38,7 +39,7 @@ import { floatText } from '../../src/ui/floater.js';
 import { iconName } from '../../src/scene/icons.js';
 import { bindLog, bindOnScreen, bindScene, setCast, setState } from './game-page.js';
 import { createDiceLayer } from './dice-layer.js';
-import { createBag } from './bag.js';
+import { createSlots } from './bag.js';
 import { PLAYER, bankHeight, boxOutline, buildWorld, closePose, pondDistance, REF, toEngine, toWorld } from './world.js';
 import { createFish } from './fish.js';
 import { createPixels } from './pixels.js';
@@ -78,8 +79,8 @@ bindLog((parts, tone) => log(parts, tone));
 /**
  * A line in the log (index.html #log, over the bottom of the scene as WoW's chat frame): text, or
  * the 2D game's parts (its links, "[Roach]" in the fish's rarity colour). `tone`: 'roll' for the
- * d20's line, quieter as in the 2D log; 'proto' for what the prototype does in the player's place,
- * dimmer, so it reads apart from the game's own lines.
+ * d20's line, quieter as in the 2D log. Only the game's own lines and the cast's words go in: what
+ * the prototype does in the player's place says nothing (the owner, 2026-12-19: "leave them out").
  * @param {string | (string | Node)[]} parts
  * @param {string} [tone]
  */
@@ -93,8 +94,6 @@ function log(parts, tone = '') {
   logEl.append(div);
   while (logEl.children.length > 7) logEl.firstChild.remove();
 }
-/** What the prototype does for the player: short, plain, dimmer. */
-const note = (text) => log(text, 'proto');
 
 /** The events that end a cast: their line is the status line's after (aim.js). */
 const OUTCOMES = new Set(['caught', 'escaped', 'found', 'empty', 'too-early', 'missed', 'reeled-in']);
@@ -113,24 +112,24 @@ function report(events) {
   }
 }
 
-/** An event or a full bucket would ask the player: the prototype answers for them, and says so. */
+/**
+ * An event or a full bucket would ask the player: the prototype answers for them, silently (an
+ * event takes its last choice, a minigame is skipped, the new fish goes back). What that brings is
+ * still said, in the game's own lines ("You receive: [Shiny pebble]", "You let the [Roach] go.").
+ */
 function closeEvents() {
   for (let i = 0; i < 20 && state.event; i++) {
-    const title = (content.events[state.event.id]?.title ?? []).map((k) => (typeof k === 'string' ? t(k) : '')).join(' ').trim() || state.event.id;
     if (state.minigame) {
-      note(`${title}: its minigame is skipped here.`);
       state = { ...state, minigame: null, event: null };
       break;
     }
     const slide = openSlide(state);
     if (!slide) break;
-    if (i === 0) note(`${slide.title.map((k) => t(k)).join(' ') || title}: answered with its last choice.`);
     const out = choose(state, slide.choices.at(-1)?.index ?? 0);
     state = out.state;
     report(out.events ?? []);
   }
   if (state.pendingCatch) {
-    note('The new fish goes back for you.');
     const out = releaseFish(state, 'new');
     state = out.state;
     report(out.events ?? []);
@@ -349,11 +348,11 @@ function apply(out, now) {
       if (roll) log(roll, 'roll');
       report(out.events);
       if (result === 'missed' && !out.events.some((e) => e.type === 'missed')) report([{ type: 'missed', fish: cast.line.kind === 'fish' ? cast.line.fish : null }]);
-      // A thing found flies from the bobber, where it came up (the 2D game's flight, from the landing).
+      // A thing found flies from the bobber to the bag, where it came up (the 2D game's flight, from the landing).
       for (const e of out.events) if (e.type === 'found' && !e.alt) fly({ kind: 'item', id: e.item }, content.items[e.item]?.rarity, bobberAt);
       closeEvents();
     };
-    // A caught fish flies to the bag once it has been lifted out (fish.js), from where it was last seen.
+    // A caught fish flies to the bucket once it has been lifted out (fish.js), from where it was last seen.
     const caught = out.events.find((e) => e.type === 'caught');
     if (caught) liftFlight = { thing: { kind: 'fish', id: caught.fish.species }, rarity: caught.fish.rarity, at: now, last: null, seen: false, fallback: bobberAt };
     if (roll) rollDice(cast.outcome.rolls[0], reveal, () => {});
@@ -361,28 +360,31 @@ function apply(out, now) {
   }
 }
 
-// ---------- The catch flies to the bag ----------
+// ---------- The catch flies to the bucket, a find to the bag ----------
 
-const bag = createBag();
-/** A caught fish waiting to fly to the bag once its lift is done (frame()). */
+// The log stops short of the bucket and bag's column, a little gap between.
+const { bag, bucket } = createSlots((width) => (document.getElementById('log').style.right = `${Math.ceil(width + 8)}px`));
+/** A caught fish waiting to fly to the bucket once its lift is done (frame()). */
 let liftFlight = null;
 /** How long after the catch a fish flies anyway, if its lift was never seen on screen, in ms. */
 const LIFT_FLIGHT_LATEST_MS = 1600;
-/** How long src/ui/flight.js's icon takes from its pop to the bag (its POP_MS + FLIGHT_MS), when the bag hops. */
+/** How long src/ui/flight.js's icon takes from its pop to the slot (its POP_MS + FLIGHT_MS), when the slot hops. */
 const FLIGHT_LANDS_MS = 900;
 
 /**
- * A fish's or item's icon flies from a point on the render to the bag (src/ui/flight.js, the game's
- * own icon at whole device pixels, edged in its rarity colour); the bag hops and counts as it lands.
+ * A fish's icon flies to the bucket, an item's to the bag, from a point on the render
+ * (src/ui/flight.js, the game's own icon at whole device pixels, edged in its rarity colour), as the
+ * 2D game's (src/main.js); the slot hops and counts as it lands.
  * @param {{ kind: 'fish' | 'item', id: string }} thing
  * @param {string | undefined} rarity
  * @param {{ x: number, y: number } | null} from  Render pixels.
  */
 function fly(thing, rarity, from) {
   const at = from ?? { x: pixels.size.w / 2, y: pixels.size.h / 2 };
-  flyIcon({ icon: iconName(thing), rarity: rarity ?? 'common', from: diceLayer.toClient(at), to: bag.el, scale: diceLayer.pixelScale() });
+  const slot = thing.kind === 'fish' ? bucket : bag;
+  flyIcon({ icon: iconName(thing), rarity: rarity ?? 'common', from: diceLayer.toClient(at), to: slot.el, scale: diceLayer.pixelScale() });
   flights++;
-  setTimeout(() => bag.land(), FLIGHT_LANDS_MS);
+  setTimeout(() => slot.land(), FLIGHT_LANDS_MS);
 }
 let flights = 0;
 
@@ -723,9 +725,12 @@ window.proto = {
     const { w, h } = pixels.size;
     return { x: r.left + ((s.x + 0.5) / w) * r.width, y: r.top + ((s.y + 0.5) / h) * r.height };
   },
-  /** How many icons have flown to the bag, and how many have landed in it. */
+  /** How many icons have flown, and how many have landed in the bucket (fish) and the bag (things). */
   get flights() {
     return flights;
+  },
+  get bucketCount() {
+    return bucket.count;
   },
   get bagCount() {
     return bag.count;

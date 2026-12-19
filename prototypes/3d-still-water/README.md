@@ -36,25 +36,26 @@ plays every rod on a phone (427×900 CSS px, devicePixelRatio 2.625, touch) and 
 Chromium: casts, taps the water away from the bobber with the line out (must do nothing), waits for the
 splash, taps the bobber, answers a fish's manoeuvre, until a fish is caught or gets away. It fails on any page
 error, if the strike's d20 isn't thrown over the scene (`body[data-dice]`, as the 2D game's `tools/verify.mjs`
-reads it), if the log has no d20 line once the dice land, or if a caught fish's icon doesn't fly to the bag and
-count there. The phone runs with `?channel`, and fail if the channel bar isn't draining while the bobber waits or still
-shows on the bite. Screenshots land in `shots/` (untracked): `<device>-<rod>-idle|swing|pull|waiting|bite|dice|outcome|flight|bag.png`
+reads it), if the log has no d20 line once the dice land, or if a caught fish's icon doesn't fly to the bucket
+and count there. The phone runs with `?channel`, and fail if the channel bar isn't draining while the bobber waits or still
+shows on the bite. Screenshots land in `shots/` (untracked): `<device>-<rod>-idle|swing|pull|waiting|bite|dice|outcome|flight|bucket.png`
 (`dice` as the die is thrown, though on the phone a screenshot is slow enough that it has mostly landed;
 `outcome` once it has landed, its total over it, the log's roll line in; `flight` the fish's icon on its way to
-the bag, the check holding its animation two thirds of the way since a phone screenshot takes longer than the
-whole flight; `bag` once it has landed and counted)
+the bucket, the check holding its animation two thirds of the way since a phone screenshot takes longer than the
+whole flight; `bucket` once it has landed and counted)
 (the phone's wait as `waiting-channel.png`, with the bar, as the aiming check has its own `waiting.png`).
 `PEEK=1` takes only the idle shots.
 
 **The aiming check:** `PROTO_PORT=8423 node prototypes/3d-still-water/check-aim.mjs` (default port 8423) plays
 each rod's aiming as a newcomer would, on the phone with real touch (CDP touch events, so the page sees
 `pointerType: touch`) and on the desktop with the mouse and the keyboard: the first-time card, a mouse's hover,
-a cancelled cast (slid off the water; pulled back to the press), aiming, a cast that misses the sweet spot (an
-early swing, an overpull) and the words it gets, a stray tap while waiting (must change nothing), the splash
-(the status must say to tap the bobber), the strike, a clean swing, Escape, Space held to swing. It slows the
+a cancelled cast (slid off the water; pulled back to the press), aiming (click & scatter held on the phone: the
+aim must lift 72 CSS px above the finger, and the cast go where it showed; with the mouse it must not lift), a
+cast that misses the sweet spot (an early swing, an overpull) and the words it gets, a stray tap while waiting (must change nothing), the splash
+(the status must say to tap the bobber), the strike, a clean swing, a quick tap (click & scatter: aimed under the finger, no lift), Escape, Space held to swing. It slows the
 needle (`?swing=3000`) and times the swing's release inside the page, since a headless round trip is too slow
 and uneven to hit the green; what it checks is the grading, not a reflex. Fails on any page error. Shots:
-`<device>-<rod>-first-time|hover|cancel|aiming|overpull|release-feedback|waiting|bite|outcome|clean|keyboard-swing.png`.
+`<device>-<rod>-first-time|hover|cancel|aiming|held-lift|overpull|release-feedback|waiting|bite|outcome|clean|tap|keyboard-swing.png`.
 `ONLY=phone` or `ONLY=drag-throw` runs part of it.
 
 **The models and weather shots:** `node prototypes/3d-still-water/shots.mjs` (serves on :8422, `PROTO_PORT` to
@@ -68,7 +69,7 @@ A screenshot on the phone takes longer than the catch's lift, so `caught-lift` s
 
 | Rod | View | How it casts |
 |---|---|---|
-| **Click & scatter** | **The close-up** (D270): first person on the bank, water filling the screen up to the far reed bed and the hill's foot. | WoW's (R2.1): touch the water and let go; the engine scatters the bobber round the aim by the rod's `castScatter`, a wild cast included. The real engine mechanic. |
+| **Click & scatter** | **The close-up** (D270): first person on the bank, water filling the screen up to the far reed bed and the hill's foot. | WoW's (R2.1): touch the water and let go; the bobber lands within the rod's scatter of the aim, a round patch in metres on the water. A quick tap lands where it touched; held or slid, the aim lifts above the thumb. The engine's mechanic, its scatter worked out in metres here (below, "What it found"). |
 | **Tap & release** | **The middle view**, over the player's shoulder: the player, the near reeds, the water out to the far reeds. | Hold on the water where you aim: a needle swings back and forth along a bar above your thumb (1.1 s a pass in a calm, quicker in wind). Let go in the green for a tight cast; the further off, the wider (0.3× to 2× the rod's scatter). You can slide the aim while holding. |
 | **Drag & throw** | **The wide view** of the whole spot from high behind the bank: the pond, the birch, the log, the reed bed, the hill. | A slingshot: press anywhere, pull back toward you and let go. The throw goes opposite the pull; how far you pull sets the distance (up to the box's far row), its angle where. Pulled past full, the throw wobbles off line (a wider scatter). |
 
@@ -84,19 +85,22 @@ All the aiming is in `aim.js` (main.js only wires it to the game). The calls, an
   "Let go to cancel". For the two rods aimed at the water that is off the water (slide up to the hill, or onto
   the bank); for the slingshot it is back at the press point (a small ring round it), or pulled upward.
   Escape and a right click cancel too. A cancel says "Cancelled" where it happened.
-- **The ring is the real scatter, in true perspective.** Click & scatter's is the engine's own disc in the water
-  box, drawn through the mapping, so it is honest about what the engine does (and shows a finding, below: in the
-  close-up it is a tall teardrop, not a circle). Tap & release's and drag & throw's are round patches **in metres
-  on the water**, an ellipse on screen as the water is foreshortened: these two mechanics are the prototype's,
-  so instead of drawing the engine's box disc (a streak in depth in the wider views) they scatter in metres, and
-  what you see is what lands. Their radius is the rod's `castScatter` in the box's pixels **across**, in metres
-  at the aim's distance, times the swing's or the throw's share: a far cast scatters more metres than a near one.
+- **The ring is the real scatter, in true perspective,** and the same for all three rods: a round patch **in
+  metres on the water**, an ellipse on screen as the water is foreshortened, and what you see is what lands
+  (main.js `scatterOnWater` draws the landing from it). Its radius is the rod's `castScatter` in the box's pixels
+  **across**, in metres at the aim's distance (a far cast scatters more metres than a near one), times the
+  swing's or the throw's share; click & scatter's is the rod's scatter as it is. Click & scatter used to hand
+  the engine its aim and draw the engine's own disc in the water box, which the close-up shows as a tall
+  teardrop (below, "What it found"); the owner (2026-12-19) chose to scatter it in metres like the others, so
+  a tap lands where the ring says.
 - **Nothing that matters sits under the thumb** (the owner, trying it on the Pixel 9 Pro: the thumb hid the
   meter and the aim). Tap & release on a touch screen **aims 72 CSS px above the finger** (`AIM_LIFT`), with a
   dotted tether down to the thumb, and its bar sits above that aim (below it if it would go under the rod
   buttons), so the aim, the ring and the bar are all clear of the hand; slide to move the aim, as before.
-  Click & scatter keeps the aim under the finger: it is a tap, it lands where you tapped, and its ring is
-  wider than a thumb. The slingshot's finger pulls away from everything it shows (the arc, the ring, the
+  **Click & scatter lifts only when held** (the owner, 2026-12-19): a quick tap lands where it touched, under
+  the finger, since a tap is aimed where it lands; a finger held 250 ms (`CLICK_LIFT_MS`, past a tap's usual
+  100 to 150 ms) or slid 10 CSS px (`CLICK_LIFT_SLIDE`) is aiming, so its aim lifts the same 72 px with the same
+  tether and slides with the finger. A mouse aims under the pointer, as before. The slingshot's finger pulls away from everything it shows (the arc, the ring, the
   metres are up the water), and its power gauge sits beside the press point, which the thumb has left.
 - **Everything drawn on the water is pixel art, but its words are the log's** (the owner: "the game is pixely,
   the UI is not"): the rings, arc, band, reticles, bar, gauge and brackets are drawn into one low-res canvas at
@@ -169,9 +173,9 @@ the bank, 66 at the far row), 56 to 72 in the middle view, 56 in the wide one. T
 sit on its corners. A fish's
 manoeuvre (D141) shows as a second splash: tap the bobber again.
 
-### Questions for the owner (aiming)
+### The owner's answers (aiming)
 
-The owner's answers (2026-12-19) to the first round:
+The first round (2026-12-19):
 
 1. *Cast on the release for click & scatter too, or on the touch as WoW does?* Casting on the release is good
    as it is: kept, one rule for all three rods.
@@ -185,31 +189,26 @@ The owner's answers (2026-12-19) to the first round:
 6. *The first-time card: how often?* Once: as it is, once per rod for good.
 7. *WoW's "Fishing" channel bar?* As an option: built, off by default, `?channel` (above).
 
-Still open:
+The second round (2026-12-19):
 
-1. Should click & scatter lift its aim above the finger too when the finger is held and slid (a quick tap
-   still landing where it touched), as tap & release does?
-2. The channel bar's fill is gold, as asked; WoW's classic cast bar is gold for a cast but green for a
-   channel such as Fishing. Gold, or WoW's green?
-
-### Questions for the owner (dice, bag, log; guesses made 2026-12-19)
-
-1. The dice rest over the near water on the left, just above the log. Is that a good place, or would you
-   rather have them in the middle low down, as the 2D game throws them, even if they cover the near water?
-2. The total over the die turns green when the fish is landed and red when it gets away (the 2D game keeps it
-   cream). Keep the colours, or keep the game's cream?
-3. One bag for everything, as asked, or a bucket for fish beside it, as the 2D game's action bar has?
-4. The bag is about 37 CSS px on the phone, with a count in its corner of everything that landed this visit.
-   Right size? Keep the count?
-5. A caught fish flies from where it leaves the screen on its lift (the close-up's rod tip is off the top).
-   Would you rather it turned into its icon at the bobber at once, as the 2D game does?
-6. The prototype's own lines in the log (an event answered for you, a fish let go) are dim italics. Plain
-   enough, or leave them out?
+8. *Click & scatter's scatter is a tall streak in depth: how to fix it?* Scatter in metres, as the other two:
+   built (above, "The ring is the real scatter").
+9. *Should click & scatter lift its aim above the finger when held and slid?* Lift when held: built (above,
+   "Nothing that matters sits under the thumb"); a quick tap still lands under the finger.
+10. *The dice over the near water on the left, the total green on a catch and red on an escape?* Keep both.
+11. *The channel bar's colour (WoW's cast bar is gold, its channel green)?* Gold: kept.
+12. *One bag, or a bucket for fish beside it as in the 2D game?* Bucket and bag: built (below, "The bucket
+    and the bag").
+13. *The bag's size?* Like the active Fishing icon in the owner's WoW phone screenshot. The screenshot isn't
+    in the repo, so the owner agreed to a guess of about 48 CSS px, the bobber's height there: built.
+14. *The prototype's own log lines (an event answered for you, a fish let go)?* Leave them out: done (below,
+    "The log").
+15. *Where should a caught fish start its flight?* Where it leaves the view: kept.
 
 ## What is the engine's, and what is the prototype's
 
-**The engine's, unchanged:** `newGame`, `travel` to `lake/still-water`, `castLine` (with `aim` for click &
-scatter, `landing` for the other two), `tick`, `strikeLine`, `reelIn`, `releaseFish`, the pool (`tended`,
+**The engine's, unchanged:** `newGame`, `travel` to `lake/still-water`, `castLine` (with `landing` for all
+three rods, and no aim for the keyboard's cast anywhere), `tick`, `strikeLine`, `reelIn`, `releaseFish`, the pool (`tended`,
 `shadowsOf`, `state.escaped`), `valuesFor` (the rod's `castScatter`), `scatter`, `diceFrom`, `choose` and
 `openSlide` for events, the content and `t()` for names.
 
@@ -235,33 +234,40 @@ exactly as the game does, and stays in step when the game changes them):
   roll is hidden, R5.2, D107). An event the 2D log says nothing of (the cast going out, a shadow hit, an
   event starting) says nothing here either.
 - **The catch's flight:** `src/ui/flight.js` (`flyIcon`): the game's own icon (`iconName`, `paintIcon`), at
-  whole device pixels, edged in its rarity colour, popping up and flying to the bag; and `src/ui/floater.js`
+  whole device pixels, edged in its rarity colour, popping up and flying to the bucket (a fish) or the bag (a
+  thing found), as the 2D game's `src/main.js` sends them; and `src/ui/floater.js`
   for the total over the die and "Wild cast!" over a wild landing (D85).
 - Their CSS (`.flying-icon`, `.floater`, `.link`, the rarity colours) is copied into `index.html` from
   `styles.css`, as the prototype doesn't load the game's stylesheet.
 
 **The prototype's only:**
 
-- **Tap & release and drag & throw** (R2.9, D269: no such mechanic is in the engine yet). `aim.js` works out an
-  aim on the water and a radius in metres; main.js's `scatterOnWater` draws the offset in tenths of a metre with
+- **Where every rod's cast lands.** Tap & release and drag & throw are the prototype's own (R2.9, D269: no
+  such mechanic is in the engine yet); click & scatter is the engine's, but its scatter is worked out here, in
+  metres, since the engine's disc in the box's pixels is a streak in depth on the 3D water (below, "What it
+  found"). For all three, `aim.js` works out an aim on the water and a radius in metres; main.js's `scatterOnWater` draws the offset in tenths of a metre with
   the engine's own `scatter` from the state's `scatter` stream (`tended` first, then `diceFrom`, its `commit()`
   stored: the trap in CLAUDE.md), turns the point into the box's whole pixels (`toEngine`), and hands it to
   `castLine` as `landing`. So the engine still rolls everything on the line, but **a given landing skips the wild cast**
-  (`castLine` rolls it only when it chooses the landing itself); a real mechanic in `CASTS` would get it.
+  (`castLine` rolls it only when it chooses the landing itself), for click & scatter now too: a known gap until
+  the engine works in metres (3D.2) and the new mechanics are in `CASTS`. Only the keyboard's cast anywhere
+  (Space with click & scatter) still goes through the engine's own aim and scatter, wild cast included.
 - **The mapping between the engine's water and the 3D water** (`toWorld` / `toEngine` in `world.js`): the
   still water's box (40..216 × 128..185) laid on the pond as a wedge in front of the player, its far row 40 m
   out, its near row 1.6 m out, each row the same share further than the last, its columns across the
   close-up's view at that distance. The close-up sees the whole box.
-- **Events and the bucket answer themselves**: the welcome and any event take their last choice, a minigame is
-  skipped, a full bucket lets the new fish go. The log says so each time in one short line, dimmer, smaller
-  and in italics, so it reads apart from the game's own lines ("A familiar shore: answered with its last
-  choice.", "The new fish goes back for you."); what the choice or the release brings ("You receive: [Shiny
-  pebble]", "You let the [Roach] go.") is the game's own line, from the engine's events.
+- **Events and the bucket answer themselves, silently**: the welcome and any event take their last choice, a
+  minigame is skipped, a full bucket lets the new fish go. The log says nothing of the prototype's answering
+  (the owner, 2026-12-19: leave those lines out; they were short dim italics such as "The new fish goes back
+  for you."), so it holds only the game's own lines; what the choice or the release brings ("You receive:
+  [Shiny pebble]", "You let the [Roach] go.") still shows, as it is the game's own line from the engine's
+  events.
 - **When the catch flies**: the 2D game flies its catch from the bobber when the dice have gone; here a caught
   fish flies once it has been lifted out (fish.js), from the last place its mouth was on the screen clear of the
   edges and the rod buttons (in the close-up the rod's tip is off the top, so it is where the fish leaves the
-  view), and a thing found flies from the bobber as the dice land. Both go to one bag (`bag.js`), as the owner
-  asked; the 2D game sends fish to the bucket and things to the bags.
+  view; the owner, 2026-12-19, kept this), and a thing found flies from the bobber as the dice land. A fish
+  goes to the bucket, a thing to the bag (`bag.js`), as the 2D game keeps them (the owner chose the two
+  over one bag).
 - **The total over the die in the outcome's colour** (`body[data-outcome]` in `index.html`): green when the fish
   is landed, red when it gets away. The 2D game's total is always cream (gold on a natural 20).
 - **The fish's movements and the bobber's**: where each fish is, and which show as shadows, is the engine's;
@@ -358,8 +364,11 @@ exactly as the game does, and stays in step when the game changes them):
    tall view to fit the wider views across, so past 82° the sides are cut instead. Switching rods flies the
    camera between views (0.7 s).
 8. **The log** sits over the bottom of the scene as WoW's chat frame (R16.8), white text with a shadow, the last
-   seven lines, in the 2D game's words (above, "What is the engine's"): the roll's line quieter, what the
-   prototype does for the player dimmer and in italics. It stops 64 CSS px short of the right edge, for the bag.
+   seven lines, in the 2D game's words (above, "What is the engine's"), the roll's line quieter. What the
+   prototype does for the player says nothing (above, "Events and the bucket answer themselves"). The cast's
+   own words stay: the swing's grade ("Clean cast.", "A touch late on the swing.") and "Overthrown: it wobbles
+   off line.", as they are what the cast did, not the prototype answering. It stops short of the bucket and
+   bag's column (main.js sets its right edge from `bag.js`), 8 CSS px clear.
    Before (2026-12-19) it had the prototype's own lines: "You cast.", "Caught: Grass carp, 93 cm. d20 17 +3 skill
    +1 fast reaction -2 its fight = 19.", "(event "welcome": the prototype takes its last choice)", "The weather
    turns: ." with the weather's id, "Level up! ()", "(type)" for any other event, "Splash! Strike!".
@@ -376,23 +385,32 @@ exactly as the game does, and stays in step when the game changes them):
    thrown from above. The status line waits for the dice, then says the outcome's line. No other roll is shown
    to the player during a cast here: the 2D game's other dice (goblin gear's own d20, an event's d6 in its
    pop-up, a dive's) belong to things the prototype doesn't have or answers for the player.
-13. **The bag** (`bag.js`): the game's own bag icon (`ui/bag`, the 2D action bar's) in a dark slot edged in the
-   rod buttons' gold, in the lower right above the `#tag` line, clear of the log: 32 icon pixels at 3 device
-   pixels each on the phone (36.6 CSS px), 1 on a desktop (32), its edge, padding and place in whole device
-   pixels, so it stays crisp. A count of what has landed sits in its corner (WoW's stack count). When an icon
-   lands it hops 2 and 1 icon pixels up and back, in steps with no easing, so it stays on the pixel grid.
+13. **The bucket and the bag** (`bag.js`): the game's own icons (`ui/bucket`, `ui/bag`, the 2D action bar's),
+   each in a dark slot edged in the rod buttons' gold, in the lower right above the `#tag` line, **the bucket
+   above the bag** so the log beside them keeps its width (a row of two would take a third of the phone's width
+   from it). **About 48 CSS px an icon** (`SLOT_ICON_CSS`; the owner, 2026-12-19: like the active Fishing icon in
+   their WoW phone screenshot, which is about the bobber's height there; a guess they agreed to, as the
+   screenshot isn't in the repo): the whole number of device pixels per icon pixel nearest it, so the 32-pixel
+   icon stays crisp: 4 on the phone (128 device px, 48.8 CSS px; the slot with its edge and room 144 device px,
+   54.9 CSS px), 2 on a desktop at devicePixelRatio 1 (64 CSS px: 32 and 64 are equally far from 48, and the
+   tie goes to the larger), 2 at 1.5 (42.7). Edge, room and place are whole device pixels too. Before
+   (2026-12-19) the bag alone was 3 device pixels an icon pixel on the phone (36.6 CSS px). A count of what has
+   landed sits in each corner (WoW's stack count). When an icon lands its slot hops 2 and 1 icon pixels up and
+   back, in steps with no easing, so it stays on the pixel grid.
 
 ## What it found
 
 - **The engine's scatter is a disc in the box's pixels, and the box's rows cover far more metres in depth than
   its columns do across** (the far row is 40 m out, the near one 1.6 m; across, the box is about a metre wide near
   and 24 m far). Drawn honestly through the mapping, **even the close-up shows it as a tall teardrop**, about
-  four times as tall as wide on the phone (`shots/phone-click-scatter-aiming.png`): the box's 57 rows fill most
-  of the screen's height while its 176 columns fill its width. So click & scatter lands anywhere over a long
-  stretch in depth, which reads as imprecise against the two new rods' round patches. The fix belongs to the
-  mapping (rows spaced so a box pixel is as tall as it is wide in the close-up) or to the plan in metres. A 3D game would want the scatter in metres
-  on the water, which means the engine's water box becoming a plan's water in metres (3D.2), or the mapping
-  being part of each spot's plan.
+  four times as tall as wide on the phone (as `shots/phone-click-scatter-aiming.png` showed it before 2026-12-19): the box's 57 rows fill most
+  of the screen's height while its 176 columns fill its width. So click & scatter landed anywhere over a long
+  stretch in depth, which read as imprecise against the two new rods' round patches. **Worked round in the
+  prototype** (the owner, 2026-12-19: scatter in metres): click & scatter now scatters in metres on the water
+  as the other two do, its radius the rod's scatter across at the aim's distance, and hands `castLine` the
+  landing (so it skips the engine's wild cast, above). **The real fix is the engine in metres** (3D.2): a 3D
+  game wants the scatter in metres on the water, which means the engine's water box becoming a plan's water in
+  metres, or the mapping being part of each spot's plan.
 - **The fish's approach tells what is on the line before the bite**: only a fish swims up to the bobber; junk,
   treasure or an empty hook just splash. The 2D game shows nothing of the line before the splash (D63). Either
   keep it as a tell (a skill could even reveal it), or send a fish of the pool to nose at the bobber for every
