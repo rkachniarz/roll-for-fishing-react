@@ -97,8 +97,9 @@ shapes.
   - [ ] Bought knowledge, R4.5's tip at the inn. Open: what a tip costs, and what it reveals (a fish at a place, an
     item, a spot)?
 - [ ] **8.8** Raid supply orders in town: 10, 25 or 40 of one fish over several hand-ins, the progress shown,
-  consumables and gear as the reward (7.7 and 7.8 are built). Open: where orders come from (a notice board, a person),
-  how many at once and how often a new one comes; which fish can be asked for (any size, or a minimum size or
+  consumables and gear as the reward (7.7 and 7.8 are built). The orders are posted on the guards' bounty board,
+  opened by helping the guards, and are mostly military in flavour (D275). Open: how many at once and how often a new
+  one comes; which fish can be asked for (any size, or a minimum size or
   rarity); whether the rewards are fixed per order or rolled; whether a hand-in uses the Alchemist's barter screen.
 - [ ] **8.14** Town figures from a 3D stand-in (D187; *parked for the 3D game since D274*): a page in this repo (as `editor.html` is; three.js as an ES
   module, no build step) where a scene's painting sits behind a few boxes and sliders move the camera (height, angle,

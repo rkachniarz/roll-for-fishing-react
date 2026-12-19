@@ -312,7 +312,7 @@ bog belongs to the drunk's way to the swamp. What is still open:
 - **The bounty board.** Giving the prisoner up makes the guards think better of the player (`guard-rep`, kept), and
   the guard post in town opens a bounty board: small jobs for rewards and more reputation. To begin with: find
   something lost in the lake (a soldier's helmet, a seal ring), report poachers met at a spot (an event of its own),
-  and supply the garrison with fish, like the raid orders.
+  and supply the garrison with fish. The raid supply orders (8.8) are posted here, mostly military in flavour (D275).
 - **The prisoner and the penal colony,** tied both ways: an escape can bring the soldiers, and the soldiers bringing
   prisoners to town ("City and kingdom humans") can bring an escape. That waits for the world sim. Once per game.
 - **The bird's later orders** ask for more of the same; the owner wanted them to bring better goblin gear back too,
