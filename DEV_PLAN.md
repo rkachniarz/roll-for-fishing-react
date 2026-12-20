@@ -237,6 +237,22 @@ each as they come):
     *Then (2026-12-20):* an item's credit is set by its rarity; buying an item from him costs more than handing in
     one of the same rarity, about twice as much (the owner's "twice?", a knob to tune). Standing with him lowers
     the markup only a little: at the top of his standing, about 1 credit off each price (a knob).
+- **The Alchemist** (an orc, D188; a shop in town with hours, D123; `content/people/alchemist.json`,
+  `content/vendors/alchemist.json`): who they are, their house, and what they make.
+  *The owner's notes (2026-12-20):*
+  - **Who they are:** a steppe nomad who hates travelling, mostly because of their hoarding nature. Came to the Old
+    Crossroads on a red moon pilgrimage (the Wild Folk's blood moon pilgrimage, `docs/ideas.md`, "Kyzył Kagan and
+    the blood moon") and never left.
+  - **Their house:** the tent eventually became a small house, built by the Tinker. No bed: they sleep on a chair
+    (the shop's "asleep" line already has them asleep in a chair). The entire house is the lab, ingredient storage,
+    notes and books.
+  - **What they make:** potions, chum and (as said before) bait. Example potions: +5 fishing skill for the next 12
+    casts; swap Fish Find and Stuff Find (stuff comes up where a fish would); ignore debuffs for 12 hours; no
+    scatter for 12 hours. Example chum: all fish are greedy for the rest of the day; every fish in the pool grows one
+    size; −2 to the fish's dice.
+  - **Recipes past still water:** the basic recipes beyond still water's are unlocked by bringing them local plants
+    to study. Bring one, and they start a research, which is rolled: they need 1d6 more of that plant, and say how
+    many on the next visit.
 - **A better window for barter and hand-in quests,** after WoW's crafting order screen (D29); 8.8's hand-ins would
   use it.
 - **Kitchen tools as the inn's upgrades** (8.3, R10.4): the player gets tools and hands them to the inn (a vegetable
