@@ -234,6 +234,8 @@ each as they come):
     1d3+1 weeks (a knob, to tune once prices and how often unwanted gear turns up are known); a finished big project
     may add items for good (Claude's suggestion, not answered). The three-for-one surprise lives on as one stock item,
     a mystery contraption bought with credit, its effect unknown until used.
+    *Then (2026-12-20):* an item's credit is set by its rarity; buying an item from him costs more than handing in
+    one of the same rarity, about twice as much (the owner's "twice?", a knob to tune).
 - **A better window for barter and hand-in quests,** after WoW's crafting order screen (D29); 8.8's hand-ins would
   use it.
 - **Kitchen tools as the inn's upgrades** (8.3, R10.4): the player gets tools and hands them to the inn (a vegetable
