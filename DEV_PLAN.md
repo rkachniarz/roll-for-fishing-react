@@ -246,7 +246,7 @@ each as they come):
   - **Their house:** the tent eventually became a small house, built by the Tinker. No bed: they sleep on a chair
     (the shop's "asleep" line already has them asleep in a chair). The entire house is the lab, ingredient storage,
     notes and books.
-  - **What they make:** potions, chum and (as said before) bait. Example potions: +5 fishing skill for the next 12
+  - **What they make:** potions, chum and (the owner thought said before) bait. Example potions: +5 fishing skill for the next 12
     casts; swap Fish Find and Stuff Find (stuff comes up where a fish would); ignore debuffs for 12 hours; no
     scatter for 12 hours. Example chum: all fish are greedy for the rest of the day; every fish in the pool grows one
     size; −2 to the fish's dice.
@@ -257,6 +257,11 @@ each as they come):
   heal the Tinker (15). The hate is for moving with all their hoard, not for going out: the shop's away days ("Off
   to get ingredients") stay. A finished research opens every recipe that plant goes into, each plant a research of
   its own. Chum works at the spot it is thrown at (its pool), not as a buff on the player.
+  *Then (2026-12-20):* **recipes wait:** a bag of beans to work out together with the items, not yet; the research
+  above stands as the owner's note until then. **Chum** is thrown from the bag, or put into one of **two consumable
+  slots**, which sit on the action bar as the abilities picked while levelling do (D96, D120). **Bait:** nothing
+  written says the Alchemist makes it; the docs give "the best bait you can get" to the Wild Folk, who bring it to
+  the inn (`docs/ideas.md`, "Who comes, bringing and wanting what"). Whether the Alchemist makes some too is open.
 - **A better window for barter and hand-in quests,** after WoW's crafting order screen (D29); 8.8's hand-ins would
   use it.
 - **Kitchen tools as the inn's upgrades** (8.3, R10.4): the player gets tools and hands them to the inn (a vegetable
