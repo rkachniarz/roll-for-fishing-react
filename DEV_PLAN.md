@@ -204,6 +204,12 @@ each as they come):
   faces (D254), while townsfolk, the City and the dwarves stay as now; the economy runs each season, life events once
   a year at midwinter, daily plans at sunrise as the inn's day is; seen first through an art-sheet testbed ("The
   village, years by seed") and `npm run sim village`.
+  *Then (2026-12-20):* births and deaths from researched pre-industrial rates, softened so a family isn't a funeral a
+  year (the well's water an in-world reason the lake folk live longer); traits steer a decision as weights on a roll,
+  each trait tilting some choices, the weights knobs; the family decides as one on the farm, its head's traits
+  weighing most, while marrying and leaving are each person's own. The Breadbasket's families are richer landowners
+  (taxed, resenting the City) with hired hands, tied to the grain trade (D273), rarely at the inn (with the grain
+  trader or for the gathering), and out of the well's reach.
 - **The Tinker** (the scrap dealer, D180; a dwarf woman living in town, `content/people/scrap-dealer.json`): how she
   and her shop look, her character, the mechanics around her (8.3's crafting).
 - **A better window for barter and hand-in quests,** after WoW's crafting order screen (D29); 8.8's hand-ins would

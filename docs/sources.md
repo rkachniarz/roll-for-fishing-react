@@ -1222,3 +1222,58 @@ Materialnej*'s 17th–18th-century inventories
 ([Łódź](https://czasopisma.uni.lodz.pl/archaeo/article/download/15573/16840/41137)); town catering, karczma to gospoda
 ([Łódź](https://czasopisma.uni.lodz.pl/tourism/article/download/10086/9781/26385)). A second pass could check the
 Kashubian Ethnographic Park in Wdzydze's collections for Polish and Baltic dates.
+
+**Second pass (2026-12-20): tavern inventories and fish preservation.** No karczma inventory was found. Of the
+leads, the two KHKM papers were read in full but are about noble houses, not taverns; the two Łódź papers couldn't be
+read (a logo; a scan with no text). The manor-house objects, as the nearest thing (Główka, "Szlachcic w domu", 238
+noble inventories of the Zakroczym land, Mazovia, 1677–1795, [KHKM 69(3), 2021](https://journals.iaepan.pl/khkm/article/download/2829/2791);
+Kicińska, [KHKM 65(4), 2017](https://journals.iaepan.pl/khkm/article/download/982/2259/4686): everyday vessels were
+pewter, copper and iron):
+- a roasting spit (*rożen*, 1722, among a widow's tools with grain bins, a trough, axes, augers, sickles);
+- the *fajerka*, a table brazier keeping dishes warm (silver, brass, iron, tin plate; 1677–1785);
+- pewter plates and platters (about ten of each a house), pewter tankards and glass ones with pewter lids, pewter
+  and copper flasks up to 4 *garniec*, jugs; glazed and plain pots (16 and 7 in one house, 1785); clay and wooden
+  bowls for the servants;
+- a pine sideboard, a cupboard of flasks and jars, an iron-bound chest, a spice casket (*szkatuła do korzeni*, 1746);
+  benches, stools, tables of pine, oak and ash; candlesticks; a plain stove; laundry kettles, tubs, a mangle, brass
+  irons (1791);
+- forks were a novelty; faience first appears there in 1764; Gdańsk goods (linen, chests, plates) named again and
+  again.
+Not found anywhere: a brewing kettle, a mash tun, a malt kiln, the bar (*szynkwas*), stable gear. From search
+summaries only (not read): the *karczma szynkowa* brewed and the *karczma przewoźna* sold beer brought in; tavern
+rooms were cramped, horses led through the entry hall to a stall room. Wdzydze has over 50 furnished buildings,
+inns among them ([etnomuzeum.pl](https://etnomuzeum.pl/en/the-ethnographic-park)); no object list found yet.
+
+**Fish preservation, read in a source:**
+- **Gibbing** takes the gills and part of the gullet and leaves the liver and pancreas, whose enzymes make the
+  flavour; about 1 part salt to 20 herring; Beukelszoon's invention (about 1380) is a story, not proven
+  ([Wikipedia, "Gibbing"](https://en.wikipedia.org/wiki/Gibbing)).
+- **The Scania herring market** ran about 250 years, Lübeck's and the Hanse's merchants there, up to 300,000 barrels
+  in a good 14th-century year, salt and barrels brought in ([Wikipedia, "Scania market"](https://en.wikipedia.org/wiki/Scania_market)).
+- **Pomeranian smokehouses:** "there was a smokehouse on every estate"; eel the most wanted, boiled and smoked;
+  Miedwie whitefish (*sieja*) for royal tables; alder smoke; salted fish sold too (Western Pomerania, 19th century,
+  [gov.pl, Miedwie smoked fish](https://www.gov.pl/web/rolnictwo/miedwienskie-miedwianskie-ryby-wedzone)).
+- **Smoked vendace** (*sielawa*): brined 30–60 min, drained about 30 min on rods, smoked about 15 min at 70 °C then
+  at 50 °C (Drawsko lakes, 20th-century oral evidence, a plausible method only,
+  [gov.pl, sielawa](https://www.gov.pl/web/rolnictwo/sielawa-wedzona-z-pojezierza-drawskiego)).
+- **Ice houses** (*lodownia*): Gostomski (1588) told manors to keep one; one of 1685 was dug into the ground and
+  covered with boards and sheaves; ice cut from rivers and lakes in winter (a search summary of
+  [Folia Archaeologica, Łódź](https://czasopisma.uni.lodz.pl/archaeo/article/download/9500/9375/24984)). For the inn
+  it would be a building of its own, as the inn has no cellar.
+- Drying, salting, smoking and pickling made fish keep for the fasts (Masuria, 14th–17th c., a search summary of
+  [Komunikaty Mazursko-Warmińskie, 2000](https://bazhum.muzhp.pl/media/texts/komunikaty-mazursko-warminskie/2000-numer-1/komunikaty_mazursko_warminskie-r2000-t-n1-s29-62.pdf)).
+
+**Fish preservation, background knowledge only** (times and keeping are guesses): dry salting in a tub under a press
+stone (days to weeks; keeps months; herring, pike, bream); brine in a cooper's barrel (keeps months; herring,
+whitefish, eel); cold smoking in a smokehouse on rods over alder or beech (1–3 days; weeks to months, longer salted
+first; eel, whitefish, vendace, bream); hot smoking in a box over embers (hours; days to two weeks; eel, perch);
+air drying split lean fish on shore racks (weeks; a year or more; perch, roach; stockfish proper wants a colder
+north); pickling in vinegar with onions and spices in a crock (weeks to months; herring, pike, eel); fish in fat or
+aspic (weeks; pike, tench); freezing outdoors in winter, then an ice house (all winter); keeping fish alive in a
+wooden fish box (*sadz*), a pond or a boat's well (weeks to months; tench, pike, eel). Nothing specifically Kashubian
+was found; smoked eel, flounder and sprats on the coast and the Hel peninsula are likely but unchecked.
+
+**Next leads:** Szczygielski, *Z dziejów gospodarki rybnej w Polsce w XVI–XVIII wieku* (1967); the Wdzydze museum's
+own site (muzeum-wdzydze.gda.pl) for inn interiors; the Łódź karczma paper, which needs OCR; two PDFs that came back
+unread ([Muszyna's taverns](https://www.almanachmuszyny.pl/spisy/2011/karczmy%20knajpy.pdf),
+[Justyniarska, Sandomierz](https://bibliotekacyfrowa.ujk.edu.pl//Content/4494/PDF/235_250_Justyniarska.pdf)).
