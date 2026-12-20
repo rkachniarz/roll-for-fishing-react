@@ -244,6 +244,11 @@ each as they come):
   prep, `content/rules/pantry.json`) and unlocks options at the gathering in the inn. A first research pass, the
   18th century as the cutoff (the dwarves crafty enough to stretch it), is in `docs/sources.md`, "Kitchen tools as
   the inn's upgrades".
+- **Adventuring parties** (the owner, 2026-12-20: "the cherry on top", **the last piece of the world sim**, built
+  after everything else in it): parties of 1d4+1 adventurers roam the world, and there are dangers around the world
+  that they face. Adventurers already pass through as travellers from the Wildlands (`docs/ideas.md`, "The town and
+  the lands around it"). Not yet asked: who the adventurers are and where they come from, what the dangers are and
+  where they lie, how a party fares against one, and what the player sees of it (at the inn, in events, in the stew).
 
 **Guests with events seen first** (the owner, 2026-12-16): a priority system for the inn's places, so guests who
 have events of their own get a figure before purely flavour guests when the room is full (8.34's cap, D256).
