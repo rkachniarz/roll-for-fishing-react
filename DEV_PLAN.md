@@ -17,7 +17,7 @@ listed under the creative task that will replace it, so nothing is forgotten; a 
 new one. The third track, **the 3D handoff** (`3D.n`), writes the brief for a 3D version of the game, a project of
 its own; it never blocks the other two.
 
-**Where things stand (2026-12-19):** Phases 1 to 7, 10 and 12 to 16 are done, with the testers' fixes (T.1–T.4);
+**Where things stand (2026-12-20):** Phases 1 to 7, 10 and 12 to 16 are done, with the testers' fixes (T.1–T.4);
 Phases 8, 9, 11 and 17 are partly done. Every refined task is built, the latest 8.45, the grain trade (D273): the
 Breadbasket's harvest making tariff trouble likelier. The game plays as a demo
 with fewer spots ([docs/locations.md](docs/locations.md), D228). **Open:** refining Tier 2/3 (the event words for the threads, Q-40, 8.15, 8.3, the Mage Tower, the fish
@@ -130,7 +130,10 @@ Done: 11.1–11.9, 11.11–11.14, 11.16 (D138–D141, D146–D157, D232; 11.16 i
 - [ ] **11.15** Balance by simulation (the owner, 2026-11-15; Review 3's numbers are in history.md and D153): how
   strongly preferences, spawning, plants and now the moon (D168) stack (up to ×96 at Review 3, one fish up to 90% of a
   spot's bites); a new bed of plants rolled now and then; seasons that turn gradually instead of in a step. The
-  mechanics exist and are knobs in `content/rules/`; the numbers wait for the simulations.
+  mechanics exist and are knobs in `content/rules/`; the numbers wait for the simulations. **And a simulated player
+  who helps** (D276): `npm run sim` taught to hand fish in, take the inn's jobs and help where events ask, so the runs
+  show what helping costs (fish, time, items) and what it gives back (reputation, events, the stew), "empathy costs,
+  but is rewarded" (`docs/spec.md`, the Vision).
 
 ## Phase 14: Minigames
 
@@ -145,9 +148,9 @@ Done: 15.1, 15.2 (D211), in history.md. What they do beyond the fishing waits un
 ## Phase 17: Looking closer, and the rod's cast (D267)
 
 The owner's dictation of 2026-12-19: what of the 3D game's direction this game builds now. Each task is refined with
-the owner before it is built. **Since D271** the simulation comes first: 17.5 is the one to build; 17.2's rest, 17.3
-and 17.4 are presentation, parked for the 3D game (built here only as a prototype, if at all), and the close-up at
-the water is switched off, behind `?closeup`.
+the owner before it is built. **Since D271** the simulation comes first: 17.2's rest, 17.3 and 17.4 are
+presentation, parked for the 3D game (built here only as a prototype, if at all), and the close-up at the water is
+switched off, behind `?closeup`. 17.5, the quiet path, is dropped (D276): fishing and helping is the game itself.
 
 - [ ] **17.2** Clickable places in a scene (R22.1, R22.2): a spot's painting and a town place can list hotspots, each
   an area of the painting and the closer scene it opens, with a way back; the inn's table (D253) moves onto it.
@@ -163,10 +166,6 @@ the water is switched off, behind `?closeup`.
   frame over the shore, a tap giving it a backing that fades; `docs/ui.md` updated; verify checks at the owner's
   phone's width (427 CSS px) and on a desktop. Open: where the micro menu goes, whether a wide screen keeps the UI
   beside the scene, and how long the backing stays.
-- [ ] **17.5** The quiet path (the Vision, D267): a game of only fishing and helping the neighbourhood is a full one.
-  Look over what helping costs (time, fish, items) and what it gives back (reputation, events, the stew), list the
-  gaps in Known gaps, and a `npm run sim` run of a player who only fishes and helps. Open: what the owner counts as
-  helping, and what reward feels right for it.
 
 ## From our talks, not yet planned
 

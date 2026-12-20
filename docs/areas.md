@@ -281,7 +281,7 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 - D232 Every fish has a speed from the real fish: `speed: { burst, cruise }`, whole steps 0-5
 - D269 The rod names its casting mechanic
 - D270 The water is fished from a close-up, and only the bobber strikes _(refined by D271)_
-- D271 The simulation first; presentation waits for the 3D game _(refined by D274)_
+- D271 The simulation first; presentation waits for the 3D game _(refined by D274, D276)_
 
 ## Life under the surface
 
@@ -1246,7 +1246,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D263 Ferrstad's mood, a sister to the City's _(refined by D272)_
 - D264 Deleting a save: WoW's typed confirmation
 - D270 The water is fished from a close-up, and only the bobber strikes _(refined by D271)_
-- D271 The simulation first; presentation waits for the 3D game _(refined by D274)_
+- D271 The simulation first; presentation waits for the 3D game _(refined by D274, D276)_
 - D273 The grain trade: Ferrstad can't feed itself
 - D274 Two calls from Review 5
 
@@ -1384,6 +1384,6 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D264 Deleting a save: WoW's typed confirmation
 - D269 The rod names its casting mechanic
 - D270 The water is fished from a close-up, and only the bobber strikes _(refined by D271)_
-- D271 The simulation first; presentation waits for the 3D game _(refined by D274)_
+- D271 The simulation first; presentation waits for the 3D game _(refined by D274, D276)_
 - D272 The dwarves' caravan, a sim of its own
 - D273 The grain trade: Ferrstad can't feed itself

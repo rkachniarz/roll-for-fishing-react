@@ -1924,3 +1924,9 @@ check pass.
 - **Measured** (`npm run sim caravan years=400 seeds=5`, 2,000 years): the Breadbasket bad 20%, good 73%,
   exceptional 7%. The share of days Tense over the tariffs (and Tense at all) under each grade: the City 22% (33%) after
   a bad year, 9% (26%) after a good one, 6% (23%) after an exceptional one; Ferrstad 32% (44%), 15% (37%), 10% (33%).
+
+## The quiet path, dropped (2026-12-20)
+
+- **17.5** The quiet path, dropped (D276): fishing and helping the neighbourhood is what the game is, not one path to
+  check against others. Its two useful parts went elsewhere: the simulated player who helps into 11.15, and "empathy
+  costs, but is rewarded" stays the Vision's rule for writing helping events.
