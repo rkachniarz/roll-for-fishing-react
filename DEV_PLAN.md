@@ -182,6 +182,21 @@ switched off, behind `?closeup`. 17.5, the quiet path, is dropped (D276): fishin
 Ideas the owner and Claude have talked over, written down so they have a place, but not yet a task or an order. A
 line becomes a task once the owner picks it and answers its questions.
 
+**To refine, the sim and the world's feel** (the owner, 2026-12-20, in no particular order; the answers go under
+each as they come):
+- **Inside the two cities** (the City, Kolradia's capital, and Ferrstad): class structure, industry, military, basic
+  city maps, notable places, so events can happen inside them.
+- **The innkeeper's schedule:** where he is and what he does through the day (only the Drunk keeps hours so far,
+  `REGULAR_HOURS`, D256).
+- **Families for the villagers and the Breadbasket's people** (`docs/ideas.md`, "The villagers": three generations,
+  1d6+1 children, one family per farm type to begin with).
+- **Decision trees for people and families,** from their character (`content/rules/personality.json`, D240), so they
+  change over time.
+- **The Tinker** (the scrap dealer, D180; a dwarf woman living in town, `content/people/scrap-dealer.json`): how she
+  and her shop look, her character, the mechanics around her (8.3's crafting).
+- **A better window for barter and hand-in quests,** after WoW's crafting order screen (D29); 8.8's hand-ins would
+  use it.
+
 **Guests with events seen first** (the owner, 2026-12-16): a priority system for the inn's places, so guests who
 have events of their own get a figure before purely flavour guests when the room is full (8.34's cap, D256).
 
