@@ -1171,3 +1171,54 @@ For `docs/ideas.md`, "What's left of the elven valley".
   opened. Low until read.
 - **Sunken bells:** [ideas/kashubian-lore.md](ideas/kashubian-lore.md), section 2 (Wineta and the inland versions),
   with its sources.
+
+## Kitchen tools as the inn's upgrades (2026-12-20, not built yet)
+
+A first research pass (a fact-finder agent, 2026-12-20) for the owner's idea of tools handed to the inn that shorten
+the stew's prep (`DEV_PLAN.md`, "To refine"). The cutoff is the 18th century: no electricity, but the dwarves are
+crafty, so a device that existed late or barely is a **dwarven stretch** (S). **How sure:** low overall. Only three
+items were checked against a source; the other dates are background knowledge, and **every speed-up is a guess**.
+
+**Checked:**
+- **Roasting jacks:** clockwork jacks by the 1580s, the smoke jack drawn in 1607 and 1680, the bottle jack late in the
+  1700s ([Wikipedia, "Roasting jack"](https://en.wikipedia.org/wiki/Roasting_jack);
+  [Researching Food History, "Smoke jacks"](https://researchingfoodhistory.blogspot.com/2019/01/smoke-jacks.html);
+  not read: Schinto, "The Clockwork Roasting Jack", *Gastronomica* 2004).
+- **The cabbage plane (Krauthobel):** a board with two blades, some cranked; the museum pieces found are dated
+  1890–1970 only ([museum-digital Brandenburg](https://brandenburg.museum-digital.de/pdf/object/97342.pdf?lang=en)), so
+  an earlier one is a guess.
+- **The pepper mill** is 19th-century (Peugeot, 1842 or 1874 by source,
+  [Peugeot Saveurs](https://uk.peugeot-saveurs.com/en/inspiration/history)); before that, the mortar. Coffee mills were
+  about in the 1700s.
+
+**Unchecked, by the stew's prep they would touch** (speed-ups all guesses):
+- **Cutting:** a forged steel knife set (medieval; all roots and greens, about −15%); cleaver and boning knife
+  (butchering 15 → 10 min; unlocks butchering for sausages and hams); a chopping block; a two-handled rocking chopper
+  (herbs, garlic, sorrel, nettle 2 → 1 min); the cabbage plane (cabbage 10 → 4 min, also kohlrabi and turnip; bulk
+  sauerkraut).
+- **Grating and grinding:** a tin or iron grater (pierced tin perhaps 1500s+; roots about −30%); a brass or bronze
+  mortar (Roman onwards; spices, garlic, herbs; spice mixes, herb salt); a stone mortar (the same, slower); a hand
+  quern (grain to flour for dumplings, a thickener); a spice mill (S); a crank meat mincer (**S, pure invention**:
+  nothing found before about 1800; pork, goose, hare 15 → 8 min, sausage meat).
+- **Preserving (gathering options):** a sausage stuffer (horn funnels old, screw pistons perhaps 1700s); a screw
+  press (antiquity; cheese, juice, fruit syrups); a cabbage barrel and stamper (sauerkraut, pickled cucumbers and
+  beets); stoneware crocks (pickling, jarring); a salting tub and brine barrel (salting; with running water, the
+  herring's desalting 720 → about 480 min); a smoke hood or smokehouse (smoking ham, sausage, fish, bacon); drying
+  racks (mushrooms, herbs, fish); a bread oven (baking, drying with the waning heat).
+- **Fire:** a cranked spit and a clockwork jack (S; a roast at the gathering, no prep change); a hearth crane and pot
+  hooks; a cast-iron pot (S; the Dutch oven about 1700; soaked beans and peas cook faster); a closed iron stove (S;
+  tiled and iron-plate stoves in the German and Baltic lands from about the 1500s).
+- **Soaking** has no tool that shortens it, beyond warm water and a little lye or ash (unchecked).
+- **Not kitchen:** glass or oiled-linen windows, benches and long tables (more at the gathering), a proper flue, a
+  sign and a lantern for the road, a stable and hay loft, a water barrel and a well sweep, scales and tally sticks
+  for fair pooling at the gathering.
+- **Against the lore:** a cellar or cold store (the inn has no cellar, `docs/ideas.md`, "The town and the lands around
+  it").
+
+**Leads not followed yet** (for Polish tavern inventories, *inwentarz karczmy*): *Kwartalnik Historii Kultury
+Materialnej*'s 17th–18th-century inventories
+([2829](https://journals.iaepan.pl/khkm/article/download/2829/2791),
+[982](https://journals.iaepan.pl/khkm/article/download/982/2259/4686)); a Radom karczma's glass
+([Łódź](https://czasopisma.uni.lodz.pl/archaeo/article/download/15573/16840/41137)); town catering, karczma to gospoda
+([Łódź](https://czasopisma.uni.lodz.pl/tourism/article/download/10086/9781/26385)). A second pass could check the
+Kashubian Ethnographic Park in Wdzydze's collections for Polish and Baltic dates.
