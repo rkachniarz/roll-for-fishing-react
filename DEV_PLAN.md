@@ -227,6 +227,8 @@ each as they come):
     workshop (fewer materials per craft), the Alchemist's lab (stronger consumables).
   - **Open: how trading with him works.** A stock with prices (reshuffled regularly); three unwanted items for one
     of unknown effect; or between the two: unwanted items give scrap credit, spent on his stock.
+    *Then (2026-12-20):* leaning to **scrap credit**, shown only in the Tinker's trade window (not a currency
+    beside barter elsewhere). Claude's idea, not yet picked: the three-for-one surprise as one item in his stock.
 - **A better window for barter and hand-in quests,** after WoW's crafting order screen (D29); 8.8's hand-ins would
   use it.
 - **Kitchen tools as the inn's upgrades** (8.3, R10.4): the player gets tools and hands them to the inn (a vegetable
