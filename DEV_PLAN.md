@@ -210,8 +210,23 @@ each as they come):
   weighing most, while marrying and leaving are each person's own. The Breadbasket's families are richer landowners
   (taxed, resenting the City) with hired hands, tied to the grain trade (D273), rarely at the inn (with the grain
   trader or for the gathering), and out of the well's reach.
-- **The Tinker** (the scrap dealer, D180; a dwarf woman living in town, `content/people/scrap-dealer.json`): how she
-  and her shop look, her character, the mechanics around her (8.3's crafting).
+- **The Tinker** (the scrap dealer, D180; a dwarf living in town, `content/people/scrap-dealer.json`): how he
+  and his shop look, his character, the mechanics around him (8.3's crafting).
+  *The owner's notes (2026-12-20):*
+  - **Who he is:** a dwarf man who came to town with the caravan (8.44, D272), badly hurt in an accident on the
+    road; his right leg is gone. The Alchemist healed him and the Old Folks nursed him back to health; he stayed
+    long enough to mellow. Angry all his life, he took the change as a sign and settled. (So he was a dwarf of
+    Ferrstad first; the caravan's accidents already exist in the sim.)
+  - **His shop:** always working on something. A small forge, vices, all kinds of jigs and contraptions. Takes any
+    job: carpentry, stonecutting, roofing. His line: "Something on your mind? I can make it for ya."
+  - **Scrap:** many projects, so many material needs. Needs a source of scrap metal: one way is to mark junk as
+    scrap or not (a flag on an item, with room for more flags later).
+  - **Standing with him** rises with trades, finished quests and events, and filled material orders.
+  - **Big projects:** as standing rises, the player steers what he builds next, two choices offered as with perks.
+    Examples: an inn upgrade (a vegetable-cutting machine, a faster stew; ties to the kitchen tools below), his own
+    workshop (fewer materials per craft), the Alchemist's lab (stronger consumables).
+  - **Open: how trading with him works.** A stock with prices (reshuffled regularly); three unwanted items for one
+    of unknown effect; or between the two: unwanted items give scrap credit, spent on his stock.
 - **A better window for barter and hand-in quests,** after WoW's crafting order screen (D29); 8.8's hand-ins would
   use it.
 - **Kitchen tools as the inn's upgrades** (8.3, R10.4): the player gets tools and hands them to the inn (a vegetable

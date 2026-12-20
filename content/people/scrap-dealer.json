@@ -11,7 +11,7 @@
   "yearsByLake": 15,
   "status": "alive",
   "named": true,
-  "traits": ["hardworking", "sly", "curious"],
-  "mood": "content",
+  "traits": ["hardworking", "hot-tempered", "curious"],
+  "mood": "mellow",
   "goals": { "visit": "trade", "life": "mastery" }
 }

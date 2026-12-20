@@ -702,7 +702,8 @@ Why each of the eight sits where they do in their data; the question whether it'
 - **The ragpicker** is a villager from ring 1 too, with no land: she comes along the shore and is never in town.
 - **The scholar** belongs to the Wildlands and comes from there, as the group list puts scholars; the City was the
   other choice.
-- **The Tinker (scrap dealer)** is a dwarf, but counted as townsfolk, since she lives in town; the gourmet is counted
+- **The Tinker (scrap dealer)** is a dwarf, but counted as townsfolk, since he lives in town (he came with the
+  caravan and stayed, the owner's notes of 2026-12-20 in DEV_PLAN.md); the gourmet is counted
   with the dwarves, from Ferrstad.
 - **Land:** only the innkeeper owns any (the inn's plot). The Alchemist owns none, as they tell the tax collector.
 - **Traits, read from what each does:** the drunk is cowardly (he helped roll the cheat into the swamp); the

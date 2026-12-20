@@ -27,6 +27,12 @@ Items with no note are left alone.
 
 Newest first.
 
+## The Tinker after your notes (2026-12-20, `content/people/scrap-dealer.json`)
+
+- **His traits:** "sly" became "hot-tempered" (the temper is still in him, only quieter), beside hardworking and
+  curious; his mood is now mellow rather than content.
+- **His 15 years by the lake** stay: the caravan accident, the healing and the staying all fall inside them.
+
 ## The caravan's refinement: Claude's readings (8.44, D272)
 
 - **"Count days before leaving"** read as: rain in the two days before a leg sets out counts toward the wet road (the

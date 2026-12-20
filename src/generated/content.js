@@ -16798,10 +16798,10 @@ export const content = {
       "named": true,
       "traits": [
         "hardworking",
-        "sly",
+        "hot-tempered",
         "curious"
       ],
-      "mood": "content",
+      "mood": "mellow",
       "goals": {
         "visit": "trade",
         "life": "mastery"
