@@ -253,6 +253,10 @@ each as they come):
   - **Recipes past still water:** the basic recipes beyond still water's are unlocked by bringing them local plants
     to study. Bring one, and they start a research, which is rolled: they need 1d6 more of that plant, and say how
     many on the next visit.
+  *Then (2026-12-20):* the Alchemist came first: 20 years by the lake (`alchemist.json`), so they were there to
+  heal the Tinker (15). The hate is for moving with all their hoard, not for going out: the shop's away days ("Off
+  to get ingredients") stay. A finished research opens every recipe that plant goes into, each plant a research of
+  its own. Chum works at the spot it is thrown at (its pool), not as a buff on the player.
 - **A better window for barter and hand-in quests,** after WoW's crafting order screen (D29); 8.8's hand-ins would
   use it.
 - **Kitchen tools as the inn's upgrades** (8.3, R10.4): the player gets tools and hands them to the inn (a vegetable

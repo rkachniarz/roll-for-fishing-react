@@ -16497,7 +16497,7 @@ export const content = {
       "home": "town",
       "land": false,
       "born": -51,
-      "yearsByLake": 6,
+      "yearsByLake": 20,
       "status": "alive",
       "named": true,
       "traits": [
