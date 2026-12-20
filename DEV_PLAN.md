@@ -186,12 +186,19 @@ line becomes a task once the owner picks it and answers its questions.
 each as they come):
 - **Inside the two cities** (the City, Kolradia's capital, and Ferrstad): class structure, industry, military, basic
   city maps, notable places, so events can happen inside them.
+  *The owner's answers (2026-12-20):* both cities, kept as a written doc only for now, no engine data until an event
+  needs it.
 - **The innkeeper's schedule:** where he is and what he does through the day (only the Drunk keeps hours so far,
   `REGULAR_HOURS`, D256).
 - **Families for the villagers and the Breadbasket's people** (`docs/ideas.md`, "The villagers": three generations,
   1d6+1 children, one family per farm type to begin with).
 - **Decision trees for people and families,** from their character (`content/rules/personality.json`, D240), so they
   change over time.
+  *The owner's answers (2026-12-20):* refined first, together with the families. The sim runs about one generation
+  (~25 years) before a new game, so the village has a past. Decisions of three kinds: life events (marry, children,
+  leave, take over the farm, fall out), the yearly economy (what to plant, sell, store; go to the gathering, the inn),
+  and daily plans (come to the inn today, what to bring, what to ask the player). Reacting to the player was not
+  picked for now.
 - **The Tinker** (the scrap dealer, D180; a dwarf woman living in town, `content/people/scrap-dealer.json`): how she
   and her shop look, her character, the mechanics around her (8.3's crafting).
 - **A better window for barter and hand-in quests,** after WoW's crafting order screen (D29); 8.8's hand-ins would
