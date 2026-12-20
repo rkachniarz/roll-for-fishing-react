@@ -110,7 +110,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - D172 The stew's cooking and the inn's good morning are taken back; the stew's buff stands still in town and asleep instead _(refined by D255)_
 - D176 The wind has a direction, on a hexflower like the weather's
 - D187 Faces from parts, and town figures from a 3D stand-in fitted to the painting _(refined by D190, D191)_
-- D188 The three peoples: how they look, what they are called, and the player's pick _(refined by D189)_
+- D188 The three peoples: how they look, what they are called, and the player's pick _(refined by D189, D277)_
 - D189 The creator, after the owner's first go on a phone
 - D193 Goblin gear rolls as the line goes out _(refined by D195, D210)_
 - D196 The owner's answers on 8.19 _(refined by D204 and D228)_
@@ -590,7 +590,7 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 - D177 The wind works the water
 - D186 README.md's file map names every source file
 - D187 Faces from parts, and town figures from a 3D stand-in fitted to the painting _(refined by D190, D191)_
-- D188 The three peoples: how they look, what they are called, and the player's pick _(refined by D189)_
+- D188 The three peoples: how they look, what they are called, and the player's pick _(refined by D189, D277)_
 - D196 The owner's answers on 8.19 _(refined by D204 and D228)_
 - D198 The Guild comes calling, and the sewers _(refined by D204)_
 - D202 The owner's answers on REVIEW.md, first batch _(refined by D205 and D208)_
@@ -832,7 +832,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 - D172 The stew's cooking and the inn's good morning are taken back; the stew's buff stands still in town and asleep instead _(refined by D255)_
 - D180 The junk collector and the scrap dealer are two people
 - D187 Faces from parts, and town figures from a 3D stand-in fitted to the painting _(refined by D190, D191)_
-- D188 The three peoples: how they look, what they are called, and the player's pick _(refined by D189)_
+- D188 The three peoples: how they look, what they are called, and the player's pick _(refined by D189, D277)_
 - D192 An event's choice may roll a die _(refined by D195)_
 - D194 Hotspots: point and click inside a view _(refined by D196)_
 - D195 The owner's answers on 8.17's events and goblin gear _(refined by D196, D210)_
@@ -1015,7 +1015,7 @@ How people look and what they are called: the parts and colours of a face, portr
 - D142 Event pictures are icons, in a round portrait
 - D157 The simulation under the surface _(refined by D203)_
 - D187 Faces from parts, and town figures from a 3D stand-in fitted to the painting _(refined by D190, D191)_
-- D188 The three peoples: how they look, what they are called, and the player's pick _(refined by D189)_
+- D188 The three peoples: how they look, what they are called, and the player's pick _(refined by D189, D277)_
 - D189 The creator, after the owner's first go on a phone
 - D190 Faces are drawn 1.25 times bigger
 - D191 Faces are shaded on the lower left
@@ -1201,7 +1201,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D176 The wind has a direction, on a hexflower like the weather's
 - D186 README.md's file map names every source file
 - D187 Faces from parts, and town figures from a 3D stand-in fitted to the painting _(refined by D190, D191)_
-- D188 The three peoples: how they look, what they are called, and the player's pick _(refined by D189)_
+- D188 The three peoples: how they look, what they are called, and the player's pick _(refined by D189, D277)_
 - D189 The creator, after the owner's first go on a phone
 - D192 An event's choice may roll a die _(refined by D195)_
 - D193 Goblin gear rolls as the line goes out _(refined by D195, D210)_
@@ -1344,7 +1344,7 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D184 An index of where to look, by area
 - D186 README.md's file map names every source file
 - D187 Faces from parts, and town figures from a 3D stand-in fitted to the painting _(refined by D190, D191)_
-- D188 The three peoples: how they look, what they are called, and the player's pick _(refined by D189)_
+- D188 The three peoples: how they look, what they are called, and the player's pick _(refined by D189, D277)_
 - D189 The creator, after the owner's first go on a phone
 - D192 An event's choice may roll a die _(refined by D195)_
 - D193 Goblin gear rolls as the line goes out _(refined by D195, D210)_

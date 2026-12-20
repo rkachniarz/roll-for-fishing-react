@@ -107,9 +107,19 @@ shapes.
   there, still the owner's to say. Today it is noticed after 20 casts at the river, and the bottle quest sends the
   player there; both wait, out of play, while it is off.
 
-- [ ] **8.15** The peoples in play (D188): what being a dwarf, a human or an orc changes for the player beyond looks,
-  and an event branching on the player's people (`{race}` in event text came with 8.30, D231). Questions for
-  the owner before it starts: which differences (stats, perks, prices, how townsfolk greet them), and how big.
+- [ ] **8.15** The peoples in play (D188, refined by D277, 2026-12-20). To build:
+  - [ ] Stats from the people, worked out and never stored: dwarf +1 Loot Find, human +1 Luck (through `luckOf`),
+    orc +1 Fish Find.
+  - [ ] Starting standing at the bottom of Liked with one's own: dwarf the Dwarves of Ferrstad, human the City, orc
+    the Wildlands; no see-saw at the start; old saves too (a migration or worked out, Claude's call).
+  - [ ] An event condition on the player's people, for choices and rewards (documented in `docs/events.md`); no event
+    uses it yet.
+  - [ ] `{race}` never from one's own people: `{race|word}` in event text for when they match; chatter and greeting
+    lines with `{race}` drawn only when the peoples differ, and only in greetings and calls; the content check refuses
+    a bare `{race}` in a speaker's line.
+  - [ ] Greetings: a person tapped greets first, by standing and whether the peoples differ; placeholder lines.
+  - [ ] Perks limited to a people, as to a class; one placeholder perk per people (under CR-10 or a new `CR-n`).
+  - [ ] Eye heights by people (dwarf shortest, orc tallest), Claude's guess, in the 3D brief and as a knob.
 
 ## Phase 9: Balance and finish
 
