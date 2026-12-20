@@ -203,6 +203,9 @@ each as they come):
   and her shop look, her character, the mechanics around her (8.3's crafting).
 - **A better window for barter and hand-in quests,** after WoW's crafting order screen (D29); 8.8's hand-ins would
   use it.
+- **Kitchen tools as the inn's upgrades** (8.3, R10.4): the player gets tools and hands them to the inn (a vegetable
+  grater, a brass mortar, a set of chef's knives…). Each shortens the stew's prep stage for some ingredients (D255's
+  prep, `content/rules/pantry.json`) and unlocks options at the gathering in the inn.
 
 **Guests with events seen first** (the owner, 2026-12-16): a priority system for the inn's places, so guests who
 have events of their own get a figure before purely flavour guests when the room is full (8.34's cap, D256).
