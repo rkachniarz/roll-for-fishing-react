@@ -8,13 +8,16 @@
 // It isn't the water: nothing here casts or strikes.
 //
 // Trap: The bar takes statuses that aren't perks (D148): the adjustable line's depth button brings
-// its own `label` and `tip`; `useFromBar` sends `line-depth` to its window.
+// its own `label` and `tip`; `useFromBar` sends `line-depth` to its window. A consumable slot (8.48, D280)
+// brings an `item` to draw, its `count`, a `drop` target for a dragged bag item and `alt`: a right-click or a
+// long press on it calls `onAlt` (its picker) instead of showing the tooltip.
 
 import { content } from '../generated/content.js';
 import { t } from '../strings.js';
 import { hideTip, showTip } from './tooltip.js';
+import { iconName, paintIcon } from '../scene/icons.js';
 
-/** @typedef {ReturnType<typeof import('../engine/abilities.js').abilityStatus>} Status */
+/** @typedef {ReturnType<typeof import('../engine/abilities.js').abilityStatus> & { label?: string, tip?: any, item?: string | null, count?: number, drop?: string, alt?: boolean }} Status */
 
 /** How long a finger holds a button before its tooltip shows, in ms. @knob */
 const LONG_PRESS_MS = 500;
@@ -62,8 +65,9 @@ export function abilityTip(s) {
 /**
  * @param {HTMLElement} root
  * @param {(id: string) => void} onUse
+ * @param {(id: string) => void} [onAlt]  A right-click or a long press on a button whose status has `alt`.
  */
-export function createActionBar(root, onUse) {
+export function createActionBar(root, onUse, onAlt) {
   root.addEventListener('pointerdown', (e) => e.stopPropagation());
   root.addEventListener('contextmenu', (e) => e.preventDefault());
   /** @type {Status[]} */
@@ -90,8 +94,15 @@ export function createActionBar(root, onUse) {
       const s = shown.find((x) => x.id === id);
       if (s) showTip(el, s.tip ?? abilityTip(s));
     };
+    /** A consumable slot's picker (8.48) on a right-click or a long press, where the status asks for it. */
+    const alt = () => Boolean(onAlt && shown.find((x) => x.id === id)?.alt);
     el.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && tip());
     el.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && hideTip());
+    el.addEventListener('contextmenu', (e) => {
+      if (!alt() || longPressed) return;
+      e.preventDefault();
+      onAlt?.(id);
+    });
     let timer = 0;
     let longPressed = false;
     el.addEventListener('pointerdown', (e) => {
@@ -99,7 +110,8 @@ export function createActionBar(root, onUse) {
       longPressed = false;
       timer = window.setTimeout(() => {
         longPressed = true;
-        tip();
+        if (alt()) onAlt?.(id);
+        else tip();
       }, LONG_PRESS_MS);
     });
     const endPress = () => window.clearTimeout(timer);
@@ -115,6 +127,38 @@ export function createActionBar(root, onUse) {
       onUse(id);
     });
     return el;
+  }
+
+  /**
+   * A consumable slot's face (8.48): the item's icon and how many the bags hold, as WoW's bar shows a potion;
+   * empty, a plain tile. Redrawn only when the item changes.
+   * @param {HTMLElement} el
+   * @param {string | null} item
+   * @param {number} count
+   */
+  function drawItem(el, item, count) {
+    el.classList.add('action-slot');
+    el.classList.toggle('empty', !item);
+    const icon = /** @type {HTMLElement} */ (el.querySelector('.action-icon'));
+    if ((el.dataset.item ?? '') !== (item ?? '')) {
+      if (item) {
+        const art = paintIcon(iconName({ kind: 'item', id: item }));
+        art.className = 'icon';
+        icon.replaceChildren(art);
+        el.dataset.item = item;
+      } else {
+        icon.replaceChildren();
+        delete el.dataset.item;
+      }
+    }
+    let n = /** @type {HTMLElement | null} */ (el.querySelector('.action-count'));
+    if (!n) {
+      n = document.createElement('span');
+      n.className = 'action-count';
+      el.append(n);
+    }
+    const text = item ? String(count) : '';
+    if (n.textContent !== text) n.textContent = text;
   }
 
   return {
@@ -136,12 +180,14 @@ export function createActionBar(root, onUse) {
         const cd = /** @type {HTMLElement} */ (el.querySelector('.action-cd'));
         const text = s.cooldown ? left(s.cooldown) : '';
         if (cd.textContent !== text) cd.textContent = text;
-        // A gear button (D148) brings its own label and tooltip.
-        if (s.label !== undefined) {
+        // A gear button (D148) brings its own label and tooltip; a consumable slot its item's icon (8.48).
+        if (s.item !== undefined) drawItem(el, s.item ?? null, s.count ?? 0);
+        else if (s.label !== undefined) {
           const icon = /** @type {HTMLElement} */ (el.querySelector('.action-icon'));
           if (icon.textContent !== s.label) icon.textContent = s.label;
         }
-        el.setAttribute('aria-label', `${s.tip?.title ?? t(content.perks[s.id].name)}${text ? `, ${t('ability.cooling', { left: text })}` : ''}`);
+        if (s.drop) el.dataset.drop = s.drop;
+        el.setAttribute('aria-label', `${s.tip?.title ?? t(content.perks[s.id].name)}${s.item ? ` ×${s.count ?? 0}` : ''}${text ? `, ${t('ability.cooling', { left: text })}` : ''}`);
       }
       root.hidden = statuses.length === 0;
       return !root.hidden;

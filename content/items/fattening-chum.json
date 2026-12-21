@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/item.schema.json",
+  "id": "fattening-chum",
+  "placeholder": true,
+  "category": "consumable",
+  "name": "Fattening chum",
+  "flavor": "Thick as porridge, and it smells of the Alchemist's back room. By evening every fish down there is a size bigger.",
+  "rarity": "rare",
+  "value": 16,
+  "use": {
+    "chum": {
+      "grow": 1
+    }
+  }
+}

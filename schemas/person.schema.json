@@ -20,6 +20,11 @@
     "ring": { "description": "For a home in `farms` only, and needed there: which ring of farms round the lake, 1 (nearest) to 4. What the ring grows is in docs/ideas.md, \"The villagers\"; the farm itself waits for farms to exist.", "type": "integer", "minimum": 1, "maximum": 4 },
     "land": { "description": "Whether they own land (D240): land is what the king taxes, so it decides who pays and how they feel about the City.", "type": "boolean" },
     "born": { "description": "The year they were born, on the game's calendar, whose first year is 1: someone 40 years old when a game starts was born in year -39. Their age is worked out from the calendar (D240).", "type": "integer" },
+    "about": {
+      "description": "Who they are, in a few plain sentences from the owner's notes: where they came from, why they stayed, how they live. For writing their lines and events; not shown in the game.",
+      "type": "string",
+      "minLength": 1
+    },
     "yearsByLake": { "description": "How many years they have lived by the lake when a game starts: the well mellows anyone after about two (docs/ideas.md, \"The well\"). 0 for someone who lives elsewhere.", "type": "integer", "minimum": 0 },
     "status": { "description": "Alive unless said otherwise (D240). Missing can later turn into any of the others; a hurt dwarf or ram shrinks the caravan.", "enum": ["alive", "hurt", "missing", "moved-away", "dead"] },
     "named": { "description": "A hand-made person, never rerolled (D240). Everyone in content/people/ is; a person the sim rolls is not, until the player gets to know them and they are promoted.", "type": "boolean" },

@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/item.schema.json",
+  "id": "steady-hand-draught",
+  "placeholder": true,
+  "category": "consumable",
+  "name": "Steady-hand draught",
+  "flavor": "Bitter, then nothing at all. Your hands stop shaking, and so does the rod.",
+  "rarity": "rare",
+  "value": 16,
+  "use": {
+    "buff": "steady-hand-draught"
+  }
+}

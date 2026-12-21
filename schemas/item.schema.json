@@ -53,13 +53,23 @@
     "page": { "description": "Text the player can read in its tooltip: a page of a book, a letter (8.7).", "$ref": "common.schema.json#/definitions/text" },
     "fragmentOf": { "description": "A piece of a hidden location's map (8.2): enough of them found opens it.", "$ref": "common.schema.json#/definitions/id" },
     "use": {
-      "description": "Used from the bags (right-click, as WoW's), one is used up: for a buff, a potion, giving it (R18.8); for events, the first of them whose needs are met here and now starts, seen before or not (14.5: the racing league's race-starter, tossed in the water at the spot whose race the player gave up on). Where none can, nothing is used up.",
+      "description": "Used from the bags (right-click, as WoW's) or a consumable slot on the action bar (8.48, D280), one is used up: for a buff, a potion, giving it (R18.8); for events, the first of them whose needs are met here and now starts, seen before or not (14.5: the racing league's race-starter, tossed in the water at the spot whose race the player gave up on). Where none can, nothing is used up; for chum, thrown in the water here (8.48, D280).",
       "type": "object",
       "properties": {
         "buff": { "$ref": "common.schema.json#/definitions/id" },
-        "events": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "common.schema.json#/definitions/id" } }
+        "events": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "common.schema.json#/definitions/id" } },
+        "chum": {
+          "description": "Chum (8.48, D280): it works on the pool of the spot it is thrown at, never on the player. `effects`: game values for every cast at that spot until the next sunrise, the rest of the day; `grow`: every fish in that pool grows this many size bands at once.",
+          "type": "object",
+          "properties": {
+            "effects": { "type": "array", "minItems": 1, "items": { "$ref": "common.schema.json#/definitions/effect" } },
+            "grow": { "type": "integer", "minimum": 1 }
+          },
+          "minProperties": 1,
+          "additionalProperties": false
+        }
       },
-      "oneOf": [{ "required": ["buff"] }, { "required": ["events"] }],
+      "oneOf": [{ "required": ["buff"] }, { "required": ["events"] }, { "required": ["chum"] }],
       "additionalProperties": false
     },
     "rolled": {

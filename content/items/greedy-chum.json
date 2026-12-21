@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/item.schema.json",
+  "id": "greedy-chum",
+  "placeholder": true,
+  "category": "consumable",
+  "name": "Greedy chum",
+  "flavor": "Fish guts and something that glitters. Whatever eats it wants more, and grabs at anything.",
+  "rarity": "uncommon",
+  "value": 8,
+  "use": {
+    "chum": {
+      "effects": [
+        {
+          "value": "greedyChance",
+          "add": 100
+        }
+      ]
+    }
+  }
+}

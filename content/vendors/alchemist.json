@@ -238,6 +238,100 @@
       ]
     },
     {
+      "id": "greedy-chum",
+      "gives": {
+        "item": "greedy-chum",
+        "count": 1
+      },
+      "costs": [
+        {
+          "fish": "any",
+          "count": 2
+        },
+        {
+          "item": "shiny-fish-scales",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "fattening-chum",
+      "gives": {
+        "item": "fattening-chum",
+        "count": 1
+      },
+      "costs": [
+        {
+          "fish": "any",
+          "rarity": "uncommon",
+          "count": 2
+        },
+        {
+          "item": "shiny-pebble",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "drowsy-chum",
+      "gives": {
+        "item": "drowsy-chum",
+        "count": 1
+      },
+      "costs": [
+        {
+          "fish": "any",
+          "count": 2
+        },
+        {
+          "item": "water-lobelia",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "steady-hand-draught",
+      "gives": {
+        "item": "steady-hand-draught",
+        "count": 1
+      },
+      "costs": [
+        {
+          "item": "hornwort",
+          "count": 1
+        },
+        {
+          "item": "shiny-pebble",
+          "count": 1
+        },
+        {
+          "item": "alchemists-vial",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "true-aim-tonic",
+      "gives": {
+        "item": "true-aim-tonic",
+        "count": 1
+      },
+      "costs": [
+        {
+          "item": "floating-water-plantain",
+          "count": 1
+        },
+        {
+          "item": "shiny-pebble",
+          "count": 1
+        },
+        {
+          "item": "alchemists-vial",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "vials-for-fish",
       "gives": {
         "item": "alchemists-vial",

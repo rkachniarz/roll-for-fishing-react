@@ -13,7 +13,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 
 **Files:** `content/rules/new-game.json`, `content/rules/player.json`, `schemas/common.schema.json`, `schemas/game-values.schema.json`, `schemas/new-game.schema.json`, `schemas/player.schema.json`, `src/dice.js`, `src/engine/player.js`, `src/engine/schedule.js`, `src/engine/state.js`, `src/engine/values.js`, `src/rng.js`, `src/save.js`, `src/settings.js`.
 
-**Tests:** `test/abilities.test.js`, `test/audio.test.js`, `test/buffbar.test.js`, `test/caravan.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/city.test.js`, `test/clouds.test.js`, `test/content.test.js`, `test/crowd.test.js`, `test/demo.test.js`, `test/dice.test.js`, `test/effects.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/ferrstad.test.js`, `test/fish-race.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/harvest.test.js`, `test/inn-jobs.test.js`, `test/inn.test.js`, `test/league.test.js`, `test/main-quest.test.js`, `test/minigame-skill.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/old-cat.test.js`, `test/omens.test.js`, `test/people.test.js`, `test/perks.test.js`, `test/player.test.js`, `test/rng.test.js`, `test/sky.test.js`, `test/standings.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
+**Tests:** `test/abilities.test.js`, `test/audio.test.js`, `test/buffbar.test.js`, `test/caravan.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/chum.test.js`, `test/city.test.js`, `test/clouds.test.js`, `test/content.test.js`, `test/crowd.test.js`, `test/demo.test.js`, `test/dice.test.js`, `test/effects.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/ferrstad.test.js`, `test/fish-race.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/harvest.test.js`, `test/inn-jobs.test.js`, `test/inn.test.js`, `test/league.test.js`, `test/main-quest.test.js`, `test/minigame-skill.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/old-cat.test.js`, `test/omens.test.js`, `test/people.test.js`, `test/perks.test.js`, `test/player.test.js`, `test/rng.test.js`, `test/sky.test.js`, `test/standings.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
 
 **Requirements** (`docs/spec.md`): R1, R2.2, R2.3, R2.4, R3.1, R3.3, R3.4, R3.5, R3.6, R4.2, R5.1, R5.2, R5.3, R6.1, R6.6, R8.5, R8.6, R9.1, R10, R10.8, R11.1, R11.8, R12, R13.1, R14, R15.5, R17.3, R17.5, R17.6, R18.2, R19.1, R19.2, R19.4, R19.5, R20.3.
 
@@ -145,6 +145,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - D264 Deleting a save: WoW's typed confirmation
 - D272 The dwarves' caravan, a sim of its own
 - D274 Two calls from Review 5
+- D280 The Alchemist's chum, and two consumable slots
 
 ## The cast, the bite and the catch
 
@@ -152,7 +153,7 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 
 **Files:** `content/fish/`, `content/features/`, `content/tables/`, `content/rules/depth.json`, `content/rules/fight-styles.json`, `content/rules/fish-preferences.json`, `content/rules/size-bands.json`, `content/rules/weight.json`, `schemas/depth.schema.json`, `schemas/feature.schema.json`, `schemas/fight-styles.schema.json`, `schemas/fish-preferences.schema.json`, `schemas/fish.schema.json`, `schemas/size-bands.schema.json`, `schemas/table.schema.json`, `schemas/weight.schema.json`, `src/engine/cast.js`, `src/engine/features.js`, `src/engine/fish.js`, `src/engine/game.js`, `src/engine/tables.js`.
 
-**Tests:** `test/abilities.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/demo.test.js`, `test/docs.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/lens.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/old-cat.test.js`, `test/omens.test.js`, `test/perks.test.js`, `test/standings.test.js`, `test/stew.test.js`, `test/town.test.js`.
+**Tests:** `test/abilities.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/chum.test.js`, `test/demo.test.js`, `test/docs.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/lens.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/old-cat.test.js`, `test/omens.test.js`, `test/perks.test.js`, `test/standings.test.js`, `test/stew.test.js`, `test/town.test.js`.
 
 **Requirements** (`docs/spec.md`): R1.5, R2, R2.1, R2.3, R2.4, R2.5, R2.9, R3, R3.1, R3.2, R3.3, R3.4, R3.5, R3.6, R4.1, R4.2, R4.5, R5.1, R5.2, R8.10, R10.8, R11.4, R11.8, R12, R12.7, R14, R14.3, R15.2, R17.1, R19.1, R19.2, R19.3, R19.4, R19.5, R20.3, R21.1.
 
@@ -282,6 +283,7 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 - D269 The rod names its casting mechanic
 - D270 The water is fished from a close-up, and only the bobber strikes _(refined by D271)_
 - D271 The simulation first; presentation waits for the 3D game _(refined by D274, D276)_
+- D280 The Alchemist's chum, and two consumable slots
 
 ## Life under the surface
 
@@ -289,7 +291,7 @@ A spot's pool of fish, its turns with the time, spawning, predators, shoals, cla
 
 **Files:** `content/rules/champions.json`, `content/rules/conservation.json`, `content/rules/plants.json`, `content/rules/pool.json`, `content/rules/spawning.json`, `content/rules/tank.json`, `schemas/champions.schema.json`, `schemas/conservation.schema.json`, `schemas/plants.schema.json`, `schemas/pool.schema.json`, `schemas/spawning.schema.json`, `schemas/tank.schema.json`, `src/engine/champions.js`, `src/engine/dive.js`, `src/engine/pool.js`, `src/engine/spawning.js`, `src/scene/deep.js`, `src/scene/fish-art.js`, `src/scene/fish-shapes.js`, `src/scene/swim.js`, `src/scene/target.js`, `src/scene/views.js`.
 
-**Tests:** `test/abilities.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/fish-art.test.js`, `test/gear.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/omens.test.js`, `test/town.test.js`, `test/under.test.js`.
+**Tests:** `test/abilities.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/chum.test.js`, `test/fish-art.test.js`, `test/gear.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/omens.test.js`, `test/town.test.js`, `test/under.test.js`.
 
 **Requirements** (`docs/spec.md`): R3.6, R4.5, R7.3, R17.1, R17.5, R20.1, R20.3.
 
@@ -373,6 +375,7 @@ A spot's pool of fish, its turns with the time, spawning, predators, shoals, cla
 - D233 Blackscale has art of his own, and a legendary fish may glow
 - D239 Every picture under the water is painted 64 pixels wider, on the right
 - D253 The inn's big table is a spot of its own, and the list of who is in lives there _(refined by D256)_
+- D280 The Alchemist's chum, and two consumable slots
 
 ## Time, weather and the water
 
@@ -380,7 +383,7 @@ The clock and the seasons, the weather hexflower, the wind, the water temperatur
 
 **Files:** `content/weather/`, `content/rules/cold.json`, `content/rules/moon.json`, `content/rules/omens.json`, `content/rules/weather-scales.json`, `content/rules/wind.json`, `schemas/cold.schema.json`, `schemas/moon.schema.json`, `schemas/omens.schema.json`, `schemas/season.schema.json`, `schemas/weather-scales.schema.json`, `schemas/wind.schema.json`, `src/engine/conditions.js`, `src/engine/hexmap.js`, `src/engine/moon.js`, `src/engine/omens.js`, `src/engine/passage.js`, `src/engine/sky.js`, `src/engine/time.js`, `src/engine/weather.js`, `src/engine/wind.js`.
 
-**Tests:** `test/caravan.test.js`, `test/city.test.js`, `test/crowd.test.js`, `test/events.test.js`, `test/ferrstad.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/harvest.test.js`, `test/inn-jobs.test.js`, `test/inn.test.js`, `test/moon.test.js`, `test/old-cat.test.js`, `test/omens.test.js`, `test/sky.test.js`, `test/standings.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
+**Tests:** `test/caravan.test.js`, `test/chum.test.js`, `test/city.test.js`, `test/crowd.test.js`, `test/events.test.js`, `test/ferrstad.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/harvest.test.js`, `test/inn-jobs.test.js`, `test/inn.test.js`, `test/moon.test.js`, `test/old-cat.test.js`, `test/omens.test.js`, `test/sky.test.js`, `test/standings.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
 
 **Requirements** (`docs/spec.md`): R11.3, R11.4, R12.3, R16.4, R17.1, R17.2, R17.6, R19.2, R19.3, R19.5.
 
@@ -625,11 +628,11 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 
 Classes, levels, perks and abilities, buffs, equipment and bags, vendors and barter, the stew and the inn jobs, the harvest on the farms that feeds it, what the player knows.
 
-**Files:** `content/classes/`, `content/perks/`, `content/buffs/`, `content/items/`, `content/sets/`, `content/vendors/`, `content/rules/harvest.json`, `content/rules/levels.json`, `content/rules/names.json`, `content/rules/pantry.json`, `content/rules/stew.json`, `schemas/buff.schema.json`, `schemas/class.schema.json`, `schemas/harvest.schema.json`, `schemas/item.schema.json`, `schemas/levels.schema.json`, `schemas/names.schema.json`, `schemas/pantry.schema.json`, `schemas/perk.schema.json`, `schemas/set.schema.json`, `schemas/stew.schema.json`, `schemas/vendor.schema.json`, `src/engine/abilities.js`, `src/engine/barter.js`, `src/engine/buffs.js`, `src/engine/character.js`, `src/engine/equipment.js`, `src/engine/gear.js`, `src/engine/harvest.js`, `src/engine/inn-jobs.js`, `src/engine/knowledge.js`, `src/engine/perks.js`, `src/engine/stew.js`, `src/ui/pot-picture.js`.
+**Files:** `content/classes/`, `content/perks/`, `content/buffs/`, `content/items/`, `content/sets/`, `content/vendors/`, `content/rules/harvest.json`, `content/rules/levels.json`, `content/rules/names.json`, `content/rules/pantry.json`, `content/rules/stew.json`, `schemas/buff.schema.json`, `schemas/class.schema.json`, `schemas/harvest.schema.json`, `schemas/item.schema.json`, `schemas/levels.schema.json`, `schemas/names.schema.json`, `schemas/pantry.schema.json`, `schemas/perk.schema.json`, `schemas/set.schema.json`, `schemas/stew.schema.json`, `schemas/vendor.schema.json`, `src/engine/abilities.js`, `src/engine/barter.js`, `src/engine/buffs.js`, `src/engine/character.js`, `src/engine/chum.js`, `src/engine/consumables.js`, `src/engine/equipment.js`, `src/engine/gear.js`, `src/engine/harvest.js`, `src/engine/inn-jobs.js`, `src/engine/knowledge.js`, `src/engine/perks.js`, `src/engine/stew.js`, `src/ui/pot-picture.js`.
 
-**Tests:** `test/abilities.test.js`, `test/caravan.test.js`, `test/demo.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/game.test.js`, `test/harvest.test.js`, `test/inn-jobs.test.js`, `test/inn.test.js`, `test/main-quest.test.js`, `test/minigames.test.js`, `test/perks.test.js`, `test/standings.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`, `test/town.test.js`.
+**Tests:** `test/abilities.test.js`, `test/caravan.test.js`, `test/chum.test.js`, `test/demo.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/game.test.js`, `test/harvest.test.js`, `test/inn-jobs.test.js`, `test/inn.test.js`, `test/main-quest.test.js`, `test/minigames.test.js`, `test/perks.test.js`, `test/standings.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`, `test/town.test.js`.
 
-**Requirements** (`docs/spec.md`): R1.5, R2.1, R2.9, R3.6, R4.4, R4.5, R4.6, R5.2, R5.3, R6.1, R6.3, R8.1, R8.2, R8.4, R8.5, R8.10, R10.2, R11.2, R11.8, R12, R12.7, R13.4, R17.5, R17.6, R18, R18.2, R18.3, R18.4, R18.5, R18.7, R18.8, R19.4, R19.5, R21, R21.1.
+**Requirements** (`docs/spec.md`): R1.5, R2.1, R2.9, R3.6, R4.4, R4.5, R4.6, R5.2, R5.3, R6.1, R6.3, R8.1, R8.2, R8.4, R8.5, R8.10, R10.2, R11.2, R11.8, R12, R12.3, R12.7, R13.4, R17.5, R17.6, R18, R18.2, R18.3, R18.4, R18.5, R18.7, R18.8, R19.4, R19.5, R21, R21.1.
 
 **Read also:**
 
@@ -658,6 +661,8 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 
 - `src/engine/abilities.js`: Cooldowns and an ability's "next cast" count attempts, not casts (D96): a strike in time on a splash, the empty hook included.
 - `src/engine/barter.js`: Conservation (D140) counts in the flag `endangered-released` through `conserve`, called from both release paths, `letGo` and `releaseFish`, as a small fish's green act is (`releasedSmall`, D261). Each marks the fish `released` as it goes back into the pool, so letting it go again counts nothing (D203).
+- `src/engine/chum.js`: Chum is the pool's, so `chumSources` reads only the pool where the player is (`poolKey`), and `castLine` takes it in with every other source through `valuesFor` as the line goes out (D63). Its growth draws from the `pool` stream, after `tendPool` (D53): tending commits its own draws first.
+- `src/engine/consumables.js`: A slot is only a pointer into the bags: never move items into `state.consumables`, and use them through `useConsumable`, which goes the same way a right-click in the bags does.
 - `src/engine/equipment.js`: Equipped items are not in the bags (D83): move items with this file, never by editing `equipped` and `bags` by hand.
 - `src/engine/gear.js`: Only `castLine` rolls gear, and from the `gear` stream alone (D4): drawing for it anywhere else, or from another stream, shifts every later cast's goblin rolls (or another system's).
 - `src/engine/harvest.js`: Draw only from the `harvest` stream here, and only in `stepHarvest` (D4, D53): it came with save version 46,
@@ -697,6 +702,7 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 - D112 Junk and stuff
 - D113 A cooldown counts from the next line out
 - D114 Champions: class fish _(refined by D203)_
+- D120 The action bar is drawn on the scene, bottom left
 - D123 The night, the town and the stew _(refined by D130)_
 - D124 Placeholders are marked where they live
 - D127 The stew's bowl _(refined by D138, D165 and D255)_
@@ -706,6 +712,7 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 - D141 How fish fight on the line
 - D148 Set your depth, with an adjustable line _(refined by D203)_
 - D152 Who eats whom _(refined by D157 and D203)_
+- D156 The pool turns over, and a shadow is a fish to aim at _(refined by D157)_
 - D157 The simulation under the surface _(refined by D203)_
 - D165 The stew cooks, and the inn says good morning _(taken back by D172)_
 - D172 The stew's cooking and the inn's good morning are taken back; the stew's buff stands still in town and asleep instead _(refined by D255)_
@@ -715,6 +722,7 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 - D203 The owner's answers on REVIEW.md: the fish pass _(refined by D208 and D219)_
 - D208 The owner's notes on REVIEW.md, 2026-12-04
 - D210 Fixes from the code review of 2026-12-06
+- D212 A pool's predator grows a size band for every fish it eats, any night _(refined by D219)_
 - D213 Starting stats: a fixed total, rolled; every point worth 5%; the classes as first meant _(refined by D214, D215, D219 and D220)_
 - D215 Perks brought off the old numbers; Gut and Bend Reality after a full bucket _(refined by D219 and D223)_
 - D217 Look Underwater gives Skill against the fish it has shown; it is the Wizard's level-3 active _(refined by D224)_
@@ -737,6 +745,7 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 - D269 The rod names its casting mechanic
 - D272 The dwarves' caravan, a sim of its own
 - D273 The grain trade: Ferrstad can't feed itself
+- D280 The Alchemist's chum, and two consumable slots
 
 ## Places, events and the town
 
@@ -1042,6 +1051,7 @@ How people look and what they are called: the parts and colours of a face, portr
 - D263 Ferrstad's mood, a sister to the City's _(refined by D272)_
 - D272 The dwarves' caravan, a sim of its own
 - D273 The grain trade: Ferrstad can't feed itself
+- D280 The Alchemist's chum, and two consumable slots
 
 ## The page: layout, UI and text
 
@@ -1051,7 +1061,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 
 **Tests:** `test/audio.test.js`, `test/buffbar.test.js`, `test/content.test.js`, `test/demo.test.js`, `test/effects.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/gear.test.js`, `test/harvest.test.js`, `test/hud.test.js`, `test/old-cat.test.js`, `test/people.test.js`, `test/player.test.js`, `test/swamp-ways.test.js`, `test/weather.test.js`.
 
-**Requirements** (`docs/spec.md`): R2.1, R2.6, R4.2, R4.3, R4.4, R4.5, R5, R5.2, R5.3, R6.6, R6.7, R7.3, R7.6, R8.1, R8.6, R8.7, R9.5, R10, R10.8, R12.3, R12.4, R13.4, R15.5, R16.2, R16.3, R16.4, R16.5, R17, R17.1, R17.5, R18.2, R18.7, R18.8, R19.2, R19.3, R19.4, R19.5, R20.2, R20.3, R20.4, R21.1.
+**Requirements** (`docs/spec.md`): R2.1, R2.6, R4.2, R4.3, R4.4, R4.5, R5, R5.2, R5.3, R6.6, R6.7, R7.3, R7.6, R8.1, R8.6, R8.7, R9.5, R10, R10.8, R12.3, R12.4, R12.7, R13.4, R15.5, R16.2, R16.3, R16.4, R16.5, R17, R17.1, R17.5, R18.2, R18.7, R18.8, R19.2, R19.3, R19.4, R19.5, R20.2, R20.3, R20.4, R21.1.
 
 **Read also:**
 
@@ -1101,7 +1111,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - `src/main.js`: `biteAt` is reset to the frame that first shows the splash (D16).
 - `src/main.js`: A tap within 500 ms of the last action is ignored after a cast ends, so a double tap on the splash strikes once instead of striking and instantly recasting.
 - `src/main.js`: A cast in the phase `fight` (D141) is a line still out; the scene is given it as `waiting`, then `bite`.
-- `src/ui/actionbar.js`: The bar takes statuses that aren't perks (D148): the adjustable line's depth button brings its own `label` and `tip`; `useFromBar` sends `line-depth` to its window.
+- `src/ui/actionbar.js`: The bar takes statuses that aren't perks (D148): the adjustable line's depth button brings its own `label` and `tip`; `useFromBar` sends `line-depth` to its window. A consumable slot (8.48, D280) brings an `item` to draw, its `count`, a `drop` target for a dragged bag item and `alt`: a right-click or a long press on it calls `onAlt` (its picker) instead of showing the tooltip.
 - `src/ui/book.js`: The text is cut into pages by measuring it in the open window (`paginate`), so the page must be shown before it is cut, and is cut again when the screen changes size. Nothing about a page's length is written down: a longer text, a bigger font or a narrower phone just gives more pages.
 - `src/ui/desk-dice.js`: The roll's log lines, the catch's flight and any dialog wait for the dice (D99), and so does everything else the strike changed (D202): the HUD, the action bar, the buffs and the panes draw `shown()`, the state from before the strike, until they land; the next `apply` ends the show at once (`finishDice`).
 - `src/ui/dialogs.js`: The event dialog ignores clicks for 400 ms after it opens (`openedAt`), so the Space press or tap that ended the cast can't pick a choice.
@@ -1249,6 +1259,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D271 The simulation first; presentation waits for the 3D game _(refined by D274, D276)_
 - D273 The grain trade: Ferrstad can't feed itself
 - D274 Two calls from Review 5
+- D280 The Alchemist's chum, and two consumable slots
 
 ## Tools, checks and publishing
 
@@ -1387,3 +1398,4 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D271 The simulation first; presentation waits for the 3D game _(refined by D274, D276)_
 - D272 The dwarves' caravan, a sim of its own
 - D273 The grain trade: Ferrstad can't feed itself
+- D280 The Alchemist's chum, and two consumable slots

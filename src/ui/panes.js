@@ -13,8 +13,7 @@
 
 import { createBench } from '../dev.js';
 import { addToStew, eatStew, feedTank, fromAquarium, helpOut, trade } from '../engine/barter.js';
-import { useItem } from '../engine/buffs.js';
-import { useEventItem } from '../engine/events.js';
+import { CONSUMABLE_SLOTS, setConsumable, slottable, useConsumable } from '../engine/consumables.js';
 import { equip, EQUIPMENT_SLOTS, fits, hookFish, moveEquipped, moveInBags, quickEquip, unequip } from '../engine/equipment.js';
 import { travel, valuesFor } from '../engine/game.js';
 import { paneHere } from '../engine/hotspots.js';
@@ -293,7 +292,7 @@ function changeItems(out) {
   render();
 }
 
-/** @param {string} where  "bag:3", "bag:end", "bag:pane" or "equip:rod". */
+/** @param {string} where  "bag:3", "bag:end", "bag:pane", "equip:rod" or a consumable slot, "slot:0". */
 const parseSpot = (where) => {
   const [kind, key] = where.split(':');
   return { kind, key, index: kind === 'bag' && /^\d+$/.test(key) ? Number(key) : null };
@@ -311,6 +310,13 @@ function moveItem(fromSpot, toSpot) {
   }
   const from = parseSpot(fromSpot);
   const to = parseSpot(toSpot);
+  // Onto a consumable slot on the action bar (8.48, D280): the slot points at it, the item stays in the bags.
+  if (to.kind === 'slot') {
+    const id = from.kind === 'bag' && from.index !== null ? state.bags[from.index]?.id : null;
+    if (id && slottable(id)) changeItems({ state: setConsumable(state, Number(to.key), id) });
+    else showError($('errors'), t('error.consumable.wrong'));
+    return;
+  }
   if (from.kind === 'bag' && from.index !== null) {
     if (to.kind === 'equip') changeItems(equip(state, from.index, to.key));
     // Onto the bag's background: it stays where it was.
@@ -352,9 +358,9 @@ function quickMove(from) {
   }
   const spot = parseSpot(from);
   const id = spot.kind === 'bag' && spot.index !== null ? state.bags[spot.index]?.id : null;
-  // A potion is drunk (R18.8), an item that calls up an event is used for it (14.5); anything else goes into its slot.
-  if (id && content.items[id]?.use?.events) changeState(useEventItem(state, id));
-  else if (id && content.items[id]?.use) changeState(useItem(state, id));
+  // A potion is drunk (R18.8), chum thrown in the water here (8.48), an item that calls up an event is used for it
+  // (14.5); anything else goes into its slot.
+  if (id && content.items[id]?.use) changeState(useConsumable(state, id));
   else if (spot.kind === 'bag' && spot.index !== null) changeItems(quickEquip(state, spot.index));
   else if (spot.kind === 'equip') {
     const stack = state.equipped[spot.key];
@@ -459,7 +465,9 @@ export function setupPanes() {
       const from = parseSpot(fromSpot);
       const id = from.kind === 'bag' ? state.bags[from.index ?? -1]?.id : state.equipped[from.key]?.id;
       if (!id) return [];
-      return EQUIPMENT_SLOTS.filter((s) => fits(id, s.key) && s.key !== from.key).map((s) => `equip:${s.key}`);
+      // Something that can be used from the bags lights up the consumable slots too (8.48).
+      const slots = from.kind === 'bag' && slottable(id) ? Array.from({ length: CONSUMABLE_SLOTS }, (_, i) => `slot:${i}`) : [];
+      return [...EQUIPMENT_SLOTS.filter((s) => fits(id, s.key) && s.key !== from.key).map((s) => `equip:${s.key}`), ...slots];
     },
   });
   // A tap or a left click on a slot on the paper doll opens its list, or closes

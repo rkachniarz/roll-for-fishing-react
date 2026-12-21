@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/buff.schema.json",
+  "id": "steady-hand-draught",
+  "placeholder": true,
+  "name": "Steady-hand draught",
+  "effects": [
+    {
+      "value": "fishingSkill",
+      "add": 5
+    }
+  ],
+  "duration": {
+    "casts": 12
+  }
+}

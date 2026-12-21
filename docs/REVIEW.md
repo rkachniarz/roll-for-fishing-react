@@ -27,6 +27,34 @@ Items with no note are left alone.
 
 Newest first.
 
+## The Alchemist's chum and the consumable slots: Claude's calls (8.48, D280)
+
+- **"All fish greedy"** read as the Greedy Fish perk's greedy (D106): every fish that bites at that spot comes up
+  with junk or treasure on it. Or did you mean hungrier, biting more often?
+- **How long chum lasts:** you said "the rest of the day" for the greedy one; the drowsy one (−2 on the fish's roll)
+  lasts to sunrise too. Fine, or shorter (a few hours, a number of casts)?
+- **The fattening chum** grows the fish in the pool once, when thrown; fish that come later are their normal size,
+  and nothing shows on the buff bar. Should it last the day instead, every fish that comes or bites a size up?
+- **Chum thrown again** before it runs out starts its day over, as a potion does; two different chums work together.
+  Fine?
+- **What chum costs** at the Alchemist (placeholders): greedy, any 2 fish and a Shiny fish scale; drowsy, any 2 fish
+  and a Water lobelia; fattening, 2 fish of Uncommon or better and a Shiny pebble. Fish make sense for chum; which
+  fish, and how many?
+- **The two potions built:** the Steady-hand draught (+5 Fishing Skill for 12 casts) costs a Hornwort, a pebble and a
+  vial; the True-aim tonic (no scatter for 12 hours) a Floating water plantain, a pebble and a vial. +5 is a lot, 25%
+  on the catch roll: fine for a rare potion? The tonic leaves the 1% wild cast as it is: should "no scatter" stop it
+  too?
+- **The names** (Greedy chum, Drowsy chum, Fattening chum, Steady-hand draught, True-aim tonic) and their lines are
+  mine, placeholders.
+- **The slots show** only once the bags hold something usable, so a new game's bar stays empty. Or always, as WoW
+  shows its empty bar?
+- **What goes in a slot:** anything used from the bags (potions, chum, the race-starter). Only potions and chum?
+- **A slot points at the item in the bags** (WoW's way): it shows how many are left, and stays greyed when none are,
+  until you change it. Fine, or should an empty slot clear itself?
+- **Changing a slot** is a right-click or a long press on it, which opens the same picker a tap on an empty slot does;
+  on a phone that long press replaces the tooltip on those two buttons. Fine?
+- **The Alchemist's `about`** is your notes in my words, one paragraph. Anything to add or change?
+
 ## The Tinker after your notes (2026-12-20, `content/people/scrap-dealer.json`)
 
 - **His traits:** "sly" became "hot-tempered" (the temper is still in him, only quieter), beside hardworking and

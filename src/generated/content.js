@@ -8108,6 +8108,25 @@ export const content = {
       "rarity": "poor",
       "value": 0
     },
+    "drowsy-chum": {
+      "id": "drowsy-chum",
+      "placeholder": true,
+      "category": "consumable",
+      "name": "item.drowsy-chum.name",
+      "flavor": "item.drowsy-chum.flavor",
+      "rarity": "uncommon",
+      "value": 8,
+      "use": {
+        "chum": {
+          "effects": [
+            {
+              "value": "fishResistance",
+              "add": -2
+            }
+          ]
+        }
+      }
+    },
     "dwarven-steel-rod": {
       "id": "dwarven-steel-rod",
       "category": "treasure",
@@ -8172,6 +8191,20 @@ export const content = {
       "flavor": "item.empty-glass-flask.flavor",
       "rarity": "poor",
       "value": 1
+    },
+    "fattening-chum": {
+      "id": "fattening-chum",
+      "placeholder": true,
+      "category": "consumable",
+      "name": "item.fattening-chum.name",
+      "flavor": "item.fattening-chum.flavor",
+      "rarity": "rare",
+      "value": 16,
+      "use": {
+        "chum": {
+          "grow": 1
+        }
+      }
     },
     "fish-compendium": {
       "id": "fish-compendium",
@@ -8649,6 +8682,25 @@ export const content = {
             "do": "stun"
           }
         ]
+      }
+    },
+    "greedy-chum": {
+      "id": "greedy-chum",
+      "placeholder": true,
+      "category": "consumable",
+      "name": "item.greedy-chum.name",
+      "flavor": "item.greedy-chum.flavor",
+      "rarity": "uncommon",
+      "value": 8,
+      "use": {
+        "chum": {
+          "effects": [
+            {
+              "value": "greedyChance",
+              "add": 100
+            }
+          ]
+        }
       }
     },
     "guild-pouch": {
@@ -9426,6 +9478,18 @@ export const content = {
       ],
       "devOnly": true
     },
+    "steady-hand-draught": {
+      "id": "steady-hand-draught",
+      "placeholder": true,
+      "category": "consumable",
+      "name": "item.steady-hand-draught.name",
+      "flavor": "item.steady-hand-draught.flavor",
+      "rarity": "rare",
+      "value": 16,
+      "use": {
+        "buff": "steady-hand-draught"
+      }
+    },
     "stick": {
       "id": "stick",
       "category": "treasure",
@@ -9518,6 +9582,18 @@ export const content = {
           "add": -3
         }
       ]
+    },
+    "true-aim-tonic": {
+      "id": "true-aim-tonic",
+      "placeholder": true,
+      "category": "consumable",
+      "name": "item.true-aim-tonic.name",
+      "flavor": "item.true-aim-tonic.flavor",
+      "rarity": "uncommon",
+      "value": 8,
+      "use": {
+        "buff": "true-aim-tonic"
+      }
     },
     "veil-elixir": {
       "id": "veil-elixir",
@@ -15572,6 +15648,34 @@ export const content = {
         "casts": 10
       }
     },
+    "steady-hand-draught": {
+      "id": "steady-hand-draught",
+      "placeholder": true,
+      "name": "buff.steady-hand-draught.name",
+      "effects": [
+        {
+          "value": "fishingSkill",
+          "add": 5
+        }
+      ],
+      "duration": {
+        "casts": 12
+      }
+    },
+    "true-aim-tonic": {
+      "id": "true-aim-tonic",
+      "placeholder": true,
+      "name": "buff.true-aim-tonic.name",
+      "effects": [
+        {
+          "value": "castScatter",
+          "add": -100
+        }
+      ],
+      "duration": {
+        "minutes": 720
+      }
+    },
     "veil-elixir": {
       "id": "veil-elixir",
       "placeholder": true,
@@ -15841,6 +15945,105 @@ export const content = {
             {
               "item": "shiny-fish-scales",
               "count": 3
+            },
+            {
+              "item": "shiny-pebble",
+              "count": 1
+            },
+            {
+              "item": "alchemists-vial",
+              "count": 1
+            }
+          ],
+          "needs": []
+        },
+        {
+          "id": "greedy-chum",
+          "gives": {
+            "item": "greedy-chum",
+            "count": 1
+          },
+          "costs": [
+            {
+              "fish": "any",
+              "count": 2
+            },
+            {
+              "item": "shiny-fish-scales",
+              "count": 1
+            }
+          ],
+          "needs": []
+        },
+        {
+          "id": "fattening-chum",
+          "gives": {
+            "item": "fattening-chum",
+            "count": 1
+          },
+          "costs": [
+            {
+              "fish": "any",
+              "rarity": "uncommon",
+              "count": 2
+            },
+            {
+              "item": "shiny-pebble",
+              "count": 1
+            }
+          ],
+          "needs": []
+        },
+        {
+          "id": "drowsy-chum",
+          "gives": {
+            "item": "drowsy-chum",
+            "count": 1
+          },
+          "costs": [
+            {
+              "fish": "any",
+              "count": 2
+            },
+            {
+              "item": "water-lobelia",
+              "count": 1
+            }
+          ],
+          "needs": []
+        },
+        {
+          "id": "steady-hand-draught",
+          "gives": {
+            "item": "steady-hand-draught",
+            "count": 1
+          },
+          "costs": [
+            {
+              "item": "hornwort",
+              "count": 1
+            },
+            {
+              "item": "shiny-pebble",
+              "count": 1
+            },
+            {
+              "item": "alchemists-vial",
+              "count": 1
+            }
+          ],
+          "needs": []
+        },
+        {
+          "id": "true-aim-tonic",
+          "gives": {
+            "item": "true-aim-tonic",
+            "count": 1
+          },
+          "costs": [
+            {
+              "item": "floating-water-plantain",
+              "count": 1
             },
             {
               "item": "shiny-pebble",
@@ -16496,6 +16699,7 @@ export const content = {
       "role": "person.alchemist.role",
       "home": "town",
       "land": false,
+      "about": "A steppe nomad of the orcs who hates travelling: not going out, but moving with all their hoard. Came to the Old Crossroads on the Wild Folk's blood moon pilgrimage and never left; twenty years by the lake now, long enough to have healed the Tinker when the caravan brought him in. Their tent became a small house, which the Tinker built. They have no bed and sleep on a chair; the whole house is the lab, ingredients, notes and books. Still off now and then to get ingredients.",
       "born": -51,
       "yearsByLake": 20,
       "status": "alive",
@@ -30554,6 +30758,8 @@ export const strings = {
     "item.crows-feather.flavor": "Chewed and ink-stained.",
     "item.decomposed-boot.name": "Decomposed boot",
     "item.decomposed-boot.flavor": "A frog's palace.",
+    "item.drowsy-chum.name": "Drowsy chum",
+    "item.drowsy-chum.flavor": "It sinks slowly in a grey cloud. The fish that swim through it fight as if half asleep.",
     "item.dwarven-steel-rod.name": "Dwarven steel rod",
     "item.dwarven-steel-rod.flavor": "Made in Ferrstad. Heavy, sure, and the fish can feel it coming.",
     "item.dwarven-stein.name": "Dwarven stein",
@@ -30564,6 +30770,8 @@ export const strings = {
     "item.elven-cogwheel.flavor": "A tiny wheel of pale metal, its teeth cut finer than any smith could. The reeds keep giving them up.",
     "item.empty-glass-flask.name": "An empty glass flask",
     "item.empty-glass-flask.flavor": "Something tiny is living inside.",
+    "item.fattening-chum.name": "Fattening chum",
+    "item.fattening-chum.flavor": "Thick as porridge, and it smells of the Alchemist's back room. By evening every fish down there is a size bigger.",
     "item.fish-compendium.name": "Fish and where to find them - waterproof compendium",
     "item.fish-compendium.flavor": "You now know so much about fish, there's not much else to learn.",
     "item.fishing-pole-laser-sight.name": "Fishing pole laser sight",
@@ -30597,6 +30805,8 @@ export const strings = {
     "item.goblin-ticking-charm.flavor": "It ticks louder when fish are near. Or when it is about to go off. Hard to say.",
     "item.goblin-whirligig-rod.name": "Goblin whirligig rod",
     "item.goblin-whirligig-rod.flavor": "A propeller spins on the tip for no reason anyone will explain. Some casts it helps.",
+    "item.greedy-chum.name": "Greedy chum",
+    "item.greedy-chum.flavor": "Fish guts and something that glitters. Whatever eats it wants more, and grabs at anything.",
     "item.guild-pouch.name": "Guild pouch",
     "item.guild-pouch.flavor": "Oiled leather, stitched with a sign you were never meant to know: an open hand over a closed eye. A few coins clink inside.",
     "item.guild-token.name": "Guild token",
@@ -30719,6 +30929,8 @@ export const strings = {
     "item.soggy-treasure-map.name": "Soggy treasure map",
     "item.soggy-treasure-map.flavor": "If you look really closely, you can make out a fading X.",
     "item.spinner-lure.name": "Spinner lure",
+    "item.steady-hand-draught.name": "Steady-hand draught",
+    "item.steady-hand-draught.flavor": "Bitter, then nothing at all. Your hands stop shaking, and so does the rod.",
     "item.stick.name": "A stick with some string tied to it",
     "item.stick.flavor": "Everyone starts somewhere.",
     "item.stopwatch.name": "Stopwatch",
@@ -30730,6 +30942,8 @@ export const strings = {
     "item.tangled-fishing-line.flavor": "Impressively knotted.",
     "item.tide-charm.name": "Tide charm",
     "item.tide-charm.flavor": "The fish come sooner. Whatever else is down there stays put.",
+    "item.true-aim-tonic.name": "True-aim tonic",
+    "item.true-aim-tonic.flavor": "The world goes very still around the spot you look at. The bobber lands where you meant it to.",
     "item.veil-elixir.name": "Veil elixir",
     "item.veil-elixir.flavor": "Thin as lace. The fish don't quite see you coming.",
     "item.vendor-trash.name": "Vendor trash",
@@ -31070,6 +31284,8 @@ export const strings = {
     "buff.rested.name": "Well rested",
     "buff.singed-hat.name": "Singed hat",
     "buff.snap-elixir.name": "Snap elixir",
+    "buff.steady-hand-draught.name": "Steady-hand draught",
+    "buff.true-aim-tonic.name": "True-aim tonic",
     "buff.veil-elixir.name": "Veil elixir",
     "buff.warm-and-calm.name": "Warm and Calm",
     "buff.warm-and-calm.text": "The old cat's purr is still in your hands: a little more time to strike.",
@@ -32565,6 +32781,8 @@ export const placeholderKeys = [
   "buff.rested.name",
   "buff.singed-hat.name",
   "buff.snap-elixir.name",
+  "buff.steady-hand-draught.name",
+  "buff.true-aim-tonic.name",
   "buff.veil-elixir.name",
   "buff.warm-and-calm.text",
   "chatter.bird.lines.delivery.text",
@@ -33311,8 +33529,12 @@ export const placeholderKeys = [
   "item.canadian-waterweed.flavor",
   "item.chunk-of-amber.flavor",
   "item.chunk-of-amber.name",
+  "item.drowsy-chum.flavor",
+  "item.drowsy-chum.name",
   "item.elven-cogwheel.flavor",
   "item.elven-cogwheel.name",
+  "item.fattening-chum.flavor",
+  "item.fattening-chum.name",
   "item.floating-water-plantain.flavor",
   "item.glimmer-draught.flavor",
   "item.glimmer-draught.name",
@@ -33336,6 +33558,8 @@ export const placeholderKeys = [
   "item.goblin-ticking-charm.name",
   "item.goblin-whirligig-rod.flavor",
   "item.goblin-whirligig-rod.name",
+  "item.greedy-chum.flavor",
+  "item.greedy-chum.name",
   "item.guild-pouch.flavor",
   "item.guild-pouch.name",
   "item.guild-token.flavor",
@@ -33369,6 +33593,10 @@ export const placeholderKeys = [
   "item.small-piece-of-amber.name",
   "item.snap-elixir.flavor",
   "item.snap-elixir.name",
+  "item.steady-hand-draught.flavor",
+  "item.steady-hand-draught.name",
+  "item.true-aim-tonic.flavor",
+  "item.true-aim-tonic.name",
   "item.veil-elixir.flavor",
   "item.veil-elixir.name",
   "item.warm-woolen-hat.flavor",

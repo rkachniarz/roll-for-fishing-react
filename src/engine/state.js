@@ -109,9 +109,12 @@ export const STREAMS = ['cast-timing', 'fishing', 'line', 'effects', 'weather', 
  * @property {Record<string, number>} found  Item id -> how many ever found.
  * @property {Record<string, PoolFish[]>} escaped  Each spot's pool of fish, per location or
  *   location/spot (R3.6, D59, D139).
- * @property {Record<string, { season: string, size: number, at: number, room?: number, next?: number }>} pools  Each pool that has been
+ * @property {Record<string, { season: string, size: number, at: number, room?: number, next?: number,
+ *   chum?: import('./chum.js').Chum[] }>} pools  Each pool that has been
  *   stocked (pool.js, D139): the season it was rolled in, the number rolled, and the game minute its days
- *   are counted from.
+ *   are counted from. `chum`: the chum thrown in it still working (8.48, D280); left out, none, so no save version.
+ * @property {(string | null)[]} [consumables]  The two consumable slots on the action bar (8.48, D280), each an
+ *   item id in the bags or null (consumables.js); left out, both empty, so no save version.
  * @property {Buff[]} buffs
  * @property {import('./features.js').Feature[]} features  On the water now (R14).
  * @property {Record<string, import('./champions.js').Champion[]>} champions  Class fish, per location or

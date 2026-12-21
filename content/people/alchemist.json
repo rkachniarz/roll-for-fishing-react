@@ -7,6 +7,7 @@
   "role": "Alchemist",
   "home": "town",
   "land": false,
+  "about": "A steppe nomad of the orcs who hates travelling: not going out, but moving with all their hoard. Came to the Old Crossroads on the Wild Folk's blood moon pilgrimage and never left; twenty years by the lake now, long enough to have healed the Tinker when the caravan brought him in. Their tent became a small house, which the Tinker built. They have no bed and sleep on a chair; the whole house is the lab, ingredients, notes and books. Still off now and then to get ingredients.",
   "born": -51,
   "yearsByLake": 20,
   "status": "alive",
