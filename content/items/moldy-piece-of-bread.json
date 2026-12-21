@@ -1,6 +1,7 @@
 {
   "$schema": "../../schemas/item.schema.json",
   "id": "moldy-piece-of-bread",
+  "icon": "item/moldy-piece-of-bread",
   "category": "junk",
   "name": "Moldy piece of bread",
   "flavor": "A whole ecosystem in this one.",

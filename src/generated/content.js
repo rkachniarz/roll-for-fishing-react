@@ -7897,6 +7897,7 @@ export const content = {
     },
     "back-cover-of-a-spellbook": {
       "id": "back-cover-of-a-spellbook",
+      "icon": "item/back-cover-of-a-spellbook",
       "category": "junk",
       "name": "item.back-cover-of-a-spellbook.name",
       "flavor": "item.back-cover-of-a-spellbook.flavor",
@@ -7925,6 +7926,7 @@ export const content = {
     },
     "beaten-up-spectacles": {
       "id": "beaten-up-spectacles",
+      "icon": "item/beaten-up-spectacles",
       "category": "junk",
       "name": "item.beaten-up-spectacles.name",
       "flavor": "item.beaten-up-spectacles.flavor",
@@ -7936,6 +7938,7 @@ export const content = {
     },
     "bent-fork": {
       "id": "bent-fork",
+      "icon": "item/bent-fork",
       "category": "junk",
       "name": "item.bent-fork.name",
       "flavor": "item.bent-fork.flavor",
@@ -7947,6 +7950,7 @@ export const content = {
     },
     "bit-of-oily-leather": {
       "id": "bit-of-oily-leather",
+      "icon": "item/bit-of-oily-leather",
       "category": "junk",
       "name": "item.bit-of-oily-leather.name",
       "flavor": "item.bit-of-oily-leather.flavor",
@@ -7955,6 +7959,7 @@ export const content = {
     },
     "bit-of-scroll-parchment": {
       "id": "bit-of-scroll-parchment",
+      "icon": "item/bit-of-scroll-parchment",
       "category": "junk",
       "name": "item.bit-of-scroll-parchment.name",
       "flavor": "item.bit-of-scroll-parchment.flavor",
@@ -8003,6 +8008,7 @@ export const content = {
     },
     "brass-doorknob": {
       "id": "brass-doorknob",
+      "icon": "item/brass-doorknob",
       "category": "junk",
       "name": "item.brass-doorknob.name",
       "flavor": "item.brass-doorknob.flavor",
@@ -8035,6 +8041,7 @@ export const content = {
     },
     "broken-off-fishing-pole-tip": {
       "id": "broken-off-fishing-pole-tip",
+      "icon": "item/broken-off-fishing-pole-tip",
       "category": "junk",
       "name": "item.broken-off-fishing-pole-tip.name",
       "flavor": "item.broken-off-fishing-pole-tip.flavor",
@@ -8067,6 +8074,7 @@ export const content = {
     },
     "candle-stump": {
       "id": "candle-stump",
+      "icon": "item/candle-stump",
       "category": "junk",
       "name": "item.candle-stump.name",
       "flavor": "item.candle-stump.flavor",
@@ -8084,6 +8092,7 @@ export const content = {
     },
     "clump-of-hair": {
       "id": "clump-of-hair",
+      "icon": "item/clump-of-hair",
       "category": "junk",
       "name": "item.clump-of-hair.name",
       "flavor": "item.clump-of-hair.flavor",
@@ -8129,6 +8138,7 @@ export const content = {
     },
     "crows-feather": {
       "id": "crows-feather",
+      "icon": "item/crows-feather",
       "category": "junk",
       "name": "item.crows-feather.name",
       "flavor": "item.crows-feather.flavor",
@@ -8137,6 +8147,7 @@ export const content = {
     },
     "decomposed-boot": {
       "id": "decomposed-boot",
+      "icon": "item/decomposed-boot",
       "category": "junk",
       "name": "item.decomposed-boot.name",
       "flavor": "item.decomposed-boot.flavor",
@@ -8184,6 +8195,7 @@ export const content = {
     },
     "dwarven-stein": {
       "id": "dwarven-stein",
+      "icon": "item/dwarven-stein",
       "category": "junk",
       "name": "item.dwarven-stein.name",
       "flavor": "item.dwarven-stein.flavor",
@@ -8221,6 +8233,7 @@ export const content = {
     },
     "empty-glass-flask": {
       "id": "empty-glass-flask",
+      "icon": "item/empty-glass-flask",
       "category": "junk",
       "name": "item.empty-glass-flask.name",
       "flavor": "item.empty-glass-flask.flavor",
@@ -8335,6 +8348,7 @@ export const content = {
     },
     "freshwater-seaweed": {
       "id": "freshwater-seaweed",
+      "icon": "item/freshwater-seaweed",
       "category": "junk",
       "name": "item.freshwater-seaweed.name",
       "flavor": "item.freshwater-seaweed.flavor",
@@ -8805,6 +8819,7 @@ export const content = {
     },
     "hempen-tangles": {
       "id": "hempen-tangles",
+      "icon": "item/hempen-tangles",
       "category": "junk",
       "name": "item.hempen-tangles.name",
       "flavor": "item.hempen-tangles.flavor",
@@ -8857,6 +8872,7 @@ export const content = {
     },
     "humanoid-molar": {
       "id": "humanoid-molar",
+      "icon": "item/humanoid-molar",
       "category": "junk",
       "name": "item.humanoid-molar.name",
       "flavor": "item.humanoid-molar.flavor",
@@ -8865,6 +8881,7 @@ export const content = {
     },
     "inch-sized-piece-of-a-ten-foot-pole": {
       "id": "inch-sized-piece-of-a-ten-foot-pole",
+      "icon": "item/inch-sized-piece-of-a-ten-foot-pole",
       "category": "junk",
       "name": "item.inch-sized-piece-of-a-ten-foot-pole.name",
       "flavor": "item.inch-sized-piece-of-a-ten-foot-pole.flavor",
@@ -8893,6 +8910,7 @@ export const content = {
     },
     "intact-fish-skeleton": {
       "id": "intact-fish-skeleton",
+      "icon": "item/intact-fish-skeleton",
       "category": "junk",
       "name": "item.intact-fish-skeleton.name",
       "flavor": "item.intact-fish-skeleton.flavor",
@@ -8901,6 +8919,7 @@ export const content = {
     },
     "iron-dagger": {
       "id": "iron-dagger",
+      "icon": "item/iron-dagger",
       "category": "junk",
       "name": "item.iron-dagger.name",
       "flavor": "item.iron-dagger.flavor",
@@ -8912,6 +8931,7 @@ export const content = {
     },
     "iron-key": {
       "id": "iron-key",
+      "icon": "item/iron-key",
       "category": "junk",
       "name": "item.iron-key.name",
       "flavor": "item.iron-key.flavor",
@@ -8935,6 +8955,7 @@ export const content = {
     },
     "leaky-waterskin": {
       "id": "leaky-waterskin",
+      "icon": "item/leaky-waterskin",
       "category": "junk",
       "name": "item.leaky-waterskin.name",
       "flavor": "item.leaky-waterskin.flavor",
@@ -9146,6 +9167,7 @@ export const content = {
     },
     "moldy-piece-of-bread": {
       "id": "moldy-piece-of-bread",
+      "icon": "item/moldy-piece-of-bread",
       "category": "junk",
       "name": "item.moldy-piece-of-bread.name",
       "flavor": "item.moldy-piece-of-bread.flavor",
@@ -9205,6 +9227,7 @@ export const content = {
     },
     "old-compass": {
       "id": "old-compass",
+      "icon": "item/old-compass",
       "category": "junk",
       "name": "item.old-compass.name",
       "flavor": "item.old-compass.flavor",
@@ -9216,6 +9239,7 @@ export const content = {
     },
     "old-skull": {
       "id": "old-skull",
+      "icon": "item/old-skull",
       "category": "junk",
       "name": "item.old-skull.name",
       "flavor": "item.old-skull.flavor",
@@ -9371,6 +9395,7 @@ export const content = {
     },
     "ruined-hat": {
       "id": "ruined-hat",
+      "icon": "item/ruined-hat",
       "category": "junk",
       "name": "item.ruined-hat.name",
       "flavor": "item.ruined-hat.flavor",
@@ -9379,6 +9404,7 @@ export const content = {
     },
     "ruined-playing-card": {
       "id": "ruined-playing-card",
+      "icon": "item/ruined-playing-card",
       "category": "junk",
       "name": "item.ruined-playing-card.name",
       "flavor": "item.ruined-playing-card.flavor",
@@ -9387,6 +9413,7 @@ export const content = {
     },
     "rusted-chain": {
       "id": "rusted-chain",
+      "icon": "item/rusted-chain",
       "category": "junk",
       "name": "item.rusted-chain.name",
       "flavor": "item.rusted-chain.flavor",
@@ -9398,6 +9425,7 @@ export const content = {
     },
     "rusted-saucepan": {
       "id": "rusted-saucepan",
+      "icon": "item/rusted-saucepan",
       "category": "junk",
       "name": "item.rusted-saucepan.name",
       "flavor": "item.rusted-saucepan.flavor",
@@ -9468,6 +9496,7 @@ export const content = {
     },
     "single-ball-bearing": {
       "id": "single-ball-bearing",
+      "icon": "item/single-ball-bearing",
       "category": "junk",
       "name": "item.single-ball-bearing.name",
       "flavor": "item.single-ball-bearing.flavor",
@@ -9479,6 +9508,7 @@ export const content = {
     },
     "small-bag-of-tiny-rocks": {
       "id": "small-bag-of-tiny-rocks",
+      "icon": "item/small-bag-of-tiny-rocks",
       "category": "junk",
       "name": "item.small-bag-of-tiny-rocks.name",
       "flavor": "item.small-bag-of-tiny-rocks.flavor",
@@ -9513,6 +9543,7 @@ export const content = {
     },
     "small-wheel": {
       "id": "small-wheel",
+      "icon": "item/small-wheel",
       "category": "junk",
       "name": "item.small-wheel.name",
       "flavor": "item.small-wheel.flavor",
@@ -9524,6 +9555,7 @@ export const content = {
     },
     "snail-shell": {
       "id": "snail-shell",
+      "icon": "item/snail-shell",
       "category": "junk",
       "name": "item.snail-shell.name",
       "flavor": "item.snail-shell.flavor",
@@ -9544,6 +9576,7 @@ export const content = {
     },
     "soggy-treasure-map": {
       "id": "soggy-treasure-map",
+      "icon": "item/soggy-treasure-map",
       "category": "junk",
       "name": "item.soggy-treasure-map.name",
       "flavor": "item.soggy-treasure-map.flavor",
@@ -9665,6 +9698,7 @@ export const content = {
     },
     "tangled-fishing-line": {
       "id": "tangled-fishing-line",
+      "icon": "item/tangled-fishing-line",
       "category": "junk",
       "name": "item.tangled-fishing-line.name",
       "flavor": "item.tangled-fishing-line.flavor",
@@ -9737,6 +9771,7 @@ export const content = {
     },
     "vendor-trash": {
       "id": "vendor-trash",
+      "icon": "item/vendor-trash",
       "category": "junk",
       "name": "item.vendor-trash.name",
       "flavor": "item.vendor-trash.flavor",
@@ -9745,6 +9780,7 @@ export const content = {
     },
     "very-wet-jerky": {
       "id": "very-wet-jerky",
+      "icon": "item/very-wet-jerky",
       "category": "junk",
       "name": "item.very-wet-jerky.name",
       "flavor": "item.very-wet-jerky.flavor",
@@ -9786,6 +9822,7 @@ export const content = {
     },
     "waterlogged-stick": {
       "id": "waterlogged-stick",
+      "icon": "item/waterlogged-stick",
       "category": "junk",
       "name": "item.waterlogged-stick.name",
       "flavor": "item.waterlogged-stick.flavor",
@@ -9899,6 +9936,7 @@ export const content = {
     },
     "wooden-figurine": {
       "id": "wooden-figurine",
+      "icon": "item/wooden-figurine",
       "category": "junk",
       "name": "item.wooden-figurine.name",
       "flavor": "item.wooden-figurine.flavor",

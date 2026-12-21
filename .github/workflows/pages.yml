@@ -1,5 +1,5 @@
 # Publishes the game to GitHub Pages (D91): https://rkachniarz.github.io/roll-for-fishing-react/
-# and the art sheet at .../art.html.
+# with the art sheet at .../art.html and the colour sheet at .../color-sheet.html.
 #
 # The site is the repo as it is, with no build step (D14): only the files the
 # page loads are copied, so node_modules and the tools stay out. It publishes
@@ -39,7 +39,7 @@ jobs:
       - name: Gather what the page loads
         run: |
           mkdir _site
-          cp -r index.html art.html styles.css src _site/
+          cp -r index.html art.html color-sheet.html styles.css src _site/
           if [ -d assets ]; then cp -r assets _site/; fi
       # The Claude Desktop skill for minigame prototypes, with its style reference and pictures (D227), at
       # /minigame-kit/, where the skill checks for a newer build. A failure here never holds the game back.

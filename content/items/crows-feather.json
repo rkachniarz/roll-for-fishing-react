@@ -1,6 +1,7 @@
 {
   "$schema": "../../schemas/item.schema.json",
   "id": "crows-feather",
+  "icon": "item/crows-feather",
   "category": "junk",
   "name": "A crow's feather",
   "flavor": "Chewed and ink-stained.",

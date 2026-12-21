@@ -23,14 +23,15 @@ How the art is made, and drawing for the game in MS Paint: [docs/art.md](docs/ar
 
 No build step is needed to play: any static file server works. The game is published to GitHub Pages from every push
 to `master` whose tests pass (`.github/workflows/pages.yml`): https://rkachniarz.github.io/roll-for-fishing-react/,
-and the art sheet at `/art.html` there.
+with the art sheet at `/art.html` and the colour sheet at `/color-sheet.html` there.
 
 ## Files
 
 | Path | What |
 |---|---|
 | `index.html` | The page, and the import map pinning PixiJS |
-| `art.html` | The art sheet: trials, fish that swim, the painted spots by season, every sprite and icon enlarged (`src/art.js`, `src/art-trials.js`; how we work: `docs/art.md`) |
+| `art.html` | The art sheet, only what has a job (D282): trials, fish that swim, the sky and weather tests, the open water, the minigames' and the world sim's testbeds, every sprite and icon enlarged (`src/art.js`, `src/art-trials.js`; how we work: `docs/art.md`) |
+| `color-sheet.html` | The colour sheet: every palette the art uses, the icons' own colours among them (`src/color-sheet.js`, D282) |
 | `art/` | The owner's real-size drawings, and sprites exported to draw on |
 | `styles.css` | Layout: scene above the panel on phones, beside it on wide screens; both themes' background patterns as data URLs (D143, D145) |
 | `content/` | Game content as data, one JSON file per thing: fish, items, locations, classes, perks, sets, weather, surface features, tables, buffs, vendors, the peoples' names, the named townsfolk (`people/`), what people and class fish say over their heads (`chatter/`), rules; events are text (`.md`) |

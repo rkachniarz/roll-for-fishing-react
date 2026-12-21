@@ -1,6 +1,7 @@
 {
   "$schema": "../../schemas/item.schema.json",
   "id": "rusted-chain",
+  "icon": "item/rusted-chain",
   "category": "junk",
   "name": "Rusted chain",
   "flavor": "Three links long.",

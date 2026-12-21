@@ -1,8 +1,12 @@
 // @ts-check
-// The art sheet (art.html, docs/art.md): every piece of the game's art on one
-// page, for the owner and Claude to look at together. Trials first (options
-// side by side), then the painted spots, then each sprite enlarged with its
-// pixel grid, then the palettes. Nothing here is part of the game.
+// The art sheet (art.html, docs/art.md): the game's art that is there for a purpose, on one page, for
+// the owner and Claude to look at together (D282). Trials first (options side by side), then the fish that
+// swim, the sky and weather tests, the open water and the minigames' testbeds, each sprite and icon
+// enlarged with its pixel grid, and the world sim's testbeds. Nothing here is part of the game.
+//
+// Not here (D282): the painted spots on their own, shown in the game, and the palettes, on the colour
+// sheet (color-sheet.html, src/color-sheet.js). A section earns its place by a job (a test, a testbed, a
+// trial, art to review); a scene only to look at doesn't, since every section opened costs load time.
 //
 // Each section folds away, and builds what it shows only the first time it is
 // opened, so the sheet doesn't load everything at once; the sections open
@@ -16,22 +20,15 @@
 
 import { Graphics, Rectangle } from 'pixi.js';
 import { SIZE, createScene } from './scene/scene.js';
-import { POND, POND_SUMMER, POND_WINTER, createPondScene, paintPond, pondSeason } from './scene/pond.js';
-import { REEDY, REEDY_AUTUMN, REEDY_SPRING, REEDY_WINTER, paintOpen, paintReedy, reedySeason } from './scene/reedy.js';
-import { SKY_DAY, SKY_LAYER, SKY_LOW } from './scene/sky-layer.js';
+import { createPondScene, paintPond, pondSeason } from './scene/pond.js';
+import { paintOpen, paintReedy, reedySeason } from './scene/reedy.js';
+import { SKY_DAY } from './scene/sky-layer.js';
 import { MOON, facingOf } from './engine/sky.js';
 import { windFrom, windKind } from './engine/wind.js';
 import { TIME, clock } from './engine/time.js';
-import { SWAMP, SWAMP_AUTUMN, SWAMP_H, SWAMP_SUMMER, SWAMP_W, SWAMP_WINTER, swampStill } from './scene/swamp-pixels.js';
-import { paintSwamp } from './scene/swamp.js';
 import { CLOUD_PATTERNS, FILM, rampColours, skySpec } from './scene/clouds.js';
-import { SWAMP_UNDER, swampUnderStill } from './scene/swamp-under.js';
-import { POND_UNDER, pondUnderStill } from './scene/pond-under.js';
-import { REEDY_UNDER, reedyUnderStill } from './scene/reedy-under.js';
-import { RIVER, RIVER_SEASONS, riverStill } from './scene/river-pixels.js';
-import { RIVER_UNDER, riverUnderStill } from './scene/river-under.js';
-import { BOBBER, BOBBER_DIPPED, BOBBER_FAR, PALETTE, SPLASH, WAVES, bobberKeys, paintGrid } from './scene/sprites.js';
-import { ICONS, KEYS as ICON_KEYS, OWN_KEYS, paintIcon } from './scene/icons.js';
+import { BOBBER, BOBBER_DIPPED, BOBBER_FAR, PALETTE, SPLASH, WAVES, paintGrid } from './scene/sprites.js';
+import { ICONS, paintIcon } from './scene/icons.js';
 import { TRIALS } from './art-trials.js';
 import { DIRECTIONS, SWIM_FRAMES, aboveFrames, aboveGrid, behindFrames, behindGrid, crop, fishFrames, paint, shapeOf } from './scene/fish-art.js';
 import { content } from './generated/content.js';
@@ -45,7 +42,7 @@ import { drawHotspots } from './scene/views.js';
 import { hotspotsHere } from './engine/hotspots.js';
 import { PLACES, jobOf, placeAt, seatDay, whoIsIn } from './engine/crowd.js';
 import { diceFrom, newGame } from './engine/state.js';
-import { CLOTHES, EYES, HAIR, PEOPLES, SKIN } from './engine/looks.js';
+import { PEOPLES } from './engine/looks.js';
 import { personName, rollPerson, townsperson } from './engine/people.js';
 import { dayParts, firstFolk, forget, memoryKey, remember, rollInnDay, standingWithPlayer, stepInn, tendPeople, visitor } from './engine/inn.js';
 import { diceFor } from './dice.js';
@@ -178,8 +175,6 @@ async function saveScene(app, name) {
 
 const CLEAR = { temperature: 16, wind: 1, clouds: 0, precipitation: 0 };
 const NOON = { hour: 12, minute: 0, season: 'spring', sun: SUN, weather: CLEAR };
-const AS_DRAWN = { ...NOON, weather: { ...CLEAR, wind: 2 } };
-const SUMMER_DAY = { ...NOON, season: 'summer', hour: 13, weather: { temperature: 22, wind: 2, clouds: 0, precipitation: 0 } };
 
 section(
   `Trials (${TRIALS.length})`,
@@ -199,35 +194,6 @@ section(
     }
   },
 );
-
-// ---------- Still pictures ----------
-
-/**
- * A still picture at the painting's own size, shown enlarged, with a button
- * to save it as it is (to draw over in Paint, docs/art.md).
- * @param {HTMLElement} parent @param {string} caption @param {Uint8ClampedArray} pixels @param {string} file
- */
-function stillCard(parent, caption, pixels, file) {
-  const canvas = /** @type {HTMLCanvasElement} */ (el('canvas', { width: String(SWAMP_W), height: String(SWAMP_H) }));
-  const ctx = /** @type {CanvasRenderingContext2D} */ (canvas.getContext('2d'));
-  const image = ctx.createImageData(SWAMP_W, SWAMP_H);
-  image.data.set(pixels);
-  ctx.putImageData(image, 0, 0);
-  // Twice its size where there is room, in whole steps so the pixels stay square.
-  const scale = document.documentElement.clientWidth - 32 >= SWAMP_W * 2 ? 2 : 1;
-  canvas.style.width = `${SWAMP_W * scale}px`;
-  canvas.style.height = `${SWAMP_H * scale}px`;
-  const save = /** @type {HTMLButtonElement} */ (el('button', { type: 'button', class: 'save' }, ['Save as PNG']));
-  save.addEventListener('click', () =>
-    canvas.toBlob((blob) => {
-      if (!blob) return;
-      const link = /** @type {HTMLAnchorElement} */ (el('a', { href: URL.createObjectURL(blob), download: file }));
-      link.click();
-      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-    }, 'image/png'),
-  );
-  parent.append(el('figure', {}, [canvas, el('figcaption', {}, [caption, ' ', save])]));
-}
 
 // ---------- Fish that swim (D131) ----------
 
@@ -482,108 +448,6 @@ function viewsCard(parent, species) {
   }
   requestAnimationFrame(draw);
 }
-
-// ---------- A trial: a whole scene painted from a photo ----------
-
-/**
- * One live pond scene, captioned, as sceneCard does for the game's.
- * @param {HTMLElement} parent @param {string} caption
- * @param {import('./scene/sky.js').World & { sun: { rise: number, set: number } }} world
- * @param {number} maxCss  The most CSS pixels across for the 256-pixel play area.
- * @param {number} width  How much of the 320-pixel painting shows.
- * @param {string} [season]
- * @param {(rand: () => number, season: any) => import('./scene/pond.js').Pond} [paint]  Which painting: the pond, or another drawn the same way.
- */
-async function pondCard(parent, caption, world, maxCss, width, season = 'autumn', paint = paintPond) {
-  const canvas = /** @type {HTMLCanvasElement} */ (el('canvas'));
-  const save = /** @type {HTMLButtonElement} */ (el('button', { type: 'button', class: 'save' }, ['Save as PNG']));
-  parent.append(el('figure', {}, [canvas, el('figcaption', {}, [caption, ' ', save])]));
-  const rand = createRng(deriveSeed(seed, 'scenery'));
-  const scene = await createPondScene(canvas, () => rand.next(), season, paint);
-  const fit = Math.min(maxCss, ((document.documentElement.clientWidth - 32) * SIZE) / width);
-  scene.fit((fit * width) / SIZE, fit, width);
-  // The spot's own facing, so the sky layer puts the sun and moon where the game would (D166, D169).
-  scene.setWorld({ facing: paint === paintPond ? facingOf('lake', 'still-water') : paint === paintReedy ? facingOf('lake', 'reedy-shore') : null, ...world });
-  scenes.push(scene);
-  save.addEventListener('click', () => saveScene(scene.app, `pond-${slug(caption)}-seed${seed}.png`));
-}
-
-section(
-  'Still water (the pond)',
-  'The whole scene painted as code from a photo of an autumn pond (docs/design/photo-autumn-pond.jpg), instead of from a sketch (D115, D116). Drawn 320 wide; a square screen sees the middle 256. Gusts roll across the reeds, the birch twigs and the beech leaves; the reflection wobbles; rings spread now and then, all over in rain.',
-  async (pond) => {
-    const pondBig = el('div', { class: 'row' });
-    const pondLights = el('div', { class: 'row' });
-    const pondSummer = el('div', { class: 'row' });
-    const pondWinter = el('div', { class: 'row' });
-    pond.append(
-      pondBig, pondLights,
-      el('h3', {}, ['The same spot in summer (docs/design/photo-summer-pond.png)']), pondSummer,
-      el('h3', {}, ['And in winter (docs/design/photo-winter-pond.jpg, photo-winter-cattails.jpg), the water open as it always is (D149)']), pondWinter,
-    );
-    await pondCard(pondBig, 'Pond, as drawn, breezy', AS_DRAWN, 640, 320);
-    await pondCard(pondBig, 'Pond, 256 wide', AS_DRAWN, 384, 256);
-    for (const [caption, world] of /** @type {const} */ ([
-      ['Pond, drizzle and wind, as in the photo', { ...NOON, season: 'autumn', hour: 14, weather: { temperature: 9, wind: 3, clouds: 4, precipitation: 3 } }],
-      ['Pond, sunset', { ...AS_DRAWN, hour: 20, minute: 30 }],
-      ['Pond, night', { ...AS_DRAWN, hour: 1 }],
-    ])) {
-      await pondCard(pondLights, caption, world, 300, 320);
-    }
-    await pondCard(pondSummer, 'Pond in summer, breezy', SUMMER_DAY, 640, 320, 'summer');
-    // One card here, not two: the sheet keeps at most 16 live scenes (docs/art.md).
-    await pondCard(pondWinter, 'Pond in winter, breezy', { ...NOON, season: 'winter', hour: 12, weather: { temperature: -2, wind: 2, clouds: 4, precipitation: 0 } }, 640, 320, 'winter');
-    // Under its water (D159): what Look Underwater and the dive show here.
-    const under = el('div', { class: 'row' });
-    pond.append(el('h3', {}, ['Under the water (src/scene/pond-under.js), from the owner’s aquarium photo: the mossy sunk trunk, sand, ribbon weed']), under);
-    const rand = createRng(deriveSeed(seed, 'scenery'));
-    stillCard(under, 'Under the still water', pondUnderStill(() => rand.next()), `pond-under-seed${seed}.png`);
-  },
-);
-
-// The reedy shore (D117, D118), painted the same way from a sketch and photos
-// of the reeds, in all four seasons. The sheet keeps at most 16 live scenes
-// (docs/art.md).
-section(
-  'The reedy shore',
-  'Painted as code from the owner’s sketch (docs/design/sketch-reedy-shore.png, markup-reedy-shore.png) and photos of the reeds in summer (photo-reeds-dense.jpg) and late November (photo-reedy-shore-november.jpg): open lake to a bare horizon, two banks of reeds close up with a channel between. Winter is the November photo; spring and autumn are worked out from summer and winter.',
-  async (reedy) => {
-    const reedyRow = el('div', { class: 'row' });
-    reedy.append(reedyRow);
-    for (const [caption, world, season] of /** @type {const} */ ([
-      ['Spring', { ...NOON, season: 'spring', hour: 11, weather: { temperature: 14, wind: 2, clouds: 1, precipitation: 0 } }, 'spring'],
-      ['Summer', SUMMER_DAY, 'summer'],
-      ['Autumn', { ...NOON, season: 'autumn', hour: 13, weather: { temperature: 10, wind: 2, clouds: 2, precipitation: 0 } }, 'autumn'],
-      ['Winter', { ...NOON, season: 'winter', hour: 12, weather: { temperature: 1, wind: 2, clouds: 2, precipitation: 0 } }, 'winter'],
-    ])) {
-      await pondCard(reedyRow, `Reedy shore in ${caption.toLowerCase()}`, world, 480, 320, season, paintReedy);
-    }
-    // Under its water (D159): what Look Underwater and the dive show here.
-    const under = el('div', { class: 'row' });
-    reedy.append(el('h3', {}, ['Under the water (src/scene/reedy-under.js), from the owner’s aquarium photos, mostly their lower halves: rush stems fanning out of the murk, the dark log']), under);
-    const rand = createRng(deriveSeed(seed, 'scenery'));
-    stillCard(under, 'Under the reedy shore', reedyUnderStill(() => rand.next()), `reedy-under-seed${seed}.png`);
-  },
-);
-
-// The river mouth (CR-1): a placeholder from Wikimedia Commons photos, as stills
-// (the sheet keeps at most 16 live scenes, docs/art.md); it moves in the game.
-section(
-  'The river mouth',
-  'A placeholder painted as code from Wikimedia Commons photos (docs/design/river/, credits in assets/CREDITS.md) until the owner has photos of their own: the Biała Wisełka running into Jezioro Czerniańskie for the scene, the Białka’s bed of rounded stones for under the water. Forested hills and spruces beyond a calm lake, willows and a gravel spit on the left, a gravel bar on the right, the shallow river over its stones with a riffle across it. Stills over a plain sky; in the game the sky layer shows there, the riffle and the current run and the lake’s mirror wobbles.',
-  async (body) => {
-    const seasons = el('div', { class: 'row' });
-    body.append(seasons);
-    for (const season of ['spring', 'summer', 'autumn', 'winter']) {
-      const rand = createRng(deriveSeed(seed, 'scenery'));
-      stillCard(seasons, `River mouth in ${season}`, riverStill(() => rand.next(), season), `river-${season}-seed${seed}.png`);
-    }
-    const under = el('div', { class: 'row' });
-    body.append(el('h3', {}, ['Under the water (src/scene/river-under.js), from the Białka photos: clear water, rounded stones, water-crowfoot in the current']), under);
-    const rand = createRng(deriveSeed(seed, 'scenery'));
-    stillCard(under, 'Under the river mouth', riverUnderStill(() => rand.next()), `river-under-seed${seed}.png`);
-  },
-);
 
 // The sky as its own layer (12.4, D169): one live scene per painting that
 // shows sky, and the moments below as stills taken from it, so the sheet stays
@@ -1444,29 +1308,6 @@ section(
   },
 );
 
-// The swamp (D158), painted the same way from the owner's eight photos: one
-// live scene, to see it move, and each season as a still picture, so the
-// sheet stays under its limit of live scenes (docs/art.md).
-section(
-  'The swamp',
-  'Painted as code from the owner’s photos (docs/design/swamp/, notes.md there says what each gives): a beech wood standing in dark water, the trees on gnarly roots, moss, a burl, weed and pale floating rafts, tussocks, a grass bed and a little island. The owner chose the third of three trial compositions, with the second’s big mossy tree. The live scene moves: the water shimmers, rings spread now and then (all over, in rain), the mists drift, gusts push the sedge. The seasons below are stills.',
-  async (swamp) => {
-    const swampLive = el('div', { class: 'row' });
-    const swampSeasons = el('div', { class: 'row' });
-    swamp.append(swampLive, el('h3', {}, ['The four seasons']), swampSeasons);
-    await pondCard(swampLive, 'Swamp in spring, breezy', { ...NOON, weather: { ...CLEAR, wind: 2 } }, 640, 320, 'spring', paintSwamp);
-    for (const season of ['spring', 'summer', 'autumn', 'winter']) {
-      const rand = createRng(deriveSeed(seed, 'scenery'));
-      stillCard(swampSeasons, `Swamp in ${season}`, swampStill(() => rand.next(), season), `swamp-${season}-seed${seed}.png`);
-    }
-    // Under its water (D159): what Look Underwater and the dive show here.
-    const under = el('div', { class: 'row' });
-    swamp.append(el('h3', {}, ['Under the water (src/scene/swamp-under.js): the branch from the owner’s photo close up, the beech foot from photo 3 far behind']), under);
-    const rand = createRng(deriveSeed(seed, 'scenery'));
-    stillCard(under, 'Under the swamp', swampUnderStill(() => rand.next()), `swamp-under-seed${seed}.png`);
-  },
-);
-
 /** @param {number} now */
 function frame(now) {
   for (const s of scenes) s.update(WAITING, now);
@@ -2042,57 +1883,6 @@ section(
     draw();
   },
 );
-
-// ---------- Palettes ----------
-
-/** @param {string} title @param {Record<string, string>} colours */
-function palette(title, colours) {
-  const list = el('div', { class: 'swatches' });
-  for (const [name, hex] of Object.entries(colours)) {
-    list.append(el('div', { class: 'swatch' }, [el('span', { class: 'chip', style: `background:${hex}` }), el('code', {}, [name]), ` ${hex}`]));
-  }
-  return el('div', {}, [el('h3', {}, [title]), list]);
-}
-section('Palettes', 'Every colour the art uses. A new colour gets a name here before it is used.', (body) => body.append(
-  palette('Scene (PALETTE in src/scene/sprites.js)', PALETTE),
-  palette('Scene sprite keys', bobberKeys(null)),
-  palette('Still water, the pond (POND in src/scene/pond.js)', POND),
-  palette('Still water in summer (POND_SUMMER in src/scene/pond.js)', POND_SUMMER),
-  palette('Still water in winter (POND_WINTER in src/scene/pond.js)', POND_WINTER),
-  palette('Under the still water (POND_UNDER in src/scene/pond-under.js)', POND_UNDER),
-  palette('Under the reedy shore (REEDY_UNDER in src/scene/reedy-under.js)', REEDY_UNDER),
-  palette('The river mouth in summer (RIVER in src/scene/river-pixels.js)', RIVER),
-  palette('The river mouth in autumn', RIVER_SEASONS.autumn.palette),
-  palette('The river mouth in winter', RIVER_SEASONS.winter.palette),
-  palette('Under the river mouth (RIVER_UNDER in src/scene/river-under.js)', RIVER_UNDER),
-  palette('The sky by day, spring (SKY_DAY in src/scene/sky-layer.js)', SKY_DAY.spring),
-  palette('The sky by day, summer', SKY_DAY.summer),
-  palette('The sky by day, autumn', SKY_DAY.autumn),
-  palette('The sky by day, winter', SKY_DAY.winter),
-  palette('The sky, golden (SKY_LOW)', SKY_LOW.golden),
-  palette('The sky, twilight', SKY_LOW.twilight),
-  palette('The sky, night', SKY_LOW.night),
-  palette('The sun, the moon, the stars, the glitter (SKY_LAYER)', SKY_LAYER),
-  palette('Clouds, spring (content/rules/sky.json, D170)', content.rules.sky.seasons.spring.palette),
-  palette('Clouds, summer', content.rules.sky.seasons.summer.palette),
-  palette('Clouds, autumn', content.rules.sky.seasons.autumn.palette),
-  palette('Clouds, winter', content.rules.sky.seasons.winter.palette),
-  palette('The reedy shore in spring (REEDY_SPRING in src/scene/reedy.js)', REEDY_SPRING),
-  palette('The reedy shore in summer (REEDY in src/scene/reedy.js)', REEDY),
-  palette('The reedy shore in autumn (REEDY_AUTUMN in src/scene/reedy.js)', REEDY_AUTUMN),
-  palette('The reedy shore in winter (REEDY_WINTER in src/scene/reedy.js)', REEDY_WINTER),
-  palette('The swamp in spring (SWAMP in src/scene/swamp-pixels.js)', SWAMP),
-  palette('The swamp in summer (SWAMP_SUMMER)', SWAMP_SUMMER),
-  palette('The swamp in autumn (SWAMP_AUTUMN)', SWAMP_AUTUMN),
-  palette('The swamp in winter (SWAMP_WINTER)', SWAMP_WINTER),
-  palette('Under the swamp (SWAMP_UNDER in src/scene/swamp-under.js)', SWAMP_UNDER),
-  palette('Skin (SKIN in src/engine/looks.js, D188)', SKIN),
-  palette('Hair (HAIR)', HAIR),
-  palette('Eyes (EYES)', EYES),
-  palette('Clothes and hats (CLOTHES)', CLOTHES),
-  palette('Icon keys (src/scene/icons.js)', ICON_KEYS),
-  ...Object.entries(OWN_KEYS).map(([name, keys]) => palette(`The ${name} icon's own colours (OWN_KEYS)`, keys)),
-));
 
 // Ready once the sections open at load have built.
 await building;

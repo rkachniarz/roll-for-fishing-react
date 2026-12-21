@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- Trap: This page repeats `index.html`'s import map (a test checks the two agree): its palettes come from the scene's modules, which import pixi.js. It is the colour sheet, not part of the game, and the build leaves it out. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Colour sheet - Roll for Fishing</title>
+  <!-- The game's import map, word for word: a test checks the two agree. -->
+  <script type="importmap">
+  {
+    "imports": {
+      "pixi.js": "https://cdn.jsdelivr.net/npm/pixi.js@8.22.0/dist/pixi.min.mjs"
+    }
+  }
+  </script>
+  <style>
+    body {
+      margin: 0;
+      padding: 16px 16px 48px;
+      background: #14232b;
+      color: #e8e2cf;
+      font: 15px/1.45 system-ui, sans-serif;
+    }
+    h1 { margin: 0 0 4px; font-size: 22px; }
+    h2 { margin: 32px 0 4px; font-size: 18px; color: #ffd100; }
+    h3 { margin: 18px 0 8px; font-size: 15px; }
+    .intro { margin: 0 0 12px; color: #a9b4b8; max-width: 70ch; }
+    .swatches { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+    .swatch { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+    .chip { width: 22px; height: 22px; border: 1px solid #000; }
+    code { color: #ffd100; }
+    a { color: #ffd100; }
+  </style>
+</head>
+<body>
+  <h1>Colour sheet</h1>
+  <p class="intro">Every colour the art uses, palette by palette. A new colour gets a name here before it is used.
+    How we work on the art: <code>docs/art.md</code>; the art itself is on the <a href="art.html">art sheet</a>.</p>
+  <main id="sheet"></main>
+  <script type="module" src="./src/color-sheet.js"></script>
+</body>
+</html>

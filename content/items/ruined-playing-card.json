@@ -1,6 +1,7 @@
 {
   "$schema": "../../schemas/item.schema.json",
   "id": "ruined-playing-card",
+  "icon": "item/ruined-playing-card",
   "category": "junk",
   "name": "Ruined playing card",
   "flavor": "You're pretty sure it was clubs.",

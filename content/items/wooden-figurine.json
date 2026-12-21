@@ -1,6 +1,7 @@
 {
   "$schema": "../../schemas/item.schema.json",
   "id": "wooden-figurine",
+  "icon": "item/wooden-figurine",
   "category": "junk",
   "name": "Wooden figurine",
   "flavor": "Half rotten remnants of a lesser deity.",

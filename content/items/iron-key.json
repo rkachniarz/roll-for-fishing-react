@@ -1,6 +1,7 @@
 {
   "$schema": "../../schemas/item.schema.json",
   "id": "iron-key",
+  "icon": "item/iron-key",
   "category": "junk",
   "name": "Iron key",
   "flavor": "Surprisingly not rusted.",

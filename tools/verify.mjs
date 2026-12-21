@@ -3197,14 +3197,14 @@ if (!ONLY || 'art sheet'.includes(ONLY)) {
       canvases: document.querySelectorAll('canvas').length,
     }));
     report('art sheet: folded into sections, none built yet', folded.sections > 5 && folded.open === 0 && folded.canvases === 0, JSON.stringify(folded));
-    await page.click('summary:has-text("The swamp")');
-    await page.waitForSelector('details[data-section="the-swamp"] canvas', { timeout: 20000 });
+    await page.click(`summary:has-text("The desk's dice")`);
+    await page.waitForSelector('details[data-section="the-desk-s-dice"] canvas', { timeout: 20000 });
     report('art sheet: a section builds when opened', true);
     // Opened again next time, and only that one.
     await page.reload();
     await page.waitForSelector('body[data-ready="true"]', { timeout: 20000 });
     const again = await page.evaluate(() => [...document.querySelectorAll('details[open]')].map((d) => /** @type {HTMLElement} */ (d).dataset.section));
-    report('art sheet: remembers what was open', again.length === 1 && again[0] === 'the-swamp', again.join(', '));
+    report('art sheet: remembers what was open', again.length === 1 && again[0] === 'the-desk-s-dice', again.join(', '));
     // Everything open, as the screenshot and the checks below need it.
     await page.goto(BASE + 'art.html#open=all');
     await page.waitForSelector('body[data-ready="true"]', { timeout: ART_SHEET_TIMEOUT });
@@ -3228,18 +3228,20 @@ if (!ONLY || 'art sheet'.includes(ONLY)) {
     await page.locator('figure.dice').first().screenshot({ path: 'dist/verify/dice-natural-20.png' });
     await page.waitForTimeout(500);
     await page.screenshot({ path: 'dist/verify/art.png', fullPage: true });
-    // Save as PNG gives the owner the scene at its real size, to draw over.
+    // Save as PNG gives the owner the scene at its real size, to draw over: the open water's (D282: the
+    // painted spots are no longer on the sheet).
     const [download] = await Promise.all([
       page.waitForEvent('download'),
-      page.click('text=Pond, 256 wide >> .. >> button.save'),
+      page.click('details[data-section="the-open-water-the-default-scene"] button.save'),
     ]);
     await download.saveAs('dist/verify/art-scene.png');
     const png = decodePng(await readFile('dist/verify/art-scene.png'));
     // Painted, not blank: the top left pixel is opaque.
     const opaque = png.rgba[3] === 255;
     report(
-      'art sheet: Save as PNG gives the scene at 256×256',
-      png.width === 256 && png.height === 256 && opaque,
+      // The open water is drawn with the strips either side (D93): 320 wide, 256 high.
+      'art sheet: Save as PNG gives the scene at its real size, 320×256',
+      png.width === 320 && png.height === 256 && opaque,
       `${download.suggestedFilename()}, ${png.width}×${png.height}`,
     );
   } catch (e) {
@@ -3306,6 +3308,18 @@ await check('art sheet: the fish race testbed plays (14.4)', DESKTOP, null, asyn
   report('art sheet: a press starts the countdown, then it races', raced, (await status()) ?? '');
   report('art sheet: the race\'s menus and sliders are there', (await page.locator(`${section} select`).count()) >= 10 && (await page.locator(`${section} input[type="range"]`).count()) > 20);
   await page.locator(section).screenshot({ path: 'dist/verify/art-fish-race.png' });
+});
+
+// The colour sheet (D282): every palette, the icons' own colours among them, on a page of its own.
+await check('colour sheet: every palette, the icon colours among them', DESKTOP, null, async (page) => {
+  await page.goto(BASE + 'color-sheet.html');
+  await page.waitForSelector('body[data-ready="true"]', { timeout: 20000 });
+  const counts = await page.evaluate(() => ({
+    palettes: document.querySelectorAll('section.palette').length,
+    swatches: document.querySelectorAll('.swatch').length,
+    junk: [...document.querySelectorAll('section.palette h3')].some((h) => h.textContent?.includes('item/bent-fork')),
+  }));
+  report('colour sheet: every palette, the icon colours among them', counts.palettes > 30 && counts.swatches > 200 && counts.junk, JSON.stringify(counts));
 });
 
 // The owner reads the art sheet on a phone too, away from the computer.

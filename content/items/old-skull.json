@@ -1,6 +1,7 @@
 {
   "$schema": "../../schemas/item.schema.json",
   "id": "old-skull",
+  "icon": "item/old-skull",
   "category": "junk",
   "name": "Old skull",
   "flavor": "Humanoid.",

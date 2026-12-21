@@ -1,6 +1,7 @@
 {
   "$schema": "../../schemas/item.schema.json",
   "id": "old-compass",
+  "icon": "item/old-compass",
   "category": "junk",
   "name": "An old compass",
   "flavor": "The needle won't stop spinning.",

@@ -1,6 +1,7 @@
 {
   "$schema": "../../schemas/item.schema.json",
   "id": "snail-shell",
+  "icon": "item/snail-shell",
   "category": "junk",
   "name": "Snail shell",
   "flavor": "Pretty.",

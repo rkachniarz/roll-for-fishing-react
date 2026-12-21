@@ -1,6 +1,7 @@
 {
   "$schema": "../../schemas/item.schema.json",
   "id": "iron-dagger",
+  "icon": "item/iron-dagger",
   "category": "junk",
   "name": "Iron dagger",
   "flavor": "Someone clearly made a lot of them.",

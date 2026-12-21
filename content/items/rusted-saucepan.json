@@ -1,6 +1,7 @@
 {
   "$schema": "../../schemas/item.schema.json",
   "id": "rusted-saucepan",
+  "icon": "item/rusted-saucepan",
   "category": "junk",
   "name": "Rusted saucepan",
   "flavor": "Contains mud sauce.",

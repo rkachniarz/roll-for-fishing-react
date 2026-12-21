@@ -1,6 +1,7 @@
 {
   "$schema": "../../schemas/item.schema.json",
   "id": "bit-of-oily-leather",
+  "icon": "item/bit-of-oily-leather",
   "category": "junk",
   "name": "Bit of oily leather",
   "flavor": "There's a dagger blade sized hole in the middle.",

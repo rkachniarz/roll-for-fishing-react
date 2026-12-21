@@ -13,8 +13,10 @@ the rules the art follows, then Claude's checklist.
    photo shows, a sketch instead (see "Drawing for this game" below).
 2. **Claude draws it** as code, keeping to the photo or sketch and to the style rules below.
 3. **Both look at the art sheet**, `http://localhost:8001/art.html` (with `npm run dev` running). It shows every
-   sprite and icon enlarged, the fish that swim, the painted spots in their seasons, and any open **trials**: two or three options side by side.
-   Any scene on it can be saved as a PNG, to draw over. Each section folds away and is built only when opened,
+   sprite and icon enlarged, the fish that swim, the sky and weather tests, the testbeds, and any open **trials**: two or
+   three options side by side. It holds only what has a job (D282): the painted spots on their own are seen in the game,
+   and the palettes are on the **colour sheet**, `http://localhost:8001/color-sheet.html`. Any scene on the art sheet
+   can be saved as a PNG, to draw over. Each section folds away and is built only when opened,
    and the ones open last time open again; `#open=all` at the end of the address opens them all, `#seed=2`
    lays the scenery out differently.
 4. **The owner marks up what's wrong or picks an option.** Exporting Claude's version and marking it in Paint
@@ -67,7 +69,8 @@ picture of it. This is the most useful thing the owner can draw. In MS Paint:
 
 **Drawing over the scene** is how a whole spot gets worked on. Press **Save as PNG** under any scene on the art sheet
 to get that frame at its real size (256×256, or up to 320×256 where the card shows the strips either side), open it
-in Paint, and mark it up: paint what you want where you want it, or
+in Paint, and mark it up. Since the painted spots left the sheet (D282), only the open water, the sky's and the
+trials' scenes have the button: a painted spot has no way out to Paint yet (DEV_PLAN.md, "Known gaps"). Then: paint what you want where you want it, or
 scribble and write notes ("lily pads here", "too bright"). Save it in `art/` and tell Claude. Your marks land on real
 pixels, so "here" means exactly there. A spot goes round this loop as often as it needs: your sketch first, Claude's
 scene from it, then your marks on that scene, then the next version.
@@ -129,12 +132,12 @@ art smears it (R7.3). The far bobber is its own little drawing, not the near one
 The look so far, from the owner's sketches. A change to a rule is a decision (`docs/decisions.md`).
 
 - **Hard pixels.** No blur, no soft edges, no half-transparent edges on sprites. Edges are stepped.
-- **A small palette.** Every colour has a name (the art sheet lists them). Reuse a colour before adding a new one; a
+- **A small palette.** Every colour has a name (the colour sheet lists them, D282). Reuse a colour before adding a new one; a
   colour almost like an existing one *is* that one. A small palette is most of what makes pixel art look like pixel
   art.
 - **Drawn for a clear spring noon.** Night, dusk, the seasons, cloud, rain and snow are tints and overlays the code
   lays over the whole scene. Don't draw a night version. A painted spot is the exception: it is painted per season
-  (`PAINTINGS` in `src/scene/scene.js`, D118), and the art sheet shows each one.
+  (`PAINTINGS` in `src/scene/scene.js`, D118), seen in the game (no longer on the art sheet, D282).
 - **Depth by size, paleness and count** (R7.4). Far things are smaller and paler and there are more of them; near
   things are bigger, stronger in colour and fewer. Water bands blend through a dithered row (a checkerboard of the two
   colours), never a hard line.
@@ -218,6 +221,10 @@ and it's the way the spots will be made (CR-1).
   Not built yet (CR-2).
 - **The art sheet keeps at most 16 live scenes:** the browser drops the oldest WebGL canvas after that, and the
   "no page errors" check fails. A new card means taking one off, or drawing some as still images.
+- **A section on the art sheet needs a job (D282):** a test, a testbed, a trial, or art to review (the sprites, the
+  icons, the fish that swim). Every section opened costs load time, and the browser checks open them all and wait 30 s
+  for the lot (`ART_SHEET_TIMEOUT` in `tools/verify.mjs`). A scene only to look at belongs in the game, a palette on
+  the colour sheet (`src/color-sheet.js`).
 
 ## For Claude: changing art
 

@@ -153,7 +153,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 
 Casting, the line rolled when it goes out, striking, the fight, what comes up and how big.
 
-**Files:** `content/fish/`, `content/features/`, `content/tables/`, `content/rules/depth.json`, `content/rules/fight-styles.json`, `content/rules/fish-preferences.json`, `content/rules/size-bands.json`, `content/rules/weight.json`, `schemas/depth.schema.json`, `schemas/feature.schema.json`, `schemas/fight-styles.schema.json`, `schemas/fish-preferences.schema.json`, `schemas/fish.schema.json`, `schemas/size-bands.schema.json`, `schemas/table.schema.json`, `schemas/weight.schema.json`, `src/engine/cast.js`, `src/engine/features.js`, `src/engine/fish.js`, `src/engine/game.js`, `src/engine/game.js`, `src/engine/game.js`, `src/engine/tables.js`.
+**Files:** `content/fish/`, `content/features/`, `content/tables/`, `content/rules/depth.json`, `content/rules/fight-styles.json`, `content/rules/fish-preferences.json`, `content/rules/size-bands.json`, `content/rules/weight.json`, `schemas/depth.schema.json`, `schemas/feature.schema.json`, `schemas/fight-styles.schema.json`, `schemas/fish-preferences.schema.json`, `schemas/fish.schema.json`, `schemas/size-bands.schema.json`, `schemas/table.schema.json`, `schemas/weight.schema.json`, `src/engine/cast.js`, `src/engine/features.js`, `src/engine/fish.js`, `src/engine/game.js`, `src/engine/tables.js`.
 
 **Tests:** `test/abilities.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/chum.test.js`, `test/demo.test.js`, `test/docs.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/lens.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/old-cat.test.js`, `test/omens.test.js`, `test/peoples.test.js`, `test/perks.test.js`, `test/standings.test.js`, `test/stew.test.js`, `test/town.test.js`.
 
@@ -192,24 +192,6 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 - `src/engine/fish.js`: A fish's weight is worked out, never stored (D146): `fishWeight` from its species' `lengthWeight` and its own `condition`, rolled from the `condition` stream wherever a fish is rolled. Two fish of a different condition still stack (D203): the slot keeps the first one's.
 - `src/engine/fish.js`: A fish goes into the bucket with `stackFish` and comes out with `unstackFish`, never by `count++` or `count--` on a stack: a stack counts its fish let go once already (`released`, D203), and a slot that loses track counts a fish for the Conservationist twice, or never. Letting a fish go passes `{ unmarked: true }` (D208); every other removal takes a marked one first.
 - `src/engine/fish.js`: The fish schema requires only id, name, size, difficulty and rarity, and the code falls back quietly when `swim`, `fights`, `taste` or `lengthWeight` is missing: a new fish wants them all.
-- `src/engine/game.js`: Every item that comes to the player goes through `receive()` (D106).
-- `src/engine/game.js`: Where the bobber lands is the rod's casting mechanic (`CASTS`, R2.9, D269), after the wild-cast roll, which every mechanic keeps. Keep click-scatter's draws as they are (the roll, then x and y): any change shifts the `scatter` stream and every seeded cast after it.
-- `src/engine/game.js`: `strikeLine` may return a cast in phase `fight` instead of `done` (D141); the next strike, at or after `fightAt`, answers it.
-- `src/engine/game.js`: `timingFrom` must carry `fightMs`: it isn't a game value, and without it a manoeuvre never runs out (D141).
-- `src/engine/game.js`: Fish Find by depth (D137, D148) is one d20, checked once per depth's bonus; with no bonus the checks are one and nothing more is drawn (a test checks).
-- `src/engine/game.js`: A non-fish rolls twice (D125): treasure, then stuff against `stuffThreshold` with Stuff Find, then junk. White things live in the `stuff` lists, never in junk's.
-- `src/engine/game.js`: The fish that bites is mostly a pool fish (D157), taken out of the pool onto the line (`take` in `rollLine`) and put back if it gets away: strip `plain` and its pool fields (`n`, `x`, `y`, `since`, `stays`, `of`) before it reaches the bucket, as `catchFish` does.
-- `src/engine/game.js`: The aquarium's meals happen on coming into the room (D152), in `travel`, from the `tank` stream, never while the player watches; an event's `go:` into the room runs them too (`src/engine/events.js`).
-- `src/engine/game.js`: The `taste` stream is drawn only for a fish with a parasite risk, and for a bowl with more than one kind to pick from (D138).
-- `src/engine/game.js`: Every item that comes to the player goes through `receive()` (D106).
-- `src/engine/game.js`: Where the bobber lands is the rod's casting mechanic (`CASTS`, R2.9, D269), after the wild-cast roll, which every mechanic keeps. Keep click-scatter's draws as they are (the roll, then x and y): any change shifts the `scatter` stream and every seeded cast after it.
-- `src/engine/game.js`: `strikeLine` may return a cast in phase `fight` instead of `done` (D141); the next strike, at or after `fightAt`, answers it.
-- `src/engine/game.js`: `timingFrom` must carry `fightMs`: it isn't a game value, and without it a manoeuvre never runs out (D141).
-- `src/engine/game.js`: Fish Find by depth (D137, D148) is one d20, checked once per depth's bonus; with no bonus the checks are one and nothing more is drawn (a test checks).
-- `src/engine/game.js`: A non-fish rolls twice (D125): treasure, then stuff against `stuffThreshold` with Stuff Find, then junk. White things live in the `stuff` lists, never in junk's.
-- `src/engine/game.js`: The fish that bites is mostly a pool fish (D157), taken out of the pool onto the line (`take` in `rollLine`) and put back if it gets away: strip `plain` and its pool fields (`n`, `x`, `y`, `since`, `stays`, `of`) before it reaches the bucket, as `catchFish` does.
-- `src/engine/game.js`: The aquarium's meals happen on coming into the room (D152), in `travel`, from the `tank` stream, never while the player watches; an event's `go:` into the room runs them too (`src/engine/events.js`).
-- `src/engine/game.js`: The `taste` stream is drawn only for a fish with a parasite risk, and for a bowl with more than one kind to pick from (D138).
 - `src/engine/game.js`: Every item that comes to the player goes through `receive()` (D106).
 - `src/engine/game.js`: Where the bobber lands is the rod's casting mechanic (`CASTS`, R2.9, D269), after the wild-cast roll, which every mechanic keeps. Keep click-scatter's draws as they are (the roll, then x and y): any change shifts the `scatter` stream and every seeded cast after it.
 - `src/engine/game.js`: `strikeLine` may return a cast in phase `fight` instead of `done` (D141); the next strike, at or after `fightAt`, answers it.
@@ -516,7 +498,7 @@ The sky layer, the sun and moon drawn, the clouds, the light of the hour, the wi
 
 The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, and the tools that turn photos and drawings into art.
 
-**Files:** `art.html`, `src/art-trials.js`, `src/art.js`, `src/scene/d20.js`, `src/scene/d6.js`, `src/scene/dice.js`, `src/scene/icons.js`, `src/scene/lens.js`, `src/scene/logo.js`, `src/scene/pond-under.js`, `src/scene/pond.js`, `src/scene/reedy-under.js`, `src/scene/reedy.js`, `src/scene/rings.js`, `src/scene/river-pixels.js`, `src/scene/river-under.js`, `src/scene/river.js`, `src/scene/scene.js`, `src/scene/sewers.js`, `src/scene/sprites.js`, `src/scene/swamp-pixels.js`, `src/scene/swamp-roots.js`, `src/scene/swamp-under.js`, `src/scene/swamp.js`, `tools/commons.py`, `tools/cutout.py`, `tools/photo-icon.mjs`, `tools/py.mjs`, `tools/python-requirements.txt`, `tools/sprite-png.mjs`.
+**Files:** `art.html`, `color-sheet.html`, `src/art-trials.js`, `src/art.js`, `src/color-sheet.js`, `src/scene/d20.js`, `src/scene/d6.js`, `src/scene/dice.js`, `src/scene/icons.js`, `src/scene/lens.js`, `src/scene/logo.js`, `src/scene/pond-under.js`, `src/scene/pond.js`, `src/scene/reedy-under.js`, `src/scene/reedy.js`, `src/scene/rings.js`, `src/scene/river-pixels.js`, `src/scene/river-under.js`, `src/scene/river.js`, `src/scene/scene.js`, `src/scene/sewers.js`, `src/scene/sprites.js`, `src/scene/swamp-pixels.js`, `src/scene/swamp-roots.js`, `src/scene/swamp-under.js`, `src/scene/swamp.js`, `tools/commons.py`, `tools/cutout.py`, `tools/photo-icon.mjs`, `tools/py.mjs`, `tools/python-requirements.txt`, `tools/sprite-png.mjs`.
 
 **Tests:** `test/d20.test.js`, `test/fish-art.test.js`, `test/hud.test.js`, `test/lens.test.js`, `test/sprite-png.test.js`, `test/under.test.js`.
 
@@ -554,8 +536,10 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 **Traps** (each file's `Trap:` lines; the file has the detail):
 
 - `art.html`: This page repeats `index.html`'s import map (a test checks the two agree). It is the art sheet, not part of the game, and the build leaves it out.
+- `color-sheet.html`: This page repeats `index.html`'s import map (a test checks the two agree): its palettes come from the scene's modules, which import pixi.js. It is the colour sheet, not part of the game, and the build leaves it out.
 - `src/scene/icons.js`: The grids above the `DRAWN_AT_16` line are 16 wide (drawn before D98) and `paintIcon` doubles them; new icons go after it, at 32.
 - `src/scene/icons.js`: Event pictures are icons too, 64×64 (D142), shown in a round portrait: draw them inside the circle.
+- `src/scene/icons.js`: these names are new, so they go after DRAWN_AT_16 like the rest of the icons (a grid at 32).
 - `src/scene/lens.js`: Every position the engine gives the scene while the close-up shows goes through `see` (render.js's features and pool fish, main.js's landing for the bobber and the floating words), and every tap the engine reads goes through `unsee`; one that doesn't lands on the overview's water rows instead.
 - `src/scene/pond-under.js`: The extra columns draw from a stream of their own (`strip`), never the part shown's.
 - `src/scene/reedy-under.js`: The extra columns draw from a stream of their own (`strip`), never the part shown's.
@@ -644,12 +628,13 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 - D270 The water is fished from a close-up, and only the bobber strikes _(refined by D271)_
 - D272 The dwarves' caravan, a sim of its own
 - D273 The grain trade: Ferrstad can't feed itself
+- D282 The art sheet holds only what has a job; the palettes get a page of their own
 
 ## The character, perks and items
 
 Classes, levels, perks and abilities, buffs, equipment and bags, vendors and barter, the Tinker's trade (scrap credit, his stock, D279), the stew and the inn jobs, the harvest on the farms that feeds it, what the player knows.
 
-**Files:** `content/classes/`, `content/perks/`, `content/buffs/`, `content/items/`, `content/sets/`, `content/vendors/`, `content/rules/harvest.json`, `content/rules/levels.json`, `content/rules/names.json`, `content/rules/pantry.json`, `content/rules/stew.json`, `content/rules/tinker.json`, `schemas/buff.schema.json`, `schemas/class.schema.json`, `schemas/harvest.schema.json`, `schemas/item.schema.json`, `schemas/item.schema.json`, `schemas/item.schema.json`, `schemas/levels.schema.json`, `schemas/names.schema.json`, `schemas/pantry.schema.json`, `schemas/perk.schema.json`, `schemas/set.schema.json`, `schemas/stew.schema.json`, `schemas/tinker.schema.json`, `schemas/vendor.schema.json`, `src/engine/abilities.js`, `src/engine/barter.js`, `src/engine/buffs.js`, `src/engine/character.js`, `src/engine/chum.js`, `src/engine/consumables.js`, `src/engine/equipment.js`, `src/engine/gear.js`, `src/engine/harvest.js`, `src/engine/inn-jobs.js`, `src/engine/knowledge.js`, `src/engine/perks.js`, `src/engine/stew.js`, `src/engine/tinker.js`, `src/ui/pot-picture.js`.
+**Files:** `content/classes/`, `content/perks/`, `content/buffs/`, `content/items/`, `content/sets/`, `content/vendors/`, `content/rules/harvest.json`, `content/rules/levels.json`, `content/rules/names.json`, `content/rules/pantry.json`, `content/rules/stew.json`, `content/rules/tinker.json`, `schemas/buff.schema.json`, `schemas/class.schema.json`, `schemas/harvest.schema.json`, `schemas/item.schema.json`, `schemas/levels.schema.json`, `schemas/names.schema.json`, `schemas/pantry.schema.json`, `schemas/perk.schema.json`, `schemas/set.schema.json`, `schemas/stew.schema.json`, `schemas/tinker.schema.json`, `schemas/vendor.schema.json`, `src/engine/abilities.js`, `src/engine/barter.js`, `src/engine/buffs.js`, `src/engine/character.js`, `src/engine/chum.js`, `src/engine/consumables.js`, `src/engine/equipment.js`, `src/engine/gear.js`, `src/engine/harvest.js`, `src/engine/inn-jobs.js`, `src/engine/knowledge.js`, `src/engine/perks.js`, `src/engine/stew.js`, `src/engine/tinker.js`, `src/ui/pot-picture.js`.
 
 **Tests:** `test/abilities.test.js`, `test/caravan.test.js`, `test/chum.test.js`, `test/demo.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/game.test.js`, `test/harvest.test.js`, `test/inn-jobs.test.js`, `test/inn.test.js`, `test/main-quest.test.js`, `test/minigames.test.js`, `test/peoples.test.js`, `test/perks.test.js`, `test/standings.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`, `test/tinker.test.js`, `test/town.test.js`.
 
@@ -1157,8 +1142,6 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - `src/ui/page.js`: A cast in the phase `fight` (D141) is a line still out; the scene is given it as `waiting`, then `bite`.
 - `src/ui/panels.js`: The bag pane sits over the log, not over the scene (D83), so it can be open with the character pane on a phone.
 - `src/ui/panes.js`: A tap or left click on a paper-doll slot opens its list (D164), WoW's flyout, and relies on the click after a long press or right-click being swallowed (`src/ui/drag.js`): one that fired a click would open the list too.
-- `src/ui/panes.js`: A tap or left click on a paper-doll slot opens its list (D164), WoW's flyout, and relies on the click after a long press or right-click being swallowed (`src/ui/drag.js`): one that fired a click would open the list too.
-- `src/ui/panes.js`: A tap or left click on a paper-doll slot opens its list (D164), WoW's flyout, and relies on the click after a long press or right-click being swallowed (`src/ui/drag.js`): one that fired a click would open the list too.
 - `src/ui/pot-picture.js`: Where the balls and flecks fall is looks only, drawn from a seed the caller passes (never Math.random, never a
 - `src/ui/tooltip.js`: Bind tooltips with `bindTip` (D119): hover with a mouse, a tap on touch. A bare `showTip` toggles and has no hover.
 - `styles.css`: Every `font-size` is `calc(Npx * var(--type))`: `--type` is the text size factor (`--ui`, 1.25 on a wide screen, D121, times the font's own factor: Alegreya Sans at 1.05, D132); `--text` is the text colour. `fit` in `src/main.js` sets `--ui`, `--hud`, `--button`, `--slot`, `--slot-icon` and `--tip-icon`; the icons are whole device pixels (D119).
@@ -1301,7 +1284,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 
 The content build and editor, the browser checks, the balance sim, the single-file build, the prompt count, the docs and their checks.
 
-**Files:** `tools/editor/`, `editor.html`, `tools/areas.mjs`, `tools/areas.mjs`, `tools/areas.mjs`, `tools/build-artifact.mjs`, `tools/content.mjs`, `tools/knobs.mjs`, `tools/prompts.mjs`, `tools/sim.mjs`, `tools/verify.mjs`.
+**Files:** `tools/editor/`, `editor.html`, `tools/areas.mjs`, `tools/build-artifact.mjs`, `tools/content.mjs`, `tools/knobs.mjs`, `tools/prompts.mjs`, `tools/sim.mjs`, `tools/verify.mjs`.
 
 **Tests:** `test/content.test.js`, `test/docs.test.js`, `test/events.test.js`, `test/gear.test.js`, `test/peoples.test.js`, `test/sim.test.js`.
 
@@ -1437,3 +1420,4 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D277 The peoples in play
 - D279 The Tinker's trade: scrap credit
 - D280 The Alchemist's chum, and two consumable slots
+- D282 The art sheet holds only what has a job; the palettes get a page of their own

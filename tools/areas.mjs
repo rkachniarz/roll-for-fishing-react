@@ -46,7 +46,7 @@ export const AREAS = [
   {
     name: 'The scene and its paintings',
     about: 'The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, and the tools that turn photos and drawings into art.',
-    files: ['src/scene/scene.js', 'src/scene/sprites.js', 'src/scene/rings.js', 'src/scene/lens.js', 'src/scene/pond.js', 'src/scene/reedy.js', 'src/scene/swamp.js', 'src/scene/swamp-pixels.js', 'src/scene/swamp-roots.js', 'src/scene/swamp-under.js', 'src/scene/pond-under.js', 'src/scene/reedy-under.js', 'src/scene/river.js', 'src/scene/river-pixels.js', 'src/scene/river-under.js', 'src/scene/sewers.js', 'src/scene/icons.js', 'src/scene/logo.js', 'src/scene/d20.js', 'src/scene/d6.js', 'src/scene/dice.js', 'src/art.js', 'src/art-trials.js', 'art.html', 'tools/sprite-png.mjs', 'tools/photo-icon.mjs', 'tools/cutout.py', 'tools/commons.py', 'tools/py.mjs', 'tools/python-requirements.txt'],
+    files: ['src/scene/scene.js', 'src/scene/sprites.js', 'src/scene/rings.js', 'src/scene/lens.js', 'src/scene/pond.js', 'src/scene/reedy.js', 'src/scene/swamp.js', 'src/scene/swamp-pixels.js', 'src/scene/swamp-roots.js', 'src/scene/swamp-under.js', 'src/scene/pond-under.js', 'src/scene/reedy-under.js', 'src/scene/river.js', 'src/scene/river-pixels.js', 'src/scene/river-under.js', 'src/scene/sewers.js', 'src/scene/icons.js', 'src/scene/logo.js', 'src/scene/d20.js', 'src/scene/d6.js', 'src/scene/dice.js', 'src/art.js', 'src/art-trials.js', 'art.html', 'src/color-sheet.js', 'color-sheet.html', 'tools/sprite-png.mjs', 'tools/photo-icon.mjs', 'tools/cutout.py', 'tools/commons.py', 'tools/py.mjs', 'tools/python-requirements.txt'],
   },
   {
     name: 'The character, perks and items',
@@ -82,7 +82,7 @@ export const AREAS = [
 
 /** The kinds of file that must belong to an area. */
 export const MUST_BELONG = (/** @type {string} */ f) =>
-  /^(src|tools)\//.test(f) && !f.startsWith('src/generated/') || /^(content\/[a-z]+\/|schemas\/)/.test(f) || ['index.html', 'art.html', 'editor.html', 'styles.css'].includes(f);
+  /^(src|tools)\//.test(f) && !f.startsWith('src/generated/') || /^(content\/[a-z]+\/|schemas\/)/.test(f) || ['index.html', 'art.html', 'color-sheet.html', 'editor.html', 'styles.css'].includes(f);
 
 const read = (/** @type {string} */ f) => readFileSync(f, 'utf8');
 

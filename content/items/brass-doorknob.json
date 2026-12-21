@@ -1,6 +1,7 @@
 {
   "$schema": "../../schemas/item.schema.json",
   "id": "brass-doorknob",
+  "icon": "item/brass-doorknob",
   "category": "junk",
   "name": "Brass doorknob",
   "flavor": "Door not included.",

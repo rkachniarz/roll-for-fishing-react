@@ -38,10 +38,8 @@
     .sprite figcaption { display: flex; align-items: center; gap: 6px; }
     .actual { display: inline-block; }
     .size { color: #7d898e; }
-    .swatches { display: flex; flex-wrap: wrap; gap: 8px 18px; }
-    .swatch { display: flex; align-items: center; gap: 6px; font-size: 13px; }
-    .chip { width: 22px; height: 22px; border: 1px solid #000; }
     code { color: #ffd100; }
+    a { color: #ffd100; }
     .save {
       margin-left: 6px;
       padding: 2px 8px;
@@ -65,7 +63,8 @@
 </head>
 <body>
   <h1>Art sheet</h1>
-  <p class="intro">Every piece of the game's art in one place. How we work on it: <code>docs/art.md</code>.
+  <p class="intro">The game's art that is there for a purpose: trials, the fish that swim, the sky and weather tests,
+    the testbeds, every sprite and icon. The palettes are on the <a href="color-sheet.html">colour sheet</a>. How we work on it: <code>docs/art.md</code>.
     Add <code>#seed=2</code> to the address for another layout of the scenery.
     Each section opens on a click and builds only then; <code>#open=all</code> opens them all.</p>
   <main id="sheet"></main>

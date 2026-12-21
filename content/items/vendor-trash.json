@@ -1,6 +1,7 @@
 {
   "$schema": "../../schemas/item.schema.json",
   "id": "vendor-trash",
+  "icon": "item/vendor-trash",
   "category": "junk",
   "name": "Vendor trash",
   "flavor": "Literally trash that the vendor tossed out.",

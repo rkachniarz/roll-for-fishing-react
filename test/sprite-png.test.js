@@ -93,8 +93,9 @@ test('a 4-bit palette PNG', () => {
   assert.deepEqual(gridFromImage(image, KEYS).rows, ['.rw']);
 });
 
-test("the art sheet's import map is the game's", async () => {
+test("the art sheet's and the colour sheet's import maps are the game's", async () => {
   const map = async (file) => (await readFile(new URL(`../${file}`, import.meta.url), 'utf8')).match(/<script type="importmap">([\s\S]*?)<\/script>/)?.[1];
   assert.ok(await map('index.html'));
   assert.deepEqual(JSON.parse(await map('art.html')), JSON.parse(await map('index.html')));
+  assert.deepEqual(JSON.parse(await map('color-sheet.html')), JSON.parse(await map('index.html')));
 });

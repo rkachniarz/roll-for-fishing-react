@@ -373,6 +373,11 @@ Not scheduled, and with less behind them than the above.
 Loose ends, limits and things never seen working, found along the way (D182). Not tasks yet; each wants a word from
 the owner or a place in a phase.
 
+- **No way to save a painted spot to draw over (D282):** the painted spots left the art sheet to make it load faster,
+  and with them their **Save as PNG** buttons, which were how a spot's frame went out to Paint for the owner's marks
+  (docs/art.md, "Drawing over the scene"). The open water, the sky's and the trials' scenes still have the button; a
+  spot is now seen only in the game, which can't save a frame. `npm run sprite export` doesn't do paintings.
+
 - **The Tinker's trade (8.47, D279):** the trade window is seen only in headless Chromium (`tools/verify.mjs`), the
   mystery contraption's outcomes only in node. His stock is rolled only as his window opens from his event, so the
   dev bench can't show or change it, and a stock that ran out while the window stays open isn't changed until it is
@@ -665,7 +670,9 @@ The owner's list of 2026-12-13, CR-23 and CR-24, is done.
   Wire-leader line, Brass bell bobber, Tin hat, Spring-loaded creel) and the Mystery contraption, on default icons,
   their names and flavour Claude's; the bobber's brass colours Claude's; the Clockwork hum buff. From 8.48: Greedy chum, Drowsy chum, Fattening chum, the
   Steady-hand draught and the True-aim tonic, on the default consumable icon (chum drawn as a potion), their names and
-  flavour Claude's.*
+  flavour Claude's. From 2026-12-21: all 38 junk items' icons (`item/<id>` in `src/scene/icons.js`), drawn as code by
+  Claude from each item's name and flavour, with no photo or sketch, and reviewed once by a second model; placeholders
+  for the owner's.*
 - [ ] **CR-5** The town and its people (8.3, 8.6, 8.9): the inn, the scrap dealer, the Alchemist, the cat, and the
   portraits. *Replaces the squares and triangles: the town's buildings, the room and the aquarium (the room and the inn's main room now 3D
   box block-outs after the owner's plans, `src/scene/blockout.js`, still placeholders; the inn's big table, its own spot,

@@ -153,7 +153,7 @@ test('the knobs list reads a constant, an object key by key, and sees a changed 
 test("README.md's file map names every source file and page (D186)", async () => {
   const { repoFiles } = await import('../tools/areas.mjs');
   const readme = read('README.md');
-  const files = repoFiles({ untracked: true }).filter((f) => (/^(src|tools)\//.test(f) && !f.startsWith('src/generated/')) || ['index.html', 'art.html', 'editor.html', 'styles.css'].includes(f));
+  const files = repoFiles({ untracked: true }).filter((f) => (/^(src|tools)\//.test(f) && !f.startsWith('src/generated/')) || ['index.html', 'art.html', 'color-sheet.html', 'editor.html', 'styles.css'].includes(f));
   const base = (/** @type {string} */ f) => f.split('/').pop() ?? f;
   /** @type {Map<string, number>} */
   const seen = new Map();

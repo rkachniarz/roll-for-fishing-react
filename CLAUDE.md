@@ -72,7 +72,7 @@ by number:
   the shipped art is drawn from, with their licences.
 
 Pushing `master` publishes the game to GitHub Pages once `npm test` passes (D91, D133):
-https://rkachniarz.github.io/roll-for-fishing-react/ (and `art.html`). Push only when the owner asks.
+https://rkachniarz.github.io/roll-for-fishing-react/ (and `art.html`, `color-sheet.html`). Push only when the owner asks.
 
 A phase ends with `npm test` and `npm run verify` passing, then `npm run build` (`npm run check` does all three), then a docs refresh: DEV_PLAN.md
 (ticks, "Where things stand"), history.md, this file, README.md, and `npm run prompts`.
@@ -127,8 +127,9 @@ npm run knobs   # rebuild docs/knobs.md, every tunable number (D202); a test fai
 npm run names   # the owner's name lists (docs/names/*.csv, local only) into content/names/, then npm run content (8.13)
 npm run minigame-skill [no-pictures]   # dist/minigame-kit/: the Claude Desktop skill for minigame prototypes (D227), its style reference and pictures; Pages publishes it; port a prototype with the minigame-port skill
 npm run prompts # record the owner's prompts per session in docs/prompts.json, and print the total
-# http://localhost:8001/art.html   the art sheet: trials, fish that swim, the painted spots by season, every sprite and icon enlarged;
+# http://localhost:8001/art.html   the art sheet, only what has a job (D282): trials, fish that swim, sky and weather tests, testbeds, every sprite and icon;
 #   each section folds and builds when opened; #seed=N, #open=all (a # not a ?: serve redirects art.html and drops a ?)
+# http://localhost:8001/color-sheet.html   every palette the art uses, the icons' own colours among them (D282)
 # http://localhost:8001/?ph          placeholder text marked with a ° (D124)
 # http://localhost:8001/?dev       dev bench; ?seed=N seeds a new game (a save wins); ?wait=MS fixes the bite delay
 # http://localhost:8001/?closeup   the close-up at the water (D270), off by default since D271

@@ -1,6 +1,7 @@
 {
   "$schema": "../../schemas/item.schema.json",
   "id": "waterlogged-stick",
+  "icon": "item/waterlogged-stick",
   "category": "junk",
   "name": "Waterlogged stick",
   "flavor": "Sticky.",

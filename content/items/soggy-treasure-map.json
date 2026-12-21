@@ -1,6 +1,7 @@
 {
   "$schema": "../../schemas/item.schema.json",
   "id": "soggy-treasure-map",
+  "icon": "item/soggy-treasure-map",
   "category": "junk",
   "name": "Soggy treasure map",
   "flavor": "If you look really closely, you can make out a fading X.",
