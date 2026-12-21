@@ -27,6 +27,43 @@ Items with no note are left alone.
 
 Newest first.
 
+## Inside the two cities: Claude's proposals (8.49, D281, `docs/ideas/cities.md`)
+
+The City:
+- **Three shore towns and a hill town:** the Strand (Sopot: the landed houses' villas), the Harbour (Gdynia: herring,
+  shipyards), the Old Town (Gdańsk: guilds, amber, the fish market), and the castle's hill town (Kartuzy, with
+  Oleśnica's castle) with the university and the prison. Is that the shape you see?
+- **The ladder of classes:** king and court; landed houses with many petty nobles below them; the university outside
+  the ladder; burghers; crafts; fishing co-operatives (*maszoperie*); labourers; the prisons. Anything missing or
+  wrong?
+- **How the crown is paid,** since only land is taxed: tolls at the gate and harbour, tariffs on Ferrstad's trade, and
+  a crown monopoly on amber. The monopoly would make raw amber traded to the Wild Folk smuggling in the City's eyes.
+  Keep it?
+- **The military:** a small royal army living on the frontier (forts and the keep), a City watch over the gates and
+  the Territories' guard posts, hardly a navy (a few ships against smugglers), and the university as the unspoken
+  deterrent. Fine?
+- **Its people to come:** the captain of the watch, the amber guild's master, a maszoperia's skipper, the
+  university's rector. Any of them worth keeping, or others you'd rather have?
+
+Ferrstad:
+- **Halls and a moot, no king:** a dozen or so clans (halls), each with its own mine shares, workshops and pasture
+  rights (owning a share is what the caravan master's land means), whose heads meet as a moot in the Great Hall, as
+  the Swiss cantons' assemblies did. Or does Ferrstad have a ruler?
+- **The outside folk are the friendliest:** goatherds, drovers and the caravan's hands are the least grand dwarves,
+  and the ones who want peace with humans. Fine?
+- **What it mines:** iron above all, copper and silver, and rock salt in the deeps; forges and glassworks driven by
+  the Cassalan's falls underground. Fine?
+- **The military:** no standing army since the war, a guard per hall, gate wardens at the Rams' Gate (the one gate
+  on the human side), and the sealed east gate to the ruined Sea Road. Fine?
+- **The plan:** the Rams' Gate and a traders' hall (the only rooms humans sleep in) at the foot, then the halls'
+  homes and the Great Hall, the forge levels, the food halls, the mines and lower halls, and the mages' deep works
+  at the bottom by the Cassalan's spring, with goat pastures above. Is that how you see it?
+
+Both:
+- **The hooks for events** at the end of each city's part (the fishmonger's buyer's feast order, a smuggler's crate,
+  the Tinker's kin coming to take him home, the Cassalan bringing something down, and the rest): any you'd like
+  planned, or dropped?
+
 ## The Tinker after your notes (2026-12-20, `content/people/scrap-dealer.json`)
 
 - **His traits:** "sly" became "hot-tempered" (the temper is still in him, only quieter), beside hardworking and
