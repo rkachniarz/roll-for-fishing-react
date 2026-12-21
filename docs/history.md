@@ -1930,3 +1930,13 @@ check pass.
 - **17.5** The quiet path, dropped (D276): fishing and helping the neighbourhood is what the game is, not one path to
   check against others. Its two useful parts went elsewhere: the simulated player who helps into 11.15, and "empathy
   costs, but is rewarded" stays the Vision's rule for writing helping events.
+
+## Inside the two cities (2026-12-21)
+
+- **8.49** The City and Ferrstad, written as a doc (D281): `docs/ideas/cities.md`. For each city, what is already
+  written elsewhere (gathered with its source) and Claude's proposal for the rest: its people and class structure
+  (the City's crown, landed houses, university, burghers, crafts, fishing co-operatives, labourers and prisons;
+  Ferrstad's halls, moot, master crafters, mages, miners, outside folk and the landless), industry and trade, military,
+  a plan in text (the City as three shore towns and a hill town round the castle; Ferrstad as a cut through the
+  mountain, level by level), notable places and people, and hooks for events at the town and the lake. Every proposal
+  is asked on `docs/REVIEW.md`; no rules file, home or group was added.

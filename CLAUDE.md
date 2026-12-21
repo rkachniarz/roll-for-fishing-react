@@ -66,6 +66,8 @@ by number:
   engine, with three rods each with its own view; how to open and check it, what is real and what is faked, what it found.
 - `docs/ideas/kashubian-lore.md`: Kashubian folklore, calendar, social history and names, for the setting (a
   fantasy Kashubia); read it before writing events, creatures or names.
+- `docs/ideas/cities.md`: inside the City and Ferrstad (8.49, D281): their people and classes, trade, military, a
+  plan of each, notable places and hooks for events; written only, no engine data until an event needs it.
 - `art/README.md`: what the `art/` folder holds (drawings and exports for Paint); `assets/CREDITS.md`: the pictures
   the shipped art is drawn from, with their licences.
 

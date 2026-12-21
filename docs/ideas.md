@@ -10,6 +10,8 @@ under DEV_PLAN.md's "From our talks".
 
 Item ideas, twenty kept from a hundred, are under "Items: the twenty" near the end. Kashubian folklore to draw
 events, creatures and names from, with 18 game ideas, is in [ideas/kashubian-lore.md](ideas/kashubian-lore.md).
+Inside the City and Ferrstad (people, trade, military, a plan of each, hooks for events) is in
+[ideas/cities.md](ideas/cities.md) (8.49).
 
 Newest first.
 

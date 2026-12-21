@@ -79,7 +79,7 @@ testers' fixes, T.1–T.4. The done tasks of the phases below are there too.
 
 ## Phase 8: World and town
 
-Done, each in history.md: 8.1, 8.2, 8.4–8.7, 8.9, 8.12, 8.13, 8.16–8.27 and 8.29–8.45. The town, the inn, barter,
+Done, each in history.md: 8.1, 8.2, 8.4–8.7, 8.9, 8.12, 8.13, 8.16–8.27, 8.29–8.45 and 8.49. The town, the inn, barter,
 the stew and the Alchemist came with Phase 10 (D123); the owner's map (D161) took the place of 8.1's placeholder
 shapes.
 
@@ -184,10 +184,6 @@ line becomes a task once the owner picks it and answers its questions.
 
 **To refine, the sim and the world's feel** (the owner, 2026-12-20, in no particular order; the answers go under
 each as they come):
-- **Inside the two cities** (the City, Kolradia's capital, and Ferrstad): class structure, industry, military, basic
-  city maps, notable places, so events can happen inside them.
-  *The owner's answers (2026-12-20):* both cities, kept as a written doc only for now, no engine data until an event
-  needs it.
 - **The innkeeper's schedule:** where he is and what he does through the day (only the Drunk keeps hours so far,
   `REGULAR_HOURS`, D256).
 - **Families for the villagers and the Breadbasket's people** (`docs/ideas.md`, "The villagers": three generations,
