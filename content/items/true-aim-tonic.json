@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/item.schema.json",
+  "id": "true-aim-tonic",
+  "placeholder": true,
+  "category": "consumable",
+  "name": "True-aim tonic",
+  "flavor": "The world goes very still around the spot you look at. The bobber lands where you meant it to.",
+  "rarity": "uncommon",
+  "value": 8,
+  "use": {
+    "buff": "true-aim-tonic"
+  }
+}

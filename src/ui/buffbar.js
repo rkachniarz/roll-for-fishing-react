@@ -35,6 +35,13 @@ export function remaining(buff) {
 }
 
 /**
+ * Can the player cancel it? Not a debuff (R12.7), nor chum in the water (8.48, D280), marked `keep`: it is the
+ * pool's, not the player's.
+ * @param {Buff & { keep?: boolean }} buff
+ */
+const cancellable = (buff) => !buff.debuff && !buff.keep;
+
+/**
  * What a buff does, from its effects (R8.6): "+4 Fish Find". A class fish's
  * debuff (D114) starts with its `label`: string keys, "Witch: Darkness". A
  * buff about an item says so in its `text` (8.19): "Rebuilding…: The Goblin
@@ -79,7 +86,7 @@ export function createBuffBar(root, onCancel) {
   function showTip(buff, square) {
     tipFor = buff.id;
     tip.hidden = false;
-    tip.textContent = describeBuff(buff) + (buff.debuff ? '' : ` · ${t('buff.cancelHint')}`);
+    tip.textContent = describeBuff(buff) + (cancellable(buff) ? ` · ${t('buff.cancelHint')}` : '');
     tip.style.top = `${square.offsetTop + square.offsetHeight + 4}px`;
   }
   function hideTip() {
@@ -112,7 +119,7 @@ export function createBuffBar(root, onCancel) {
       e.preventDefault();
       // On touch only the held timer cancels (LONG_PRESS_MS).
       if (lastPointer !== 'mouse') return;
-      if (!buff.debuff) onCancel(buff.id);
+      if (cancellable(buff)) onCancel(buff.id);
     });
     el.addEventListener('pointerdown', (e) => {
       lastPointer = e.pointerType;
@@ -120,7 +127,7 @@ export function createBuffBar(root, onCancel) {
       longPressed = false;
       pressTimer = window.setTimeout(() => {
         longPressed = true;
-        if (!buff.debuff) onCancel(buff.id);
+        if (cancellable(buff)) onCancel(buff.id);
       }, LONG_PRESS_MS);
     });
     const endPress = () => window.clearTimeout(pressTimer);

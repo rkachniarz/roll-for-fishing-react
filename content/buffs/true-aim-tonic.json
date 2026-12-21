@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/buff.schema.json",
+  "id": "true-aim-tonic",
+  "placeholder": true,
+  "name": "True-aim tonic",
+  "effects": [
+    {
+      "value": "castScatter",
+      "add": -100
+    }
+  ],
+  "duration": {
+    "minutes": 720
+  }
+}

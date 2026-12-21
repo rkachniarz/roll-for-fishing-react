@@ -56,6 +56,7 @@ import { momentOf } from './game.js';
 import { waterAt } from './features.js';
 import { moonNow, periodRule } from './moon.js';
 import { omenNow } from './omens.js';
+import { dropSpentChum } from './chum.js';
 
 /** @typedef {import('./state.js').GameState} GameState */
 /** @typedef {import('./state.js').PoolFish} PoolFish */
@@ -308,7 +309,8 @@ function turn(state, key, dice) {
     if (spawners.length && ownOf(pool).length >= meta.size && ownOf(pool).length < meta.size * rules.spawnCrowd) arrive(pick(spawners, dice.pool));
   }
 
-  const settled = settle(pool, { ...meta, at: state.time }, water, dice.pool);
+  // Chum that has run out is gone from the water (8.48, D280).
+  const settled = settle(pool, dropSpentChum({ ...meta, at: state.time }, state.time), water, dice.pool);
   state.escaped = { ...state.escaped, [key]: settled.pool };
   state.pools = { ...state.pools, [key]: settled.meta };
   return events;

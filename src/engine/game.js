@@ -76,6 +76,7 @@ import { moonNow } from './moon.js';
 import { conserve, tankMeals } from './barter.js';
 import { releasedSmall } from './standings.js';
 import { championAt, championClass, championSources, championsHere, findChampion, poolKey, removeChampion, updateChampions } from './champions.js';
+import { chumSources } from './chum.js';
 
 export { poolKey };
 
@@ -138,7 +139,8 @@ export const EVER_SUMMONED = 3;
  */
 
 /**
- * Every game value, from the character, its perks, its people (D277), the equipped items and the buffs.
+ * Every game value, from the character, its perks, its people (D277), the equipped items, the buffs and the chum in
+ * the water here.
  * @param {GameState} state
  * @param {import('./values.js').Source[]} [extra]  Sources that aren't part of
  *   the state, such as the ?dev bench's overrides; never saved.
@@ -162,6 +164,8 @@ export function valuesFor(state, extra = []) {
   sources.push(...championSources(state));
   // An adjustable line, set to a depth (D148).
   sources.push(...depthSources(state));
+  // Chum in the water here: the pool's, not the player's (8.48, D280).
+  sources.push(...chumSources(state));
   const values = deriveValues(state.character.stats, [...sources, ...extra]);
   // The cold and the night (R19.2, R19.3), which depend on the warmth the rest gives.
   const conditions = conditionSources(state, values.flat.warmth);
@@ -573,9 +577,10 @@ function rollLine(state, values, dice, feature = null, hit = null, champion = nu
       const chance = values.flat.fishAdvantageChance;
       const knighted = chance > 0 && dice.champions.roll100() <= chance;
       const kept = dice.line.roll20Kept(value('fishVantage').total + (knighted ? 1 : 0));
-      // A Cleric on the spot adds to every fish's roll; a Rogue to its own (D114).
+      // A Cleric on the spot adds to every fish's roll (D114), chum in the water may take off it (8.48, D280),
+      // each named by where it comes from; a Rogue adds to its own.
       const mods = [{ label: 'difficulty', value: fish.difficulty }];
-      if (values.flat.fishResistance) mods.push({ label: 'cleric', value: values.flat.fishResistance });
+      for (const part of values.parts.fishResistance) if (part.label !== 'base' && part.value) mods.push(part);
       const own = champion ? championClass(champion.class).resistance ?? 0 : 0;
       if (own) mods.push({ label: champion?.class ?? '', value: own });
       const required = kept.result + mods.reduce((sum, m) => sum + m.value, 0);

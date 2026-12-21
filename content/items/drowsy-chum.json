@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/item.schema.json",
+  "id": "drowsy-chum",
+  "placeholder": true,
+  "category": "consumable",
+  "name": "Drowsy chum",
+  "flavor": "It sinks slowly in a grey cloud. The fish that swim through it fight as if half asleep.",
+  "rarity": "uncommon",
+  "value": 8,
+  "use": {
+    "chum": {
+      "effects": [
+        {
+          "value": "fishResistance",
+          "add": -2
+        }
+      ]
+    }
+  }
+}

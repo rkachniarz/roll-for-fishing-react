@@ -75,6 +75,8 @@ and the art sheet at `/art.html` there.
 | `src/engine/standings.js` | Standings in play (8.39, D261): the player's standing with each group as points on the ladder, the green acts and the see-saw that spreads them, the dials between groups that the City's mood and the omens move, and the groups met at the inn |
 | `src/engine/inn-jobs.js` | The inn jobs (8.37, D258): filleting and the dishes for everyone, a job for each people on some days (wood, foraging, the larder), each job's effect on the pot apart from how it is played |
 | `src/engine/buffs.js` | Buffs from `content/buffs/`: potions, a night's rest; using a potion from the bags |
+| `src/engine/chum.js` | Chum (8.48, D280): thrown in the water at a spot, it works on that pool until sunrise, or grows its fish at once |
+| `src/engine/consumables.js` | The two consumable slots on the action bar (8.48, D280); using an item from the bags or a slot |
 | `src/engine/conditions.js` | The cold and night fishing, worked out from the state (R19.2, R19.3, D126) |
 | `src/engine/spawning.js` | The water's temperature, and who is spawning (D149) |
 | `src/engine/pool.js` | The fish under the surface at a spot (D139, D156, D157): stocking its pool, every pool's turn with each part of the day (leaving, predators, arrivals, spawners), the drift and the shoals, its room, which fish show as shadows and the one a cast lands on, the wizard's Look Underwater |

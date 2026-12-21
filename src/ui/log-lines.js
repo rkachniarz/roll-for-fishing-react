@@ -135,6 +135,11 @@ function describeEvent(e) {
     case 'mystery':
     case 'mystery-credit':
       return tParts(`log.${e.type}`, { item: itemLink(e.item) });
+    // Chum thrown in the water here (8.48, D280); one that makes the fish grow says how many did.
+    case 'chum-thrown':
+      return e.grown === undefined ? tParts('log.chum-thrown', { item: itemLink(e.item) }) : tParts('log.chum-grown', { item: itemLink(e.item), count: e.grown });
+    case 'chum-no-water':
+      return tParts('log.chum-no-water', { item: itemLink(e.item) });
     // An item that calls up an event (14.5) used where none comes.
     case 'use-nothing':
       return tParts('log.use-nothing', { item: itemLink(e.item) });

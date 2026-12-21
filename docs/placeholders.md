@@ -8,7 +8,7 @@ placeholder, then take its mark away (or the field's name from the list). The ga
 **Not here:** anything written by hand; this file is rebuilt from `content/`. The art's placeholders are listed under
 their `CR-n` task in `DEV_PLAN.md`.
 
-## buffs (17)
+## buffs (19)
 
 | id | what is a placeholder |
 |---|---|
@@ -27,6 +27,8 @@ their `CR-n` task in `DEV_PLAN.md`.
 | rested | all of it |
 | singed-hat | all of it |
 | snap-elixir | all of it |
+| steady-hand-draught | all of it |
+| true-aim-tonic | all of it |
 | veil-elixir | all of it |
 | warm-and-calm | text |
 
@@ -282,7 +284,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | yellow-perch | stew |
 | zander | stew |
 
-## items (51)
+## items (56)
 
 | id | what is a placeholder |
 |---|---|
@@ -293,7 +295,9 @@ their `CR-n` task in `DEV_PLAN.md`.
 | calming-draught | all of it |
 | canadian-waterweed | flavor |
 | chunk-of-amber | all of it |
+| drowsy-chum | all of it |
 | elven-cogwheel | all of it |
+| fattening-chum | all of it |
 | floating-water-plantain | flavor |
 | glimmer-draught | all of it |
 | goblin-alarm-bell | all of it |
@@ -306,6 +310,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | goblin-thunder-rod | all of it |
 | goblin-ticking-charm | all of it |
 | goblin-whirligig-rod | all of it |
+| greedy-chum | all of it |
 | guild-pouch | all of it |
 | guild-token | all of it |
 | heavyweight-heavy-weights | flavor, rarity, value |
@@ -330,7 +335,9 @@ their `CR-n` task in `DEV_PLAN.md`.
 | small-piece-of-amber | all of it |
 | snap-elixir | all of it |
 | spring-loaded-creel | all of it |
+| steady-hand-draught | all of it |
 | tin-hat | all of it |
+| true-aim-tonic | all of it |
 | veil-elixir | all of it |
 | warm-woolen-hat | all of it |
 | water-lobelia | flavor |

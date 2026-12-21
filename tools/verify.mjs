@@ -2392,6 +2392,86 @@ const addEquippables = async (page) => {
   await page.click('text=Add every equippable item');
 };
 
+// ---------- The consumable slots and chum (8.48, D280) ----------
+
+/** A save in slot 1 with these in the bags, loaded. */
+const withBagsLoaded = async (page, bags) => {
+  await page.evaluate((list) => {
+    const save = JSON.parse(localStorage.getItem('roll-for-fishing:save:1') ?? '{}');
+    save.bags = list;
+    localStorage.setItem('roll-for-fishing:save:1', JSON.stringify(save));
+  }, bags);
+  await page.reload();
+  await loadFrom(page, 1);
+  await page.waitForSelector('body[data-phase="idle"]', { timeout: 15000 });
+};
+
+await check('consumable slots: put chum in one, throw it, empty it; chum from the bags; a drag onto a slot (8.48)', DESKTOP, '?seed=1', async (page) => {
+  await withBagsLoaded(page, [
+    { id: 'greedy-chum', count: 3 },
+    { id: 'steady-hand-draught', count: 1 },
+  ]);
+  const first = page.locator('[data-ability="consumable-0"]');
+  const second = page.locator('[data-ability="consumable-1"]');
+  report('consumable slots: two on the bar', (await first.count()) === 1 && (await second.count()) === 1);
+  await first.click();
+  report('consumable slots: an empty one opens its picker', (await page.locator('#consumablePicker').count()) === 1);
+  report('consumable slots: the picker lists what can go in', (await page.locator('#consumablePicker .consumable-choice').count()) === 2);
+  await page.screenshot({ path: 'dist/verify/consumable-picker.png' });
+  await page.click('#consumablePicker .consumable-choice[data-item="greedy-chum"]');
+  report('consumable slots: chosen, the picker closes', (await page.locator('#consumablePicker').count()) === 0);
+  report('consumable slots: the slot shows the chum', (await first.getAttribute('data-item')) === 'greedy-chum');
+  report('consumable slots: and how many', ((await first.locator('.action-count').textContent()) ?? '') === '3', (await first.locator('.action-count').textContent()) ?? '');
+  // Its number key throws it, as a click does.
+  const key = (await first.locator('.action-key').textContent()) ?? '';
+  await page.keyboard.press(key);
+  report('consumable slots: its key throws the chum', /You throw \[?Greedy chum\]? in the water/.test(await logText(page)), await logText(page));
+  report('consumable slots: one used up', ((await first.locator('.action-count').textContent()) ?? '') === '2');
+  report('chum: on the buff bar while here', (await page.locator('.buff[data-id="chum-greedy-chum"]').count()) === 1);
+  const saved = await page.evaluate(() => {
+    const save = JSON.parse(localStorage.getItem('roll-for-fishing:save:1') ?? '{}');
+    const key = save.spot ? `${save.location}/${save.spot}` : save.location;
+    return { chum: save.pools?.[key]?.chum ?? [], slots: save.consumables ?? [] };
+  });
+  report('chum: kept in the pool, not on the player', saved.chum.length === 1 && saved.chum[0].id === 'greedy-chum', JSON.stringify(saved));
+  report('consumable slots: saved', saved.slots[0] === 'greedy-chum', JSON.stringify(saved.slots));
+  await page.screenshot({ path: 'dist/verify/consumable-slot.png' });
+  // A right-click opens the picker, to empty it.
+  await first.click({ button: 'right' });
+  report('consumable slots: a right-click opens the picker', (await page.locator('#consumablePicker').count()) === 1);
+  await page.click('#consumablePicker .consumable-clear');
+  report('consumable slots: emptied', (await first.getAttribute('data-item')) === null && (await first.locator('.action-count').textContent()) === '');
+  // Chum is thrown from the bags too.
+  await page.click('#bag');
+  await page.click('#tab-consumables');
+  await page.click(bagSlot('Greedy chum'), { button: 'right' });
+  // Two were left; one shows no count.
+  report('chum: thrown from the bags with a right-click', ((await page.locator(bagSlot('Greedy chum')).getAttribute('aria-label')) ?? '') === 'Greedy chum', (await page.locator(bagSlot('Greedy chum')).getAttribute('aria-label')) ?? '');
+  // A mouse drags a potion from the bags onto a slot, as in WoW.
+  const from = await centre(page, bagSlot('Steady-hand draught'));
+  const to = await centre(page, '[data-ability="consumable-1"]');
+  await page.mouse.move(from.x, from.y);
+  await page.mouse.down();
+  await page.mouse.move(from.x + 20, from.y, { steps: 3 });
+  report('consumable slots: dragging a potion lights them up', (await page.locator('[data-ability="consumable-1"].drop-ok').count()) === 1);
+  await page.mouse.move(to.x, to.y, { steps: 8 });
+  await page.mouse.up();
+  report('consumable slots: dragged onto a slot', (await second.getAttribute('data-item')) === 'steady-hand-draught');
+  report('consumable slots: the potion stays in the bags', (await page.locator(bagSlot('Steady-hand draught')).count()) === 1);
+});
+
+await check('consumable slots on a phone: a tap fills one, a tap uses it (8.48)', PHONE, '?seed=1', async (page) => {
+  await withBagsLoaded(page, [{ id: 'drowsy-chum', count: 1 }]);
+  await page.tap('[data-ability="consumable-0"]');
+  await page.tap('#consumablePicker .consumable-choice[data-item="drowsy-chum"]');
+  const slot = page.locator('[data-ability="consumable-0"]');
+  report('consumable slots on a phone: filled with a tap', (await slot.getAttribute('data-item')) === 'drowsy-chum');
+  await page.screenshot({ path: 'dist/verify/consumable-slot-phone.png' });
+  await slot.tap();
+  report('consumable slots on a phone: a tap throws it', /You throw \[?Drowsy chum\]? in the water/.test(await logText(page)), await logText(page));
+  report('consumable slots on a phone: none left, greyed', ((await slot.getAttribute('class')) ?? '').includes('unusable'), (await slot.getAttribute('class')) ?? '');
+});
+
 await check('equipment: drag, right-click, no rod', DESKTOP, '?dev&seed=1', async (page, tap) => {
   await addEquippables(page);
   await page.click('#player');

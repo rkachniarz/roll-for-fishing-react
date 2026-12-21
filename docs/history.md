@@ -1989,3 +1989,27 @@ check pass.
   is left out until the first visit and read through `tinkerOf`. **The window** (`tinkerPane`, `src/ui/panels.js`),
   after WoW's merchant: his words by standing, his stock with prices and Buy, the bags' takeable items to tap, the
   credit at the foot (`.tinker-credit`). Tests: `test/tinker.test.js`; the browser check "the Tinker's trade window".
+
+## The Alchemist's chum and two consumable slots (2026-12-21)
+
+- **8.48** The Alchemist's chum and two consumable slots (D280). **The Alchemist** has the owner's backstory in
+  `content/people/alchemist.json` (`story`, the key the Tinker's branch added for who someone is, never shown); the away days stay.
+  **Chum** (`src/engine/chum.js`): an item's `use.chum` (`schemas/item.schema.json`) has `effects`, game values for
+  every cast at the spot it was thrown at until the next sunrise, and/or `grow`, size bands every fish in that pool
+  grows at once. It is kept in the pool's record (`state.pools[key].chum`, the item and the game minute it ends), read
+  into `valuesFor` by `chumSources` only at that pool, dropped from the record at the pool's next turn once spent, and
+  shown on the buff bar there, green and not cancellable (`keep`, `src/ui/buffbar.js`). The growth draws from the
+  `pool` stream after `tendPool`, so a pool never looked at is stocked first. Three items, all traded by the
+  Alchemist for fish and a plant or a pebble: Greedy chum (`greedyChance` +100, so every fish that bites has something
+  on it), Drowsy chum (`fishResistance` −2; the fish's roll now names each part of it by its source, so the Cleric's
+  +3 still reads "cleric" and the chum's −2 the chum's name) and Fattening chum (every pool fish one band up).
+  **Two consumable slots** (`src/engine/consumables.js`, `src/ui/bars.js`, `src/ui/actionbar.js`): after the abilities
+  and the line's depth on the action bar, on the next number keys, shown once the bags hold anything usable; a slot
+  points at an item in the bags (`state.consumables`), shows its icon and how many, and greys with none left or the
+  line out. A tap or its key uses it (`useConsumable`: chum thrown, a potion drunk, an event item used, as a
+  right-click in the bags is); a tap on an empty slot, or a right-click or long press on a filled one, opens a picker
+  over the scene (as the depth picker) with "Empty slot"; a mouse can drag a bag item onto a slot. **Two potions** the
+  buff machinery already does: the Steady-hand draught (+5 Fishing Skill, 12 casts) and the True-aim tonic
+  (`castScatter` −100, 12 hours). No save version: both are left out of an older save, which reads as none.
+  Tests: `test/chum.test.js`; verify's "consumable slots" checks (desktop: the picker, the key, the buff bar, the save,
+  the right-click, a throw from the bags, a drag onto a slot; a phone: a tap fills and a tap throws).

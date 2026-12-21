@@ -118,6 +118,10 @@ export function tipFor(thing) {
   // A potion (R18.8): what it gives when used.
   const buff = item.use ? content.buffs?.[item.use.buff] : null;
   if (buff) lines.push({ text: t('tip.use', { buff: t(buff.name), effects: effectsText(buff.effects), duration: durationText(buff.duration) }), tone: 'good' });
+  // Chum (8.48, D280): what it does to the water it is thrown in.
+  const chum = item.use?.chum;
+  if (chum?.effects?.length) lines.push({ text: t('tip.chum', { effects: effectsText(chum.effects) }), tone: 'good' });
+  if (chum?.grow) lines.push({ text: t('tip.chumGrow', { bands: chum.grow }), tone: 'good' });
   // No sell price: there's no money, only barter (D85).
   // Its picture too, as a fish's (D119).
   return { title: itemName(thing.id), colour: rarityColour(item.rarity), icon: iconName(thing), lines };

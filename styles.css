@@ -1896,6 +1896,40 @@ button.perk[aria-pressed='true'] {
   }
 }
 
+/* The two consumable slots (8.48, D280), after the abilities with a gap, as WoW's bar keeps a potion apart: the
+   item's icon, how many are in the bags in the corner; empty, a dashed tile to put one in. */
+.action-slot:not(.action-slot ~ .action-slot) {
+  margin-left: 8px;
+}
+
+.action-slot .icon {
+  width: var(--icon);
+  height: var(--icon);
+}
+
+.action-slot.empty {
+  border-style: dashed;
+}
+
+.action-count {
+  position: absolute;
+  right: 2px;
+  bottom: 1px;
+  font-size: calc(13px * var(--type));
+  font-weight: 600;
+  line-height: 1;
+  color: #fff;
+  text-shadow: 1px 1px 0 #000;
+}
+
+.action.drop-ok {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.action.drop-over {
+  box-shadow: 0 0 0 3px #ffffff;
+}
+
 /* ---------- The map (12.1) ---------- */
 
 /* Over everything but the dialogs; the paper as big as the screen allows, in
@@ -2196,6 +2230,41 @@ button.perk[aria-pressed='true'] {
 }
 
 .depth-close {
+  margin-top: 10px;
+}
+
+/* A consumable slot's picker (8.48, D280): the depth picker's window, a list of what can go in the slot. */
+.consumable-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.consumable-choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 6px 2px 2px;
+  font: inherit;
+  font-variant-ligatures: none;
+  text-align: left;
+  color: var(--text);
+  background: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.consumable-choice .icon {
+  width: var(--icon);
+  height: var(--icon);
+}
+
+.consumable-choice.chosen {
+  border-color: var(--accent);
+}
+
+.consumable-clear {
+  display: block;
   margin-top: 10px;
 }
 

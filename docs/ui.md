@@ -224,7 +224,7 @@ gets a white ring, a slot it may go to an `--accent` ring.
 | The red error frame | Red words near the scene's top, fading; the same again starts over (`src/ui/errors.js`) | D83 |
 | Combat text | How the strike went floats up from the bobber (`src/ui/floater.js`) | D82 |
 | The game menu | A box in the middle of the scene, not a pane | D94 |
-| The action bar | Cooldowns over a darkened button, a glow when lit (Overpower after a dodge), greyed when unusable | D96, D120 |
+| The action bar | Cooldowns over a darkened button, a glow when lit (Overpower after a dodge), greyed when unusable; two consumable slots after the abilities, an item's icon and how many are in the bags, an item dragged onto one from the bags (8.48) | D96, D120, D280 |
 | The talent point | The character button glows with a dot while a perk waits | D96 |
 | The gossip and quest windows | Events: a title beside a round portrait, text, choices in gold; the inn's jobs (`jobsPane`, `src/ui/panels.js`): the innkeeper's words, then each job a line in gold to click, what it does under it, greyed when not open | D84, D123, D142, D258 |
 | Right-click menus | A fish's options in the bucket (`src/ui/menu.js`) | R21.1 |

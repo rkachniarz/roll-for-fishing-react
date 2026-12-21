@@ -18,8 +18,9 @@ new one. The third track, **the 3D handoff** (`3D.n`), writes the brief for a 3D
 its own; it never blocks the other two.
 
 **Where things stand (2026-12-21):** Phases 1 to 7, 10 and 12 to 16 are done, with the testers' fixes (T.1–T.4);
-Phases 8, 9, 11 and 17 are partly done. Every refined task is built, the latest 8.15, the peoples in play (D277), and 8.47, the Tinker's trade (D279): scrap credit for scrap and unwanted
-gear, spent on his changing stock. The game plays as a demo
+Phases 8, 9, 11 and 17 are partly done. Every refined task is built, the latest 8.15, the peoples in play (D277); 8.47, the Tinker's trade (D279): scrap
+credit for scrap and unwanted gear, spent on his changing stock; and 8.48, the Alchemist's chum and two consumable
+slots on the action bar (D280). The game plays as a demo
 with fewer spots ([docs/locations.md](docs/locations.md), D228). **Open:** refining Tier 2/3 (the event words for the threads, Q-40, 8.3, the Mage Tower, the fish
 lover, the lost fishers); then the lower river (8.28), the rest of the town and supplies
 (8.3, 8.8), the dice's feel and the installable game (9.5, 9.6), folklore events and balance by simulation
@@ -30,7 +31,8 @@ presentation tasks are parked for the 3D game, and the close-up at the water is 
 (8.32 to 8.37), the harvest (8.35), the City's mood (8.38), the standings (8.39), the player record (8.40),
 Ferrstad's mood (8.42), deleting a save (8.43), the caravan (8.44: its art sheet testbed, "The dwarves' caravan, a
 year by seed"), the grain trade (8.45: "The grain trade, years by seed"), the peoples in play (8.15: a guest's
-greeting at the inn, a people's stat in the character pane, its own group Liked in the Reputation tab) and the Tinker's trade window (8.47).
+greeting at the inn, a people's stat in the character pane, its own group Liked in the Reputation tab), the Tinker's trade window (8.47) and the Alchemist's
+chum and the two consumable slots (8.48).
 
 **The owner's questions** are in three places: [docs/REVIEW.md](docs/REVIEW.md) (Claude's guesses, for the owner to
 check), [docs/dialogue.md](docs/dialogue.md) (where dialogue should live, 8.16) and
@@ -80,7 +82,7 @@ testers' fixes, T.1–T.4. The done tasks of the phases below are there too.
 
 ## Phase 8: World and town
 
-Done, each in history.md: 8.1, 8.2, 8.4–8.7, 8.9, 8.12, 8.13, 8.15–8.27, 8.29–8.45, 8.47 and 8.49. The town, the inn, barter,
+Done, each in history.md: 8.1, 8.2, 8.4–8.7, 8.9, 8.12, 8.13, 8.15–8.27, 8.29–8.45, 8.47–8.49. The town, the inn, barter,
 the stew and the Alchemist came with Phase 10 (D123); the owner's map (D161) took the place of 8.1's placeholder
 shapes.
 
@@ -212,30 +214,17 @@ each as they come):
     items to his stock for good (Claude's suggestion, not answered).
   - **Crafting** (8.3): recipes from parts the player fishes up.
 - **The Alchemist** (an orc, D188; a shop in town with hours, D123; `content/people/alchemist.json`,
-  `content/vendors/alchemist.json`): who they are, their house, and what they make.
-  *The owner's notes (2026-12-20):*
-  - **Who they are:** a steppe nomad who hates travelling, mostly because of their hoarding nature. Came to the Old
-    Crossroads on a red moon pilgrimage (the Wild Folk's blood moon pilgrimage, `docs/ideas.md`, "Kyzył Kagan and
-    the blood moon") and never left.
-  - **Their house:** the tent eventually became a small house, built by the Tinker. No bed: they sleep on a chair
-    (the shop's "asleep" line already has them asleep in a chair). The entire house is the lab, ingredient storage,
-    notes and books.
-  - **What they make:** potions, chum and (the owner thought said before) bait. Example potions: +5 fishing skill for the next 12
-    casts; swap Fish Find and Stuff Find (stuff comes up where a fish would); ignore debuffs for 12 hours; no
-    scatter for 12 hours. Example chum: all fish are greedy for the rest of the day; every fish in the pool grows one
-    size; −2 to the fish's dice.
-  - **Recipes past still water:** the basic recipes beyond still water's are unlocked by bringing them local plants
-    to study. Bring one, and they start a research, which is rolled: they need 1d6 more of that plant, and say how
-    many on the next visit.
-  *Then (2026-12-20):* the Alchemist came first: 20 years by the lake (`alchemist.json`), so they were there to
-  heal the Tinker (15). The hate is for moving with all their hoard, not for going out: the shop's away days ("Off
-  to get ingredients") stay. A finished research opens every recipe that plant goes into, each plant a research of
-  its own. Chum works at the spot it is thrown at (its pool), not as a buff on the player.
-  *Then (2026-12-20):* **recipes wait:** a bag of beans to work out together with the items, not yet; the research
-  above stands as the owner's note until then. **Chum** is thrown from the bag, or put into one of **two consumable
-  slots**, which sit on the action bar as the abilities picked while levelling do (D96, D120). **Bait:** nothing
-  written says the Alchemist makes it; the docs give "the best bait you can get" to the Wild Folk, who bring it to
-  the inn (`docs/ideas.md`, "Who comes, bringing and wanting what"). Whether the Alchemist makes some too is open.
+  `content/vendors/alchemist.json`). Who they are, their house, chum, two potions and the two consumable slots are
+  built (8.48, D280). Still open from the owner's notes (2026-12-20):
+  - **Recipes wait:** a bag of beans to work out together with the items, not yet. The owner's note stands until
+    then: the basic recipes beyond still water's are unlocked by bringing the Alchemist local plants to study. Bring
+    one, and they start a research, which is rolled: they need 1d6 more of that plant, and say how many on the next
+    visit. A finished research opens every recipe that plant goes into, each plant a research of its own.
+  - **The other two potions:** swap Fish Find and Stuff Find (stuff comes up where a fish would), and ignore debuffs
+    for 12 hours. Both need engine work the buff machinery doesn't do yet.
+  - **Bait:** nothing written says the Alchemist makes it; the docs give "the best bait you can get" to the Wild
+    Folk, who bring it to the inn (`docs/ideas.md`, "Who comes, bringing and wanting what"). Whether the Alchemist
+    makes some too is open.
 - **A better window for barter and hand-in quests,** after WoW's crafting order screen (D29); 8.8's hand-ins would
   use it.
 - **Kitchen tools as the inn's upgrades** (8.3, R10.4): the player gets tools and hands them to the inn (a vegetable
@@ -674,7 +663,9 @@ The owner's list of 2026-12-13, CR-23 and CR-24, is done.
   Heavyweight heavy weights, the Paralysing rod and the Adjustable line. From 8.39: the Small Piece of Amber and the
   Chunk of Amber, on default icons, their flavour Claude's. From 8.47 (D279): the Tinker's wares (the Riveted rod,
   Wire-leader line, Brass bell bobber, Tin hat, Spring-loaded creel) and the Mystery contraption, on default icons,
-  their names and flavour Claude's; the bobber's brass colours Claude's; the Clockwork hum buff.*
+  their names and flavour Claude's; the bobber's brass colours Claude's; the Clockwork hum buff. From 8.48: Greedy chum, Drowsy chum, Fattening chum, the
+  Steady-hand draught and the True-aim tonic, on the default consumable icon (chum drawn as a potion), their names and
+  flavour Claude's.*
 - [ ] **CR-5** The town and its people (8.3, 8.6, 8.9): the inn, the scrap dealer, the Alchemist, the cat, and the
   portraits. *Replaces the squares and triangles: the town's buildings, the room and the aquarium (the room and the inn's main room now 3D
   box block-outs after the owner's plans, `src/scene/blockout.js`, still placeholders; the inn's big table, its own spot,
