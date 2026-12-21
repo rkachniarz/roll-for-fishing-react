@@ -17,19 +17,20 @@ listed under the creative task that will replace it, so nothing is forgotten; a 
 new one. The third track, **the 3D handoff** (`3D.n`), writes the brief for a 3D version of the game, a project of
 its own; it never blocks the other two.
 
-**Where things stand (2026-12-20):** Phases 1 to 7, 10 and 12 to 16 are done, with the testers' fixes (T.1–T.4);
-Phases 8, 9, 11 and 17 are partly done. Every refined task is built, the latest 8.45, the grain trade (D273): the
-Breadbasket's harvest making tariff trouble likelier. The game plays as a demo
-with fewer spots ([docs/locations.md](docs/locations.md), D228). **Open:** refining Tier 2/3 (the event words for the threads, Q-40, 8.15, 8.3, the Mage Tower, the fish
-lover, the lost fishers); then the lower river (8.28), the rest of the town, supplies and the peoples
-(8.3, 8.8, 8.15), the dice's feel and the installable game (9.5, 9.6), folklore events and balance by simulation
+**Where things stand (2026-12-21):** Phases 1 to 7, 10 and 12 to 16 are done, with the testers' fixes (T.1–T.4);
+Phases 8, 9, 11 and 17 are partly done. Every refined task is built, the latest 8.15, the peoples in play (D277): each
+people's stat, its start with its own, `{race}` kept from one's own people, greetings, a perk per people. The game plays as a demo
+with fewer spots ([docs/locations.md](docs/locations.md), D228). **Open:** refining Tier 2/3 (the event words for the threads, Q-40, 8.3, the Mage Tower, the fish
+lover, the lost fishers); then the lower river (8.28), the rest of the town and supplies
+(8.3, 8.8), the dice's feel and the installable game (9.5, 9.6), folklore events and balance by simulation
 (11.10, 11.15), and the creative track (`CR-n`). **Since D267 and D268 (2026-12-19):** the owner's 3D direction, Phase 17
 (looking closer, the rod's cast, full screen by taller paintings) and the 3D handoff's track (`3D.n`), in three.js. **Since D271 (2026-12-19):** the simulation first, everything that isn't graphics; the 3D game is
 built afterwards and hooked up to the engine, and this game stays for prototypes and placeholders. Phase 17's
 presentation tasks are parked for the 3D game, and the close-up at the water is off, behind `?closeup`. **Not yet seen by the owner in a browser:** the inn and the stew
 (8.32 to 8.37), the harvest (8.35), the City's mood (8.38), the standings (8.39), the player record (8.40),
 Ferrstad's mood (8.42), deleting a save (8.43), the caravan (8.44: its art sheet testbed, "The dwarves' caravan, a
-year by seed") and the grain trade (8.45: "The grain trade, years by seed").
+year by seed"), the grain trade (8.45: "The grain trade, years by seed") and the peoples in play (8.15: a guest's
+greeting at the inn, a people's stat in the character pane, its own group Liked in the Reputation tab).
 
 **The owner's questions** are in three places: [docs/REVIEW.md](docs/REVIEW.md) (Claude's guesses, for the owner to
 check), [docs/dialogue.md](docs/dialogue.md) (where dialogue should live, 8.16) and
@@ -79,7 +80,7 @@ testers' fixes, T.1–T.4. The done tasks of the phases below are there too.
 
 ## Phase 8: World and town
 
-Done, each in history.md: 8.1, 8.2, 8.4–8.7, 8.9, 8.12, 8.13, 8.16–8.27 and 8.29–8.45. The town, the inn, barter,
+Done, each in history.md: 8.1, 8.2, 8.4–8.7, 8.9, 8.12, 8.13, 8.15–8.27 and 8.29–8.45. The town, the inn, barter,
 the stew and the Alchemist came with Phase 10 (D123); the owner's map (D161) took the place of 8.1's placeholder
 shapes.
 
@@ -106,20 +107,6 @@ shapes.
 - [ ] **8.28** The lower river, working differently (the owner, 2026-12-09, D228): how it is reached and what is
   there, still the owner's to say. Today it is noticed after 20 casts at the river, and the bottle quest sends the
   player there; both wait, out of play, while it is off.
-
-- [ ] **8.15** The peoples in play (D188, refined by D277, 2026-12-20). To build:
-  - [ ] Stats from the people, worked out and never stored: dwarf +1 Loot Find, human +1 Luck (through `luckOf`),
-    orc +1 Fish Find.
-  - [ ] Starting standing at the bottom of Liked with one's own: dwarf the Dwarves of Ferrstad, human the City, orc
-    the Wildlands; no see-saw at the start; old saves too (a migration or worked out, Claude's call).
-  - [ ] An event condition on the player's people, for choices and rewards (documented in `docs/events.md`); no event
-    uses it yet.
-  - [ ] `{race}` never from one's own people: `{race|word}` in event text for when they match; chatter and greeting
-    lines with `{race}` drawn only when the peoples differ, and only in greetings and calls; the content check refuses
-    a bare `{race}` in a speaker's line.
-  - [ ] Greetings: a person tapped greets first, by standing and whether the peoples differ; placeholder lines.
-  - [ ] Perks limited to a people, as to a class; one placeholder perk per people (under CR-10 or a new `CR-n`).
-  - [ ] Eye heights by people (dwarf shortest, orc tallest), Claude's guess, in the 3D brief and as a knob.
 
 ## Phase 9: Balance and finish
 
@@ -517,8 +504,9 @@ the owner or a place in a phase.
   the fish glides to a new place (the line goes where it is headed) has never been looked at.
 - **Faces:** a face has only been seen in screenshots and on the art sheet, never on the owner's phone; the creator's
   sticky face over a scrolled parts list has only been seen in headless Chromium. The scrap dealer has a face but
-  no event to show it in yet (8.3); the junk collector's shows in her pop-up (8.12). The player's people changes nothing in play
-  until 8.15.
+  no event to show it in yet (8.3); the junk collector's shows in her pop-up (8.12).
+- **The peoples in play (8.15):** tested in node only. Greetings are only for the inn's crowd: the named people a tap
+  opens an event for greet no one, and nothing yet says `{race|word}` or `needs: people` in an event.
 - **The junk collector (8.12):** her coming from the meter at the three spots has been tested in node only; the
   browser check starts her from the bench.
 - **Uncredited icons:** the fish and item icons drawn from Commons photos (D97, D98) aren't in `assets/CREDITS.md`;
@@ -791,7 +779,8 @@ The owner's list of 2026-12-13, CR-23 and CR-24, is done.
   written yet: the fish race's two other event ideas from the owner's prototype, a frightened fish asking to be led
   home past the pike, and a spawning run to beat a rival to the gravel.
 - [ ] **CR-12** Names: the spots (placeholder names since D101), the "Greedy" and "Bent" marks on fish (D106), and the
-  perks' names and texts (all Claude's). *Placeholders:* those in `content/` (the perks, the Queasy debuff, the fight
+  perks' names and texts (all Claude's), with the three perks limited to a people (8.15, D277: Stone Patience, Make
+  Do, River Blood, one per people). *Placeholders:* those in `content/` (the perks, the Queasy debuff, the fight
   styles, the taste lines) are listed in `docs/placeholders.md`; in `PLACEHOLDER_UI` (`src/strings.js`), the log's
   and dialog's words for finds, Polish and the white item's XP (16.5, 16.7: `log.found-choice`, `log.gutted-choice`,
   `log.polished`, `log.found-xp`, `log.item-xp`, `find.title`, `value.whiteItemXp`), Jump In's log lines (16.12:
@@ -801,7 +790,8 @@ The owner's list of 2026-12-13, CR-23 and CR-24, is done.
   orders (8.3, 8.6, 8.8, 8.12), and every guest, regular and named person since. *Placeholders:* the events, chatter,
   people's roles and the rules files' words (`city.json`, `ferrstad.json`, `reputation.json`, `jobs.json` in
   `content/rules/`) are listed in `docs/placeholders.md`, the owner's own lines among them, edited; in
-  `PLACEHOLDER_UI` (`src/strings.js`), Phase 10's log lines, the Reputation tab's words and a step crossed (8.39:
+  `PLACEHOLDER_UI` (`src/strings.js`), Phase 10's log lines, the greetings a person tapped says first (8.15, D277:
+  `content/chatter/greetings.json`), the Reputation tab's words and a step crossed (8.39:
   `journal.tab.*`, `reputation.none`, `log.standing`), the log's "You land …" (8.30: `log.event-landed`), and the
   two lines for spots out of the demo (8.26: `error.notInDemo`, `map.notInDemo`).
 - [ ] **CR-16** Stew buffs and potions (R19.4): every fish's stew buff was set by rule (D127), the potions' by the

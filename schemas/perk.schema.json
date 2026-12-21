@@ -16,6 +16,10 @@
       "description": "The class it belongs to (an id from content/classes/), or \"any\" for a universal perk, offered on the levels in content/rules/levels.json.",
       "$ref": "common.schema.json#/definitions/id"
     },
+    "people": {
+      "description": "Offered only to a player of this people (8.15, D277), as `class` limits a perk to a class: human, dwarf or orc. Left out, any people.",
+      "enum": ["human", "dwarf", "orc"]
+    },
     "level": {
       "description": "A class perk's level. Each class has one perk at level 1 and two (a passive and an active) at each later class level, to choose between. A class perk with no level is offered to that class on the universal levels, among the universal perks (D139).",
       "type": "integer",

@@ -13,7 +13,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 
 **Files:** `content/rules/new-game.json`, `content/rules/player.json`, `schemas/common.schema.json`, `schemas/game-values.schema.json`, `schemas/new-game.schema.json`, `schemas/player.schema.json`, `src/dice.js`, `src/engine/player.js`, `src/engine/schedule.js`, `src/engine/state.js`, `src/engine/values.js`, `src/rng.js`, `src/save.js`, `src/settings.js`.
 
-**Tests:** `test/abilities.test.js`, `test/audio.test.js`, `test/buffbar.test.js`, `test/caravan.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/city.test.js`, `test/clouds.test.js`, `test/content.test.js`, `test/crowd.test.js`, `test/demo.test.js`, `test/dice.test.js`, `test/effects.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/ferrstad.test.js`, `test/fish-race.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/harvest.test.js`, `test/inn-jobs.test.js`, `test/inn.test.js`, `test/league.test.js`, `test/main-quest.test.js`, `test/minigame-skill.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/old-cat.test.js`, `test/omens.test.js`, `test/people.test.js`, `test/perks.test.js`, `test/player.test.js`, `test/rng.test.js`, `test/sky.test.js`, `test/standings.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
+**Tests:** `test/abilities.test.js`, `test/audio.test.js`, `test/buffbar.test.js`, `test/caravan.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/city.test.js`, `test/clouds.test.js`, `test/content.test.js`, `test/crowd.test.js`, `test/demo.test.js`, `test/dice.test.js`, `test/effects.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/ferrstad.test.js`, `test/fish-race.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/harvest.test.js`, `test/inn-jobs.test.js`, `test/inn.test.js`, `test/league.test.js`, `test/main-quest.test.js`, `test/minigame-skill.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/old-cat.test.js`, `test/omens.test.js`, `test/people.test.js`, `test/peoples.test.js`, `test/perks.test.js`, `test/player.test.js`, `test/rng.test.js`, `test/sky.test.js`, `test/standings.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
 
 **Requirements** (`docs/spec.md`): R1, R2.2, R2.3, R2.4, R3.1, R3.3, R3.4, R3.5, R3.6, R4.2, R5.1, R5.2, R5.3, R6.1, R6.6, R8.5, R8.6, R9.1, R10, R10.8, R11.1, R11.8, R12, R13.1, R14, R15.5, R17.3, R17.5, R17.6, R18.2, R19.1, R19.2, R19.4, R19.5, R20.3.
 
@@ -145,6 +145,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - D264 Deleting a save: WoW's typed confirmation
 - D272 The dwarves' caravan, a sim of its own
 - D274 Two calls from Review 5
+- D277 The peoples in play
 
 ## The cast, the bite and the catch
 
@@ -152,7 +153,7 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 
 **Files:** `content/fish/`, `content/features/`, `content/tables/`, `content/rules/depth.json`, `content/rules/fight-styles.json`, `content/rules/fish-preferences.json`, `content/rules/size-bands.json`, `content/rules/weight.json`, `schemas/depth.schema.json`, `schemas/feature.schema.json`, `schemas/fight-styles.schema.json`, `schemas/fish-preferences.schema.json`, `schemas/fish.schema.json`, `schemas/size-bands.schema.json`, `schemas/table.schema.json`, `schemas/weight.schema.json`, `src/engine/cast.js`, `src/engine/features.js`, `src/engine/fish.js`, `src/engine/game.js`, `src/engine/tables.js`.
 
-**Tests:** `test/abilities.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/demo.test.js`, `test/docs.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/lens.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/old-cat.test.js`, `test/omens.test.js`, `test/perks.test.js`, `test/standings.test.js`, `test/stew.test.js`, `test/town.test.js`.
+**Tests:** `test/abilities.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/demo.test.js`, `test/docs.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/lens.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/old-cat.test.js`, `test/omens.test.js`, `test/peoples.test.js`, `test/perks.test.js`, `test/standings.test.js`, `test/stew.test.js`, `test/town.test.js`.
 
 **Requirements** (`docs/spec.md`): R1.5, R2, R2.1, R2.3, R2.4, R2.5, R2.9, R3, R3.1, R3.2, R3.3, R3.4, R3.5, R3.6, R4.1, R4.2, R4.5, R5.1, R5.2, R8.10, R10.8, R11.4, R11.8, R12, R12.7, R14, R14.3, R15.2, R17.1, R19.1, R19.2, R19.3, R19.4, R19.5, R20.3, R21.1.
 
@@ -282,6 +283,7 @@ Casting, the line rolled when it goes out, striking, the fight, what comes up an
 - D269 The rod names its casting mechanic
 - D270 The water is fished from a close-up, and only the bobber strikes _(refined by D271)_
 - D271 The simulation first; presentation waits for the 3D game _(refined by D274, D276)_
+- D277 The peoples in play
 
 ## Life under the surface
 
@@ -627,7 +629,7 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 
 **Files:** `content/classes/`, `content/perks/`, `content/buffs/`, `content/items/`, `content/sets/`, `content/vendors/`, `content/rules/harvest.json`, `content/rules/levels.json`, `content/rules/names.json`, `content/rules/pantry.json`, `content/rules/stew.json`, `schemas/buff.schema.json`, `schemas/class.schema.json`, `schemas/harvest.schema.json`, `schemas/item.schema.json`, `schemas/levels.schema.json`, `schemas/names.schema.json`, `schemas/pantry.schema.json`, `schemas/perk.schema.json`, `schemas/set.schema.json`, `schemas/stew.schema.json`, `schemas/vendor.schema.json`, `src/engine/abilities.js`, `src/engine/barter.js`, `src/engine/buffs.js`, `src/engine/character.js`, `src/engine/equipment.js`, `src/engine/gear.js`, `src/engine/harvest.js`, `src/engine/inn-jobs.js`, `src/engine/knowledge.js`, `src/engine/perks.js`, `src/engine/stew.js`, `src/ui/pot-picture.js`.
 
-**Tests:** `test/abilities.test.js`, `test/caravan.test.js`, `test/demo.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/game.test.js`, `test/harvest.test.js`, `test/inn-jobs.test.js`, `test/inn.test.js`, `test/main-quest.test.js`, `test/minigames.test.js`, `test/perks.test.js`, `test/standings.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`, `test/town.test.js`.
+**Tests:** `test/abilities.test.js`, `test/caravan.test.js`, `test/demo.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/game.test.js`, `test/harvest.test.js`, `test/inn-jobs.test.js`, `test/inn.test.js`, `test/main-quest.test.js`, `test/minigames.test.js`, `test/peoples.test.js`, `test/perks.test.js`, `test/standings.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`, `test/town.test.js`.
 
 **Requirements** (`docs/spec.md`): R1.5, R2.1, R2.9, R3.6, R4.4, R4.5, R4.6, R5.2, R5.3, R6.1, R6.3, R8.1, R8.2, R8.4, R8.5, R8.10, R10.2, R11.2, R11.8, R12, R12.7, R13.4, R17.5, R17.6, R18, R18.2, R18.3, R18.4, R18.5, R18.7, R18.8, R19.4, R19.5, R21, R21.1.
 
@@ -737,6 +739,7 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 - D269 The rod names its casting mechanic
 - D272 The dwarves' caravan, a sim of its own
 - D273 The grain trade: Ferrstad can't feed itself
+- D277 The peoples in play
 
 ## Places, events and the town
 
@@ -744,7 +747,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 
 **Files:** `content/chatter/`, `content/events/`, `content/locations/`, `content/rules/demo.json`, `docs/quests.md`, `schemas/chatter.schema.json`, `schemas/demo.schema.json`, `schemas/location.schema.json`, `src/engine/chatter.js`, `src/engine/events.js`, `src/engine/hotspots.js`, `src/scene/blockout.js`, `src/ui/event-words.js`, `src/ui/map.js`, `tools/event-text.mjs`, `tools/map.py`, `tools/quests.mjs`.
 
-**Tests:** `test/blockout.test.js`, `test/chatter.test.js`, `test/city.test.js`, `test/crowd.test.js`, `test/demo.test.js`, `test/docs.test.js`, `test/events.test.js`, `test/ferrstad.test.js`, `test/fish-race.test.js`, `test/game.test.js`, `test/harvest.test.js`, `test/inn.test.js`, `test/league.test.js`, `test/main-quest.test.js`, `test/minigames.test.js`, `test/old-cat.test.js`, `test/player.test.js`, `test/quests.test.js`, `test/standings.test.js`, `test/swamp-ways.test.js`, `test/town.test.js`.
+**Tests:** `test/blockout.test.js`, `test/chatter.test.js`, `test/city.test.js`, `test/crowd.test.js`, `test/demo.test.js`, `test/docs.test.js`, `test/events.test.js`, `test/ferrstad.test.js`, `test/fish-race.test.js`, `test/game.test.js`, `test/harvest.test.js`, `test/inn.test.js`, `test/league.test.js`, `test/main-quest.test.js`, `test/minigames.test.js`, `test/old-cat.test.js`, `test/peoples.test.js`, `test/player.test.js`, `test/quests.test.js`, `test/standings.test.js`, `test/swamp-ways.test.js`, `test/town.test.js`.
 
 **Requirements** (`docs/spec.md`): R2.8, R3.1, R3.4, R4.2, R4.5, R6.7, R7.3, R8.10, R10, R10.2, R10.7, R10.8, R11.1, R11.2, R11.8, R12, R14, R15.2, R16.4, R17.1, R17.2, R17.3, R17.4, R17.6, R18.2, R18.4, R19.1.
 
@@ -877,6 +880,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 - D261 Standings in play: the reputation pane, the see-saw and the dials between groups
 - D262 The player record: progress kept across characters _(refined by D274)_
 - D263 Ferrstad's mood, a sister to the City's _(refined by D272)_
+- D277 The peoples in play
 
 ## Minigames
 
@@ -960,11 +964,11 @@ Small games an event switches to (`play:`, 14.1): what each rolls when it starts
 
 ## People: faces and names
 
-How people look and what they are called: the parts and colours of a face, portraits drawn from them, the peoples' names, the named people and what they hold (group, home, traits, goals: D240), the generator that rolls it for anyone else and their jobs, who is in the inn (the dice mock, D242) and where they stand in it (the crowd, D256), the City's mood that travellers bring to it (D260) and Ferrstad's that dwarves bring (D263), the dwarves' caravan as a sim of its own and the grain trader who waits for it (D272, D273), the player's standing with each group and the dials between groups (the see-saw, D261), strangers, the player's look.
+How people look and what they are called: the parts and colours of a face, portraits drawn from them, the peoples' names, the named people and what they hold (group, home, traits, goals: D240), the generator that rolls it for anyone else and their jobs, who is in the inn (the dice mock, D242) and where they stand in it (the crowd, D256), the City's mood that travellers bring to it (D260) and Ferrstad's that dwarves bring (D263), the dwarves' caravan as a sim of its own and the grain trader who waits for it (D272, D273), the player's standing with each group and the dials between groups (the see-saw, D261), strangers, the player's look, and what the player's people changes in play (stats, Luck, the start with their own, `{race}`, greetings, perks, eye heights: D277).
 
-**Files:** `content/names/`, `content/people/`, `content/rules/caravan.json`, `content/rules/city.json`, `content/rules/ferrstad.json`, `content/rules/homes.json`, `content/rules/jobs.json`, `content/rules/personality.json`, `content/rules/reputation.json`, `content/rules/standings.json`, `schemas/caravan.schema.json`, `schemas/city.schema.json`, `schemas/ferrstad.schema.json`, `schemas/homes.schema.json`, `schemas/jobs.schema.json`, `schemas/name-list.schema.json`, `schemas/person.schema.json`, `schemas/personality.schema.json`, `schemas/reputation.schema.json`, `schemas/standings.schema.json`, `src/engine/caravan.js`, `src/engine/city.js`, `src/engine/crowd.js`, `src/engine/inn.js`, `src/engine/looks.js`, `src/engine/people.js`, `src/engine/standings.js`, `src/scene/faces.js`, `tools/face-template.mjs`, `tools/names.mjs`.
+**Files:** `content/names/`, `content/people/`, `content/chatter/greetings.json`, `content/rules/caravan.json`, `content/rules/city.json`, `content/rules/ferrstad.json`, `content/rules/homes.json`, `content/rules/jobs.json`, `content/rules/peoples.json`, `content/rules/personality.json`, `content/rules/reputation.json`, `content/rules/standings.json`, `schemas/caravan.schema.json`, `schemas/city.schema.json`, `schemas/ferrstad.schema.json`, `schemas/homes.schema.json`, `schemas/jobs.schema.json`, `schemas/name-list.schema.json`, `schemas/peoples.schema.json`, `schemas/person.schema.json`, `schemas/personality.schema.json`, `schemas/reputation.schema.json`, `schemas/standings.schema.json`, `src/engine/caravan.js`, `src/engine/city.js`, `src/engine/crowd.js`, `src/engine/inn.js`, `src/engine/looks.js`, `src/engine/people.js`, `src/engine/peoples.js`, `src/engine/standings.js`, `src/scene/faces.js`, `tools/face-template.mjs`, `tools/names.mjs`.
 
-**Tests:** `test/caravan.test.js`, `test/city.test.js`, `test/crowd.test.js`, `test/ferrstad.test.js`, `test/harvest.test.js`, `test/inn-jobs.test.js`, `test/inn.test.js`, `test/people.test.js`, `test/standings.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`.
+**Tests:** `test/caravan.test.js`, `test/city.test.js`, `test/crowd.test.js`, `test/events.test.js`, `test/ferrstad.test.js`, `test/harvest.test.js`, `test/inn-jobs.test.js`, `test/inn.test.js`, `test/people.test.js`, `test/peoples.test.js`, `test/standings.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`, `test/town.test.js`.
 
 **Requirements** (`docs/spec.md`): R7.3.
 
@@ -999,6 +1003,7 @@ How people look and what they are called: the parts and colours of a face, portr
 - `src/engine/looks.js`: Each part is rolled on its own label of the person's seed (`face.<part>`, D187), never one stream for the whole face.
 - `src/engine/looks.js`: An option's id is what a save and a content recipe store: rename one and every look that named it falls back to a roll.
 - `src/engine/people.js`: The seed never comes from the name (D187).
+- `src/engine/peoples.js`: Read the player's people through `playerPeople`, never `state.character.look.people` straight: a state from a
 - `src/engine/standings.js`: Read standings through these functions (`standingsOf`, `pointsWith`, `standingWith`, `dial`), never
 - `src/engine/standings.js`: Nothing here draws a die (D4): standings move only by acts and game events, the dials by game events and the
 - `src/engine/standings.js`: The seating reads the feelings kept on the inn's day (`InnDay.feel`, set by `stepStandings`'s caller as the
@@ -1042,6 +1047,7 @@ How people look and what they are called: the parts and colours of a face, portr
 - D263 Ferrstad's mood, a sister to the City's _(refined by D272)_
 - D272 The dwarves' caravan, a sim of its own
 - D273 The grain trade: Ferrstad can't feed itself
+- D277 The peoples in play
 
 ## The page: layout, UI and text
 
@@ -1049,7 +1055,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 
 **Files:** `src/ui/`, `index.html`, `src/audio.js`, `src/dev.js`, `src/main.js`, `src/strings.js`, `styles.css`, `tools/obsidian.py`, `tools/planks.py`.
 
-**Tests:** `test/audio.test.js`, `test/buffbar.test.js`, `test/content.test.js`, `test/demo.test.js`, `test/effects.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/gear.test.js`, `test/harvest.test.js`, `test/hud.test.js`, `test/old-cat.test.js`, `test/people.test.js`, `test/player.test.js`, `test/swamp-ways.test.js`, `test/weather.test.js`.
+**Tests:** `test/audio.test.js`, `test/buffbar.test.js`, `test/content.test.js`, `test/demo.test.js`, `test/effects.test.js`, `test/events.test.js`, `test/fish.test.js`, `test/gear.test.js`, `test/harvest.test.js`, `test/hud.test.js`, `test/old-cat.test.js`, `test/people.test.js`, `test/peoples.test.js`, `test/player.test.js`, `test/swamp-ways.test.js`, `test/weather.test.js`.
 
 **Requirements** (`docs/spec.md`): R2.1, R2.6, R4.2, R4.3, R4.4, R4.5, R5, R5.2, R5.3, R6.6, R6.7, R7.3, R7.6, R8.1, R8.6, R8.7, R9.5, R10, R10.8, R12.3, R12.4, R13.4, R15.5, R16.2, R16.3, R16.4, R16.5, R17, R17.1, R17.5, R18.2, R18.7, R18.8, R19.2, R19.3, R19.4, R19.5, R20.2, R20.3, R20.4, R21.1.
 
@@ -1249,6 +1255,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D271 The simulation first; presentation waits for the 3D game _(refined by D274, D276)_
 - D273 The grain trade: Ferrstad can't feed itself
 - D274 Two calls from Review 5
+- D277 The peoples in play
 
 ## Tools, checks and publishing
 
@@ -1256,7 +1263,7 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 
 **Files:** `tools/editor/`, `editor.html`, `tools/areas.mjs`, `tools/build-artifact.mjs`, `tools/content.mjs`, `tools/knobs.mjs`, `tools/prompts.mjs`, `tools/sim.mjs`, `tools/verify.mjs`.
 
-**Tests:** `test/content.test.js`, `test/docs.test.js`, `test/events.test.js`, `test/gear.test.js`, `test/sim.test.js`.
+**Tests:** `test/content.test.js`, `test/docs.test.js`, `test/events.test.js`, `test/gear.test.js`, `test/peoples.test.js`, `test/sim.test.js`.
 
 **Requirements** (`docs/spec.md`): R8.5, R8.7, R10.2, R11.3, R16.4, R17, R17.3, R18, R19.1, R20.3, R21.1.
 
@@ -1387,3 +1394,4 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D271 The simulation first; presentation waits for the 3D game _(refined by D274, D276)_
 - D272 The dwarves' caravan, a sim of its own
 - D273 The grain trade: Ferrstad can't feed itself
+- D277 The peoples in play

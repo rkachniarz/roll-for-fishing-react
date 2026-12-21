@@ -42,6 +42,12 @@ screenshots stay reproducible.
 - **First person at the water, a semi-static camera.** The owner fishes in WoW in first-person view with an enlarged
   bobber; the scene is framed so the bobber shows at that size (task 3D.3 measures it). The player can look around a
   little, but always faces mostly the same way.
+- **The camera's eye height follows the player's people** (D277): dwarves the shortest, humans average, orcs the
+  tallest, a small difference that changes how the water and the bobber look from where the player stands. The
+  heights are a knob, `eyeHeight` in metres per people in `content/rules/peoples.json` (dwarf 1.25, human 1.6, orc
+  1.8), read with `eyeHeight(people)` from `src/engine/peoples.js`; Claude's guess, and this game draws nothing with
+  them. A spot's plan gives its camera's height for a human; the other peoples' are that less or more by the
+  difference.
 - **The fish are seen below the surface,** as 3D models, when the weather and light allow (this game's swimming fish,
   R20, and the picture under the water, D159, are the 2D start).
 - **Scenes, switched like an adventure game.** Myst and Obduction are the reference for moving through the world and

@@ -52,6 +52,7 @@
 
 import { content } from '../generated/content.js';
 import { applyValue, deriveValues } from './values.js';
+import { peopleSource, playerPeople } from './peoples.js';
 import { listTable, locationTable, pick } from './tables.js';
 import { overgrown, plantsHere } from './omens.js';
 import { bendFish, fishWeight, rollFish, sameFish, stackFish, unstackFish } from './fish.js';
@@ -137,7 +138,7 @@ export const EVER_SUMMONED = 3;
  */
 
 /**
- * Every game value, from the character, its perks, the equipped items and the buffs.
+ * Every game value, from the character, its perks, its people (D277), the equipped items and the buffs.
  * @param {GameState} state
  * @param {import('./values.js').Source[]} [extra]  Sources that aren't part of
  *   the state, such as the ?dev bench's overrides; never saved.
@@ -149,6 +150,9 @@ export function valuesFor(state, extra = []) {
   // What the class always brings (R19.1).
   const classEffects = content.classes[state.character.classId]?.effects;
   if (classEffects) sources.push({ label: state.character.classId, effects: classEffects });
+  // What the player's people brings (8.15, D277): worked out each time, never stored.
+  const people = peopleSource(playerPeople(state));
+  if (people) sources.push(people);
   for (const id of equippedIds(state)) {
     const effects = content.items[id]?.effects;
     if (effects) sources.push({ label: id, effects });

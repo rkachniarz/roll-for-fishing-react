@@ -42,6 +42,7 @@ import { MINIGAMES } from '../src/engine/minigames.js';
 export const NEEDS = {
   class: 'class <class id>: the player is of that class',
   gender: 'gender m | f: the player is male (m) or female (f)',
+  people: 'people human | dwarf | orc [...]: the player is of one of these peoples (8.15, D277)',
   location: 'location <location id>: the player is there',
   spot: 'spot <spot id>: the player is at that spot',
   level: 'level <n>: the player is at least level n',
@@ -162,6 +163,7 @@ const INT = /^-?\d+$/;
  *   | { kind: 'caught', fish: string | null, rarity?: string, count: number }
  *   | { kind: 'weather', level: string, min: number | null, max: number | null }
  *   | { kind: 'gender', gender: 'm' | 'f' }
+ *   | { kind: 'people', peoples: string[] }
  *   | { kind: 'location' | 'spot', id: string }
  *   | { kind: 'count', name: string, min: number | null, max: number | null, than?: string }
  *   | { kind: 'fish', species: string | null, rarity?: string, count: number }
@@ -208,6 +210,10 @@ function parseNeed(words) {
     case 'gender':
       if (args.length !== 1 || (args[0] !== 'm' && args[0] !== 'f')) return '"gender" takes m or f';
       return { kind: 'gender', gender: args[0] };
+    case 'people':
+      // The player's people (8.15, D277): one or more of them.
+      if (!args.length || args.some((a) => !PEOPLE_WORDS.includes(a))) return `"people" takes one or more of ${PEOPLE_WORDS.join(', ')}`;
+      return { kind: 'people', peoples: args };
     case 'class':
     case 'season':
     case 'location':

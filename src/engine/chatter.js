@@ -32,6 +32,14 @@
 // quiet is kept in the save (`state.quiet`, chatter id -> that key), an
 // optional field: no save version.
 //
+// The peoples (8.15, D277): no one calls someone of their own people by their people. A line with a bare `{race}` is
+// drawn only when the speaker's people differs from the player's (a speaker with none, a bird or a fish, always
+// differs), and `npm run content` allows `{race}` only in calls and greetings; `{race|word}` says the word to one's
+// own people. The words are filled where the line is drawn (src/ui/chatter.js, `raceWords`), from the clock's `race`.
+// Greetings (`greetingFor`): a person tapped greets the player first, a line from content/chatter/greetings.json
+// picked by the player's standing with the speaker's group (a line's `standings`) and whether their peoples are the
+// same (a line's `peoples`).
+//
 // Trap: A call's key leaves out its `location` and `spot` words on purpose: walking away and back is
 //   not a new request, so a call quieted in town stays quiet after a trip to the lake. What makes a
 //   new request must be a flag, a counter or a timer the call's needs name (the Guild's man's calls
@@ -44,7 +52,9 @@
 import { content } from '../generated/content.js';
 import { meetsAll } from './events.js';
 import { championClass, championsHere } from './champions.js';
-import { feel } from './standings.js';
+import { feel, standingWith } from './standings.js';
+import { playerPeople, raceDrawable } from './peoples.js';
+import { t } from '../strings.js';
 
 /** @typedef {import('./state.js').GameState} GameState */
 /** @typedef {import('./hotspots.js').Hotspot} Hotspot */
@@ -65,6 +75,7 @@ export const FIRST = 2_500;
  * @property {string} [mood]   A guest's mood at the inn (8.34): only their lines for it, or for any mood.
  * @property {boolean} [tapOnly]  One of the inn's crowd (8.34, D256): speaks only when tapped (`sayNow`), never on
  *   the clock, so a full room isn't a wall of lines.
+ * @property {string} [people]  The speaker's people, if they have one (a townsperson's, D277), for `{race}`.
  */
 
 /**
@@ -78,6 +89,16 @@ export const FIRST = 2_500;
  * @property {number} until     When the line showing goes.
  * @property {string} [mood]    The speaker's mood, if a guest's (8.34).
  * @property {string | null} [tag]  Who is speaking, shown over the line (8.34: a guest's name and job), until it goes.
+ * @property {string} [people]  The speaker's people, if they have one (D277).
+ * @property {Race} [race]  Whose people the line's `{race}` words are filled for (D277), set as the line is said.
+ * @property {boolean} [greeted]  A person tapped has greeted the player (8.15, D277): their next taps are chatter.
+ */
+
+/**
+ * @typedef {{ player: string, speaker?: string }} Race  The player's people and the speaker's, for a line's `{race}`
+ *   words (8.15, D277, `raceWords`).
+ * @typedef {{ people?: string, standing?: string }} Who  The speaker as a line about the peoples sees them (D277): their
+ *   people, and the player's standing with their group (for a greeting's `standings`).
  */
 
 /**
@@ -94,7 +115,15 @@ export function speakersHere(state, hotspots) {
   const out = [];
   for (const h of hotspots) {
     if (!h.chatter || !content.chatter[h.chatter]) continue;
-    out.push({ key: `${where}/hotspot/${h.id}`, chatter: h.chatter, x: h.x + h.w / 2, y: h.y - 2, ...(h.guest ? { tapOnly: true, ...(h.mood ? { mood: h.mood } : {}) } : {}) });
+    const people = h.person ? content.people[h.person]?.people : undefined;
+    out.push({
+      key: `${where}/hotspot/${h.id}`,
+      chatter: h.chatter,
+      x: h.x + h.w / 2,
+      y: h.y - 2,
+      ...(h.guest ? { tapOnly: true, ...(h.mood ? { mood: h.mood } : {}) } : {}),
+      ...(people ? { people } : {}),
+    });
   }
   if (!content.locations[state.location]?.town && !state.dive && !state.jump) {
     for (const c of championsHere(state)) {
@@ -149,15 +178,29 @@ function companyMet(state, line, company) {
 }
 
 /**
+ * Whether a line about the peoples can be said to the player by this speaker (8.15, D277): a bare `{race}` only when
+ * their peoples differ, `peoples` (`same` or `differ`) as it says, `standings` only at one of those steps with the
+ * speaker's group.
+ * @param {GameState} state @param {any} line @param {Who} [who]
+ */
+function peoplesMet(state, line, who) {
+  const player = playerPeople(state);
+  if (!raceDrawable(t(line.text), player, who?.people)) return false;
+  if (line.peoples && (line.peoples === 'same') !== (who?.people === player)) return false;
+  return !line.standings || (who?.standing !== undefined && line.standings.includes(who.standing));
+}
+
+/**
  * Whether a line can be said now: its needs met, and for a guest at the inn, in a mood it is for (8.34) and, for a
  * line about the harvest, from a ring whose harvest it is for (8.35, D259) and, for a line about the City, by a
  * traveller carrying news of a mood (`city`) and a reason (`reasons`) it is for (8.38, D260); and with the company it
  * is about in (8.39, D261, `companyMet`); for a line about Ferrstad, by a dwarf carrying news of it (`ferrstad`,
- * `ferrstadReasons`, 8.42, D263).
+ * `ferrstadReasons`, 8.42, D263); a line about the peoples only to whom it suits (`peoplesMet`, D277).
  * @param {GameState} state @param {any} line @param {string} [mood] @param {HomeHarvest} [harvest] @param {News} [news]
- * @param {Company} [company] @param {News} [ferrstad]
+ * @param {Company} [company] @param {News} [ferrstad] @param {Who} [who]
  */
-const metNow = (state, line, mood, harvest, news, company, ferrstad) =>
+const metNow = (state, line, mood, harvest, news, company, ferrstad, who) =>
+  peoplesMet(state, line, who) &&
   companyMet(state, line, company) &&
   (!line.moods || (mood !== undefined && line.moods.includes(mood))) &&
   (!line.harvests || (harvest !== undefined && line.harvests.includes(harvest.grade) && (!line.rings || line.rings.includes(harvest.ring)))) &&
@@ -170,10 +213,11 @@ const metNow = (state, line, mood, harvest, news, company, ferrstad) =>
  * The string keys of a speaker's lines that can be said now, calls and the rest.
  * @param {GameState} state
  * @param {string} id  A file in content/chatter/.
+ * @param {Who} [who]  The speaker (D277).
  * @returns {string[]}
  */
-export function linesNow(state, id) {
-  return linesOf(id).filter((l) => metNow(state, l)).map((l) => l.text);
+export function linesNow(state, id, who) {
+  return linesOf(id).filter((l) => metNow(state, l, undefined, undefined, undefined, undefined, undefined, who)).map((l) => l.text);
 }
 
 /**
@@ -181,10 +225,11 @@ export function linesNow(state, id) {
  * `"call": true`, their needs met.
  * @param {GameState} state
  * @param {string} id
+ * @param {Who} [who]  The speaker (D277).
  * @returns {string[]}
  */
-export function callsNow(state, id) {
-  return linesOf(id).filter((l) => l.call && metNow(state, l)).map((l) => l.text);
+export function callsNow(state, id, who) {
+  return linesOf(id).filter((l) => l.call && metNow(state, l, undefined, undefined, undefined, undefined, undefined, who)).map((l) => l.text);
 }
 
 /**
@@ -267,12 +312,13 @@ export function quietCalls(state, id) {
  * @param {News} [news]
  * @param {Company} [company]  Who else is in with a guest (8.39).
  * @param {News} [ferrstad]  A dwarf's news of Ferrstad (8.42, D263).
+ * @param {Who} [who]  The speaker, for the lines about the peoples (D277).
  * @returns {string[]}
  */
-export function choicesNow(state, id, mood, harvest, news, company, ferrstad) {
-  const calls = callsNow(state, id);
+export function choicesNow(state, id, mood, harvest, news, company, ferrstad, who) {
+  const calls = callsNow(state, id, who);
   if (calls.length && !quieted(state, id)) return calls;
-  return linesOf(id).filter((l) => !l.call && metNow(state, l, mood, harvest, news, company, ferrstad)).map((l) => l.text);
+  return linesOf(id).filter((l) => !l.call && metNow(state, l, mood, harvest, news, company, ferrstad, who)).map((l) => l.text);
 }
 
 /**
@@ -287,9 +333,10 @@ export function choicesNow(state, id, mood, harvest, news, company, ferrstad) {
  * @param {News} [news]
  * @param {Company} [company]  Who else is in with a guest (8.39).
  * @param {News} [ferrstad]  A dwarf's news of Ferrstad (8.42, D263).
+ * @param {Who} [who]  The speaker, for the lines about the peoples (D277).
  */
-export function pickLine(state, id, rand, last = null, mood, harvest, news, company, ferrstad) {
-  const lines = choicesNow(state, id, mood, harvest, news, company, ferrstad);
+export function pickLine(state, id, rand, last = null, mood, harvest, news, company, ferrstad, who) {
+  const lines = choicesNow(state, id, mood, harvest, news, company, ferrstad, who);
   const fresh = lines.length > 1 && last ? lines.filter((l) => l !== last) : lines;
   if (!fresh.length) return null;
   return fresh[Math.floor(rand() * fresh.length)];
@@ -320,9 +367,10 @@ export function seeSpeakers(clocks, speakers, now) {
       c.y = s.y;
       c.chatter = s.chatter;
       if (s.mood) c.mood = s.mood;
+      if (s.people) c.people = s.people;
     } else {
       const next = s.tapOnly ? Infinity : now + FIRST + Math.round((i * EVERY) / speakers.length);
-      clocks.set(s.key, { chatter: s.chatter, x: s.x, y: s.y, next, line: null, last: null, until: 0, ...(s.mood ? { mood: s.mood } : {}) });
+      clocks.set(s.key, { chatter: s.chatter, x: s.x, y: s.y, next, line: null, last: null, until: 0, ...(s.mood ? { mood: s.mood } : {}), ...(s.people ? { people: s.people } : {}) });
     }
   });
   return gone;
@@ -350,9 +398,10 @@ export function tickChatter(clocks, state, now, rand) {
     }
     if (now < c.next) continue;
     c.next = now - c.next < EVERY ? c.next + EVERY : now + EVERY;
-    const line = pickLine(state, c.chatter, rand, c.last, c.mood);
+    const line = pickLine(state, c.chatter, rand, c.last, c.mood, undefined, undefined, undefined, undefined, c.people ? { people: c.people } : undefined);
     if (!line) continue;
     c.line = line;
+    c.race = { player: playerPeople(state), ...(c.people ? { speaker: c.people } : {}) };
     c.last = line;
     c.until = now + SHOWS;
     changed = true;
@@ -368,13 +417,33 @@ export function tickChatter(clocks, state, now, rand) {
  * @param {string | null} line  A string key, or null for the tag alone.
  * @param {string | null} tag  Already in words.
  * @param {number} now
+ * @param {Race} [race]  Whose peoples the line's `{race}` words are for (D277).
  */
-export function sayNow(clocks, key, line, tag, now) {
+export function sayNow(clocks, key, line, tag, now, race) {
   const c = clocks.get(key);
   if (!c) return false;
   c.line = line;
+  if (race) c.race = race;
   if (line) c.last = line;
   c.tag = tag;
   c.until = now + SHOWS;
   return true;
+}
+
+/** The greetings' file in content/chatter/ (8.15, D277): a person tapped greets the player first with one of its lines. */
+export const GREETINGS = 'greetings';
+
+/**
+ * A greeting (8.15, D277): what a person tapped says first, a line from `GREETINGS` for the player's standing with
+ * their group and whether their peoples are the same; null for none. Drawn from `rand`, the page's `scenery` stream
+ * (D4), as chatter is.
+ * @param {GameState} state
+ * @param {{ group?: import('./people.js').Group, people?: string }} speaker
+ * @param {() => number} rand
+ * @returns {string | null}
+ */
+export function greetingFor(state, speaker, rand) {
+  const who = { ...(speaker.people ? { people: speaker.people } : {}), ...(speaker.group ? { standing: standingWith(state, speaker.group) } : {}) };
+  const lines = linesOf(GREETINGS).filter((l) => !l.call && metNow(state, l, undefined, undefined, undefined, undefined, undefined, who)).map((l) => l.text);
+  return lines.length ? lines[Math.floor(rand() * lines.length)] : null;
 }

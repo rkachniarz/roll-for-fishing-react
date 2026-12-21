@@ -29,7 +29,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | veil-elixir | all of it |
 | warm-and-calm | text |
 
-## chatter (40)
+## chatter (41)
 
 | id | what is a placeholder |
 |---|---|
@@ -43,6 +43,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | champion-witch | all of it |
 | drunk | all of it |
 | gourmet | all of it |
+| greetings | all of it |
 | guest-city | all of it |
 | guest-dwarves | all of it |
 | guest-kingdom | all of it |
@@ -390,7 +391,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | scholar | all of it |
 | scrap-dealer | all of it |
 
-## perks (11)
+## perks (14)
 
 | id | what is a placeholder |
 |---|---|
@@ -403,10 +404,13 @@ their `CR-n` task in `DEV_PLAN.md`.
 | gut | description |
 | look-underwater | description, cooldown |
 | magpie-eye | description |
+| make-do | all of it |
 | polish | description |
+| river-blood | all of it |
+| stone-patience | all of it |
 | sushi-enjoyer | description |
 
-## rules (20)
+## rules (21)
 
 | id | what is a placeholder |
 |---|---|
@@ -422,6 +426,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | moon | all of it |
 | omens | greenSun.effects |
 | pantry | all of it |
+| peoples | eyeHeight |
 | personality | all of it |
 | plants | factor |
 | pool | all of it |

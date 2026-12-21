@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/perk.schema.json",
+  "id": "stone-patience",
+  "class": "any",
+  "people": "dwarf",
+  "kind": "passive",
+  "name": "Stone Patience",
+  "description": "+2 Treasure Find. Dwarves know that what lies deep comes up in its own time.",
+  "effects": [
+    {
+      "value": "treasureFind",
+      "add": 2
+    }
+  ],
+  "placeholder": true
+}

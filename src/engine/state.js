@@ -27,10 +27,10 @@ import { rollJobsDay } from './inn-jobs.js';
 import { startHarvest } from './harvest.js';
 import { startCity } from './city.js';
 import { startCaravan } from './caravan.js';
-import { feelings, startStandings } from './standings.js';
+import { clampPoints, feelings, homePoints, startStandings } from './standings.js';
 
 /** Bump with a migration below whenever the shape changes. */
-export const SAVE_VERSION = 50;
+export const SAVE_VERSION = 51;
 
 /**
  * One stream per consumer (D4): drawing more from one never shifts another.
@@ -236,12 +236,13 @@ export function newGame({ seed, character, month }) {
   const innRng = createRng(streams.inn);
   const rolledInn = startInn(seed, time, diceFor(innRng), city, ferrstad, caravan);
   streams.inn = innRng.state;
-  // Standings (D261): every group at the start, none met; the first day keeps how the groups feel, for its seating.
-  const standings = startStandings(time);
+  const look = character.look ?? playerLook(seed, character.gender);
+  // Standings (D261): every group at the start, the player's own people's one step up and met (D277); the first day
+  // keeps how the groups feel, for its seating.
+  const standings = startStandings(time, look.people);
   const inn = { ...rolledInn, day: { ...rolledInn.day, feel: feelings({ standings, time }) } };
   // Today's inn jobs (D258), rolled at once as the inn's day is.
   const jobsRng = createRng(streams.jobs);
-  const look = character.look ?? playerLook(seed, character.gender);
   const jobs = rollJobsDay({ time, character: { look } }, diceFor(jobsRng));
   streams.jobs = jobsRng.state;
   return {
@@ -371,6 +372,19 @@ const easier = (fish) => (typeof fish?.difficulty === 'number' ? { ...fish, diff
  * @type {Record<number, (save: any) => any>}
  */
 const MIGRATIONS = {
+  // 50 -> 51 (8.15, D277): each people starts one step up with its own group, at the bottom of Liked. An old save's
+  // standing with that group moves up by as much, so what the player did since still counts on top, and the group is
+  // met. The see-saw has no part in it: it is where they start, not an act. The stats and Luck a people brings are
+  // worked out, not stored, so nothing else changes.
+  50: (save) => {
+    if (!save.standings || !save.character) return save;
+    const people = save.character.look?.people ?? 'human';
+    const home = homePoints(people);
+    const points = { ...save.standings.points };
+    for (const [group, by] of Object.entries(home)) points[group] = clampPoints((points[group] ?? 0) + /** @type {number} */ (by));
+    const met = [...new Set([...Object.keys(home), ...(save.standings.met ?? [])])];
+    return { ...save, standings: { ...save.standings, points, met } };
+  },
   // 49 -> 50 (D272): the dwarves' caravan as a sim of its own, with its own stream, derived, started as a new game's
   // (this season's journey planned at once). A caravan the old rolled day (D254) already brought this season counts as
   // done: the new journey is marked home, so it doesn't come twice; one still to come is the new sim's. The inn's

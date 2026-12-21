@@ -177,5 +177,5 @@ belongs to one area is a `Trap:` line in the header comment of the file where th
 - **The demo switches spots off (D228, `content/rules/demo.json`).** Anything that sends the player to a spot, or
   picks one, asks `spotInDemo` (`src/engine/knowledge.js`); `travel`, `go:` and the map already do. A spot that is
   merely known (`spotKnown`) may still be off.
-- **Luck is read through `luckOf(state)` (`src/engine/events.js`),** which adds the marimo's +1 (D150). Reading
-  `state.character.luck` skips it.
+- **Luck is read through `luckOf(state)` (`src/engine/events.js`),** which adds the marimo's +1 (D150) and a
+  human's +1 (D277). Reading `state.character.luck` skips them.

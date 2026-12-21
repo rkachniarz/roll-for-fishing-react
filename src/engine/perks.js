@@ -17,6 +17,7 @@ import { content } from '../generated/content.js';
 import { createRng, deriveSeed } from '../rng.js';
 import { diceFor } from '../dice.js';
 import { levelFor } from './state.js';
+import { playerPeople } from './peoples.js';
 
 /** @typedef {import('./state.js').GameState} GameState */
 
@@ -47,15 +48,19 @@ export function hasPerk(state, id) {
  * usual (Rift Fishing at the Wizard's level 4, D217). A class perk already
  * held isn't offered again: a Wizard that took Look Underwater at a universal
  * level before it had a level of its own is offered only Recall at level 3.
+ * A perk with a `people` is offered only to a player of that people (D277).
  * @param {GameState} state
  * @param {number} level
  * @returns {string[]}
  */
 export function offers(state, level) {
   const held = new Set(Object.values(state.character.perks));
+  // A perk limited to a people (8.15, D277) is offered only to that people, as a class perk only to its class.
+  const people = playerPeople(state);
+  const ours = (/** @type {{ people?: string }} */ p) => !p.people || p.people === people;
   if (content.rules.levels.universal.includes(level)) {
     const open = Object.values(content.perks).filter(
-      (p) => (p.class === 'any' || (p.class === state.character.classId && p.level === undefined)) && !p.retired && (p.repeatable || !held.has(p.id)),
+      (p) => (p.class === 'any' || (p.class === state.character.classId && p.level === undefined)) && ours(p) && !p.retired && (p.repeatable || !held.has(p.id)),
     );
     const sure = open.filter((p) => p.class !== 'any' && p.offeredAt === level).map((p) => p.id).sort();
     const pool = open.map((p) => p.id).filter((id) => !sure.includes(id)).sort();
@@ -66,7 +71,7 @@ export function offers(state, level) {
     return picked;
   }
   return Object.values(content.perks)
-    .filter((p) => p.class === state.character.classId && p.level === level && !p.retired && !held.has(p.id))
+    .filter((p) => p.class === state.character.classId && p.level === level && ours(p) && !p.retired && !held.has(p.id))
     .sort((a, b) => (a.kind === b.kind ? a.id.localeCompare(b.id) : a.kind === 'passive' ? -1 : 1))
     .map((p) => p.id);
 }

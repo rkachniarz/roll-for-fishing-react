@@ -77,6 +77,7 @@ import { inTheInn } from './inn.js';
 import { RINGS, gradeOf } from './harvest.js';
 import { heardIs } from './city.js';
 import { standingAct } from './standings.js';
+import { peopleLuck, playerPeople } from './peoples.js';
 
 /** @typedef {import('./state.js').GameState} GameState */
 /** @typedef {import('./game.js').GameEvent} GameEvent */
@@ -126,6 +127,9 @@ export function meets(state, need) {
       return state.spot === need.id;
     case 'gender':
       return state.character.gender === need.gender;
+    case 'people':
+      // The player's people (8.15, D277): any of those named.
+      return need.peoples.includes(playerPeople(state));
     case 'level':
       return levelFor(state.character.xp) >= need.at;
     case 'luck':
@@ -1154,11 +1158,12 @@ function takeFromBags(state, id, count) {
 }
 
 /**
- * The character's Luck as events see it: its own, and a marimo's while one is
- * in the bags (D150, folklore: the moss balls of Lake Akan bring luck).
+ * The character's Luck as events see it: its own, a marimo's while one is
+ * in the bags (D150, folklore: the moss balls of Lake Akan bring luck), and its
+ * people's (D277: things always come right for humans in the end).
  * @param {GameState} state
  */
 export function luckOf(state) {
   const marimo = state.bags.some((b) => b.id === 'marimo') ? content.rules.plants?.luck ?? 0 : 0;
-  return state.character.luck + marimo;
+  return state.character.luck + marimo + peopleLuck(playerPeople(state));
 }

@@ -500,6 +500,7 @@ export async function buildContent(root = ROOT) {
   }
 
   checkPerks(all, errors, warnings);
+  checkPeoples(all, errors);
   checkSeasons(all.weather, errors);
   if (all.rules.wind) checkWind(all.rules.wind, all.weather, errors);
   checkEvents(all, errors, warnings, root);
@@ -893,6 +894,21 @@ function checkReputation(all, errors) {
 }
 
 /**
+ * The peoples in play (8.15, D277): one entry per people, each starting with a group there is, on a standing there is.
+ * @param {Record<string, any>} all
+ * @param {string[]} errors
+ */
+function checkPeoples(all, errors) {
+  const rules = all.rules.peoples;
+  const where = 'content/rules/peoples.json';
+  if (!rules) return errors.push(`${where}: missing`);
+  for (const people of PEOPLES) if (!rules.peoples[people]) errors.push(`${where}: no "${people}"`);
+  for (const [people, p] of Object.entries(rules.peoples)) if (!GROUPS.includes(/** @type {any} */ (p).home)) errors.push(`${where}: ${people}: home "${/** @type {any} */ (p).home}" is no group`);
+  const steps = (all.rules.standings?.standings ?? []).map((/** @type {{ id: string }} */ s) => s.id);
+  if (!steps.includes(rules.homeStanding)) errors.push(`${where}: homeStanding "${rules.homeStanding}" is no standing in content/rules/standings.json`);
+}
+
+/**
  * The player record's list (8.40, D262): each flag a flag or counter the content sets or reads, never a timer (the
  * cat's daily feeding is once a day per slot), and each name one an event's `name:` gives.
  * @param {Record<string, any>} all
@@ -1151,6 +1167,8 @@ function checkEvents(all, errors, warnings, root) {
   }
   // The guests at the inn (8.34, D256): each says their group's file, named in code (crowdChatter, src/engine/crowd.js).
   for (const group of ['villagers', 'townsfolk', 'dwarves', 'kingdom', 'city', 'settlers', 'wildlands']) speaks('src/engine/crowd.js (crowdChatter)', `guest-${group}`, true);
+  // A person tapped greets the player first (8.15, D277): greetingFor, src/engine/chatter.js.
+  speaks('src/engine/chatter.js (GREETINGS)', 'greetings', true);
   for (const c of all.rules.champions?.classes ?? []) {
     speaks(`content/rules/champions.json (${c.id})`, c.chatter, false);
     if (all.chatter[c.chatter]?.lines.some((/** @type {any} */ l) => l.call)) errors.push(`content/rules/champions.json (${c.id}): "${c.chatter}" has calls, but a class fish can't be tapped to quiet them`);
@@ -1165,6 +1183,14 @@ function checkEvents(all, errors, warnings, root) {
       if (ids.has(line.id)) errors.push(`${at}: two lines called "${line.id}"`);
       ids.add(line.id);
       for (const mood of line.moods ?? []) if (!all.rules.personality?.moods.includes(mood)) errors.push(`${at}: no mood "${mood}" in content/rules/personality.json`);
+      // The peoples (8.15, D277): {race} only in a call or a greeting, said to another people; chatter fills no other
+      // word. A greeting's standings only in the greetings.
+      for (const m of String(line.text).matchAll(/\{([^{}]*)\}/g)) {
+        if (!/^[Rr]ace(\|.+)?$/.test(m[1])) errors.push(`${at}: {${m[1]}}: chatter fills only {race}, {Race}, {race|word} and {Race|Word} (D277)`);
+        else if (!line.call && chatter.id !== 'greetings') errors.push(`${at}: {${m[1]}} is said only in a call or a greeting, never in other chatter (D277)`);
+      }
+      if (line.standings && chatter.id !== 'greetings') errors.push(`${at}: "standings" is for greetings (content/chatter/greetings.json)`);
+      if (line.peoples === 'same' && /\{[Rr]ace\}/.test(String(line.text))) errors.push(`${at}: a bare {race} is never said to one's own people, so "peoples": "same" never says it`);
       for (const reason of line.reasons ?? []) if (!cityReasons.has(reason)) errors.push(`${at}: no reason "${reason}" in content/rules/city.json`);
       for (const reason of line.ferrstadReasons ?? []) if (!ferrstadReasons.has(reason)) errors.push(`${at}: no reason "${reason}" in content/rules/ferrstad.json`);
       // Lines about who else is in (8.39, D261): `with` a group or a named person, `as` a tie's word someone has.
@@ -1214,6 +1240,13 @@ function checkEvents(all, errors, warnings, root) {
             if (!(m[1] in PLACEHOLDERS) && !named.has(m[1])) errors.push(`${at}: no placeholder {${m[1]}} (known: ${[...Object.keys(PLACEHOLDERS), ...named].join(', ')}; a name the player types is "name: ${m[1]}" in a choice)`);
             // Whose name {stranger} is, the front matter says (8.30, D231).
             if (m[1] === 'stranger' && !event.stranger) errors.push(`${at}: {stranger} with no "stranger:" in the front matter to say who`);
+            // No one calls someone of their own people by their people (8.15, D277): a person speaking (`face:`)
+            // says {race|word}, the word for when the player is of their people.
+            if ((m[1] === 'race' || m[1] === 'Race') && event.face) errors.push(`${at}: a bare {${m[1]}} where ${event.face} speaks; write {${m[1]}|word}, the word said when the player is of their people (D277)`);
+          }
+          for (const m of s.matchAll(/\{(\w+)\|([^{}]*)\}/g)) {
+            if (m[1] !== 'race' && m[1] !== 'Race') errors.push(`${at}: {${m[1]}|…}: only {race|word} and {Race|Word} take a word (D277)`);
+            else if (!m[2].trim()) errors.push(`${at}: {${m[1]}|} with no word`);
           }
         }
       }

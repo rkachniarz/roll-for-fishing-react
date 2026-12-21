@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/peoples.schema.json",
+  "id": "peoples",
+  "placeholder": ["eyeHeight"],
+  "peoples": {
+    "dwarf": { "effects": [{ "value": "lootFind", "add": 1 }], "luck": 0, "home": "dwarves", "eyeHeight": 1.25 },
+    "human": { "effects": [], "luck": 1, "home": "city", "eyeHeight": 1.6 },
+    "orc": { "effects": [{ "value": "fishFind", "add": 1 }], "luck": 0, "home": "wildlands", "eyeHeight": 1.8 }
+  },
+  "homeStanding": "liked"
+}
