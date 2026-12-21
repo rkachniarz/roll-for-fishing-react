@@ -16,6 +16,7 @@
       "enum": ["villagers", "townsfolk", "dwarves", "kingdom", "city", "settlers", "wildlands"]
     },
     "role": { "description": "Their job, the subgroup under their group, shown as `Name the Role` (D188, D240): Alchemist, Innkeeper. Left out, they are a visitor, shown as `Name Surname`.", "$ref": "common.schema.json#/definitions/text" },
+    "story": { "description": "Who they are and how they came to be here, a few sentences (D279: the Tinker's from the owner's notes). Not shown in play yet; events and chatter are written from it.", "$ref": "common.schema.json#/definitions/text" },
     "home": { "description": "Where they come from: a place in content/rules/homes.json, which gives its days of travel to the lake, and so how stale their news is (D240).", "$ref": "common.schema.json#/definitions/id" },
     "ring": { "description": "For a home in `farms` only, and needed there: which ring of farms round the lake, 1 (nearest) to 4. What the ring grows is in docs/ideas.md, \"The villagers\"; the farm itself waits for farms to exist.", "type": "integer", "minimum": 1, "maximum": 4 },
     "land": { "description": "Whether they own land (D240): land is what the king taxes, so it decides who pays and how they feel about the City.", "type": "boolean" },

@@ -1,0 +1,21 @@
+{
+  "$schema": "../../schemas/item.schema.json",
+  "id": "wire-leader-line",
+  "placeholder": true,
+  "category": "treasure",
+  "name": "Wire-leader line",
+  "flavor": "A hand of drawn wire at the business end. Teeth don't bother it; the fish can see it.",
+  "rarity": "uncommon",
+  "value": 3,
+  "slot": "line",
+  "effects": [
+    {
+      "value": "baitEscapeLoss",
+      "add": -3
+    },
+    {
+      "value": "reactionFast",
+      "add": -50
+    }
+  ]
+}

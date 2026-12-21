@@ -2121,6 +2121,13 @@ button.perk[aria-pressed='true'] {
   cursor: default;
 }
 
+/* The Tinker's scrap credit (D279), at the foot of his window, where WoW's merchant window shows the money. */
+.tinker-credit {
+  margin-top: 8px;
+  text-align: right;
+  color: var(--accent);
+}
+
 .buff-slot {
   display: grid;
   place-items: center;

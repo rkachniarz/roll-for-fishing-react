@@ -3,8 +3,10 @@
   "id": "scrap-dealer",
   "placeholder": true,
   "people": "dwarf",
+  "sex": "m",
   "group": "townsfolk",
   "role": "Tinker",
+  "story": "A dwarf of Ferrstad who came down the road with the caravan fifteen years ago and was carried the last of it: an accident on the way cost him his right leg. The Alchemist saved his life, and the Old Folks nursed him back to health through a long winter. Angry all his life, he stayed long enough for the well to mellow him, took the change as a sign, and settled. Now he keeps a small forge in town, vices and jigs and half-made contraptions on every wall, and takes any job going: carpentry, stonecutting, roofing. \"Something on your mind? I can make it for ya.\"",
   "home": "town",
   "land": false,
   "born": -89,
@@ -13,5 +15,7 @@
   "named": true,
   "traits": ["hardworking", "hot-tempered", "curious"],
   "mood": "mellow",
-  "goals": { "visit": "trade", "life": "mastery" }
+  "goals": { "visit": "trade", "life": "mastery" },
+  "relationships": [{ "person": "alchemist", "standing": "beloved" }],
+  "events": ["tinker"]
 }

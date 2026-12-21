@@ -1,0 +1,95 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "The Tinker's trade (8.47, D279): scrap credit for scrap and unwanted gear, his stock and its prices, the mystery contraption, and standing with him",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "const": "tinker" },
+    "placeholder": { "$ref": "common.schema.json#/definitions/placeholder" },
+    "credit": {
+      "description": "The scrap credit an item handed in gives, by its rarity (D279): a scrap-flagged junk item is grey (poor), so 1; unwanted gear by its own rarity.",
+      "type": "object",
+      "properties": {
+        "poor": { "type": "integer", "minimum": 0 },
+        "common": { "type": "integer", "minimum": 0 },
+        "uncommon": { "type": "integer", "minimum": 0 },
+        "rare": { "type": "integer", "minimum": 0 },
+        "epic": { "type": "integer", "minimum": 0 },
+        "legendary": { "type": "integer", "minimum": 0 }
+      },
+      "required": ["poor", "common", "uncommon", "rare", "epic", "legendary"],
+      "additionalProperties": false
+    },
+    "markup": {
+      "description": "What an item in his stock costs, as a multiple of what one of the same rarity hands in for (the owner's \"twice?\", D279), rounded.",
+      "type": "number",
+      "minimum": 1
+    },
+    "discount": {
+      "description": "The most credit his standing takes off each price, at the top of it (D279): taken off in whole credits as standing climbs, never below a price of 1.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "standing": {
+      "description": "Standing with him (D279): `top` is the most there is, `handIn` what each item handed in adds, `buy` what each thing bought adds. Finished quests and events, and filled material orders, will add too (not yet).",
+      "type": "object",
+      "properties": {
+        "top": { "type": "integer", "minimum": 1 },
+        "handIn": { "type": "integer", "minimum": 0 },
+        "buy": { "type": "integer", "minimum": 0 }
+      },
+      "required": ["top", "handIn", "buy"],
+      "additionalProperties": false
+    },
+    "restock": {
+      "description": "How long his stock lasts before he changes it, in weeks: a die of `die` sides plus `add` (the owner's 1d3+1), rolled from the `tinker` stream as a stock is set out.",
+      "type": "object",
+      "properties": {
+        "die": { "type": "integer", "minimum": 1 },
+        "add": { "type": "integer", "minimum": 0 }
+      },
+      "required": ["die", "add"],
+      "additionalProperties": false
+    },
+    "stockSize": {
+      "description": "How many different things his stock holds at once, one of each, drawn from `stock` without repeats (the mystery contraption besides).",
+      "type": "integer",
+      "minimum": 1
+    },
+    "stock": {
+      "description": "What he may make for his stock: items in content/items/, priced by their rarity. Each listed here is found at his shop.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "common.schema.json#/definitions/id" }
+    },
+    "mystery": {
+      "description": "The mystery contraption (D279): `item`, always in his stock, `count` of them each time it changes, at `price` credit (standing takes nothing off it); used from the bags, it does one of `outcomes`, drawn from the `tinker` stream as it is used, unknown until then. Each outcome is a buff, an item (`count` of it) or credit back.",
+      "type": "object",
+      "properties": {
+        "item": { "$ref": "common.schema.json#/definitions/id" },
+        "count": { "type": "integer", "minimum": 1 },
+        "price": { "type": "integer", "minimum": 1 },
+        "outcomes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "buff": { "$ref": "common.schema.json#/definitions/id" },
+              "item": { "$ref": "common.schema.json#/definitions/id" },
+              "count": { "type": "integer", "minimum": 1 },
+              "credit": { "type": "integer", "minimum": 1 }
+            },
+            "oneOf": [{ "required": ["buff"] }, { "required": ["item"] }, { "required": ["credit"] }],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": ["item", "count", "price", "outcomes"],
+      "additionalProperties": false
+    }
+  },
+  "required": ["id", "credit", "markup", "discount", "standing", "restock", "stockSize", "stock", "mystery"],
+  "additionalProperties": false
+}

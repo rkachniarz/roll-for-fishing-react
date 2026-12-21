@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/vendor.schema.json",
+  "id": "tinker",
+  "placeholder": true,
+  "name": "The Tinker",
+  "kind": "tinker",
+  "location": "town",
+  "spot": "tinker",
+  "schedule": {
+    "days": ["mon", "tue", "wed", "thu", "fri", "sat"],
+    "sleeps": {
+      "from": 21,
+      "to": 7
+    },
+    "awayChance": 10
+  }
+}

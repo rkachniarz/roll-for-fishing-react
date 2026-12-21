@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schemas/item.schema.json",
+  "id": "brass-bell-bobber",
+  "placeholder": true,
+  "category": "treasure",
+  "name": "Brass bell bobber",
+  "flavor": "It tinkles when something takes it. It also tinkles in the wind.",
+  "rarity": "uncommon",
+  "value": 3,
+  "slot": "bobber",
+  "bobber": {
+    "feather": "#c8a040",
+    "featherLight": "#e8c870",
+    "rim": "#6a5020",
+    "float": "#b08838"
+  },
+  "effects": [
+    {
+      "value": "missPause",
+      "add": -1000
+    },
+    {
+      "value": "castScatter",
+      "add": 2
+    }
+  ]
+}

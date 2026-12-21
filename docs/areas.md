@@ -11,9 +11,9 @@ Which files make an area is kept in `tools/areas.mjs`; a test fails if a file is
 
 The seeded streams, the named dice, the game state and its save, migrations, settings, and the player record beside the slots (the old cat's arc, the guest book: D262).
 
-**Files:** `content/rules/new-game.json`, `content/rules/player.json`, `schemas/common.schema.json`, `schemas/game-values.schema.json`, `schemas/new-game.schema.json`, `schemas/player.schema.json`, `src/dice.js`, `src/engine/player.js`, `src/engine/schedule.js`, `src/engine/state.js`, `src/engine/values.js`, `src/rng.js`, `src/save.js`, `src/settings.js`.
+**Files:** `content/rules/new-game.json`, `content/rules/player.json`, `schemas/common.schema.json`, `schemas/game-values.schema.json`, `schemas/new-game.schema.json`, `schemas/player.schema.json`, `src/dice.js`, `src/engine/player.js`, `src/engine/schedule.js`, `src/engine/state.js`, `src/engine/state.js`, `src/engine/state.js`, `src/engine/values.js`, `src/rng.js`, `src/save.js`, `src/settings.js`.
 
-**Tests:** `test/abilities.test.js`, `test/audio.test.js`, `test/buffbar.test.js`, `test/caravan.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/city.test.js`, `test/clouds.test.js`, `test/content.test.js`, `test/crowd.test.js`, `test/demo.test.js`, `test/dice.test.js`, `test/effects.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/ferrstad.test.js`, `test/fish-race.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/harvest.test.js`, `test/inn-jobs.test.js`, `test/inn.test.js`, `test/league.test.js`, `test/main-quest.test.js`, `test/minigame-skill.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/old-cat.test.js`, `test/omens.test.js`, `test/people.test.js`, `test/peoples.test.js`, `test/perks.test.js`, `test/player.test.js`, `test/rng.test.js`, `test/sky.test.js`, `test/standings.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`, `test/time.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
+**Tests:** `test/abilities.test.js`, `test/audio.test.js`, `test/buffbar.test.js`, `test/caravan.test.js`, `test/cast.test.js`, `test/champions.test.js`, `test/chatter.test.js`, `test/city.test.js`, `test/clouds.test.js`, `test/content.test.js`, `test/crowd.test.js`, `test/demo.test.js`, `test/dice.test.js`, `test/effects.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/ferrstad.test.js`, `test/fish-race.test.js`, `test/fish.test.js`, `test/game.test.js`, `test/gear.test.js`, `test/harvest.test.js`, `test/inn-jobs.test.js`, `test/inn.test.js`, `test/league.test.js`, `test/main-quest.test.js`, `test/minigame-skill.test.js`, `test/minigames.test.js`, `test/moon.test.js`, `test/old-cat.test.js`, `test/omens.test.js`, `test/people.test.js`, `test/peoples.test.js`, `test/perks.test.js`, `test/player.test.js`, `test/rng.test.js`, `test/sky.test.js`, `test/standings.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`, `test/time.test.js`, `test/tinker.test.js`, `test/town.test.js`, `test/weather.test.js`, `test/wind.test.js`.
 
 **Requirements** (`docs/spec.md`): R1, R2.2, R2.3, R2.4, R3.1, R3.3, R3.4, R3.5, R3.6, R4.2, R5.1, R5.2, R5.3, R6.1, R6.6, R8.5, R8.6, R9.1, R10, R10.8, R11.1, R11.8, R12, R13.1, R14, R15.5, R17.3, R17.5, R17.6, R18.2, R19.1, R19.2, R19.4, R19.5, R20.3.
 
@@ -146,6 +146,7 @@ The seeded streams, the named dice, the game state and its save, migrations, set
 - D272 The dwarves' caravan, a sim of its own
 - D274 Two calls from Review 5
 - D277 The peoples in play
+- D279 The Tinker's trade: scrap credit
 
 ## The cast, the bite and the catch
 
@@ -625,11 +626,11 @@ The PixiJS scene, its sizing, the painted spots, sprites and icons, the title, a
 
 ## The character, perks and items
 
-Classes, levels, perks and abilities, buffs, equipment and bags, vendors and barter, the stew and the inn jobs, the harvest on the farms that feeds it, what the player knows.
+Classes, levels, perks and abilities, buffs, equipment and bags, vendors and barter, the Tinker's trade (scrap credit, his stock, D279), the stew and the inn jobs, the harvest on the farms that feeds it, what the player knows.
 
-**Files:** `content/classes/`, `content/perks/`, `content/buffs/`, `content/items/`, `content/sets/`, `content/vendors/`, `content/rules/harvest.json`, `content/rules/levels.json`, `content/rules/names.json`, `content/rules/pantry.json`, `content/rules/stew.json`, `schemas/buff.schema.json`, `schemas/class.schema.json`, `schemas/harvest.schema.json`, `schemas/item.schema.json`, `schemas/levels.schema.json`, `schemas/names.schema.json`, `schemas/pantry.schema.json`, `schemas/perk.schema.json`, `schemas/set.schema.json`, `schemas/stew.schema.json`, `schemas/vendor.schema.json`, `src/engine/abilities.js`, `src/engine/barter.js`, `src/engine/buffs.js`, `src/engine/character.js`, `src/engine/equipment.js`, `src/engine/gear.js`, `src/engine/harvest.js`, `src/engine/inn-jobs.js`, `src/engine/knowledge.js`, `src/engine/perks.js`, `src/engine/stew.js`, `src/ui/pot-picture.js`.
+**Files:** `content/classes/`, `content/perks/`, `content/buffs/`, `content/items/`, `content/sets/`, `content/vendors/`, `content/rules/harvest.json`, `content/rules/levels.json`, `content/rules/names.json`, `content/rules/pantry.json`, `content/rules/stew.json`, `content/rules/tinker.json`, `schemas/buff.schema.json`, `schemas/class.schema.json`, `schemas/harvest.schema.json`, `schemas/item.schema.json`, `schemas/levels.schema.json`, `schemas/names.schema.json`, `schemas/pantry.schema.json`, `schemas/perk.schema.json`, `schemas/set.schema.json`, `schemas/stew.schema.json`, `schemas/tinker.schema.json`, `schemas/vendor.schema.json`, `src/engine/abilities.js`, `src/engine/barter.js`, `src/engine/buffs.js`, `src/engine/character.js`, `src/engine/equipment.js`, `src/engine/gear.js`, `src/engine/harvest.js`, `src/engine/inn-jobs.js`, `src/engine/knowledge.js`, `src/engine/perks.js`, `src/engine/stew.js`, `src/engine/tinker.js`, `src/ui/pot-picture.js`.
 
-**Tests:** `test/abilities.test.js`, `test/caravan.test.js`, `test/demo.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/game.test.js`, `test/harvest.test.js`, `test/inn-jobs.test.js`, `test/inn.test.js`, `test/main-quest.test.js`, `test/minigames.test.js`, `test/peoples.test.js`, `test/perks.test.js`, `test/standings.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`, `test/town.test.js`.
+**Tests:** `test/abilities.test.js`, `test/caravan.test.js`, `test/demo.test.js`, `test/equipment.test.js`, `test/events.test.js`, `test/game.test.js`, `test/harvest.test.js`, `test/inn-jobs.test.js`, `test/inn.test.js`, `test/main-quest.test.js`, `test/minigames.test.js`, `test/peoples.test.js`, `test/perks.test.js`, `test/standings.test.js`, `test/stew.test.js`, `test/swamp-ways.test.js`, `test/tinker.test.js`, `test/town.test.js`.
 
 **Requirements** (`docs/spec.md`): R1.5, R2.1, R2.9, R3.6, R4.4, R4.5, R4.6, R5.2, R5.3, R6.1, R6.3, R8.1, R8.2, R8.4, R8.5, R8.10, R10.2, R11.2, R11.8, R12, R12.7, R13.4, R17.5, R17.6, R18, R18.2, R18.3, R18.4, R18.5, R18.7, R18.8, R19.4, R19.5, R21, R21.1.
 
@@ -669,6 +670,8 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 - `src/engine/stew.js`: Draw only from the `stew` stream here, and only in `stepStew` (D4, D53): a new stream came with save version
 - `src/engine/stew.js`: A bowl reads the pot at a moment (`bowlOf(pot, now)`): what is potent changes with the clock, not only with
 - `src/engine/stew.js`: A player's fish gives its own stew buff (`stewEffects`), not its kind's effect; a guest's protein gives the
+- `src/engine/tinker.js`: Read the Tinker's record through `tinkerOf`, never `state.tinker` straight: a new game and an old save have
+- `src/engine/tinker.js`: Every die here comes from the `tinker` stream (D4, D53): take dice with `diceFrom(state)` and store
 - `src/ui/pot-picture.js`: Where the balls and flecks fall is looks only, drawn from a seed the caller passes (never Math.random, never a
 
 **Decisions:**
@@ -711,9 +714,11 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 - D157 The simulation under the surface _(refined by D203)_
 - D165 The stew cooks, and the inn says good morning _(taken back by D172)_
 - D172 The stew's cooking and the inn's good morning are taken back; the stew's buff stands still in town and asleep instead _(refined by D255)_
+- D180 The junk collector and the scrap dealer are two people _(refined by D279)_
 - D193 Goblin gear rolls as the line goes out _(refined by D195, D210)_
 - D195 The owner's answers on 8.17's events and goblin gear _(refined by D196, D210)_
 - D196 The owner's answers on 8.19 _(refined by D204 and D228)_
+- D200 The junk collector _(refined by D204)_
 - D203 The owner's answers on REVIEW.md: the fish pass _(refined by D208 and D219)_
 - D208 The owner's notes on REVIEW.md, 2026-12-04
 - D210 Fixes from the code review of 2026-12-06
@@ -740,14 +745,15 @@ Classes, levels, perks and abilities, buffs, equipment and bags, vendors and bar
 - D272 The dwarves' caravan, a sim of its own
 - D273 The grain trade: Ferrstad can't feed itself
 - D277 The peoples in play
+- D279 The Tinker's trade: scrap credit
 
 ## Places, events and the town
 
 Locations and spots, the map, events and their words, the town and its people, their chatter.
 
-**Files:** `content/chatter/`, `content/events/`, `content/locations/`, `content/rules/demo.json`, `docs/quests.md`, `schemas/chatter.schema.json`, `schemas/demo.schema.json`, `schemas/location.schema.json`, `src/engine/chatter.js`, `src/engine/events.js`, `src/engine/hotspots.js`, `src/scene/blockout.js`, `src/ui/event-words.js`, `src/ui/map.js`, `tools/event-text.mjs`, `tools/map.py`, `tools/quests.mjs`.
+**Files:** `content/chatter/`, `content/events/`, `content/locations/`, `content/rules/demo.json`, `docs/quests.md`, `schemas/chatter.schema.json`, `schemas/demo.schema.json`, `schemas/location.schema.json`, `src/engine/chatter.js`, `src/engine/events.js`, `src/engine/events.js`, `src/engine/events.js`, `src/engine/hotspots.js`, `src/scene/blockout.js`, `src/ui/event-words.js`, `src/ui/map.js`, `tools/event-text.mjs`, `tools/map.py`, `tools/quests.mjs`.
 
-**Tests:** `test/blockout.test.js`, `test/chatter.test.js`, `test/city.test.js`, `test/crowd.test.js`, `test/demo.test.js`, `test/docs.test.js`, `test/events.test.js`, `test/ferrstad.test.js`, `test/fish-race.test.js`, `test/game.test.js`, `test/harvest.test.js`, `test/inn.test.js`, `test/league.test.js`, `test/main-quest.test.js`, `test/minigames.test.js`, `test/old-cat.test.js`, `test/peoples.test.js`, `test/player.test.js`, `test/quests.test.js`, `test/standings.test.js`, `test/swamp-ways.test.js`, `test/town.test.js`.
+**Tests:** `test/blockout.test.js`, `test/chatter.test.js`, `test/city.test.js`, `test/crowd.test.js`, `test/demo.test.js`, `test/docs.test.js`, `test/events.test.js`, `test/ferrstad.test.js`, `test/fish-race.test.js`, `test/game.test.js`, `test/harvest.test.js`, `test/inn.test.js`, `test/league.test.js`, `test/main-quest.test.js`, `test/minigames.test.js`, `test/old-cat.test.js`, `test/peoples.test.js`, `test/player.test.js`, `test/quests.test.js`, `test/standings.test.js`, `test/swamp-ways.test.js`, `test/tinker.test.js`, `test/town.test.js`.
 
 **Requirements** (`docs/spec.md`): R2.8, R3.1, R3.4, R4.2, R4.5, R6.7, R7.3, R8.10, R10, R10.2, R10.7, R10.8, R11.1, R11.2, R11.8, R12, R14, R15.2, R16.4, R17.1, R17.2, R17.3, R17.4, R17.6, R18.2, R18.4, R19.1.
 
@@ -784,6 +790,8 @@ Locations and spots, the map, events and their words, the town and its people, t
 
 - `src/engine/chatter.js`: A call's key leaves out its `location` and `spot` words on purpose: walking away and back is
 - `src/engine/chatter.js`: The clocks are kept by the speakers' keys, which carry where the player is: a speaker in a
+- `src/engine/events.js`: Unit tests, the sim and `tools/verify.mjs` take an event's *last* choice, since a first choice may be a trip to town; a new game opens with the welcome, which the checks pass with `passWelcome`.
+- `src/engine/events.js`: Unit tests, the sim and `tools/verify.mjs` take an event's *last* choice, since a first choice may be a trip to town; a new game opens with the welcome, which the checks pass with `passWelcome`.
 - `src/engine/events.js`: Unit tests, the sim and `tools/verify.mjs` take an event's *last* choice, since a first choice may be a trip to town; a new game opens with the welcome, which the checks pass with `passWelcome`.
 - `src/engine/hotspots.js`: A later hotspot is drawn over an earlier one and is tapped first (`hotspotAt` looks from the end of the list): put what sits on something after it (8.18's bird after the fence).
 - `src/scene/blockout.js`: points are rounded to whole pixels (R7.3) before they're drawn, so a face's edges don't smear; a box that reaches behind the camera (z at or before the camera's) is skipped, never drawn inside out.
@@ -833,7 +841,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 - D166 Each spot that shows sky has a compass facing, and every spot sees the same 60° of it
 - D171 The open water is the default scene, for testing the sky in each spot's facing
 - D172 The stew's cooking and the inn's good morning are taken back; the stew's buff stands still in town and asleep instead _(refined by D255)_
-- D180 The junk collector and the scrap dealer are two people
+- D180 The junk collector and the scrap dealer are two people _(refined by D279)_
 - D187 Faces from parts, and town figures from a 3D stand-in fitted to the painting _(refined by D190, D191)_
 - D188 The three peoples: how they look, what they are called, and the player's pick _(refined by D189, D277)_
 - D192 An event's choice may roll a die _(refined by D195)_
@@ -881,6 +889,7 @@ Locations and spots, the map, events and their words, the town and its people, t
 - D262 The player record: progress kept across characters _(refined by D274)_
 - D263 Ferrstad's mood, a sister to the City's _(refined by D272)_
 - D277 The peoples in play
+- D279 The Tinker's trade: scrap credit
 
 ## Minigames
 
@@ -1048,6 +1057,7 @@ How people look and what they are called: the parts and colours of a face, portr
 - D272 The dwarves' caravan, a sim of its own
 - D273 The grain trade: Ferrstad can't feed itself
 - D277 The peoples in play
+- D279 The Tinker's trade: scrap credit
 
 ## The page: layout, UI and text
 
@@ -1256,6 +1266,7 @@ The page around the scene: layout and themes, panes, tooltips, the log, the bars
 - D273 The grain trade: Ferrstad can't feed itself
 - D274 Two calls from Review 5
 - D277 The peoples in play
+- D279 The Tinker's trade: scrap credit
 
 ## Tools, checks and publishing
 
@@ -1395,3 +1406,4 @@ The content build and editor, the browser checks, the balance sim, the single-fi
 - D272 The dwarves' caravan, a sim of its own
 - D273 The grain trade: Ferrstad can't feed itself
 - D277 The peoples in play
+- D279 The Tinker's trade: scrap credit

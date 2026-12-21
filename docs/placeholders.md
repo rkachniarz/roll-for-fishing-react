@@ -8,12 +8,13 @@ placeholder, then take its mark away (or the field's name from the list). The ga
 **Not here:** anything written by hand; this file is rebuilt from `content/`. The art's placeholders are listed under
 their `CR-n` task in `DEV_PLAN.md`.
 
-## buffs (16)
+## buffs (17)
 
 | id | what is a placeholder |
 |---|---|
 | alchemists-secret | all of it |
 | calm | all of it |
+| clockwork-hum | all of it |
 | glimmer-draught | all of it |
 | hornwort-tonic | all of it |
 | lobelia-antidote | all of it |
@@ -81,7 +82,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 |---|---|
 | rogue-fisher | effects |
 
-## events (52)
+## events (53)
 
 | id | what is a placeholder |
 |---|---|
@@ -134,6 +135,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | the-inn | all of it |
 | the-marked-stone | all of it |
 | the-scholar | all of it |
+| tinker | all of it |
 | water-devil | all of it |
 | welcome | all of it |
 | your-room | all of it |
@@ -280,13 +282,14 @@ their `CR-n` task in `DEV_PLAN.md`.
 | yellow-perch | stew |
 | zander | stew |
 
-## items (45)
+## items (51)
 
 | id | what is a placeholder |
 |---|---|
 | adjustable-line | name, flavor |
 | alchemists-vial | flavor |
 | arcana-of-fish-explosions | flavor |
+| brass-bell-bobber | all of it |
 | calming-draught | all of it |
 | canadian-waterweed | flavor |
 | chunk-of-amber | all of it |
@@ -314,21 +317,26 @@ their `CR-n` task in `DEV_PLAN.md`.
 | marimo | flavor |
 | moonlit-draught | all of it |
 | mysterious-resin | flavor |
+| mystery-contraption | all of it |
 | old-torn-doll | flavor |
 | paralysing-rod | all of it |
 | plantain-float | all of it |
 | potion-of-breath | all of it |
 | quillwort | flavor |
 | race-starter | all of it |
+| riveted-rod | all of it |
 | shiny-fish-scales | flavor |
 | shiny-pebble | flavor |
 | small-piece-of-amber | all of it |
 | snap-elixir | all of it |
+| spring-loaded-creel | all of it |
+| tin-hat | all of it |
 | veil-elixir | all of it |
 | warm-woolen-hat | all of it |
 | water-lobelia | flavor |
 | watershield | name, flavor, value |
 | waterwheel-plant | flavor |
+| wire-leader-line | all of it |
 
 ## locations (40)
 
@@ -410,7 +418,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | stone-patience | all of it |
 | sushi-enjoyer | description |
 
-## rules (21)
+## rules (22)
 
 | id | what is a placeholder |
 |---|---|
@@ -435,6 +443,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | spawning | all of it |
 | stew | all of it |
 | tank | all of it |
+| tinker | all of it |
 
 ## tables (4)
 
@@ -445,7 +454,7 @@ their `CR-n` task in `DEV_PLAN.md`.
 | goblin-gear | all of it |
 | junk-collector | all of it |
 
-## vendors (5)
+## vendors (6)
 
 | id | what is a placeholder |
 |---|---|
@@ -454,4 +463,5 @@ their `CR-n` task in `DEV_PLAN.md`.
 | inn-jobs | all of it |
 | innkeeper | all of it |
 | stew | all of it |
+| tinker | all of it |
 

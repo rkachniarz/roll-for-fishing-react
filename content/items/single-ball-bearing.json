@@ -5,5 +5,6 @@
   "name": "A single ball bearing",
   "flavor": "How did you even get it on a hook?",
   "rarity": "poor",
-  "value": 2
+  "value": 2,
+  "flags": ["scrap"]
 }

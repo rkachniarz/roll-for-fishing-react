@@ -1,0 +1,21 @@
+{
+  "$schema": "../../schemas/item.schema.json",
+  "id": "riveted-rod",
+  "placeholder": true,
+  "category": "treasure",
+  "name": "Riveted rod",
+  "flavor": "Three broken rods, riveted into one good one. Mostly good.",
+  "rarity": "uncommon",
+  "value": 4,
+  "slot": "rod",
+  "effects": [
+    {
+      "value": "castScatter",
+      "add": -4
+    },
+    {
+      "value": "reactionOk",
+      "add": -100
+    }
+  ]
+}

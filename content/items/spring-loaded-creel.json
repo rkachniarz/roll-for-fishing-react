@@ -1,0 +1,21 @@
+{
+  "$schema": "../../schemas/item.schema.json",
+  "id": "spring-loaded-creel",
+  "placeholder": true,
+  "category": "treasure",
+  "name": "Spring-loaded creel",
+  "flavor": "The lid snaps shut on its own. Keep your fingers clear.",
+  "rarity": "rare",
+  "value": 6,
+  "slot": "trinket",
+  "effects": [
+    {
+      "value": "bucketSize",
+      "add": 6
+    },
+    {
+      "value": "castScatter",
+      "add": 3
+    }
+  ]
+}

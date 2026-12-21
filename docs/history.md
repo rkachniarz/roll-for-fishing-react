@@ -1971,3 +1971,21 @@ check pass.
 - **Measured:** nothing new to measure; +1 Fish Find is 5% more bites on the bite's d20 and +1 Loot Find +5 Stuff
   Find and +1 Treasure Find (D213). Adding the three perks to the universal pool changes which two a universal level
   draws for a given seed, as any new universal perk does.
+
+## The Tinker's trade (2026-12-21)
+
+- **8.47** The Tinker's trade (D279), from the owner's notes and answers of 2026-12-20. **Who he is:** his story in
+  `content/people/scrap-dealer.json` (`story`, a new person field; he is now a man, `sex: m`, which changes his rolled
+  name), the Alchemist beloved of him; his workshop a spot in town (`tinker`), told of by the innkeeper ("Anyone who
+  mends things?" in `the-inn`), with its event (`content/events/tinker.md`, his line the owner's) and hours
+  (`content/vendors/tinker.json`, a vendor of the new kind `tinker`). **Scrap:** `flags` on an item
+  (`schemas/item.schema.json`), `scrap` on ten metal junk items; `npm run content` refuses it on anything but junk.
+  **The trade** (`src/engine/tinker.js`, `content/rules/tinker.json`): `handIn` takes one of a bag stack (scrap, or any
+  gear but bait) for credit by rarity; `buy` spends it on his stock at twice the rarity's credit, less standing's
+  discount (whole credits, the full one only at the top); `restock` sets out three of his five placeholder wares and the
+  mystery contraption for 1d3+1 weeks, as `shop: tinker` opens his window; `useMystery` draws one of six placeholder
+  outcomes (a buff, the new Clockwork hum, a debuff, ball bearings, credit back). Every die from a new stream,
+  `tinker`: save version 51, the migration deriving it; the record (`state.tinker`: credit, standing, stock, until)
+  is left out until the first visit and read through `tinkerOf`. **The window** (`tinkerPane`, `src/ui/panels.js`),
+  after WoW's merchant: his words by standing, his stock with prices and Buy, the bags' takeable items to tap, the
+  credit at the foot (`.tinker-credit`). Tests: `test/tinker.test.js`; the browser check "the Tinker's trade window".

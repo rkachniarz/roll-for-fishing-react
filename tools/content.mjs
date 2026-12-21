@@ -72,7 +72,7 @@ const TEXT = {
   buffs: [['name'], ['text']],
   vendors: [['name']],
   names: [['male', '#'], ['female', '#'], ['surnames', '#']],
-  people: [['name'], ['surname'], ['role']],
+  people: [['name'], ['surname'], ['role'], ['story']],
   chatter: [['lines', '@', 'text']],
   rules: [
     ['bands', '@', 'name'],
@@ -455,6 +455,28 @@ export async function buildContent(root = ROOT) {
   // What a vendor trades away is found there (R18).
   for (const vendor of Object.values(all.vendors ?? {})) {
     for (const offer of vendor.offers ?? []) if (offer.gives?.item) note(offer.gives.item, `${vendor.location}/${vendor.spot} (${vendor.id})`);
+  }
+
+  // The Tinker's stock and his mystery contraption (8.47, D279) are found at his workshop.
+  const tinker = all.rules.tinker;
+  if (tinker) {
+    const where = 'content/rules/tinker.json';
+    const shop = Object.values(all.vendors ?? {}).find((v) => v.kind === 'tinker');
+    const place = shop ? `${shop.location}/${shop.spot} (${shop.id})` : 'the Tinker';
+    for (const id of [...tinker.stock, tinker.mystery.item]) {
+      if (!all.items[id]) errors.push(`${where}: no item "${id}"`);
+      else note(id, place);
+    }
+    if (all.items[tinker.mystery.item] && !all.items[tinker.mystery.item].use?.mystery) errors.push(`${where}: the mystery item "${tinker.mystery.item}" needs "use": { "mystery": true }`);
+    for (const o of tinker.mystery.outcomes) {
+      if (o.buff && !all.buffs?.[o.buff]) errors.push(`${where}: a mystery outcome's buff "${o.buff}" isn't in content/buffs/`);
+      if (o.item && !all.items[o.item]) errors.push(`${where}: a mystery outcome's item "${o.item}" isn't in content/items/`);
+    }
+    if (!shop) errors.push(`${where}: no vendor of kind "tinker" in content/vendors/`);
+  }
+  for (const item of Object.values(all.items)) {
+    if (item.use?.mystery && item.id !== tinker?.mystery.item) errors.push(`content/items/${item.id}.json: only the Tinker's mystery item (content/rules/tinker.json) is used as a mystery`);
+    if (item.flags?.includes('scrap') && item.category !== 'junk') errors.push(`content/items/${item.id}.json: only junk is flagged scrap; gear goes to the Tinker as unwanted gear (D279)`);
   }
 
   // An item an event gives is found there (8.18, the Guild's pouch).

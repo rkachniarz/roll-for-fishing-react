@@ -1,0 +1,21 @@
+{
+  "$schema": "../../schemas/item.schema.json",
+  "id": "tin-hat",
+  "placeholder": true,
+  "category": "treasure",
+  "name": "Tin hat",
+  "flavor": "Beaten out of a pot. The rain drums on it.",
+  "rarity": "common",
+  "value": 2,
+  "slot": "hat",
+  "effects": [
+    {
+      "value": "warmth",
+      "add": 1
+    },
+    {
+      "value": "reactionFast",
+      "add": -50
+    }
+  ]
+}

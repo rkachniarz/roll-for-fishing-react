@@ -1502,6 +1502,53 @@ await check("the stew's second part: help out at the inn, a job, the pot's pictu
   await page.screenshot({ path: 'dist/verify/stew-pot-picture.png' });
 });
 
+await check("the Tinker's trade window: hand scrap in, buy from his stock with the credit (8.47)", DESKTOP, '?seed=1', async (page) => {
+  // The saved game at his workshop on a day and hour he is in (worked out here from the save's seed, as the page
+  // would), his event open, some scrap and plain junk in the bags and a little credit already with him.
+  const { vendorStatus } = await import('../src/engine/schedule.js');
+  const before = await page.evaluate(() => JSON.parse(localStorage.getItem('roll-for-fishing:save:1') ?? '{}'));
+  const DAY = 24 * 60;
+  let time = (Math.floor(before.time / DAY) + 1) * DAY + 12 * 60;
+  while (vendorStatus({ ...before, time }, 'tinker') !== 'open') time += DAY;
+  await page.evaluate((t) => {
+    const save = JSON.parse(localStorage.getItem('roll-for-fishing:save:1') ?? '{}');
+    save.location = 'town';
+    save.spot = 'tinker';
+    save.time = t;
+    save.known = { ...save.known, 'town:spot:tinker': 'told' };
+    save.eventsSeen = { ...save.eventsSeen, welcome: 1 };
+    save.bags = [{ id: 'bent-fork', count: 2 }, { id: 'candle-stump', count: 1 }];
+    save.tinker = { credit: 9, standing: 0, stock: [], until: 0 };
+    save.event = { id: 'tinker', slide: 'start' };
+    localStorage.setItem('roll-for-fishing:save:1', JSON.stringify(save));
+  }, time);
+  await page.reload();
+  await loadFrom(page, 1);
+  await page.waitForSelector('#event[open]', { timeout: 15000 });
+  report("the Tinker: his workshop's page opens", (await page.textContent('#eventTitle')) === "The Tinker's workshop");
+  await page.waitForTimeout(450);
+  await page.click(`#eventChoices button:has-text("Let's trade")`);
+  await page.waitForSelector('#paneBody [data-buy]', { timeout: 2000 });
+  report('the Tinker: "Let\'s trade" opens his window', (await page.textContent('#paneTitle')) === 'The Tinker');
+  const stock = await page.evaluate(() => [...document.querySelectorAll('#paneBody [data-buy]')].map((b) => /** @type {HTMLElement} */ (b).dataset.buy));
+  report('the Tinker: his stock set out, the mystery contraption last', stock.length === 4 && stock[3] === 'mystery-contraption', stock.join());
+  const takes = await page.evaluate(() => [...document.querySelectorAll('#tinkerTakes [data-hand-in]')].map((b) => /** @type {HTMLElement} */ (b).dataset.handIn));
+  report('the Tinker: he would take the scrap, not the plain junk', takes.join() === 'bent-fork', takes.join());
+  report('the Tinker: the credit shown at the foot', (await page.textContent('#tinkerCredit')) === 'Your scrap credit: 9');
+  await page.screenshot({ path: 'dist/verify/tinker.png' });
+  await page.click('#tinkerTakes [data-hand-in="bent-fork"]');
+  await page.waitForFunction(() => document.querySelector('#tinkerCredit')?.textContent === 'Your scrap credit: 10', null, { timeout: 2000 }).catch(() => {});
+  report('the Tinker: a fork handed in, a credit more, told in the log', (await page.textContent('#tinkerCredit')) === 'Your scrap credit: 10' && (await logText(page)).includes('You hand'));
+  const buyable = await page.evaluate(() => [...document.querySelectorAll('#paneBody [data-buy]')].find((b) => !(/** @type {HTMLButtonElement} */ (b).disabled))?.getAttribute('data-buy'));
+  report('the Tinker: something he has is within the credit', Boolean(buyable));
+  if (!buyable) return;
+  await page.click(`#paneBody [data-buy="${buyable}"]`);
+  await page.waitForFunction(() => document.querySelector('#log')?.textContent?.includes('You buy'), null, { timeout: 2000 }).catch(() => {});
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('roll-for-fishing:save:1') ?? '{}'));
+  report('the Tinker: bought, in the bags, the credit spent and saved, sold out', saved.bags.some((/** @type {any} */ b) => b.id === buyable) && saved.tinker.credit < 10 && saved.tinker.stock.find((/** @type {any} */ s) => s.id === buyable)?.left === 0, JSON.stringify(saved.tinker));
+  await page.screenshot({ path: 'dist/verify/tinker-bought.png' });
+});
+
 await check("the harvest: the innkeeper's words over the stew follow the farms' grades (8.35)", DESKTOP, '?seed=1', async (page) => {
   // The saved game at the inn, the innkeeper met, the potatoes' ring graded bad and the gardens' exceptional.
   await page.evaluate(() => {

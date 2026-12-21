@@ -129,6 +129,12 @@ function describeEvent(e) {
       ];
     case 'used':
       return tParts('log.used', { item: itemLink(e.item) });
+    // The Tinker's trade (D279): no numbers, the credit is shown only in his window.
+    case 'scrap-in':
+    case 'scrap-bought':
+    case 'mystery':
+    case 'mystery-credit':
+      return tParts(`log.${e.type}`, { item: itemLink(e.item) });
     // An item that calls up an event (14.5) used where none comes.
     case 'use-nothing':
       return tParts('log.use-nothing', { item: itemLink(e.item) });

@@ -29,6 +29,7 @@ import { visitor } from '../engine/inn.js';
 import { jobOf, whoIsIn } from '../engine/crowd.js';
 import { groupName, groups, pointsWith, standingsOf, stepAt, stepName } from '../engine/standings.js';
 import { whenWords } from './event-words.js';
+import { canBuy, creditFor, priceOf, standingWord, tinkerOf } from '../engine/tinker.js';
 
 /** @typedef {import('../engine/state.js').GameState} GameState */
 
@@ -445,10 +446,11 @@ function fishSlot(fish, count, index) {
  * @param {string} id  The vendor.
  * @param {{ trade: (offer: string) => void, stew: (index: number) => void, eat: () => void,
  *   toTank: (index: number) => void, fromTank: (index: number) => void, feed?: () => void,
- *   help?: (job: import('../engine/inn-jobs.js').Job) => void }} on
+ *   help?: (job: import('../engine/inn-jobs.js').Job) => void, handIn?: (index: number) => void, buy?: (item: string) => void }} on
  */
 export function shopPane(state, id, on) {
   const vendor = content.vendors[id];
+  if (vendor.kind === 'tinker') return tinkerPane(state, id, on);
   if (vendor.kind === 'stew') return stewPane(state, on);
   if (vendor.kind === 'jobs') return jobsPane(state, on);
   if (vendor.kind === 'aquarium') return aquariumPane(state, on);
@@ -476,6 +478,44 @@ export function shopPane(state, id, on) {
     button.addEventListener('click', () => on.trade(offer.id));
     return el('div', { className: 'offer' }, [el('div', { className: 'offer-head' }, [gives, name]), el('ul', { className: 'costs' }, costs), button]);
   });
+}
+
+/**
+ * The Tinker's trade window (8.47, D279), as WoW's merchant window (D29): his words by the player's standing with him,
+ * his stock, each a line with its price in scrap credit and a Buy button, greyed when the credit is short or it is
+ * sold; then what of the bags he would take, a tap handing one in (WoW sells from the bags while a merchant is open);
+ * the player's scrap credit at the bottom, where WoW shows the money, and only here.
+ * @param {GameState} state
+ * @param {string} id
+ * @param {{ handIn?: (index: number) => void, buy?: (item: string) => void }} on
+ */
+function tinkerPane(state, id, on) {
+  if (vendorStatus(state, id) !== 'open') return [el('p', { className: 'muted', textContent: t('shop.closed') })];
+  const tinker = tinkerOf(state);
+  const stock = tinker.stock.map((s) => {
+    const price = priceOf(state, s.id);
+    const button = el('button', { type: 'button', className: 'trade-button', textContent: t(s.left > 0 ? 'tinker.buy' : 'tinker.sold'), disabled: !canBuy(state, s.id) });
+    button.dataset.buy = s.id;
+    button.addEventListener('click', () => on.buy?.(s.id));
+    return el('div', { className: 'offer' }, [
+      el('div', { className: 'offer-head' }, [slot({ kind: 'item', id: s.id }), link({ kind: 'item', id: s.id })]),
+      el('p', { className: tinker.credit >= price ? 'cost met' : 'cost short' }, [el('span', { className: 'cost-count', textContent: t('tinker.price', { price }) })]),
+      button,
+    ]);
+  });
+  const takes = state.bags.map((b, i) => ({ ...b, i })).filter((b) => creditFor(b.id) > 0);
+  const credit = el('p', { className: 'tinker-credit', id: 'tinkerCredit', textContent: t('tinker.credit', { credit: tinker.credit }) });
+  return [
+    el('p', { textContent: t(`tinker.standing.${standingWord(state)}`) }),
+    ...(stock.length ? stock : [el('p', { className: 'muted', textContent: t('shop.none') })]),
+    el('p', { className: 'muted', textContent: t(takes.length ? 'tinker.handIn' : 'tinker.nothing') }),
+    el('div', { className: 'grid', id: 'tinkerTakes' }, takes.map((b) => {
+      const node = clickSlot(slot({ kind: 'item', id: b.id }, b.count, t('tinker.worth', { credit: creditFor(b.id) })), () => on.handIn?.(b.i));
+      node.dataset.handIn = b.id;
+      return node;
+    })),
+    credit,
+  ];
 }
 
 /**

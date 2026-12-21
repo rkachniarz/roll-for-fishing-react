@@ -7929,7 +7929,10 @@ export const content = {
       "name": "item.beaten-up-spectacles.name",
       "flavor": "item.beaten-up-spectacles.flavor",
       "rarity": "poor",
-      "value": 1
+      "value": 1,
+      "flags": [
+        "scrap"
+      ]
     },
     "bent-fork": {
       "id": "bent-fork",
@@ -7937,7 +7940,10 @@ export const content = {
       "name": "item.bent-fork.name",
       "flavor": "item.bent-fork.flavor",
       "rarity": "poor",
-      "value": 1
+      "value": 1,
+      "flags": [
+        "scrap"
+      ]
     },
     "bit-of-oily-leather": {
       "id": "bit-of-oily-leather",
@@ -7969,13 +7975,42 @@ export const content = {
       },
       "devOnly": true
     },
+    "brass-bell-bobber": {
+      "id": "brass-bell-bobber",
+      "placeholder": true,
+      "category": "treasure",
+      "name": "item.brass-bell-bobber.name",
+      "flavor": "item.brass-bell-bobber.flavor",
+      "rarity": "uncommon",
+      "value": 3,
+      "slot": "bobber",
+      "bobber": {
+        "feather": "#c8a040",
+        "featherLight": "#e8c870",
+        "rim": "#6a5020",
+        "float": "#b08838"
+      },
+      "effects": [
+        {
+          "value": "missPause",
+          "add": -1000
+        },
+        {
+          "value": "castScatter",
+          "add": 2
+        }
+      ]
+    },
     "brass-doorknob": {
       "id": "brass-doorknob",
       "category": "junk",
       "name": "item.brass-doorknob.name",
       "flavor": "item.brass-doorknob.flavor",
       "rarity": "poor",
-      "value": 3
+      "value": 3,
+      "flags": [
+        "scrap"
+      ]
     },
     "bread-crumbs": {
       "id": "bread-crumbs",
@@ -8818,7 +8853,10 @@ export const content = {
       "name": "item.iron-dagger.name",
       "flavor": "item.iron-dagger.flavor",
       "rarity": "poor",
-      "value": 1
+      "value": 1,
+      "flags": [
+        "scrap"
+      ]
     },
     "iron-key": {
       "id": "iron-key",
@@ -8826,7 +8864,10 @@ export const content = {
       "name": "item.iron-key.name",
       "flavor": "item.iron-key.flavor",
       "rarity": "poor",
-      "value": 2
+      "value": 2,
+      "flags": [
+        "scrap"
+      ]
     },
     "lace-plant": {
       "id": "lace-plant",
@@ -9098,13 +9139,28 @@ export const content = {
         "flavor"
       ]
     },
+    "mystery-contraption": {
+      "id": "mystery-contraption",
+      "placeholder": true,
+      "category": "consumable",
+      "name": "item.mystery-contraption.name",
+      "flavor": "item.mystery-contraption.flavor",
+      "rarity": "uncommon",
+      "value": 0,
+      "use": {
+        "mystery": true
+      }
+    },
     "old-compass": {
       "id": "old-compass",
       "category": "junk",
       "name": "item.old-compass.name",
       "flavor": "item.old-compass.flavor",
       "rarity": "poor",
-      "value": 2
+      "value": 2,
+      "flags": [
+        "scrap"
+      ]
     },
     "old-skull": {
       "id": "old-skull",
@@ -9241,6 +9297,26 @@ export const content = {
         }
       ]
     },
+    "riveted-rod": {
+      "id": "riveted-rod",
+      "placeholder": true,
+      "category": "treasure",
+      "name": "item.riveted-rod.name",
+      "flavor": "item.riveted-rod.flavor",
+      "rarity": "uncommon",
+      "value": 4,
+      "slot": "rod",
+      "effects": [
+        {
+          "value": "castScatter",
+          "add": -4
+        },
+        {
+          "value": "reactionOk",
+          "add": -100
+        }
+      ]
+    },
     "ruined-hat": {
       "id": "ruined-hat",
       "category": "junk",
@@ -9263,7 +9339,10 @@ export const content = {
       "name": "item.rusted-chain.name",
       "flavor": "item.rusted-chain.flavor",
       "rarity": "poor",
-      "value": 2
+      "value": 2,
+      "flags": [
+        "scrap"
+      ]
     },
     "rusted-saucepan": {
       "id": "rusted-saucepan",
@@ -9271,7 +9350,10 @@ export const content = {
       "name": "item.rusted-saucepan.name",
       "flavor": "item.rusted-saucepan.flavor",
       "rarity": "poor",
-      "value": 2
+      "value": 2,
+      "flags": [
+        "scrap"
+      ]
     },
     "shiny-fish-scales": {
       "id": "shiny-fish-scales",
@@ -9338,7 +9420,10 @@ export const content = {
       "name": "item.single-ball-bearing.name",
       "flavor": "item.single-ball-bearing.flavor",
       "rarity": "poor",
-      "value": 2
+      "value": 2,
+      "flags": [
+        "scrap"
+      ]
     },
     "small-bag-of-tiny-rocks": {
       "id": "small-bag-of-tiny-rocks",
@@ -9380,7 +9465,10 @@ export const content = {
       "name": "item.small-wheel.name",
       "flavor": "item.small-wheel.flavor",
       "rarity": "poor",
-      "value": 1
+      "value": 1,
+      "flags": [
+        "scrap"
+      ]
     },
     "snail-shell": {
       "id": "snail-shell",
@@ -9425,6 +9513,26 @@ export const content = {
         }
       ],
       "devOnly": true
+    },
+    "spring-loaded-creel": {
+      "id": "spring-loaded-creel",
+      "placeholder": true,
+      "category": "treasure",
+      "name": "item.spring-loaded-creel.name",
+      "flavor": "item.spring-loaded-creel.flavor",
+      "rarity": "rare",
+      "value": 6,
+      "slot": "trinket",
+      "effects": [
+        {
+          "value": "bucketSize",
+          "add": 6
+        },
+        {
+          "value": "castScatter",
+          "add": 3
+        }
+      ]
     },
     "stick": {
       "id": "stick",
@@ -9516,6 +9624,26 @@ export const content = {
         {
           "value": "treasureFind",
           "add": -3
+        }
+      ]
+    },
+    "tin-hat": {
+      "id": "tin-hat",
+      "placeholder": true,
+      "category": "treasure",
+      "name": "item.tin-hat.name",
+      "flavor": "item.tin-hat.flavor",
+      "rarity": "common",
+      "value": 2,
+      "slot": "hat",
+      "effects": [
+        {
+          "value": "warmth",
+          "add": 1
+        },
+        {
+          "value": "reactionFast",
+          "add": -50
         }
       ]
     },
@@ -9672,6 +9800,26 @@ export const content = {
         }
       ],
       "unique": true
+    },
+    "wire-leader-line": {
+      "id": "wire-leader-line",
+      "placeholder": true,
+      "category": "treasure",
+      "name": "item.wire-leader-line.name",
+      "flavor": "item.wire-leader-line.flavor",
+      "rarity": "uncommon",
+      "value": 3,
+      "slot": "line",
+      "effects": [
+        {
+          "value": "baitEscapeLoss",
+          "add": -3
+        },
+        {
+          "value": "reactionFast",
+          "add": -50
+        }
+      ]
     },
     "wooden-figurine": {
       "id": "wooden-figurine",
@@ -11801,6 +11949,11 @@ export const content = {
         {
           "id": "alchemist",
           "name": "location.town.spots.alchemist.name",
+          "learnAfter": 1000000
+        },
+        {
+          "id": "tinker",
+          "name": "location.town.spots.tinker.name",
           "learnAfter": 1000000
         }
       ]
@@ -15426,6 +15579,24 @@ export const content = {
         "casts": 10
       }
     },
+    "clockwork-hum": {
+      "id": "clockwork-hum",
+      "placeholder": true,
+      "name": "buff.clockwork-hum.name",
+      "effects": [
+        {
+          "value": "fishFind",
+          "add": 1
+        },
+        {
+          "value": "castScatter",
+          "add": 3
+        }
+      ],
+      "duration": {
+        "casts": 10
+      }
+    },
     "glimmer-draught": {
       "id": "glimmer-draught",
       "placeholder": true,
@@ -15987,6 +16158,29 @@ export const content = {
       "kind": "stew",
       "location": "town",
       "spot": "inn"
+    },
+    "tinker": {
+      "id": "tinker",
+      "placeholder": true,
+      "name": "vendor.tinker.name",
+      "kind": "tinker",
+      "location": "town",
+      "spot": "tinker",
+      "schedule": {
+        "days": [
+          "mon",
+          "tue",
+          "wed",
+          "thu",
+          "fri",
+          "sat"
+        ],
+        "sleeps": {
+          "from": 21,
+          "to": 7
+        },
+        "awayChance": 10
+      }
     }
   },
   "names": {
@@ -16833,8 +17027,10 @@ export const content = {
       "id": "scrap-dealer",
       "placeholder": true,
       "people": "dwarf",
+      "sex": "m",
       "group": "townsfolk",
       "role": "person.scrap-dealer.role",
+      "story": "person.scrap-dealer.story",
       "home": "town",
       "land": false,
       "born": -89,
@@ -16850,7 +17046,16 @@ export const content = {
       "goals": {
         "visit": "trade",
         "life": "mastery"
-      }
+      },
+      "relationships": [
+        {
+          "person": "alchemist",
+          "standing": "beloved"
+        }
+      ],
+      "events": [
+        "tinker"
+      ]
     }
   },
   "chatter": {
@@ -22513,6 +22718,63 @@ export const content = {
       "chancePerDay": 15,
       "days": 7,
       "fedDays": 3
+    },
+    "tinker": {
+      "id": "tinker",
+      "placeholder": true,
+      "credit": {
+        "poor": 1,
+        "common": 2,
+        "uncommon": 3,
+        "rare": 5,
+        "epic": 8,
+        "legendary": 12
+      },
+      "markup": 2,
+      "discount": 1,
+      "standing": {
+        "top": 40,
+        "handIn": 1,
+        "buy": 2
+      },
+      "restock": {
+        "die": 3,
+        "add": 1
+      },
+      "stockSize": 3,
+      "stock": [
+        "riveted-rod",
+        "wire-leader-line",
+        "brass-bell-bobber",
+        "tin-hat",
+        "spring-loaded-creel"
+      ],
+      "mystery": {
+        "item": "mystery-contraption",
+        "count": 1,
+        "price": 5,
+        "outcomes": [
+          {
+            "buff": "clockwork-hum"
+          },
+          {
+            "buff": "calm"
+          },
+          {
+            "buff": "singed-hat"
+          },
+          {
+            "buff": "queasy"
+          },
+          {
+            "item": "single-ball-bearing",
+            "count": 3
+          },
+          {
+            "credit": 4
+          }
+        ]
+      }
     },
     "weather-scales": {
       "id": "weather-scales",
@@ -29849,6 +30111,48 @@ export const content = {
                   "id": "alchemist"
                 }
               ]
+            },
+            {
+              "text": [
+                "event.the-inn.town.1"
+              ],
+              "to": "tinker",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "flag",
+                  "name": "knows-alchemist",
+                  "set": true
+                },
+                {
+                  "kind": "learn",
+                  "what": "spot",
+                  "location": "town",
+                  "id": "alchemist"
+                }
+              ]
+            }
+          ]
+        },
+        "tinker": {
+          "text": [
+            "event.the-inn.tinker.text"
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.the-inn.tinker.0"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": [
+                {
+                  "kind": "learn",
+                  "what": "spot",
+                  "location": "town",
+                  "id": "tinker"
+                }
+              ]
             }
           ]
         },
@@ -30009,6 +30313,105 @@ export const content = {
         }
       },
       "face": "scholar",
+      "placeholder": true
+    },
+    "tinker": {
+      "id": "tinker",
+      "title": [
+        "event.tinker.title"
+      ],
+      "once": false,
+      "trigger": "arrive",
+      "needs": [
+        {
+          "kind": "location",
+          "id": "town"
+        },
+        {
+          "kind": "spot",
+          "id": "tinker"
+        }
+      ],
+      "first": "start",
+      "slides": {
+        "start": {
+          "text": [
+            {
+              "needs": [
+                {
+                  "kind": "vendor",
+                  "id": "tinker",
+                  "status": "open"
+                }
+              ],
+              "text": "event.tinker.start.text.0"
+            },
+            "event.tinker.start.text.1",
+            {
+              "needs": [
+                {
+                  "kind": "vendor",
+                  "id": "tinker",
+                  "status": "asleep"
+                }
+              ],
+              "text": "event.tinker.start.text.2"
+            },
+            "event.tinker.start.text.3",
+            {
+              "needs": [
+                {
+                  "kind": "vendor",
+                  "id": "tinker",
+                  "status": "away"
+                }
+              ],
+              "text": "event.tinker.start.text.4"
+            },
+            "event.tinker.start.text.5",
+            {
+              "needs": [
+                {
+                  "kind": "vendor",
+                  "id": "tinker",
+                  "status": "closed"
+                }
+              ],
+              "text": "event.tinker.start.text.6"
+            }
+          ],
+          "choices": [
+            {
+              "text": [
+                "event.tinker.start.0"
+              ],
+              "to": "end",
+              "needs": [
+                {
+                  "kind": "vendor",
+                  "id": "tinker",
+                  "status": "open"
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "shop",
+                  "id": "tinker"
+                }
+              ]
+            },
+            {
+              "text": [
+                "event.tinker.start.1"
+              ],
+              "to": "end",
+              "needs": [],
+              "effects": []
+            }
+          ]
+        }
+      },
+      "face": "scrap-dealer",
       "placeholder": true
     },
     "water-devil": {
@@ -30717,6 +31120,8 @@ export const strings = {
     "item.bit-of-scroll-parchment.flavor": "You could probably fit a really tiny spell on it.",
     "item.bluejay-bobber.name": "Bluejay-feather bobber",
     "item.bluejay-bobber.flavor": "The fish will never know the difference. You will.",
+    "item.brass-bell-bobber.name": "Brass bell bobber",
+    "item.brass-bell-bobber.flavor": "It tinkles when something takes it. It also tinkles in the wind.",
     "item.brass-doorknob.name": "Brass doorknob",
     "item.brass-doorknob.flavor": "Door not included.",
     "item.bread-crumbs.name": "Bread crumbs",
@@ -30853,6 +31258,8 @@ export const strings = {
     "item.mouse-fly.name": "Mouse fly",
     "item.mysterious-resin.name": "Mysterious resin",
     "item.mysterious-resin.flavor": "Amber-coloured and warm to the touch. It smells of something you can't place.",
+    "item.mystery-contraption.name": "Mystery contraption",
+    "item.mystery-contraption.flavor": "Springs, a crank and a little brass door. He won't say what it does. \"Try it and see.\"",
     "item.old-compass.name": "An old compass",
     "item.old-compass.flavor": "The needle won't stop spinning.",
     "item.old-skull.name": "Old skull",
@@ -30873,6 +31280,8 @@ export const strings = {
     "item.reed-pole.flavor": "Light enough to point exactly where you mean. Snaps if you dawdle.",
     "item.rift-shard.name": "Rift shard",
     "item.rift-shard.flavor": "A sliver of somewhere else. Things come through it, and they fight.",
+    "item.riveted-rod.name": "Riveted rod",
+    "item.riveted-rod.flavor": "Three broken rods, riveted into one good one. Mostly good.",
     "item.ruined-hat.name": "Ruined hat",
     "item.ruined-hat.flavor": "Possibly used to be a fedora.",
     "item.ruined-playing-card.name": "Ruined playing card",
@@ -30905,6 +31314,8 @@ export const strings = {
     "item.soggy-treasure-map.name": "Soggy treasure map",
     "item.soggy-treasure-map.flavor": "If you look really closely, you can make out a fading X.",
     "item.spinner-lure.name": "Spinner lure",
+    "item.spring-loaded-creel.name": "Spring-loaded creel",
+    "item.spring-loaded-creel.flavor": "The lid snaps shut on its own. Keep your fingers clear.",
     "item.stick.name": "A stick with some string tied to it",
     "item.stick.flavor": "Everyone starts somewhere.",
     "item.stopwatch.name": "Stopwatch",
@@ -30916,6 +31327,8 @@ export const strings = {
     "item.tangled-fishing-line.flavor": "Impressively knotted.",
     "item.tide-charm.name": "Tide charm",
     "item.tide-charm.flavor": "The fish come sooner. Whatever else is down there stays put.",
+    "item.tin-hat.name": "Tin hat",
+    "item.tin-hat.flavor": "Beaten out of a pot. The rain drums on it.",
     "item.veil-elixir.name": "Veil elixir",
     "item.veil-elixir.flavor": "Thin as lace. The fish don't quite see you coming.",
     "item.vendor-trash.name": "Vendor trash",
@@ -30938,6 +31351,8 @@ export const strings = {
     "item.wide-brimmed-hat.flavor": "No glare off the water. No view of it either.",
     "item.willow-rod.name": "Willow rod",
     "item.willow-rod.flavor": "Bends without breaking. Mostly.",
+    "item.wire-leader-line.name": "Wire-leader line",
+    "item.wire-leader-line.flavor": "A hand of drawn wire at the business end. Teeth don't bother it; the fish can see it.",
     "item.wooden-figurine.name": "Wooden figurine",
     "item.wooden-figurine.flavor": "Half rotten remnants of a lesser deity.",
     "item.worms.name": "Worms",
@@ -30962,6 +31377,7 @@ export const strings = {
     "location.town.spots.inn-table.name": "the big table",
     "location.town.spots.room.name": "your room",
     "location.town.spots.alchemist.name": "the Alchemist's shop",
+    "location.town.spots.tinker.name": "the Tinker's workshop",
     "weather.autumn.name": "Autumn",
     "weather.autumn.weathers.0.name": "Humid and cloudy",
     "weather.autumn.weathers.1.name": "Sunny and clear",
@@ -31249,6 +31665,7 @@ export const strings = {
     "set.old-lorebook.name": "An old lorebook",
     "buff.alchemists-secret.name": "The Alchemist's secret",
     "buff.calm.name": "Calming draught",
+    "buff.clockwork-hum.name": "Clockwork hum",
     "buff.glimmer-draught.name": "Glimmer draught",
     "buff.hornwort-tonic.name": "Hornwort tonic",
     "buff.lobelia-antidote.name": "Lobelia antidote",
@@ -31270,6 +31687,7 @@ export const strings = {
     "vendor.inn-jobs.name": "Helping out",
     "vendor.innkeeper.name": "The innkeeper",
     "vendor.stew.name": "The perpetual stew",
+    "vendor.tinker.name": "The Tinker",
     "names.dwarf.male.0": "Arnulf",
     "names.dwarf.male.1": "Bodvar",
     "names.dwarf.male.2": "Brannulf",
@@ -31795,6 +32213,7 @@ export const strings = {
     "person.onion-grandma.role": "Onion Grandma",
     "person.scholar.role": "Scholar",
     "person.scrap-dealer.role": "Tinker",
+    "person.scrap-dealer.story": "A dwarf of Ferrstad who came down the road with the caravan fifteen years ago and was carried the last of it: an accident on the way cost him his right leg. The Alchemist saved his life, and the Old Folks nursed him back to health through a long winter. Angry all his life, he stayed long enough for the well to mellow him, took the change as a sign, and settled. Now he keeps a small forge in town, vices and jigs and half-made contraptions on every wall, and takes any job going: carpentry, stonecutting, roofing. \"Something on your mind? I can make it for ya.\"",
     "chatter.bird.lines.customer.text": "CUSTOMER! APPROACH ME!",
     "chatter.bird.lines.delivery.text": "DELIVERY! COLLECT YOUR MERCHANDISE!",
     "chatter.bird.lines.valued.text": "VALUED CUSTOMER! MATERIALS REQUIRED!",
@@ -32698,6 +33117,9 @@ export const strings = {
     "event.the-inn.town.text.1.else": "There's an Alchemist on the corner, from Friday to Sunday. Never before one in the afternoon, mind, they sleep like the dead.",
     "event.the-inn.town.text.2": "\"",
     "event.the-inn.town.0": "Thanks",
+    "event.the-inn.town.1": "Anyone who mends things?",
+    "event.the-inn.tinker.text": "\"The Tinker. A dwarf, works the little forge past the square. Lost a leg on the road, years back, and came in angry as a hornet. The lake mellowed him. Anything you need made or mended, he's your man. Not on a Sunday, mind.\"",
+    "event.the-inn.tinker.0": "Thanks",
     "event.the-inn.herb.text": "The innkeeper sniffs the watershield, nods and drops it straight into the pot. \"That's the stew sorted. Thank you, friend.\"",
     "event.the-inn.herb.0": "You're welcome",
     "event.the-marked-stone.title": "Something on the hook",
@@ -32709,6 +33131,16 @@ export const strings = {
     "event.the-scholar.start.1": "Not yet",
     "event.the-scholar.thanks.text": "\"At last. The valley, the dragons, the flood: it's all here.\" The scholar presses a purse of bait into your hands, gathers his notes and is gone before his candle goes out.",
     "event.the-scholar.thanks.0": "Farewell",
+    "event.tinker.title": "The Tinker's workshop",
+    "event.tinker.start.text.0": "The forge ticks as it cools. Vices, jigs and half-made contraptions hang on every wall. The Tinker looks up from his bench, leaning on the crutch he made himself. \"Something on your mind? I can make it for ya.\"",
+    "event.tinker.start.text.1": " ",
+    "event.tinker.start.text.2": "The shutters are down and the forge is cold. Someone is snoring in the back.",
+    "event.tinker.start.text.3": " ",
+    "event.tinker.start.text.4": "A slate hangs on the door: \"Out on a job. Leave the scrap by the door and I'll know it's you.\"",
+    "event.tinker.start.text.5": " ",
+    "event.tinker.start.text.6": "The workshop is shut. A slate on the door says: \"Sundays I rest the leg.\"",
+    "event.tinker.start.0": "Let's trade",
+    "event.tinker.start.1": "Leave",
     "event.water-devil.title": "A devil in the water",
     "event.water-devil.start.text.0": "The water out here goes still and dark, and a blue head with two curled horns comes up out of it, grinning. He stands on the water as if it were a floor, and in his hand is a fish with a lit fuse in its mouth.",
     "event.water-devil.start.text.0.else": "The blue devil is back, standing on the water, grinning wider than ever, a fizzing fish in each hand.",
@@ -32756,6 +33188,7 @@ export const strings = {
 export const placeholderKeys = [
   "buff.alchemists-secret.name",
   "buff.calm.name",
+  "buff.clockwork-hum.name",
   "buff.glimmer-draught.name",
   "buff.hornwort-tonic.name",
   "buff.lobelia-antidote.name",
@@ -33444,8 +33877,11 @@ export const placeholderKeys = [
   "event.the-inn.start.7",
   "event.the-inn.start.text.0",
   "event.the-inn.start.text.1",
+  "event.the-inn.tinker.0",
+  "event.the-inn.tinker.text",
   "event.the-inn.title",
   "event.the-inn.town.0",
+  "event.the-inn.town.1",
   "event.the-inn.town.text.0",
   "event.the-inn.town.text.1",
   "event.the-inn.town.text.1.else",
@@ -33459,6 +33895,16 @@ export const placeholderKeys = [
   "event.the-scholar.thanks.0",
   "event.the-scholar.thanks.text",
   "event.the-scholar.title",
+  "event.tinker.start.0",
+  "event.tinker.start.1",
+  "event.tinker.start.text.0",
+  "event.tinker.start.text.1",
+  "event.tinker.start.text.2",
+  "event.tinker.start.text.3",
+  "event.tinker.start.text.4",
+  "event.tinker.start.text.5",
+  "event.tinker.start.text.6",
+  "event.tinker.title",
   "event.water-devil.lost.0",
   "event.water-devil.lost.text.0",
   "event.water-devil.lost.text.1",
@@ -33522,6 +33968,8 @@ export const placeholderKeys = [
   "item.adjustable-line.name",
   "item.alchemists-vial.flavor",
   "item.arcana-of-fish-explosions.flavor",
+  "item.brass-bell-bobber.flavor",
+  "item.brass-bell-bobber.name",
   "item.calming-draught.flavor",
   "item.calming-draught.name",
   "item.canadian-waterweed.flavor",
@@ -33569,6 +34017,8 @@ export const placeholderKeys = [
   "item.moonlit-draught.flavor",
   "item.moonlit-draught.name",
   "item.mysterious-resin.flavor",
+  "item.mystery-contraption.flavor",
+  "item.mystery-contraption.name",
   "item.old-torn-doll.flavor",
   "item.paralysing-rod.flavor",
   "item.paralysing-rod.name",
@@ -33579,12 +34029,18 @@ export const placeholderKeys = [
   "item.quillwort.flavor",
   "item.race-starter.flavor",
   "item.race-starter.name",
+  "item.riveted-rod.flavor",
+  "item.riveted-rod.name",
   "item.shiny-fish-scales.flavor",
   "item.shiny-pebble.flavor",
   "item.small-piece-of-amber.flavor",
   "item.small-piece-of-amber.name",
   "item.snap-elixir.flavor",
   "item.snap-elixir.name",
+  "item.spring-loaded-creel.flavor",
+  "item.spring-loaded-creel.name",
+  "item.tin-hat.flavor",
+  "item.tin-hat.name",
   "item.veil-elixir.flavor",
   "item.veil-elixir.name",
   "item.warm-woolen-hat.flavor",
@@ -33593,6 +34049,8 @@ export const placeholderKeys = [
   "item.watershield.flavor",
   "item.watershield.name",
   "item.waterwheel-plant.flavor",
+  "item.wire-leader-line.flavor",
+  "item.wire-leader-line.name",
   "location.lake.spots.deep-water.name",
   "location.lake.spots.open-water.name",
   "location.lake.spots.reedy-shore.name",
@@ -33612,6 +34070,7 @@ export const placeholderKeys = [
   "location.town.spots.inn.name",
   "location.town.spots.room.name",
   "location.town.spots.square.name",
+  "location.town.spots.tinker.name",
   "perk.ambidextrous-angling.description",
   "perk.aquarium.description",
   "perk.aquarium.name",
@@ -33642,6 +34101,7 @@ export const placeholderKeys = [
   "person.onion-grandma.role",
   "person.scholar.role",
   "person.scrap-dealer.role",
+  "person.scrap-dealer.story",
   "rules.cold.coldLevels.chilly.name",
   "rules.cold.coldLevels.cold.name",
   "rules.cold.coldLevels.freezing.name",
@@ -33781,5 +34241,6 @@ export const placeholderKeys = [
   "vendor.aquarium.name",
   "vendor.inn-jobs.name",
   "vendor.innkeeper.name",
-  "vendor.stew.name"
+  "vendor.stew.name",
+  "vendor.tinker.name"
 ];
