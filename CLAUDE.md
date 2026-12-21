@@ -68,6 +68,8 @@ by number:
   fantasy Kashubia); read it before writing events, creatures or names.
 - `docs/ideas/cities.md`: inside the City and Ferrstad (8.49, D281): their people and classes, trade, military, a
   plan of each, notable places and hooks for events; written only, no engine data until an event needs it.
+- `docs/world-map/README.md`: the wider world map, a sketch and a painted fantasy version (km, the inn at 0, 0),
+  with the owner's corrections, what is still a guess, and the scripts that draw both.
 - `art/README.md`: what the `art/` folder holds (drawings and exports for Paint); `assets/CREDITS.md`: the pictures
   the shipped art is drawn from, with their licences.
 
