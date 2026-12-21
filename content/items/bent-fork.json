@@ -5,5 +5,6 @@
   "name": "Bent fork",
   "flavor": "A bit of animal bone is stuck in it.",
   "rarity": "poor",
-  "value": 1
+  "value": 1,
+  "flags": ["scrap"]
 }

@@ -43,6 +43,8 @@ import { hideTip, showTipInCorner, tipOn } from './tooltip.js';
 const BUILDINGS = {
   inn: { x: 24, w: 84, h: 64, colour: '#b07a4a', roof: '#7a3b2e' },
   alchemist: { x: 152, w: 60, h: 52, colour: '#7a6a9a', roof: '#3e3560' },
+  // The Tinker's workshop (8.47, D279): small and sooty, at the street's end.
+  tinker: { x: 216, w: 34, h: 40, colour: '#6e6258', roof: '#3a3a42' },
 };
 
 /** How many of the spot's pool swim by the fish Jump In is after (D218): the rest stay out of sight. @knob */

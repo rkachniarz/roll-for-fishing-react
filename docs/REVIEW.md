@@ -27,6 +27,31 @@ Items with no note are left alone.
 
 Newest first.
 
+## The Tinker's trade: Claude's calls (8.47, D279)
+
+- **Credit per rarity:** grey 1, white 2, green 3, blue 5, purple 8, orange 12 (`content/rules/tinker.json`), so a
+  green thing of his costs 6 and takes six bits of scrap. Too dear, too cheap?
+- **Standing with him:** 40 at the top, +1 a hand-in, +2 a purchase; the 1 credit off comes only at the very top
+  (whole credits). Fine, or should it come in at half way?
+- **What is scrap:** the bent fork, brass doorknob, iron dagger, iron key, rusted chain, rusted saucepan, single ball
+  bearing, small wheel, old compass and the spectacles' frame. Any to add or take off?
+- **The junk collector still takes every grey item, scrap too,** so scrap can go to either. Or should scrap be his
+  alone?
+- **Unwanted gear** is any item with a slot except bait, unique finds included: handed in, a unique piece is gone for
+  good. Fine, or keep unique gear out of his hands (or warn)?
+- **His stock:** three things at a time from five placeholder wares (a riveted rod, a wire-leader line, a brass bell
+  bobber, a tin hat, a spring-loaded creel), one of each; names, flavour and effects mine. Fine for now?
+- **The mystery contraption:** 5 credit, one per stock, standing takes nothing off; its six outcomes are a new buff
+  (Clockwork hum: +1 Fish Find, a wider scatter, 10 casts), the Calming draught's buff, a singed hat, queasiness,
+  three ball bearings, or 4 credit back. Good surprises, or should it lean kinder?
+- **His hours:** Monday to Saturday ("Sundays I rest the leg"), asleep 21 to 7, out on a job one day in ten. Fine?
+- **His story** (`content/people/scrap-dealer.json`) is your notes in my words, with "a long winter" of nursing
+  added; he is now a man (`sex: m`), which gave him a new rolled name. Fine?
+- **The innkeeper's words about him** ("came in angry as a hornet. The lake mellowed him.") and his workshop's lines
+  in `content/events/tinker.md` are mine, beside your line. Fine?
+- **The trade window** copies WoW's merchant: his stock with prices and a Buy button, then the bag's takeable items
+  to tap, the credit at the foot in gold. His standing shows only as his greeting line (four steps). Want a bar?
+
 ## The Tinker after your notes (2026-12-20, `content/people/scrap-dealer.json`)
 
 - **His traits:** "sly" became "hot-tempered" (the temper is still in him, only quieter), beside hardworking and

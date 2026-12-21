@@ -30,7 +30,7 @@ import { startCaravan } from './caravan.js';
 import { feelings, startStandings } from './standings.js';
 
 /** Bump with a migration below whenever the shape changes. */
-export const SAVE_VERSION = 50;
+export const SAVE_VERSION = 51;
 
 /**
  * One stream per consumer (D4): drawing more from one never shifts another.
@@ -49,9 +49,10 @@ export const SAVE_VERSION = 50;
  * jobs: the inn jobs, which is offered today and what one finds or brings (D258) ·
  * harvest: the farms' harvest graded late in summer, a die per ring (D259) ·
  * city: the City's mood, rolled once a game week (D260) · ferrstad: Ferrstad's mood, the same (D263) ·
- * caravan: the dwarves' caravan, each journey rolled as it is planned and what it brings as it arrives (D272).
+ * caravan: the dwarves' caravan, each journey rolled as it is planned and what it brings as it arrives (D272) ·
+ * tinker: the Tinker's stock as it changes, and what a mystery contraption does when used (D279).
  */
-export const STREAMS = ['cast-timing', 'fishing', 'line', 'effects', 'weather', 'scatter', 'bait', 'features', 'events', 'abilities', 'champions', 'taste', 'pool', 'fight', 'condition', 'tank', 'wind', 'gear', 'minigames', 'omens', 'inn', 'stew', 'jobs', 'harvest', 'city', 'ferrstad', 'caravan'];
+export const STREAMS = ['cast-timing', 'fishing', 'line', 'effects', 'weather', 'scatter', 'bait', 'features', 'events', 'abilities', 'champions', 'taste', 'pool', 'fight', 'condition', 'tank', 'wind', 'gear', 'minigames', 'omens', 'inn', 'stew', 'jobs', 'harvest', 'city', 'ferrstad', 'caravan', 'tinker'];
 
 /**
  * @typedef {import('./fish.js').FishInstance & { tries?: number, wild?: boolean, looks?: number, since?: number,
@@ -176,6 +177,8 @@ export const STREAMS = ['cast-timing', 'fishing', 'line', 'effects', 'weather', 
  *   from dwarf travellers.
  * @property {import('./caravan.js').Caravan} caravan  The dwarves' caravan (D272): the town's weather by day for its
  *   road, the last winter's tally, and this season's journey or the last, from the `caravan` stream.
+ * @property {import('./tinker.js').Tinker} [tinker]  The Tinker's record of the player (D279): scrap credit, standing
+ *   with him and his stock, from the `tinker` stream; none until the first visit (read it through `tinkerOf`).
  * @property {import('./standings.js').Standings} standings  The player's standing with each group and the groups met,
  *   and the dials between groups that the world has moved (D261); no stream: nothing in it is rolled.
  * @property {import('./inn.js').Inn} inn  Who is in the inn today, rolled at sunrise from the `inn` stream, what
@@ -371,6 +374,9 @@ const easier = (fish) => (typeof fish?.difficulty === 'number' ? { ...fish, diff
  * @type {Record<number, (save: any) => any>}
  */
 const MIGRATIONS = {
+  // 50 -> 51 (D279): the Tinker's trade, with a stream of its own, derived. His record (credit, standing, stock) is
+  // left out until the first visit, as a new game's is.
+  50: (save) => (typeof save.seed !== 'number' ? save : { ...save, streams: { ...save.streams, tinker: deriveSeed(save.seed, 'tinker') } }),
   // 49 -> 50 (D272): the dwarves' caravan as a sim of its own, with its own stream, derived, started as a new game's
   // (this season's journey planned at once). A caravan the old rolled day (D254) already brought this season counts as
   // done: the new journey is marked home, so it doesn't come twice; one still to come is the new sim's. The inn's

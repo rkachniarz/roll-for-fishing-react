@@ -41,6 +41,7 @@ flavour aimed at and what's left to do.
 | The big table (`inn-table`) | Town | The table's block-out from the player's seat (CR-5, `INN_TABLE`); the list of who is in opens here (D248, D253); the bottom edge back to the inn | — | none yet | The name is a placeholder |
 | Your room (`room`) | Town | Placeholder squares (CR-5) | — | `your-room`, `the-inn`, `innkeeper-first` | |
 | The Alchemist's shop (`alchemist`) | Town | Placeholder squares (CR-5) | — | `alchemist` | |
+| The Tinker's workshop (`tinker`) | Town | Placeholder squares (CR-5) | — | `tinker`; shown by `the-inn` ("Anyone who mends things?") | His trade window (8.47, D279) |
 
 ## Out of the demo
 

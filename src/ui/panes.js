@@ -1,6 +1,6 @@
 // @ts-check
 // The panes over the scene (R16.4): the character, the journal (and its reputation tab, D261), the bucket, the barter
-// window, who is in the inn (D248), the menu, the settings and the dev bench, one at a time, and the bag beside them
+// window (the Tinker's too, D279), who is in the inn (D248), the menu, the settings and the dev bench, one at a time, and the bag beside them
 // over the log (D83); the map over the whole screen (12.1). What each pane holds is drawn by panels.js; this opens and closes
 // them, goes where the map says, and moves items: drag and drop and right-click (R8.1, R8.7, D83, D163),
 // and a paper-doll slot's list, WoW's flyout (T.3, D164).
@@ -15,6 +15,7 @@ import { createBench } from '../dev.js';
 import { addToStew, eatStew, feedTank, fromAquarium, helpOut, trade } from '../engine/barter.js';
 import { useItem } from '../engine/buffs.js';
 import { useEventItem } from '../engine/events.js';
+import { buy, handIn, useMystery } from '../engine/tinker.js';
 import { equip, EQUIPMENT_SLOTS, fits, hookFish, moveEquipped, moveInBags, quickEquip, unequip } from '../engine/equipment.js';
 import { travel, valuesFor } from '../engine/game.js';
 import { paneHere } from '../engine/hotspots.js';
@@ -177,6 +178,8 @@ export function renderPane() {
           fromTank: (i) => changeState(fromAquarium(/** @type {GameState} */ (state), i)),
           feed: () => changeState(feedTank(/** @type {GameState} */ (state))),
           help: (job) => changeState(helpOut(/** @type {GameState} */ (state), job)),
+          handIn: (i) => changeState(handIn(/** @type {GameState} */ (state), i)),
+          buy: (item) => changeState(buy(/** @type {GameState} */ (state), item)),
         }),
       );
       break;
@@ -354,6 +357,8 @@ function quickMove(from) {
   const id = spot.kind === 'bag' && spot.index !== null ? state.bags[spot.index]?.id : null;
   // A potion is drunk (R18.8), an item that calls up an event is used for it (14.5); anything else goes into its slot.
   if (id && content.items[id]?.use?.events) changeState(useEventItem(state, id));
+  // The Tinker's mystery contraption (D279): what it does is drawn as it is used.
+  else if (id && content.items[id]?.use?.mystery) changeState(useMystery(state, id));
   else if (id && content.items[id]?.use) changeState(useItem(state, id));
   else if (spot.kind === 'bag' && spot.index !== null) changeItems(quickEquip(state, spot.index));
   else if (spot.kind === 'equip') {

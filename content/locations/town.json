@@ -322,6 +322,11 @@
       "id": "alchemist",
       "name": "the Alchemist's shop",
       "learnAfter": 1000000
+    },
+    {
+      "id": "tinker",
+      "name": "the Tinker's workshop",
+      "learnAfter": 1000000
     }
   ]
 }

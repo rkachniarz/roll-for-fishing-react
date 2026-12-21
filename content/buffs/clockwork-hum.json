@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/buff.schema.json",
+  "id": "clockwork-hum",
+  "placeholder": true,
+  "name": "Clockwork hum",
+  "effects": [
+    {
+      "value": "fishFind",
+      "add": 1
+    },
+    {
+      "value": "castScatter",
+      "add": 3
+    }
+  ],
+  "duration": {
+    "casts": 10
+  }
+}

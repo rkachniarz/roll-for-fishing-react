@@ -18,8 +18,8 @@ new one. The third track, **the 3D handoff** (`3D.n`), writes the brief for a 3D
 its own; it never blocks the other two.
 
 **Where things stand (2026-12-20):** Phases 1 to 7, 10 and 12 to 16 are done, with the testers' fixes (T.1–T.4);
-Phases 8, 9, 11 and 17 are partly done. Every refined task is built, the latest 8.45, the grain trade (D273): the
-Breadbasket's harvest making tariff trouble likelier. The game plays as a demo
+Phases 8, 9, 11 and 17 are partly done. Every refined task is built, the latest 8.47, the Tinker's trade (D279): scrap
+credit for scrap and unwanted gear, spent on his changing stock. The game plays as a demo
 with fewer spots ([docs/locations.md](docs/locations.md), D228). **Open:** refining Tier 2/3 (the event words for the threads, Q-40, 8.15, 8.3, the Mage Tower, the fish
 lover, the lost fishers); then the lower river (8.28), the rest of the town, supplies and the peoples
 (8.3, 8.8, 8.15), the dice's feel and the installable game (9.5, 9.6), folklore events and balance by simulation
@@ -29,7 +29,7 @@ built afterwards and hooked up to the engine, and this game stays for prototypes
 presentation tasks are parked for the 3D game, and the close-up at the water is off, behind `?closeup`. **Not yet seen by the owner in a browser:** the inn and the stew
 (8.32 to 8.37), the harvest (8.35), the City's mood (8.38), the standings (8.39), the player record (8.40),
 Ferrstad's mood (8.42), deleting a save (8.43), the caravan (8.44: its art sheet testbed, "The dwarves' caravan, a
-year by seed") and the grain trade (8.45: "The grain trade, years by seed").
+year by seed") the grain trade (8.45: "The grain trade, years by seed") and the Tinker's trade window (8.47).
 
 **The owner's questions** are in three places: [docs/REVIEW.md](docs/REVIEW.md) (Claude's guesses, for the owner to
 check), [docs/dialogue.md](docs/dialogue.md) (where dialogue should live, 8.16) and
@@ -79,14 +79,16 @@ testers' fixes, T.1–T.4. The done tasks of the phases below are there too.
 
 ## Phase 8: World and town
 
-Done, each in history.md: 8.1, 8.2, 8.4–8.7, 8.9, 8.12, 8.13, 8.16–8.27 and 8.29–8.45. The town, the inn, barter,
+Done, each in history.md: 8.1, 8.2, 8.4–8.7, 8.9, 8.12, 8.13, 8.16–8.27, 8.29–8.45 and 8.47. The town, the inn, barter,
 the stew and the Alchemist came with Phase 10 (D123); the owner's map (D161) took the place of 8.1's placeholder
 shapes.
 
 - [ ] **8.3** The rest of the town (R11.5, R10.4). Squares and triangles and plain lines until CR-5 and CR-13.
-  - [ ] The scrap dealer (a codename, D180), who deals in equipment: unwanted gear traded for something they have,
-    and equipment crafted from parts the player fishes up. Crafting is new to the engine: what the parts are, where
-    they are found and what each recipe makes are questions for the owner before it starts.
+  - [ ] The scrap dealer (the Tinker, D180), who deals in equipment: unwanted gear traded for something they have,
+    and equipment crafted from parts the player fishes up. **The trade is built** (8.47, D279: scrap credit, his
+    stock, the mystery contraption, standing with him). Still open: crafting, new to the engine (what the parts are,
+    where they are found and what each recipe makes are questions for the owner before it starts), his big projects
+    and material orders ("From our talks", "The Tinker").
   - [ ] The inn's upgrades (R10.4): how they come and what each level changes. Open: are they earned by events
     (R10.4), by what has been traded, or by a quest?
   - [ ] Bought knowledge, R4.5's tip at the inn. Open: what a tip costs, and what it reveals (a fish at a place, an
@@ -211,32 +213,21 @@ each as they come):
   (taxed, resenting the City) with hired hands, tied to the grain trade (D273), rarely at the inn (with the grain
   trader or for the gathering), and out of the well's reach.
 - **The Tinker** (the scrap dealer, D180; a dwarf living in town, `content/people/scrap-dealer.json`): how he
-  and his shop look, his character, the mechanics around him (8.3's crafting).
-  *The owner's notes (2026-12-20):*
-  - **Who he is:** a dwarf man who came to town with the caravan (8.44, D272), badly hurt in an accident on the
-    road; his right leg is gone. The Alchemist healed him and the Old Folks nursed him back to health; he stayed
-    long enough to mellow. Angry all his life, he took the change as a sign and settled. (So he was a dwarf of
-    Ferrstad first; the caravan's accidents already exist in the sim.)
-  - **His shop:** always working on something. A small forge, vices, all kinds of jigs and contraptions. Takes any
-    job: carpentry, stonecutting, roofing. His line: "Something on your mind? I can make it for ya."
-  - **Scrap:** many projects, so many material needs. Needs a source of scrap metal: one way is to mark junk as
-    scrap or not (a flag on an item, with room for more flags later).
-  - **Standing with him** rises with trades, finished quests and events, and filled material orders.
+  and his shop look, his character, the mechanics around him (8.3's crafting). **Built in 8.47 (D279):** who he is
+  (his story in his person file), his workshop and its hours, the scrap flag on items, scrap credit from scrap and
+  unwanted gear, his stock (1d3+1 weeks, the `tinker` stream) with its prices and standing's discount, the mystery
+  contraption, and standing with him from trades. **Still open,** from the owner's notes (2026-12-20):
+  - **His shop:** always working on something; a small forge, vices, jigs and contraptions. Takes any job:
+    carpentry, stonecutting, roofing (no jobs for the player yet; only his words say it).
+  - **Standing with him** from finished quests and events, and filled material orders: the hook is
+    `raiseStanding` (`src/engine/tinker.js`); nothing calls it but the trades yet, and no event word gives it.
+  - **Material orders:** his many projects need materials (scrap metal first); what he asks for, how often, and what
+    filling one gives.
   - **Big projects:** as standing rises, the player steers what he builds next, two choices offered as with perks.
     Examples: an inn upgrade (a vegetable-cutting machine, a faster stew; ties to the kitchen tools below), his own
-    workshop (fewer materials per craft), the Alchemist's lab (stronger consumables).
-  - **Open: how trading with him works.** A stock with prices (reshuffled regularly); three unwanted items for one
-    of unknown effect; or between the two: unwanted items give scrap credit, spent on his stock.
-    *Then (2026-12-20):* leaning to **scrap credit**, shown only in the Tinker's trade window (not a currency
-    beside barter elsewhere).
-    *Then (2026-12-20):* credit comes from scrap-flagged junk and unwanted gear (junk that isn't scrap stays the
-    junk collector's); he keeps the tally between visits, no cap (one number in the save). His stock changes every
-    1d3+1 weeks (a knob, to tune once prices and how often unwanted gear turns up are known); a finished big project
-    may add items for good (Claude's suggestion, not answered). The three-for-one surprise lives on as one stock item,
-    a mystery contraption bought with credit, its effect unknown until used.
-    *Then (2026-12-20):* an item's credit is set by its rarity; buying an item from him costs more than handing in
-    one of the same rarity, about twice as much (the owner's "twice?", a knob to tune). Standing with him lowers
-    the markup only a little: at the top of his standing, about 1 credit off each price (a knob).
+    workshop (fewer materials per craft), the Alchemist's lab (stronger consumables). A finished big project may add
+    items to his stock for good (Claude's suggestion, not answered).
+  - **Crafting** (8.3): recipes from parts the player fishes up.
 - **The Alchemist** (an orc, D188; a shop in town with hours, D123; `content/people/alchemist.json`,
   `content/vendors/alchemist.json`): who they are, their house, and what they make.
   *The owner's notes (2026-12-20):*
@@ -409,6 +400,14 @@ Not scheduled, and with less behind them than the above.
 
 Loose ends, limits and things never seen working, found along the way (D182). Not tasks yet; each wants a word from
 the owner or a place in a phase.
+
+- **The Tinker's trade (8.47, D279):** the trade window is seen only in headless Chromium (`tools/verify.mjs`), the
+  mystery contraption's outcomes only in node. His stock is rolled only as his window opens from his event, so the
+  dev bench can't show or change it, and a stock that ran out while the window stays open isn't changed until it is
+  opened again. Credit and standing with him aren't shown anywhere but his window (standing only as his words, no
+  bar). Handing in unique gear loses it for good; nothing warns. His standing and the group standings (8.39) are
+  apart: trading with him moves neither the townsfolk's standing nor the see-saw. `trades-tinker` counts every
+  hand-in and purchase; nothing reads it yet.
 
 - **Left from Review 5 (2026-12-19):** fish-race learns its guide (`learn()`, up to 160 tries of 18,000 ticks per
   speed pair) on the first press, on the page's thread: unmeasured, it may stall visibly on the slower laptop.
@@ -689,7 +688,9 @@ The owner's list of 2026-12-13, CR-23 and CR-24, is done.
   the ten potions, the eight plants (the owner's names, Claude's flavour), the Shiny pebble, Alchemist's vial, Shiny
   fish scales, Mysterious resin and the Old torn doll, all on default icons. From Phase 11: the Warm woolen hat,
   Heavyweight heavy weights, the Paralysing rod and the Adjustable line. From 8.39: the Small Piece of Amber and the
-  Chunk of Amber, on default icons, their flavour Claude's.*
+  Chunk of Amber, on default icons, their flavour Claude's. From 8.47 (D279): the Tinker's wares (the Riveted rod,
+  Wire-leader line, Brass bell bobber, Tin hat, Spring-loaded creel) and the Mystery contraption, on default icons,
+  their names and flavour Claude's; the bobber's brass colours Claude's; the Clockwork hum buff.*
 - [ ] **CR-5** The town and its people (8.3, 8.6, 8.9): the inn, the scrap dealer, the Alchemist, the cat, and the
   portraits. *Replaces the squares and triangles: the town's buildings, the room and the aquarium (the room and the inn's main room now 3D
   box block-outs after the owner's plans, `src/scene/blockout.js`, still placeholders; the inn's big table, its own spot,
@@ -802,8 +803,10 @@ The owner's list of 2026-12-13, CR-23 and CR-24, is done.
   people's roles and the rules files' words (`city.json`, `ferrstad.json`, `reputation.json`, `jobs.json` in
   `content/rules/`) are listed in `docs/placeholders.md`, the owner's own lines among them, edited; in
   `PLACEHOLDER_UI` (`src/strings.js`), Phase 10's log lines, the Reputation tab's words and a step crossed (8.39:
-  `journal.tab.*`, `reputation.none`, `log.standing`), the log's "You land …" (8.30: `log.event-landed`), and the
-  two lines for spots out of the demo (8.26: `error.notInDemo`, `map.notInDemo`).
+  `journal.tab.*`, `reputation.none`, `log.standing`), the log's "You land …" (8.30: `log.event-landed`), the
+  two lines for spots out of the demo (8.26: `error.notInDemo`, `map.notInDemo`), and the Tinker's trade window
+  and log lines (8.47: `tinker.*`, `log.scrap-in`, `log.scrap-bought`, `log.mystery`, `log.mystery-credit`); his event
+  (`tinker`) and the innkeeper's words about him (`the-inn`) are in `docs/placeholders.md`.
 - [ ] **CR-16** Stew buffs and potions (R19.4): every fish's stew buff was set by rule (D127), the potions' by the
   plants' rarity; the owner's own, fish by fish, where they matter. Since 8.32 (D255) also each stew ingredient's
   effect, set by its kind (`kinds` in `content/rules/stew.json`), and the pot's lists and words (`content/rules/pantry.json`,

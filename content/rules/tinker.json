@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schemas/tinker.schema.json",
+  "id": "tinker",
+  "placeholder": true,
+  "credit": { "poor": 1, "common": 2, "uncommon": 3, "rare": 5, "epic": 8, "legendary": 12 },
+  "markup": 2,
+  "discount": 1,
+  "standing": { "top": 40, "handIn": 1, "buy": 2 },
+  "restock": { "die": 3, "add": 1 },
+  "stockSize": 3,
+  "stock": ["riveted-rod", "wire-leader-line", "brass-bell-bobber", "tin-hat", "spring-loaded-creel"],
+  "mystery": {
+    "item": "mystery-contraption",
+    "count": 1,
+    "price": 5,
+    "outcomes": [
+      { "buff": "clockwork-hum" },
+      { "buff": "calm" },
+      { "buff": "singed-hat" },
+      { "buff": "queasy" },
+      { "item": "single-ball-bearing", "count": 3 },
+      { "credit": 4 }
+    ]
+  }
+}

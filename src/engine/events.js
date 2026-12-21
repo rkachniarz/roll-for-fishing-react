@@ -77,6 +77,7 @@ import { inTheInn } from './inn.js';
 import { RINGS, gradeOf } from './harvest.js';
 import { heardIs } from './city.js';
 import { standingAct } from './standings.js';
+import { TINKER, restock } from './tinker.js';
 
 /** @typedef {import('./state.js').GameState} GameState */
 /** @typedef {import('./game.js').GameEvent} GameEvent */
@@ -954,8 +955,10 @@ function applyEffect(state, effect, dice) {
       // An act that moves the player's standing with the groups, and the see-saw (8.39, D261).
       return standingAct(state, effect.id);
     case 'shop':
-      // The barter window, once the event has closed (R18.2).
+      // The barter window, once the event has closed (R18.2). The Tinker's stock changes as his opens, if it has run
+      // out (D279), from the `tinker` stream.
       state.shop = effect.id;
+      if (effect.id === TINKER) restock(state, dice.tinker);
       return [];
     case 'wait': {
       const minutes = effect.hours === 'morning' ? minutesToMorning(state.time) : effect.hours * 60;

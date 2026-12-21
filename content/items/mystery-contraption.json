@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/item.schema.json",
+  "id": "mystery-contraption",
+  "placeholder": true,
+  "category": "consumable",
+  "name": "Mystery contraption",
+  "flavor": "Springs, a crank and a little brass door. He won't say what it does. \"Try it and see.\"",
+  "rarity": "uncommon",
+  "value": 0,
+  "use": { "mystery": true }
+}
