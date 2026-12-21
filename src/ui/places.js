@@ -262,15 +262,19 @@ export function tapSpot(id) {
 
 /**
  * One of the inn's crowd tapped (8.34, D256): their name and job over their head, and a line for their mood from
- * their group's chatter, drawn from the scenery stream (D4). Nothing changes in the game.
+ * their group's chatter, drawn from the scenery stream (D4); a greeting first (8.15, D277). Nothing changes in the game.
  * @param {string} id  The hotspot's.
  * @param {string} key  The guest's `memoryKey`.
  */
 function showGuest(id, key) {
   if (!state) return;
-  const said = guestTap(state, key, sceneryDraw);
+  // The first tap since they came into view is a greeting (8.15, D277); the clock goes with them, and the mark too.
+  const speaker = `${state.location}/${state.spot}/hotspot/${id}`;
+  const clock = chatterClocks.get(speaker);
+  const said = guestTap(state, key, sceneryDraw, !clock?.greeted);
   if (!said) return;
-  sayNow(chatterClocks, `${state.location}/${state.spot}/hotspot/${id}`, said.line ?? null, said.who, performance.now());
+  if (clock) clock.greeted = true;
+  sayNow(chatterClocks, speaker, said.line ?? null, said.who, performance.now(), said.race);
   chatterLayer.draw(chatterClocks);
 }
 

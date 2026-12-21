@@ -2,6 +2,7 @@
 // Events (R10; D45, D84): the text format, requirements, choices and their
 // effects, and what starts an event.
 
+import { peopleLuck, playerPeople } from '../src/engine/peoples.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, mkdtemp, cp, writeFile, rm } from 'node:fs/promises';
@@ -894,7 +895,8 @@ test('a choice rolls a die with Luck, and goes one way on a hit and another on a
   withEvent(eventFrom(`---\nid: test-roll\ntitle: x\nonce: false\n---\n\n## a\nx\n\n- Stand -> win\n  add: tries 1\n  roll: d20 + luck 14+ else lose\n\n## win\nx\n\n- ok -> end\n\n## lose\nx\n\n- ok -> end\n`), () => {
     const at = (/** @type {number} */ luck) => {
       const s = startEvent(game(), 'test-roll');
-      return { ...s, character: { ...s.character, luck } };
+      // Luck as events see it, less what the player's people brings (D277).
+      return { ...s, character: { ...s.character, luck: luck - peopleLuck(playerPeople(s)) } };
     };
     const hit = choose(at(20), 0);
     assert.equal(hit.state.event?.slide, 'win', 'Luck 20: a d20 + 20 always reaches 14');

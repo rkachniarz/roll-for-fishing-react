@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/perk.schema.json",
+  "id": "river-blood",
+  "class": "any",
+  "people": "orc",
+  "kind": "passive",
+  "name": "River Blood",
+  "description": "+1 Bottom Fish Find. Orcs feel what moves along the riverbed.",
+  "effects": [
+    {
+      "value": "bottomFishFind",
+      "add": 1
+    }
+  ],
+  "placeholder": true
+}

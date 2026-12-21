@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/chatter.schema.json",
+  "id": "greetings",
+  "placeholder": true,
+  "lines": [
+    { "id": "hated", "text": "You. Keep walking.", "standings": ["hated"] },
+    { "id": "hated-race", "text": "Not another {race}. Go away.", "standings": ["hated"] },
+    { "id": "wary", "text": "What do you want?", "standings": ["wary"] },
+    { "id": "wary-race", "text": "Hm. A {race}. Mind your purse, I'll mind mine.", "standings": ["wary"] },
+    { "id": "neutral", "text": "Evening.", "standings": ["neutral"] },
+    { "id": "neutral-race", "text": "Well met, {race}.", "standings": ["neutral"] },
+    { "id": "neutral-same", "text": "One of ours, so far from home?", "standings": ["neutral"], "peoples": "same" },
+    { "id": "liked", "text": "Ah, the fisher! Sit down, sit down.", "standings": ["liked"] },
+    { "id": "liked-race", "text": "Good to see you, {race}. Fish biting?", "standings": ["liked"] },
+    { "id": "liked-same", "text": "Cousin! Come, drink with your own.", "standings": ["liked"], "peoples": "same" },
+    { "id": "beloved", "text": "There they are! The best fisher on the lake!", "standings": ["beloved"] },
+    { "id": "beloved-race", "text": "My favourite {race} in the whole kingdom!", "standings": ["beloved"] }
+  ]
+}

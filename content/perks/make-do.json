@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/perk.schema.json",
+  "id": "make-do",
+  "class": "any",
+  "people": "human",
+  "kind": "passive",
+  "name": "Make Do",
+  "description": "+5% chance to save the bait when a fish is caught. Humans get by with what they have.",
+  "effects": [
+    {
+      "value": "baitRecovery",
+      "add": 5
+    }
+  ],
+  "placeholder": true
+}

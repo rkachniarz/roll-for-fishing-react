@@ -313,7 +313,8 @@ export function describeRoll() {
  */
 function modName(label) {
   const named = content.items[label] ?? content.perks[label];
-  return named ? t(named.name) : label;
+  // What the player's people brings (D277) is labelled by its name's string key, `people.dwarf`.
+  return named ? t(named.name) : label.startsWith('people.') ? t(label) : label;
 }
 
 /** How the strike went, floating up from the bobber (D82): only when the player struck. */

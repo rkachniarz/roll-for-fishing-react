@@ -28,6 +28,7 @@
 //   day is rolled), never the dials now: a dial moved mid-day would re-seat the whole room (D256).
 
 import { content } from '../generated/content.js';
+import { homeGroup, homeStanding, playerPeople } from './peoples.js';
 
 /** @typedef {import('./people.js').Group} Group */
 /** @typedef {import('./game.js').GameEvent} GameEvent */
@@ -75,7 +76,7 @@ export function ladder() {
 }
 
 /** Points kept to two decimals, within the ladder's ends. @param {number} points */
-function clampPoints(points) {
+export function clampPoints(points) {
   const all = ladder();
   return Math.round(Math.min(Math.max(points, all[0].from), all[all.length - 1].to) * 100) / 100;
 }
@@ -94,16 +95,35 @@ export function stepAt(points) {
 }
 
 /**
- * A new game's standings, or an old save's (D261): every group at the start, none met, every dial at its base.
- * @param {number} time
- * @returns {Standings}
+ * Where the player starts with their own people's group (8.15, D277): the bottom of `homeStanding` (Liked), in points.
+ * Not an act, so the see-saw never spreads it.
+ * @param {string} [people]
+ * @returns {Partial<Record<Group, number>>}
  */
-export function startStandings(time) {
-  return { points: {}, met: [], dials: {}, day: Math.floor(time / DAY) };
+export function homePoints(people) {
+  const home = people ? homeGroup(people) : undefined;
+  const from = ladder().find((s) => s.step === homeStanding())?.from;
+  return home && from !== undefined ? { [home]: from } : {};
 }
 
-/** A state's standings, or the start's. @param {{ standings?: Standings, time: number }} state @returns {Standings} */
-export const standingsOf = (state) => state.standings ?? startStandings(state.time);
+/**
+ * A new game's standings, or an old save's (D261): every group at the start, every dial at its base; with the
+ * player's people, their own group one step up and met (D277), else none met.
+ * @param {number} time
+ * @param {string} [people]  The player's.
+ * @returns {Standings}
+ */
+export function startStandings(time, people) {
+  const points = homePoints(people);
+  return { points, met: /** @type {Group[]} */ (Object.keys(points)), dials: {}, day: Math.floor(time / DAY) };
+}
+
+/**
+ * A state's standings, or the start's (with the player's people's own group, D277, when the state has a character).
+ * @param {{ standings?: Standings, time: number, character?: { look?: { people?: string } } }} state
+ * @returns {Standings}
+ */
+export const standingsOf = (state) => state.standings ?? startStandings(state.time, state.character ? playerPeople(/** @type {any} */ (state)) : undefined);
 
 /** The player's points with a group. @param {{ standings?: Standings, time: number }} state @param {Group} group */
 export const pointsWith = (state, group) => standingsOf(state).points[group] ?? 0;

@@ -355,6 +355,11 @@ test("a guest tapped: their name and job, and a line from their group's chatter 
   assert.ok(choicesNow(s, `guest-${npc.group}`, npc.mood, w.harvest, w.news, w.company, w.ferrstad).includes(/** @type {string} */ (said?.line)), 'a line of their group, for their mood');
   assert.equal(said?.line, pickLine(s, `guest-${npc.group}`, () => b.next(), null, npc.mood, w.harvest, w.news, w.company, w.ferrstad), 'drawn from the stream given (D4)');
   assert.equal(guestTap(s, 'guest/999999', () => 0.5), null, 'only someone in');
+  // The first tap greets (8.15, D277): a line of the greetings for the player's standing with their group.
+  const greeted = guestTap(s, /** @type {string} */ (guest.guest), () => 0.5, true);
+  const greetings = content.chatter.greetings.lines.map((/** @type {{ text: string }} */ l) => l.text);
+  assert.ok(greetings.includes(/** @type {string} */ (greeted?.line)), 'a greeting');
+  assert.deepEqual(greeted?.race, { player: s.character.look.people, speaker: npc.people });
   // Hovered (8.41): the same name and job, drawing nothing.
   const hover = guestName(s, /** @type {string} */ (guest.guest));
   assert.deepEqual([hover?.name, hover?.job], [said?.name, said?.job]);

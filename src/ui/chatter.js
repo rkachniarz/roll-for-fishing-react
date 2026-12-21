@@ -10,6 +10,7 @@
 // or goes, the speakers change, or the page is resized.
 
 import { t } from '../strings.js';
+import { raceWords } from '../engine/peoples.js';
 
 /**
  * @param {HTMLElement} wrap  The scene's frame (#sceneWrap), the lines' positioning parent.
@@ -44,7 +45,9 @@ export function createChatterLayer(wrap, scene) {
         shown.set(key, el);
       }
       // A guest tapped at the inn (8.34): their name and job over the line, as WoW's nameplate.
-      const text = c.line ? t(c.line) : '';
+      // `{race}` words for whose peoples the line was said (8.15, D277).
+      const said = c.line ? t(c.line) : '';
+      const text = c.race ? raceWords(said, c.race.player, c.race.speaker, (p) => t(`people.${p}`)) : said;
       const who = c.tag ?? '';
       if (el.dataset.text !== text || el.dataset.who !== who) {
         el.dataset.text = text;

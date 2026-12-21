@@ -3,6 +3,7 @@
 // time passing in town, vendors' hours, barter, the stew, the cold, white
 // items, and a fish's options.
 
+import { peopleLuck, playerPeople } from '../src/engine/peoples.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { content } from '../src/generated/content.js';
@@ -1214,8 +1215,9 @@ test('plants and fish (D150): where plants grow, a fish that lives among them is
   assert.ok(lake.spots.some((/** @type {any} */ s) => hasPlants(lake, s)));
   // The marimo.
   const s = /** @type {GameState} */ ({ ...game(), bags: [] });
-  assert.equal(luckOf(s), s.character.luck);
-  assert.equal(luckOf({ ...s, bags: [{ id: 'marimo', count: 3 }] }), s.character.luck + 1, 'one, however many');
+  const own = peopleLuck(playerPeople(s));
+  assert.equal(luckOf(s), s.character.luck + own);
+  assert.equal(luckOf({ ...s, bags: [{ id: 'marimo', count: 3 }] }), s.character.luck + own + 1, 'one, however many');
 });
 
 test('shoaling (D151): the shoaling fish are marked, the loners not', () => {

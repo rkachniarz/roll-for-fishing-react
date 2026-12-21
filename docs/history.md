@@ -1940,3 +1940,34 @@ check pass.
   a plan in text (the City as three shore towns and a hill town round the castle; Ferrstad as a cut through the
   mountain, level by level), notable places and people, and hooks for events at the town and the lake. Every proposal
   is asked on `docs/REVIEW.md`; no rules file, home or group was added.
+
+## The peoples in play (2026-12-21)
+
+- **8.15** The peoples in play (D188, D277). New: `src/engine/peoples.js` and `content/rules/peoples.json` (with
+  `schemas/peoples.schema.json`). **Stats:** each people's `effects` are a source of their own in `valuesFor`
+  (`peopleSource`, labelled `people.<id>`, so a roll's breakdown names the people): a dwarf +1 Loot Find, an orc +1
+  Fish Find; a human's +1 Luck goes through `luckOf`. Worked out from the look's people each time, never stored
+  (`playerPeople`, human with no look). **Standing:** `startStandings(time, people)` puts one's own group (a dwarf the
+  Dwarves of Ferrstad, a human the City, an orc the Wildlands) at the bottom of `homeStanding` (Liked), and met; a
+  state with no standings reads so too. **Save 51:** an old save's standing with its own group moves up by the same
+  step, on top of what was done since, clamped, and the group is met; no see-saw. **Events:** `needs: people dwarf`
+  (one or more peoples, any of them) in `tools/event-text.mjs` and `meets`; no event uses it yet. `{race|word}` /
+  `{Race|Word}` in event text says the word when the event's speaker (its `face:` person) is of the player's people,
+  the people otherwise (`raceWords`, filled in `sayEventText`); `npm run content` refuses a bare `{race}` in an event
+  with a `face:`, and a `{word|…}` on anything but race. **Chatter:** a line with a bare `{race}` is drawn only when
+  the speaker's people differs (`raceDrawable`; a speaker with no people always differs; a hotspot's `person` gives
+  a townsperson's people, a guest their own); a line's new `peoples` (`same` / `differ`) and, in the greetings only,
+  `standings`; `npm run content` refuses `{race}` in chatter other than calls and greetings, and any other `{word}`
+  in chatter. The words are filled where the line is drawn (`src/ui/chatter.js`, from the clock's `race`).
+  **Greetings:** `content/chatter/greetings.json` (placeholders, CR-13), a line per standing, with and without
+  `{race}`, and one for one's own people at Neutral and Liked; `greetingFor` picks one by the player's standing with
+  the speaker's group, and `guestTap` greets on the first tap of an inn guest after they came into view (the clock's
+  `greeted`), their chatter after. **Perks:** a perk's `people` limits it as `class` does (`offers`); three
+  placeholder universal passives, one per people (CR-12): Stone Patience (dwarf, +2 Treasure Find), Make Do (human,
+  +5% bait saved), River Blood (orc, +1 Bottom Fish Find). **Eye heights:** `eyeHeight` per people in the rules file
+  (dwarf 1.25 m, human 1.6 m, orc 1.8 m, Claude's guess), read by `eyeHeight(people)`, in `docs/3d/README.md`.
+  Tests: `test/peoples.test.js` (new), and the standings, crowd, events and town tests brought up to the new start
+  and Luck.
+- **Measured:** nothing new to measure; +1 Fish Find is 5% more bites on the bite's d20 and +1 Loot Find +5 Stuff
+  Find and +1 Treasure Find (D213). Adding the three perks to the universal pool changes which two a universal level
+  draws for a given seed, as any new universal perk does.

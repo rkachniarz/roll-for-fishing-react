@@ -1,0 +1,40 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "The peoples in play (8.15, D277): what each brings to the player, and where they start",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string" },
+    "placeholder": { "$ref": "common.schema.json#/definitions/placeholder" },
+    "id": { "const": "peoples" },
+    "peoples": {
+      "description": "Each people the player can be (dwarf, human, orc): `effects`, the game values it changes, worked out from the people every time and never stored (a dwarf +1 Loot Find, an orc +1 Fish Find); `luck`, what it adds to Luck as events see it (luckOf; a human +1); `home`, the group the player starts one step up with (content/rules/reputation.json); `eyeHeight`, the camera's eye height in metres for someone of this people, for the 3D game (docs/3d/README.md), Claude's guess.",
+      "type": "object",
+      "properties": {
+        "dwarf": { "$ref": "#/definitions/people" },
+        "human": { "$ref": "#/definitions/people" },
+        "orc": { "$ref": "#/definitions/people" }
+      },
+      "required": ["dwarf", "human", "orc"],
+      "additionalProperties": false
+    },
+    "homeStanding": {
+      "description": "The step (content/rules/standings.json) a new player starts on with their own people's group, at its bottom (D277: one step up from the start, Liked). The see-saw never acts on it.",
+      "type": "string"
+    }
+  },
+  "definitions": {
+    "people": {
+      "type": "object",
+      "properties": {
+        "effects": { "type": "array", "items": { "$ref": "common.schema.json#/definitions/effect" } },
+        "luck": { "type": "integer" },
+        "home": { "enum": ["villagers", "townsfolk", "dwarves", "kingdom", "city", "settlers", "wildlands"] },
+        "eyeHeight": { "type": "number", "exclusiveMinimum": 0 }
+      },
+      "required": ["effects", "luck", "home", "eyeHeight"],
+      "additionalProperties": false
+    }
+  },
+  "required": ["id", "peoples", "homeStanding"],
+  "additionalProperties": false
+}

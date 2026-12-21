@@ -37,7 +37,8 @@
 
 import { content } from '../generated/content.js';
 import { createRng, deriveSeed } from '../rng.js';
-import { pickLine } from './chatter.js';
+import { greetingFor, pickLine } from './chatter.js';
+import { playerPeople } from './peoples.js';
 import { meetsAll } from './events.js';
 import { dayParts, inTheInn, memoryKey, visitor } from './inn.js';
 import { jobName } from './people.js';
@@ -358,17 +359,22 @@ export const crowdChatter = (group) => `guest-${group}`;
 /**
  * A guest tapped (8.34): who they are, as the line over their head names them, their name and their job (a named
  * person's role), and a line from their group's chatter for their mood, drawn from `rand` (the page's `scenery`
- * stream, D4); null if they aren't in.
+ * stream, D4); null if they aren't in. The first tap is a greeting (8.15, D277, `greetingFor`), by the player's
+ * standing with their group and whether their peoples are the same; their chatter if no greeting suits. `race` is
+ * whose peoples the line's `{race}` words are for.
  * @param {GameState} state
  * @param {string} key  `memoryKey`.
  * @param {() => number} rand
- * @returns {{ name: string, job: string, who: string, line: string | null } | null}
+ * @param {boolean} [greet]  The first tap since they came into view: they greet the player.
+ * @returns {{ name: string, job: string, who: string, line: string | null, race: import('./chatter.js').Race } | null}
  */
-export function guestTap(state, key, rand) {
+export function guestTap(state, key, rand, greet = false) {
   const who = guestName(state, key);
   if (!who) return null;
-  const { name, job, group, mood, harvest, news, company, ferrstad } = who;
-  return { name, job, who: t('crowd.who', { name, job }), line: pickLine(state, crowdChatter(group), rand, null, mood, harvest, news, company, ferrstad) };
+  const { name, job, group, mood, harvest, news, company, ferrstad, people } = who;
+  const greeting = greet ? greetingFor(state, { group, people }, rand) : null;
+  const line = greeting ?? pickLine(state, crowdChatter(group), rand, null, mood, harvest, news, company, ferrstad, { people });
+  return { name, job, who: t('crowd.who', { name, job }), line, race: { player: playerPeople(state), speaker: people } };
 }
 
 /**
@@ -376,7 +382,7 @@ export function guestTap(state, key, rand) {
  * null if they aren't in. Draws nothing, so the pointer passing over them changes nothing.
  * @param {GameState} state
  * @param {string} key  `memoryKey`.
- * @returns {{ name: string, job: string, group: Group, mood: string, harvest?: import('./chatter.js').HomeHarvest, news?: import('./city.js').News,
+ * @returns {{ name: string, job: string, group: Group, people: string, mood: string, harvest?: import('./chatter.js').HomeHarvest, news?: import('./city.js').News,
  *   ferrstad?: import('./city.js').News, company: import('./chatter.js').Company } | null}
  *   `harvest`: a farm guest's ring and its harvest, for their lines about it (8.35, D259). `news`: a traveller's
  *   news of the City, as their face in the people pool carries it, for their lines about it (8.38, D260). `company`:
@@ -391,7 +397,7 @@ export function guestName(state, key) {
   const face = visit.guest !== undefined ? state.inn?.folk?.faces.find((f) => f.n === visit.guest) : undefined;
   const news = face?.news;
   const ferrstad = face?.ferrstadNews;
-  return { name, job: jobOf(npc), group: npc.group, mood: npc.mood, ...harvest, ...(news ? { news } : {}), ...(ferrstad ? { ferrstad } : {}), company: companyOf(state, key, npc.group) };
+  return { name, job: jobOf(npc), group: npc.group, people: npc.people, mood: npc.mood, ...harvest, ...(news ? { news } : {}), ...(ferrstad ? { ferrstad } : {}), company: companyOf(state, key, npc.group) };
 }
 
 /**

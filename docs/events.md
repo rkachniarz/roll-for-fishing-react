@@ -71,6 +71,7 @@ or a player could be stuck (`npm run content` warns about that).
 |---|---|
 | `needs: class rogue-fisher` | the player is of that class (`content/classes/`) |
 | `needs: gender f` / `needs: gender m` | the player is female or male |
+| `needs: people dwarf` / `needs: people dwarf orc` | the player is of that people, or of any of those named: `human`, `dwarf`, `orc` (8.15, D277). To close a choice to some peoples, or give a different reward by people: one choice per people, each with its own `needs: people` |
 | `needs: location lake` | the player is at that location (`content/locations/`) |
 | `needs: spot upper-river` | the player is at that spot of a location |
 | `needs: level 3` | the player is at least level 3 |
@@ -122,6 +123,7 @@ Slide text, choices and the title can use these; they're filled in when the slid
 | `{time}` / `{Time}` | the time of day, as on the HUD: dawn / Dawn |
 | `{weather}` / `{Weather}` | the weather's name: clear and nippy / Clear and nippy |
 | `{race}` / `{Race}` | the player's people, as picked in the creator: dwarf / Dwarf (8.30) |
+| `{race\|friend}` / `{Race\|Friend}` | the same, except to one of the player's own people: then the word after the bar, as written (8.15, D277). No one calls someone of their own people by their people, so in an event with a `face:` (a person speaking) a bare `{race}` is refused: write `{race\|word}`. Without a face (a fish's voice, a cat, the telling) there is no people to match, and the bar's word is never said |
 | `{stranger}` | the full name of the event's stranger, the person its front matter's `stranger:` names (8.30); `npm run content` refuses it in an event with no `stranger:` |
 | `{cat}` | a name the player typed (D250): any word a choice's `name:` names, in every event; before it is named, the word itself, capitalised (`Cat`) |
 
@@ -487,6 +489,23 @@ Each speaker speaks once a minute, the first time a moment after the player arri
 over the minute; a line stays six seconds. Which line is a draw among those whose needs are met, never the one said
 last while there is another; with none met, the speaker says nothing that minute. `npm run content` warns about a
 file nobody says.
+
+**The peoples** (8.15, D277). No one calls someone of their own people by their people. A line may name the
+player's people with `{race}` / `{Race}` only if it is a call or a greeting (below; `npm run content` refuses it in
+other chatter, and any other `{word}`: chatter fills no other), and it is drawn only when the speaker's people differs
+from the player's; a speaker with no people (the bird, a class fish) always differs. `{race|word}` says the word to
+one's own people instead, as in events. The speaker's people is their person's (`content/people/`, by a hotspot's
+`person`) or a guest's.
+
+| Key | | |
+|---|---|---|
+| `peoples` | `same` / `differ` | Said only when the speaker's people is the player's, or isn't. Left out, either. |
+| `standings` | a list | Only in `greetings.json`: said only while the player's standing with the speaker's group is one of these steps (`hated`, `wary`, `neutral`, `liked`, `beloved`). Left out, at any. |
+
+**Greetings** (8.15, D277): a person tapped greets the player first, with a line from `content/chatter/greetings.json`
+picked by the player's standing with their group (`standings`) and whether their peoples are the same (`peoples`, and
+a bare `{race}` only to another people); their next taps, while they stay in view, are their own chatter. With no
+greeting that suits, they say their chatter at once. Only the inn's crowd can be tapped as people so far.
 
 **The inn's guests** (8.34, D256) say their group's file, `content/chatter/guest-<group>.json` (`guest-villagers`,
 `guest-city`…), named by the code rather than a hotspot: a line for their mood, and only when tapped, under their name

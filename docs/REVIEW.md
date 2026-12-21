@@ -27,6 +27,30 @@ Items with no note are left alone.
 
 Newest first.
 
+## The peoples in play: Claude's calls (8.15, D277)
+
+- **Who is the speaker in an event:** the person whose face the event shows (`face:`). An event with no face (a
+  fish's voice, the old cat, the telling) has no people, so a bare `{race}` stays allowed there, as in the blackscale
+  and the cat's naming, and `{race|word}` always says the people. Should the `stranger:` count as a speaker too?
+- **Old saves:** a migration (save 51) moves the standing with one's own group up by a whole step, on top of whatever
+  was done since, rather than setting it to the bottom of Liked; so an orc who had lost 30 with the Wildlands starts
+  30 under the bottom of Liked, at Neutral. Fine?
+- **One's own group is met from the start,** so the Reputation tab lists it on a new game. Fine?
+- **Greetings, only for the inn's crowd so far:** the first tap on a guest after they come into view greets; the next
+  taps are their chatter. The named people the player taps (the innkeeper, the Alchemist) open their events instead,
+  and greet no one. Should those greet too, and should a greeting be once per visit, per day, or per tap?
+- **The greetings' lines** (`content/chatter/greetings.json`, placeholders under CR-13): one file for everyone, a
+  line per standing, one with `{race}` for another people and one for one's own at Neutral and Liked ("Cousin! Come,
+  drink with your own."). Should each group have its own greetings?
+- **A call or a greeting may say `{race}`;** a guest's ordinary chatter may not (`npm run content` refuses it), as
+  D277 has it. `{race|word}` is held to the same rule in chatter, though it never names one's own people. Too strict?
+- **`needs: people`** takes one or more peoples (`needs: people human orc`), met by any of them. Fine as the word?
+- **The three perks** (placeholders under CR-12), universal, passive, offered only to their people: Stone Patience
+  (dwarf, +2 Treasure Find), Make Do (human, +5% bait saved), River Blood (orc, +1 Bottom Fish Find). The numbers are
+  small on purpose; the names and texts are Claude's.
+- **The eye heights:** dwarf 1.25 m, human 1.6 m, orc 1.8 m (`content/rules/peoples.json`), in the brief
+  (`docs/3d/README.md`). Right sizes?
+- **A roll's breakdown** names the people's bonus by the people ("+ 1 Dwarf"), as it names a perk or an item. Fine?
 ## Inside the two cities: Claude's proposals (8.49, D281, `docs/ideas/cities.md`)
 
 The City:

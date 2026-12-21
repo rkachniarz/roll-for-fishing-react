@@ -15221,6 +15221,21 @@ export const content = {
         "description"
       ]
     },
+    "make-do": {
+      "id": "make-do",
+      "class": "any",
+      "people": "human",
+      "kind": "passive",
+      "name": "perk.make-do.name",
+      "description": "perk.make-do.description",
+      "effects": [
+        {
+          "value": "baitRecovery",
+          "add": 5
+        }
+      ],
+      "placeholder": true
+    },
     "overwhelm": {
       "id": "overwhelm",
       "class": "fish-fighter",
@@ -15278,6 +15293,21 @@ export const content = {
         }
       ]
     },
+    "river-blood": {
+      "id": "river-blood",
+      "class": "any",
+      "people": "orc",
+      "kind": "passive",
+      "name": "perk.river-blood.name",
+      "description": "perk.river-blood.description",
+      "effects": [
+        {
+          "value": "bottomFishFind",
+          "add": 1
+        }
+      ],
+      "placeholder": true
+    },
     "sleight-of-hook": {
       "id": "sleight-of-hook",
       "class": "rogue-fisher",
@@ -15302,6 +15332,21 @@ export const content = {
           "add": 1
         }
       ]
+    },
+    "stone-patience": {
+      "id": "stone-patience",
+      "class": "any",
+      "people": "dwarf",
+      "kind": "passive",
+      "name": "perk.stone-patience.name",
+      "description": "perk.stone-patience.description",
+      "effects": [
+        {
+          "value": "treasureFind",
+          "add": 2
+        }
+      ],
+      "placeholder": true
     },
     "summon-fish": {
       "id": "summon-fish",
@@ -17180,6 +17225,110 @@ export const content = {
               "name": "gourmet-walk"
             }
           ]
+        }
+      ]
+    },
+    "greetings": {
+      "id": "greetings",
+      "placeholder": true,
+      "lines": [
+        {
+          "id": "hated",
+          "text": "chatter.greetings.lines.hated.text",
+          "standings": [
+            "hated"
+          ],
+          "needs": []
+        },
+        {
+          "id": "hated-race",
+          "text": "chatter.greetings.lines.hated-race.text",
+          "standings": [
+            "hated"
+          ],
+          "needs": []
+        },
+        {
+          "id": "wary",
+          "text": "chatter.greetings.lines.wary.text",
+          "standings": [
+            "wary"
+          ],
+          "needs": []
+        },
+        {
+          "id": "wary-race",
+          "text": "chatter.greetings.lines.wary-race.text",
+          "standings": [
+            "wary"
+          ],
+          "needs": []
+        },
+        {
+          "id": "neutral",
+          "text": "chatter.greetings.lines.neutral.text",
+          "standings": [
+            "neutral"
+          ],
+          "needs": []
+        },
+        {
+          "id": "neutral-race",
+          "text": "chatter.greetings.lines.neutral-race.text",
+          "standings": [
+            "neutral"
+          ],
+          "needs": []
+        },
+        {
+          "id": "neutral-same",
+          "text": "chatter.greetings.lines.neutral-same.text",
+          "standings": [
+            "neutral"
+          ],
+          "peoples": "same",
+          "needs": []
+        },
+        {
+          "id": "liked",
+          "text": "chatter.greetings.lines.liked.text",
+          "standings": [
+            "liked"
+          ],
+          "needs": []
+        },
+        {
+          "id": "liked-race",
+          "text": "chatter.greetings.lines.liked-race.text",
+          "standings": [
+            "liked"
+          ],
+          "needs": []
+        },
+        {
+          "id": "liked-same",
+          "text": "chatter.greetings.lines.liked-same.text",
+          "standings": [
+            "liked"
+          ],
+          "peoples": "same",
+          "needs": []
+        },
+        {
+          "id": "beloved",
+          "text": "chatter.greetings.lines.beloved.text",
+          "standings": [
+            "beloved"
+          ],
+          "needs": []
+        },
+        {
+          "id": "beloved-race",
+          "text": "chatter.greetings.lines.beloved-race.text",
+          "standings": [
+            "beloved"
+          ],
+          "needs": []
         }
       ]
     },
@@ -21103,6 +21252,43 @@ export const content = {
         "dried-herbs"
       ],
       "nothing": "onion"
+    },
+    "peoples": {
+      "id": "peoples",
+      "placeholder": [
+        "eyeHeight"
+      ],
+      "peoples": {
+        "dwarf": {
+          "effects": [
+            {
+              "value": "lootFind",
+              "add": 1
+            }
+          ],
+          "luck": 0,
+          "home": "dwarves",
+          "eyeHeight": 1.25
+        },
+        "human": {
+          "effects": [],
+          "luck": 1,
+          "home": "city",
+          "eyeHeight": 1.6
+        },
+        "orc": {
+          "effects": [
+            {
+              "value": "fishFind",
+              "add": 1
+            }
+          ],
+          "luck": 0,
+          "home": "wildlands",
+          "eyeHeight": 1.8
+        }
+      },
+      "homeStanding": "liked"
     },
     "personality": {
       "id": "personality",
@@ -31036,6 +31222,8 @@ export const strings = {
     "perk.look-underwater.description": "Look under the water at the fish that are there. The first look at a fish shows its shadow, the second its colours, and from the third you know what it is. The better you know a fish, the better you fight it.",
     "perk.magpie-eye.name": "Magpie Eye",
     "perk.magpie-eye.description": "+1 Loot Find.",
+    "perk.make-do.name": "Make Do",
+    "perk.make-do.description": "+5% chance to save the bait when a fish is caught. Humans get by with what they have.",
     "perk.overwhelm.name": "Overwhelm",
     "perk.overwhelm.description": "You fish with advantage, and advantage stacks: every source of it adds a die, and the best one counts.",
     "perk.polish.name": "Polish",
@@ -31044,10 +31232,14 @@ export const strings = {
     "perk.recall.description": "Your next fish is one that got away here before.",
     "perk.rift-fishing.name": "Rift Fishing",
     "perk.rift-fishing.description": "Now and then, a fish from another dimension takes the bait.",
+    "perk.river-blood.name": "River Blood",
+    "perk.river-blood.description": "+1 Bottom Fish Find. Orcs feel what moves along the riverbed.",
     "perk.sleight-of-hook.name": "Sleight of Hook",
     "perk.sleight-of-hook.description": "Your next catch is not a fish.",
     "perk.steady-hands.name": "Steady Hands",
     "perk.steady-hands.description": "+1 Fishing Skill.",
+    "perk.stone-patience.name": "Stone Patience",
+    "perk.stone-patience.description": "+2 Treasure Find. Dwarves know that what lies deep comes up in its own time.",
     "perk.summon-fish.name": "Summon Fish",
     "perk.summon-fish.description": "A fish bites on your next cast, for certain.",
     "perk.sushi-enjoyer.name": "Sushi enjoyer",
@@ -31636,6 +31828,18 @@ export const strings = {
     "chatter.gourmet.lines.eel.text": "Mud, they say. We'll see about that.",
     "chatter.gourmet.lines.rapids.text": "Hear that? Proper water.",
     "chatter.gourmet.lines.home.text": "Trout for breakfast. Like home.",
+    "chatter.greetings.lines.hated.text": "You. Keep walking.",
+    "chatter.greetings.lines.hated-race.text": "Not another {race}. Go away.",
+    "chatter.greetings.lines.wary.text": "What do you want?",
+    "chatter.greetings.lines.wary-race.text": "Hm. A {race}. Mind your purse, I'll mind mine.",
+    "chatter.greetings.lines.neutral.text": "Evening.",
+    "chatter.greetings.lines.neutral-race.text": "Well met, {race}.",
+    "chatter.greetings.lines.neutral-same.text": "One of ours, so far from home?",
+    "chatter.greetings.lines.liked.text": "Ah, the fisher! Sit down, sit down.",
+    "chatter.greetings.lines.liked-race.text": "Good to see you, {race}. Fish biting?",
+    "chatter.greetings.lines.liked-same.text": "Cousin! Come, drink with your own.",
+    "chatter.greetings.lines.beloved.text": "There they are! The best fisher on the lake!",
+    "chatter.greetings.lines.beloved-race.text": "My favourite {race} in the whole kingdom!",
     "chatter.guest-city.lines.prices.text": "The prices out here! Robbery.",
     "chatter.guest-city.lines.market.text": "In the City we'd have this sold by noon.",
     "chatter.guest-city.lines.glad.text": "A good bargain today. A very good one.",
@@ -32599,6 +32803,18 @@ export const placeholderKeys = [
   "chatter.gourmet.lines.rapids.text",
   "chatter.gourmet.lines.supper.text",
   "chatter.gourmet.lines.upriver.text",
+  "chatter.greetings.lines.beloved-race.text",
+  "chatter.greetings.lines.beloved.text",
+  "chatter.greetings.lines.hated-race.text",
+  "chatter.greetings.lines.hated.text",
+  "chatter.greetings.lines.liked-race.text",
+  "chatter.greetings.lines.liked-same.text",
+  "chatter.greetings.lines.liked.text",
+  "chatter.greetings.lines.neutral-race.text",
+  "chatter.greetings.lines.neutral-same.text",
+  "chatter.greetings.lines.neutral.text",
+  "chatter.greetings.lines.wary-race.text",
+  "chatter.greetings.lines.wary.text",
   "chatter.guest-city.lines.angry.text",
   "chatter.guest-city.lines.bored.text",
   "chatter.guest-city.lines.drunk.text",
@@ -33407,7 +33623,13 @@ export const placeholderKeys = [
   "perk.gut.description",
   "perk.look-underwater.description",
   "perk.magpie-eye.description",
+  "perk.make-do.description",
+  "perk.make-do.name",
   "perk.polish.description",
+  "perk.river-blood.description",
+  "perk.river-blood.name",
+  "perk.stone-patience.description",
+  "perk.stone-patience.name",
   "perk.sushi-enjoyer.description",
   "person.alchemist.role",
   "person.caravan-child.role",

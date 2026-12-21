@@ -11,6 +11,7 @@ import { clock } from '../engine/time.js';
 import { className } from '../engine/character.js';
 import { personName, stranger } from '../engine/people.js';
 import { nameOf } from '../engine/events.js';
+import { playerPeople, raceWords } from '../engine/peoples.js';
 
 /** Every word an event's `name:` names (D250), each a text word as `{cat}`. */
 const NAMED = (() => {
@@ -53,7 +54,12 @@ export function eventWords(state) {
   const time = t(`time.${now.partOfDay}`);
   const weather = t(content.weather[state.weather.season].weathers[state.weather.cell].name);
   // The player's people (8.30, D231), from the creator's look.
-  const race = t(`people.${c.look?.people ?? 'human'}`);
+  const people = playerPeople(state);
+  const race = t(`people.${people}`);
+  // Who speaks in the event (8.15, D277): the person whose face it shows, if any; `{race|word}` says the word to them
+  // when they are of the player's people. Not placeholders: sayEventText reads them.
+  const face = state.event ? content.events[state.event.id]?.face : undefined;
+  const speaker = face ? content.people[face]?.people : undefined;
   // The open event's stranger (8.30, D231): the same person for every event with the same label, all game.
   const who = state.event ? content.events[state.event.id]?.stranger : null;
   return {
@@ -70,6 +76,8 @@ export function eventWords(state) {
     Weather: upperFirst(weather),
     race: lowerFirst(race),
     Race: upperFirst(race),
+    'race:player': people,
+    ...(speaker ? { 'race:speaker': speaker } : {}),
     stranger: who ? personName(stranger(state.seed, who.label, { people: who.people, sex: who.sex })) : '',
     // What the player has named (D250): `{cat}`, the word itself until it is named.
     ...Object.fromEntries(NAMED.map((id) => [id, nameOf(state, id)])),
@@ -80,7 +88,8 @@ export function eventWords(state) {
  * Event text from its parts' string keys (events.js, textNow), with the
  * placeholders filled, counters too (`{#cat-trust}`, 7.7). A condition that
  * shows nothing can leave two spaces or a space at an end; those are tidied,
- * and paragraph breaks kept.
+ * and paragraph breaks kept. `{race|word}` says the word when the event's speaker is of the player's people, the
+ * player's people otherwise (8.15, D277), by the words' `race:player` and `race:speaker`.
  * @param {string[]} keys
  * @param {Record<string, string | number>} words
  * @param {Record<string, boolean | number | string>} [counters]  The state's flags.
@@ -88,6 +97,7 @@ export function eventWords(state) {
 export function sayEventText(keys, words, counters = {}) {
   return keys
     .map((k) => t(k, words).replace(/\{#([a-z0-9-]+)\}/g, (_, name) => String(Number(counters[name]) || 0)))
+    .map((s) => (words['race:player'] ? raceWords(s, String(words['race:player']), words['race:speaker'] ? String(words['race:speaker']) : undefined, (p) => t(`people.${p}`)) : s))
     .join('')
     .split('\n\n')
     .map((p) => p.replace(/\s+/g, ' ').replace(/ ([.,;:!?])/g, '$1').trim())

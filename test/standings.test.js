@@ -14,6 +14,7 @@ import { choicesNow } from '../src/engine/chatter.js';
 import { PLACES, seatDay } from '../src/engine/crowd.js';
 import { memoryKey } from '../src/engine/inn.js';
 import { parseEvent } from '../tools/event-text.mjs';
+import { homeGroup, playerPeople } from '../src/engine/peoples.js';
 import {
   baseDial,
   dial,
@@ -37,7 +38,12 @@ import {
 
 const DAY = 24 * 60;
 const rules = content.rules.reputation;
-const game = (seed = 1) => newGame({ seed, character: { name: 'Testek', gender: 'f', classId: 'fish-fighter', stats: { fishingSkill: 3, fishFind: 5, lootFind: 0 }, luck: 0, xp: 0 } });
+const newOne = (seed = 1) => newGame({ seed, character: { name: 'Testek', gender: 'f', classId: 'fish-fighter', stats: { fishingSkill: 3, fishFind: 5, lootFind: 0 }, luck: 0, xp: 0 } });
+/** A new game with every group at Neutral and none met, as before the peoples' own start (D277), so an act's points read plain. */
+const game = (seed = 1) => {
+  const g = newOne(seed);
+  return { ...g, standings: startStandings(g.time) };
+};
 /** @param {string} species @param {number} band */
 const fish = (species, band) => ({ species, subname: -1, band, size: 10, difficulty: 1, xp: 1, rarity: 'common' });
 /** @type {Group[]} */
@@ -57,10 +63,13 @@ test('the ladder: Neutral starts at 0, each step as wide as its width, the bar h
   assert.deepEqual(stepAt(-1e9), { step: 'hated', fill: 0 });
 });
 
-test('a new game: every group Neutral, none met, every dial at its base; its first day keeps the feelings (D261)', () => {
-  const g = game(2);
-  assert.deepEqual(g.standings, startStandings(g.time));
-  for (const group of GROUPS) assert.equal(standingWith(g, group), 'neutral');
+test("a new game: every group Neutral but the player's own people's, Liked and met; every dial at its base; its first day keeps the feelings (D261, D277)", () => {
+  const g = newOne(2);
+  const home = homeGroup(playerPeople(g));
+  assert.deepEqual(g.standings, startStandings(g.time, playerPeople(g)));
+  assert.deepEqual(g.standings.met, [home]);
+  for (const group of GROUPS) assert.equal(standingWith(g, group), group === home ? 'liked' : 'neutral');
+  assert.equal(stepAt(pointsWith(g, /** @type {Group} */ (home))).fill, 0, 'at the bottom of Liked');
   assert.equal(dial(g, 'kingdom', 'wildlands'), -50);
   assert.equal(dial(g, 'wildlands', 'kingdom'), -50, 'either way round');
   assert.equal(feel(g, 'kingdom', 'wildlands'), 'cool');
@@ -69,7 +78,9 @@ test('a new game: every group Neutral, none met, every dial at its base; its fir
   assert.deepEqual(g.inn.day.feel, feelings(g));
   // A state with none reads as the start's.
   const { standings: _s, ...bare } = g;
-  assert.deepEqual(standingsOf(/** @type {any} */ (bare)), startStandings(g.time));
+  assert.deepEqual(standingsOf(/** @type {any} */ (bare)), startStandings(g.time, playerPeople(g)));
+  // Each people with its own (D277).
+  assert.deepEqual([homeGroup('dwarf'), homeGroup('human'), homeGroup('orc')], ['dwarves', 'city', 'wildlands']);
 });
 
 test('every dial is a see-saw: an act moves the groups it names, and the rest by the dials between them (D261)', () => {
@@ -144,7 +155,7 @@ test('stepTime: the groups in the inn are met while the player is there, and eac
   assert.ok(s.standings.met.length > 0, 'someone met in three days at the inn');
   assert.deepEqual(s.inn.day.feel, feelings(s));
   // At the lake, nobody is met.
-  let lake = game(4);
+  let lake = /** @type {GameState} */ (game(4));
   for (let i = 0; i < 48 * 3; i++) {
     const { dice, commit } = diceFrom(lake);
     const next = structuredClone(lake);
@@ -209,14 +220,26 @@ test('chatter about who else is in: `with`, `feel` and `as` (D261)', () => {
 });
 
 test('an old save gets the standings at the start, and today keeps the feelings (save 48, D261)', () => {
-  const g = game(5);
+  const g = newOne(5);
   const { standings: _s, ...rest } = g;
   const { feel: _f, ...day } = g.inn.day;
   const v47 = { ...rest, version: 47, inn: { ...g.inn, day } };
   const s = deserialize(serialize(/** @type {any} */ (v47)));
   assert.equal(s.version, SAVE_VERSION);
   assert.ok(SAVE_VERSION >= 48);
-  assert.deepEqual(s.standings, startStandings(g.time));
+  // Save 51 then starts the player's own people's group one step up (D277).
+  assert.deepEqual(s.standings, startStandings(g.time, playerPeople(g)));
   assert.deepEqual(s.inn.day.feel, feelings(g));
   assert.deepEqual(s.streams, g.streams, 'no new stream: nothing is rolled');
+});
+
+test("an old save's own people's group moves up a step, on top of what was done, and is met (save 51, D277)", () => {
+  const g = newOne(6);
+  const home = /** @type {Group} */ (homeGroup(playerPeople(g)));
+  const other = home === 'city' ? 'kingdom' : 'city';
+  const v50 = { ...g, version: 50, standings: { ...g.standings, points: { [home]: -30, [other]: 15 }, met: [other] } };
+  const s = deserialize(serialize(/** @type {any} */ (v50)));
+  assert.equal(pointsWith(s, home), rules.widths.neutral - 30, 'the start moves up; what was done stays on top');
+  assert.equal(pointsWith(s, other), 15, 'no see-saw: the start is no act');
+  assert.deepEqual([...s.standings.met].sort(), [home, other].sort());
 });
